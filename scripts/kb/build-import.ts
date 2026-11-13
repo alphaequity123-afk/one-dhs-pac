@@ -1,0 +1,178 @@
+/**
+ * Build the import set for the new knowledge base from the One DSD export, the classification and Gary's decisions.
+ *
+ *   node scripts/kb/build-import.ts [--decisions data/kb/decisions.json] [--out data/kb/resources.jsonl]
+ *
+ * Nothing here touches a database. The output is one JSON line per resource, parents before children.
+ * Until decisions are recorded, the approved strategy applies:
+ *   - courses follow the course plan: keep, fold into a backbone course (imported unpublished and linked), or move to Reference
+ *   - community research keeps organizations and themed sections under their community brief; profiles of individuals are left out
+ *   - site pages and duplicates are left out
+ */
+import { createReadStream, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createGunzip } from "node:zlib";
+import { createInterface } from "node:readline";
+import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/text.ts";
+import { gunzipSync } from "node:zlib";
+
+type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
+type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
+export type ImportResource = {
+  slug: string; legacy_id: string; legacy_href: string; kind: string; title: string; summary: string; body: string; collection_id: string; collection_title: string;
+  parent_slug: string | null; position: number; tier: string | null; outcome_area_id: string | null; audience: string[]; source_url: string | null; source_name: string | null;
+  status: "published" | "unpublished"; links: Array<{ to_slug: string; kind: string }>;
+};
+type Decisions = { groups?: Record<string, "Keep" | "Eliminate">; items?: Record<string, "Keep" | "Eliminate">; courses?: Record<string, "Keep" | "Fold" | "Eliminate" | "Move to Reference">; tiers?: Record<string, string> };
+
+const args = new Map<string, string>();
+for (let i = 2; i < process.argv.length; i += 2) args.set(process.argv[i].replace(/^--/, ""), process.argv[i + 1]);
+const root = new URL("../../", import.meta.url).pathname;
+const exportPath = args.get("export") ?? `${root}data/kb/source/one-dsd-export.jsonl.gz`;
+const classificationPath = args.get("classification") ?? `${root}data/kb/classification.json.gz`;
+const decisionsPath = args.get("decisions") ?? `${root}data/kb/decisions.json`;
+const outPath = args.get("out") ?? `${root}data/kb/resources.jsonl`;
+
+async function readExport(): Promise<ExportDoc[]> {
+  const rows: ExportDoc[] = [];
+  const stream = exportPath.endsWith(".gz") ? createReadStream(exportPath).pipe(createGunzip()) : createReadStream(exportPath);
+  for await (const line of createInterface({ input: stream, crlfDelay: Infinity })) if (line.trim()) rows.push(JSON.parse(line));
+  return rows;
+}
+
+const COLLECTION_IDS: Record<string, string> = {};
+function collectionId(title: string) { return (COLLECTION_IDS[title] ??= slugify(title)); }
+
+function courseSlugFromHref(href: string) { return href.match(/^\/courses\/([^/#?]+)/)?.[1] ?? null; }
+
+export function buildImport(docs: ExportDoc[], classified: Classified[], decisions: Decisions): { resources: ImportResource[]; skipped: Record<string, number> } {
+  const byId = new Map(classified.map(c => [c.id, c]));
+  const skipped: Record<string, number> = {};
+  const skip = (why: string) => { skipped[why] = (skipped[why] ?? 0) + 1; };
+  const usedSlugs = new Set<string>();
+  const uniqueSlug = (base: string) => { let s = base || "resource", n = 2; while (usedSlugs.has(s)) s = `${base}-${n++}`; usedSlugs.add(s); return s; };
+  const seenIds = new Set<string>();
+  const resources: ImportResource[] = [];
+  const courseResource = new Map<string, ImportResource>();
+  const briefByCommunity = new Map<string, ImportResource>();
+  const pendingChildren: Array<{ doc: ExportDoc; c: Classified; parentKey: string; kind: "course" | "community" }> = [];
+  const titleToCourse = new Map<string, string>();
+
+  const decided = (c: Classified): "Keep" | "Eliminate" | undefined => decisions.items?.[c.id] ?? decisions.groups?.[`${c.collection}|${c.group}`];
+  const tierFor = (c: Classified, key: string) => decisions.tiers?.[key] ?? c.tier;
+
+  const make = (doc: ExportDoc, c: Classified, fields: Partial<ImportResource> & { slug: string; kind: string }): ImportResource => {
+    const source = (doc.publicResearchSources ?? []).find(s => s.url);
+    return {
+      legacy_id: doc.id, legacy_href: doc.href, title: doc.title, summary: stripInternalIds(normalizeWhitespace(doc.summary ?? "")).slice(0, 1200), body: stripInternalIds(normalizeWhitespace(doc.text ?? ""), [doc.id]),
+      collection_id: collectionId(c.collection), collection_title: c.collection, parent_slug: null, position: 0, tier: c.tier, outcome_area_id: c.outcome,
+      audience: c.audience && c.audience !== "—" && c.audience !== "Reference" ? [c.audience] : [], source_url: source?.url ?? null, source_name: source?.name ?? source?.title ?? null,
+      status: "published", links: [], ...fields,
+    };
+  };
+
+  // Pass 1: courses (the course landing documents) and community briefs, so children can attach.
+  for (const doc of docs) {
+    const c = byId.get(doc.id);
+    if (!c || seenIds.has(doc.id)) continue;
+    const slug = courseSlugFromHref(doc.href);
+    if (slug && doc.href === `/courses/${slug}` && doc.type === "program_destination") {
+      seenIds.add(doc.id);
+      const rec = decisions.courses?.[slug] ?? (c.course_recommendation?.startsWith("Fold") ? "Fold" : c.course_recommendation?.startsWith("Move") ? "Move to Reference" : "Keep");
+      if (rec === "Eliminate" || decided(c) === "Eliminate") { skip("course eliminated"); continue; }
+      const r = make(doc, c, { slug: uniqueSlug(slugify(slug)), kind: rec === "Move to Reference" ? "culture_profile" : "course", title: c.course_title ?? doc.title,
+        tier: rec === "Move to Reference" ? "reference" : tierFor(c, slug), status: rec === "Fold" ? "unpublished" : "published",
+        collection_id: collectionId(rec === "Move to Reference" ? "Minnesota communities" : "Courses"), collection_title: rec === "Move to Reference" ? "Minnesota communities" : "Courses" });
+      if (rec === "Fold" && c.course_target) (r as ImportResource & { fold_target_title?: string }).fold_target_title = c.course_target;
+      courseResource.set(slug, r);
+      titleToCourse.set(r.title, r.slug);
+      resources.push(r);
+    } else if (doc.type === "community_brief") {
+      if (seenIds.has(doc.id)) { skip("duplicate"); continue; }
+      seenIds.add(doc.id);
+      const community = doc.href.split("/").pop()!;
+      if (briefByCommunity.has(community)) { skip("duplicate"); continue; }
+      const r = make(doc, c, { slug: uniqueSlug(`community-${slugify(community)}`), kind: "community_brief", tier: "reference" });
+      briefByCommunity.set(community, r);
+      resources.push(r);
+    }
+  }
+
+  // Pass 2: everything else.
+  for (const doc of docs) {
+    const c = byId.get(doc.id);
+    if (!c) { skip("not classified"); continue; }
+    if (seenIds.has(doc.id)) { if (doc.type !== "community_brief" && !(courseSlugFromHref(doc.href) && doc.href === `/courses/${courseSlugFromHref(doc.href)}`)) skip("duplicate"); continue; }
+    seenIds.add(doc.id);
+    if (c.duplicate) { skip("duplicate"); continue; }
+    if (decided(c) === "Eliminate") { skip("eliminated by decision"); continue; }
+    if (!c.tier) { skip("site page (rebuilt as a screen)"); continue; }
+    const courseSlug = courseSlugFromHref(doc.href);
+    if (courseSlug) {
+      if (!courseResource.has(courseSlug)) { skip("course eliminated"); continue; }
+      pendingChildren.push({ doc, c, parentKey: courseSlug, kind: "course" });
+      continue;
+    }
+    if (doc.type === "community_research") {
+      if (/-person-\d+$/.test(doc.id) && decided(c) !== "Keep") { skip("profile of an individual"); continue; }
+      const community = doc.href.split("/").pop()!.split("?")[0];
+      if (!briefByCommunity.has(community)) { skip("community brief missing"); continue; }
+      pendingChildren.push({ doc, c, parentKey: community, kind: "community" });
+      continue;
+    }
+    resources.push(make(doc, c, { slug: uniqueSlug(slugify(doc.title)), kind: doc.type }));
+  }
+
+  // Children in their original order. A child takes its parent's status, tier and outcome.
+  const positions = new Map<string, number>();
+  const organizationBySlug = new Map<string, ImportResource>();
+  for (const { doc, c, parentKey, kind } of pendingChildren) {
+    const parent = kind === "course" ? courseResource.get(parentKey)! : briefByCommunity.get(parentKey)!;
+    const position = (positions.get(parent.slug) ?? 0) + 1;
+    positions.set(parent.slug, position);
+    const title = doc.title.startsWith(`${parent.title}: `) ? doc.title.slice(parent.title.length + 2) : doc.title.replace(/^[^:]+:\s*/, "") || doc.title;
+    const childKind = doc.type === "public_media_transcript" ? "transcript" : kind === "course" ? "lesson" : doc.id.includes("-organization-") || doc.id.includes("-institution-") ? "community_organization" : "community_section";
+    // The same organization (PACER Center, for example) was listed once per community. It becomes one resource that links to each community it serves.
+    if (childKind === "community_organization") {
+      const key = slugify(title, 60);
+      const existing = organizationBySlug.get(key);
+      if (existing) {
+        if (!existing.links.some(l => l.to_slug === parent.slug)) existing.links.push({ to_slug: parent.slug, kind: "serves_community" });
+        if (!existing.body.includes(normalizeWhitespace(doc.text ?? "").slice(0, 200))) existing.body += "\n\n" + stripInternalIds(normalizeWhitespace(doc.text ?? ""), [doc.id]);
+        skip("organization merged across communities");
+        continue;
+      }
+      const org = make(doc, c, { slug: uniqueSlug(`organization-${key}`), kind: childKind, title, tier: "reference", outcome_area_id: "partnership",
+        collection_id: collectionId("Community organizations"), collection_title: "Community organizations", links: [{ to_slug: parent.slug, kind: "serves_community" }] });
+      organizationBySlug.set(key, org);
+      resources.push(org);
+      continue;
+    }
+    resources.push(make(doc, c, { slug: uniqueSlug(`${parent.slug}--${slugify(title, 50)}`), kind: childKind, title, parent_slug: parent.slug, position,
+      tier: parent.tier, outcome_area_id: parent.outcome_area_id, status: parent.status, collection_id: parent.collection_id, collection_title: parent.collection_title }));
+  }
+
+  // A folded course links to the backbone course that absorbs it, so owners can see what to merge.
+  for (const r of resources as Array<ImportResource & { fold_target_title?: string }>) {
+    if (r.fold_target_title) {
+      const target = titleToCourse.get(r.fold_target_title);
+      if (target) r.links.push({ to_slug: target, kind: "folds_into" });
+      delete r.fold_target_title;
+    }
+  }
+  return { resources, skipped };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const docs = await readExport();
+  const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
+  const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
+  const { resources, skipped } = buildImport(docs, classified, decisions);
+  writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
+  const count = (pred: (r: ImportResource) => boolean) => resources.filter(pred).length;
+  console.log(JSON.stringify({
+    resources: resources.length, published: count(r => r.status === "published"), unpublished_folds: count(r => r.status === "unpublished"),
+    courses: count(r => r.kind === "course"), lessons: count(r => r.kind === "lesson"), culture_profiles: count(r => r.kind === "culture_profile"),
+    community_briefs: count(r => r.kind === "community_brief"), community_children: count(r => r.kind.startsWith("community_") && r.kind !== "community_brief"),
+    skipped, decisions: existsSync(decisionsPath) ? decisionsPath : "none yet (approved strategy applied)",
+  }, null, 2));
+}

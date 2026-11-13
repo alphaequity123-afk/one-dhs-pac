@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Tokens carried over from One DSD People, Access and Culture (DHS navy and green). */
+:root {
+  --blue: #003865;
+  --blue-dark: #002244;
+  --blue-mid: #004f90;
+  --green: #78be21;
+  --green-strong: #2e6b12;
+  --panel: #f5f5f3;
+  --line: #ddddd9;
+  --ink: #101010;
+  --muted: #4a4a46;
+  --amber-soft: #fff7e0;
+  --amber-strong: #7a4d00;
+  --red-soft: #fdecec;
+  --red-strong: #8b1c1c;
+  --sans: Aptos, "Aptos Display", "Segoe UI", Calibri, system-ui, -apple-system, Arial, sans-serif;
+  --maxw: 1140px;
+}
+
+html { background: #fff; color: var(--ink); font-family: var(--sans); }
+body { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+a { color: var(--blue-mid); text-underline-offset: .18em; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+h1, h2, h3 { color: var(--blue); line-height: 1.25; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 600; margin: 0 0 .75rem; }
+h2 { font-size: 1.45rem; font-weight: 600; margin: 2rem 0 .75rem; }
+h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 .35rem; }
+
+.shell { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 8px; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+.site-header { border-top: 6px solid var(--blue); border-bottom: 1px solid var(--line); background: #fff; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+.brand { display: flex; flex-direction: column; text-decoration: none; color: var(--blue); }
+.brand strong { font-size: 1.35rem; letter-spacing: .01em; }
+.brand span { font-size: .95rem; color: var(--muted); }
+.utilities { display: flex; gap: .5rem; align-items: center; }
+.tool { border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 999px; padding: .35rem 1rem; font: inherit; font-size: .95rem; text-decoration: none; cursor: pointer; }
+.tool:hover, .tool[aria-current="page"] { background: var(--blue); color: #fff; }
+.nav { background: var(--blue); }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; margin: 0; padding: 0; }
+.nav a { display: block; color: #fff; text-decoration: none; padding: .7rem 1rem; font-size: .98rem; }
+.nav a:hover, .nav a[aria-current="page"] { background: var(--blue-dark); box-shadow: inset 0 -4px 0 var(--green); }
+.menu-button { display: none; }
+@media (max-width: 760px) {
+  .menu-button { display: inline-block; }
+  .nav { display: none; }
+  .nav.is-open { display: block; }
+  .nav ul { flex-direction: column; }
+}
+
+main { min-height: 60vh; padding-bottom: 3rem; }
+.hero { background: linear-gradient(180deg, #eef3f7 0%, #fff 100%); padding: 2.5rem 0 1.5rem; }
+.hero p.lede { font-size: 1.2rem; max-width: 46rem; color: #252523; }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); padding: 0; list-style: none; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; background: #fff; }
+.card p { margin: .3rem 0 .6rem; color: #353532; }
+.card a.more { font-weight: 600; }
+.pill { display: inline-block; font-size: .8rem; border-radius: 999px; padding: .1rem .6rem; margin-right: .35rem; background: var(--panel); color: #353532; border: 1px solid var(--line); }
+.pill.foundational { background: #eef7e4; border-color: #b9dc8f; color: var(--green-strong); }
+.pill.intermediate { background: #e8f0f8; border-color: #a9c3dc; color: var(--blue-mid); }
+.pill.advanced { background: #efe9f7; border-color: #c3b3dc; color: #4b2a7b; }
+.pill.reference { background: var(--panel); }
+.pill.status-unpublished, .pill.status-draft { background: var(--amber-soft); color: var(--amber-strong); border-color: #e6c46a; }
+.pill.status-archived { background: var(--red-soft); color: var(--red-strong); border-color: #e4a5a5; }
+
+.grid-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.grid-table th, .grid-table td { border-bottom: 1px solid var(--line); padding: .6rem .5rem; text-align: left; vertical-align: top; }
+.grid-table th { color: var(--blue); font-size: .95rem; }
+.grid-table td.num a { font-weight: 600; }
+@media (max-width: 700px) { .grid-table { display: block; overflow-x: auto; } }
+
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { border-bottom: 1px solid var(--line); padding: .8rem 0; }
+.list li p { margin: .2rem 0 0; color: #353532; }
+.crumbs { font-size: .92rem; margin: 1.2rem 0 .5rem; color: var(--muted); }
+.reading { max-width: 46rem; }
+.reading p { margin: 0 0 1rem; }
+
+form.inline { display: inline; }
+input[type=text], input[type=search], input[type=password], textarea, select { font: inherit; border: 1px solid #8f8f8a; border-radius: 6px; padding: .55rem .7rem; width: 100%; box-sizing: border-box; background: #fff; }
+textarea { min-height: 7rem; }
+label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
+.button { font: inherit; border: 0; border-radius: 6px; padding: .6rem 1.1rem; background: var(--green-strong); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.button:hover { background: #245610; }
+.button.secondary { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+.button.danger { background: var(--red-strong); }
+.button[disabled] { opacity: .6; cursor: progress; }
+.notice { background: var(--amber-soft); border-left: 4px solid #e6c46a; padding: .8rem 1rem; margin: 1rem 0; }
+.error { background: var(--red-soft); border-left: 4px solid var(--red-strong); padding: .8rem 1rem; margin: 1rem 0; }
+
+.ask-box { display: flex; gap: .5rem; align-items: flex-end; }
+.ask-box textarea { min-height: 3.2rem; }
+.answer { margin-top: 1.25rem; max-width: 48rem; }
+.answer p { margin: 0 0 .9rem; }
+.answer sup a, .cite { font-size: .78em; font-weight: 700; text-decoration: none; padding: 0 .15em; }
+.sources { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.sources ol { padding-left: 1.4rem; }
+.sources li { margin-bottom: .7rem; }
+.sources blockquote { margin: .3rem 0 0; color: #353532; font-size: .95rem; border-left: 3px solid var(--line); padding-left: .7rem; }
+.meta { color: var(--muted); font-size: .9rem; }
+
+.site-footer { background: var(--blue-dark); color: #fff; padding: 1.5rem 0; font-size: .92rem; }
+.site-footer a { color: #fff; }

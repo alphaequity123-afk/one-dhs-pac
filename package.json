@@ -1,0 +1,39 @@
+{
+  "name": "one-dhs-people-access-culture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev --port 8920",
+    "build": "next build",
+    "start": "node .next/standalone/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "kb:build": "node scripts/kb/build-import.ts",
+    "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",
+    "kb:embed": "node --env-file-if-exists=.env.local scripts/kb/embed.ts",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/db/migrate.ts",
+    "ask:eval": "node --env-file-if-exists=.env.local scripts/eval/run.ts"
+  },
+  "dependencies": {
+    "next": "16.4.3",
+    "postgres": "3.4.9",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "vite": "^8.3.5",
+    "vitest": "5.0.5"
+  }
+}

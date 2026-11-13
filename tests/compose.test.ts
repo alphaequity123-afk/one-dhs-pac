@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { applyRerank, checkCitations, parseRerank, type EvidencePassage } from "@/lib/ask/compose";
+
+const passages: EvidencePassage[] = [1, 2, 3].map(n => ({ n, passageId: 100 + n, slug: `r${n}`, title: `Resource ${n}`, parentTitle: null, heading: "", content: `Passage ${n} text.`, sourceUrl: null }));
+
+describe("citations", () => {
+  it("drops references to passages the writer was not given and renumbers in order of use", () => {
+    const result = checkCitations("Requests can be made in plain words [3]. Supervisors route them [1][7].", passages);
+    expect(result.text).toBe("Requests can be made in plain words [1]. Supervisors route them [2].");
+    expect(result.citations.map(c => c.slug)).toEqual(["r3", "r1"]);
+    expect(result.invalidRefs).toBe(1);
+  });
+  it("counts long factual sentences that carry no citation", () => {
+    const result = checkCitations("An employee can ask for an accommodation at any time and does not need to use any special legal words to do it. The agency decides [1].", passages);
+    expect(result.uncitedSentences).toBe(1);
+  });
+  it("does not count an honest statement that something is not covered", () => {
+    const result = checkCitations("The resources here do not say how long the employer has to respond to the request in every case.", passages);
+    expect(result.uncitedSentences).toBe(0);
+  });
+});
+
+describe("rerank", () => {
+  it("reads scores and keeps search order for ties, dropping passages judged not useful", () => {
+    const scores = parseRerank('{"scores": {"101": 1, "102": 3, "103": 0}}');
+    expect(applyRerank(passages, scores, 5).map(p => p.passageId)).toEqual([102, 101]);
+  });
+  it("falls back to search order when the reranker reply is unreadable", () => {
+    expect(applyRerank(passages, parseRerank("not json"), 2).map(p => p.passageId)).toEqual([101, 102]);
+  });
+});

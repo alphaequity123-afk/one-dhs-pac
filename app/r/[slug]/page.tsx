@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { databaseConfigured } from "@/lib/db";
+import { getPublishedResource, publishedChildren } from "@/lib/kb/resources";
+import { currentOwner } from "@/lib/auth";
+import { kindLabel, tierLabel } from "@/lib/labels";
+import { Unavailable } from "@/components/unavailable";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  if (!databaseConfigured()) return {};
+  const resource = await getPublishedResource((await params).slug);
+  return resource ? { title: resource.title, description: resource.summary.slice(0, 160) } : {};
+}
+
+export default async function ResourcePage({ params }: { params: Promise<{ slug: string }> }) {
+  if (!databaseConfigured()) return <Unavailable what="This resource" />;
+  const resource = await getPublishedResource((await params).slug);
+  if (!resource) notFound();
+  const [children, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
+  const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
+  return <div className="shell">
+    <p className="crumbs">
+      {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
+      {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}`}>{resource.parent_title}</Link></> : null}
+    </p>
+    <h1>{resource.title}</h1>
+    <div>
+      <span className="pill">{kindLabel(resource.kind)}</span>
+      {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
+      {resource.outcome_title ? <span className="pill">{resource.outcome_title}</span> : null}
+      {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
+    </div>
+    {owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}
+    {children.length ? <>
+      {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
+      <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}`}><strong>{child.title}</strong></Link><p>{child.summary.slice(0, 220)}</p></li>)}</ol>
+    </> : <div className="reading" style={{ marginTop: "1.25rem" }}>{(paragraphs.length ? paragraphs : [resource.summary]).map((p, i) => <p key={i}>{p}</p>)}</div>}
+    {resource.source_url ? <p className="meta">Original source: <a href={resource.source_url} rel="noreferrer">{resource.source_name || resource.source_url}</a></p> : null}
+  </div>;
+}

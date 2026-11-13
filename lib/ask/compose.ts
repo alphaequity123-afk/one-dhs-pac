@@ -1,0 +1,81 @@
+/** Pure prompt building and citation checking for Ask. No network, so it is fully testable. */
+
+export type EvidencePassage = { n: number; passageId: number; slug: string; title: string; parentTitle: string | null; heading: string; content: string; sourceUrl: string | null };
+export type Citation = { n: number; passageId: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
+
+export const ANSWER_INSTRUCTIONS = `You answer questions for staff of the Minnesota Department of Human Services using the One DHS People, Access and Culture knowledge base.
+
+Rules:
+- Use only the numbered passages provided. Do not add facts from memory.
+- Put a citation like [2] at the end of every sentence that states a fact, rule, step or example. Cite the passage that supports that sentence. Use several numbers when several passages support it, like [2][5].
+- Keep every condition, exception, limit and qualifier that the passage attaches to a rule ("only if", "unless", "except", "within 10 days", "when the employee requests it"). Never state a rule without its conditions.
+- Keep names exact. Do not merge different organizations, programs or laws that share a name or acronym; if passages use the same name for different things, say so.
+- If the passages do not answer the question, or only partly answer it, say plainly what is missing. Do not guess.
+- Write in plain, professional language at about a 10th to 12th grade level. Lead with the direct answer, then the details. Use short paragraphs or a short list when it helps.
+- Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.`;
+
+export function evidenceBlock(passages: EvidencePassage[]): string {
+  return passages.map(p => `[${p.n}] ${p.parentTitle ? `${p.parentTitle} › ` : ""}${p.title}${p.heading && !p.heading.endsWith(p.title) ? ` (${p.heading})` : ""}\n${p.content}`).join("\n\n");
+}
+
+export function answerInput(question: string, passages: EvidencePassage[], history: Array<{ question: string; answer: string }> = []): string {
+  const earlier = history.slice(-3).map(turn => `Earlier question: ${turn.question}\nEarlier answer: ${turn.answer.slice(0, 1200)}`).join("\n\n");
+  return `${earlier ? `${earlier}\n\n` : ""}Passages:\n\n${evidenceBlock(passages)}\n\nQuestion: ${question}`;
+}
+
+export const RERANK_INSTRUCTIONS = `You judge which passages help answer a staff member's question. For each passage id, give a relevance score: 3 = directly answers it, 2 = clearly useful, 1 = loosely related, 0 = not useful. Reply with JSON only: {"scores": {"<id>": <score>, ...}}.`;
+
+export function rerankInput(question: string, candidates: Array<{ id: number; title: string; content: string }>): string {
+  return `Question: ${question}\n\n` + candidates.map(c => `id ${c.id} | ${c.title}\n${c.content.slice(0, 700)}`).join("\n\n");
+}
+
+export function parseRerank(text: string): Map<number, number> {
+  const scores = new Map<number, number>();
+  try {
+    const parsed = JSON.parse(text) as { scores?: Record<string, unknown> };
+    for (const [id, value] of Object.entries(parsed.scores ?? {})) {
+      const score = Number(value);
+      if (Number.isFinite(score)) scores.set(Number(id), Math.max(0, Math.min(3, score)));
+    }
+  } catch { /* an unreadable rerank keeps the search order */ }
+  return scores;
+}
+
+/** Order by the reranker's judgment, keeping search order for ties and for anything it did not score. */
+export function applyRerank<T extends { passageId: number }>(candidates: T[], scores: Map<number, number>, keep: number): T[] {
+  if (!scores.size) return candidates.slice(0, keep);
+  return candidates
+    .map((c, i) => ({ c, i, s: scores.get(c.passageId) ?? 1 }))
+    .filter(row => row.s >= 1)
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, keep)
+    .map(row => row.c);
+}
+
+/**
+ * Keep only citations that point at a passage the writer was given, renumber them in order of first use,
+ * and report sentences that state something without any citation.
+ */
+export function checkCitations(answer: string, passages: EvidencePassage[]): { text: string; citations: Citation[]; uncitedSentences: number; invalidRefs: number } {
+  const byN = new Map(passages.map(p => [p.n, p]));
+  const order = new Map<number, number>();
+  let invalidRefs = 0;
+  const text = answer.replace(/\[(\d+)\]/g, (_, raw: string) => {
+    const n = Number(raw);
+    if (!byN.has(n)) { invalidRefs++; return ""; }
+    if (!order.has(n)) order.set(n, order.size + 1);
+    return `[${order.get(n)}]`;
+  }).replace(/[ \t]+([.,;:])/g, "$1").trim();
+  const citations = [...order].map(([n, renumbered]) => {
+    const p = byN.get(n)!;
+    return { n: renumbered, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl };
+  });
+  const uncitedSentences = text.split(/(?<=[.!?])\s+/).filter(s => s.length > 60 && !/\[\d+\]/.test(s) && !/\b(could not|did not|cannot|can.t) find|not (covered|found|available|addressed)|(do|does|did)(n.t| not) (say|cover|address|explain|mention)/i.test(s)).length;
+  return { text, citations, uncitedSentences, invalidRefs };
+}
+
+export function excerpt(content: string, max = 320): string {
+  if (content.length <= max) return content;
+  const cut = content.slice(0, max);
+  return cut.slice(0, Math.max(cut.lastIndexOf(". ") + 1, cut.lastIndexOf(" "))).trim() + " …";
+}
