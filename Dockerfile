@@ -6,9 +6,11 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
+# The runtime keeps the whole app, not only the standalone server, because the import
+# (migrations, content load, block load) runs in this image before each deploy.
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0
-COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app ./
 USER node
-CMD ["node", "server.js"]
+CMD ["node", ".next/standalone/server.js"]
