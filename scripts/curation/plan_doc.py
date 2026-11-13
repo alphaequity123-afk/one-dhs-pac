@@ -134,4 +134,4 @@ B("The PRD says no level labels are shown to staff. This plan keeps levels behin
 B("The PRD says the owner workspace opens with no sign-in. The test build I made has an owner password, and I will remove it unless you want it for the new build.")
 B("The PRD names Vercel as production for One DHS, and the live One DSD application runs on Railway. Tell me which one the new build deploys to.")
 B("The PRD is dated September 11 and describes the earlier application. If this rebuild changes scope, a short version 4.0 would keep everyone working from one document. I can draft it when the decisions above are made.")
-doc.save(out); print("ok", {COMP[i]: sum(grid[(i, t)] for t in T) for i in range(11)})
+doc.save(out); print("ok", {COMP[i]: sum(grid[(i, t)] for t in T) for i in range(len(COMP))})
