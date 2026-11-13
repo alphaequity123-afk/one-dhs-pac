@@ -4,3 +4,4 @@ node_modules
 !.env.example
 *.tsbuildinfo
 data/kb/*.jsonl
+__pycache__/

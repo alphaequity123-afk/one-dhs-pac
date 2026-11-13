@@ -90,12 +90,17 @@ A1, A2, A3, A4 = "Aligns substantially", "Needs revision to align", "Miscellaneo
 def load():
   rows, topic_of, _, _ = build()
   assert all(n in M for _, n, _, _ in rows), [n for _, n, _, _ in rows if n not in M]
-  rl = pickle.load(open(HERE + "/../rl.pkl", "rb"))
-  agg = collections.defaultdict(lambda: [0, 0, 0])
-  for r in rl:
-    m = re.match(r"/courses/([^/#?]+)", r["href"])
-    if not m or r["type"] != "course_lesson": continue
-    a = agg[m.group(1)]; a[0] += r["words"]; a[1] += len(re.findall(SUB, r["text"])); a[2] += len(re.findall(r"\bDSD\b|Disability Services Division", r["text"]))
+  import json
+  cache = HERE + "/course-specifics.json"
+  if os.path.exists(cache): agg = collections.defaultdict(lambda: [0, 0, 0], json.load(open(cache)))
+  else:
+    rl = pickle.load(open(HERE + "/../rl.pkl", "rb"))
+    agg = collections.defaultdict(lambda: [0, 0, 0])
+    for r in rl:
+      m = re.match(r"/courses/([^/#?]+)", r["href"])
+      if not m or r["type"] != "course_lesson": continue
+      a = agg[m.group(1)]; a[0] += r["words"]; a[1] += len(re.findall(SUB, r["text"])); a[2] += len(re.findall(r"\bDSD\b|Disability Services Division", r["text"]))
+    json.dump(agg, open(cache, "w"))
   res = {}
   for c in C:
     t = topic_of[c["slug"]]; comp, skill, s = M[t]; a = agg.get(c["slug"], [1, 0, 0])

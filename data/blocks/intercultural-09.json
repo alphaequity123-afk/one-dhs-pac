@@ -1,0 +1,288 @@
+{
+ "id": "intercultural-09",
+ "name": "Intercultural track: Identity and language",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 38,
+ "items": [
+  {
+   "id": "dc-i81-multiple-and-intersecting-cultural-identities",
+   "kind": "course",
+   "title": "Multiple and intersecting cultural identities",
+   "level": "intermediate",
+   "topic": "intersectionality",
+   "competency": "leading-others",
+   "skill": "intersectionality",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i82-acculturation-and-adapting-to-a-new-culture",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s9-intersectionality-in-everyday-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l14-disability-justice-and-intersectionality",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i82-acculturation-and-adapting-to-a-new-culture",
+   "kind": "course",
+   "title": "Acculturation and adapting to a new culture",
+   "level": "intermediate",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i83-bicultural-and-multicultural-identity",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i83-bicultural-and-multicultural-identity",
+   "kind": "course",
+   "title": "Bicultural and multicultural identity",
+   "level": "intermediate",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i84-second-generation-experiences",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i84-second-generation-experiences",
+   "kind": "course",
+   "title": "Second-generation experiences",
+   "level": "intermediate",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i85-code-switching-at-work",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i85-code-switching-at-work",
+   "kind": "course",
+   "title": "Code-switching at work",
+   "level": "intermediate",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i86-language-identity-and-belonging",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i86-language-identity-and-belonging",
+   "kind": "course",
+   "title": "Language, identity, and belonging",
+   "level": "intermediate",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i87-names-and-naming-practices",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i87-names-and-naming-practices",
+   "kind": "course",
+   "title": "Names and naming practices",
+   "level": "intermediate",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i88-language-accent-and-dialect-bias",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i88-language-accent-and-dialect-bias",
+   "kind": "course",
+   "title": "Language, accent, and dialect bias",
+   "level": "intermediate",
+   "topic": "linguistic-and-accent-bias",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i89-interpreters-as-cultural-brokers",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s60-linguistic-bias-at-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-t36-communicating-with-colleagues-who-use-english-as",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l84-linguistic-equity-and-communication-bias",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i89-interpreters-as-cultural-brokers",
+   "kind": "course",
+   "title": "Interpreters as cultural brokers",
+   "level": "intermediate",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-i90-cultural-identity-and-disability-identity-togeth",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l96-language-access-as-a-leadership-responsibility",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i90-cultural-identity-and-disability-identity-togeth",
+   "kind": "course",
+   "title": "Cultural identity and disability identity together",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  }
+ ]
+}

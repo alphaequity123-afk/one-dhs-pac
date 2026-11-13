@@ -1,0 +1,451 @@
+{
+ "id": "disability-services",
+ "name": "Disability services practice",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 47,
+ "items": [
+  {
+   "id": "dsd-09-aging-health-access",
+   "kind": "course",
+   "title": "Aging, Health and Access",
+   "level": "intermediate",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dsd-01-minnesota-service-system",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-06-benefits-assets-economic",
+   "kind": "course",
+   "title": "Benefits, Assets and Economic Stability",
+   "level": "intermediate",
+   "topic": "employment-first",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s25-employment-first-for-staff",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-08-brain-injury-practice",
+   "kind": "course",
+   "title": "Brain Injury: Practice Essentials",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-co-occurring-substance-use",
+   "kind": "course",
+   "title": "Co-occurring Substance Use and Disability",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 4,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-13-coaching-direct-support",
+   "kind": "course",
+   "title": "Coaching and Supervising Direct Support",
+   "level": "intermediate",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dsd-01-minnesota-service-system",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-12-communication-methods",
+   "kind": "course",
+   "title": "Communication Methods and Access",
+   "level": "intermediate",
+   "topic": "accessible-everyday-communication",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s59-accessible-and-respectful-phone-and-email-commun",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-11-community-mapping-belonging",
+   "kind": "course",
+   "title": "Community Mapping and Belonging",
+   "level": "intermediate",
+   "topic": "belonging",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-05-customized-employment",
+   "kind": "course",
+   "title": "Customized and Competitive Integrated Employment",
+   "level": "intermediate",
+   "topic": "employment-first",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s25-employment-first-for-staff",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-10-early-adversity-resilience",
+   "kind": "course",
+   "title": "Early Adversity, Resilience and Service Response",
+   "level": "intermediate",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dsd-01-minnesota-service-system",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-07-executive-function-strengths",
+   "kind": "course",
+   "title": "Executive Function, Strengths and Support Design",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-01-minnesota-service-system",
+   "kind": "course",
+   "title": "Foundations of Disability Services in Minnesota",
+   "level": "foundational",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "starting_point",
+   "alignment": "aligns",
+   "sequence": 11,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "critical-incidents-in-the-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-housing-instability",
+   "kind": "course",
+   "title": "Housing Instability, Homelessness and Service Access",
+   "level": "intermediate",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 12,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dsd-01-minnesota-service-system",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-justice-involvement-reentry",
+   "kind": "course",
+   "title": "Justice Involvement, Reentry and Service Access",
+   "level": "intermediate",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 13,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dsd-01-minnesota-service-system",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-leading-system-change",
+   "kind": "course",
+   "title": "Leading System Change in Disability Services",
+   "level": "advanced",
+   "topic": "leading-change-and-responding-to-resistance",
+   "competency": "leading-others",
+   "skill": "change management",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 14,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-l80-understanding-and-responding-to-resistance-to-eq",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-mental-health-psychiatric-disability",
+   "kind": "course",
+   "title": "Mental Health and Psychiatric Disability in Disability Services",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 15,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-04-personal-outcomes-quality",
+   "kind": "course",
+   "title": "Personal Outcomes and Quality of Life",
+   "level": "intermediate",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 16,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-positive-supports",
+   "kind": "course",
+   "title": "Positive Supports and Reducing Restrictive Practices",
+   "level": "intermediate",
+   "topic": "positive-supports-and-reducing-restrictive-practices",
+   "competency": "job-knowledge",
+   "skill": "applying federal and state rules",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 17,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s26-positive-supports-for-staff",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-03-self-direction-independent-living",
+   "kind": "course",
+   "title": "Self-Direction and Independent Living",
+   "level": "intermediate",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 18,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dsd-02-service-coordination-navigation",
+   "kind": "course",
+   "title": "Service Coordination and Navigation",
+   "level": "intermediate",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 19,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dsd-01-minnesota-service-system",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "id": "intercultural-06",
+ "name": "Intercultural track: Culture and disability",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 35,
+ "items": [
+  {
+   "id": "dc-i51-cross-cultural-views-of-disability",
+   "kind": "course",
+   "title": "Cross-cultural views of disability",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i52-disability-culture-and-identity",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i52-disability-culture-and-identity",
+   "kind": "course",
+   "title": "Disability culture and identity",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i53-deaf-culture-as-a-cultural-and-linguistic-commun",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i53-deaf-culture-as-a-cultural-and-linguistic-commun",
+   "kind": "course",
+   "title": "Deaf culture as a cultural and linguistic community",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i54-cultural-views-of-caregiving-and-family-responsi",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l68-supporting-employees-with-non-apparent-disabilit",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i54-cultural-views-of-caregiving-and-family-responsi",
+   "kind": "course",
+   "title": "Cultural views of caregiving and family responsibility",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i55-culture-and-independence-vs-interdependence",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i55-culture-and-independence-vs-interdependence",
+   "kind": "course",
+   "title": "Culture and independence vs. interdependence",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i56-culture-stigma-and-seeking-support",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i56-culture-stigma-and-seeking-support",
+   "kind": "course",
+   "title": "Culture, stigma, and seeking support",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i57-traditional-healing-and-western-systems",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i57-traditional-healing-and-western-systems",
+   "kind": "course",
+   "title": "Traditional healing and Western systems",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i58-mental-health-across-cultures",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i58-mental-health-across-cultures",
+   "kind": "course",
+   "title": "Mental health across cultures",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i59-culturally-responsive-person-centered-planning-i",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l68-supporting-employees-with-non-apparent-disabilit",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i59-culturally-responsive-person-centered-planning-i",
+   "kind": "course",
+   "title": "Culturally responsive person-centered planning in depth",
+   "level": "intermediate",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i60-the-national-clas-standards",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l15-leading-person-centered-organizations",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i60-the-national-clas-standards",
+   "kind": "course",
+   "title": "The National CLAS Standards",
+   "level": "intermediate",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "reference",
+   "alignment": "aligns",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l96-language-access-as-a-leadership-responsibility",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  }
+ ]
+}

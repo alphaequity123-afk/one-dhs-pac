@@ -1,0 +1,893 @@
+{
+ "id": "ref-equity-data",
+ "name": "Equity data",
+ "kind": "reference",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 63,
+ "items": [
+  {
+   "id": "average-yearly-income-in-the-first-year-after-leaving-vocational-rehabilitation",
+   "kind": "reference",
+   "title": "Average yearly income in the first year after leaving Vocational Rehabilitation Services or State Services for the Blind, age 22 to 64, fiscal years 2022 and 2023 combined",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "average-yearly-long-term-services-and-supports-spending-per-person-minnesota-sta",
+   "kind": "reference",
+   "title": "Average yearly Long-Term Services and Supports spending per person, Minnesota statewide, 2018 to 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-development-services-find-phase-who-used-it-age-22-to-64-fiscal-year",
+   "kind": "reference",
+   "title": "Employment Development Services, Find phase: who used it, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-development-services-find-phase-who-used-it-age-22-to-64-fiscal-year-2",
+   "kind": "reference",
+   "title": "Employment Development Services, Find phase: who used it, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-development-services-find-phase-who-used-it-age-22-to-64-fiscal-year-3",
+   "kind": "reference",
+   "title": "Employment Development Services, Find phase: who used it, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-development-services-plan-phase-who-used-it-age-22-to-64-fiscal-year",
+   "kind": "reference",
+   "title": "Employment Development Services, Plan phase: who used it, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-development-services-plan-phase-who-used-it-age-22-to-64-fiscal-year-2",
+   "kind": "reference",
+   "title": "Employment Development Services, Plan phase: who used it, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-development-services-plan-phase-who-used-it-age-22-to-64-fiscal-year-3",
+   "kind": "reference",
+   "title": "Employment Development Services, Plan phase: who used it, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-exploration-services-who-used-it-age-22-to-64-fiscal-year-2022",
+   "kind": "reference",
+   "title": "Employment Exploration Services: who used it, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-exploration-services-who-used-it-age-22-to-64-fiscal-year-2023",
+   "kind": "reference",
+   "title": "Employment Exploration Services: who used it, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-exploration-services-who-used-it-age-22-to-64-fiscal-year-2024",
+   "kind": "reference",
+   "title": "Employment Exploration Services: who used it, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-service-access-for-people-on-disability-waivers-age-14-to-21-fiscal-y",
+   "kind": "reference",
+   "title": "Employment service access for people on disability waivers, age 14 to 21, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 12,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-service-access-for-people-on-disability-waivers-age-14-to-21-fiscal-y-2",
+   "kind": "reference",
+   "title": "Employment service access for people on disability waivers, age 14 to 21, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 13,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-service-access-for-people-on-disability-waivers-age-14-to-21-fiscal-y-3",
+   "kind": "reference",
+   "title": "Employment service access for people on disability waivers, age 14 to 21, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 14,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-service-access-for-people-on-disability-waivers-age-22-to-64-fiscal-y",
+   "kind": "reference",
+   "title": "Employment service access for people on disability waivers, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 15,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-service-access-for-people-on-disability-waivers-age-22-to-64-fiscal-y-2",
+   "kind": "reference",
+   "title": "Employment service access for people on disability waivers, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 16,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-service-access-for-people-on-disability-waivers-age-22-to-64-fiscal-y-3",
+   "kind": "reference",
+   "title": "Employment service access for people on disability waivers, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 17,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-all-types-who-used-it-age-14-to-21-fiscal-year-2023",
+   "kind": "reference",
+   "title": "Employment Support Services, all types: who used it, age 14 to 21, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 18,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-all-types-who-used-it-age-14-to-21-fiscal-year-2024",
+   "kind": "reference",
+   "title": "Employment Support Services, all types: who used it, age 14 to 21, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 19,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-group-who-used-it-age-22-to-64-fiscal-year-2022",
+   "kind": "reference",
+   "title": "Employment Support Services, Group: who used it, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 20,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-group-who-used-it-age-22-to-64-fiscal-year-2023",
+   "kind": "reference",
+   "title": "Employment Support Services, Group: who used it, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 21,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-group-who-used-it-age-22-to-64-fiscal-year-2024",
+   "kind": "reference",
+   "title": "Employment Support Services, Group: who used it, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 22,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-individual-who-used-it-age-22-to-64-fiscal-year-2022",
+   "kind": "reference",
+   "title": "Employment Support Services, Individual: who used it, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 23,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-individual-who-used-it-age-22-to-64-fiscal-year-2023",
+   "kind": "reference",
+   "title": "Employment Support Services, Individual: who used it, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 24,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-support-services-individual-who-used-it-age-22-to-64-fiscal-year-2024",
+   "kind": "reference",
+   "title": "Employment Support Services, Individual: who used it, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 25,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "monthly-reported-income-for-people-on-disability-waivers-age-14-to-21-fiscal-yea",
+   "kind": "reference",
+   "title": "Monthly reported income for people on disability waivers, age 14 to 21, fiscal years 2022 to 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 26,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "monthly-reported-income-for-people-on-disability-waivers-age-22-to-64-fiscal-yea",
+   "kind": "reference",
+   "title": "Monthly reported income for people on disability waivers, age 22 to 64, fiscal years 2022 to 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 27,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "people-on-a-disability-waiver-earning-600-or-more-a-month-minnesota-statewide-20",
+   "kind": "reference",
+   "title": "People on a disability waiver earning $600 or more a month, Minnesota statewide, 2018 to 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 28,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "people-on-a-disability-waiver-who-live-at-home-instead-of-in-a-residential-setti",
+   "kind": "reference",
+   "title": "People on a disability waiver who live at home instead of in a residential setting, Minnesota statewide, 2018 to 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 29,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "people-receiving-long-term-services-and-supports-who-get-them-as-home-and-commun",
+   "kind": "reference",
+   "title": "People receiving Long-Term Services and Supports who get them as Home and Community-Based Services, Minnesota statewide, 2018 to 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 30,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "plain-language-glossary-for-the-equity-baseline",
+   "kind": "reference",
+   "title": "Plain-language glossary for the equity baseline",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 31,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "prevocational-services-who-used-it-age-22-to-64-fiscal-year-2022",
+   "kind": "reference",
+   "title": "Prevocational Services: who used it, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 32,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "prevocational-services-who-used-it-age-22-to-64-fiscal-year-2023",
+   "kind": "reference",
+   "title": "Prevocational Services: who used it, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 33,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "prevocational-services-who-used-it-age-22-to-64-fiscal-year-2024",
+   "kind": "reference",
+   "title": "Prevocational Services: who used it, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 34,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "successful-employment-when-leaving-vocational-rehabilitation-services-or-state-s",
+   "kind": "reference",
+   "title": "Successful employment when leaving Vocational Rehabilitation Services or State Services for the Blind, age 22 to 64, fiscal years 2022 to 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 35,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "vocational-rehabilitation-services-or-state-services-for-the-blind-who-used-it-a",
+   "kind": "reference",
+   "title": "Vocational Rehabilitation Services or State Services for the Blind: who used it, age 14 to 21, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 36,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "vocational-rehabilitation-services-or-state-services-for-the-blind-who-used-it-a-2",
+   "kind": "reference",
+   "title": "Vocational Rehabilitation Services or State Services for the Blind: who used it, age 14 to 21, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 37,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "vocational-rehabilitation-services-or-state-services-for-the-blind-who-used-it-a-3",
+   "kind": "reference",
+   "title": "Vocational Rehabilitation Services or State Services for the Blind: who used it, age 14 to 21, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 38,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "vocational-rehabilitation-services-or-state-services-for-the-blind-who-used-it-a-4",
+   "kind": "reference",
+   "title": "Vocational Rehabilitation Services or State Services for the Blind: who used it, age 22 to 64, fiscal year 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 39,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "vocational-rehabilitation-services-or-state-services-for-the-blind-who-used-it-a-5",
+   "kind": "reference",
+   "title": "Vocational Rehabilitation Services or State Services for the Blind: who used it, age 22 to 64, fiscal year 2023",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 40,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "vocational-rehabilitation-services-or-state-services-for-the-blind-who-used-it-a-6",
+   "kind": "reference",
+   "title": "Vocational Rehabilitation Services or State Services for the Blind: who used it, age 22 to 64, fiscal year 2024",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 41,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "working-age-people-on-a-disability-waiver-with-earned-income-minnesota-statewide",
+   "kind": "reference",
+   "title": "Working-age people on a disability waiver with earned income, Minnesota statewide, 2018 to 2022",
+   "level": "reference",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 42,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,603 @@
+{
+ "id": "disability-inclusion",
+ "name": "Disability inclusion",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 42,
+ "items": [
+  {
+   "id": "di-access-needs-and-individualized-support",
+   "kind": "course",
+   "title": "Access Needs and Individualized Support",
+   "level": "intermediate",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-accessibility-auditing-and-barrier-analysis",
+   "kind": "course",
+   "title": "Accessibility Auditing and Barrier Analysis",
+   "level": "intermediate",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 2,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-accessibility-basics",
+   "kind": "course",
+   "title": "Accessibility Basics",
+   "level": "foundational",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "starting_point",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-accessible-content-and-digital-learning",
+   "kind": "course",
+   "title": "Accessible Content and Digital Learning Design",
+   "level": "intermediate",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 4,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-accommodations-and-interactive-process",
+   "kind": "course",
+   "title": "Accommodations and Interactive Problem-Solving",
+   "level": "intermediate",
+   "topic": "reasonable-accommodation-and-supporting-a-coworker",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 5,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s83-requesting-a-reasonable-accommodation",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-allyship-and-everyday-action",
+   "kind": "course",
+   "title": "Allyship, Accountability and Everyday Action",
+   "level": "intermediate",
+   "topic": "allyship",
+   "competency": "leading-with-deai",
+   "skill": "allyship",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s90-being-an-effective-ally",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-capstone-remove-a-real-barrier",
+   "kind": "course",
+   "title": "Capstone: Remove a Real Barrier",
+   "level": "advanced",
+   "topic": "building-a-learning-culture",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-l97-building-an-equity-learning-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-change-management-and-implementation",
+   "kind": "course",
+   "title": "Change Management and Implementation",
+   "level": "advanced",
+   "topic": "leading-change-and-responding-to-resistance",
+   "competency": "leading-others",
+   "skill": "change management",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 8,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-l80-understanding-and-responding-to-resistance-to-eq",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-conflict-resolution-and-neurodiversity",
+   "kind": "course",
+   "title": "Conflict Resolution That Works for Neurodivergent Staff",
+   "level": "intermediate",
+   "topic": "conflict-across-cultures",
+   "competency": "leading-others",
+   "skill": "conflict resolution",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s85-navigating-conflict-across-difference",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-de-escalation-without-coercion",
+   "kind": "course",
+   "title": "De-escalation Without Coercion",
+   "level": "intermediate",
+   "topic": "positive-supports-and-reducing-restrictive-practices",
+   "competency": "job-knowledge",
+   "skill": "applying federal and state rules",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s26-positive-supports-for-staff",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-co-design-and-lived-experience",
+   "kind": "course",
+   "title": "Designing With People and Lived Experience",
+   "level": "intermediate",
+   "topic": "community-engagement-and-designing-with-people",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 11,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s95-hearing-community-voices",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-disability-data-privacy-and-measurement",
+   "kind": "course",
+   "title": "Disability Data, Privacy and Equity Measurement",
+   "level": "intermediate",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 12,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "data-research"
+   ],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-models-and-perspectives",
+   "kind": "course",
+   "title": "Disability Models and Perspectives",
+   "level": "foundational",
+   "topic": "models-of-disability-and-ableism",
+   "competency": "leading-with-deai",
+   "skill": "accessibility (the model also names ableism)",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 13,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s12-models-of-disability-medical-social-and-rights-b",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-rights-policy-and-organizational-duties",
+   "kind": "course",
+   "title": "Disability Rights, Policy and Organizational Duties",
+   "level": "intermediate",
+   "topic": "disability-history-and-the-rights-movement",
+   "competency": "leading-with-deai",
+   "skill": "accessibility (the model also names ableism)",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 14,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s11-disability-history-in-minnesota-and-the-u-s",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-disability-diversity-belonging",
+   "kind": "course",
+   "title": "Disability, Diversity and Belonging",
+   "level": "foundational",
+   "topic": "belonging",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 15,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-facilitation-and-peer-learning",
+   "kind": "course",
+   "title": "Facilitation and Peer Learning",
+   "level": "intermediate",
+   "topic": "building-a-learning-culture",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 16,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-l97-building-an-equity-learning-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-governance-accountability-resourcing",
+   "kind": "course",
+   "title": "Governance, Accountability and Resourcing",
+   "level": "advanced",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-organization",
+   "skill": "advocacy; influence; strategic planning",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 17,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-l6-accountability-without-blame-tracking-equity-com",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-inclusive-communication",
+   "kind": "course",
+   "title": "Inclusive Communication Across Disabilities",
+   "level": "intermediate",
+   "topic": "accessible-everyday-communication",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 18,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s59-accessible-and-respectful-phone-and-email-commun",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-inclusive-meetings-events-learning",
+   "kind": "course",
+   "title": "Inclusive Meetings, Events and Learning",
+   "level": "intermediate",
+   "topic": "inclusive-meetings-and-shared-decisions",
+   "competency": "getting-work-done",
+   "skill": "transparency",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 19,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s76-inclusive-meetings",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-inclusive-policy-procurement-technology",
+   "kind": "course",
+   "title": "Inclusive Policy, Procurement and Technology",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 20,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-inclusive-supervision-and-team-culture",
+   "kind": "course",
+   "title": "Inclusive Supervision and Team Culture",
+   "level": "intermediate",
+   "topic": "leading-multicultural-and-multilingual-teams",
+   "competency": "leading-others",
+   "skill": "intercultural communication; talent development",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 21,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-l83-leading-multicultural-and-multilingual-teams",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-language-and-respectful-interaction",
+   "kind": "course",
+   "title": "Language, Etiquette and Respectful Interaction",
+   "level": "foundational",
+   "topic": "disability-language-and-etiquette",
+   "competency": "leading-with-deai",
+   "skill": "accessibility; creating a culture of inclusion",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 22,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s13-person-first-and-identity-first-language",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-measuring-culture-and-sustained-progress",
+   "kind": "course",
+   "title": "Measuring Culture and Sustained Progress",
+   "level": "advanced",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 23,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "data-research"
+   ],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "di-leadership-case-for-inclusion",
+   "kind": "course",
+   "title": "The Leadership Case for Disability Inclusion",
+   "level": "advanced",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-organization",
+   "skill": "advocacy; influence; strategic planning",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 24,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "supervisors",
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-l6-accountability-without-blame-tracking-equity-com",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

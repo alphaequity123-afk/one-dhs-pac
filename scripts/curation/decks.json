@@ -1,0 +1,578 @@
+[
+ {
+  "code": "F01",
+  "title": "Intercultural Competence",
+  "level": "Foundational",
+  "topic": "Intercultural development (the continuum from Denial to Adaptation)",
+  "comp": "Leading Self",
+  "skill": "cultural humility"
+ },
+ {
+  "code": "F02",
+  "title": "Cultural Humility in Everyday Public Service",
+  "level": "Foundational",
+  "topic": "Cultural humility and curiosity",
+  "comp": "Leading Self",
+  "skill": "cultural humility"
+ },
+ {
+  "code": "F03",
+  "title": "Cultural Identity, Assumptions, and the Meaning of Normal",
+  "level": "Foundational",
+  "topic": "Intercultural development (the continuum from Denial to Adaptation)",
+  "comp": "Leading Self",
+  "skill": "cultural humility"
+ },
+ {
+  "code": "F04",
+  "title": "Understanding Meaning Across Communication Differences",
+  "level": "Foundational",
+  "topic": "Intercultural communication",
+  "comp": "Leading Others",
+  "skill": "intercultural communication"
+ },
+ {
+  "code": "F05",
+  "title": "Unconscious Bias",
+  "level": "Foundational",
+  "topic": "Bias in everyday decisions",
+  "comp": "Leading Self",
+  "skill": "self-awareness"
+ },
+ {
+  "code": "F06",
+  "title": "Understanding White Privilege",
+  "level": "Foundational",
+  "topic": "Privilege, class and unearned advantage",
+  "comp": "Leading Self",
+  "skill": "identity; self-awareness"
+ },
+ {
+  "code": "F07",
+  "title": "Microaggressions Recognizing Messages and Responding with Care",
+  "level": "Foundational",
+  "topic": "Microaggressions and how to respond",
+  "comp": "Leading with DEAI",
+  "skill": "creating a culture of inclusion; allyship"
+ },
+ {
+  "code": "F08",
+  "title": "Race, Disability, and Overlapping Barriers",
+  "level": "Foundational",
+  "topic": "Intersectionality",
+  "comp": "Leading Others",
+  "skill": "intersectionality"
+ },
+ {
+  "code": "F09",
+  "title": "Disability, Rights, Identity, and Belonging",
+  "level": "Foundational",
+  "topic": "Models of disability and ableism",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility (the model also names ableism)"
+ },
+ {
+  "code": "F10",
+  "title": "Accessibility in Everyday Services and Work",
+  "level": "Foundational",
+  "topic": "Accessible documents and digital accessibility",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "F11",
+  "title": "Person-Centered Thinking in Public Decisions",
+  "level": "Foundational",
+  "topic": "Person-centered practice and informed choice",
+  "comp": "Job knowledge in the class specification",
+  "skill": "developing and monitoring programs"
+ },
+ {
+  "code": "F12",
+  "title": "Choice, Self-Direction, and a Life Beyond Services",
+  "level": "Foundational",
+  "topic": "Person-centered practice and informed choice",
+  "comp": "Job knowledge in the class specification",
+  "skill": "developing and monitoring programs"
+ },
+ {
+  "code": "F13",
+  "title": "Community Engagement Listening with Purpose and Respect",
+  "level": "Foundational",
+  "topic": "Community engagement and designing with people",
+  "comp": "Leading Outside the Organization",
+  "skill": "engagement; inclusion"
+ },
+ {
+  "code": "F14",
+  "title": "Using Community Briefs to Ask Better Questions",
+  "level": "Foundational",
+  "topic": "Minnesota communities",
+  "comp": "Leading Outside the Organization",
+  "skill": "engagement; inclusion"
+ },
+ {
+  "code": "F15",
+  "title": "Language Access and the Foundations of CLAS",
+  "level": "Foundational",
+  "topic": "Language access, interpreters and translation",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "F16",
+  "title": "Plain Language as an Equity Practice",
+  "level": "Foundational",
+  "topic": "Plain language",
+  "comp": "Job knowledge in the class specification",
+  "skill": "technical writing"
+ },
+ {
+  "code": "F17",
+  "title": "Equity Across the Employee Life Cycle",
+  "level": "Foundational",
+  "topic": "Retention, age and the employee life cycle",
+  "comp": "Leading Others",
+  "skill": "talent development"
+ },
+ {
+  "code": "F18",
+  "title": "Belonging and Everyday Workplace Culture",
+  "level": "Foundational",
+  "topic": "Belonging",
+  "comp": "Leading with DEAI",
+  "skill": "creating a culture of inclusion"
+ },
+ {
+  "code": "F19",
+  "title": "Psychological Safety, Respect, and Speaking Up",
+  "level": "Foundational",
+  "topic": "Trust and psychological safety",
+  "comp": "Leading Others",
+  "skill": "trust"
+ },
+ {
+  "code": "F20",
+  "title": "Inclusive Supervision A Supportive Starting Point",
+  "level": "Foundational",
+  "topic": "Leading multicultural and multilingual teams",
+  "comp": "Leading Others",
+  "skill": "intercultural communication; talent development"
+ },
+ {
+  "code": "F21",
+  "title": "An Equity Lens for Ordinary Decisions",
+  "level": "Foundational",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "F22",
+  "title": "How Routine Rules Can Create Systemic Inequities",
+  "level": "Foundational",
+  "topic": "How systems and neutral rules create unequal outcomes",
+  "comp": "Getting Work Done",
+  "skill": "anti-racism; continuous improvement"
+ },
+ {
+  "code": "F23",
+  "title": "Understanding Evidence and Asking Better Equity Questions",
+  "level": "Foundational",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "F24",
+  "title": "Connecting Equity Goals, Learning, and Everyday Practice",
+  "level": "Foundational",
+  "topic": "Building a learning culture",
+  "comp": "Leading Others",
+  "skill": "talent development"
+ },
+ {
+  "code": "I01",
+  "title": "Adapting Communication Without Losing the Meaning",
+  "level": "Intermediate",
+  "topic": "Intercultural communication",
+  "comp": "Leading Others",
+  "skill": "intercultural communication"
+ },
+ {
+  "code": "I02",
+  "title": "Understanding and Repairing Intercultural Misunderstandings",
+  "level": "Intermediate",
+  "topic": "Intercultural communication",
+  "comp": "Leading Others",
+  "skill": "intercultural communication"
+ },
+ {
+  "code": "I03",
+  "title": "Cultural Humility in Professional Judgment",
+  "level": "Intermediate",
+  "topic": "Cultural humility and curiosity",
+  "comp": "Leading Self",
+  "skill": "cultural humility"
+ },
+ {
+  "code": "I04",
+  "title": "Identity, Language, and Belonging in Everyday Work",
+  "level": "Intermediate",
+  "topic": "Belonging",
+  "comp": "Leading with DEAI",
+  "skill": "creating a culture of inclusion"
+ },
+ {
+  "code": "I05",
+  "title": "Checking Bias When the Evidence Is Incomplete",
+  "level": "Intermediate",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "I06",
+  "title": "Responding to Microaggressions With Care and Purpose",
+  "level": "Intermediate",
+  "topic": "Microaggressions and how to respond",
+  "comp": "Leading with DEAI",
+  "skill": "creating a culture of inclusion; allyship"
+ },
+ {
+  "code": "I07",
+  "title": "Racial Advantage and the Everyday Gates to Opportunity",
+  "level": "Intermediate",
+  "topic": "Privilege, class and unearned advantage",
+  "comp": "Leading Self",
+  "skill": "identity; self-awareness"
+ },
+ {
+  "code": "I08",
+  "title": "Receiving Feedback About Bias and Making a Useful Repair",
+  "level": "Intermediate",
+  "topic": "Bias in everyday decisions",
+  "comp": "Leading Self",
+  "skill": "self-awareness"
+ },
+ {
+  "code": "I09",
+  "title": "Accessible Communication for the Person and the Task",
+  "level": "Intermediate",
+  "topic": "Accessible documents and digital accessibility",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "I10",
+  "title": "Supporting Informed Choice and Person-Centered Planning",
+  "level": "Intermediate",
+  "topic": "Person-centered practice and informed choice",
+  "comp": "Job knowledge in the class specification",
+  "skill": "developing and monitoring programs"
+ },
+ {
+  "code": "I11",
+  "title": "Making Meetings and Learning Materials Usable",
+  "level": "Intermediate",
+  "topic": "Accessible documents and digital accessibility",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "I12",
+  "title": "Neuroinclusive Work and Individualized Support",
+  "level": "Intermediate",
+  "topic": "Specific disability communities (non-apparent, Deaf, blind, mental health, neurodiversity, brain injury)",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "I13",
+  "title": "Using Culture Briefs to Prepare, Listen, and Learn",
+  "level": "Intermediate",
+  "topic": "Minnesota communities",
+  "comp": "Leading Outside the Organization",
+  "skill": "engagement; inclusion"
+ },
+ {
+  "code": "I14",
+  "title": "Language Access Across a Whole Service Encounter",
+  "level": "Intermediate",
+  "topic": "Language access, interpreters and translation",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "I15",
+  "title": "Community Engagement With an Honest Account of Influence",
+  "level": "Intermediate",
+  "topic": "Community engagement and designing with people",
+  "comp": "Leading Outside the Organization",
+  "skill": "engagement; inclusion"
+ },
+ {
+  "code": "I16",
+  "title": "Clear Public Information That People Can Use",
+  "level": "Intermediate",
+  "topic": "Plain language",
+  "comp": "Job knowledge in the class specification",
+  "skill": "technical writing"
+ },
+ {
+  "code": "I17",
+  "title": "Fair Recruitment and Selection Through Relevant Evidence",
+  "level": "Intermediate",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "I18",
+  "title": "Onboarding That Makes the Work and the Culture Understandable",
+  "level": "Intermediate",
+  "topic": "Onboarding",
+  "comp": "Leading Others",
+  "skill": "talent development"
+ },
+ {
+  "code": "I19",
+  "title": "Making Development, Mentoring, and Sponsorship More Accessible",
+  "level": "Intermediate",
+  "topic": "Accessible documents and digital accessibility",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "I20",
+  "title": "Fair Feedback, Retention, and Transitions",
+  "level": "Intermediate",
+  "topic": "Retention, age and the employee life cycle",
+  "comp": "Leading Others",
+  "skill": "talent development"
+ },
+ {
+  "code": "I21",
+  "title": "Applying the Equity Analysis Toolkit to a Realistic Decision",
+  "level": "Intermediate",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "I22",
+  "title": "Reading Disparities With Numbers and Lived Experience",
+  "level": "Intermediate",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "I23",
+  "title": "Finding Barriers Across Service Procedures and Handoffs",
+  "level": "Intermediate",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "I24",
+  "title": "Comparing Policy Options and Possible Unintended Effects",
+  "level": "Intermediate",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "A01",
+  "title": "An Intercultural Lens for Policy and Organizational Rules",
+  "level": "Advanced",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "A02",
+  "title": "Designing Services around Cultural Meaning and Personal Choice",
+  "level": "Advanced",
+  "topic": "Person-centered practice and informed choice",
+  "comp": "Job knowledge in the class specification",
+  "skill": "developing and monitoring programs"
+ },
+ {
+  "code": "A03",
+  "title": "Dialogue across Difference When Power and Conflict Matter",
+  "level": "Advanced",
+  "topic": "Intercultural communication",
+  "comp": "Leading Others",
+  "skill": "intercultural communication"
+ },
+ {
+  "code": "A04",
+  "title": "Sustaining Intercultural Learning through Coaching and Reflection",
+  "level": "Advanced",
+  "topic": "Intercultural development (the continuum from Denial to Adaptation)",
+  "comp": "Leading Self",
+  "skill": "cultural humility"
+ },
+ {
+  "code": "A05",
+  "title": "Racial Advantage and the Organizational Standards We Take for Granted",
+  "level": "Advanced",
+  "topic": "Privilege, class and unearned advantage",
+  "comp": "Leading Self",
+  "skill": "identity; self-awareness"
+ },
+ {
+  "code": "A06",
+  "title": "Intersectional Barriers Examining the Combined Experience",
+  "level": "Advanced",
+  "topic": "Intersectionality",
+  "comp": "Leading Others",
+  "skill": "intersectionality"
+ },
+ {
+  "code": "A07",
+  "title": "Whose Knowledge Shapes the Decision",
+  "level": "Advanced",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "A08",
+  "title": "Designing and Evaluating Changes that Reduce Bias",
+  "level": "Advanced",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "A09",
+  "title": "From Individual Access Fixes to Accessible Systems",
+  "level": "Advanced",
+  "topic": "Accessible documents and digital accessibility",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "A10",
+  "title": "Personal Choice within the Rules and Resources of a Service System",
+  "level": "Advanced",
+  "topic": "Person-centered practice and informed choice",
+  "comp": "Job knowledge in the class specification",
+  "skill": "developing and monitoring programs"
+ },
+ {
+  "code": "A11",
+  "title": "Accessible Technology and Learning from the Start",
+  "level": "Advanced",
+  "topic": "Accessible documents and digital accessibility",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "A12",
+  "title": "Learning from Complaints, Incidents, and Repeated Service Barriers",
+  "level": "Advanced",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "A13",
+  "title": "Community Partnership that Can Influence a Decision",
+  "level": "Advanced",
+  "topic": "Community engagement and designing with people",
+  "comp": "Leading Outside the Organization",
+  "skill": "engagement; inclusion"
+ },
+ {
+  "code": "A14",
+  "title": "CLAS and Language Access as Organizational Practice",
+  "level": "Advanced",
+  "topic": "Language access, interpreters and translation",
+  "comp": "Leading with DEAI",
+  "skill": "accessibility"
+ },
+ {
+  "code": "A15",
+  "title": "Communicating Equity Findings with Care and Public Trust",
+  "level": "Advanced",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "A16",
+  "title": "Community-Informed Research and Questions that People Can Answer",
+  "level": "Advanced",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "A17",
+  "title": "Opportunity across the Employee Life Cycle",
+  "level": "Advanced",
+  "topic": "Retention, age and the employee life cycle",
+  "comp": "Leading Others",
+  "skill": "talent development"
+ },
+ {
+  "code": "A18",
+  "title": "Workplace Culture, Harm, and Conditions for Respectful Participation",
+  "level": "Advanced",
+  "topic": "Trust and psychological safety",
+  "comp": "Leading Others",
+  "skill": "trust"
+ },
+ {
+  "code": "A19",
+  "title": "A Learning Culture that Extends Staff Capability",
+  "level": "Advanced",
+  "topic": "Building a learning culture",
+  "comp": "Leading Others",
+  "skill": "talent development"
+ },
+ {
+  "code": "A20",
+  "title": "Putting Three ADSA Equity Goals into Practice",
+  "level": "Advanced",
+  "topic": "Building a learning culture",
+  "comp": "Leading Others",
+  "skill": "talent development"
+ },
+ {
+  "code": "A21",
+  "title": "Policy and Legislative Analysis through an Equity Lens",
+  "level": "Advanced",
+  "topic": "Equity lens and equity analysis of policy",
+  "comp": "Job knowledge in the class specification",
+  "skill": "policy and legislative work"
+ },
+ {
+  "code": "A22",
+  "title": "Equity in Budgets, Rates, Contracts, and Procurement",
+  "level": "Advanced",
+  "topic": "Budget, rates, grants and contracts",
+  "comp": "Leading the Organization",
+  "skill": "fiscal management"
+ },
+ {
+  "code": "A23",
+  "title": "Responsible Data and Automated Decisions Evidence before Conclusions",
+  "level": "Advanced",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ },
+ {
+  "code": "A24",
+  "title": "Evaluating System Change with a Logic Model",
+  "level": "Advanced",
+  "topic": "Equity data, disparities and measurement",
+  "comp": "Job knowledge in the class specification",
+  "skill": "statistics"
+ }
+]

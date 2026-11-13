@@ -1,0 +1,266 @@
+{
+ "id": "concepts-foundational",
+ "name": "Diversity concepts: foundational",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 54,
+ "items": [
+  {
+   "id": "div-f01-white-privilege",
+   "kind": "course",
+   "title": "Unequal Starting Points: Seeing Advantages You Did Not Have to Earn",
+   "level": "foundational",
+   "topic": "privilege-class-and-unearned-advantage",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f02-microaggressions",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i9-culture-power-and-privilege",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f02-microaggressions",
+   "kind": "course",
+   "title": "Microaggressions: Recognition, Intent, and Impact",
+   "level": "foundational",
+   "topic": "microaggressions-and-how-to-respond",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion; allyship",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f03-intercultural-communication",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s73-recognizing-microaggressions",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f03-intercultural-communication",
+   "kind": "course",
+   "title": "Intercultural Communication Fundamentals",
+   "level": "foundational",
+   "topic": "intercultural-communication",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f04-cultural-values",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-t31-communication-styles-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f04-cultural-values",
+   "kind": "course",
+   "title": "Cultural Values and Worldviews",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f05-implicit-bias-iat",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i1-what-is-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f05-implicit-bias-iat",
+   "kind": "course",
+   "title": "Checking Assumptions in Everyday Decisions",
+   "level": "foundational",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f06-social-identity",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f06-social-identity",
+   "kind": "course",
+   "title": "Social Identity, Group Membership, and Belonging",
+   "level": "foundational",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f07-stereotypes-prejudice-discrimination",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f07-stereotypes-prejudice-discrimination",
+   "kind": "course",
+   "title": "Stereotypes, Prejudice, and Discrimination: Understanding the Differences",
+   "level": "foundational",
+   "topic": "generalizations-stereotypes-and-prejudice",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f08-ethnocentrism",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i8-generalizations-vs-stereotypes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f08-ethnocentrism",
+   "kind": "course",
+   "title": "Ethnocentrism: When My Normal Becomes the Standard",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f09-intersectionality",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i1-what-is-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f09-intersectionality",
+   "kind": "course",
+   "title": "Intersectionality: Understanding Overlapping Experiences",
+   "level": "foundational",
+   "topic": "intersectionality",
+   "competency": "leading-others",
+   "skill": "intersectionality",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f10-equality-equity-fairness",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s9-intersectionality-in-everyday-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-f10-equality-equity-fairness",
+   "kind": "course",
+   "title": "Equality, Equity, and Fairness: A Conceptual Introduction",
+   "level": "foundational",
+   "topic": "equity-equality-and-core-terms",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s3-equity-vs-equality",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

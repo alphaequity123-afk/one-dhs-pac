@@ -161,7 +161,7 @@ table(["Rule", "What it means in practice"], [
 H("12. The knowledge graph: nothing sits alone", 1)
 P("Today the connections are thin. In the current search index, 1,844 of 10,497 entries carry any link to another entry, which is 18 percent. Course lessons, community research, book notes and community briefs carry none. That is one reason Ask finds an item and cannot say what it belongs to or what comes next.")
 table(["Things in the graph (nodes)", "Count in the draft"], [
- ["Courses and their lessons", "653 courses, 3,838 lessons"], ["Passages (what Ask actually searches)", "about 50,000"], ["Slide decks", "72"], ["Books", "304"], ["Job aids, checklists, tools and practice notes", "79"], ["Recordings and videos", "about 130"],
+ ["Courses and their lessons", "653 courses, 3,838 lessons"], ["Passages (what Ask actually searches)", "about 50,000"], ["Slide decks", "72"], ["Books", "304"], ["Job aids, checklists, tools and practice notes", "79"], ["Recordings and videos", "about 150"],
  ["Blocks", "58"], ["Topics", "72"], ["MMB competencies and named skills", "7 competencies, about 40 skills"], ["Job families", "10 (draft)"], ["Levels", "3"],
  ["Policies, statutes and official sources", "274 division policies and 1,343 registered sources"], ["Communities", "42 community briefs"]], [5.5, 4.0])
 table(["Connection (edge)", "Meaning", "Where it comes from"], [

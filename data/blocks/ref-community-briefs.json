@@ -1,0 +1,893 @@
+{
+ "id": "ref-community-briefs",
+ "name": "Minnesota community briefs",
+ "kind": "reference",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 70,
+ "items": [
+  {
+   "id": "community-african-american",
+   "kind": "reference",
+   "title": "African American and Black Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-alaska-native",
+   "kind": "reference",
+   "title": "Alaska Native people in Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-american",
+   "kind": "reference",
+   "title": "American culture",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-amharic",
+   "kind": "reference",
+   "title": "Amharic-speaking Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-arabic-speaking",
+   "kind": "reference",
+   "title": "Arabic-speaking Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-bosnian",
+   "kind": "reference",
+   "title": "Bosnian Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-burmese",
+   "kind": "reference",
+   "title": "Burmese Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-khmer",
+   "kind": "reference",
+   "title": "Cambodian (Khmer) Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-chinese",
+   "kind": "reference",
+   "title": "Chinese Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-colombian",
+   "kind": "reference",
+   "title": "Colombian Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-cuban",
+   "kind": "reference",
+   "title": "Cuban Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-deaf-deafblind-hard-of-hearing",
+   "kind": "reference",
+   "title": "Deaf, DeafBlind, and hard of hearing Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 12,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-ecuadorian",
+   "kind": "reference",
+   "title": "Ecuadorian Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 13,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-ethiopian",
+   "kind": "reference",
+   "title": "Ethiopian Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 14,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-european-american",
+   "kind": "reference",
+   "title": "European American Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 15,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-filipino",
+   "kind": "reference",
+   "title": "Filipino Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 16,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-french",
+   "kind": "reference",
+   "title": "French-speaking Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 17,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-guatemalan",
+   "kind": "reference",
+   "title": "Guatemalan Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 18,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-hmong",
+   "kind": "reference",
+   "title": "Hmong Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 19,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-indian",
+   "kind": "reference",
+   "title": "Indian (Asian Indian) Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 20,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-japanese",
+   "kind": "reference",
+   "title": "Japanese Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 21,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-karen",
+   "kind": "reference",
+   "title": "Karen Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 22,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-kenyan",
+   "kind": "reference",
+   "title": "Kenyan Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 23,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-korean",
+   "kind": "reference",
+   "title": "Korean Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 24,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-lao",
+   "kind": "reference",
+   "title": "Lao Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 25,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-latino",
+   "kind": "reference",
+   "title": "Latino and Spanish-speaking Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 26,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-lebanese",
+   "kind": "reference",
+   "title": "Lebanese Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 27,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-liberian",
+   "kind": "reference",
+   "title": "Liberian Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 28,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-mexican",
+   "kind": "reference",
+   "title": "Mexican Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 29,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-minnesota",
+   "kind": "reference",
+   "title": "Minnesota culture",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 30,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-native-american",
+   "kind": "reference",
+   "title": "Native American Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 31,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-nigerian",
+   "kind": "reference",
+   "title": "Nigerian Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 32,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-oromo",
+   "kind": "reference",
+   "title": "Oromo Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 33,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-puerto-rican",
+   "kind": "reference",
+   "title": "Puerto Rican Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 34,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-rural",
+   "kind": "reference",
+   "title": "Rural and Greater Minnesota (place, not a race)",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 35,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-russian-speaking",
+   "kind": "reference",
+   "title": "Russian-speaking Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 36,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-salvadoran",
+   "kind": "reference",
+   "title": "Salvadoran Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 37,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-somali",
+   "kind": "reference",
+   "title": "Somali Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 38,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-thai",
+   "kind": "reference",
+   "title": "Thai Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 39,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-tribal-nations",
+   "kind": "reference",
+   "title": "Tribal Nations of Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 40,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-ukrainian",
+   "kind": "reference",
+   "title": "Ukrainian Minnesota",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 41,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "community-vietnamese",
+   "kind": "reference",
+   "title": "Vietnamese Minnesotans",
+   "level": "reference",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 42,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  }
+ ]
+}

@@ -80,7 +80,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
       const rec = decisions.courses?.[slug] ?? (c.course_recommendation?.startsWith("Fold") ? "Fold" : c.course_recommendation?.startsWith("Move") ? "Move to Reference" : "Keep");
       if (rec === "Eliminate" || decided(c) === "Eliminate") { skip("course eliminated"); continue; }
       const r = make(doc, c, { slug: uniqueSlug(slugify(slug)), kind: rec === "Move to Reference" ? "culture_profile" : "course", title: c.course_title ?? doc.title,
-        tier: rec === "Move to Reference" ? "reference" : tierFor(c, slug), status: rec === "Fold" ? "unpublished" : "published",
+        tier: tierFor(c, slug), status: "published",
         collection_id: collectionId(rec === "Move to Reference" ? "Minnesota communities" : "Courses"), collection_title: rec === "Move to Reference" ? "Minnesota communities" : "Courses" });
       if (rec === "Fold" && c.course_target) (r as ImportResource & { fold_target_title?: string }).fold_target_title = c.course_target;
       courseResource.set(slug, r);
@@ -155,7 +155,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
   for (const r of resources as Array<ImportResource & { fold_target_title?: string }>) {
     if (r.fold_target_title) {
       const target = titleToCourse.get(r.fold_target_title);
-      if (target) r.links.push({ to_slug: target, kind: "folds_into" });
+      if (target) r.links.push({ to_slug: target, kind: "overlaps" });
       delete r.fold_target_title;
     }
   }

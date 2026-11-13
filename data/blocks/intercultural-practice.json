@@ -1,0 +1,1049 @@
+{
+ "id": "intercultural-practice",
+ "name": "Intercultural practice and equity",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 46,
+ "items": [
+  {
+   "id": "ipe-capstone-intercultural-practice",
+   "kind": "course",
+   "title": "Capstone: Intercultural Practice in Action",
+   "level": "advanced",
+   "topic": "building-a-learning-culture",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-01-intercultural-practice",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l97-building-an-equity-learning-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-01-intercultural-practice",
+   "kind": "course",
+   "title": "Intercultural Practice in Public Disability Services",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "starting_point",
+   "alignment": "aligns",
+   "sequence": 2,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-02-disability-culture-justice",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i1-what-is-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-02-disability-culture-justice",
+   "kind": "course",
+   "title": "Disability culture and disability justice",
+   "level": "foundational",
+   "topic": "models-of-disability-and-ableism",
+   "competency": "leading-with-deai",
+   "skill": "accessibility (the model also names ableism)",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 3,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-03-public-power",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s12-models-of-disability-medical-social-and-rights-b",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-03-public-power",
+   "kind": "course",
+   "title": "Public power and institutional impact",
+   "level": "foundational",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "getting-work-done",
+   "skill": "anti-racism; continuous improvement",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 4,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-04-person-centered-systems",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s5-how-systems-create-unequal-outcomes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-04-person-centered-systems",
+   "kind": "course",
+   "title": "Person-Centered Thinking in State Systems",
+   "level": "foundational",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 5,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-05-bias-assumptions-accountability",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-05-bias-assumptions-accountability",
+   "kind": "course",
+   "title": "Bias, Assumptions and Accountability",
+   "level": "foundational",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-06-accessible-communication",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-06-accessible-communication",
+   "kind": "course",
+   "title": "Accessible and Respectful Communication",
+   "level": "foundational",
+   "topic": "accessible-everyday-communication",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 7,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "ipe-07-participation-and-voice",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s59-accessible-and-respectful-phone-and-email-commun",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-07-participation-and-voice",
+   "kind": "course",
+   "title": "Participation and Voice",
+   "level": "foundational",
+   "topic": "community-engagement-and-designing-with-people",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-08-choosing-a-learning-focus",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s95-hearing-community-voices",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-08-choosing-a-learning-focus",
+   "kind": "course",
+   "title": "Choosing a Learning Focus",
+   "level": "foundational",
+   "topic": "building-a-learning-culture",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "reference",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-09-accessible-public-communications",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l97-building-an-equity-learning-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-09-accessible-public-communications",
+   "kind": "course",
+   "title": "Accessible Public Communications",
+   "level": "intermediate",
+   "topic": "accessible-everyday-communication",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "ipe-10-language-access",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s59-accessible-and-respectful-phone-and-email-commun",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-10-language-access",
+   "kind": "course",
+   "title": "Language Access in State Programs",
+   "level": "intermediate",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 11,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "ipe-11-inclusive-meetings",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-11-inclusive-meetings",
+   "kind": "course",
+   "title": "Inclusive Meetings and Engagement",
+   "level": "intermediate",
+   "topic": "inclusive-meetings-and-shared-decisions",
+   "competency": "getting-work-done",
+   "skill": "transparency",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 12,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-12-policy-writing-equity-lens",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s76-inclusive-meetings",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-12-policy-writing-equity-lens",
+   "kind": "course",
+   "title": "Policy Writing Through an Equity Lens",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 13,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-13-program-service-design",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-13-program-service-design",
+   "kind": "course",
+   "title": "Program and Service Design",
+   "level": "intermediate",
+   "topic": "designing-programs-services-and-training",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 14,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-14-documentation-and-narrative",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s96-equity-in-provider-and-lead-agency-communication",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-14-documentation-and-narrative",
+   "kind": "course",
+   "title": "Documentation, Analysis and Narrative",
+   "level": "intermediate",
+   "topic": "designing-programs-services-and-training",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 15,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-15-stakeholder-partnership",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s96-equity-in-provider-and-lead-agency-communication",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-15-stakeholder-partnership",
+   "kind": "course",
+   "title": "Equitable Stakeholder Partnership",
+   "level": "intermediate",
+   "topic": "community-engagement-and-designing-with-people",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 16,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-16-digital-equity-technology",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s95-hearing-community-voices",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-16-digital-equity-technology",
+   "kind": "course",
+   "title": "Digital Equity and Accessible Technology",
+   "level": "intermediate",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 17,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "ipe-17-responding-to-feedback",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-17-responding-to-feedback",
+   "kind": "course",
+   "title": "Responding to Concerns and Feedback",
+   "level": "intermediate",
+   "topic": "feedback-across-difference",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 18,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-18-cross-division-coordination",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s86-giving-and-receiving-feedback-across-cultures",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-18-cross-division-coordination",
+   "kind": "course",
+   "title": "Cross-Division Coordination",
+   "level": "intermediate",
+   "topic": "working-across-units-and-agencies",
+   "competency": "getting-work-done",
+   "skill": "project management",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 19,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-19-history-public-institutions",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-t71-how-dsd-is-organized-and-how-the-work-connects",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-19-history-public-institutions",
+   "kind": "course",
+   "title": "History, Disability and Public Institutions",
+   "level": "advanced",
+   "topic": "disability-history-and-the-rights-movement",
+   "competency": "leading-with-deai",
+   "skill": "accessibility (the model also names ableism)",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 20,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-21-race-disability-outcomes",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s11-disability-history-in-minnesota-and-the-u-s",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-21-race-disability-outcomes",
+   "kind": "course",
+   "title": "Race, Disability and Unequal Outcomes",
+   "level": "advanced",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "getting-work-done",
+   "skill": "anti-racism; continuous improvement",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 21,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-22-immigration-system-navigation",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s5-how-systems-create-unequal-outcomes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-22-immigration-system-navigation",
+   "kind": "course",
+   "title": "Immigration, Resettlement and State-System Navigation",
+   "level": "advanced",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 22,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-23-lgbtqia2s-inclusion-privacy",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-23-lgbtqia2s-inclusion-privacy",
+   "kind": "course",
+   "title": "LGBTQIA2S+ Inclusion and Privacy",
+   "level": "advanced",
+   "topic": "inclusive-language-pronouns-and-lgbtq-inclusion",
+   "competency": "leading-with-deai",
+   "skill": "pronouns",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 23,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-24-religion-spirituality-practice",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s77-inclusive-language-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-24-religion-spirituality-practice",
+   "kind": "course",
+   "title": "Religion, Spirituality, and Cultural Practice",
+   "level": "advanced",
+   "topic": "religious-and-cultural-observance",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 24,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-26-power-conflict-repair",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s79-religious-and-cultural-inclusion-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-26-power-conflict-repair",
+   "kind": "course",
+   "title": "Power, Conflict and Repair",
+   "level": "advanced",
+   "topic": "conflict-across-cultures",
+   "competency": "leading-others",
+   "skill": "conflict resolution",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 25,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-27-ethical-decision-making",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s85-navigating-conflict-across-difference",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-27-ethical-decision-making",
+   "kind": "course",
+   "title": "Ethical Decision-Making",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 26,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-28-complex-issue-inquiry",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-28-complex-issue-inquiry",
+   "kind": "course",
+   "title": "Complex Issue Inquiry",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 27,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-29-reflective-team",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-29-reflective-team",
+   "kind": "course",
+   "title": "Leading a Reflective DSD Team",
+   "level": "advanced",
+   "topic": "leading-multicultural-and-multilingual-teams",
+   "competency": "leading-others",
+   "skill": "intercultural communication; talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 28,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-30-policy-procedure-governance",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l83-leading-multicultural-and-multilingual-teams",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-30-policy-procedure-governance",
+   "kind": "course",
+   "title": "Equitable Policy and Procedure Governance",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 29,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-31-inclusive-workforce-culture",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-31-inclusive-workforce-culture",
+   "kind": "course",
+   "title": "Inclusive Workforce and Team Culture",
+   "level": "advanced",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 30,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-32-complaints-incident-learning",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-t1-what-makes-a-dsd-team-inclusive",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-32-complaints-incident-learning",
+   "kind": "course",
+   "title": "Quality, Complaints and Incident Learning",
+   "level": "advanced",
+   "topic": "rights-of-people-receiving-services",
+   "competency": "job-knowledge",
+   "skill": "applying federal and state rules; compliance",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 31,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-33-responsible-data-evaluation",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s30-rights-of-people-receiving-services",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-33-responsible-data-evaluation",
+   "kind": "course",
+   "title": "Responsible Data and Evaluation",
+   "level": "advanced",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 32,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "data-research"
+   ],
+   "links": [
+    {
+     "to": "ipe-34-co-design-partnership",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-34-co-design-partnership",
+   "kind": "course",
+   "title": "Designing Together and Paying for Partnership",
+   "level": "advanced",
+   "topic": "community-engagement-and-designing-with-people",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 33,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-35-inclusive-learning-design",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s95-hearing-community-voices",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-35-inclusive-learning-design",
+   "kind": "course",
+   "title": "Inclusive Learning and Knowledge Design",
+   "level": "advanced",
+   "topic": "designing-programs-services-and-training",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 34,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-36-leading-difficult-dialogue",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s96-equity-in-provider-and-lead-agency-communication",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-36-leading-difficult-dialogue",
+   "kind": "course",
+   "title": "Leading Difficult Dialogue",
+   "level": "advanced",
+   "topic": "race-and-talking-about-race",
+   "competency": "leading-outside",
+   "skill": "anti-racism",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 35,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-37-resource-allocation-equity",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s89-talking-about-race-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-37-resource-allocation-equity",
+   "kind": "course",
+   "title": "Resource Allocation and Equity",
+   "level": "advanced",
+   "topic": "budget-rates-grants-and-contracts",
+   "competency": "leading-organization",
+   "skill": "fiscal management",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 36,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program",
+    "finance-contracts"
+   ],
+   "links": [
+    {
+     "to": "ipe-38-sustaining-voluntary-learning",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l23-equity-in-rate-setting-and-budget-decisions",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "ipe-38-sustaining-voluntary-learning",
+   "kind": "course",
+   "title": "Sustaining Voluntary Learning",
+   "level": "advanced",
+   "topic": "building-a-learning-culture",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 37,
+   "all_job_families": false,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-l97-building-an-equity-learning-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

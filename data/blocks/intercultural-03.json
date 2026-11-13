@@ -1,0 +1,291 @@
+{
+ "id": "intercultural-03",
+ "name": "Intercultural track: Cultural intelligence and humility",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 32,
+ "items": [
+  {
+   "id": "dc-i21-cultural-intelligence-cq-in-depth",
+   "kind": "course",
+   "title": "Cultural intelligence in depth",
+   "level": "intermediate",
+   "topic": "cultural-intelligence-cq",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i22-cq-drive-motivation-across-cultures",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s88-cultural-intelligence-cq-in-daily-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l82-cultural-intelligence-cq-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i22-cq-drive-motivation-across-cultures",
+   "kind": "course",
+   "title": "Curiosity and motivation across cultures",
+   "level": "intermediate",
+   "topic": "cultural-intelligence-cq",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i23-cq-knowledge-understanding-cultural-systems",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s88-cultural-intelligence-cq-in-daily-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l82-cultural-intelligence-cq-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i23-cq-knowledge-understanding-cultural-systems",
+   "kind": "course",
+   "title": "Understanding cultural systems",
+   "level": "intermediate",
+   "topic": "cultural-intelligence-cq",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i24-cq-strategy-planning-for-cross-cultural-interact",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s88-cultural-intelligence-cq-in-daily-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l82-cultural-intelligence-cq-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i24-cq-strategy-planning-for-cross-cultural-interact",
+   "kind": "course",
+   "title": "Planning for cross-cultural interactions",
+   "level": "intermediate",
+   "topic": "cultural-intelligence-cq",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i25-cq-action-adapting-behavior",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s88-cultural-intelligence-cq-in-daily-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l82-cultural-intelligence-cq-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i25-cq-action-adapting-behavior",
+   "kind": "course",
+   "title": "Adapting communication and behavior",
+   "level": "intermediate",
+   "topic": "cultural-intelligence-cq",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i26-cultural-humility-in-depth",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s88-cultural-intelligence-cq-in-daily-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l82-cultural-intelligence-cq-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i26-cultural-humility-in-depth",
+   "kind": "course",
+   "title": "Cultural humility in depth",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i27-cultural-humility-vs-cultural-competence",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i27-cultural-humility-vs-cultural-competence",
+   "kind": "course",
+   "title": "Cultural humility vs. cultural competence",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i28-curiosity-as-a-professional-skill",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i28-curiosity-as-a-professional-skill",
+   "kind": "course",
+   "title": "Curiosity as a professional skill",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i29-managing-discomfort-with-difference",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i29-managing-discomfort-with-difference",
+   "kind": "course",
+   "title": "Managing discomfort with difference",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i30-culturally-intelligent-leadership",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i30-culturally-intelligent-leadership",
+   "kind": "course",
+   "title": "Culturally intelligent leadership",
+   "level": "intermediate",
+   "topic": "leading-multicultural-and-multilingual-teams",
+   "competency": "leading-others",
+   "skill": "intercultural communication; talent development",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l83-leading-multicultural-and-multilingual-teams",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  }
+ ]
+}

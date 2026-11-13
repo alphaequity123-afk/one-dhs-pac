@@ -1,0 +1,263 @@
+{
+ "id": "team-04",
+ "name": "Team track: Team communication",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 13,
+ "items": [
+  {
+   "id": "dc-t31-communication-styles-at-work",
+   "kind": "course",
+   "title": "Communication styles at work",
+   "level": "intermediate",
+   "topic": "intercultural-communication",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t32-listening-to-understand",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i31-foundations-of-intercultural-communication",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-t32-listening-to-understand",
+   "kind": "course",
+   "title": "Listening to understand",
+   "level": "intermediate",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "emotional intelligence",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t33-cultural-differences-in-team-communication",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-t33-cultural-differences-in-team-communication",
+   "kind": "course",
+   "title": "Cultural differences in team communication",
+   "level": "intermediate",
+   "topic": "intercultural-communication",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t34-clear-and-kind-written-communication",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i31-foundations-of-intercultural-communication",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-t34-clear-and-kind-written-communication",
+   "kind": "course",
+   "title": "Clear and kind written communication",
+   "level": "intermediate",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "emotional intelligence",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t35-tone-in-digital-messages",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-t35-tone-in-digital-messages",
+   "kind": "course",
+   "title": "Tone in digital messages",
+   "level": "intermediate",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "emotional intelligence",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t36-communicating-with-colleagues-who-use-english-as",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-t36-communicating-with-colleagues-who-use-english-as",
+   "kind": "course",
+   "title": "Communicating with colleagues who use English as an additional language",
+   "level": "intermediate",
+   "topic": "linguistic-and-accent-bias",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t37-accessible-team-communication",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s60-linguistic-bias-at-work",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l84-linguistic-equity-and-communication-bias",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-i88-language-accent-and-dialect-bias",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-t37-accessible-team-communication",
+   "kind": "course",
+   "title": "Accessible team communication",
+   "level": "intermediate",
+   "topic": "accessible-everyday-communication",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-t38-checking-assumptions-before-you-react",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s59-accessible-and-respectful-phone-and-email-commun",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-t38-checking-assumptions-before-you-react",
+   "kind": "course",
+   "title": "Checking assumptions before you react",
+   "level": "intermediate",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t39-sharing-difficult-news-with-a-team",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l5-equity-informed-decision-making-under-time-press",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-t39-sharing-difficult-news-with-a-team",
+   "kind": "course",
+   "title": "Sharing difficult news with a team",
+   "level": "intermediate",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "emotional intelligence",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t40-asking-for-and-offering-help",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-t40-asking-for-and-offering-help",
+   "kind": "course",
+   "title": "Asking for and offering help",
+   "level": "intermediate",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "emotional intelligence",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t32-listening-to-understand",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}
