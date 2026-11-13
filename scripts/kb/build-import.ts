@@ -9,6 +9,7 @@
  *   - community research keeps organizations and themed sections under their community brief; profiles of individuals are left out
  *   - site pages and duplicates are left out
  */
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createReadStream, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createGunzip } from "node:zlib";
 import { createInterface } from "node:readline";
@@ -26,7 +27,7 @@ type Decisions = { groups?: Record<string, "Keep" | "Eliminate">; items?: Record
 
 const args = new Map<string, string>();
 for (let i = 2; i < process.argv.length; i += 2) args.set(process.argv[i].replace(/^--/, ""), process.argv[i + 1]);
-const root = new URL("../../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../../", import.meta.url));
 const exportPath = args.get("export") ?? `${root}data/kb/source/one-dsd-export.jsonl.gz`;
 const classificationPath = args.get("classification") ?? `${root}data/kb/classification.json.gz`;
 const decisionsPath = args.get("decisions") ?? `${root}data/kb/decisions.json`;
@@ -162,7 +163,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
   return { resources, skipped };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const docs = await readExport();
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};

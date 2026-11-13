@@ -4,11 +4,12 @@
  * Every manifest is validated first. A block with a problem is rejected whole and the version already loaded stays.
  * After loading, the no-orphan rule is checked in the database. --check validates without writing.
  */
+import { fileURLToPath } from "node:url";
 import postgres from "postgres";
 import { readdirSync, readFileSync } from "node:fs";
 import { ManifestSchema, TaxonomySchema, manifestHash, validateManifests, type Manifest } from "../../lib/kb/manifest.ts";
 
-const dir = new URL("../../data/blocks/", import.meta.url).pathname;
+const dir = fileURLToPath(new URL("../../data/blocks/", import.meta.url));
 const args = process.argv.slice(2);
 const checkOnly = args.includes("--check");
 const only = new Set(args.filter(a => !a.startsWith("--")));

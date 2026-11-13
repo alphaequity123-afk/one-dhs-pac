@@ -5,11 +5,12 @@
  * deck or book block holds is placed in one reference block. Tags come from the item's collection and outcome area,
  * and each item is connected to the main course on its topic, so nothing sits alone.
  */
+import { fileURLToPath } from "node:url";
 import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { LEVELS, type Manifest } from "../../lib/kb/manifest.ts";
 
 type Row = { slug: string; kind: string; title: string; collection_id: string | null; outcome_area_id: string | null; tier: string | null; parent_slug: string | null; legacy_id: string | null };
-const root = new URL("../../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../../", import.meta.url));
 const dir = root + "data/blocks/";
 const rows: Row[] = readFileSync(root + "data/kb/resources.jsonl", "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
 const existing: Manifest[] = readdirSync(dir).filter(f => f.endsWith(".json") && !f.startsWith("_") && !f.startsWith("ref-")).map(f => JSON.parse(readFileSync(dir + f, "utf8")));

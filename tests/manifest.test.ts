@@ -1,8 +1,9 @@
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { ManifestSchema, TaxonomySchema, validateManifests, type Manifest } from "../lib/kb/manifest";
 
-const dir = new URL("../data/blocks/", import.meta.url).pathname;
+const dir = fileURLToPath(new URL("../data/blocks/", import.meta.url));
 const taxonomy = TaxonomySchema.parse(JSON.parse(readFileSync(dir + "_taxonomy.json", "utf8")));
 const manifests: Manifest[] = readdirSync(dir).filter(f => f.endsWith(".json") && !f.startsWith("_")).map(f => ManifestSchema.parse(JSON.parse(readFileSync(dir + f, "utf8"))));
 const copy = (m: Manifest): Manifest => JSON.parse(JSON.stringify(m));
