@@ -29,17 +29,19 @@ def table(head, data, widths):
 cat = collections.Counter(r["cat"] for r in res.values())
 doc.add_heading("One DHS People, Access and Culture: alignment of existing content to the Minnesota Management and Budget competencies", 0)
 P("Draft for Gary Banks to review. Nothing has been imported, removed or rewritten.", True)
+P("The standard, in your words of November 13, 2026: the material must be in the spirit of, and substantially in alignment with, the core competencies of staff and the work they do. It does not have to match exactly. Material is revised where that is needed to make it relevant to the work, and nothing is redone that does not need it. Courses that do not seem relevant go into a Miscellaneous block in alphabetical order.", True)
 P("You decided on November 13, 2026 that the competencies in Minnesota Management and Budget (MMB) job classifications and in MMB's leadership model are determinative. They are the spine and the context of the application, and every resource must align with them substantially. This document sets out that spine and places each of the 653 existing courses, and each kind of other resource, against it.")
 H("The result in brief", 1)
 table(["Finding", "Courses", "What it means"], [
- [A1, cat[A1], "The topic matches a skill MMB names, and the course already speaks about real DHS work. It needs a tag and the competency named in its introduction."],
- [A2, cat[A2], "The topic is right. The course is written generically or for the Disability Services Division only, so it does not yet connect to what a job class does."],
+ [A1, cat[A1], "Relevant to a core competency in spirit, and the course already speaks about real DHS work. It needs a tag and nothing else."],
+ [A2, cat[A2], "The topic is relevant. The course is written generically or for the Disability Services Division only, so it needs revision to be relevant to the work. The topic and structure stay."],
  [A4, cat[A4], "Culture-by-country background. It supports a competency without teaching one."],
- [A3, cat[A3], "The topic is not named in the leader model, its DEAI topics or the class specifications read so far."],
+ [A3, cat[A3], "No clear link to a core competency. Listed alphabetically in section 4."],
  ["All courses", len(C), ""]], [2.3, 0.8, 6.5])
 B("Almost nothing is off the spine. The topics you approved over time map to MMB's model well, because MMB built equity language into every competency.")
 B("The work is in the 401. Their topics align and their text does not: it names no program, rule, office or job task, which is the same weakness you called generic.")
-B("No existing course uses MMB's own words. Across all course text the phrase “Leading Self” appears five times, and “Leading Others”, “Leading the Organization” and “Getting Work Done” never appear. Even the courses that align will need the competency named.")
+B("Revision here means adding real DHS job context to a course. It does not mean rewriting the course. The 401 are ranked by priority in the classification workbook, so revision can start with the recommended starting points.")
+B("No existing course uses MMB's own words. Across all course text the phrase “Leading Self” appears five times, and “Leading Others”, “Leading the Organization” and “Getting Work Done” never appear. Under your standard that is not a failure. The competency is carried by the tag and shown on the page.")
 H("The limit of this draft", 1)
 P("The leadership model side is complete: I worked from MMB's Competency Definition Guide of March 2024 and its Leading with DEAI topics, as gathered in the workforce research. The class specification side is partial. Only a few class specifications have been read so far, all human services classes (Program Specialist, Program Consultant, Manager). A count of DHS employees by job class from DHS Human Resources would let me read the specification for every class that matters and finish that side. Until then, any row anchored to a class specification is a first reading.")
 H("1. The governing spine", 1)
@@ -69,11 +71,14 @@ for code, name in SERIES:
   cs = g.get(code)
   if not cs: continue
   k = collections.Counter(res[c["slug"]]["cat"] for c in cs)
-  H(f"{name}: {k[A1]} align, {k[A2]} need revision, {k[A3]} do not align" + (f", {k[A4]} supporting reference" if k[A4] else ""), 2)
+  H(f"{name}: {k[A1]} align, {k[A2]} need revision, {k[A3]} miscellaneous" + (f", {k[A4]} supporting reference" if k[A4] else ""), 2)
   key = (lambda c: num(c["slug"])) if code.startswith(("dc-", "div-", "ipe")) else (lambda c: c["title"])
   table(["Course", "MMB competency and named skill", "Finding", "Why, and what revision would involve"],
     [[c["title"], (CN.get(res[c["slug"]]["comp"], "None") + (": " + res[c["slug"]]["skill"] if res[c["slug"]]["skill"] else "")), res[c["slug"]]["cat"], res[c["slug"]]["why"]] for c in sorted(cs, key=key)], [2.9, 2.4, 1.5, 2.8])
-H("4. Other resources", 1)
+H("4. Miscellaneous block, in alphabetical order", 1)
+P("These courses have no clear link to a core competency. They stay available and searchable. They are grouped here so you can scan them and move any that you see differently.")
+table(["Course", "Came from", "Topic", "Level"], [[c["title"], dict(SERIES)[c["series"]], res[c["slug"]]["topic"], c["tier"]] for c in sorted([c for c in C if res[c["slug"]]["cat"] == A3], key=lambda c: c["title"].lower())], [4.2, 2.2, 2.2, 1.0])
+H("5. Other resources", 1)
 table(["Kind of resource", "Items", "Finding", "Note"], [
  ["Job aids, checklists, tools and practice notes", 79, A1, "These are tied to real tasks. Tag each to the competency of the course it supports."],
  ["Director toolkit sections and templates", 29, A1, "Leading the Organization and Leading Others."],
@@ -84,10 +89,8 @@ table(["Kind of resource", "Items", "Finding", "Note"], [
  ["Disability Services Division policies", 274, A1, "Job knowledge in the class specification, for the human services program classes in that division only."],
  ["Directories of counties, providers and organizations", 202, A4, "Leading Outside the Organization: partnership."],
  ["Equity data pages", 42, A4, "Job knowledge: statistics. Getting Work Done: results."],
- ["Pages and pathways of the old applications", "about 1,200", A3, "They describe the old structure. The new structure is the MMB spine."]], [3.0, 1.6, 1.8, 3.2])
-H("5. What I would ask you to decide", 1)
-B("Whether the test for “substantially aligns” is right: the topic matches a skill MMB names or a class specification ability, and the course speaks about real DHS work.")
-B("Whether the 12 courses with no match (hybrid work and trauma-informed practice) stay as general staff resources outside the spine, are reframed under a competency, or are set aside.")
+ ["Pages and pathways of the old applications", "about 1,200", "Not carried over", "They describe the old structure. The new structure is the MMB spine."]], [3.0, 1.6, 1.8, 3.2])
+H("6. What is still open", 1)
 B("Whether to use MMB's level names (in progress, proficient, expert) in place of Foundational, Intermediate and Advanced.")
 B("Whether DHS Human Resources can provide the count of employees by job class, so the class specification side can be finished.")
 doc.save(out); print("ok", cat)

@@ -86,7 +86,7 @@ M = {
  "Community engagement and designing with people": ("LX","engagement; inclusion","d"),
  "Partnership with counties, providers and other agencies": ("LX","partnership; coalitions","d"),
 }
-A1, A2, A3, A4 = "Aligns substantially", "Needs revision to align", "Does not align directly", "Aligns as supporting reference"
+A1, A2, A3, A4 = "Aligns substantially", "Needs revision to align", "Miscellaneous", "Aligns as supporting reference"
 def load():
   rows, topic_of, _, _ = build()
   assert all(n in M for _, n, _, _ in rows), [n for _, n, _, _ in rows if n not in M]
@@ -101,13 +101,13 @@ def load():
     t = topic_of[c["slug"]]; comp, skill, s = M[t]; a = agg.get(c["slug"], [1, 0, 0])
     spec = 1000 * a[1] / max(a[0], 1); dsd = 1000 * a[2] / max(a[0], 1) >= 1.5 or "DSD" in c["title"]
     ref = c["series"] == "ci-culture" or (c["series"] == "cq" and not re.match(r"cq-(cluster|leading)", c["slug"]))
-    if s == "n": cat, why = A3, "The topic is not named in MMB's leader model, its DEAI topics, or the class specifications read so far."
+    if s == "n": cat, why = A3, "No clear link to a core competency. Placed in the Miscellaneous block, in alphabetical order, per your instruction."
     elif ref: cat, why = A4, "Background on a community. Supports the competency without teaching it."
     elif s == "w": cat, why = A2, f"The link to “{skill}” is indirect. The course would need to be reframed around that skill."
     elif spec < 1 and dsd: cat, why = A2, "Right topic. Written for the Disability Services Division and without named job context, so it needs both a department-wide frame and specifics."
-    elif spec < 1: cat, why = A2, "Right topic. Names almost no DHS program, rule, office or job task, so it does not yet connect to the work a job class does."
+    elif spec < 1: cat, why = A2, "Relevant topic. Names almost no DHS program, rule, office or job task, so it needs revision to be relevant to the work."
     elif dsd: cat, why = A2, "Right topic with real specifics. Written for the Disability Services Division, so it needs a department-wide version."
-    else: cat, why = A1, "Topic matches the named skill and the course carries DHS job context. Needs tagging and the competency named in its introduction."
+    else: cat, why = A1, "Relevant to this competency in spirit and already speaks about real DHS work. Needs tagging only."
     res[c["slug"]] = dict(topic=t, comp=comp, skill=skill, cat=cat, why=why, spec=spec)
   return rows, res
 if __name__ == "__main__":
