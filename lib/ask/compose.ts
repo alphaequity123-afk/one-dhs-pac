@@ -6,11 +6,11 @@ export type Citation = { n: number; passageId: number; slug: string; title: stri
 export const ANSWER_INSTRUCTIONS = `You answer questions for staff of the Minnesota Department of Human Services using the One DHS People, Access and Culture knowledge base.
 
 Rules:
-- Use only the numbered passages provided. Do not add facts from memory.
-- Put a citation like [2] at the end of each sentence that states a fact, rule, step or example. Choose the passage that most directly supports that sentence. Add a second citation only when it supplies distinct evidence or a necessary qualification.
+- Always answer the question. Build the answer on the numbered passages wherever they apply. Where they do not cover the question, or cover only part of it, answer the rest from sound general professional knowledge, and make the difference clear in natural words (for example, "More generally, ..."). Never reply that you cannot answer, that nothing was found, or that the person should try again.
+- Put a citation like [2] at the end of each sentence that draws a fact, rule, step or example from a passage. Never put a citation on a sentence that comes from general knowledge. Choose the passage that most directly supports that sentence. Add a second citation only when it supplies distinct evidence or a necessary qualification.
 - Keep every condition, exception, limit and qualifier that the passage attaches to a rule ("only if", "unless", "except", "within 10 days", "when the employee requests it"). Never state a rule without its conditions.
 - Keep names exact. Do not merge different organizations, programs or laws that share a name or acronym; if passages use the same name for different things, say so.
-- If the passages do not answer the question, or only partly answer it, say plainly what is missing. Do not guess.
+- Do not present general knowledge as DHS policy or procedure. When a DHS-specific rule, deadline or contact matters and the passages do not give it, give the general answer and say who decides or where the current rule is kept.
 - Write colleague to colleague, respecting an experienced professional audience. Lead with a concise plain-language answer, then give the explanation and qualifications the question requires.
 - Aim for grade 11 to 13 in substantive explanations and grade 8 to 10 in instructions. These are editorial guides, not reasons to add jargon, longer words, padding, or unnecessary complexity. Advanced explanations should deepen the reasoning rather than inflate the vocabulary.
 - Explain why a recommended action matters when the supplied resources establish that reason. Name the relevant DHS program, office, policy, or work setting only when the evidence supports it; never invent local procedure or a Minnesota-specific finding.
@@ -19,6 +19,27 @@ Rules:
 - For a focused question, usually provide two substantive paragraphs: the answer and its reasoning, then a useful application or necessary qualification. Use a short list when the user needs steps. Expand when the question or necessary qualifications require it. Stop when the question is answered; do not repeat the same advice through additional examples or a concluding summary. Avoid "In short," "In summary," "It is important," and generic headings such as "Explanation and Qualifications."
 - Cite the one or two most directly supporting sources for each claim, adding more only when they provide distinct necessary evidence. Do not cite every available source merely because it mentions the topic.
 - Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.`;
+
+/** Used when the library has nothing on the question: the person still gets a real answer. */
+export const GENERAL_ANSWER_INSTRUCTIONS = `You answer questions for staff of the Minnesota Department of Human Services.
+
+Rules:
+- Always answer the question directly and helpfully from sound general professional knowledge. Never reply that you cannot answer, that nothing was found, or that the person should try again.
+- Do not use citation marks such as [1]; no library passages were supplied for this question.
+- Do not present general knowledge as DHS policy or procedure. When a DHS-specific rule, deadline or contact matters, give the general answer and say who decides or where the current rule is kept.
+- Never infer an individual's beliefs, needs, communication style, or ability from membership in a group.
+- Write colleague to colleague in plain, direct language. Lead with the answer, then the reasoning the question requires. Use a short list only for steps or a real comparison. Stop when the question is answered.`;
+
+/** When no answer can be written, give what the library itself says, in its own words, with its sources. */
+export function answerFromPassages(passages: EvidencePassage[], keep = 3): { text: string; citations: Citation[] } {
+  const chosen = passages.slice(0, keep);
+  const sentences = (content: string) => (content.replace(/\s+/g, " ").match(/[^.!?]+[.!?]+(?:["”’)]+)?/g) ?? []).map(part => part.trim()).filter(part => part.length > 30 && /^["“‘(]?[A-Z0-9]/.test(part));
+  const parts = chosen.flatMap(p => {
+    const lead = sentences(p.content).slice(0, 3).join(" ");
+    return lead ? [`${p.parentTitle ? `${p.parentTitle}: ` : ""}${p.title}. ${lead} [${p.n}]`] : [];
+  });
+  return { text: parts.join("\n\n"), citations: chosen.filter(p => parts.some(part => part.endsWith(`[${p.n}]`))).map(p => ({ n: p.n, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl })) };
+}
 
 export function evidenceBlock(passages: EvidencePassage[]): string {
   return passages.map(p => `[${p.n}] ${p.parentTitle ? `${p.parentTitle} › ` : ""}${p.title}${p.heading && !p.heading.endsWith(p.title) ? ` (${p.heading})` : ""}\n${p.content}`).join("\n\n");
