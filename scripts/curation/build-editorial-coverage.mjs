@@ -9,6 +9,8 @@ const partial=JSON.parse(readFileSync(new URL('data/editorial/source-field-revis
 const partialById=new Map(partial.map(r=>[r.legacyId,r]));
 const selected=JSON.parse(gunzipSync(readFileSync(new URL('data/kb/source/course-parent-reading.json.gz',root))).toString('utf8'));
 const structured=new Set(selected.entries.map(e=>e.legacyId));
+const lessons=JSON.parse(gunzipSync(readFileSync(new URL('data/kb/source/course-lesson-reading.json.gz',root))).toString('utf8'));
+for(const entry of lessons.entries)structured.add(entry.legacyId);
 const protectedKinds=new Set(['transcript','public_media_transcript']);
 const entries=rows.map(r=>({slug:r.slug,legacyId:r.legacy_id,route:`/r/${r.slug}`,kind:r.kind,title:r.title,
   status:accepted.has(r.slug)?'reviewed_revision_ready':'editorial_review_pending',

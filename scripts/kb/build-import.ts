@@ -47,8 +47,8 @@ async function readExport(): Promise<ExportDoc[]> {
 }
 
 /** The legacy export includes presentation metadata; this reading view selects the original instructional fields. */
-function applyParentReading(docs: ExportDoc[]): ExportDoc[] {
-  const path = `${root}data/kb/source/course-parent-reading.json.gz`;
+function applyStructuredReading(docs: ExportDoc[], file: string): ExportDoc[] {
+  const path = `${root}data/kb/source/${file}`;
   if (!existsSync(path)) return docs;
   const snapshot = JSON.parse(gunzipSync(readFileSync(path)).toString("utf8")) as { entries: Array<{ legacyId: string; href: string; sourceSha256: string; body: string }> };
   const byId = new Map(snapshot.entries.map(entry => [entry.legacyId, entry]));
@@ -211,7 +211,8 @@ export function addedCourseResources(course: AddedCourse): ImportResource[] {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const sourceRevisionsPath = `${root}data/editorial/source-field-revisions.json`;
   const sourceRevisions: SourceRevision[] = existsSync(sourceRevisionsPath) ? JSON.parse(readFileSync(sourceRevisionsPath, "utf8")).entries : [];
-  const docs = applyParentReading(applySourceRevisions(await readExport(), sourceRevisions));
+  const parents = applyStructuredReading(applySourceRevisions(await readExport(), sourceRevisions), "course-parent-reading.json.gz");
+  const docs = applyStructuredReading(parents, "course-lesson-reading.json.gz");
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
   const built = buildImport(docs, classified, decisions);
