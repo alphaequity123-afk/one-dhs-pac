@@ -14,13 +14,14 @@ for(const entry of lessons.entries)structured.add(entry.legacyId);
 const protectedKinds=new Set(['transcript','public_media_transcript']);
 const entries=rows.map(r=>({slug:r.slug,legacyId:r.legacy_id,route:`/r/${r.slug}`,kind:r.kind,title:r.title,
   status:accepted.has(r.slug)?'reviewed_revision_ready':'editorial_review_pending',
-  acceptedSourceFieldEdits:partialById.get(r.legacy_id)?.changes.length??0,
+  acceptedTextReplacements:partialById.get(r.legacy_id)?.changes.length??0,
+  acceptedCanonicalFieldCount:new Set((partialById.get(r.legacy_id)?.changes??[]).map(c=>JSON.stringify([c.sourceFile,c.sourcePath]))).size,
   partialFieldReview:partialById.has(r.legacy_id),
   recordedTextProtected:protectedKinds.has(r.kind)||r.slug.startsWith('assertive-communication'),
   structurePrepared:structured.has(r.legacy_id),
   sourceSha256:accepted.get(r.slug)?.beforeSha256??null,
   preparedBodySha256:createHash('sha256').update(r.body).digest('hex'),publishedVerified:false}));
-const report={schemaVersion:1,generatedAt:new Date().toISOString(),inventory:entries.length,reviewed:reviewed.length,partiallyRevisedResources:partial.length,publishedVerified:0,remaining:entries.length-reviewed.length,
+const report={schemaVersion:1,generatedAt:new Date().toISOString(),inventory:entries.length,reviewed:reviewed.length,partiallyRevisedResources:partial.length,acceptedCanonicalSourceFields:new Set(partial.flatMap(r=>r.changes.map(c=>JSON.stringify([c.sourceFile,c.sourcePath])))).size,publishedVerified:0,remaining:entries.length-reviewed.length,
   note:'Preparation and editorial acceptance are distinct from live publication. Source quotations and recorded transcripts require fidelity checks rather than silent rewriting.',entries};
 writeFileSync(new URL('data/editorial/coverage.json.gz',root),gzipSync(Buffer.from(JSON.stringify(report)),{level:9}));
 console.log(JSON.stringify({inventory:report.inventory,reviewed:report.reviewed,remaining:report.remaining,structuredParents:selected.entries.length}));
