@@ -1,0 +1,342 @@
+{
+  "scope": "Accepted source-field changes mapped to retained reading records; not whole-resource completion. Three descriptions of app behavior explicitly refer to the original One DSD tool.",
+  "entries": [
+    {
+      "manifest": "community-static-pathway-batch.json",
+      "recordId": "lib--content--leadership-styles-pathway.ts--LIFECYCLE-0",
+      "fieldId": 0,
+      "sourceFile": "lib/content/leadership-styles-pathway.ts",
+      "matches": [
+        "asset-bd0501d7cfe22e794ea43b99046d9d45"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-static-pathway-batch.json",
+      "recordId": "lib--content--leadership-styles-pathway.ts--LIFECYCLE-1",
+      "fieldId": 4,
+      "sourceFile": "lib/content/leadership-styles-pathway.ts",
+      "matches": [
+        "asset-bd0501d7cfe22e794ea43b99046d9d45"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-static-pathway-batch.json",
+      "recordId": "lib--content--leadership-styles-pathway.ts--CAPSTONE-4",
+      "fieldId": 0,
+      "sourceFile": "lib/content/leadership-styles-pathway.ts",
+      "matches": [
+        "asset-e991ead0d4a68424383535017db1a930"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--amharic--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/amharic.json",
+      "matches": [
+        "research-amharic-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--burmese--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/burmese.json",
+      "matches": [
+        "research-burmese-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--deaf-deafblind-hard-of-hearing--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/deaf-deafblind-hard-of-hearing.json",
+      "matches": [
+        "research-deaf-deafblind-hard-of-hearing-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--french--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/french.json",
+      "matches": [
+        "research-french-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--hmong--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/hmong.json",
+      "matches": [
+        "research-hmong-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--khmer--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/khmer.json",
+      "matches": [
+        "research-khmer-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--korean--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/korean.json",
+      "matches": [
+        "research-korean-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-intro-batch.json",
+      "recordId": "lib--content--community-research--lebanese--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/lebanese.json",
+      "matches": [
+        "research-lebanese-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-2",
+      "fieldId": 0,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [
+        "asset-f5e575444c08a02680c6e6aa5122e454"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-2",
+      "fieldId": 1,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [
+        "asset-f5e575444c08a02680c6e6aa5122e454"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-3",
+      "fieldId": 0,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [
+        "asset-f5e575444c08a02680c6e6aa5122e454"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_SECTIONS-7",
+      "fieldId": 17,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_SECTIONS-9",
+      "fieldId": 10,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [
+        "asset-216cf364de4d602f86d2b40dcbdcad52"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_SECTIONS-9",
+      "fieldId": 40,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [
+        "asset-216cf364de4d602f86d2b40dcbdcad52"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TEMPLATES-0",
+      "fieldId": 1,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [
+        "asset-38df85a66d0973f795d3277a1af5b9a3"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-director-toolkit-batch.json",
+      "recordId": "lib--content--director-toolkit.ts--DIRECTOR_TEMPLATES-9",
+      "fieldId": 6,
+      "sourceFile": "lib/content/director-toolkit.ts",
+      "matches": [
+        "asset-9c35d4d6a3afb6c18cd020ffd3d6b77e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-program-policy-logic-batch.json",
+      "recordId": "lib--program--dsd-logic-model.ts--logicStages-1",
+      "fieldId": 7,
+      "sourceFile": "lib/program/dsd-logic-model.ts",
+      "matches": [
+        "asset-340bc4eb9a4e11abc84208dcdabc4b4e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-program-policy-logic-batch.json",
+      "recordId": "lib--program--dsd-logic-model.ts--logicStages-3",
+      "fieldId": 2,
+      "sourceFile": "lib/program/dsd-logic-model.ts",
+      "matches": [
+        "asset-4d3bd899386e806ea14c908af245f982"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-program-policy-logic-batch.json",
+      "recordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-4",
+      "fieldId": 0,
+      "sourceFile": "lib/equity-analysis/policy.ts",
+      "matches": [
+        "asset-bb6904d1f43c2463d142a341c97cd6d4"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-program-policy-logic-batch.json",
+      "recordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+      "fieldId": 0,
+      "sourceFile": "lib/equity-analysis/policy.ts",
+      "matches": [
+        "asset-bb6904d1f43c2463d142a341c97cd6d4"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-program-policy-logic-batch.json",
+      "recordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+      "fieldId": 1,
+      "sourceFile": "lib/equity-analysis/policy.ts",
+      "matches": [
+        "asset-bb6904d1f43c2463d142a341c97cd6d4"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-program-policy-logic-batch.json",
+      "recordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+      "fieldId": 2,
+      "sourceFile": "lib/equity-analysis/policy.ts",
+      "matches": [
+        "asset-bb6904d1f43c2463d142a341c97cd6d4"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-program-policy-logic-batch.json",
+      "recordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-6",
+      "fieldId": 2,
+      "sourceFile": "lib/equity-analysis/policy.ts",
+      "matches": [
+        "asset-bb6904d1f43c2463d142a341c97cd6d4"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-adsa-batch.json",
+      "recordId": "lib--program--adsa-implementation.ts--adsaImplementation-3",
+      "fieldId": 0,
+      "sourceFile": "lib/program/adsa-implementation.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-adsa-batch.json",
+      "recordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+      "fieldId": 21,
+      "sourceFile": "lib/program/adsa-implementation.ts",
+      "matches": [
+        "asset-2eb5e1cd0721bfc8ba3e7d6e44790aa7"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-adsa-batch.json",
+      "recordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+      "fieldId": 49,
+      "sourceFile": "lib/program/adsa-implementation.ts",
+      "matches": [
+        "asset-f2af74a7a4b05c6e62af93013ea5ffe9"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-adsa-batch.json",
+      "recordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+      "fieldId": 56,
+      "sourceFile": "lib/program/adsa-implementation.ts",
+      "matches": [
+        "asset-c40ac2584777837e17f9e3ac2f753b8e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-adsa-batch.json",
+      "recordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+      "fieldId": 130,
+      "sourceFile": "lib/program/adsa-implementation.ts",
+      "matches": [
+        "asset-26120e07ab4bd819e6fb9793527dd446"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    }
+  ]
+}

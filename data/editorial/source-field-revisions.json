@@ -3,7 +3,7 @@
   "review": {
     "status": "accepted",
     "method": "Root-reviewed canonical source edits, mapped by exact text and guarded by original export hash.",
-    "scope": "Sixteen accepted canonical source fields across four batches; no whole-resource editorial acceptance. Eight additional biographical field edits intentionally not imported."
+    "scope": "Accepted canonical authored fields only. Exact source and per-field guards; no whole-resource acceptance inferred. Unmapped/rebuilt UI fields recorded separately."
   },
   "entries": [
     {
@@ -335,6 +335,556 @@
           ],
           "sourceRecordId": "lib--content--cultural-leadership-learning.ts--culturalLeadershipApproaches-6",
           "reason": "Make the resource-planning instruction grammatically explicit without changing conditional compensation or participation limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-bd0501d7cfe22e794ea43b99046d9d45",
+      "href": "/learn/leadership-styles/conflict-lifecycle#lifecycle-table",
+      "sourceSha256": "1f7c7767e710c901ea73ae98178afeb16affa2c31043ff198b391fc4b0200a44",
+      "changes": [
+        {
+          "field": "text",
+          "before": "A strong response to the common scenario combines approaches in sequence. Methods change from stage to stage, but dignity, access, fair process and accountability do not. That is what sophisticated flexibility looks like.",
+          "after": "A strong response to the common scenario combines approaches in sequence. Methods change from stage to stage, but dignity, access, fair process and accountability do not.",
+          "sourceFile": "lib/content/leadership-styles-pathway.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-pathway.ts--LIFECYCLE-0",
+            "0"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-pathway.ts--LIFECYCLE-0",
+          "sourceManifest": "community-static-pathway-batch.json",
+          "reason": "Remove self-congratulatory description; the preceding sentences already explain the flexibility."
+        },
+        {
+          "field": "summary",
+          "before": "A strong response to the common scenario combines approaches in sequence. Methods change from stage to stage, but dignity, access, fair process and accountability do not. That is what sophisticated flexibility looks like.",
+          "after": "A strong response to the common scenario combines approaches in sequence. Methods change from stage to stage, but dignity, access, fair process and accountability do not.",
+          "sourceFile": "lib/content/leadership-styles-pathway.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-pathway.ts--LIFECYCLE-0",
+            "0"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-pathway.ts--LIFECYCLE-0",
+          "sourceManifest": "community-static-pathway-batch.json",
+          "reason": "Remove self-congratulatory description; the preceding sentences already explain the flexibility."
+        },
+        {
+          "field": "text",
+          "before": "Privately, the same day: “Thank you for raising this. There will be no adverse treatment for it. Here is the process that applies, and here is what I will do next.”",
+          "after": "Privately, the same day: “Thank you for raising this. I will follow the applicable process and explain the next steps, including how I will respond if you experience adverse treatment for raising the concern.”",
+          "sourceFile": "lib/content/leadership-styles-pathway.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-pathway.ts--LIFECYCLE-1",
+            "4"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-pathway.ts--LIFECYCLE-1",
+          "sourceManifest": "community-static-pathway-batch.json",
+          "reason": "Replace an absolute guarantee of others’ future behavior with an accountable commitment to process and response. This is original fictional sample dialogue, not an official quotation or media transcript."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-e991ead0d4a68424383535017db1a930",
+      "href": "/learn/leadership-styles/capstone#capstone",
+      "sourceSha256": "452a28c6439713c82281ff8763a6583c0e164c2f99cd9ba385c8992eda21d0c2",
+      "changes": [
+        {
+          "field": "text",
+          "before": "That is the central learning outcome for this pathway: choosing a combination of behaviors that addresses the conflict, preserves appropriate procedures, examines inequitable conditions and leads to observable change.",
+          "after": "That is the central learning outcome for this pathway: choosing a combination of behaviors that addresses the conflict, preserves appropriate procedures, examines inequitable conditions and identifies actions whose effects can be reviewed.",
+          "sourceFile": "lib/content/leadership-styles-pathway.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-pathway.ts--CAPSTONE-4",
+            "0"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-pathway.ts--CAPSTONE-4",
+          "sourceManifest": "community-static-pathway-batch.json",
+          "reason": "State what learners can demonstrate without guaranteeing workplace change from choosing a response."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-amharic-disability-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "0984a5aa0ba03669423dba9bfbba0fb21d3a74b46b01b89a2d770613e0ecd947",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions and describes no person or family. We found no study of how Amharic speakers in Minnesota understand disability. What follows comes from one U.S. survey about autism, studies in Ethiopia that may not apply to families here, and one piece of journalism. People who speak Amharic include Ethiopian Orthodox, Protestant, Muslim and Catholic people from different regions, generations and schooling, and the sources say little about how views differ across those lines.",
+          "after": "This is background for preparing questions and describes no person or family. We found no study of how Amharic speakers in Minnesota understand disability. What follows comes from one U.S. survey about autism, studies in Ethiopia that may not apply to families here, and one piece of journalism. People who speak Amharic include Ethiopian Orthodox, Protestant, Muslim and Catholic people from different regions, generations and educational backgrounds. The sources say little about how views differ across those lines.",
+          "sourceFile": "lib/content/community-research/amharic.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--amharic--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Separate individual variation from the limits of the cited evidence, with clearer wording for educational background."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-burmese-disability-0",
+      "href": "/minnesota-communities/burmese",
+      "sourceSha256": "9f8d4a32b8919b4d6f89b18ddd8fe3d77909df46f8a2c2eb49f241adf51071b6",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Here, people from Burma means many ethnic groups, languages and faiths, including Bamar, Chin, Kachin, Karenni, Mon and Rohingya people, who differ by generation, region, education and years spent in camps or in countries such as Malaysia or India. We did not find a Minnesota study of how people from Burma understand disability, and we found nothing specific to Chin, Kachin, Karenni, Mon or Rohingya people. What follows draws on one qualitative study in Yangon, an Iowa refugee organization's training deck on mental health, an Australian account of one family, a U.K. charity's blog and the words of disability advocates in Myanmar. The Karen page has its own section.",
+          "after": "This is background for preparing questions. It does not describe any person or family. Here, people from Burma means many ethnic groups, languages and faiths, including Bamar, Chin, Kachin, Karenni, Mon and Rohingya people. Experiences differ by generation, region, education and years spent in camps or in countries such as Malaysia or India.\n\nWe did not find a Minnesota study of how people from Burma understand disability, and we found nothing specific to Chin, Kachin, Karenni, Mon or Rohingya people. What follows draws on one qualitative study in Yangon, an Iowa refugee organization's training deck on mental health, an Australian account of one family, a U.K. charity's blog and the words of disability advocates in Myanmar. The Karen page has its own section.",
+          "sourceFile": "lib/content/community-research/burmese.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--burmese--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Separate the definition and variation from the research limits without dropping any named group, setting or limitation."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-deaf-deafblind-hard-of-hearing-disability-0",
+      "href": "/minnesota-communities/deaf-deafblind-hard-of-hearing",
+      "sourceSha256": "aa91c60cd19c8aaaafa80370235f523a45af16c98c51cae3cc878203bdec399f",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Here the page means people who are Deaf, DeafBlind, hard of hearing, late-deafened or DeafDisabled, who differ in language, in when and how they became deaf, in race, faith and immigration history, and in whether they have other disabilities. ASL and Deaf engagement are language access and cultural relations at once, and nobody should be asked to choose. We did not find a Minnesota study of how these Minnesotans or their families understand disability, or anything on traditional healing among them. Faith life is documented: Bread of Life Deaf Lutheran in Minneapolis (founded 1956) worships in ASL; the Archdiocese of St. Paul and Minneapolis has a deaf ministry at Our Lady of Mount Carmel, where about 50 of 170 members were deaf or hard of hearing in 2019; and the Minnesota Deaf Muslim Community held a Deaf Iftar with Tarawih prayer in 2024. Research on Deaf immigrants here comes from Finland. Several points rest on publishers' descriptions and news features, not the books themselves.",
+          "after": "This is background for preparing questions. It does not describe any person or family. Here the page means people who are Deaf, DeafBlind, hard of hearing, late-deafened or DeafDisabled, who differ in language, in when and how they became deaf, in race, faith and immigration history, and in whether they have other disabilities. ASL and Deaf engagement are language access and cultural relations at once, and nobody should be asked to choose. We did not find a Minnesota study of how these Minnesotans or their families understand disability, or anything on traditional healing among them.\n\nFaith life is documented: Bread of Life Deaf Lutheran in Minneapolis (founded 1956) worships in ASL; the Archdiocese of St. Paul and Minneapolis has a deaf ministry at Our Lady of Mount Carmel, where about 50 of 170 members were deaf or hard of hearing in 2019; and the Minnesota Deaf Muslim Community held a Deaf Iftar with Tarawih prayer in 2024.\n\nThe research cited here on Deaf immigrants comes from Finland. Several points rest on publishers' descriptions and news features, not the books themselves.",
+          "sourceFile": "lib/content/community-research/deaf-deafblind-hard-of-hearing.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--deaf-deafblind-hard-of-hearing--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Separate documented faith examples from research limitations and clarify that here refers to the cited material, not the study location."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-french-disability-0",
+      "href": "/minnesota-communities/french",
+      "sourceSha256": "74339d0c68719172f5f294962ef16dac13e51667ff641050519f655aaaff3ab2",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Here, French-speaking covers very different people: Haitians, who may use Haitian Creole, French or both, and people from West and Central African countries such as Senegal, Cameroon, Côte d'Ivoire, Guinea, Mali, Togo, Benin and the Democratic Republic of Congo, who may use French alongside other languages. They differ in faith, region, education and migration history. We did not find a study of how French-speaking African or Haitian Minnesotans understand disability, and we did not find a Minnesota disability organization focused on them. Community groups that serve French-speaking Minnesotans include the Senegalese Association of Minnesota (since 2009; Wolof classes and immigration help), Diaspora Forces (Togolese and African community, Minneapolis), Vanse (supports Haitian immigrants), Minnesota Accueil (a volunteer network for French speakers, active in 2026), the French-American Heritage Foundation and the Little Canada Historical Society. What follows comes from small studies of Haitian parents in the U.S., research in Senegal, Cameroon and West Africa rather than among immigrants, and general writing on sub-Saharan Africa.",
+          "after": "This is background for preparing questions. It does not describe any person or family. Here, French-speaking covers very different people: Haitians, who may use Haitian Creole, French or both, and people from West and Central African countries such as Senegal, Cameroon, Côte d'Ivoire, Guinea, Mali, Togo, Benin and the Democratic Republic of Congo, who may use French alongside other languages. They differ in faith, region, education and migration history.\n\nWe did not find a study of how French-speaking African or Haitian Minnesotans understand disability, and we did not find a Minnesota disability organization focused on them. Community groups that serve French-speaking Minnesotans include the Senegalese Association of Minnesota (since 2009; Wolof classes and immigration help), Diaspora Forces (Togolese and African community, Minneapolis), Vanse (supports Haitian immigrants), Minnesota Accueil (a volunteer network for French speakers, active in 2026), the French-American Heritage Foundation and the Little Canada Historical Society.\n\nWhat follows comes from small studies of Haitian parents in the U.S., research in Senegal, Cameroon and West Africa rather than among immigrants, and general writing on sub-Saharan Africa.",
+          "sourceFile": "lib/content/community-research/french.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--french--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Separate the page definition, Minnesota search findings and directory examples, and the geographical limits of the evidence; preserve names, dates and examples."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-hmong-disability-0",
+      "href": "/minnesota-communities/hmong",
+      "sourceSha256": "3014c64729d6e6f8d6f09feaf9227e608b453b6ad91bbeffd2df31c5653641ed",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Hmong people in Minnesota differ widely in faith, generation, education and time in the U.S. The main Minnesota source here is one 2014 state report. It interviewed 15 Hmong parents of autistic children, it covers autism only, and the interviews are more than ten years old. We did not find a Minnesota study of how Hmong adults with other disabilities understand disability. The rest comes from what Hmong disabled advocates have said in public.",
+          "after": "This is background for preparing questions. It does not describe any person or family. Hmong people in Minnesota differ widely in faith, generation, education and time in the U.S. The main Minnesota source here is one 2014 state report. The report interviewed 15 Hmong parents of autistic children and covers autism only. The interviews are more than ten years old. We did not find a Minnesota study of how Hmong adults with other disabilities understand disability. The rest comes from what Hmong disabled advocates have said in public.",
+          "sourceFile": "lib/content/community-research/hmong.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--hmong--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Resolve the comma splice and distinguish sample/topic scope from the age of the evidence."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-khmer-disability-0",
+      "href": "/minnesota-communities/khmer",
+      "sourceSha256": "f17d298918d603201fb40b6ffe804eafaf61adc7ec44707135fc8443042004fa",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It describes no person or family. Very little research exists on how Cambodian Americans understand disability, and there is no disability study specific to Minnesota. Two Minnesota studies on related topics are noted below. What follows comes from one small U.S. interview study of parents, an advocacy agency's outreach article, older studies of Cambodian refugees and mental health (including one Minnesota thesis), and a report written about Cambodia, not about U.S. families. Views differ by generation, time in the U.S., faith and education. On this page, Cambodian and Khmer refer to people who identify that way, including people of other faiths and backgrounds.",
+          "after": "This is background for preparing questions. It describes no person or family. The sources cited here provide limited research on how Cambodian Americans understand disability and do not include a disability study specific to Minnesota. Two Minnesota studies on related topics are noted below. What follows comes from one small U.S. interview study of parents, an advocacy agency's outreach article, older studies of Cambodian refugees and mental health (including one Minnesota thesis), and a report written about Cambodia, not about U.S. families. Views differ by generation, time in the U.S., faith and education. On this page, Cambodian and Khmer refer to people who identify that way, including people of other faiths and backgrounds.",
+          "sourceFile": "lib/content/community-research/khmer.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--khmer--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Replace an unbounded claim that no study exists with a precise statement about the sources this section actually includes. Full section checked: Minnesota sources concern related health and community topics, as the original explains."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-korean-disability-0",
+      "href": "/minnesota-communities/korean",
+      "sourceSha256": "7df00d225b794c6a7e2f8b1df0428de8f316105be97f713e74aab6af76f4e561",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Korean Minnesotans include immigrant families and their U.S.-born children, and Korean adoptees, most of whom were raised by non-Korean families. Most of the research below is about immigrant families and may not apply to adoptees at all. We found no Minnesota study of Korean families and disability. Two Minnesota-relevant figures are not disability studies as such. A University of Minnesota study (Keyes et al., 2008) assessed 514 international adoptees, most born in South Korea per NPR's report, alongside domestic adoptees and nonadopted teens in Minnesota. It found most adopted teens psychologically healthy, with roughly double the odds of contact with a mental health professional and of a disruptive behavior disorder. Minnesota Compass (ACS 2020–2024) reports a Korean disability rate of 5.5 percent, and 5.0 percent under age 65. The studies are few, small, set mainly in Los Angeles or New York, and in some cases available only in summary.",
+          "after": "This is background for preparing questions. It does not describe any person or family. Korean Minnesotans include immigrant families and their U.S.-born children, and Korean adoptees, most of whom were raised by non-Korean families. Most of the research below is about immigrant families and may not apply to adoptees at all. We found no Minnesota study of Korean families and disability.\n\nTwo Minnesota-relevant figures are not disability studies as such. A University of Minnesota study (Keyes et al., 2008) assessed 514 international adoptees, most born in South Korea per NPR's report, alongside domestic adoptees and nonadopted teens in Minnesota. It found most adopted teens psychologically healthy, with roughly double the odds of contact with a mental health professional and of a disruptive behavior disorder.\n\nMinnesota Compass (ACS 2020–2024) reports a Korean disability rate of 5.5 percent, and 5.0 percent under age 65.\n\nThe studies are few, small, set mainly in Los Angeles or New York, and in some cases available only in summary.",
+          "sourceFile": "lib/content/community-research/korean.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--korean--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Keep adoption research, disability prevalence estimates and the remaining study limits in separate paragraphs so readers do not conflate their populations or findings."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-lebanese-disability-0",
+      "href": "/minnesota-communities/lebanese",
+      "sourceSha256": "302a12d110729cb3cf3571b90d909bd6e22b068402a5415fc01c6e8f3026971c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. We found no published research on disability among Lebanese Americans and no Minnesota study of Lebanese families. Minnesota Compass (ACS 2020 to 2024) reports that 13.0 percent of Lebanese Minnesotans have a disability (plus or minus 4.3) and 10.5 percent of those under 65 (plus or minus 4.6); the margins are wide, and Compass says at least 12 percent of Minnesotans statewide have a disability. What follows comes from reports about Lebanon itself, gathered under very different conditions from those in Minnesota, and it may fit any one family loosely or not at all. Lebanese Minnesotans include Maronite and Antiochian Orthodox families, which are well documented, as well as people of other faiths or none, recent arrivals and families several generations on. Minnesota sources do not document Muslim or Druze congregations. Broader Arab American studies are on the Arabic-speaking page.",
+          "after": "This is background for preparing questions. It does not describe any person or family. We found no published research on disability among Lebanese Americans and no Minnesota study of Lebanese families.\n\nMinnesota Compass (ACS 2020 to 2024) reports that 13.0 percent of Lebanese Minnesotans have a disability (plus or minus 4.3) and 10.5 percent of those under 65 (plus or minus 4.6); the margins are wide, and Compass says at least 12 percent of Minnesotans statewide have a disability.\n\nWhat follows comes from reports about Lebanon itself, gathered under very different conditions from those in Minnesota, and it may fit any one family loosely or not at all.\n\nLebanese Minnesotans include Maronite and Antiochian Orthodox families, which are well documented, as well as people of other faiths or none, recent arrivals and families several generations on. Minnesota sources do not document Muslim or Druze congregations. Broader Arab American studies are on the Arabic-speaking page.",
+          "sourceFile": "lib/content/community-research/lebanese.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "sourceRecordId": "lib--content--community-research--lebanese--disability",
+          "sourceManifest": "community-intro-batch.json",
+          "reason": "Separate prevalence estimates, overseas research limits and local community context while retaining margins, dates and all qualifications."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-f5e575444c08a02680c6e6aa5122e454",
+      "href": "/equity-review/director-toolkit",
+      "sourceSha256": "a67e120d632bbae9ca0f6fde4704866f3ef07a57a1389ff8c54497a34da4451f",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Equity Directors get the most done through a connected set of tools. These tools link policy analysis, community engagement, workforce practices, accessibility, language access, procurement and clear accountability. Training alone, or a software platform alone, will not do this work.",
+          "after": "These tools connect policy analysis, community engagement, workforce practices, accessibility, language access, procurement and accountability. Equity Directors use them with the staff responsible for those decisions. Training and software support the work; staff still need to act on findings and review the results.",
+          "sourceFile": "lib/content/director-toolkit.ts",
+          "sourcePath": [
+            "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-2",
+            "0"
+          ],
+          "sourceRecordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-2",
+          "sourceManifest": "community-director-toolkit-batch.json",
+          "reason": "Replace unsupported superiority claim with defined tasks and ownership."
+        },
+        {
+          "field": "text",
+          "before": "The strongest starting point is the DHS Equity Policy and the internal DHS Equity Analysis Toolkit. Add the State of Minnesota Equity Analysis Toolkit, and build practical templates around those resources. The DHS Equity Policy asks employees to look at policies, practices, procedures, rules, budgets and decisions through an equity lens. The goal is to reduce disparities and improve access to human services.",
+          "after": "Start with the DHS Equity Policy and the internal DHS Equity Analysis Toolkit. Add the State of Minnesota Equity Analysis Toolkit, and build practical templates around those resources. The DHS Equity Policy requires employees to examine policies, practices, procedures, rules, budgets and decisions through an equity lens. The goal is to reduce disparities and improve access to human services.",
+          "sourceFile": "lib/content/director-toolkit.ts",
+          "sourcePath": [
+            "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-2",
+            "1"
+          ],
+          "sourceRecordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-2",
+          "sourceManifest": "community-director-toolkit-batch.json",
+          "reason": "Remove promotional ranking; preserve mandatory policy responsibility verified against primary Equity Policy."
+        },
+        {
+          "field": "text",
+          "before": "The fill-in templates run only in your browser. Nothing you type is saved or sent anywhere. Keep sensitive employee concerns and protected client information out of these templates and out of general-purpose trackers.",
+          "after": "The original One DSD toolkit does not autosave or submit template entries. If you copy, download or print entries from that tool, store the resulting record according to agency requirements. Keep sensitive employee concerns and protected client information out of these templates and out of general-purpose trackers.",
+          "sourceFile": "lib/content/director-toolkit.ts",
+          "sourcePath": [
+            "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-3",
+            "0"
+          ],
+          "sourceRecordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_INTRO-3",
+          "sourceManifest": "community-director-toolkit-batch.json",
+          "reason": "Scope privacy to verified behavior; explicit export creates stored records. Imported reading-page adaptation: describe verified behavior of the original One DSD tool, not unsupported behavior of this new DHS reading page."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-216cf364de4d602f86d2b40dcbdcad52",
+      "href": "/equity-review/director-toolkit#data-evaluation",
+      "sourceSha256": "c65688e4c4ddab120bd4f7514cb68a5fd97f29e400e72dc38bd5e47c4d9d87a3",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Use to see who is and is not reaching services.",
+          "after": "Use it to describe who uses services. Assessing who is missing also requires evidence about the population that could use them.",
+          "sourceFile": "lib/content/director-toolkit.ts",
+          "sourcePath": [
+            "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_SECTIONS-9",
+            "10"
+          ],
+          "sourceRecordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_SECTIONS-9",
+          "sourceManifest": "community-director-toolkit-batch.json",
+          "reason": "Service-user demographics alone cannot establish exclusion; clarify denominator limit."
+        },
+        {
+          "field": "text",
+          "before": "Choose indicators that fit the service or process being improved. Read them with suitable denominators, community context, data-quality checks and privacy review. The statewide toolkit calls for evidence broken out by group and clear success measures. Connect each measure to the corrective action it should trigger.",
+          "after": "Choose indicators that fit the service or process being improved. Read them with suitable denominators, community context, data-quality checks and privacy review. The statewide toolkit calls for evidence broken out by group and clear success measures. Decide what each finding supports: a change, further investigation or continued monitoring.",
+          "sourceFile": "lib/content/director-toolkit.ts",
+          "sourcePath": [
+            "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_SECTIONS-9",
+            "40"
+          ],
+          "sourceRecordId": "lib--content--director-toolkit.ts--DIRECTOR_TOOLKIT_SECTIONS-9",
+          "sourceManifest": "community-director-toolkit-batch.json",
+          "reason": "Avoid implying each measure establishes cause or necessarily requires correction."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-38df85a66d0973f795d3277a1af5b9a3",
+      "href": "/equity-review/director-toolkit/templates#template-intake-triage",
+      "sourceSha256": "f467d401b7e28ea914d9ce998f0a946911f2f5f9fd6aa9a3db8e6e7b767e6393",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Fill this in when a proposal is first raised. Triage helps teams use the DHS and statewide toolkits in proportion; it does not replace real analysis with a checkbox.",
+          "after": "Fill this in when a proposal is first raised. Confirm the review required by DHS Equity Policy before deciding its scope. Triage helps organize the work; it does not waive a required analysis.",
+          "sourceFile": "lib/content/director-toolkit.ts",
+          "sourcePath": [
+            "lib--content--director-toolkit.ts--DIRECTOR_TEMPLATES-0",
+            "1"
+          ],
+          "sourceRecordId": "lib--content--director-toolkit.ts--DIRECTOR_TEMPLATES-0",
+          "sourceManifest": "community-director-toolkit-batch.json",
+          "reason": "Prevent local triage form implying authority to waive required policy analysis."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-9c35d4d6a3afb6c18cd020ffd3d6b77e",
+      "href": "/equity-review/director-toolkit/templates#template-workforce-review",
+      "sourceSha256": "009c4175222f90cc0c933fcb42d3889f2a061d3d2d77adcddb7f15c0a1719c6e",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Interview questions are the same for every candidate.",
+          "after": "Use consistent, job-related core questions and arrange needed accommodations.",
+          "sourceFile": "lib/content/director-toolkit.ts",
+          "sourcePath": [
+            "lib--content--director-toolkit.ts--DIRECTOR_TEMPLATES-9",
+            "6"
+          ],
+          "sourceRecordId": "lib--content--director-toolkit.ts--DIRECTOR_TEMPLATES-9",
+          "sourceManifest": "community-director-toolkit-batch.json",
+          "reason": "Fair consistent assessment does not require identical delivery denying accommodation; policy1433 applies."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-340bc4eb9a4e11abc84208dcdabc4b4e",
+      "href": "/program/practice",
+      "sourceSha256": "a34679e52abf5e1bfa074b19bbb9e61824ef45f81814d769a52333e3e52f2c35",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Connect learning with a decision, prepare a next step, and return to private drafts saved on this device.",
+          "after": "Connect learning with a decision and prepare a next step. In the original One DSD practice tool, working drafts are saved in the browser on the device where they were created.",
+          "sourceFile": "lib/program/dsd-logic-model.ts",
+          "sourcePath": [
+            "lib--program--dsd-logic-model.ts--logicStages-1",
+            "7"
+          ],
+          "sourceRecordId": "lib--program--dsd-logic-model.ts--logicStages-1",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "LocalStorage is not a guarantee of exclusive private access. Imported reading-page adaptation: describe verified behavior of the original One DSD tool, not unsupported behavior of this new DHS reading page."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-4d3bd899386e806ea14c908af245f982",
+      "href": "/program/progress",
+      "sourceSha256": "e9b3899b6b211f244a41ff2f7a81cc2ecbf58469ba16cc95efbd2389a8ece49d",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Keep a private note about a change, the evidence you observed, and what you would retain or revise.",
+          "after": "Record an observation about a change, the evidence you have and what you would retain or revise. In the original One DSD progress tool, notes are saved in the browser on the device where they were created.",
+          "sourceFile": "lib/program/dsd-logic-model.ts",
+          "sourcePath": [
+            "lib--program--dsd-logic-model.ts--logicStages-3",
+            "2"
+          ],
+          "sourceRecordId": "lib--program--dsd-logic-model.ts--logicStages-3",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "Describe verified localStorage behavior without absolute privacy implication. Imported reading-page adaptation: describe verified behavior of the original One DSD tool, not unsupported behavior of this new DHS reading page."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-bb6904d1f43c2463d142a341c97cd6d4",
+      "href": "/equity-policy",
+      "sourceSha256": "8f4dff260280a790eb62142776798f79872cedf5cdca56032d3cbc8c67af4145",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The policy commits the Minnesota Department of Human Services to operate as an antiracist, multicultural, and intercultural organization, to put an equity lens on its actions, and to use the Equity Analysis Toolkit before work that lasts or needs leadership approval is final.",
+          "after": "The policy commits DHS to operate as an antiracist, multicultural and intercultural organization and apply an equity lens throughout its work. Formal equity analysis is required for actions with prolonged or long-term impact that are scheduled for leadership approval. Use the current official Toolkit and User Guide to determine the required analysis or scan.",
+          "sourceFile": "lib/equity-analysis/policy.ts",
+          "sourcePath": [
+            "lib--equity-analysis--policy.ts--EQUITY_POLICY-4",
+            "0"
+          ],
+          "sourceRecordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-4",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "Preserve formal-analysis combined conditions and broader daily-work duty; primary policy procedures77-82."
+        },
+        {
+          "field": "summary",
+          "before": "The policy commits the Minnesota Department of Human Services to operate as an antiracist, multicultural, and intercultural organization, to put an equity lens on its actions, and to use the Equity Analysis Toolkit before work that lasts or needs leadership approval is final.",
+          "after": "The policy commits DHS to operate as an antiracist, multicultural and intercultural organization and apply an equity lens throughout its work. Formal equity analysis is required for actions with prolonged or long-term impact that are scheduled for leadership approval. Use the current official Toolkit and User Guide to determine the required analysis or scan.",
+          "sourceFile": "lib/equity-analysis/policy.ts",
+          "sourcePath": [
+            "lib--equity-analysis--policy.ts--EQUITY_POLICY-4",
+            "0"
+          ],
+          "sourceRecordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-4",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "Preserve formal-analysis combined conditions and broader daily-work duty; primary policy procedures77-82."
+        },
+        {
+          "field": "text",
+          "before": "Racial equity is defined as measurable change in the lives of people of color: an outcome in the work, not a values paragraph.",
+          "after": "The policy connects racial equity with eliminating racial disparities, improving outcomes for everyone and changing systems with measurable effects in the lives of people of color.",
+          "sourceFile": "lib/equity-analysis/policy.ts",
+          "sourcePath": [
+            "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+            "0"
+          ],
+          "sourceRecordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "Restore fuller policy definition rather than equating racial equity with any measurable change."
+        },
+        {
+          "field": "text",
+          "before": "Programs, notices, and channels are built for the languages, households, and communities that actually use them.",
+          "after": "Multicultural settings include people from different cultures. In service design, ask whether programs, notices and channels work for the people who use them.",
+          "sourceFile": "lib/equity-analysis/policy.ts",
+          "sourcePath": [
+            "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+            "1"
+          ],
+          "sourceRecordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "Separate policy definition from program-authored application; do not imply current services already meet aspiration."
+        },
+        {
+          "field": "text",
+          "before": "Staff can see who a process was built for, in language, disability, culture, nationhood, and place, and change the work when it does not reach them.",
+          "after": "Intercultural practice involves engaging across cultures, understanding differences and commonalities, and adapting. Ask whose perspective shaped a process and what people need to use it.",
+          "sourceFile": "lib/equity-analysis/policy.ts",
+          "sourcePath": [
+            "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+            "2"
+          ],
+          "sourceRecordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-5",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "Match policy distinction: engagement and adaptation, not merely identifying exclusion."
+        },
+        {
+          "field": "text",
+          "before": "Name who benefits and who is burdened, look at the data, hear the people who live with the result, and date an accountable role.",
+          "after": "Identify who benefits and who bears burdens. Examine evidence with affected people, then name the responsible role and agree when to review the decision.",
+          "sourceFile": "lib/equity-analysis/policy.ts",
+          "sourcePath": [
+            "lib--equity-analysis--policy.ts--EQUITY_POLICY-6",
+            "2"
+          ],
+          "sourceRecordId": "lib--equity-analysis--policy.ts--EQUITY_POLICY-6",
+          "sourceManifest": "community-program-policy-logic-batch.json",
+          "reason": "Replace awkward date-an-accountable-role with clear responsibility and agreed review."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-2eb5e1cd0721bfc8ba3e7d6e44790aa7",
+      "href": "/program/implementation#ADSA-1.4",
+      "sourceSha256": "9a44995db5000873e9927d0b04ce4b90e313c379285d419d866d1b68a9e90a7c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "How did the analysis alter an option or recommendation, and what unresolved question needs the decision owner?",
+          "after": "What did the analysis establish? Did it change an option or recommendation, and what still needs the decision owner's attention?",
+          "sourceFile": "lib/program/adsa-implementation.ts",
+          "sourcePath": [
+            "lib--program--adsa-implementation.ts--adsaImplementation-4",
+            "21"
+          ],
+          "sourceRecordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+          "sourceManifest": "community-adsa-batch.json",
+          "reason": "Do not presuppose analysis must change an option."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-f2af74a7a4b05c6e62af93013ea5ffe9",
+      "href": "/program/implementation#ADSA-2.4",
+      "sourceSha256": "6f6013cc87a376a88c87e8216d9e57545128bc9932c7ec11a44f1e7415b99582",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Can the decision owner trace a community contribution to a changed option or recommendation?",
+          "after": "Can the decision owner explain how community input informed the decision, including any option retained and why?",
+          "sourceFile": "lib/program/adsa-implementation.ts",
+          "sourcePath": [
+            "lib--program--adsa-implementation.ts--adsaImplementation-4",
+            "49"
+          ],
+          "sourceRecordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+          "sourceManifest": "community-adsa-batch.json",
+          "reason": "Trace influence without equating only visible change with participation."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-c40ac2584777837e17f9e3ac2f753b8e",
+      "href": "/program/implementation#ADSA-2.5",
+      "sourceSha256": "a8ce7ad76578f00719d50e325092583239e1e0d35508e1ae0a2df6ec0f96a4c5",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Which guide questions changed the engagement preparation or decision analysis, and what source remains unavailable?",
+          "after": "Which guide questions helped clarify or revise the engagement preparation or decision analysis, and what source remains unavailable?",
+          "sourceFile": "lib/program/adsa-implementation.ts",
+          "sourcePath": [
+            "lib--program--adsa-implementation.ts--adsaImplementation-4",
+            "56"
+          ],
+          "sourceRecordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+          "sourceManifest": "community-adsa-batch.json",
+          "reason": "Meaningful clarification need not produce a revision."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-26120e07ab4bd819e6fb9793527dd446",
+      "href": "/program/implementation#ADSA-5.1",
+      "sourceSha256": "cc3f7e4940c18814c29e334403f1a8a149d0ddcfd85ce7a6ba83c1cd4b641b04",
+      "changes": [
+        {
+          "field": "text",
+          "before": "How did toolkit evidence and affected perspectives change the proposed criteria or monitoring approach?",
+          "after": "How did toolkit evidence and affected perspectives inform the proposed criteria or monitoring approach, and what was retained or revised?",
+          "sourceFile": "lib/program/adsa-implementation.ts",
+          "sourcePath": [
+            "lib--program--adsa-implementation.ts--adsaImplementation-4",
+            "130"
+          ],
+          "sourceRecordId": "lib--program--adsa-implementation.ts--adsaImplementation-4",
+          "sourceManifest": "community-adsa-batch.json",
+          "reason": "Preserve evidence-led choice rather than requiring change regardless of findings."
         }
       ]
     }

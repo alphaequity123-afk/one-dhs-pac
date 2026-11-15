@@ -24,6 +24,8 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   if (!resource) notFound();
   const [children, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
   const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
+  // The summary is already visible above the reading area; omit only an exact opening duplicate.
+  if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
   const pills = <div>
     <span className="pill">{kindLabel(resource.kind)}</span>
     {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
