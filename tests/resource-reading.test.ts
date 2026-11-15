@@ -35,6 +35,12 @@ describe("resource reading structure", () => {
     fixture.resource.body = fixture.resource.summary;
     expect((await render()).split(fixture.resource.summary)).toHaveLength(2);
   });
+  it("shows an exact opening summary once while retaining later teaching paragraphs", async () => {
+    fixture.resource.body = `${fixture.resource.summary}\n\nExplain the next step.\n\n${fixture.resource.summary}`;
+    const html = await render();
+    expect(html.split(fixture.resource.summary)).toHaveLength(3);
+    expect(html).toContain("Explain the next step.");
+  });
   it("treats source markup as text rather than executable page content", async () => {
     fixture.resource.body = '<script>alert("example")</script>';
     const html = await render();
