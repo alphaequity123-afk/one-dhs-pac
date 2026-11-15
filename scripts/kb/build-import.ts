@@ -17,6 +17,7 @@ import { createInterface } from "node:readline";
 import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/text.ts";
 import { gunzipSync } from "node:zlib";
 import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
+import { readableImportBody } from "../../lib/kb/import-text.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -66,7 +67,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
   const make = (doc: ExportDoc, c: Classified, fields: Partial<ImportResource> & { slug: string; kind: string }): ImportResource => {
     const source = (doc.publicResearchSources ?? []).find(s => s.url);
     return {
-      legacy_id: doc.id, legacy_href: doc.href, title: doc.title, summary: stripInternalIds(normalizeWhitespace(doc.summary ?? "")).slice(0, 1200), body: stripInternalIds(normalizeWhitespace(doc.text ?? ""), [doc.id]),
+      legacy_id: doc.id, legacy_href: doc.href, title: doc.title, summary: stripInternalIds(normalizeWhitespace(doc.summary ?? "")).slice(0, 1200), body: readableImportBody(doc.text ?? "", [doc.id]),
       collection_id: collectionId(c.collection), collection_title: c.collection, parent_slug: null, position: 0, tier: c.tier, outcome_area_id: c.outcome,
       audience: c.audience && c.audience !== "—" && c.audience !== "Reference" ? [c.audience] : [], source_url: source?.url ?? null, source_name: source?.name ?? source?.title ?? null,
       status: "published", links: [], ...fields,
