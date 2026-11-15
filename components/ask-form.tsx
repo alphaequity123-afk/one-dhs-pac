@@ -20,14 +20,38 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
     if (!q || busy) return;
     if (compact) { router.push(`/ask?q=${encodeURIComponent(q)}`); return; }
     setBusy(true); setError("");
+    const earlier = turns;
+    // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing") => setTurns([...earlier, { question: q, answer, citations, outcome }]);
     try {
-      const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question: q, history: turns.slice(-3).map(t => ({ question: t.question, answer: t.answer })) }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Ask could not answer just now.");
-      setTurns([...turns, { question: q, answer: data.answer, citations: data.citations, outcome: data.outcome }]);
+      const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
+        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })) }) });
+      if (!response.ok || !response.body) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Ask could not answer just now.");
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let pending = "", written = "", finished = false;
+      const handle = (line: string) => {
+        if (!line.trim()) return;
+        const event = JSON.parse(line);
+        if (event.type === "text") { written += event.delta; show(written); }
+        else if (event.type === "restart") { written = ""; }
+        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome); }
+        else if (event.type === "error") throw new Error(event.error || "Ask could not answer just now.");
+      };
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        pending += decoder.decode(value, { stream: true });
+        let at: number;
+        while ((at = pending.indexOf("\n")) >= 0) { handle(pending.slice(0, at)); pending = pending.slice(at + 1); }
+      }
+      if (pending.trim()) handle(pending);
+      if (!finished) throw new Error("Ask could not answer just now.");
       setQuestion("");
-    } catch (e) { setError(e instanceof Error ? e.message : "Ask could not answer just now."); }
+    } catch (e) { setTurns(earlier); setError(e instanceof Error ? e.message : "Ask could not answer just now."); }
     finally { setBusy(false); }
   }
 

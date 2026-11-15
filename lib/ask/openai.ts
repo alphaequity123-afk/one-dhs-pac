@@ -55,3 +55,37 @@ export async function respond(options: { model: string; instructions: string; in
   }, options.timeoutMs ?? 90_000);
   return replyText(reply);
 }
+
+/**
+ * Write a reply and hand over the words as they arrive, so the page can show the answer while it is written.
+ * `onStart` fires once, before the first words, each time an attempt begins producing text.
+ */
+export async function respondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; onDelta: (text: string) => void }): Promise<string> {
+  const response = await fetch(`${BASE}/responses`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${key()}`, "content-type": "application/json" },
+    body: JSON.stringify({ model: options.model, instructions: options.instructions, input: options.input, stream: true, store: false, ...(options.maxOutputTokens ? { max_output_tokens: options.maxOutputTokens } : {}) }),
+    signal: AbortSignal.timeout(options.timeoutMs ?? 60_000),
+  });
+  if (!response.ok || !response.body) throw new Error(`OpenAI /responses failed with ${response.status}: ${(await response.text()).slice(0, 300)}`);
+  const decoder = new TextDecoder();
+  let pending = "", text = "", finished = false;
+  const handle = (line: string) => {
+    if (!line.startsWith("data:")) return;
+    const payload = line.slice(5).trim();
+    if (!payload || payload === "[DONE]") return;
+    let event: { type?: string; delta?: string; response?: { status?: string; error?: { message?: string } | null } };
+    try { event = JSON.parse(payload); } catch { return; }
+    if (event.type === "response.output_text.delta" && typeof event.delta === "string") { text += event.delta; options.onDelta(event.delta); }
+    else if (event.type === "response.completed") finished = true;
+    else if (event.type === "response.failed" || event.type === "error") throw new Error(`OpenAI stream failed: ${event.response?.error?.message ?? "unknown"}`);
+  };
+  for await (const chunk of response.body as unknown as AsyncIterable<Uint8Array>) {
+    pending += decoder.decode(chunk, { stream: true });
+    let at: number;
+    while ((at = pending.indexOf("\n")) >= 0) { handle(pending.slice(0, at).replace(/\r$/, "")); pending = pending.slice(at + 1); }
+  }
+  if (pending.trim()) handle(pending.trim());
+  if (!finished && !text.trim()) throw new Error("OpenAI stream ended without an answer");
+  return text;
+}
