@@ -7,6 +7,7 @@ const fixture = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true }));
 vi.mock("@/lib/auth", () => ({ currentOwner: async () => undefined }));
+vi.mock("@/lib/kb/source-links", () => ({ publishedSourceLinks: async () => ({}) }));
 vi.mock("@/lib/kb/resources", () => ({ getPublishedResource: async () => fixture.resource, publishedChildren: async () => fixture.children }));
 import ResourcePage from "../app/r/[slug]/page";
 

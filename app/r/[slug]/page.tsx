@@ -8,6 +8,7 @@ import { Unavailable } from "@/components/unavailable";
 import { findAddedCourse } from "@/lib/kb/added-courses";
 import { AddedCourseView } from "@/components/added-course";
 import { ResourceReading } from "@/components/resource-reading";
+import { publishedSourceLinks } from "@/lib/kb/source-links";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
   const added = findAddedCourse(resource.slug);
   if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{pills}{ownerLink}</>} />;
+  const sourceLinks = await publishedSourceLinks(resource.body);
   return <div className="shell">
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
@@ -48,8 +50,8 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
     </> : null}
     {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context">
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
-      <div className="reading resource-body"><ResourceReading paragraphs={paragraphs} /></div>
-    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}><ResourceReading paragraphs={paragraphs} /></div> : null}
+      <div className="reading resource-body"><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} /></div>
+    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} /></div> : null}
     {resource.source_url ? <p className="meta">Original source: <a href={resource.source_url} rel="noreferrer">{resource.source_name || resource.source_url}</a></p> : null}
   </div>;
 }

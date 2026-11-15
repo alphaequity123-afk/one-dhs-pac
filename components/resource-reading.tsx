@@ -11,10 +11,10 @@ const SECTION_LABELS = new Set([
 ]);
 
 /** Make explicit external sources usable without interpreting HTML or inventing legacy internal routes. */
-function linkedText(text: string): ReactNode[] {
+function linkedText(text: string, internalLinks: Record<string, string>): ReactNode[] {
   const nodes: ReactNode[] = [];
   let cursor = 0;
-  for (const match of text.matchAll(/https?:\/\/[^\s<>"']+/g)) {
+  for (const match of text.matchAll(/https?:\/\/[^\s<>"']+|(?<![\w:/])\/[a-zA-Z0-9][^\s<>"']*/g)) {
     let href = match[0].replace(/[.,;!]+$/, "");
     for (const [open, close] of [["(", ")"], ["[", "]"]]) {
       const count = (character: string) => href.split(character).length - 1;
@@ -22,15 +22,19 @@ function linkedText(text: string): ReactNode[] {
     }
     if (!href) continue;
     nodes.push(text.slice(cursor, match.index));
-    nodes.push(<a key={match.index} href={href} rel="noreferrer">{href}</a>);
+    const external = /^https?:\/\//.test(href);
+    const destination = external ? href : internalLinks[href];
+    nodes.push(destination && (external || destination.startsWith("/r/"))
+      ? <a key={match.index} href={destination} rel={external ? "noreferrer" : undefined}>{href}</a>
+      : href);
     cursor = match.index + href.length;
   }
   nodes.push(text.slice(cursor));
   return nodes;
 }
 
-export function ResourceReading({ paragraphs }: { paragraphs: string[] }) {
+export function ResourceReading({ paragraphs, internalLinks = {} }: { paragraphs: string[]; internalLinks?: Record<string, string> }) {
   return <>{paragraphs.map((paragraph, index) => SECTION_LABELS.has(paragraph.trim())
     ? <h2 key={index}>{paragraph}</h2>
-    : <p key={index} style={{ whiteSpace: "pre-line" }}>{linkedText(paragraph)}</p>)}</>;
+    : <p key={index} style={{ whiteSpace: "pre-line" }}>{linkedText(paragraph, internalLinks)}</p>)}</>;
 }
