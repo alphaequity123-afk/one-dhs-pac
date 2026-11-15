@@ -123,10 +123,24 @@ describe("course player and page", () => {
     expect(pending).toContain("Transcript of part 1");
     expect(pending).toContain("Sources");
   });
-  it("uses plain text labels: no icons, and none of the words the owner ruled out", () => {
+  it("uses plain text labels without icons or production terminology", () => {
     for (const markup of [html(createElement(CoursePlayer, { parts })), html(createElement(AddedCourseView, { course, part: course.parts[1], manifest: readyManifest() }))]) {
-      expect(markup).not.toMatch(/<svg|<i class|<img/);
+      expect(markup).not.toMatch(/<svg|<i class/);
       expect(visibleText(markup)).not.toMatch(/\bAI\b|\btutor\b|Project recommendation|Existing DHS resource|\p{Extended_Pictographic}/u);
     }
+  });
+  it("shows all eight guides with source-grounded questions and keeps those actions searchable", () => {
+    const part = course.parts[1];
+    const markup = html(createElement(AddedCourseView, { course, part, manifest: notReady }));
+    expect(markup.match(/<img /g)).toHaveLength(8);
+    expect(new Set(part.sections.map(s => s.teaching?.portrait)).size).toBe(8);
+    const imported = addedCourseResources(course).find(r => r.slug === part.slug)!;
+    for (const section of part.sections) {
+      expect(section.teaching?.sources.length).toBeGreaterThan(0);
+      for (const text of [...section.teaching!.ask, ...section.teaching!.actions]) expect(imported.body).toContain(text);
+      if (section.teaching?.practice) expect(imported.body).toContain(section.teaching.practice.feedback);
+    }
+    expect(markup).not.toContain("<video");
+    expect(imported.body).not.toContain("isn't how most of us talk either");
   });
 });

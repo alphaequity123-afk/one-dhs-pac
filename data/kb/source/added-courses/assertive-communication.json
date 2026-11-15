@@ -1,7 +1,7 @@
 {
   "slug": "assertive-communication",
   "title": "Assertive Communication",
-  "summary": "Assertive communication means respecting your own needs and other people's, with honesty and care. Part one gave you four strategies to build it. Part two adds one more: recognize that assertiveness looks different in different cultures, and learn to see it in all of its forms.",
+  "summary": "Practice clear, respectful communication while checking your own assumptions. Part 1 develops core skills. Part 2 connects cultural self-awareness with the questions, access supports, and follow-through staff and leaders can provide.",
   "level": "foundational",
   "outcome_area_id": "team-culture",
   "audience": [
@@ -170,82 +170,408 @@
       "number": 2,
       "slug": "assertive-communication--part-2",
       "title": "Assertiveness across cultures",
-      "duration_minutes": 8,
-      "summary": "Part two adds one more: recognize that assertiveness looks different in different cultures, and learn to see it in all of its forms.",
+      "duration_minutes": 20,
+      "summary": "Examine the institutional lens, check meaning and agreement, and adapt the response with the person. Eight guided chapters connect the cultural briefs to concrete staff and supervisor actions.",
       "key_points": [
-        "But it is one cultural way of communicating, not the only healthy one.",
-        "Neither style is more honest or more intelligent. They are different tools.",
-        "Culture shapes tendencies. It doesn't write anyone's script.",
-        "A smile, a nod, or a quiet yes may mean I hear you, not I agree.",
-        "The core stays the same: respect for your own needs and for the other person's. What changes is the delivery.",
-        "Silence and confidence are both incomplete evidence."
+        "A smile, a nod, or silence does not establish agreement.",
+        "Clarity is a shared responsibility.",
+        "Silence and confidence are both incomplete evidence.",
+        "A cultural brief helps you prepare questions; it does not supply a person’s answers."
       ],
       "sections": [
         {
-          "heading": "A hidden assumption",
+          "heading": "Start with the lens we bring",
           "paragraphs": [
-            "Everything we've covered so far comes with a hidden assumption. The model of assertiveness taught in most workplace training grew up in the United States, in settings that value saying what you think, naming your needs out loud, and taking a disagreement straight to the person involved. That approach works well in many places. But it is one cultural way of communicating, not the only healthy one. If we treat it as the only standard, we can misread a lot of good communication as something less.",
-            "Here's a twist worth noticing. Even here in Minnesota, everyday speech is often not very direct. Many people describe a local habit of polite understatement: softening a no, hinting instead of asking, saying it's fine when it isn't quite. So the rule that says always be direct isn't how most of us talk either. It's an ideal we hold up, and some people get measured against it more than others."
-          ]
+            "Assertiveness asks us to respect our own needs and other people’s needs. It does not require everyone to use the same tone, pace, or way of disagreeing. Begin with the question at the heart of The Water We Swim In: what have we learned to treat as normal, and what does that make harder for us to notice?",
+            "The American brief examines an institutional expectation: people are often expected to name a need, request help, and challenge a decision. That expectation can place a burden on someone who does not know the process, needs communication support, or has reason to doubt that speaking up will help. The brief treats this as a lens built into systems, not a description of every American. In Minnesota human services, staff and leaders need to examine how historically dominant white cultural expectations can become unstated standards of credibility and professionalism. That is a question about institutional power and practice, not a claim that white staff share one style.",
+            "The Minnesota brief makes a narrower point than the phrase Minnesota nice suggests. Popular commentary describes politeness and understatement; the brief also discusses a small, largely white student sample that did not support the passive-aggressive description. That study did not examine disability service conversations. It cannot establish how most Minnesotans communicate. Use the brief to question your own habits, not to replace one stereotype with another.",
+            "A person should not have to perform confidence, disclose a personal history, or know the agency’s vocabulary to have a concern taken seriously. The staff task is to explain options, make participation usable, and check what the person actually means."
+          ],
+          "teaching": {
+            "portrait": "C1",
+            "points": [
+              "Examine the institutional expectation.",
+              "Keep evidence limits visible.",
+              "Make participation usable."
+            ],
+            "ask": [
+              "What am I expecting this person to know or say without my explaining it?",
+              "What would make it easier for you to raise a concern or ask for a change?"
+            ],
+            "actions": [
+              "Explain the purpose, choices, and next step in concrete terms.",
+              "Check your interpretation before describing someone as passive, difficult, or disengaged."
+            ],
+            "sources": [
+              {
+                "href": "/r/community-american--disability-and-access",
+                "title": "American brief: disability and access",
+                "note": "Examines the rights and self-advocacy frame as an institutional lens; explicitly distinguishes conceptual accounts from findings about individuals."
+              },
+              {
+                "href": "/r/community-minnesota--disability-and-access",
+                "title": "Minnesota brief: disability and access",
+                "note": "Separates popular commentary, a limited student study, and the authors’ practice suggestions. It does not establish how most Minnesotans communicate."
+              },
+              {
+                "href": "https://one-people-access-culture.up.railway.app/learn/water-we-swim-in/course",
+                "title": "The Water We Swim In",
+                "note": "Return to the foundational course on examining the institutional lens and connecting community understanding to changes in practice."
+              }
+            ]
+          }
         },
         {
-          "heading": "Direct and indirect",
+          "heading": "Check the meaning of the message",
           "paragraphs": [
-            "People who study communication across cultures describe a range from direct to indirect. In a more direct style, most of the meaning sits in the words. If I mean no, I say no. In a more indirect style, more of the meaning sits in the setting: who is in the room, what is left unsaid, the tone, and the timing.",
-            "A person using a more indirect style might decline by saying, \"That could be difficult,\" or \"I'll see what I can do.\" To someone who shares that style, the message is clear. To someone who doesn't, it can sound like a yes.",
-            "Neither style is more honest or more intelligent. They are different tools. Trouble starts when two people use different tools and each one assumes the other is using theirs."
-          ]
+            "Directness concerns how explicitly a request or disagreement is expressed. Context concerns how much understanding depends on shared knowledge, relationships, timing, and the situation. These ideas are related, but they are not interchangeable. Neither tells you a person’s intent simply from their country, race, accent, or appearance.",
+            "In a practice conversation, a person says, “That appointment could be difficult.” You know that they have raised a concern. You do not yet know whether they are declining, asking about options, or identifying an obstacle that can be resolved. Replying “Great, we will see you then” turns an interpretation into a commitment the person has not made.",
+            "Ask what is difficult and what would work. A person may answer through speech, writing, sign language, an interpreter, or a communication device. Do not treat spoken fluency or speed as the measure of understanding. Allow time and use the communication method the person can use.",
+            "Clarity is a shared responsibility. Staff can be specific about a decision or deadline while remaining respectful. Softening important information until its meaning disappears does not help the person make an informed choice."
+          ],
+          "teaching": {
+            "portrait": "C2",
+            "points": [
+              "Words and intent are not identical.",
+              "Ask what the concern means.",
+              "Use the person’s communication method."
+            ],
+            "ask": [
+              "When you say difficult, what part concerns you?",
+              "Is this an option you want to consider, or should we explore another one?"
+            ],
+            "actions": [
+              "Separate what was said from what you inferred.",
+              "Confirm the next step in the person’s preferred usable format."
+            ],
+            "sources": [
+              {
+                "href": "/r/dc-i33-direct-and-indirect-communication",
+                "title": "Direct and indirect communication",
+                "note": "Supports examining a particular message and checking its intended meaning without assigning a cultural type."
+              },
+              {
+                "href": "/r/dc-i32-high-context-and-low-context-communication",
+                "title": "High-context and low-context communication",
+                "note": "Provides further learning about shared context and explicit explanation; this is not a country score or a personal diagnosis."
+              },
+              {
+                "href": "/r/community-minnesota--disability-and-access",
+                "title": "Minnesota brief: disability and access",
+                "note": "Separates popular commentary, a limited student study, and the authors’ practice suggestions. It does not establish how most Minnesotans communicate."
+              }
+            ],
+            "practice": {
+              "situation": "A person says, “I will see what I can do,” after you propose a morning appointment.",
+              "question": "What do you know, what remains unknown, and what would you ask next?",
+              "feedback": "You have heard a response, not a confirmed appointment. Ask whether the time works and what could prevent attendance. Explore the actual options, then confirm the agreed next step. Do not infer a hidden yes or no from a presumed cultural style."
+            }
+          }
         },
         {
-          "heading": "Face and harmony",
+          "heading": "Make disagreement possible across power differences",
           "paragraphs": [
-            "A second idea is face: the respect and standing a person has in front of others. Communication scholar Stella Ting-Toomey has spent decades studying how people protect face during conflict. Her research finds that in more individualist settings, people tend to focus on protecting their own face, and they are more comfortable with open disagreement. In more collectivist settings, people tend to give more weight to the other person's face and to keeping the relationship whole. They are more likely to work things out together, to give way, or to raise a concern privately and gently.",
-            "From that point of view, telling a colleague no in front of the whole group isn't brave or clear. It may be a needless public wound. The same action can carry two very different meanings.",
-            "Ting-Toomey's research adds an important caution. How a person sees themselves, as more independent or more connected to others, predicts their style better than where they or their family come from. Culture shapes tendencies. It doesn't write anyone's script."
-          ]
+            "Face refers to dignity and social standing in an interaction. Stella Ting-Toomey’s face-negotiation research considers cultural, individual, and situational influences on conflict. Here the useful question is how to hear a concern while protecting dignity and keeping the information accurate. It is not which group supposedly avoids disagreement.",
+            "An official controls information, access to a process, or a decision. A supervisor may control assignments and evaluation. An invitation to speak does not remove that power. Quiet can reflect many things: thinking, uncertainty, a communication barrier, concern about consequences, or agreement. The exchange alone does not establish the explanation.",
+            "Offer a private conversation or a written response when useful, and ask which option the person prefers. Explain what input can influence and what you cannot promise. Privacy should not become secrecy you cannot guarantee. Respect should not mean withholding a necessary correction or avoiding responsibility.",
+            "The Filipino brief offers a practice suggestion that applies beyond one community: ask open questions and check the person’s understanding of the plan, because disagreeing with an official can be hard for anyone. Treat this as a reminder to change the conditions of the conversation, not as a trait assigned to Filipino people."
+          ],
+          "teaching": {
+            "portrait": "C3",
+            "points": [
+              "Notice who holds authority.",
+              "Offer a usable way to disagree.",
+              "Protect dignity and accuracy."
+            ],
+            "ask": [
+              "Would you rather discuss this here, privately, or in writing?",
+              "What concern have I not made room for yet?"
+            ],
+            "actions": [
+              "State what is open to change and how you will respond to input.",
+              "Offer time to consider the information without requiring a personal or cultural explanation."
+            ],
+            "sources": [
+              {
+                "href": "https://doi.org/10.1002/9781118339893.wbeccp217",
+                "title": "Stella Ting-Toomey: Face-Negotiation Conflict Theory (2013)",
+                "note": "The author describes cultural, individual, and situational influences on conflict. Used here to support inquiry about dignity and relationships, not predictions about ethnic groups."
+              },
+              {
+                "href": "/r/community-filipino--disability-and-access",
+                "title": "Filipino brief: disability and access",
+                "note": "Recommends open questions and checking the person’s explanation of a plan; notes that disagreeing with an official can be difficult for anyone. Its research is limited and is not Minnesota-specific."
+              },
+              {
+                "href": "/r/dc-t64-feedback-across-power-differences",
+                "title": "Feedback across power differences",
+                "note": "Distinguishes authority, preparation opportunities, silence, and confident delivery from evidence of a fair exchange."
+              }
+            ]
+          }
         },
         {
-          "heading": "Rank and speaking up",
+          "heading": "Distinguish understanding from agreement",
           "paragraphs": [
-            "A third idea is how people relate to rank. Where differences in rank are expected and respected, speaking up to a supervisor, especially to disagree, can feel out of place. A large study across more than thirty countries found that in these settings, staying quiet often comes less from fear and more from respect for the role. The researchers also found that simply pushing people to be more assertive is not the answer. What helps is making it clear that their view is wanted, and giving them a fitting way to share it."
-          ]
+            "A smile, a nod, or silence does not establish agreement. The Somali, Hmong, and Karen briefs warn staff against making that inference. They do not say that everyone in those communities uses those signals in the same way. The question is what this person means, in this conversation.",
+            "Understanding and agreement are different. A person may explain the plan accurately and still reject it. Another may want the result but be unable to use the proposed arrangement. A general yes does not tell you which of those situations you are in.",
+            "First check your explanation: “I want to make sure I explained this clearly. How would you describe the next step?” Invite the person to explain, show, sign, or use their preferred communication support. If something is unclear, explain it another way. This is a check on the communication, not an intelligence test.",
+            "Then ask about fit and choice: “What works for you, what does not, and what would you like to do?” Ask who the person wants involved; do not let a relative’s answer automatically substitute for theirs. Record the specific choice, unresolved concern, and follow-up. Follow the applicable process for any required consent; a teaching prompt is not a substitute for it."
+          ],
+          "teaching": {
+            "portrait": "C4",
+            "points": [
+              "Check your explanation.",
+              "Ask whether the plan fits.",
+              "Confirm the person’s choice."
+            ],
+            "ask": [
+              "How would you describe or show the next step, so I can check my explanation?",
+              "What would you change, and what do you want to do next?"
+            ],
+            "actions": [
+              "Arrange appropriate language or communication support and enough time.",
+              "Keep understanding, preference, and any required consent distinct in the record."
+            ],
+            "sources": [
+              {
+                "href": "/r/community-somali",
+                "title": "Somali Minnesotans",
+                "note": "Warns staff not to infer consent from a smile, silence, or hospitality; it does not predict an individual’s response."
+              },
+              {
+                "href": "/r/community-hmong",
+                "title": "Hmong Minnesotans",
+                "note": "Warns against treating nodding or a quiet response as agreement and against asking a colleague to represent a whole community."
+              },
+              {
+                "href": "/r/community-karen",
+                "title": "Karen Minnesotans",
+                "note": "Asks staff to check whether the plan works, rather than treat a smile, nod, or yes as sufficient agreement."
+              },
+              {
+                "href": "/r/community-filipino--disability-and-access",
+                "title": "Filipino brief: disability and access",
+                "note": "Recommends open questions and checking the person’s explanation of a plan; notes that disagreeing with an official can be difficult for anyone. Its research is limited and is not Minnesota-specific."
+              }
+            ],
+            "practice": {
+              "situation": "The person nods, then explains the appointment steps accurately. You are about to record that they agreed.",
+              "question": "What still needs to be checked?",
+              "feedback": "Understanding is established more clearly, but agreement and practical fit are still open. Ask whether the person wants the proposed option and whether anything prevents them from using it. Confirm their response through their preferred communication method."
+            }
+          }
         },
         {
-          "heading": "What this can look like at work",
+          "heading": "Hear the concern without judging the delivery",
           "paragraphs": [
-            "The program's community briefs offer some practical reminders. Treat them as possibilities to stay alert to, never as predictions about any one person.",
-            "A smile, a nod, or a quiet yes may mean I hear you, not I agree. Several briefs say this plainly, including those on Somali, Hmong and Karen communities. If agreement matters, ask in a way that makes it easy to say no. For example: \"What would you change about this plan?\"",
-            "In some families, a person may defer to an elder or to someone in authority to keep the peace. The brief on Filipino communities suggests asking the person to explain the plan back in their own words, instead of asking, \"Do you understand?\"",
-            "And the misreading can run the other way. The brief on African American and Black communities warns against reading directness as hostility. A colleague who states a concern plainly may be doing exactly what part one of this course recommends, and still be labeled aggressive."
-          ]
+            "The African American and Black brief warns against interpreting directness as hostility or quiet as agreement. Apply that caution to the actual exchange. A forceful concern may identify a real failure. A calm response may leave an important objection unresolved. Neither outward intensity nor restraint establishes competence, honesty, or consent.",
+            "Mitchell Hammer’s public conflict-style model separates two dimensions: how directly the disagreement is expressed and how openly emotion is expressed. Discussion combines directness with emotional restraint; Engagement combines directness with emotional expressiveness; Accommodation combines indirectness with restraint; Dynamic combines indirectness with expressiveness.",
+            "These are concepts for examining communication, not labels to assign from appearance or a single interaction. They are not levels of intercultural development. This lesson does not administer the ICS Inventory or give anyone a personal profile. Accommodation here is a model name, not an employment accommodation process.",
+            "In a practice exchange, a person says emphatically, “I have explained this three times, and the appointment still does not work.” Identify the stated problem before judging their tone. You can acknowledge the repeated effort, check the barrier, and explain your next action. Respectful communication does not require ignoring threats or prohibited conduct; address specific conduct through the appropriate process rather than attributing it to culture."
+          ],
+          "teaching": {
+            "portrait": "C5",
+            "points": [
+              "Separate the issue from its delivery.",
+              "Directness and emotion are different dimensions.",
+              "Check meaning before assigning a label."
+            ],
+            "ask": [
+              "What is the most important concern you want me to address?",
+              "What have you already tried, and what happened?"
+            ],
+            "actions": [
+              "Describe the words, behavior, and impact rather than a presumed personality or group style.",
+              "Keep the substantive concern visible while applying actual conduct standards consistently."
+            ],
+            "sources": [
+              {
+                "href": "/r/community-african-american",
+                "title": "African American and Black Minnesotans",
+                "note": "Warns against reading directness as hostility or quiet as agreement. These are cautions for staff interpretation."
+              },
+              {
+                "href": "https://icsinventory.com/ics-inventory/the-ics-improves-communication-conflict-resolution-across-cultures",
+                "title": "Mitchell Hammer: public conflict-style model",
+                "note": "The model owner defines direct/indirect communication and emotional restraint/expressiveness, with four named combinations. This lesson does not administer the inventory."
+              },
+              {
+                "href": "/r/dc-i72-intercultural-conflict-styles",
+                "title": "Intercultural conflict styles",
+                "note": "The existing course teaches the four combinations without cultural profiles, inventory scoring, or a ranking of people."
+              }
+            ]
+          }
         },
         {
-          "heading": "Assertiveness that travels",
+          "heading": "Let the person’s answer change the service response",
           "paragraphs": [
-            "So what does assertiveness look like when it has to work across cultures? The core stays the same: respect for your own needs and for the other person's. What changes is the delivery.",
-            "Read the room before you choose your words. Ask yourself how much this setting values directness, and adjust your volume, not your honesty.",
-            "Offer more than one way to say no. A private conversation, a written follow-up, or a question such as \"What would make this harder for you?\" gives people room to disagree without losing face.",
-            "When you're on the receiving end, listen for indirect signals. A pause, a change of subject, or \"that might be challenging\" may be the clearest no you're going to get.",
-            "Check meaning, not just words. Restate what you understood and ask whether you got it right.",
-            "And when in doubt, ask the person. No framework knows them better than they know themselves."
-          ]
+            "Intercultural competence is more than noticing a difference. It includes changing the response when the person’s account shows that your first interpretation was incomplete. Start with what the person says they need, then examine the service arrangement and your own assumptions.",
+            "Practice situation: a staff member has offered a morning appointment and says, “Please call if you need anything.” The person replies, “We will try.” When asked what could make the appointment difficult, the person explains that their work shift conflicts with the time and that they want a trusted supporter present. Nothing in that account tells you their cultural style. It identifies two conditions to address.",
+            "Ask which times and participation arrangements would work. Check the options your service actually offers, including communication support. Do not promise flexibility that you cannot provide. If the available options still exclude the person, bring the specific barrier to the person who can change the arrangement, explain what you are doing, and give a follow-up time.",
+            "The briefs repeatedly ask staff to check system barriers before interpreting a missed appointment as cultural. The Somali and Hmong disability material discusses service delays, language access, and practical pressures within the limits of its studies. The Filipino brief also names scheduling barriers. Use those accounts to prepare better questions; let the person’s answer determine the action."
+          ],
+          "teaching": {
+            "portrait": "C6",
+            "points": [
+              "Ask what makes participation possible.",
+              "Check the available options.",
+              "Follow through on the barrier."
+            ],
+            "ask": [
+              "What times and ways of meeting would work for you?",
+              "Who, if anyone, would you like involved, and how would you like them to help?"
+            ],
+            "actions": [
+              "Confirm a workable arrangement or name the unresolved barrier and who will address it.",
+              "Check back on whether the change helped; do not record success just because an option was offered."
+            ],
+            "sources": [
+              {
+                "href": "/r/community-somali--disability-and-access",
+                "title": "Somali brief: disability and access",
+                "note": "Describes limits of autism-focused evidence and directs attention to provider and system barriers."
+              },
+              {
+                "href": "/r/community-hmong--disability-and-access",
+                "title": "Hmong brief: disability and access",
+                "note": "Identifies practical barriers within a small parent interview sample; does not explain any individual’s attendance."
+              },
+              {
+                "href": "/r/community-filipino--disability-and-access",
+                "title": "Filipino brief: disability and access",
+                "note": "Recommends open questions and checking the person’s explanation of a plan; notes that disagreeing with an official can be difficult for anyone. Its research is limited and is not Minnesota-specific."
+              }
+            ],
+            "practice": {
+              "situation": "Your service cannot offer the requested time today. A colleague suggests recording “not interested.”",
+              "question": "How should the record and next action differ?",
+              "feedback": "Interest has not been disproved. Record the actual scheduling barrier and the person’s stated preference. Explain the available options and limits, identify who can review the unresolved barrier, and agree on a follow-up. Do not replace a service-access problem with a judgment about motivation."
+            }
+          }
         },
         {
-          "heading": "For supervisors and leaders",
+          "heading": "For supervisors: examine opportunity, not performance of confidence",
           "paragraphs": [
-            "If you lead others, these differences carry extra weight, because how you read someone's style can shape their reviews, their assignments, and their chances of promotion.",
-            "Watch for a common trap: treating the quiet person as disengaged and the most outspoken person as the most capable. Silence and confidence are both incomplete evidence.",
-            "Gender adds another layer. A review of dozens of studies by Melissa Williams and Larissa Tiedens found that when women made direct demands, they were liked less than men who did the same thing, even though they were not seen as any less competent. The same assertive message landed differently depending on who said it.",
-            "A few practices help. Ask for input in more than one way: in the meeting, one on one, and in writing. Invite disagreement directly, and say why you want it. When you give feedback about communication, describe the behavior and its effect, and leave the person's culture and personality out of it. And judge an idea by its quality, not by how loudly it arrived."
-          ]
+            "Silence and confidence are both incomplete evidence. The existing Feedback across power differences course asks supervisors to consider actual authority and opportunity: who received the information, when they received it, what they could influence, and how their concern would be handled.",
+            "Practice situation: one team received a proposal before its preparation time; another received it afterward. At the meeting, the second team contributes less. “They need to be more assertive” locates the problem in the staff before checking the conditions the supervisor controls. Correct the preparation opportunity and invite specific concerns before making a judgment about engagement.",
+            "When communication feedback is needed, describe the behavior and effect, invite the employee’s account, and agree on a useful change. “Your concern was not included before the decision; what prevented that?” opens a different inquiry from “You are not leadership material.” A confident presentation also needs evidence behind it.",
+            "Review whether the same conduct receives different labels depending on who displays it. Offer preparation time, written input, and one-to-one discussion as appropriate. Explain what changed because of feedback and what did not, with reasons. A learning conversation does not replace formal complaint, reporting, accommodation, or supervisory responsibilities."
+          ],
+          "teaching": {
+            "portrait": "C7",
+            "points": [
+              "Check access to preparation and influence.",
+              "Use behavioral evidence consistently.",
+              "Report back on the response."
+            ],
+            "ask": [
+              "What information or opportunity was missing before this decision?",
+              "Am I applying the same standard to the same behavior across staff?"
+            ],
+            "actions": [
+              "Repair unequal preparation opportunities before judging participation.",
+              "Record the issue, responsible action, and follow-up without treating one exchange as proof of lasting trust."
+            ],
+            "sources": [
+              {
+                "href": "/r/dc-t64-feedback-across-power-differences",
+                "title": "Feedback across power differences",
+                "note": "Distinguishes authority, preparation opportunities, silence, and confident delivery from evidence of a fair exchange."
+              },
+              {
+                "href": "/r/community-african-american",
+                "title": "African American and Black Minnesotans",
+                "note": "Warns against reading directness as hostility or quiet as agreement. These are cautions for staff interpretation."
+              }
+            ]
+          }
         },
         {
-          "heading": "Bringing it together",
+          "heading": "Use the briefs to prepare, then ask the person",
           "paragraphs": [
-            "Let's bring both parts together. Assertive communication means respecting your own needs and other people's, with honesty and care. Part one gave you four strategies to build it. Part two adds one more: recognize that assertiveness looks different in different cultures, and learn to see it in all of its forms.",
-            "So think back to the situation you picked at the start. What's one thing you'll try differently next time? Maybe it's a prepared opening sentence, an I-message, a single breath before you answer, or a question that makes it easier for someone else to tell you no.",
-            "Thank you for your time today, and take good care."
-          ]
+            "A cultural brief helps you prepare questions; it does not supply a person’s answers. Read its scope, evidence limits, and source dates. Distinguish a study finding from an author’s practice suggestion and from your own inference. A small sample, an account from another setting, or a historical report cannot establish what a Minnesota resident or coworker believes today.",
+            "Use a repeatable sequence: notice your expectation; describe what actually happened; ask about meaning and access; adapt within your role; confirm the next step; then check what changed. This connects the reflection in The Water We Swim In to the staff actions in this course.",
+            "For a private practice exercise, choose a conversation you could improve without recording anyone’s identifying information. Write one assumption you would suspend, one question you would ask, one action within your control, and one follow-up check. If the barrier needs an organizational change, identify the responsible role instead of asking the person to overcome it alone.",
+            "Keep the standard clear: respect for each person’s needs, usable information, a real opportunity to respond, and accountable follow-through. Success is not that the person sounded more like you. It is that you understood the concern more accurately and responded in a way the person could use."
+          ],
+          "teaching": {
+            "portrait": "C8",
+            "points": [
+              "Prepare with the brief.",
+              "Ask and adapt with the person.",
+              "Check the effect of your action."
+            ],
+            "ask": [
+              "What am I treating as fact that is still an assumption?",
+              "Did this change make participation easier, and what remains unresolved?"
+            ],
+            "actions": [
+              "Use a brief’s limitations and questions alongside its substantive material.",
+              "Bring recurring barriers to the responsible team and report back on the response."
+            ],
+            "sources": [
+              {
+                "href": "/r/community-american--disability-and-access",
+                "title": "American brief: disability and access",
+                "note": "Examines the rights and self-advocacy frame as an institutional lens; explicitly distinguishes conceptual accounts from findings about individuals."
+              },
+              {
+                "href": "/r/community-minnesota--disability-and-access",
+                "title": "Minnesota brief: disability and access",
+                "note": "Separates popular commentary, a limited student study, and the authors’ practice suggestions. It does not establish how most Minnesotans communicate."
+              },
+              {
+                "href": "https://one-people-access-culture.up.railway.app/learn/water-we-swim-in/course",
+                "title": "The Water We Swim In",
+                "note": "Return to the foundational course on examining the institutional lens and connecting community understanding to changes in practice."
+              }
+            ],
+            "practice": {
+              "situation": "You have clarified a concern and offered another way to participate.",
+              "question": "What would show progress, and what would not yet be established?",
+              "feedback": "Progress might be the person confirming that the option works, successfully using it, or identifying a remaining barrier you can address. Offering an option alone does not establish agreement, equal access, restored trust, or a successful outcome. Ask and follow up."
+            }
+          }
+        }
+      ],
+      "objectives": [
+        "Distinguish an observation from an assumption about culture or intent.",
+        "Check understanding, practical fit, and agreement as separate questions.",
+        "Choose a communication or service adjustment based on the person’s account.",
+        "Identify a supervisor action that improves the opportunity to contribute."
+      ],
+      "related": [
+        {
+          "href": "https://one-people-access-culture.up.railway.app/learn/water-we-swim-in/course",
+          "title": "The Water We Swim In",
+          "note": "Return to the foundational course on examining the institutional lens and connecting community understanding to changes in practice."
+        },
+        {
+          "href": "/r/community-american--disability-and-access",
+          "title": "American brief: disability and access",
+          "note": "Examines the rights and self-advocacy frame as an institutional lens; explicitly distinguishes conceptual accounts from findings about individuals."
+        },
+        {
+          "href": "/r/community-minnesota--disability-and-access",
+          "title": "Minnesota brief: disability and access",
+          "note": "Separates popular commentary, a limited student study, and the authors’ practice suggestions. It does not establish how most Minnesotans communicate."
+        },
+        {
+          "href": "/r/dc-i33-direct-and-indirect-communication",
+          "title": "Direct and indirect communication",
+          "note": "Supports examining a particular message and checking its intended meaning without assigning a cultural type."
+        },
+        {
+          "href": "/r/dc-i32-high-context-and-low-context-communication",
+          "title": "High-context and low-context communication",
+          "note": "Provides further learning about shared context and explicit explanation; this is not a country score or a personal diagnosis."
+        },
+        {
+          "href": "/r/dc-t64-feedback-across-power-differences",
+          "title": "Feedback across power differences",
+          "note": "Distinguishes authority, preparation opportunities, silence, and confident delivery from evidence of a fair exchange."
         }
       ]
     }
@@ -257,10 +583,9 @@
     "Kubany, E. S., et al. (1992, 1995). Studies of assertive I-messages and accusatory you-messages (Behavior Therapy; Journal of Cross-Cultural Psychology).",
     "Rogers, S. L., Howieson, J., and Neame, C. (2018). I understand you feel that way, but I feel this way: the benefits of I-language and communicating perspective during conflict. PeerJ, 6, e4831.",
     "Speed, B. C., Goldstein, B. L., and Goldfried, M. R. (2018). Assertiveness training: A forgotten evidence-based treatment. Clinical Psychology: Science and Practice. (See also the 2023 meta-analysis of assertiveness training for social anxiety, Frontiers in Psychology, 14, 1232172.)",
-    "Ting-Toomey, S. (1988, 2005). Face-negotiation theory; Ting-Toomey, S., and Kurogi, A. (1998). Facework competence in intercultural conflict. International Journal of Intercultural Relations, 22(2).",
-    "Knoll, M., et al. (2021). A multinational study of employee silence. Journal of Organizational Behavior.",
-    "Williams, M. J., and Tiedens, L. Z. (2016). The subtle suspension of backlash: A meta-analysis of penalties for women's implicit and explicit dominance behavior. Psychological Bulletin, 142(2), 165-197.",
-    "Community briefs in this program: Somali, Hmong, Karen, Filipino, African American and Black, and Minnesota.",
-    "Related courses in this program: High- and low-context communication; Direct and indirect communication; Honor, face and dignity; Intercultural conflict styles; Feedback across power differences."
+    "Part 2 uses the linked American, Minnesota, Somali, Hmong, Karen, Filipino, and African American and Black briefs. Each teaching chapter explains the supporting source and its limits.",
+    "Ting-Toomey, S. (2013). Face-Negotiation Conflict Theory. The Encyclopedia of Cross-Cultural Psychology. https://doi.org/10.1002/9781118339893.wbeccp217",
+    "Hammer, M. R. Public Intercultural Conflict Style model. ICS Inventory. The two dimensions and four combinations are taught as concepts; the inventory is not administered.",
+    "Related collection courses: The Water We Swim In; Direct and indirect communication; High-context and low-context communication; Intercultural conflict styles; Feedback across power differences."
   ]
 }
