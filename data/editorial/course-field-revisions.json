@@ -22194,6 +22194,1811 @@
           "Acceptance covers instructional language and source fidelity; linked materials are not all independently certified."
         ]
       }
+    },
+    {
+      "courseId": "intercultural-conflict-styles",
+      "sourceSha256": "dba82b507f49ded75d08f1b3fc4cbca34c68da964bc3aa5648a17fda004ad1ad",
+      "changes": [
+        {
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "Conflict styles can be direct, indirect, expressive or restrained. This course helps you notice which style is in the room during everyday work at a DHS desk.",
+          "after": "Use two dimensions of disagreement to question your interpretation, clarify the work issue, and respond without judging a person’s character or cultural competence.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For all DHS employees. Voluntary. This course does not assign a score. ICS research is evidence. The ICS Inventory is not given here. Distinct from Conflict at Work (doors) and Teams in Minimization (the meeting).",
+          "after": "Voluntary learning for DHS staff. This course introduces concepts from Mitchell Hammer’s intercultural conflict-style model. It does not administer the ICS Inventory, assign a style or developmental orientation to a person, or replace applicable workplace and service-response procedures.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            0
+          ],
+          "before": "Identify how intercultural conflict styles at a dhs desk affects a DHS decision, service, or workplace process.",
+          "after": "Explain the distinction between directness and emotional expression in Hammer’s conflict-style model without using it to label a person or community.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            1
+          ],
+          "before": "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+          "after": "Use a relevant question to clarify a disagreement in DHS service delivery, supervision, or planning before treating tone or silence as evidence of intent.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Distinguish a communication adjustment from a concern that requires an established response, and evaluate whether the chosen approach addresses the work issue.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            0
+          ],
+          "before": "Make and reconsider scenario decisions without being assigned a score.",
+          "after": "Use the scenario choices and feedback to examine what each response assumes and what it establishes.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "Try the optional practice with a fictional or appropriately de-identified disagreement; no saved personal account is required.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            2
+          ],
+          "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
+          "after": "Identify a proportionate next step, the responsible person or office, and evidence that would help judge the response.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Choose an appropriate work disagreement. Describe what was said, what you inferred, and the question needed to understand the concern. Decide whether clarification, a communication adjustment, or an established response process is appropriate.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Identify the disputed work issue, what remains uncertain, who can act, and how to evaluate the response without assigning a style or stage to an individual.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "How someone disagrees is not how evolved they are.",
+          "after": "Directness and emotional expression describe aspects of communication. They do not establish honesty, leadership ability, or a developmental stage.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "caption"
+          ],
+          "before": "Direct is not “honest.” Indirect is not “evasive.” Those rankings are Polarization.",
+          "after": "Examine how the concern is expressed and what it concerns. Neither directness nor restraint establishes a person’s credibility.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "What the evidence is",
+          "after": "Two dimensions, with limits on their use",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "<p>Intercultural conflict-style research (including Hammer’s ICS work) describes two axes people often use: <strong>direct vs. indirect</strong> about the disagreement, and <strong>emotionally expressive vs. restrained</strong>. Useful as a noticing tool. The inventory itself is an assessment. This course will not give it. It will not put a style on a performance review.</p>",
+          "after": "<p>Mitchell Hammer’s model combines how directly a disagreement is expressed with how openly emotion is shown. The combinations are named Discussion, Engagement, Accommodation, and Dynamic. These are conflict-style concepts, not levels of intercultural development. The ICS Inventory is a separate assessment; this course does not administer it or reproduce its items.</p><p>For DHS work, use the concepts to examine your own interpretation before deciding what another person means. A colleague who names a problem briefly may be describing a serious concern. Another may explain the history around the problem before stating a request. Neither observation establishes dishonesty, competence, motive, or the person’s preferred style across situations. Ask about the issue and the conditions needed for a useful conversation.</p><p>Consider a hypothetical supervisory conversation. A staff member raises a concern through questions rather than stating a direct objection. The supervisor concludes that the employee lacks leadership potential. That conclusion needs job-related evidence; it cannot be established by this communication pattern. Clarify the concern, the decision involved, and the relevant work expectations. Do not diagnose the supervisor’s intercultural-development orientation from the statement either. Challenge the unsupported judgment while keeping the models distinct.</p>",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "question"
+          ],
+          "before": "A supervisor says a staff person is “too indirect to be a leader.” What is the strongest read?",
+          "after": "A supervisor says a staff member is “too indirect to be a leader.” Which response best examines that judgment?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "A ranking. Notice how the disagreement is happening, then stay on the work. Do not make style into character.",
+          "after": "Ask what specific job-related behavior and effect support the concern, and clarify the employee’s message without equating directness with leadership ability.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Style is not character.",
+          "after": "Correct. Leadership expectations require specific, relevant evidence. A broad judgment about indirectness does not establish ability or explain what the employee needs to do. Clarifying the message is different from assigning a conflict style or developmental stage.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "No inventory. Directness is not the definition of leadership.",
+          "after": "The issue is the unsupported link between communication and leadership potential. Do not administer an inventory as a way to justify the label. Ask about the work behavior, its effect, and the expectation that needs clarification.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Identify the work expectation being evaluated and the evidence relevant to it.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A communication preference becomes a character or performance judgment without a supported connection to the job.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Clarify the concern and the job-related expectation with the responsible person before using the observation in a work decision.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Style is not character” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Explain the two conflict-style dimensions and distinguish communication observations from judgments about character, leadership ability, or development.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "How someone disagrees is not how evolved they are.",
+          "after": "Directness and emotional expression are distinct dimensions; neither establishes a person’s honesty or competence.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "The four conflict styles are not stages in the IDI or another developmental model, and this course does not assign assessment results.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Challenge an unsupported work judgment with specific evidence and relevant questions rather than another label.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Use the scenario and feedback to examine the reasoning behind your choice. Optional practice supports application without requiring a saved personal account.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Clarify the concern and the job-related expectation with the responsible person before using the observation in a work decision.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a DHS supervisor describes an employee as unsuitable for leadership because the employee raises concerns through questions rather than direct objections.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What should the review examine?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Use the description as proof of limited leadership potential.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "The description does not establish job performance or leadership ability.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Assign the supervisor an intercultural-development stage from this remark.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "A single statement does not establish a developmental orientation. Challenge the judgment without adding another unsupported label.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Examine the specific work behavior, its effect, and the expectation that needs clarification.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Use job-related evidence and clarify the employee’s concern rather than treating directness as a measure of ability.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Style is not character?",
+          "after": "Which interpretation of a work disagreement would you examine more carefully?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Describe the communication without assigning a personal style.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify the job-related question or decision.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Ask what evidence would confirm or challenge your interpretation.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "title"
+          ],
+          "before": "At this desk",
+          "after": "Clarify the concern in a service conversation",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "A delay, a family meeting, a packet fight.",
+          "after": "Compare four ways of expressing the same hypothetical service delay, then ask what the person wants addressed instead of assigning a personal style.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Notice, then the process",
+          "after": "Four conceptual combinations: one service-delay example",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            0,
+            "label"
+          ],
+          "before": "Direct + expressive",
+          "after": "Engagement: direct and expressive",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            0,
+            "body"
+          ],
+          "before": "<p>The miss is named out loud, with feeling. Your job: do not treat volume as a threat unless it is. The object is the delay.</p>",
+          "after": "<p>In the model, Engagement combines a direct statement of disagreement with open emotional expression. Practice example: a person says with visible frustration, “I have called twice and still do not know the next step.” A useful response acknowledges the frustration and clarifies the unresolved service question: “What information were you expecting, and what have you been told so far?” Emotional expression alone does not settle whether a safety concern exists; assess actual conduct through the applicable procedures.</p>",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            1,
+            "label"
+          ],
+          "before": "Direct + restrained",
+          "after": "Discussion: direct and restrained",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            1,
+            "body"
+          ],
+          "before": "<p>The miss is named, flat. Your job: do not treat calm as agreement.</p>",
+          "after": "<p>Discussion combines explicit disagreement with restrained emotional expression. In the same hypothetical delay, someone says evenly, “The information I received does not explain what happens next.” Do not treat a calm delivery as agreement or low importance. Clarify the missing information and who can provide it. The work issue still requires attention even when the person does not display strong emotion.</p>",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            2,
+            "label"
+          ],
+          "before": "Indirect + restrained",
+          "after": "Accommodation: indirect and restrained",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            2,
+            "body"
+          ],
+          "before": "<p>The miss is in what is not said, or said to a third person. Your job: ask a process question. Do not demand “say it to my face” as a loyalty test.</p>",
+          "after": "<p>Accommodation combines indirect disagreement with restrained emotional expression. Someone might say, “Perhaps there is another way to find out what happens next,” rather than naming the earlier response as inadequate. Ask, “Which part of the next step would you like clarified?” Silence by itself does not establish this style, and a person’s identity does not explain the meaning of the remark. Check the concern rather than demanding a more confrontational presentation.</p>",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            3,
+            "label"
+          ],
+          "before": "Indirect + expressive",
+          "after": "Dynamic: indirect and expressive",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "tabs",
+            3,
+            "body"
+          ],
+          "before": "<p>Feeling is high; the point may travel through story. Your job: listen for the process inside the story. Do not call it drama.</p>",
+          "after": "<p>Dynamic combines indirect disagreement with open emotional expression. Someone might describe several difficult attempts to get help before stating a specific request. Listen for the unresolved issue and check your understanding: “You have explained what happened on those calls. Is the main question now who can explain the next step, or is there something else?” The example illustrates a communication possibility, not a profile of a community or a diagnosis of the speaker.</p>",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Identify the unresolved service question and who can provide the information or action needed.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "Discussion of the person’s tone displaces attention to the service issue they raised.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Check your understanding of the concern, explain what you can do, and identify who will address the remaining question.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “At this desk” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Use a relevant question to clarify an unresolved service concern across different possible ways of expressing disagreement.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "A delay, a family meeting, a packet fight.",
+          "after": "The same service concern can be expressed in different ways. Clarify the issue rather than requiring a preferred delivery.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Tone, silence, or an indirect request does not establish an individual’s style or a community’s communication pattern.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "An effective question connects the person’s account to the information or action still needed within the staff member’s responsibilities.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the scenario and feedback to examine the reasoning behind your choice. Optional practice supports application without requiring a saved personal account.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Check your understanding of the concern, explain what you can do, and identify who will address the remaining question.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: during a DHS service call, a person describes several unsuccessful attempts to learn the next step. Staff begin discussing whether the person is too emotional to understand the process.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What is the most useful next response?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Require the person to retell the concern without any emotion before helping.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "The emotional expression does not by itself remove the service issue or the responsibility to respond.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Assume the story identifies the person’s permanent conflict style.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "The account does not establish an assessment result or explain the person across situations.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Acknowledge the experience, check the unresolved service question, and identify the next responsible action.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Clarification connects the conversation to the person’s concern and the staff role without diagnosing a style.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after At this desk?",
+          "after": "What question would help clarify a service concern before interpreting its delivery?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Identify what the person has actually said or reported.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Ask about the missing information or action.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Explain the next step within your role and who can address anything remaining.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "title"
+          ],
+          "before": "When style is not the issue",
+          "after": "Respond to conduct and responsibilities",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "Harassment is not a style. Use the door.",
+          "after": "Communication concepts can help clarify disagreement. They cannot establish or excuse harassment, discrimination, threats, or other concerns requiring a response.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Conflict at Work already mapped chair / EAP / HR / EOAD. This course does not re-teach that map. If it is a complaint, stop noticing “style.” If it is a packet fight, stay on the process and do not rank the style.</p>",
+          "after": "<p>Distinguish the way a disagreement is expressed from the conduct and responsibilities involved. Different levels of emotional expression do not establish whether someone is threatening, and restrained speech does not establish that conduct is acceptable. Use the actual words, actions, reported impact, and applicable procedures rather than a style label.</p><p>In a hypothetical DHS workplace, an employee reports repeated remarks about their accent. A colleague responds, “That is just a direct communication style.” The label does not resolve the reported conduct or the agency’s response responsibilities. Acknowledge the concern, avoid investigating beyond your role, and use the appropriate Human Resources, Equal Opportunity and Access, or other established process. Explain relevant privacy limits instead of promising that nothing will be shared.</p><p>A routine disagreement about a draft may instead need clarification of evidence, responsibilities, or available options. A service-access concern may require action even without an interpersonal conflict. Identify the issue and who can act on it. If there is a safety concern, follow the applicable safety procedures; this learning model is not a threat-assessment tool. Communication adjustments may support a conversation, but they do not replace required action.</p>",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Clarify which response responsibilities belong to your role and which belong to a designated office.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team treats a style explanation as permission to overlook reported conduct or an access concern.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Acknowledge the concern and use the appropriate process; keep any optional learning activity separate from resolving it.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “When style is not the issue” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Identify when reported conduct or a service or safety concern requires an established response beyond a communication adjustment.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Different communication preferences can inform understanding. They do not excuse harassment or replace the proper route for an actual concern.",
+          "after": "A communication concept does not establish, excuse, or resolve a concern about conduct. Attend to the actual report and applicable responsibilities.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful.",
+          "after": "Identify the responsible response process and explain its privacy limits. Learning or communication adjustments cannot substitute for required action.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the scenario and feedback to examine the reasoning behind your choice. Optional practice supports application without requiring a saved personal account.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Acknowledge the concern and use the appropriate process; keep any optional learning activity separate from resolving it.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: an employee reports repeated remarks about their accent. A colleague says the remarks are only a direct style of disagreement.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "How should the concern be handled?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Treat the style explanation as enough to close the matter.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "A style label does not resolve reported conduct or applicable response responsibilities.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Ask coworkers to vote on whether the employee should be offended.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "A group judgment about feelings does not replace the appropriate process.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Acknowledge the report and follow the applicable response process, without treating style as an excuse or a finding.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Attend to the actual concern through the responsible process rather than deciding it through a learning model.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after When style is not the issue?",
+          "after": "What determines the appropriate response to a concern in your work?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Separate observations and reported impact from a style explanation.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify the applicable reporting, access, or safety responsibilities.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Use the responsible process without treating the learning exercise as an investigation.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "title"
+          ],
+          "before": "One disagreement",
+          "after": "Choose and evaluate a communication adjustment",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "Name the style in the room. Do not name a villain.",
+          "after": "Test an interpretation, clarify the decision, and agree how to examine the response without requiring everyone to communicate in the same way.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Apply this",
+          "after": "Optional practice: work through one disagreement",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Name one live disagreement.",
+          "after": "Choose a fictional or appropriately de-identified DHS service, supervision, or planning disagreement. Describe the actual message and any reported impact before deciding what the communication means.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Write what you noticed about how it was said — without a score.",
+          "after": "Identify your interpretation and one question that could confirm or correct it. Consider whether a different format, additional time, language support, or a clearer explanation would help; ask what is useful rather than inferring need from identity.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Name the process object.",
+          "after": "Name the decision or unresolved work issue. For example, a team debating a translated notice may need to clarify the audience, required information, release responsibilities, and available language-access arrangements. Agree who can address the unresolved question.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "Name the door if this is no longer a matter of style.",
+          "after": "Check whether an established reporting, access, or safety response applies. Otherwise, try an agreed communication adjustment and examine its effect: were the concern and options understood, could people contribute, and is the next action clear? Retain or revise the approach based on that evidence.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Agree what communication adjustment is feasible and who can address the disputed work issue.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team reports improvement because everyone becomes quieter, without examining whether concerns were understood.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Review understanding, participation, and follow-through, then explain whether the adjustment should be retained or revised.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “One disagreement” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Choose and evaluate an appropriate communication adjustment in a DHS work disagreement.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Name the style in the room. Do not name a villain.",
+          "after": "A useful adjustment serves the work issue and the people involved; the aim is not to make everyone use one style.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Shared understanding must be checked. Less disagreement or a quieter meeting does not by itself establish that the concern was resolved.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Use evidence of understanding, participation, and follow-through to retain, revise, or refer the approach.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the scenario and feedback to examine the reasoning behind your choice. Optional practice supports application without requiring a saved personal account.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Review understanding, participation, and follow-through, then explain whether the adjustment should be retained or revised.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a DHS planning team agrees to circulate the disputed notice in advance and accept written comments as well as discussion. The supervisor wants to assess success by whether everyone speaks directly at the next meeting.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What is a better basis for review?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Whether every participant uses the supervisor’s preferred style.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "Uniform delivery does not establish shared understanding or meaningful participation.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Whether disagreement disappears from the meeting.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Silence or the absence of disagreement does not establish that concerns were resolved.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Whether relevant concerns and options are understood, people can contribute, and the next responsibility is clear.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Evaluate the work and participation the adjustment was intended to support, then retain or revise it as needed.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after One disagreement?",
+          "after": "How would you test whether a communication adjustment helps?",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+          "after": "Agree what the adjustment is meant to improve.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Check understanding, contribution, and the resulting decision or next action.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Use the evidence to retain, revise, or refer the approach.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "Notice how it is said. Stay on the work. No inventory.",
+          "after": "Clarify the message, the work issue, the response required, and how to evaluate a communication adjustment.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "quote"
+          ],
+          "before": "Direct is not honest. Indirect is not evasive.",
+          "after": "A way of expressing disagreement does not by itself establish honesty, competence, or motive.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "purpose"
+          ],
+          "before": "Use this aid while applying Intercultural Conflict Styles at a DHS Desk to a current DHS policy, service, or workplace decision.",
+          "after": "Use this optional aid to prepare for an appropriate DHS service or workplace disagreement. It introduces concepts, not an assessment of a person.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "Direct is not honest. Indirect is not evasive.",
+          "after": "Describe what was communicated and check your interpretation; do not assign a conflict style or developmental stage from an incident.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            1
+          ],
+          "before": "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process.",
+          "after": "Follow applicable reporting, access, consultation, or safety procedures. A communication adjustment does not replace those responsibilities.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Identify the unresolved work issue and one question that would help clarify it. Agree on the appropriate response and evidence for reviewing what happens next.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "heading"
+          ],
+          "before": "Notice",
+          "after": "Clarify the disagreement",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            0
+          ],
+          "before": "Direct / indirect.",
+          "after": "Describe the message and any reported impact, separating observations from interpretations.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Expressive / restrained.",
+          "after": "Ask what the person wants addressed and what would help the conversation; do not infer those needs from identity or delivery.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            2
+          ],
+          "before": "Process object.",
+          "after": "Identify the decision, missing information, or service action involved and who can address it.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "heading"
+          ],
+          "before": "Stop",
+          "after": "Choose the response",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Style as character.",
+          "after": "Use the applicable process when the concern involves conduct, rights, access, or safety; do not settle it with a style explanation.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "ICS as a quiz.",
+          "after": "For an appropriate work disagreement, agree on a communication adjustment without scoring or labeling the person.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "EOAD if it is a complaint.",
+          "after": "Review understanding, participation, and follow-through. Explain what supports retaining, revising, or referring the approach.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "title"
+          ],
+          "before": "Intercultural conflict styles (Stanford & ICS literature)",
+          "after": "Mitchell R. Hammer (2005): The Intercultural Conflict Style Inventory",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "/c/intercultural-conflict-styles",
+          "after": "https://icsinventory.com/media/files/pdfs/ICS%20Validation%202005.pdf",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Evidence for the axes. Inventory not given here.",
+          "after": "Primary research on the two dimensions and four conflict-style combinations. The workplace examples here are original learning applications, not findings about DHS or an individual. This course does not reproduce or administer the inventory.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "The door map.",
+          "after": "Related learning on work disagreement and appropriate response processes. Confirm current responsibilities through the designated office.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "The meeting.",
+          "after": "Related learning about assumptions in team participation. A conflict-style concept does not establish a person’s intercultural-development orientation.",
+          "reason": "Manual full-course revision: distinct DHS practice decisions, model distinctions, evidence limits, appropriate response and optional practice."
+        }
+      ],
+      "referenceRepairs": [
+        {
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "/c/intercultural-conflict-styles",
+          "after": "https://icsinventory.com/media/files/pdfs/ICS%20Validation%202005.pdf",
+          "review": {
+            "status": "accepted",
+            "evidence": "Root and independent coverage reviewer verified Hammer (2005), The Intercultural Conflict Style Inventory: A conceptual framework and measure of intercultural conflict resolution approaches, doi:10.1016/j.ijintrel.2005.08.010. The original source was a self-link to this course; the new HTTPS URL is the author/provider-hosted primary article.",
+            "reviewer": "root and coverage_review",
+            "date": "2026-11-15"
+          }
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-15",
+        "method": "Root full-course manual revision and independent full-pack review of 141 fields, four distinct practice cases and unchanged assessment flags. Primary Hammer research checked; exact job-aid claim narrowed and source self-link replaced with the verified primary article.",
+        "limitations": [
+          "Recorded introduction remains unchanged and is not counted as revised narration.",
+          "Conceptual instruction does not administer or reproduce the ICS Inventory.",
+          "Authored DHS practice examples do not establish a person’s style, motive, competence, or a report of an actual incident."
+        ]
+      }
     }
   ]
 }
