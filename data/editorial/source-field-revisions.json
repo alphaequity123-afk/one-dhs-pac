@@ -3090,6 +3090,209 @@
           "reason": "Independent coverage reviewer read full source/context and accepted exact seven-field set on 2026-11-15. Preserves qualitative privacy, responsible tool use, source URLs and authority limits."
         }
       ]
+    },
+    {
+      "legacyId": "water-module-1-1",
+      "href": "/learn/water-we-swim-in/module-1",
+      "sourceSha256": "ab0db07b11090964cdc1c6c804b8e4881c79cc8f1b01641988731fc875fc90fc",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Most training on culture asks staff to learn about other people's cultures. That matters. But the culture a person grew up in rarely feels like a culture at all. It feels like \"normal,\" the neutral background against which everyone else looks \"cultural.\" For many people in Minnesota's public agencies, mainstream Minnesota culture is the water.",
+          "after": "Learning about other people's cultures matters. This course also asks staff to examine the cultural assumptions within familiar routines. What feels \"normal\" to one person may reflect a particular history and set of expectations. In Minnesota's public agencies, examining mainstream cultural expectations can help staff question what they have treated as a neutral starting point.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            0,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-0",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        },
+        {
+          "field": "summary",
+          "before": "Most training on culture asks staff to learn about other people's cultures. That matters. But the culture a person grew up in rarely feels like a culture at all. It feels like \"normal,\" the neutral background against which everyone else looks \"cultural.\" For many people in Minnesota's public agencies, mainstream Minnesota culture is the water.",
+          "after": "Learning about other people's cultures matters. This course also asks staff to examine the cultural assumptions within familiar routines. What feels \"normal\" to one person may reflect a particular history and set of expectations. In Minnesota's public agencies, examining mainstream cultural expectations can help staff question what they have treated as a neutral starting point.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            0,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-0",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        },
+        {
+          "field": "text",
+          "before": "Put plainly, the people least likely to notice how culture shapes a meeting, a form or a service plan are often the people whose culture shaped them. That is not a flaw in anyone. It is how being inside a culture works.",
+          "after": "Familiar routines can be difficult to question when they fit our own expectations. To examine a meeting, form or service plan, ask whose experience informed it and whose experience might reveal something its designers overlooked.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            0,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-0",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-module-1-2",
+      "href": "/learn/water-we-swim-in/module-1",
+      "sourceSha256": "2095712f9a60633578ac04b7a7c18c4c46462e60fa607236dd70ba43dd388475",
+      "changes": [
+        {
+          "field": "text",
+          "before": "- Patterns are not people. A pattern found across a state or a country describes an average. It cannot tell you how a particular coworker, family or client thinks.",
+          "after": "- **Patterns are not people.** Group-level findings and reported cultural patterns do not establish how a particular coworker, family or client thinks. Use them to prepare questions, then learn from the people involved.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            0,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-0",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-module-6-2",
+      "href": "/learn/water-we-swim-in/module-6",
+      "sourceSha256": "175da68265ab98b65d8221dcaf513dae91406a331376a2950f626233aa7d69a8",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Many people find themselves in more than one stage depending on the day, the topic or the person across the table.",
+          "after": "A response in one situation is not enough to establish a developmental stage. Use the examples to examine assumptions and possible responses, without assigning an assessment result to yourself, a colleague or an organization.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-5",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        },
+        {
+          "field": "text",
+          "before": "The stage most worth a close look in a Minnesota workplace is Minimization.",
+          "after": "Minimization offers a useful question for this course: when does an emphasis on similarity obscure a relevant difference?",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-5",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-module-6-3",
+      "href": "/learn/water-we-swim-in/module-6",
+      "sourceSha256": "f6060fb18b94fb0ef04f5a9fd9571012ee9fa8604abec3ec77fc8723316c0fa7",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Those sound like what Bennett describes. But that is an observation about a cultural style, not a measurement.",
+          "after": "These accounts invite a question about whether an emphasis on sameness can hide relevant differences. They do not establish a developmental stage for Minnesota or its institutions.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-5",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        },
+        {
+          "field": "text",
+          "before": "Many individual Minnesotans will recognize themselves in other stages entirely.",
+          "after": "Individual experience still needs to be explored directly rather than inferred from these accounts.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-5",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-module-6-4",
+      "href": "/learn/water-we-swim-in/module-6",
+      "sourceSha256": "7d99016327018f714e86a35aa6f81843ae3ed2b2f83f47127ca8ac1ca0af5e63",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Each one describes averages or ideal types. They are most useful as mirrors, for noticing your own default settings. They are least useful as labels for other people.",
+          "after": "These frameworks do different work: some compare group-level patterns, some describe communication concepts, and Bennett proposes a developmental model. They cannot be treated as interchangeable measures. Use each within its stated limits to examine assumptions and develop questions; none of the examples here establishes an individual assessment result.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-5",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-module-6-8",
+      "href": "/learn/water-we-swim-in/module-6",
+      "sourceSha256": "a6a858bc8c18308f1a5e6787775d46c70089e42a6c593274fbd66e83c80a9bd2",
+      "changes": [
+        {
+          "field": "text",
+          "before": "But the \"same\" here starts from one picture of a good life, which is what Bennett means by Minimization.",
+          "after": "But the \"same\" here may start from one picture of a good life. Examine whether the standard presentation makes room for Sam’s own goals and choices; this example does not establish anyone’s developmental stage.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-5",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-module-6-9",
+      "href": "/learn/water-we-swim-in/module-6",
+      "sourceSha256": "8130ac35e7130b1e5c73292d8086f870189f07cb3e3657d930db631655bab4d8",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Put a weekly note on your calendar to jot down one moment when the habit changed what you heard, and look back over those notes at the end of the month.",
+          "after": "If you choose this practice, set a time to consider whether the habit changed what you heard and what still needs clarification. Keep identifying or confidential details out of learning notes, and review whether the approach should be retained or revised.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "modules",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--modules-5",
+          "sourceManifest": "community-water-curriculum-batch.json",
+          "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
+        }
+      ]
     }
   ],
   "intentionalExclusions": [
