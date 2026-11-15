@@ -218,7 +218,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const built = buildImport(docs, classified, decisions);
   const editorialPath = `${root}data/editorial/resource-revisions.json`;
   const revisions: EditorialRevision[] = existsSync(editorialPath) ? JSON.parse(readFileSync(editorialPath, "utf8")).revisions : [];
-  const resources = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, revisions);
+  const partialPath = `${root}data/editorial/partial-course-resource-revisions.json`;
+  const partialRevisions: EditorialRevision[] = existsSync(partialPath) ? JSON.parse(readFileSync(partialPath, "utf8")).revisions : [];
+  const resources = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, [...revisions, ...partialRevisions]);
   const skipped = built.skipped;
   writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => resources.filter(pred).length;

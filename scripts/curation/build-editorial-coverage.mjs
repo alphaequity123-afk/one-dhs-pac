@@ -7,6 +7,8 @@ const reviewed=JSON.parse(readFileSync(new URL('data/editorial/resource-revision
 const accepted=new Map(reviewed.map(r=>[r.slug,r]));
 const partial=JSON.parse(readFileSync(new URL('data/editorial/source-field-revisions.json',root),'utf8')).entries;
 const partialById=new Map(partial.map(r=>[r.legacyId,r]));
+const partialCourses=JSON.parse(readFileSync(new URL('data/editorial/partial-course-resource-revisions.json',root),'utf8')).revisions;
+const partialCoursesBySlug=new Map(partialCourses.map(r=>[r.slug,r]));
 const selected=JSON.parse(gunzipSync(readFileSync(new URL('data/kb/source/course-parent-reading.json.gz',root))).toString('utf8'));
 const structured=new Set(selected.entries.map(e=>e.legacyId));
 const lessons=JSON.parse(gunzipSync(readFileSync(new URL('data/kb/source/course-lesson-reading.json.gz',root))).toString('utf8'));
@@ -17,11 +19,14 @@ const entries=rows.map(r=>({slug:r.slug,legacyId:r.legacy_id,route:`/r/${r.slug}
   acceptedTextReplacements:partialById.get(r.legacy_id)?.changes.length??0,
   acceptedCanonicalFieldCount:new Set((partialById.get(r.legacy_id)?.changes??[]).map(c=>JSON.stringify([c.sourceFile,c.sourcePath]))).size,
   partialFieldReview:partialById.has(r.legacy_id),
+  partialCourseInstructionReview:partialCoursesBySlug.has(r.slug),
+  acceptedCourseInstructionFields:partialCoursesBySlug.get(r.slug)?.acceptedCanonicalFieldCount??0,
   recordedTextProtected:protectedKinds.has(r.kind)||r.slug.startsWith('assertive-communication'),
   structurePrepared:structured.has(r.legacy_id),
   sourceSha256:accepted.get(r.slug)?.beforeSha256??null,
   preparedBodySha256:createHash('sha256').update(r.body).digest('hex'),publishedVerified:false}));
 const report={schemaVersion:1,generatedAt:new Date().toISOString(),inventory:entries.length,reviewed:reviewed.length,partiallyRevisedResources:partial.length,acceptedCanonicalSourceFields:new Set(partial.flatMap(r=>r.changes.map(c=>JSON.stringify([c.sourceFile,c.sourcePath])))).size,publishedVerified:0,remaining:entries.length-reviewed.length,
+  partiallyRevisedCourseParents:partialCourses.length,acceptedCourseInstructionFields:partialCourses.reduce((n,r)=>n+r.acceptedCanonicalFieldCount,0),
   note:'Preparation and editorial acceptance are distinct from live publication. Source quotations and recorded transcripts require fidelity checks rather than silent rewriting.',entries};
 writeFileSync(new URL('data/editorial/coverage.json.gz',root),gzipSync(Buffer.from(JSON.stringify(report)),{level:9}));
 console.log(JSON.stringify({inventory:report.inventory,reviewed:report.reviewed,remaining:report.remaining,structuredParents:selected.entries.length}));
