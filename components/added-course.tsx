@@ -1,0 +1,53 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { AddedCourse, AddedPart } from "@/lib/kb/added-courses";
+import { mediaFor, readyParts, type MediaManifest } from "@/lib/media/manifest";
+import { CoursePlayer, type PlayerPart } from "@/components/course-player";
+
+/** The parts to put in the player: those whose media are ready, with their titles. */
+export function playerParts(course: AddedCourse, manifest: MediaManifest | undefined, part: AddedPart | null): PlayerPart[] {
+  return readyParts(manifest, part?.slug).flatMap(media => {
+    const match = course.parts.find(p => p.slug === media.lesson_slug);
+    return match ? [{ ...media, title: match.title }] : [];
+  });
+}
+
+/**
+ * A course written after the export, or one of its parts. The video sits directly under the title so it is in view
+ * without scrolling; everything else on the page works without the media.
+ */
+export function AddedCourseView({ course, part, title, summary, header, manifest = mediaFor(course.slug) }: {
+  course: AddedCourse; part: AddedPart | null; title?: string; summary?: string; header?: ReactNode; manifest?: MediaManifest;
+}) {
+  const media = playerParts(course, manifest, part);
+  const parts = part ? [part] : course.parts;
+  // Title and summary come from the database when given, so an owner's edit shows; the file is the fallback.
+  return <div className="shell">
+    <p className="crumbs"><Link href="/learn">Courses</Link>{part ? <> › <Link href={`/r/${course.slug}`}>{course.title}</Link></> : null}</p>
+    <h1>{title || (part ? `Part ${part.number}. ${part.title}` : course.title)}</h1>
+    {media.length ? <CoursePlayer parts={media} /> : null}
+    {header}
+    <p className="reading lede-text">{summary || (part ? part.summary : course.summary)}</p>
+    {parts.map(p => <section key={p.slug} id={`part-${p.number}`} className="course-part" aria-labelledby={`part-${p.number}-title`}>
+      {part
+        ? <h2 id={`part-${p.number}-title`}>Key points</h2>
+        : <h2 id={`part-${p.number}-title`}><Link href={`/r/${p.slug}`}>Part {p.number}. {p.title}</Link></h2>}
+      <p className="meta">About {p.duration_minutes} minutes, {p.sections.length} chapters</p>
+      {part ? null : <h3>Key points</h3>}
+      <ul className="key-points">{p.key_points.map(k => <li key={k}>{k}</li>)}</ul>
+      <details className="transcript">
+        <summary>Transcript of part {p.number}</summary>
+        <div className="reading">{p.sections.map(s => <div key={s.heading}>
+          <h3>{s.heading}</h3>
+          {s.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
+        </div>)}</div>
+      </details>
+    </section>)}
+    {part
+      ? <p>{course.parts.filter(p => p.slug !== part.slug).map(p => <span key={p.slug}><Link href={`/r/${p.slug}`}>Part {p.number}. {p.title}</Link>. </span>)}<Link href={`/r/${course.slug}#sources`}>Sources</Link> are on the course page.</p>
+      : course.sources.length ? <section id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources</h2>
+          <ul className="source-list">{course.sources.map(s => <li key={s}>{s}</li>)}</ul>
+        </section> : null}
+  </div>;
+}

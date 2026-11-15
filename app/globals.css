@@ -106,3 +106,29 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 
 .site-footer { background: var(--blue-dark); color: #fff; padding: 1.5rem 0; font-size: .92rem; }
 .site-footer a { color: #fff; }
+
+/* Course player: video right under the title, chapters beside it on wide screens and below it on narrow ones. */
+.player-block { margin: .5rem 0 1.25rem; }
+.player { display: grid; gap: 1rem; }
+@media (min-width: 900px) { .player { grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); align-items: start; } }
+.player-media video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: #000; border-radius: 6px; }
+.player-media audio { display: block; width: 100%; margin: .5rem 0; }
+.part-choice, .listen-choice { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.choice { font: inherit; font-size: .95rem; border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 6px; padding: .4rem .9rem; cursor: pointer; }
+.choice[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.chapters-title { font-size: 1.05rem; margin: 0 0 .4rem; }
+.chapters ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .chapters ol { max-height: 56vh; overflow-y: auto; } }
+.chapter { display: flex; gap: .75rem; width: 100%; text-align: left; font: inherit; font-size: .97rem; background: none; border: 0; border-bottom: 1px solid var(--line); padding: .5rem .4rem; cursor: pointer; color: var(--ink); }
+.chapter:hover { background: var(--panel); }
+.chapter.is-current { background: #e8f0f8; box-shadow: inset 4px 0 0 var(--blue); font-weight: 600; }
+.chapter-time { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.2rem; }
+.lede-text { font-size: 1.15rem; margin-top: 1rem; }
+.course-part { margin-top: 1.5rem; }
+.key-points { max-width: 46rem; padding-left: 1.2rem; }
+.key-points li { margin-bottom: .4rem; }
+.transcript { max-width: 46rem; margin: 1rem 0; border-top: 1px solid var(--line); padding-top: .6rem; }
+.transcript summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+.transcript h3 { margin-top: 1.2rem; }
+.source-list { max-width: 46rem; padding-left: 1.2rem; font-size: .95rem; }
+.source-list li { margin-bottom: .5rem; }

@@ -5,3 +5,4 @@ node_modules
 *.tsbuildinfo
 data/kb/*.jsonl
 __pycache__/
+public/media/
