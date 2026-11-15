@@ -15,4 +15,7 @@ describe("readable imported content", () => {
     expect(readableImportBody('/images/people.webp <p>Only if A &amp; B apply, use &#8220;the required route&#8221;.</p>'))
       .toBe('Only if A & B apply, use “the required route”.');
   });
+  it("does not remove an images segment from an external source URL", () => {
+    expect(readableImportBody('W3C Images Tutorial (https://www.w3.org/WAI/tutorials/images/)')).toBe('W3C Images Tutorial (https://www.w3.org/WAI/tutorials/images/)');
+  });
 });

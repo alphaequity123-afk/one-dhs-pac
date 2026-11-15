@@ -14,7 +14,7 @@ export function readableImportBody(source: string, extraIds: string[] = []): str
     .replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, entity => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'", "&nbsp;": " " })[entity]!)
     .replace(/&#(x[\da-f]+|\d+);/gi, (_match, number: string) => { const value = number.startsWith("x") ? parseInt(number.slice(1), 16) : Number(number); return value > 0 && value <= 0x10ffff ? String.fromCodePoint(value) : ""; });
   // Exported image locations are presentation metadata, not instructional prose.
-  text = text.replace(/\/images\/[^\s<>()]+/g, " ");
+  text = text.replace(/(^|[\s(])\/images\/[^\s<>()]+/g, "$1 ");
   // Protect source and related-course URLs while removing stray internal identifiers.
   const urls: string[] = [];
   text = text.replace(/https?:\/\/[^\s<>()]+|\/(?:courses|c|r|learn|community|media)\/[^\s<>()]+/g, url => `URLPLACEHOLDER${urls.push(url) - 1}END`);

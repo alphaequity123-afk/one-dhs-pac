@@ -13,7 +13,7 @@ it("binds every structured parent reading view to the exact exported source", ()
     const source = byId.get(entry.legacyId);
     expect(source?.href).toBe(entry.href);
     expect(createHash("sha256").update(source.text).digest("hex")).toBe(entry.sourceSha256);
-    expect(entry.body).not.toContain("/images/");
+    expect(entry.body).not.toMatch(/(?:^|\s)\/images\//);
     expect(entry.body).not.toContain("Original instructional build");
     expect(entry.body.split("\n\n").length).toBeGreaterThan(3);
   }
