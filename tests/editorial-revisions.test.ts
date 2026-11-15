@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { applyEditorialRevisions, editorialSourceHash } from "../lib/kb/editorial";
 import type { ImportResource } from "../scripts/kb/build-import";
-import { assertCourseFieldChange, type ReferenceRepair } from "../lib/kb/course-field-guards";
+import { assertCourseFieldChange, type ReferenceRepair, type AssetRepair } from "../lib/kb/course-field-guards";
 import fieldBundle from "../data/editorial/course-field-revisions.json";
 import resourceBundle from "../data/editorial/resource-revisions.json";
 
@@ -22,14 +22,14 @@ describe("reviewed editorial revisions", () => {
   it("rejects duplicate revisions", () => {
     expect(() => applyEditorialRevisions([source], [revision, revision])).toThrow("Duplicate");
   });
-  it("contains only eleven reviewed courses and preserves their recorded media fields", () => {
-    expect(fieldBundle.courses).toHaveLength(11);
-    expect(resourceBundle.revisions).toHaveLength(66);
+  it("contains only twelve reviewed courses and preserves their recorded media fields", () => {
+    expect(fieldBundle.courses).toHaveLength(12);
+    expect(resourceBundle.revisions).toHaveLength(79);
     for (const course of fieldBundle.courses) {
       expect(course.review.status).toBe("accepted");
       for (const change of course.changes) {
-        expect(change.path.some(key => ["introTranscript", "introAudio", "transcript", "captions", "src", "correct", "recommended"].includes(String(key)))).toBe(false);
-        expect(() => assertCourseFieldChange(change, (course as { referenceRepairs?: ReferenceRepair[] }).referenceRepairs)).not.toThrow();
+        expect(change.path.some(key => ["introTranscript", "introAudio", "transcript", "captions", "correct", "recommended"].includes(String(key)))).toBe(false);
+        expect(() => assertCourseFieldChange(change, (course as { referenceRepairs?: ReferenceRepair[] }).referenceRepairs, (course as { assetRepairs?: AssetRepair[] }).assetRepairs, course.courseId)).not.toThrow();
         expect(change.before).not.toBe(change.after);
       }
     }

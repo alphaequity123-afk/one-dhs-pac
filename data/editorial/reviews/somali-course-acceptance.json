@@ -1,0 +1,116 @@
+{
+  "status": "accepted_written_course_editorial_review",
+  "reviewedAt": "2026-11-15T16:21:03.797076+00:00",
+  "reviewer": "coverage_review",
+  "courseId": "somali-minnesota-brief",
+  "candidatePath": "C:\\Users\\garyb\\Downloads\\One DSD Equity Program (11)\\one-dhs-editorial-content\\output\\somali-complete-candidate.json",
+  "candidateSha256": "28f960d677781789492640a9d0abd3d241ef5c9844704dc9cbd26d8f00426100",
+  "changedStringFields": 444,
+  "lessonsRead": 12,
+  "scope": "Complete written lesson sequences, questions, answer coherence, learning/application fields, job aid, titles, metadata, image alt/captions, course framing and source notes read independently. Acceptance applies to 444 exact original-to-final field changes, including one explicitly reviewed diagram-path replacement. All assessment structure and recorded introduction remain unchanged.",
+  "checks": {
+    "exactBefore": true,
+    "uniquePaths": true,
+    "appliedEqualsFinal": true,
+    "leafStructureUnchanged": true,
+    "assessmentFlagsAndCategoriesUnchanged": true,
+    "recordedTranscriptUnchanged": true,
+    "hrefChangesExplicitlyDeclared": true,
+    "soleAssetPathRepairExplicitlyReviewed": true
+  },
+  "referenceRepairs": [
+    {
+      "fieldId": 433,
+      "path": [
+        "sources",
+        1,
+        "href"
+      ],
+      "before": "https://www.umn.edu/",
+      "after": "https://www.health.state.mn.us/docs/people/wic/localagency/culture/somali.pdf",
+      "reason": "Full-source editorial review: precise evidence limits, clear staff actions and lesson-specific application without group assumptions."
+    },
+    {
+      "fieldId": 435,
+      "path": [
+        "sources",
+        2,
+        "title"
+      ],
+      "before": "MDH — Families of children with autism in the Somali community (2014)",
+      "after": "MDH — A Qualitative Study of Families of Children with Autism in the Somali, Hmong and Latino Communities in Minnesota (2014)",
+      "reason": "Full-source editorial review: precise evidence limits, clear staff actions and lesson-specific application without group assumptions."
+    },
+    {
+      "fieldId": 436,
+      "path": [
+        "sources",
+        2,
+        "href"
+      ],
+      "before": "https://www.leg.state.mn.us/docs/2014/mandated/140404.pdf",
+      "after": "https://www.lrl.mn.gov/docs/2014/mandated/140404.pdf",
+      "reason": "Full-source editorial review: precise evidence limits, clear staff actions and lesson-specific application without group assumptions."
+    },
+    {
+      "fieldId": 438,
+      "path": [
+        "sources",
+        3,
+        "href"
+      ],
+      "before": "https://www.ucare.org/",
+      "after": "https://snpalliance.org/wp-content/uploads/2021/02/UCare-Somali-Circles-of-Health-Jan-2020.pdf",
+      "reason": "Full-source editorial review: precise evidence limits, clear staff actions and lesson-specific application without group assumptions."
+    }
+  ],
+  "assetRepairs": [
+    {
+      "path": [
+        "course",
+        "lessons",
+        2,
+        "blocks",
+        0,
+        "src"
+      ],
+      "before": "/images/course-sm/iceberg.png",
+      "after": "/images/course-sm/observation-inquiry-service.svg",
+      "sourceFile": "C:\\Users\\garyb\\Downloads\\One DSD Equity Program (11)\\one-dhs-ask-repair\\output\\observation-inquiry-service.svg",
+      "sha256": "f6389222fb177b833e9aa340b3081cd0b9111ce3ff54544e7e528567ebff831d",
+      "review": "Four actual live image assets inspected. Previous iceberg embedded unsupported group profiles and child-welfare-harm wording. Replacement native diagram and its full 3840x2160 render independently inspected: readable, unclipped, solid white, matches observation/inquiry/service teaching. Alt wording and packet illustrative caption checked against actual images. No depicted ethnicity, religion or location inferred from appearance."
+    }
+  ],
+  "evidenceReviewed": [
+    {
+      "url": "https://www.mncompass.org/topics/demographics/cultural-communities/somali",
+      "scope": "2024 total versus pooled 2020-2024 measures, changed ancestry collection, denominators and uncertainty; no growth comparison."
+    },
+    {
+      "url": "https://www.lrl.mn.gov/docs/2014/mandated/140404.pdf",
+      "scope": "Historical qualitative study: 33 key informants and 70 parents, including 38 Somali parents; methods and findings do not establish prevalence or individual causes."
+    },
+    {
+      "url": "https://snpalliance.org/wp-content/uploads/2021/02/UCare-Somali-Circles-of-Health-Jan-2020.pdf",
+      "scope": "January 2020 participant accounts and cultural-assets context, not a universal health or belief profile."
+    },
+    {
+      "url": "https://www.mnhs.org/mnopedia/search/index/somali-and-somali-american-experiences-minnesota",
+      "scope": "Historical migration, settlement, oral histories and institutional arrangements for religious practice."
+    },
+    {
+      "url": "https://www.somalimuseum.org/mission-and-history",
+      "scope": "Museum mission and collections/program purpose, not a current service-referral certification."
+    },
+    {
+      "url": "https://mn.gov/dhs/about-us/outreach-engagement/advisory-councils-task-forces/cultural-ethnic-communities-council/",
+      "scope": "Council advisory role on inequities within DHS programs."
+    }
+  ],
+  "limitations": [
+    "MDH-hosted May 2025 Somali Culture and Foods guide could not be retrieved in full (403). Exact URL/title retained for supplementary traceability only. Guide-specific greeting, family, gender and clan claims are not accepted as verified source findings.",
+    "Recorded introduction still includes older framing about clan, disability stigma and fear of child protection. The written revision removes unsupported source attribution and narrows individual inference. This written/spoken discrepancy requires a separate media review; no narration, synchronization or completed-video acceptance is claimed.",
+    "Three existing photographic/illustrative assets inspected for alt accuracy; no identity, provenance or image-license certification. Replacement diagram is authored instructional content, not a validated research model. Course duration has not been retimed.",
+    "Primary checks are claim-specific; no comprehensive certification of all historical facts, current service availability or legal procedures is implied."
+  ]
+}
