@@ -29,7 +29,7 @@ if (checkOnly) { console.log(JSON.stringify(summary, null, 1)); process.exit(rej
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set.");
-const db = postgres(url, { max: 1, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp/.test(url) ? false : "require" });
+const db = postgres(url, { max: 1, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : "require" });
 
 for (const t of taxonomy.topics) await db`insert into topics (id, title, outcome_area_id, sort) values (${t.id}, ${t.title}, ${t.outcome_area_id}, ${t.sort})
   on conflict (id) do update set title = excluded.title, outcome_area_id = excluded.outcome_area_id, sort = excluded.sort`;

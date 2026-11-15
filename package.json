@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "one-dhs-people-access-culture",
   "version": "0.1.0",
   "private": true,
@@ -15,7 +15,7 @@
     "kb:build": "node scripts/kb/build-import.ts",
     "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",
     "kb:blocks": "node --env-file-if-exists=.env.local scripts/kb/load-blocks.ts",
-    "kb:embed": "node --env-file-if-exists=.env.local scripts/kb/embed.ts",
+    "kb:embed": "node --env-file-if-exists=.env.local scripts/kb/load.ts --embed",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db/migrate.ts",
     "ask:eval": "node --env-file-if-exists=.env.local scripts/eval/run.ts"
   },
