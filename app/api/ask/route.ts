@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ask } from "@/lib/ask/ask";
+import { ask, type AskProgress } from "@/lib/ask/ask";
 import { databaseConfigured } from "@/lib/db";
 
 export const maxDuration = 120;
@@ -10,13 +10,35 @@ const Body = z.object({
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
 });
 
+const STREAM_TYPE = "application/x-ndjson";
+
 export async function POST(request: Request) {
   if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
+
+  // A page that asks for it gets the answer line by line as it is written; anything else gets one finished reply.
+  if (request.headers.get("accept")?.includes(STREAM_TYPE)) {
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        let open = true;
+        const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
+        try {
+          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event));
+          send({ type: "done", answer: result.answer, citations: result.citations, outcome: result.outcome, timings: result.timings });
+        } catch (error) {
+          console.error("ask failed", error);
+          send({ type: "error", error: "Ask could not answer just now. Please try again." });
+        } finally { open = false; try { controller.close(); } catch { /* already closed */ } }
+      },
+    });
+    return new Response(stream, { headers: { "content-type": `${STREAM_TYPE}; charset=utf-8`, "cache-control": "no-store, no-transform", "x-accel-buffering": "no" } });
+  }
+
   try {
     const result = await ask(parsed.data.question, parsed.data.history);
-    return NextResponse.json({ answer: result.answer, citations: result.citations, outcome: result.outcome });
+    return NextResponse.json({ answer: result.answer, citations: result.citations, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);
     return NextResponse.json({ error: "Ask could not answer just now. Please try again." }, { status: 502 });
