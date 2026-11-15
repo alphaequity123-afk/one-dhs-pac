@@ -20480,6 +20480,1720 @@
           "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf"
         ]
       }
+    },
+    {
+      "courseId": "critical-incidents-in-the-work",
+      "sourceSha256": "3250730498f964cf3d85fb82bf77ebbb34c5c176d11109dfb384c442cd9a53cb",
+      "changes": [
+        {
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "When a workday surprises you, start by noticing what happened. Then choose a response: change a channel of communication, or use the appropriate reporting or consultation process.",
+          "after": "Examine a surprising or troubling event in DHS work: distinguish observation from interpretation, learn whose perspective is missing, and choose an appropriate response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For all DHS employees. Voluntary. This course does not assign a score or a stage. Critical-incident methods ask you to write what happened, what it meant, and what you will change. Not a restorative process for EOAD matters.",
+          "after": "Voluntary learning for DHS staff. This course uses a structured reflection sequence, without assigning a score or a developmental stage. It supports learning from work events; it does not conduct an investigation, determine intent, or replace required reporting, consultation, or response procedures.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            0
+          ],
+          "before": "Identify how critical incidents in the work affects a DHS decision, service, or workplace process.",
+          "after": "Distinguish what is observed, what someone reports, and what remains an interpretation in a DHS service or workplace incident.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            1
+          ],
+          "before": "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+          "after": "Examine how expectations about communication, authority, or participation affect the response without treating community identity as an explanation for an individual.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Choose a proportionate next step within your role, including an established reporting process where applicable, and explain how follow-up will test the response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            0
+          ],
+          "before": "Make and reconsider scenario decisions without being assigned a score.",
+          "after": "Use the scenario choices and feedback to examine the reasoning behind different responses.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "Try the optional reflection sequence using a fictional or appropriately de-identified example; no personal account or saved commitment is required.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            2
+          ],
+          "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
+          "after": "Identify what additional evidence or perspective would help you retain, revise, or refer a practice in your work.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Select a service or workplace event suitable for learning. Identify what is known, what needs clarification, and who can act on the concern. Keep any required response separate from the optional learning exercise.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Identify what is known, what needs clarification, who can act on the concern, and how to evaluate the response. Follow any required process separately from the optional learning exercise.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "title"
+          ],
+          "before": "What counts",
+          "after": "Recognize an incident worth examining",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "Not every difficult feeling. A miss you can point to in the work.",
+          "after": "A surprising interaction can reveal an unexamined expectation. Examine what happened and its effect without dismissing reported harm or assuming motive.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "caption"
+          ],
+          "before": "Write the process. If you need a villain, you are already ranking people.",
+          "after": "Examine the event, its impact, and the responsibilities it raises. Careful inquiry does not remove accountability.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "<p>Critical-incident methods ask you to describe what happened, what it meant to the people there, and what you would do differently. This course keeps that shape. It drops the classroom role-play that turns a colleague into a case study without their consent.</p>",
+          "after": "<p>In this course, a critical incident is a specific work event that challenges an expectation or reveals a question about access, participation, or treatment. It may involve a misunderstanding, a useful surprise, or reported harm. The purpose is to understand the event well enough to respond; it is not to decide in advance that the problem is either an individual personality or a process.</p><p>Consider a hypothetical DHS service conversation. A person says that a notice is difficult to understand. The staff member repeats its wording more loudly. The person stops asking questions, and the record says the explanation was accepted. What is established? The person reported difficulty, the wording was repeated, and no further question was heard. Understanding and agreement have not been established. The next conversation should clarify what the person needs to understand or act on the notice.</p><p>An intercultural review examines the expectations behind the response. Did staff assume that repetition would solve the problem, that questions signal unwillingness, or that silence means agreement? Those are questions about practice, not conclusions about a person or community. Acknowledge the reported difficulty and address any immediate access or reporting responsibility while further information is gathered. Avoiding unsupported motive claims must not become a reason to minimize harm.</p>",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "question"
+          ],
+          "before": "A joke in standup landed as harm. What is the strongest first move?",
+          "after": "A colleague reports that a joke during a DHS team meeting caused harm. Which response best supports both careful inquiry and appropriate responsibility?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Name what was said and what the process allowed. Repair the work. If it is a complaint, use EOAD — not a circle.",
+          "after": "Acknowledge the concern, distinguish the reported words and impact from assumptions about motive, and follow the applicable response or reporting process.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Focus on the process, and use the appropriate reporting process when a concern requires it.",
+          "after": "Correct. The report deserves a response without requiring the person to prove motive before being heard. Establish what is known within your role and use the appropriate process; a learning discussion cannot decide whether a formal concern is resolved.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "Story circles are not the civil-rights process. Asking the harmed person to teach is theater.",
+          "after": "A personality judgment, dismissal, or request that the affected person teach the team does not address the concern. Acknowledge the report, avoid unnecessary public discussion, and clarify the response required through the responsible office.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Clarify the immediate access or workplace concern within your role and identify the office responsible for any required response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team treats silence as agreement and closes the issue without learning whether the person can use the information.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Ask one relevant question about the reported difficulty, and agree who will address it and check the result.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “What counts” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+          "after": "Identify a specific service or workplace event and distinguish a supported observation from an unsupported conclusion about understanding, agreement, or motive.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Not every difficult feeling. A miss you can point to in the work.",
+          "after": "A surprising event can reveal a gap between staff expectations and another person’s experience. Examine that gap without assuming a cultural explanation.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Silence, tone, or a brief response does not establish understanding, agreement, or motive. Ask the question the evidence leaves open.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Careful inquiry and accountability belong together. Attend to reported harm and applicable responsibilities while distinguishing facts from interpretations.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Use this lesson’s scenario and feedback to test your reasoning. The optional practice supports application without requiring a saved or shared personal account.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Ask one relevant question about the reported difficulty, and agree who will address it and check the result.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: during a DHS service call, a person says a notice is hard to understand. Staff repeat the same wording. The person becomes quiet, and the note says the explanation was accepted.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What can the team reasonably conclude?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Silence establishes that the explanation was understood.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "The absence of a further question does not establish understanding or agreement.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "The person is unwilling to cooperate with the service process.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "The event does not establish motive. The person already identified a difficulty that needs attention.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "The difficulty was reported; understanding and the support needed still require clarification.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Ask what remains unclear and what would help the person understand or act on the notice.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after What counts?",
+          "after": "What expectation would you examine in an appropriate incident from your work?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+          "after": "Describe the specific event and what is known.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify the conclusion that still needs support.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Choose an open question or required response that fits your role.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "title"
+          ],
+          "before": "Write it without a villain",
+          "after": "Separate facts, accounts, and interpretations",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "What happened. Who the process was built for. What you will change.",
+          "after": "Write a usable account of the event, the expectations involved, the reported impact, and the next question or response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Four lines",
+          "after": "Four parts of a working account",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "What happened (observable).",
+          "after": "Describe the event specifically. Distinguish what you observed from what another person reported, and use exact quotations only when the wording is known.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Who the process was built for.",
+          "after": "Identify the expectation or process involved. Ask what staff assumed people could understand, access, disclose, or do; do not treat that assumption as a finding.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Who it was harder for.",
+          "after": "Describe the reported or observed effect, whose perspective is missing, and what remains uncertain. A person’s account is evidence of their experience; it is not proof of every proposed explanation. Practice example: a note says, “The parent was angry and refused the plan.” The words actually heard were, “Tuesday will not work for us.” Record those words and the question still unanswered: which part of the proposed arrangement is not workable? Tone alone does not establish refusal or motive.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "Record a change, explain why the current practice remains, or name the required reporting process, with a date for follow-up.",
+          "after": "Identify the next question or response, who is responsible, and when follow-up is useful. Evidence may justify retaining a practice, revising it, or using a required process. Ask a relevant, open question such as, “What would make that arrangement workable, or is another option needed?” Do not supply a cultural explanation before hearing the person’s account. Keep identifiable case or personnel information in the appropriate record, not in shared learning notes.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Distinguish the event record from a hypothesis, and identify who can clarify the missing information appropriately.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A subjective description becomes a durable record of someone’s character, shaping later decisions without supporting evidence.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Correct an unsupported characterization through the appropriate record process and identify the question needed for the next conversation.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Write it without a villain” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+          "after": "Prepare an account that separates observation, reported experience, interpretation, and an unanswered question about a DHS service or workplace process.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Describe the event carefully before deciding what it means. Consider whose experience the current process includes and what remains unclear.",
+          "after": "A useful account identifies what was observed and what was reported, without presenting an interpretation as a fact.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful.",
+          "after": "The expectations built into a process deserve examination, including assumptions about time, language, disclosure, and participation. Relevant questions should allow correction. A learning note should not collect identifying information that belongs in a protected record.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use this lesson’s scenario and feedback to test your reasoning. The optional practice supports application without requiring a saved or shared personal account.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Correct an unsupported characterization through the appropriate record process and identify the question needed for the next conversation.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: the record describes a parent as angry and refusing a service plan. The documented words are, “Tuesday will not work for us.” No question about the schedule was asked.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "Which account best supports the next conversation?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "The parent’s culture makes agreement with staff difficult.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "No evidence in this event establishes a cultural explanation or an individual preference.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Remove the concern because the note contains an interpretation.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "The reported difficulty remains relevant. Preserve what is known while distinguishing it from interpretation.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Record the statement, identify the interpretation, and ask which part of the arrangement is not workable.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. The account preserves the person’s concern and identifies the question needed before treating it as refusal.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Write it without a villain?",
+          "after": "Which part of a working account needs clearer evidence?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+          "after": "Separate observations and reported experience from interpretation.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify a missing perspective or unanswered question.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Keep the information in the appropriate record and use an appropriate route to clarify it.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "title"
+          ],
+          "before": "When a circle is not the method",
+          "after": "Distinguish learning from a required response",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "Learning versus a complaint.",
+          "after": "A voluntary learning discussion can build understanding. It cannot investigate or settle a concern that belongs in an established reporting process.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>UNESCO story circles are a learning method. They are not how DHS processes harassment. Conflict at Work already made this distinction. If the incident is a civil-rights matter, stop treating the write-up as an investigation. Point to EOAD.</p>",
+          "after": "<p>UNESCO’s Story Circles are a structured method for developing intercultural competence. That learning purpose is different from determining what happened in a workplace complaint or deciding what an agency must do. This course does not teach Story Circle facilitation or authorize its use as a substitute for an established DHS process.</p><p>In a hypothetical DHS team meeting, a colleague reports repeated racial jokes. The supervisor suggests that everyone share a personal story so the group can move on. The proposed activity does not answer the reporting question and may put pressure on the colleague to disclose more, accept an apology, or speak in front of the people involved. Follow the applicable reporting and response procedures with Human Resources, Equal Opportunity and Access, or another responsible office. Explain the relevant privacy limits rather than promising absolute confidentiality.</p><p>Within your role, acknowledge the concern and preserve information through the appropriate channel. Do not use a training exercise to interview witnesses, test credibility, establish motive, or negotiate whether a report will proceed. Broader team learning may be useful, but its timing and format should not interfere with the required response or make the affected person responsible for educating colleagues. A later apology or successful learning session does not by itself establish that the concern is resolved.</p>",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Clarify your reporting and response responsibilities with the designated office rather than using a learning session to determine them.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "An optional activity puts pressure on a colleague to retell or settle a concern that needs a formal response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Use the applicable process and decide separately whether broader learning is appropriate, with attention to the affected person and any ongoing review.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “When a circle is not the method” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+          "after": "Explain when an optional intercultural learning exercise must remain separate from an established complaint, reporting, or response process.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Learning versus a complaint.",
+          "after": "Learning activities and formal response processes have different purposes and different authority.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "An affected person need not become the teaching example or reassure colleagues as a condition of having a concern addressed.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Use the responsible office and explain privacy limits; optional participation does not establish that a complaint is withdrawn or resolved.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use this lesson’s scenario and feedback to test your reasoning. The optional practice supports application without requiring a saved or shared personal account.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Use the applicable process and decide separately whether broader learning is appropriate, with attention to the affected person and any ongoing review.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a colleague reports repeated racial jokes at work. The supervisor proposes a voluntary story-sharing session to settle the concern.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What is the appropriate distinction?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "The group can decide whether the report is serious enough to continue.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "A group learning exercise does not determine reporting or response obligations.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "A willingness to attend the session means the colleague withdraws the concern.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Participation does not establish withdrawal, agreement, or resolution.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Follow the applicable response process; any learning activity has a separate purpose and cannot replace it.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. The responsible process addresses the concern. Learning must not pressure the colleague or interfere with that response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after When a circle is not the method?",
+          "after": "How would you distinguish an optional learning activity from a concern that requires an established response?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+          "after": "Identify the concern without investigating beyond your role.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Confirm the responsible process and its privacy limits.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Keep any later learning activity separate from deciding or settling the concern.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "title"
+          ],
+          "before": "One incident",
+          "after": "Apply the reflection and test the response",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "Four lines. Then use Humility vs. Checklist if you reached for a fact sheet.",
+          "after": "Use one appropriate example to connect careful observation, an open question, an authorized response, and evidence of what happened next.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Apply this",
+          "after": "Optional practice: from an incident to follow-up",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Name one workday that surprised you.",
+          "after": "Choose a fictional or appropriately de-identified DHS service or workplace example. If an actual concern requires reporting, follow that process independently of this learning activity.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Write the four lines.",
+          "after": "Write the event, the relevant expectation, the effect or missing perspective, and a next question or response. Explain what supports your interpretation and what would lead you to reconsider it.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Consent: do not make a colleague the case study in a staff meeting.",
+          "after": "Identify what you can do within your role and what needs another person’s authority. Do not turn a colleague or service user into a shared case study without appropriate permission, and do not treat permission as a substitute for information-handling requirements.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "If the incident involves harm that requires reporting, use the responsible office and its reporting process.",
+          "after": "Decide how to examine the result. For example, offering written input before a planning meeting creates another opportunity to contribute; it does not prove that people influenced the decision. Check whose views were received, how they were considered, and which barriers remain. Use Cultural Humility vs. a Checklist if you find yourself treating a cultural brief as an explanation of the person. Return to relevant questions and evidence, then explain why you would retain, revise, or refer the practice.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Identify who can authorize the response and who can help examine participation, experience, and decision evidence.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team reports success because it introduced an activity, without checking whether the original barrier changed.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Agree what evidence to examine and when. Use the findings to retain, revise, or refer the approach, and explain the result to the people involved where appropriate.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “One incident” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+          "after": "Apply the reflection sequence to an appropriate example and identify evidence for evaluating an authorized response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Four lines. Then use Humility vs. Checklist if you reached for a fact sheet.",
+          "after": "A defensible response follows from the evidence and the authority of the people involved; it need not always be a change.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Offering a new channel is an action. Its value must be examined through participation, experience, and the decision that follows.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Follow-up should explain what was learned, what remains uncertain, and why a practice will be retained, revised, or referred.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use this lesson’s scenario and feedback to test your reasoning. The optional practice supports application without requiring a saved or shared personal account.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Agree what evidence to examine and when. Use the findings to retain, revise, or refer the approach, and explain the result to the people involved where appropriate.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a DHS planning team offers written input before meetings after staff report difficulty contributing during fast discussions. The leader wants to call the change a success because the new option exists.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What should the team examine next?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "The existence of the option proves that participation is now equitable.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "An available option is evidence of an action, not proof of its effect.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "No practice should be retained unless every person uses the same option.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Different options can meet different needs. Uniform use is not the relevant success criterion.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Examine whose input was received, how it influenced the discussion, and what barriers remain.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Combine the record of participation with relevant accounts and decision evidence before retaining or revising the approach.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after One incident?",
+          "after": "What would help you judge whether a response is useful?",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+          "after": "Identify the barrier or question the response addresses.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Choose relevant evidence of participation, experience, and consequences.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree who will review the evidence and how it will inform the next decision.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "Observable facts. Who the process was built for. A change or a door. No villain. No circle for a complaint.",
+          "after": "A reflection sequence for distinguishing the event, the expectation, the effect, and an appropriate response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "quote"
+          ],
+          "before": "If you need a villain, you are already ranking people.",
+          "after": "Describe what is known, identify what remains uncertain, and respond within your responsibilities.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "purpose"
+          ],
+          "before": "Use this aid while applying Critical Incidents in the Work to a current DHS policy, service, or workplace decision.",
+          "after": "Use this optional learning aid to examine a DHS service or workplace event. Choose a fictional or appropriately de-identified example; this is not an investigation or a reporting form.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "If you need a villain, you are already ranking people.",
+          "after": "A careful account does not excuse harm. Distinguish observation from interpretation while attending to the person’s reported experience.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            1
+          ],
+          "before": "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process.",
+          "after": "Follow the applicable reporting, consultation, or response process when the concern requires it. Learning activities do not replace those responsibilities.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Identify the most important unanswered question and the person or office able to address it. Explain what would help you evaluate the response.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "heading"
+          ],
+          "before": "Write",
+          "after": "Prepare the account",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            0
+          ],
+          "before": "What happened.",
+          "after": "Describe the event, separating observations from another person’s reported account.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Built for / harder for.",
+          "after": "Identify the expectation or process involved and the effect that is reported or observed.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            2
+          ],
+          "before": "Dated change or honest identical default.",
+          "after": "State what remains uncertain and whose relevant perspective is missing.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            3
+          ],
+          "before": "Use the appropriate reporting process when someone has been harmed.",
+          "after": "Choose a question, an authorized action, or the applicable response process; identify responsibility and useful follow-up.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "heading"
+          ],
+          "before": "Do not",
+          "after": "Protect the purpose of the exercise",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Use a colleague as a case study without consent.",
+          "after": "Keep identifying information out of shared learning notes and follow applicable information-handling requirements.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "Treat a story circle as EOAD process.",
+          "after": "Do not use a learning activity to investigate, settle, or bypass a complaint.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "Make the person who was harmed into the curriculum.",
+          "after": "Do not make a colleague or service user responsible for teaching others about a concern they raised.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Method shape. Not a DHS investigation.",
+          "after": "This link returns to the course’s own reflection sequence. It does not establish an independently validated method or authorize a DHS investigation.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "When the incident belongs at a door.",
+          "after": "Related guidance on distinguishing learning from an established response process. For the separate learning purpose of Story Circles, see UNESCO’s Manual for Developing Intercultural Competencies: https://unesdoc.unesco.org/ark:/48223/pf0000370336",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "Notice without ranking.",
+          "after": "Related learning on considering different perspectives without ranking a person or inferring individual needs from group identity.",
+          "reason": "Full-course manual revision: specific DHS learning sequence, evidence and authority limits, optional practice, distinct scenarios and usable follow-up."
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-15",
+        "method": "Root manual full-course revision and independent full-course, assessment, job-aid and source review; 136 exact fields accepted, including four distinct scenarios and governance instruction.",
+        "limitations": [
+          "Recorded introduction remains unchanged and is not counted as revised narration.",
+          "Learning scenarios are authored applications, not reports of actual DHS incidents.",
+          "Acceptance covers instructional language and source fidelity; linked materials are not all independently certified."
+        ]
+      }
     }
   ]
 }
