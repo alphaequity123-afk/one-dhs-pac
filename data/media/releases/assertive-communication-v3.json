@@ -1,0 +1,65 @@
+{
+  "course": "assertive-communication--part-2",
+  "version": 3,
+  "durationSeconds": 869.375,
+  "dimensions": [
+    3840,
+    2160
+  ],
+  "chapters": 8,
+  "portraits": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8"
+  ],
+  "sourceSha256": "81e8322a18c100485fb3320961e14be429e71cbd357f87d30727408ee3fc4af2",
+  "files": [
+    {
+      "key": "assertive-communication/v3/video.mp4",
+      "bytes": 148210696,
+      "sha256": "824e1d70695b2a6d7fab893be1f837752a3f9ccd00e55adb44e1ed49156279a5",
+      "verified": true
+    },
+    {
+      "key": "assertive-communication/v3/audio.mp3",
+      "bytes": 20866221,
+      "sha256": "85c4004df2347be60ab449f839f03c30ac9d0736f8e57a644b7a61d4660654f1",
+      "verified": true
+    },
+    {
+      "key": "assertive-communication/v3/poster.png",
+      "bytes": 1096616,
+      "sha256": "015afe02fce8af7514a9fb62d0fbb32030668e0c2fe2848197c482dd2db187f8",
+      "verified": true
+    },
+    {
+      "key": "assertive-communication/v3/captions.vtt",
+      "bytes": 25233,
+      "sha256": "88680fc988aefb6e98b39f61b655d3bb69cc4d056378466e5d8bb9f47639e727",
+      "verified": true
+    },
+    {
+      "key": "assertive-communication/v3/transcript.txt",
+      "bytes": 16715,
+      "sha256": "97335efcf69acc026ca341170dcc56435a469a4f9fd5ed3cbb9430e5618a5b5c",
+      "verified": true
+    },
+    {
+      "key": "assertive-communication/v3/chapters.json",
+      "bytes": 762,
+      "sha256": "7c391b8e000b4590e0ae08a766ed684aa5a753fba8763ddf6f685b1ecf00434b",
+      "verified": true
+    }
+  ],
+  "checks": {
+    "decodedScreens": 60,
+    "verifiedAudioTakes": 32,
+    "clippedSamples": 0,
+    "captionCues": 263
+  }
+}
