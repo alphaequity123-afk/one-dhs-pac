@@ -3293,6 +3293,43 @@
           "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
         }
       ]
+    },
+    {
+      "legacyId": "research-colombian-disability-0",
+      "href": "/minnesota-communities/colombian",
+      "sourceSha256": "e198aa3f86bbbb07ffa707d0c073e7bf1152a8727d71fa8be4a9fc80025759b0",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Which language do you prefer for meetings and written materials: Spanish, English or both? If you sign, which sign language do you use?",
+          "after": "Which language or languages do you prefer for meetings and written materials? If you use a sign language, which one?",
+          "sourceFile": "lib/content/community-research/colombian.json",
+          "sourcePath": [
+            "disability",
+            "questions",
+            6
+          ],
+          "sourceRecordId": "lib--content--community-research--colombian--disability",
+          "sourceManifest": "community-retained-source-review-batch.json",
+          "reason": "Keep an open, relevant practice question or concrete account without restrictive language choices, assumed process failure or unsupported general audience reaction."
+        },
+        {
+          "field": "text",
+          "before": "Colombia's national institute for Deaf people, INSOR, works in Colombian Sign Language (Lengua de Señas Colombiana), recognized in Colombian law since 1996, and keeps a national registry of its interpreters. It is a different language from ASL, so ask rather than assume. Use trained interpreters, not children or relatives, and do not assume that someone from Colombia reads or speaks Spanish. An adoptee raised in Minnesota may speak only English.",
+          "after": "Colombia's national institute for Deaf people, INSOR, works in Colombian Sign Language (Lengua de Señas Colombiana), recognized in Colombian law since 1996, and keeps a national registry of its interpreters. It is a different language from ASL, so ask rather than assume. Arrange qualified interpreting through the appropriate language-access or disability-access process; do not assume a child or relative can serve as an interpreter. Do not assume that someone from Colombia reads or speaks Spanish. An adoptee raised in Minnesota may speak only English.",
+          "sourceFile": "lib/content/community-research/colombian.json",
+          "sourcePath": [
+            "disability",
+            "context",
+            3,
+            "body",
+            1
+          ],
+          "sourceRecordId": "lib--content--community-research--colombian--disability",
+          "sourceManifest": "community-retained-source-review-batch.json",
+          "reason": "Preserve qualified assistance while avoiding an absolute family prohibition that ignores applicable guidance. No new legal exception list."
+        }
+      ]
     }
   ],
   "intentionalExclusions": [

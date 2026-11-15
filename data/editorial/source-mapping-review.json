@@ -934,6 +934,124 @@
       ],
       "status": "excluded_source_asset_not_retained",
       "reason": "The exact authored prose exists only in exported source-code assets excluded by the retained-content policy. No learner reading body is present to revise."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--african-american--people-9",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-african-american-person-9"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--colombian--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/colombian.json",
+      "matches": [
+        "research-colombian-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--colombian--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/colombian.json",
+      "matches": [
+        "research-colombian-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--ethiopian--people-6",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/ethiopian.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-ethiopian-person-6"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--european-american--people-8",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/european-american.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-european-american-person-8"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--european-american--people-9",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/european-american.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-european-american-person-9"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--filipino--people-14",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/filipino.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-filipino-person-14"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--indian--people-2",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/indian.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-indian-person-2"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--lao--people-1",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/lao.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-lao-person-1"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--vietnamese--people-9",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/vietnamese.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-vietnamese-person-9"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
     }
   ],
   "registryEntries": [
