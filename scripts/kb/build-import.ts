@@ -8,6 +8,7 @@
  *   - courses follow the course plan: keep, fold into a backbone course (imported unpublished and linked), or move to Reference
  *   - community research keeps organizations and themed sections under their community brief; profiles of individuals are left out
  *   - site pages and duplicates are left out
+ *   - courses written after the export (data/kb/source/added-courses) are added as a course with one lesson per part
  */
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createReadStream, readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -15,6 +16,7 @@ import { createGunzip } from "node:zlib";
 import { createInterface } from "node:readline";
 import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/text.ts";
 import { gunzipSync } from "node:zlib";
+import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -152,6 +154,16 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
       tier: parent.tier, outcome_area_id: parent.outcome_area_id, status: parent.status, collection_id: parent.collection_id, collection_title: parent.collection_title }));
   }
 
+  // Courses written after the export. A course decided "Eliminate" stays out; a slug already in use is an error, not a rename.
+  for (const course of ADDED_COURSES) {
+    if (decisions.courses?.[course.slug] === "Eliminate") { skip("course eliminated"); continue; }
+    for (const r of addedCourseResources(course)) {
+      if (usedSlugs.has(r.slug)) throw new Error(`Added course slug "${r.slug}" is already used by the export.`);
+      usedSlugs.add(r.slug);
+      resources.push(r);
+    }
+  }
+
   // A folded course links to the backbone course that absorbs it, so owners can see what to merge.
   for (const r of resources as Array<ImportResource & { fold_target_title?: string }>) {
     if (r.fold_target_title) {
@@ -161,6 +173,20 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
     }
   }
   return { resources, skipped };
+}
+
+/** An added course and its parts, in import form. The course text is its summary, key points and sources; each part's text is its transcript. */
+export function addedCourseResources(course: AddedCourse): ImportResource[] {
+  const base = { collection_id: collectionId("Courses"), collection_title: "Courses", tier: course.level, outcome_area_id: course.outcome_area_id, audience: course.audience,
+    source_url: null, source_name: null, status: "published" as const };
+  const paragraphs = (lines: string[]) => lines.join("\n\n");
+  const courseBody = paragraphs([course.summary, ...course.parts.map(p => paragraphs([`Part ${p.number}. ${p.title}`, p.summary, ...p.key_points])), "Sources", ...course.sources]);
+  return [
+    { ...base, slug: course.slug, legacy_id: `added:${course.slug}`, legacy_href: `/courses/${course.slug}`, kind: "course", title: course.title, summary: course.summary,
+      body: courseBody, parent_slug: null, position: 0, links: [] },
+    ...course.parts.map(p => ({ ...base, slug: p.slug, legacy_id: `added:${p.slug}`, legacy_href: `/courses/${course.slug}#part-${p.number}`, kind: "lesson",
+      title: `Part ${p.number}. ${p.title}`, summary: p.summary, body: partTranscript(p), parent_slug: course.slug, position: p.number, links: [] })),
+  ];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

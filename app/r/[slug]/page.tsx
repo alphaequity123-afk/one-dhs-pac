@@ -5,6 +5,8 @@ import { getPublishedResource, publishedChildren } from "@/lib/kb/resources";
 import { currentOwner } from "@/lib/auth";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
+import { findAddedCourse } from "@/lib/kb/added-courses";
+import { AddedCourseView } from "@/components/added-course";
 
 export const dynamic = "force-dynamic";
 
@@ -20,19 +22,24 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   if (!resource) notFound();
   const [children, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
   const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
+  const pills = <div>
+    <span className="pill">{kindLabel(resource.kind)}</span>
+    {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
+    {resource.outcome_title ? <span className="pill">{resource.outcome_title}</span> : null}
+    {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
+  </div>;
+  const ownerLink = owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null;
+  // A course written after the export has its own layout: video under the title, key points, transcript and sources.
+  const added = findAddedCourse(resource.slug);
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{pills}{ownerLink}</>} />;
   return <div className="shell">
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}`}>{resource.parent_title}</Link></> : null}
     </p>
     <h1>{resource.title}</h1>
-    <div>
-      <span className="pill">{kindLabel(resource.kind)}</span>
-      {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
-      {resource.outcome_title ? <span className="pill">{resource.outcome_title}</span> : null}
-      {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
-    </div>
-    {owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}
+    {pills}
+    {ownerLink}
     {children.length ? <>
       {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>

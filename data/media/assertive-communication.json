@@ -1,0 +1,27 @@
+{
+ "course": "assertive-communication",
+ "parts": [
+  {
+   "part": 1,
+   "lesson_slug": "assertive-communication--part-1",
+   "ready": false,
+   "video": "/media/assertive-communication/v1/video.mp4",
+   "audio": "/media/assertive-communication/v1/audio.mp3",
+   "captions": "/media/assertive-communication/v1/captions.vtt",
+   "transcript": "/media/assertive-communication/v1/transcript.txt",
+   "poster": "/media/assertive-communication/v1/poster.png",
+   "chapters": []
+  },
+  {
+   "part": 2,
+   "lesson_slug": "assertive-communication--part-2",
+   "ready": false,
+   "video": "/media/assertive-communication/v2/video.mp4",
+   "audio": "/media/assertive-communication/v2/audio.mp3",
+   "captions": "/media/assertive-communication/v2/captions.vtt",
+   "transcript": "/media/assertive-communication/v2/transcript.txt",
+   "poster": "/media/assertive-communication/v2/poster.png",
+   "chapters": []
+  }
+ ]
+}
