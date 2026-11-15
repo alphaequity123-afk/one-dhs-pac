@@ -1,0 +1,2 @@
+# Preserve the approved artifact bytes for the release checksum on every OS.
+data/media/releases/*-chapters.json -text
