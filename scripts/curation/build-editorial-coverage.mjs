@@ -13,7 +13,7 @@ const selected=JSON.parse(gunzipSync(readFileSync(new URL('data/kb/source/course
 const structured=new Set(selected.entries.map(e=>e.legacyId));
 const lessons=JSON.parse(gunzipSync(readFileSync(new URL('data/kb/source/course-lesson-reading.json.gz',root))).toString('utf8'));
 for(const entry of lessons.entries)structured.add(entry.legacyId);
-const protectedKinds=new Set(['transcript','public_media_transcript']);
+const protectedIds=new Set(JSON.parse(readFileSync(new URL('data/editorial/protected-recorded-resources.json',root),'utf8')).entries.map(e=>e.legacyId));
 const entries=rows.map(r=>({slug:r.slug,legacyId:r.legacy_id,route:`/r/${r.slug}`,kind:r.kind,title:r.title,
   status:accepted.has(r.slug)?'reviewed_revision_ready':'editorial_review_pending',
   acceptedTextReplacements:partialById.get(r.legacy_id)?.changes.length??0,
@@ -21,7 +21,7 @@ const entries=rows.map(r=>({slug:r.slug,legacyId:r.legacy_id,route:`/r/${r.slug}
   partialFieldReview:partialById.has(r.legacy_id),
   partialCourseInstructionReview:partialCoursesBySlug.has(r.slug),
   acceptedCourseInstructionFields:partialCoursesBySlug.get(r.slug)?.acceptedCanonicalFieldCount??0,
-  recordedTextProtected:protectedKinds.has(r.kind)||r.slug.startsWith('assertive-communication'),
+  recordedTextProtected:protectedIds.has(r.legacy_id)||r.slug.startsWith('assertive-communication'),
   structurePrepared:structured.has(r.legacy_id),
   sourceSha256:accepted.get(r.slug)?.beforeSha256??null,
   preparedBodySha256:createHash('sha256').update(r.body).digest('hex'),publishedVerified:false}));

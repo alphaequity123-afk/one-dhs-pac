@@ -1,0 +1,1398 @@
+{
+  "schemaVersion": 1,
+  "scope": "Preserve232 imported recorded transcript bodies exactly. Baseline checked against pre-editorial b757e4b import; this is text fidelity, not a new audio synchronization certification. Added Part1/2 recordings are checked by the separate media release gate.",
+  "entries": [
+    {
+      "legacyId": "curriculum-clas-curriculum-01",
+      "legacyHref": "/learn/clas/curriculum/01",
+      "bodySha256": "35c4655b865f1b9f60523fe45cde1c1eb619c6e951fdd7d05212352bb096687c",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-02",
+      "legacyHref": "/learn/clas/curriculum/02",
+      "bodySha256": "68522d184ce00e36e441cf7828327679a5d8b2b3e5b8ebf64490888a98dd005a",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-03",
+      "legacyHref": "/learn/clas/curriculum/03",
+      "bodySha256": "170c318cfdc85463fcd538c0122976f5855f81d9574cdefa38c5c105b435cb17",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-04",
+      "legacyHref": "/learn/clas/curriculum/04",
+      "bodySha256": "ce33ce0ab03e0df5b8f4a59b3d8142bb8516760089089d77e26abbf13ce8d95b",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-05",
+      "legacyHref": "/learn/clas/curriculum/05",
+      "bodySha256": "e9cc5c493f7b22033ed84c30677e80f9d5161c262c1d680090b0523a9d80001f",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-06",
+      "legacyHref": "/learn/clas/curriculum/06",
+      "bodySha256": "c5711c974a0ae3fe39c25a265c99ca85136e03268d1951b0f129725c95cea361",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-07",
+      "legacyHref": "/learn/clas/curriculum/07",
+      "bodySha256": "86af8b0e8097a6583f003ed732b6ca016fd3aab7bd501f2129d9251ee2ffdb0b",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-08",
+      "legacyHref": "/learn/clas/curriculum/08",
+      "bodySha256": "b85a7945ecfe0e78ffd88922901d99ea69fb08c5c3ee6d7b022df253ec600b16",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-clas-curriculum-09",
+      "legacyHref": "/learn/clas/curriculum/09",
+      "bodySha256": "b93f6d2f2c829f0c74283cfe8233ef59725eeea42d38492d8c96a03fd24ba54a",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-01",
+      "legacyHref": "/learn/equity-toolkit/curriculum/01",
+      "bodySha256": "6f846dab745e6cd845b643f9d285530da73a90d6f79198bd2362b8c2d45c3301",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-02",
+      "legacyHref": "/learn/equity-toolkit/curriculum/02",
+      "bodySha256": "5299eb9a27396618211a5387afd81ff10f1167e4a85e0841d668f2c95a81b119",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-03",
+      "legacyHref": "/learn/equity-toolkit/curriculum/03",
+      "bodySha256": "c754d7ff9165c77000a57502cd36cdc732e2fd63796e67792b8a6d864efa5aa3",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-04",
+      "legacyHref": "/learn/equity-toolkit/curriculum/04",
+      "bodySha256": "6c5d7185cab89b10e7fc3b43f826e8ac23c0090cbfbdcf840718c1720071d3cf",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-05",
+      "legacyHref": "/learn/equity-toolkit/curriculum/05",
+      "bodySha256": "be3a8957bc1589bbcfe1e69a9bddadc59f9f00e853a692c19ce320fbf1bd6024",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-06",
+      "legacyHref": "/learn/equity-toolkit/curriculum/06",
+      "bodySha256": "347806e06712a82cf887f398b32e88f94423533fea49cf7938266fb6e0c959df",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-07",
+      "legacyHref": "/learn/equity-toolkit/curriculum/07",
+      "bodySha256": "bbacd0702a4771ebaa8f688046fac13a44ce6e994702a1b2953a1debeaea14fb",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-equity-everyday-decisions-08",
+      "legacyHref": "/learn/equity-toolkit/curriculum/08",
+      "bodySha256": "4e3ba0ce0bc12ab594496a10b52af6e601529db6d65d377458adb64901ecd709",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-intercultural-curriculum-01",
+      "legacyHref": "/learn/intercultural/curriculum/01",
+      "bodySha256": "54a23b3ca04543019b6c3b55227446f565ac186ec64f5eee8960e0e7f0590690",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-intercultural-curriculum-02",
+      "legacyHref": "/learn/intercultural/curriculum/02",
+      "bodySha256": "905a13e9cce90c985332788dbb2a1b1b9d3a5d2c4c612abbc688b99be469cbc5",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-intercultural-curriculum-03",
+      "legacyHref": "/learn/intercultural/curriculum/03",
+      "bodySha256": "79df9a92f94a2cecba8471ad4a62be5d0883bce205a9cf10a3dc9376460a1c1e",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-intercultural-curriculum-04",
+      "legacyHref": "/learn/intercultural/curriculum/04",
+      "bodySha256": "5f9a5c69cb23d0ecfb178750776e25994751ae231810ab1021078ead3aaa1ae3",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-intercultural-curriculum-05",
+      "legacyHref": "/learn/intercultural/curriculum/05",
+      "bodySha256": "24a31268832f87a8f0bd301f1dd9433c7372badc3a8583bc414c3eb85c8fb288",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-intercultural-curriculum-06",
+      "legacyHref": "/learn/intercultural/curriculum/06",
+      "bodySha256": "fda5c20208b063f8d506d22976216515a94afc3a7574787ff371125406fabca5",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "curriculum-intercultural-curriculum-07",
+      "legacyHref": "/learn/intercultural/curriculum/07",
+      "bodySha256": "665f015538bf6579e5533f81425daacb8ed588bc8f4f2cb86209ba52e719a8fa",
+      "basis": "Canonical curriculum transcript ID and title; separate written module exists at same legacy URL."
+    },
+    {
+      "legacyId": "asset-media-90c6dba2c3f4c956fb94b6ad46e3591e",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "2ba3726e2f9989529d85c7ffb5789bb1f96be03a40b61f9c2968cc34ae8c5dc5",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-bdbce27932dbd7ec4f9f6480e19307c4",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "1a0ac13f7e8aaf35855199683f9cb96fa9738b8f49592e2ce5a576b591b3e386",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3a85e61a2f5ab02b0f4e232346c1b799",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "7172a21963f694bc43e7bdc614a3192447d12e1e34345663b6c305cb8326d5ab",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-2eee983e3f28afadc7e11f6754d4fdce",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "f1c91d565202f91554871dd29db2a575c48f9cee85353ce78331b0e1f7ca3ac7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-41e977e511c9ff960ed063ef1ceac627",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "0d5a1d738e5e9b911225e793cb9ba482796a7c37ce8eb88b159c54d4b5c5b70c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-12452e29474c0c4601724ee61b504b96",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "7eb5af33392c4252e3e5eee9cbeac82db3cacf3d0a69cab85789b574f1d47e9e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3cee6c7c4451effd3db1c0f68ebf02c1",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "e6a6bf55bced0a2c5e3b482e1478cd3d75efeb1ad2bc931e886c5fc3448d17ee",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-651dbb8fbe08fd156d6cce5fe7747c93",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "fb1c0ab2fbea8772bf6a354b082771b76b60c3333feb3aecdb2ef02ab50fd5fe",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ff056b57d8f478403f146af9788d2b5b",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "6c930c70accaf3728f3895201426ddf0b7cea60be4c319e1be870ec10797aeab",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-26d53b8a156b26d4806c27563bf9c2b6",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "4a9c219e28d2941f326f6aa2addc3bc9cac9574d24b1d6a47a700ccdcb61f7c9",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5dc26c761917de0d22cbfed4b438920a",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "f2cb844e2ee6eb48ae58e5763b2d1b3577cd70782bcab2694d1d8c6dcb5ed619",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ecffa53fa761bb4b133e5e228ea7a168",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "a4f2ba3b86537da8e064b7f404e0342b17e3546cd798f075b5b6b0a237810fb6",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-292774c9a2459fe93b0b8fe9d3b87884",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "94667b39482a068fe47c08da701ea4e53def7c7f263439f5f3721780916f4ace",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-dc1013ea04273a4a1e5c4757fd9f6dbf",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "db2ab167288fc21e5cc448ab596fb24343bed0b01f0a190ce637a9756d46c57f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-8be45a7dbbc52d99936337225c8224a1",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "85aa42a999b6bd083b258dda9f4fda7cab3224c5f61ea20cc9194721c971e568",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-a3aa2fd1b8b36ca8caebc6c0e2ce6206",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "d7c3cf17e5c1f39c954674b608374cfddd3db3aa58c68789f7421ef9b062b585",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3320b0911de122dffffcd95c48a47e69",
+      "legacyHref": "/learning/self-directed/index.html?course=A21",
+      "bodySha256": "4314ea08c8cd817bdd6cf3a687f004870d861e09e9186877227aaca8310eb788",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-2b62362efb3d3b24a564b0e11bc472c4",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "ec7b65074f0c65319ffe196d72f8342f77124e1397506763e0bd2b3fb8d72485",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-a4d7dd53f6b0f9031cb762d8b888850d",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "70720a5c6b1a29bd27be8ff979c97c208cd412255f31a7889ede3e94a3108f5c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-684e9e639aa1c11d48cb131b5c08e7ae",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "b09dd849478ca97dfcbff4a1fc35e611bcb1ef1a5bca8e3396b6f1fa157c0cd4",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-38820d51a0721168578bfd47ef13a2cd",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "19f43ec546a8ec0145978531bab7dc4039eac50a8deada6c223a186abea1ea95",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-65603880c526b5fcbb6a56c8a2a17aed",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "a628578abb911d763416aa4c5db273a00321d0ef1656e701fff604b846f991fb",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0e650005e2db64ad3e99c0fe8b45c761",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "ab08131dfbdf6ece9816d63050713e45824b0c61e6f11c0715af6bb2fc9e4b24",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-a6203887a6e9d4b40ce06e9943a5725c",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "13eb5e2c615fae7f0ad1f9506b2fc01de2fbde920335352c6ff9dd10b420f1fa",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ad0c5f92f2f21637759a49bacbb58d27",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "7f3a5e3814a4dabcfaa09f73333a5d1f748d6e8656eb3524e4c424cd73a51373",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-7fd09b3258f40df1aa6e5c3e87032d2e",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "f942d45f6898f004bec86120e7d88d854503ca160914205628e960e3e9b8bef2",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0e1da19d7728f70c9f19d9013f07dc44",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "2e0d24f41ffaa9232ba51173e37ddf6d8cba91cf247eb97396754f75398ec76e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5cf997610c97ec579931a534dd79189c",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "67ce3077ebecb3b53df9ae4a494bd83009af096beef0b9e3f7c47ecea570406c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-c7cd02905353ee1720b60b5eb0944857",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "ca4ab04b958930549222d58d5eb71c2ee1aed2ccacd4d2f38197daa4d8727b09",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0cf553b0d1a850dd467cf00d40af3e64",
+      "legacyHref": "/learning/self-directed/index.html?course=A22",
+      "bodySha256": "07faec20c92152e0c13306914dfc45ebcbee898f6c7677ae59510258b9c29256",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3a98c6c213654c41bdb9d8fc2e5a66ba",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "4cb66d9a693553b38a1f0d7774886d110985e6aa4dc5dad981468df84c4784fb",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-8aa0fb8ca213b725054ee5abd76925ce",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "bd3e0ff38f95fc7d6b77fd8a150ab58d8053893a2f03a39db25a66e2b331c78e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d7b726ac5c044e5fd7b19e4c83b8fa44",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "721efa1570b11454feb36e401d23c87724bf69a1c33a42d39031ee429230c8c0",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-7e8ef0bfd33e3504a763a76f55060c12",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "11d7275acdb3dabe00345b7f4d73006c2b9c9148b8b647b671f6e4334e112052",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-891117e0f1e68d952bf1447024630d0f",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "57f730d12f01ddcaf084d4069f065b8801529df670ea62350e74a5e1f717a9da",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0b46addd9912a046a6fb204fa77c6de9",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "a5170825abe251071bb79697abc2f90d8e38088b211ecc06525272bdda130131",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d04dfc6707ba3c27a8a807ce94c92d37",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "9abebb2b33092946260454250d65805ccea4b82725170fcb0b97cfbb601272f5",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-48ed49b8f6daa37b2da871ecf27c96be",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "b9c47da7116d34da7ae923371562ad3af3ee160a6c949420e1111c9394f9507c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0c8a8e0599bf0c1e9d941d76ad9db0f7",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "b8b059b5100778eba2e6689026e8cb217dc15e3ee8672f186a1a5116a0462425",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-4e695f61f7ef76631afea9cc945e02ad",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "5ac76517fe66b3174c5f0afa4d5e4ffc8509a94087c71c317959a9e6e3d6627c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-fa152238ed8c11a410f68d52cc2ba110",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "fc7551d07e4527bc30cd06b42ed6be904f7e5b8e40827e2733a814a66dd144c7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5e647952071b420bfb4f3c388c318882",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "eb4b21a706078c945d88fb10d87df842c6c3fe8fe4e7f03800bb4cc41d253a50",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d5244ee779716f33d55da555530515ec",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "c9cdc9419ddb4269d3e614e1ccd69593f529f1ee2debba9b42fc968c30c49c41",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-e4eee20b9a003624d99ce6113b27f314",
+      "legacyHref": "/learning/self-directed/index.html?course=F23",
+      "bodySha256": "a9cbf707682cd80d1579fd367153ed8aab3c12f5e41b86225ef3d6ed4b584269",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-7d596e638ae9ba79a8cbcc79f2241734",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "bef3ab3de722731e93ed2fcb3c75ccdef9c980218f91fa61cc42b21b3507abe4",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-a38acd384448e403230eb78df8774a47",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "5357806aa7120f5b8d907d5130e9e1fc11de501bbb9fb7f35ec9b8b8bf7dd07f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-09e6fdb5e67eb764dab298c3755f555a",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "3f22b5472fd44d577eb0809bc6991d8e8b41e63a0dd94a01bb784361b45276b3",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-507cebfde4236161a5fa3c9d082d8ee2",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "04f3ae6006a29791d2c7c44d83c887dcdf8300fe1f370a843349c7ec5eaee344",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-4952d4a570e4935f37cadb808a9b5538",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "fa92ca53776c97413314e1819e33ec74358625847322de838433c1adc0b11912",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-1bfddad9200110995823f97cf7a6afc7",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "bd56bc8cdbbbc06761a72c8bb4245925dc5a4ad90b7175c1d967553ed92ffec4",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-05842265d5f7c7a4ade00fc58cc451d1",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "74587d9968c135834da4b6f3c43a5d5539bed9d6cb124b3d7cb30e122e3a4973",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-983448929611036f75a7c267b6172fe5",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "1a3562e9d41aa3e0d98387689877304d35ca9ba0e6791894e6772c1ea9037563",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-721c056dff3f77b472fa061022f4369c",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "fdae5e665a7d888637bd1d3f2a8451870a4ef9e9834869cc4e56a06ffc295c43",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-abfc0e2bdc9f546a850c6e0f80c10339",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "60c24c33372eca011df2b3d85fd6611071f016851a93bb950a9fb1534bb04151",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-73b6abba2add319d7260d43008bf6724",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "53f06010aec1b1805096b6d251f04255bc513eac6d7f485c46f99e0443c01d17",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f2d34bef4e87c42ec65a1402d6a39aab",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "da799f8d3610cc55018ca029b0204e18efb93104a9f8a791745b225c106f0d3a",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-a2d7d35b3d38321c0524a4d1b667f720",
+      "legacyHref": "/learning/self-directed/index.html?course=F24",
+      "bodySha256": "2d4a1c9ea68f28310cd0af60ed4e4a252d9d34fbcb26782e00a6866591d5e6ad",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-acafd65ec3035db5728d84e8d3ca794a",
+      "legacyHref": "/one-dsd/scenarios/dsd-interpreter-first-contact#first-contact-listening-title",
+      "bodySha256": "2fb63b5da3b2f1db091aa773105d79d1b59e77f0409aa8df5476d495d27c3e9a",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-9c7459b393bb9a2670dc84b8def48939",
+      "legacyHref": "/one-dsd/scenarios/dsd-interpreter-first-contact#first-contact-listening-title",
+      "bodySha256": "3ab9b1e8451b165d782c58cde8a7ebb46b1337ea7e8db9c0aec977a8396ceb86",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-11cf111da5bcd1bc09f347b6b169ba4f",
+      "legacyHref": "/one-dsd/scenarios/dsd-interpreter-first-contact#first-contact-listening-title",
+      "bodySha256": "19ff26c0bfdb66c83c8d71b0bcbe0c7896d766b79304fa56c85f30f3864d82b5",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-2a1c332572aa40714a212f54808b4bae",
+      "legacyHref": "/one-dsd/scenarios/dsd-interpreter-first-contact#first-contact-listening-title",
+      "bodySha256": "d67f7f1fe861896dbaeecbae47797bdd37ab9428472ab848252b2b3e8767b8c2",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ed512689cd572cf72c412b0d1581255c",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "7f83e9ba8cbf0681f987d2c720ac08bd03ccfaf7ec61632166baf21ddd2c929f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-e8682197a6e833e52dfe4b2ba2c4ff6d",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "fe815f077fc73254b2d73606100b67aa2497a8afb803970ce33222fa088647ff",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-93c96668045ce82ec64688ed20035ebc",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "18de8ce964cc21fe391d2323e0d2bb91706c7e943ed42376443f89daaf1f2181",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-cc85e1868a94bc14d5d0b8a83f2686a8",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "b58774ca9281c3c3dbcb8b4aa3dca74513a69caa3f174db647064dc2eec0bc53",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-07d90d135cc03484c800ea2531668ee5",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "851d2d00b6bf2d08418617d4e7b3d53a771d3068a3689e9de169f34b4a1280d2",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-8acf734271ca62d4b1c9d1186bab83fb",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "5acf143cc7c009caedf5136fa055adfe01aeb821125d8f19fa4d7690973c3a5a",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-aad56a6e87cae940f0bade738ec790a2",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "0aa964b5a2b97801ce1da89557d820d2274a736b4e1ab9010a198bb79bf30534",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-85be6c7361bd714c36e4021c393ebda5",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "68b2fd6f00bba8ae8ce293653054eeb15d4407dc4d1dfcb41ba963b056ea7c7f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-832e278ac1d91dda9e62f6390017e9dd",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "3bc60514e82bd02eeffbc9933da035616ba9cee477eb7d862b761244ac98ff66",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5cfa7f61652bd5c3bdfbf85800dd063f",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "b0c1b62b0a05c995be540798fc56c39db739a16b98ab99c9f314a5e7421370bb",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-e1665dbfc52cb35b03daea04f6349d9a",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "e626ae4f522dacc17fbc78e5b88f31eff64c0abe94cdc3379a063ff88cf308b9",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-05a6ba2db572799dcbaa54c95865e2dc",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "6aa8952b7071f49fdf3728232f4ae98fe2fb4610a4a2195b106ebb1fea643660",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-89d71d410896e0f012a550b2ff2380b6",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "633af56dfc1b13b77245ba060dc0e2f8ea1ef285917bb67e2a5b5324513735a8",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5a779844c7b57413719651db772a2392",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "dd258f7e7c7ddc68435447854072b51f43916f32a8eab0b3674562a14a91c3a1",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3a996728bf9d16d0b702872d06df1ce0",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "1b1056fa440f7a3529ccdeac002ee40c990cf9b4a7d0dcc2903b391f9335c842",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-8966967386b6e0600e5aad7c097b3dac",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "9646811e61c5be2ca5aab30a6ead9d7cba4b7cdde7a6fc5963c913516a56d40c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f2cf43ac4774d78058ac101917c4e447",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "873c81723018789e5721a7dc2bdbb6c89a3fb71e62358ac8e50790d371754727",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-6af742ca2dfe6176cbd334b41cea1fbc",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "5a7600fa137c9318e669d7b472ac228a8181d1d15d4c0e9fae243dc6c7aaf087",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ddbe97de161d18ad6fc070d74a893c5e",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "717dc183a1be0bd7019304d31b73cfa92de9225c5ebfcdf56b4e7b0c50df8636",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-aae3a198dddc14183d4f45267b5c2d3f",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "9dbddb8a96a4be07d2f13c035cd2c6886645af7acb54645d21b794b27b65d731",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3dfa73e310d70766544fcd78605735b2",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "ed16b1e554d5cf352246bb14e8526cae58cba24b77ddfa55a1834510b7cf71a7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-03f7e54a16e7c3276dd70f3312af9cf7",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "9d7d472c341cbc7e0f882f84c2d7f10fe16d450c50b72679f58d708563eafdc0",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-67356daccd1ac7b741f4fc38d0f94ef9",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "58a2d4cb614f9ec342cadae40001e65944b787007d8b8a9e90cf6c5f7e9c6709",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-8ade7059aa1ab4fe7bb9f9961132ab8e",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "c058ab27a17669ac3dc1a85ce31046f33375a67a47893f923d325abdf8e65759",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-25d488739c0aed0c95ddbce01ea293cd",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "b0ad1fe76e17eb29dd46f7471ec324c1a858eb5629715d52bd74f7dec269c4fe",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-cd455241724e2e3fc74367fb9be4fce2",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "dc4882e0b16b2265145b40082381cb9fbab7821a31e8920fde48ba968ce53349",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-43b9b470dfda6b89369238f00a8f5ccd",
+      "legacyHref": "/courses/ipe-18-cross-division-coordination",
+      "bodySha256": "c817065df1b143041937b3d4da690da915ad519dc42093381a8a43a51a8bdf0f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-73caa723dbc7073943ca04165d51a667",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "57cba61bc723bfea7b556eaa406f6f3f30b94b40e428abdb5bcb6599a0d95dcd",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-354891beeb139855344ee5b41e5f50ef",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "aeded922bc13e438adad7ed023bf38cc88789e6eff3fd4316be14bca69766a93",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-239e1c85d1cc669d32bb673011301bf9",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "dce45a6a1cd3a2edcc416c89ab2f4db08a0c522a859d55d265500d09cbfba2ba",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-4fe67334560e2099a7bed61d450a0937",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "d2e706438a4c01d22d035df01a41ff8e4e610da731fb15fb0e853d67ac0ae7c7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-7f47df968d06ae8f11be7da7d2c2d8d2",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "c881c14c821a7d7b59b542e5f4c9271f0b177b4113e7ae3f84cfafd7abbc0d99",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-531b7a1fee799cb8654a7589601d3ad8",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "9f5eb4d7144ae3989fd7733b0ba7f2851a8608be52c16ad936b6281d7529149b",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d42c777913ef67b504ff3f220ed327c8",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "246ac0d06b2f1e4c765821c3295cb5ec60b83369c0bac00100cdc7e297ad7218",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-68748d65e55f7e17fcabbf5a6a730259",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "81928178cfd0324bcee690935c74d6942bef521c76ebb38cea3ba02781b86382",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-abe6bc5b9780e2fefe37cf930612523b",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "afc664bb1062800e46752e40023d63aba9afa0759b3c4937c3afd772d73a5ab6",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0df9b78c2a5090f9f1cd584182dfc2e5",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "792d0474f8f13c2fe1a8d506029643d87bdd3e0aed9193e16f74ad673c3b6853",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-a47f1520f91794fd1f3539150c53e836",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "5af670fe3f5a7c2d1928f791915f68450a28fb81fa0b90156240be747aeae449",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-12651773067af61b50aba4c7fbb1a70e",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "665a441431f750d1946d33751afc6e9368cf0ad9919d83a22d4e9305fc0c7fe4",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-b557649b78685ddd20b3b5e1efa2a17f",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "3e68b3bad9675cf5e6799c28c8e2d658c56d1e1ba73237202c94aa6e5bec011a",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-72467c2c1dacede53e1c6d3b7c9eb0cd",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "f4680a785651c55aae1fb8abc689292ce0cc6eafc0be148933d83fe760975e21",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-890276ac8d73826b64c2801599cc0f2c",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "96563fd72adccae2021960875dc2f7ed833dc3727671b5bd6f1655a5794d986d",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-69af554dd002e0b3a2a2236379ae9ad5",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "e8c35b0dd1e8a73da821b987abafb7a8a5a74216eb31ac96f1e8a95c3e81a0eb",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d99148f3183520486478eb5959bdc140",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "ac3f6a00247bd0e8be1e0a93522efd79339b46e41bfaa3d9d4f7108e9a176bab",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-7edf64f54745c4b3dda2a7c53806965e",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "931de7ee1ea331645f22911176ff68e1a2203a4e196de24a098583b540d8249e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-b204c18981f6cc1155fc744bbc8384f1",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "88ec01f014c3b2433d3640d543553025f92ec9f0b4e4a1e61e521098d97e0d68",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-e9b5d03698c7a9936dcc1206a4bca8e7",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "67ad86e110a3924e1bee5ccad8a8f9caf65eea98733efa5beafe5db651d6a664",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5ff9f1cb1465ae0841d0d452c632ed5f",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "098cca99890c88bd204344c2f03bcdebcc6383d3270207ea51f8433bf3fab83c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d65ae9842897fee3be1d4044fcdb04d1",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "50f5f99ab8ef4ef59206c9f22749a7b464ce07b430809c2d04e058dab44c7fc1",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-b13be50f28016d859df03368f67360cd",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "153e593a30cfd6a8fd86d3859b0b9566d6321996ac302333f387b08ea8dcce72",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-678b6bfcc956bfc966de3dc018da2ba1",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "e9cd5275c79e4339611cebc3d6dae11fa04745ddb9af0e53641cd44c6b894cbd",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d9e09984837d88b28ec4cdd0f127a0de",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "d9687116c3a35de620b5b54abc0efa47402022e5418d7a7e05353f55fcb58434",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-35f70ae8372dee32f6c89cd0ab340b42",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "ef8f2e5ebc4b3f8918fcccdc4f3e9838e1555d404d12f8fdd64919e3d7a26faf",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-863b68d4315baf769e506ef5bbc475f2",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "15bcb688b29604938d6ea046a5fab9c034791da977a69264b43c30a642f1c7dc",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-7b2c0293e2ed7e4c5d8f3a60202aac95",
+      "legacyHref": "/courses/di-accommodations-and-interactive-process",
+      "bodySha256": "fd9ec87af3fed3bbbd85bceb95fdf4cd076dd3a7d454733bdf713b4229d8359e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-46fe78492dba8e587ed86cf1d953f2c6",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "7f54fb69747e4e49dda7640952ff962fdb5e71ee1a51f92adfebe1c05d0b85cf",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-57f5c5d0f16dffc38c94b18b0a63628e",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "b6c288bf8ba7c8c681789b33f09cc18d734e9c4be07a196aeb4db6d226ac47e2",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-049282fc199643a80de093aaea69911e",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "19bd9301e772b7d41d2a68693626ba8704068f396f37f12e45b918cf99218bf4",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-10f9f2ff1f3fde4d04e1d02d88354bb5",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "7814a0215646ae91e6448d7cdefa1c9070f1c2d0168a7bb4f767c480614fc0c6",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0a2e19a3bab5ba668711c83f135f4ce9",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "935cb51101f42c1c25d9ef2f7ac0faa4a7dd60944a810952207fe78412352db5",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3091446fbca136d52663abf11d5af772",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "cc1afd3b6f276855ed5c49acedc0146b35c419359735c824e5ae75a6cb77ccc7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-061a888e01e7a93ab5f83278c61782be",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "a8a65491fd85ed7d3b722f6a842f2434b35d47feef3c54f8d2eee15f9836507f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f44f7d6232ed62f36994da4154413276",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "706c0f24ec2d72c5aa268c6ba9021d9751ad9c548091beb118e8fae901507846",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5b2a5ae1ba4b3133b8cc5fa638b27b94",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "7ee2e90098e68084d44a43afefda6bcd385c72ea9dff9f3f2fd6ee6ff88d915f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-1ffc12ff5085576e6e2ff20cabe969f9",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "5a2dd712ebc9d3023b7bba8a47cfe135b65ae13ddcd8add0e15c00de26cdad78",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-2c074b5ef0770ec42a83873858e4e2b5",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "14668b1004ef10d6293672436b11d0e4764b6e3b255b3fb03e08322287e9ae3c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-8b19ff42b32fdab0379c21af27a29b12",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "f465a606502d4063337f2eb1fa6b5e7a4b9c61f67d8470a74b5aa010a99a2fd8",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ffd1b0ee4c1412fafc3179c20038da0f",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "f0fe2be9e96b6a6df890e36e34314f745c8a4ce02d6ace89deaa3836475d9ffa",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-929d1963897ddd27fce67c7c83d878cd",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "1d0fead0a0693bb7fcf0c55aef6176ead0411d206b02ea19b90f4d6e7d945ed0",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-e12e7136ac5c8b8e3b6d1f02a5c8657e",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "8a0b0ef515a2afd1905251aaa5199c00f559609f1adb0bed190eb5d6a699164d",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-4065986a1a000925be83732555d8c271",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "c4ba7b7cf0734b6388965a28a40aa0ee59f56f95e0d9b459e93ec96a1378e79b",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-58eb8fac983c6460f8999ccfc64a1c0e",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "a87902da386723814332383b541fff63273df2787830db0c773f1312bd1f283d",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d5d677721b6e91da41b642a35b28fbdc",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "a34f6518a26bd540979d2ed7782ae86843e2b8433799074f3d327453d29e3557",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d8f1e9234b0e17c49032a67b7405fc41",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "fa511b8b4050e899137ae6ef623c56041194c2a1a3445d8e1ccecc14ed5e3ce5",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-72e3ff4f7d72b80cfaf0b52a4cc13c58",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "3f746173e93646cd9c59cdc6acc5871af5774fecc15bed368cf30bc425b303a5",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-0b2f389e1cf80eb81b6d603461b5dd29",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "7a69a988e8e42c8c30e55d1eea14a0d4c75d5594b536afde37b27b77f08a7c3e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ede02c84003b51acc7350fae69ae27a4",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "d986acdd1f6123afc534d15eb05781e74e38f96250573c9d3072a5a95725cb0d",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-aa517fade86209a0d07058be5dfe492b",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "ec8780610a24474ff8758f7238ae5a1a234e1fc8ff01d4fb59e6e493925bb975",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-424fbb8e0c9ebc956d800df6e806d5db",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "d17a637ab86bd67c2466171166ca93535a5a704d5e5aa65e3f03fc4ba68f9701",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-acbea1f8f746a70b79383cc06caa597a",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "a1190057fb13a9b99f9641b977c0eea58e3367c38b14493f28623b9c5c1bcb61",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d191973cc7b8b4f333435f49a2105395",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "b7c8b5c19e1471faac68d415547c7ea3de21254fb22a9c76e4d0fcee5fa2f099",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-01fd5beef726b699944728f3428ff4c6",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "1c494ab7365ae62826dbce420b82f9e8d1ac2716b54d16b62563213a473c1274",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-11c4322cf46503dd279f343462ed234d",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "0bc04d1aaf7cdd9342e0be89c2ad8458bb1766b83554f7073c30ec6ef46e1b20",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d438821ae3322f297e860b374da834c8",
+      "legacyHref": "/courses/dsd-03-self-direction-independent-living",
+      "bodySha256": "6b1978315a0c712708be72c5d446fcdf665d59ddab9c94b05d87d6c0c8e6c9e9",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-8ee76ef2b9f8be5fe4399034907c2c2b",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "e850180d86bd5d2b72df1d90a805e9441ccd3b4c8fcad24c86813600297fb2c6",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-c92da32e148e5cf4f4cf73688ea578b7",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "650b4130ba7423170db8ea622c4f84a655ff733c0d21d3059dde66754b1abe2e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-687cf31a3e16a5cc9f2b0ee455dca641",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "deaa3e41ee931afd23442c59d76f59d2f48815d038c1914c0aef2321fafcacf9",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-83166668a319fee5b5435b4608806242",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "6aae9fde12dabe1316ef41b44937e911343a77b052025c7a1f71b2fc6051262e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5eaa4a0e627224b1caa0f51bee58250e",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "f30d64ee84262e71efac9631a93909b2f0f4059667738e9704d3812e04f85866",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-43a8d71911c59cf0be2e0d6b2d5efd59",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "40487229f86bd6d22feabb5644e8c121a347790d29085fca8ebe3a9ec6f20b8b",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-e1ca97b8a9444e3a573b2a69cf4162de",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "8edef9b277da9c0eabde50b8da51fe2ee1ff9bcdebde7a1dc25aa1aee945b986",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-e7af24229f0c7b988058372172107ef5",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "0ed1ba3b89ddf89206e49b1a872802eda504b634b751a4403331a044db4b1d39",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-09a772656d659aba48a63bd764caeec2",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "6f6dda50289cbdb3479551bc21984f3bd921c0f2daa9017aa728abcfa433d84d",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-93f41be8046239a11eec9900a18fcf98",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "6dd322bfe82f69fbee092d9b3fc7e2dd7a53e053527c271893665cfe67c2ffce",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-c48b336efb2994f0ffb899f2e45044f6",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "0910dc5f16c58def09beaab7172d72335d9e3da8d7ad3290146b768c00e24d71",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ebb7e2ef9015d243ad57de608c0db5f7",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "6d77dbb3e3944901713f08c09a5bd331313850ac93ff4c3e1fef17b8c8a5b58b",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d9a2ae9c0259cf4f95632687d4db479a",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "28ff524f0e139947206a8063a6a20d84207a7694c1afad33fd49ef7b417f042a",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-34ff30bf7298c73a99f234456d631ebe",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "1192c7423fd73ba9b114e6e54a4d4fb1aa3f89e81c3236256d560a2310272e80",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-886f8753bc5bdf62d989cddc6238e6ff",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "7c35dd36988997bd0a4fbb27ee6ecf7c733c8066e59079ca441cf731433de759",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-9633779c7d5905072a9789f07966da98",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "399d877c9c74c676cc42a68ee7799a394177ed1fe09cdfd75be145c7ba59738b",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-b7bd5a62ffdce47773b21cb28934023f",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "ed003e72316ee9c5bfe1d69e170af697389565b2c74bcad82b8b171399433a29",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ba87ec6a9f66d050c28a62e38994fc11",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "83175fe8e255026fa4cf5260fcb5d5eba65527998d6e8c3cd2adaf29c3bbb2f2",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-49dd9112cf775014b50b6512a29abe42",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "4c47e776ee3a8657c7e176a10a936208d6835cf79af4120451b6ec29ceb30f92",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-a5570226183bef1d7a9c08c580473f1d",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "9c3d8d6a246230375ce271667cb561fbe63e3501f78be392c7ed5240bb9c78d1",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-31af4ec72de8313e66c9d4061f4dc082",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "61fd8c625390a4b6d7763803890a2fb459d11415eb46d79cef674506ba28b08b",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-9a0e525e1267756cca9b4ef8e87b006d",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "c6111491a70e6ec29f8512655cadfd78c79bf1ea60da131a288df318677fe5cd",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3233e671878eb345387657dfe2fb6c70",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "4a3f77a0f68cb9d7ecf126509d56f70a0f4250c080620b4ef27e2351c8b9545a",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f28c1c738fa979bc47a06433e78bc261",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "8f34280e8c42f7e1f3c7ecb0bb54f4598cc4f681fc6d43c23aa1145d5387544d",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-13076da5f73396f132806c7a0317c784",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "852db69f269eef245dfe12c046c9d9bd20fcd30fec3fa4a94a8e7b4fb8b0460e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-19ccc6a659c11cd15109ac6a3a7ca1a7",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "161f8847fe955621e2ef3256f3e6642b9f4a5c1da2ffb4919cc727d8642fe3f7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-1dcc4f992c097a80a609da40258bfaa8",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "701e957904a2c1e72366c308a7e56a5b10f9bbea1323944e887c19e9f0ff1ce9",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5ca61365eb8788625c874640d521bf96",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "01a94db07ccfeb3556ca768ca3e73962acc741be0ea566b5e624dfc76bdc36f4",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d9295ba15b8a51195119e0091712f389",
+      "legacyHref": "/courses/pi-protecting-program-without-harm",
+      "bodySha256": "1c30bec2760783b29e861db6acd129e000d171e33e873bdbc407674715037f60",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f6a2c7d3927e938645a365f182690842",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "ab205c2a0228b4768044605e403b6e0a064bda2f94aad98704b0564ae6fa8ffa",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-b0eaea78609dd14c9b809a55ccfc44af",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "d4441647aa61c9b5225ee3dc4704591e5dbd61272f084955c6efed0a55081f3f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f172f8ab4270a812382bff95cebb8f19",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "96aedea686177ba229396a32ab9022ceb060641be85914a77e33589c06f5c62c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-c4cf12f40e4e17af103867a5b548c69d",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "3d9bb4ddcb50c5ffa32b355fe0593e8dcea3bb234d200d9c377b3d0be83a7f50",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f328f29a889365d906f1ec5c6100d5e4",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "19f82b8e8b2135843367ea82383acc090e134a5c139b533bf0fa97b85cf61569",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-862e4ef5bccb40392b11bfadbe90acb5",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "8df278387d4c5d6de7254401cef46d4a6d8ab4b59f632294f5051442e79fbc7b",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-d9714cb3e6295c549a518cd3fc30260c",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "cdcb667cadaa0e62a37a82a96db2ae107fbdb741244c04ef5b802885a89a2cc2",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-2c52e5a1866b7e1c75240dfb0b83fac4",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "1b4297897634c78cdd8b7ccd05d5a73a3401f3b5fdc41798884248c568d8dfc8",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f8b3f6ba5bc7150a2009c98347c588a5",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "8ccb0041a09128238bb521778560718cdde358be8a9446236eac688d4d4e80c7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3f1131d93d58357ef64f0a70f4fe760e",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "9a755bdf3d0ee812ce12cce65634acfe3e5e67fdb40d2d4fdc7e19e5f37a8d57",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-b21c5b1aa21e0ef1f18be08ac1346dbe",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "bodySha256": "f9fbc77e1b17f497684b04634882827bdb053ae3e802a378b8be0daef20b05ec",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-daa67e3c2925ffd40cb390c2152860c4",
+      "legacyHref": "/courses/intercultural-conflict-styles/cs-notice",
+      "bodySha256": "3f79127a692073999179a887c089af62eca891912311348ecce0bb49b80a78ac",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-693d445feeee01a7bd6693fad7fa5f9a",
+      "legacyHref": "/courses/intercultural-conflict-styles/cs-notice",
+      "bodySha256": "bc8284be7b97e52927ee433b2cbad277d49a60de01e3b200a7babc2066bbd900",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5bc0f0feb44cab6155f10c55b9e54823",
+      "legacyHref": "/courses/intercultural-conflict-styles/cs-notice",
+      "bodySha256": "3b0c5fb67adf1434034f1279f8dfadd9f495278fe42ab12dc8736e70f3048713",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-79f890502a5088905fa821f9310273b3",
+      "legacyHref": "/courses/intercultural-conflict-styles/cs-notice",
+      "bodySha256": "a0fdd86b9ac35c4fd95c68c51e6cedbb8eee540d2a2975912571d1b089ef0245",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-3b385a21e6f15c87ef17ee86c7f1410e",
+      "legacyHref": "/courses/stay-and-exit-interviews/se-how",
+      "bodySha256": "0c4c6722a4778c50163011042970bba8a45ddc67bc4e13e62e9f6013e50fcbbd",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-395126fdbb3f4c5d7d9ad9163cb5fb79",
+      "legacyHref": "/courses/stay-and-exit-interviews/se-how",
+      "bodySha256": "c003c5d0e945101c2c048c0590ccc6bda48aab4cc44a027be0cdb28d6f63ca1c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-bfe07c4891fa19d238dc444aa0feacf0",
+      "legacyHref": "/courses/stay-and-exit-interviews/se-how",
+      "bodySha256": "e7fec3e58564df9464b7345b373d61d5df288d260cd0bc9bb53b552f05d98cae",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-2b93549f92520bfd29b845713e008fd7",
+      "legacyHref": "/courses/stay-and-exit-interviews/se-how",
+      "bodySha256": "97d20d2575d6858a5b5ff7f4a9068e54ce9a01a26bb36705139c0a91d025487f",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-52830d88fcb7d7e811fa7a6fa69532af",
+      "legacyHref": "/courses/working-with-an-interpreter/wi-time",
+      "bodySha256": "640e023f039b1c25cc56bd6499dbb073e505ea2f2311176b2b07f137ec8b97e9",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f71a78639b585bdda5d2093eefe29829",
+      "legacyHref": "/courses/working-with-an-interpreter/wi-time",
+      "bodySha256": "dbb907db73c523d432eb14b16632336ce8698bf472244e2e3b626bd8a2d39059",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-5ce881763ff16e8ed87fc81060f2f825",
+      "legacyHref": "/courses/working-with-an-interpreter/wi-time",
+      "bodySha256": "1bca0c3aa10ae57a1d7eda6c907b2411a57501e74cacc1b25b6a92475c27479e",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-03dad2536cb5d93d954e7a60d9d442b0",
+      "legacyHref": "/courses/working-with-an-interpreter/wi-time",
+      "bodySha256": "417ab554fbb1040a4649186fc09541531a0070760f4b4db45e2da7f87866fdd7",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-34a383cb8cc0c2ec6cb75adbac863990",
+      "legacyHref": "/courses/working-with-an-interpreter/wi-time",
+      "bodySha256": "a1b8afb3f89670bb983519c3a0a06c769543e0e3f356209297d04230f14fd38c",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-7eaed0b0664b52e9193b78459381062a",
+      "legacyHref": "/courses/teams-in-minimization/tm-lines",
+      "bodySha256": "599d77eed75e10f08e5dc4e59ad9934873153943edda89a0ff583e95f7dfa364",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-f59345833343ac6908d0f987f6448d4b",
+      "legacyHref": "/courses/teams-in-minimization/tm-lines",
+      "bodySha256": "fb3b92b2f8d0a0a0d2bbdb534a98fdd6536e4f161ba933ea1dfc773db8ad25e4",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-c8fb308f4b50c38f543f23cb49a18de0",
+      "legacyHref": "/courses/teams-in-minimization/tm-lines",
+      "bodySha256": "1643c64b6418c9687b40cbb37d3d50fb5138426cb02779db57a3ad7643ebb811",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-1920b67d749012dac67d775b13b3232b",
+      "legacyHref": "/courses/teams-in-minimization/tm-lines",
+      "bodySha256": "98258232d24f9a507919524424a6dd3e714609cc1267ca727ad8bf0939d56940",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-ba1d56fd1fe7fbb702e895995b303a4e",
+      "legacyHref": "/courses/teams-in-minimization/tm-lines",
+      "bodySha256": "9e6db5cc213829f0b7dc3b46e5114afc495c26b6d9433ee5aa388fbc7c587684",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-40369b0228f64c85cc93caf0ca68ecbf",
+      "legacyHref": "/courses/brain-injury-and-complex-disability/bi-pace-and-write-loop",
+      "bodySha256": "01944462b16d620a728dcb0690ae02d46415fb54eee35bac4b2482f0f7c40ad1",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-b4278421ad6dcfe874d9d7a3205ad0ab",
+      "legacyHref": "/courses/brain-injury-and-complex-disability/bi-pace-and-write-loop",
+      "bodySha256": "d6cfb6097e81af3803057faef2fc15ddff874c14206cd35dd3e4b55c21cc9e20",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-75dd47f9b6dbbdc9157b06681ba4a9f1",
+      "legacyHref": "/courses/brain-injury-and-complex-disability/bi-pace-and-write-loop",
+      "bodySha256": "546135aa0ff617cb453df286a36b6f45583bfc78fc6ddd1daecb361fd1a00cb9",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-53a379e038c52527fe80e938e441a7d1",
+      "legacyHref": "/courses/brain-injury-and-complex-disability/bi-pace-and-write-loop",
+      "bodySha256": "bbc6bde5bbc0546f34abda229cd033c99ef53296fd905c01a466f4f37168ce57",
+      "basis": "Explicit exported transcript type"
+    },
+    {
+      "legacyId": "asset-media-1acd303679f17c5f54dfaef9ebb422c9",
+      "legacyHref": "/courses/brain-injury-and-complex-disability/bi-pace-and-write-loop",
+      "bodySha256": "15a1ead4971c6fd4bc8964dc2b3cec1a1b0f6c6a04f7313b9803d9e039ad6698",
+      "basis": "Explicit exported transcript type"
+    }
+  ]
+}
