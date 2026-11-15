@@ -1,0 +1,129 @@
+{
+  "application": "one-dhs-pac",
+  "commit": "871477b",
+  "deployment": "ad49e0ba-4991-4e8e-a2b1-837c1208171a",
+  "verifiedAt": "2026-11-15T14:51:48.918185+00:00",
+  "baseUrl": "https://web-production-50d04b26.up.railway.app",
+  "scope": "Second reviewed release, not full-collection completion",
+  "resources": [
+    {
+      "slug": "cultural-humility-vs-checklist",
+      "bodySha256": "ac7aa6430aafc66ff0705daae7cb168583b22e81489d0f2d220e5cfda3ba9175"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--both-are-true",
+      "bodySha256": "d35ee4364a5de9acbb45a775ac12aea60685a0ff3df790245f648b92f9716b08"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--when-a-fact-sheet-is-a-trap",
+      "bodySha256": "41614260e7d1dcec4c50296cce54a934febc727bce717e8f73001f7af3b71ba8"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--when-the-checklist-is-the-right-tool",
+      "bodySha256": "42616083d6befed612f26467e0864c50568a3cf754545b2fcb1ac0753902050e"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--ask-then-date",
+      "bodySha256": "e6ad92ebba94fd8dda3668890a31dc06ae0c3b797c6c7b7896bf83ccf58dd5c4"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score",
+      "bodySha256": "6b1e4b3f3d61de106a3f68864d2502f9ddaf869ee65467f5b5b93467343f0e67"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--maps-not-badges",
+      "bodySha256": "a877fdb0f1f42e77ce650b48295a094cff213bba05a85a143cd833e506d40ec8"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--what-these-maps-are-not",
+      "bodySha256": "e0e123a7523e58cab428abe6519d340f2a87d66f148f4a7b6fafb2dab6f776e8"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--how-to-use-a-map-on-an-ordinary-workday",
+      "bodySha256": "0a8d9b0e66546869066be2c6d9adbbec2b367edaaf47cfb110c516733e9d6a64"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--next-on-this-spine",
+      "bodySha256": "170f7f986561255fa5f72a2c9180c9961afc8fdd00c2ac35a1470e5e21174b05"
+    },
+    {
+      "slug": "plain-language-in-human-services",
+      "bodySha256": "d72efe830ac8b001d04a4b8fff8b21fcb5754d7e79c86d22b8d57da2dbf1b727"
+    },
+    {
+      "slug": "plain-language-in-human-services--the-sentence-is-a-gate",
+      "bodySha256": "619b62ee97f172ae4c8464075d650beb8d3cf4b0a7a6c9e503692ec1e8f79a28"
+    },
+    {
+      "slug": "plain-language-in-human-services--how-to-write-so-someone-can-act",
+      "bodySha256": "505ab7611ad74a4135056deced0974c528e5a14a9f899184603f0d69a579216f"
+    },
+    {
+      "slug": "plain-language-in-human-services--what-this-is-not",
+      "bodySha256": "a09a1b9ce714aa5cac9becdf405533fefe40bc4b5f31f6a1eeeb830288c0f5b6"
+    },
+    {
+      "slug": "plain-language-in-human-services--rewrite-one-page",
+      "bodySha256": "1fc4dea92c689019ccb9583b0208b3234cf007b42a6175e30f67e5b62b384652"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive",
+      "bodySha256": "ba331d6cff68e9571133bebd2972a52ad6ce7c0ba4d90f48604c0e00d6e9b45f"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--look-beyond-who-is-in-the-room",
+      "bodySha256": "a90ea2918bd90bfb2a4b89b5b2afbc801bec503ee06775d66dfa36997a4b0023"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--make-access-and-context-part-of-the-work",
+      "bodySha256": "53966b256dfa5113da6d238170b70d74b762c33abec903d2ffbfefcf999dced0"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--value-different-knowledge-without-making-people-re",
+      "bodySha256": "37940f6369ebc1fcc07fd8b85906e4a5e4dd4b49320bf359738bb9d6f94eb15f"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--disagree-respectfully-and-keep-concerns-visible",
+      "bodySha256": "c589e8a9f68702778e82bd03da901b5bf02b303d6c43da919e09ce7c47d7815c"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--make-opportunities-and-responsibilities-understand",
+      "bodySha256": "6a5199b8b0b2ca69e15c50411a299b991821a41b8682b0ee752d8c2964b3b9c3"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--turn-a-shared-intention-into-a-practice-you-can-re",
+      "bodySha256": "266fc41118f6da57444feeb8fdedb5cc9f485cc5372522b97815b08c7165147b"
+    }
+  ],
+  "readingChecksPassed": true,
+  "sharedRouteChecks": [
+    {
+      "route": "/",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/learn",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/library",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/ask",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/manage/login",
+      "mobileOverflow": false
+    }
+  ],
+  "searchIndex": {
+    "publishedResources": 9453,
+    "passages": 55592,
+    "newlyEmbedded": 18571,
+    "missing": 0
+  },
+  "askReturnedAnswerWithSources": true,
+  "mediaProtectionCheckPassed": true
+}
