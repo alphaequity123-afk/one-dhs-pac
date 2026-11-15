@@ -1382,6 +1382,28 @@
       ],
       "unchangedChunks": [],
       "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-everyday-curriculum-batch.json",
+      "recordId": "lib--content--equity-everyday-decisions--modules-6",
+      "fieldId": 0,
+      "sourceFile": "lib/content/equity-everyday-decisions.json",
+      "matches": [
+        "asset-84da028e5513e4f18b6e7edb97fda8d6"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-everyday-curriculum-batch.json",
+      "recordId": "lib--content--equity-everyday-decisions--modules-6",
+      "fieldId": 0,
+      "sourceFile": "lib/content/equity-everyday-decisions.json",
+      "matches": [
+        "asset-84da028e5513e4f18b6e7edb97fda8d6"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
     }
   ],
   "registryEntries": [
@@ -4633,6 +4655,107 @@
       ],
       "excludedMatches": [],
       "status": "mapped_exact_route_and_field"
+    }
+  ],
+  "referenceArtifactBoundaries": [
+    {
+      "file": "public/library/equity-review-tools/DSD_Equity_Policy_Analysis_Tool.html",
+      "sourceSha256": "e24f23f0db57d3f6cafbe74123edcc7589a87ed83ce8e09c77359e571e23c21c",
+      "finalSha256": "54c71ffad1810bbd896e86efd23acc0513b5599ced91f4741a5ddc83645aeecc",
+      "acceptedSourceChanges": 6,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_HCBS_Equity_Policy_Analysis_Tool.html",
+      "sourceSha256": "cc8af721f18435614097eaeba8980fb13bcfc7f636ac6fcf3e5bdc82b5afc5d8",
+      "finalSha256": "1a257e62c932b74465c3a04210827d5a597e327448c30035c912c706f470b6d4",
+      "acceptedSourceChanges": 7,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_Equity_Policy_Analysis_Tool_Facilitator_Guide.docx",
+      "sourceSha256": "ef4335eb68fffcea7d3edbd6366e8d0a0b7482d35b19b70bfc11ae2bb732436d",
+      "finalSha256": "83e49ce29eaa9d895c92b42f218cf865dbeb19cb381946c086edd38ae1ff9cfa",
+      "acceptedSourceChanges": 2,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_Equity_Policy_Analysis_Tool_Facilitator_Guide.html",
+      "sourceSha256": "4d7eaa0931c51ec2d778fb046139eee84c24db496ce741563e9247a255c8b969",
+      "finalSha256": "036ffa370731ce1f74a5fa6f9abd55d778bb51f34439e0973b6f8fd8da05309d",
+      "acceptedSourceChanges": 2,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_Equity_Policy_Analysis_Tool_User_Guide.docx",
+      "sourceSha256": "39ff2731482fcdb94f9d248909895f10ad17469dee823fe7fbd917611729a21c",
+      "finalSha256": "3654314b611883145e593dc7e6ee00a0ee153da9dfb0bc5289fa677869dd5929",
+      "acceptedSourceChanges": 3,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_Equity_Policy_Analysis_Tool_User_Guide.html",
+      "sourceSha256": "a9f561cb12da7048309c3ea91af0bc6049f5aca54ce226f03cc7f28a39cfebc8",
+      "finalSha256": "27f9a84162f5fb445079b1db0642fc1b06a789a8e82c19b22adcb2d62824bc2f",
+      "acceptedSourceChanges": 3,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_HCBS_Equity_Policy_Analysis_Tool_User_Guide.docx",
+      "sourceSha256": "66e0efb554cf96713120b87b6a2cfc4b07b6a94db9aa6532ca8d1a2eb656700f",
+      "finalSha256": "5f380d7e3dc1d4ae028f6dca99900e69149de59f53e32c52dab3fa9558493542",
+      "acceptedSourceChanges": 3,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_HCBS_Equity_Policy_Analysis_Tool_User_Guide.html",
+      "sourceSha256": "eef1d47628cb4229972cf8e90e38eecd3aa81d95a20f0297393e47103fe50f8e",
+      "finalSha256": "ec18bba9514e9d59da5222ad55b4329e6c45b0799d5c7d940bd3b29dec3ec366",
+      "acceptedSourceChanges": 3,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_HCBS_Equity_Policy_Analysis_Tool_Walkthrough.docx",
+      "sourceSha256": "28b6a3ebf53e9f1e9bc4cc5cd85e0572ee39e3f00f90655e3d5a3c9269f7c55d",
+      "finalSha256": "6537ebc9a8a1e0b1890932a1e48cddbcc34c55608aeca6dcc05fc0a4d496bc3d",
+      "acceptedSourceChanges": 1,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    },
+    {
+      "file": "public/library/equity-review-tools/DSD_HCBS_Equity_Policy_Analysis_Tool_Walkthrough.html",
+      "sourceSha256": "24e86bd086f366d5a35235541c89d666dbcc4a358071083764ec4672abbf1f0a",
+      "finalSha256": "960e71aef55e5e89de6aabf57f9c1cb8afed9f7f1ede5842cfc1e63eceea3a7f",
+      "acceptedSourceChanges": 1,
+      "status": "standalone_source_artifact_not_imported",
+      "reason": "No retained DHS export row has this canonical artifact href, and no exact original changed passage occurs in the export. Publish the corrected standalone source artifact in One DSD; do not count its body as an imported DHS revision.",
+      "sourceManifest": "community-reference-tools-batch.json"
+    }
+  ],
+  "retainedSourceReviews": [
+    {
+      "manifest": "community-clas-curriculum-retained.json",
+      "canonicalWrittenModules": 9,
+      "status": "retained_after_complete_editorial_read",
+      "scope": "Written module prose and choices retained; media and separately loaded practices/job aids excluded. No inference that source-app browser-profile behavior exists in the DHS app.",
+      "mappingStatus": "Exact module fields and separate recordings still require per-resource boundary mapping."
     }
   ]
 }

@@ -22,9 +22,9 @@ describe("reviewed editorial revisions", () => {
   it("rejects duplicate revisions", () => {
     expect(() => applyEditorialRevisions([source], [revision, revision])).toThrow("Duplicate");
   });
-  it("contains only ten reviewed courses and preserves their recorded media fields", () => {
-    expect(fieldBundle.courses).toHaveLength(10);
-    expect(resourceBundle.revisions).toHaveLength(61);
+  it("contains only eleven reviewed courses and preserves their recorded media fields", () => {
+    expect(fieldBundle.courses).toHaveLength(11);
+    expect(resourceBundle.revisions).toHaveLength(66);
     for (const course of fieldBundle.courses) {
       expect(course.review.status).toBe("accepted");
       for (const change of course.changes) {

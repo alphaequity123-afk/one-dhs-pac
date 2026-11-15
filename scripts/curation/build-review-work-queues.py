@@ -10,10 +10,11 @@ coverage=load('data/editorial/coverage.json.gz');accepted={x['slug'] for x in co
 sourceMap=load('data/editorial/shared-source-map.json.gz');mapped={x['legacyId']:x for x in sourceMap['resources']}
 classification=load('data/kb/classification.json.gz')
 added=load('data/kb/source/added-courses/assertive-communication.json');mediaSlugs={added['slug'],*[p['slug'] for p in added['parts']]}
+protectedIds={b['legacyId'] for b in load('data/editorial/protected-recorded-resources.json')['entries']}
 entries=[]
 for r in rows:
  if r['slug'] in accepted:queue='accepted_authored_course_revision'
- elif r['kind'] in ['transcript','public_media_transcript']:queue='recorded_transcript_fidelity_not_prose_rewrite'
+ elif r['legacy_id'] in protectedIds:queue='recorded_transcript_fidelity_not_prose_rewrite'
  elif r['slug'] in mediaSlugs:queue='recording_bound_course_authored_framing_only'
  elif r['kind']=='dsd_policy':queue='authored_policy_explanation_and_scope_review'
  elif r['kind'] in ['community_section','community_brief','culture_profile','cultural_calendar','community_organization','county_agency','designated_provider','community_sources']:queue='community_context_and_directory_editorial_review'

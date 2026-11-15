@@ -24929,6 +24929,1882 @@
           "Authored DHS practice examples do not establish a person’s style, motive, competence, or a report of an actual incident."
         ]
       }
+    },
+    {
+      "courseId": "disability-and-language",
+      "sourceSha256": "386a4be6595103824e75d1ddb6f69331ec8a080f6888153e3507c07a1f66c767",
+      "changes": [
+        {
+          "fieldId": 0,
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "Disability access and language access are two gates, and a person can need both at once. Plan for both together instead of relying on a culture capsule.",
+          "after": "Plan language assistance and disability access together, and check whether the combined arrangements allow the person to participate.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 1,
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For all DHS employees. Voluntary. This course does not assign a score. ADA is a door. Language access is a design. MDH’s 2014 Somali-community autism study is evidence of compounded barriers — not a how-to on a people.",
+          "after": "For all DHS employees. Participation is voluntary and practice is unscored. Disability access and language access can involve different responsibilities that must work together in one service encounter. This course uses a dated Minnesota study to examine barriers and uses fictional practice situations to develop questions for the person receiving services. It does not prescribe needs from a cultural or disability label.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 2,
+          "path": [
+            "course",
+            "treatment"
+          ],
+          "before": "Original instructional build · language and access evidence",
+          "after": "Original instructional design for DHS staff, informed by language-access and disability-access evidence.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 3,
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            0
+          ],
+          "before": "Identify how disability and language together affects a DHS decision, service, or workplace process.",
+          "after": "Distinguish language assistance, effective communication and physical access needs in a service or workplace situation.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 4,
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            1
+          ],
+          "before": "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+          "after": "Use a community study to identify questions worth investigating while respecting its date, sample and limits.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 5,
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Explain how to coordinate and review access arrangements, including when the evidence supports retaining them, changing them or seeking further assistance.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 6,
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            0
+          ],
+          "before": "Make and reconsider scenario decisions without being assigned a score.",
+          "after": "Explain a scenario decision and reconsider it when additional information changes what is known.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 7,
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "For optional practice, identify the information needed to assess an arrangement and the role responsible for following up.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 8,
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            2
+          ],
+          "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
+          "after": "Use a fictional example or work you are authorized to review; do not enter identifying or confidential information into a learning activity.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 9,
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a fictional meeting or work you are authorized to review. Identify the language and disability-access needs that have been confirmed, what remains uncertain, and who can coordinate a response. Explain how you would check whether the arrangements work together. Follow the formal requirements that apply, and keep identifying or confidential details out of learning notes.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 10,
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a fictional meeting or work you are authorized to review. Identify the language and disability-access needs that have been confirmed, what remains uncertain, and who can coordinate a response. Explain how you would check whether the arrangements work together. Follow the formal requirements that apply, and keep identifying or confidential details out of learning notes.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 11,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "title"
+          ],
+          "before": "Two gates",
+          "after": "Check interacting access needs",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 12,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "Opening one gate is not Adaptation if the other remains closed.",
+          "after": "A booking confirms an arrangement, not that everyone can enter, understand, communicate and take part.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 13,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "caption"
+          ],
+          "before": "ASL is both language and disability. A Somali-speaking parent of a disabled child is two channels, not a type.",
+          "after": "American Sign Language is a language, not a disability. Ask about the communication, language and physical-access arrangements each person needs instead of inferring them from a label.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 14,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "Minimization: we already have an interpreter contract, so access is done. Adaptation: name both groups of people who need access. Book both. Or write which one you will not provide.",
+          "after": "An access plan can address one barrier while leaving another unresolved. A spoken-language interpreter may support one participant’s conversation, while another person needs an accessible entrance, captioning or a different way to use the materials. These are examples to investigate, not a standard package to assign to everyone. A person may need several arrangements, or different people in the same meeting may need different arrangements.\n\nStart with the activity: what must the person be able to understand, communicate or do? Ask about language preferences and access needs using a way they can use. Confirm who will participate and what role the person wants any support person to have. Then check how the proposed arrangements work together. An interpreter connection is of little practical use if the participant cannot use the platform carrying it.\n\nWhen an arrangement is unavailable or does not meet the stated need, involve the responsible service, disability-access or language-access role through the applicable process. Recording that it was not provided does not resolve the barrier. Do not use this lesson to assign anyone an intercultural-development score: the task is to examine an arrangement and respond to the evidence.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 15,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "question"
+          ],
+          "before": "An interpreter is booked. The meeting has no captions and the building has a step. What is the strongest read?",
+          "after": "In a fictional service meeting, a participant has requested a step-free entrance and captions. A parent attending with them prefers Somali, and a spoken-language interpreter has been booked. The assigned entrance has a step and captioning has not been arranged. What does the information establish?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 16,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            0,
+            "text"
+          ],
+          "before": "Language access is complete, so the meeting is accessible.",
+          "after": "The interpreter booking establishes that the whole meeting is accessible.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 17,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "One gate opened. Disability access did not. Both still have a who.",
+          "after": "The interpreter booking addresses one planned service, but the requested physical-access and captioning arrangements remain unresolved.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 18,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            2,
+            "text"
+          ],
+          "before": "Only ADA offices handle steps, so this unit has no duty.",
+          "after": "Only an accessibility specialist has any responsibility, so the meeting organizer can proceed without following up.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 19,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            3,
+            "text"
+          ],
+          "before": "Captions replace interpreters.",
+          "after": "Captions can replace the Somali interpreter regardless of what the parent needs.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 20,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Compounded access means both gates.",
+          "after": "The facts identify specific unresolved requests. Confirm the interpreter arrangement and coordinate the requested entrance and communication arrangements through the responsible process before treating access as resolved.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 21,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "Do not collapse ASL, ramps, and Somali into one vendor.",
+          "after": "A language service does not establish physical access or meet every communication need. Nor can one service be substituted for another without checking what the person needs. The organizer should coordinate with the responsible roles rather than assume the booking completes the work.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 22,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team treats a booking as proof of access without checking the requested materials or other relevant needs.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 23,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify one arrangement that has been confirmed and one relevant need that has not yet been checked. Work within your role and involve the responsible office when a formal process applies.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 24,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Two gates” and apply it to one live DHS decision connected to Disability and Language Together.",
+          "after": "Identify what an access booking establishes and which participation needs remain unresolved.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 25,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Opening one gate is not Adaptation if the other remains closed.",
+          "after": "A booking confirms an arrangement, not that everyone can enter, understand, communicate and take part.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 26,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "In optional practice, explain the evidence supporting your choice, what remains unknown and how the responsible role would check the outcome. No saved personal commitment is required.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 27,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify one arrangement that has been confirmed and one relevant need that has not yet been checked.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 28,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "Fictional practice: At a public service information session, a participant has requested an accessible electronic copy of the handout. The organizer has booked the requested interpreter but plans to distribute only scanned images of the document. No one has checked whether the participant can use those files.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 29,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "What should the organizer establish before describing the session as accessible?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 30,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Proceed because the interpreter booking meets every communication need.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 31,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "The booking does not establish that the person can use the handout. The materials remain an unresolved part of the requested arrangement.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 32,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Ask a colleague with a similar disability to confirm the file is usable for everyone.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 33,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "A colleague may help test a file, but their experience cannot establish this participant’s needs or replace the organization’s accessibility checks.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 34,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Confirm a usable format with the participant and the responsible accessibility role, then check that the materials and interpreting arrangements work together.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 35,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This responds to the specific unresolved issue. If the current format is usable, retain it; if it is not, arrange a suitable alternative through the applicable process.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 36,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Two gates?",
+          "after": "For optional practice, what would you check before concluding that the arrangement is effective?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 37,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+          "after": "Identify one arrangement that has been confirmed and one relevant need that has not yet been checked.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 38,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Use a fictional example or work you are authorized to review, without identifying or confidential information.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 39,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and follow any required access, reporting or consultation process.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 40,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "MDH 2014: immigrant families of children with autism named barriers. That is a who in the system. It is not a script for “how Somalis are.”",
+          "after": "Use the 2014 report to understand reported barriers and develop questions; it cannot establish what a current family believes or needs.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 41,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>MDH’s 2014 report to the legislature is a qualitative study of families of children with autism in the Somali community, compared with other immigrant groups (University of Minnesota, Confederation of Somali Community, SoLaHmo). Families named how they meet systems — language, delay, who is believed. That is <strong>evidence of gates</strong>.</p><p>It is not a personality profile. Do not teach “Somali beliefs about disability” as a module. Ask this family what they need, book the interpreter, and run the disability door. Hmong, Karen, and Latino guides are the same: evidence, not a capsule.</p>",
+          "after": "<p>The Minnesota Department of Health’s 2014 legislative report draws on community-based participatory research with university and community partners. Researchers interviewed 33 key informants and 70 parents from Somali, Hmong and Latino communities. Parents described delays, language barriers, difficulty navigating services and other obstacles. The report also describes parents’ efforts to obtain support and their recommendations for improving services.</p><p>These are accounts from the participants and that period, not estimates for every family or descriptions of current service performance. Recruitment through community settings and providers does not produce a representative population survey. Read the methods alongside the findings, and distinguish the report’s recommendations from a service or benefit available today.</p><p>For present work, use a reported barrier to formulate a question: Can this person understand the information? Which part of the service route is unclear? What has already been tried? What does the person want to happen? Community research can reveal issues an organization has overlooked; the person’s own account establishes what needs attention in this encounter. A cultural briefing can support staff learning, but it does not substitute for investigating and responding to an access problem.</p>",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 42,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "question"
+          ],
+          "before": "A unit wants a one-hour “Somali autism culture” briefing instead of changing wait time and language access. What is the strongest move?",
+          "after": "A unit has current complaints about delayed appointments and unavailable language assistance. It proposes a briefing on Somali culture as its only response, using the 2014 report. What is the strongest next step?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 43,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "options",
+            0,
+            "text"
+          ],
+          "before": "Hold the briefing. That is cultural competence.",
+          "after": "Deliver the briefing and assume the complaints have been addressed.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 44,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "No capsule. Read the report as evidence of barriers. Change the wait, the interpreter, and who is believed — or write that you will not.",
+          "after": "Use the report to develop questions, examine the current complaints with the people affected, and identify who can address the barriers that are established.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 45,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "options",
+            2,
+            "text"
+          ],
+          "before": "Only MDH may serve Somali families.",
+          "after": "Refer every Somali family to MDH because the department published the report.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 46,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "options",
+            3,
+            "text"
+          ],
+          "before": "Never mention Somali in a packet.",
+          "after": "Remove every reference to community research because it can never inform service design.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 47,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Evidence, not a course on a people.",
+          "after": "The report can inform the inquiry. Current accounts and service evidence are needed to understand these complaints, and a responsible role must address any established barrier. Staff education alone does not demonstrate that appointments or language assistance have improved.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 48,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "feedbackIncorrect"
+          ],
+          "before": "Naming a community in data is allowed. Reducing that community to a briefing is theater.",
+          "after": "Avoid both treating research as a description of every person and discarding it altogether. Distinguish what the dated study reports, what current evidence shows, and what action is within the responsible team’s authority.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 49,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team turns a dated study into a belief assigned to a person, or dismisses current concerns without examining them.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 50,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify one research finding, one limit on that finding and one question it raises for current practice. Work within your role and involve the responsible office when a formal process applies.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 51,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “What the Minnesota evidence is — and is not” and apply it to one live DHS decision connected to Disability and Language Together.",
+          "after": "Distinguish a dated qualitative finding from a claim about a current individual or service.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 52,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "MDH 2014: immigrant families of children with autism named barriers. That is a who in the system. It is not a script for “how Somalis are.”.",
+          "after": "Use the 2014 report to understand reported barriers and develop questions; it cannot establish what a current family believes or needs.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 53,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "In optional practice, explain the evidence supporting your choice, what remains unknown and how the responsible role would check the outcome. No saved personal commitment is required.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 54,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify one research finding, one limit on that finding and one question it raises for current practice.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 55,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "Fictional practice: A team cites the 2014 report when discussing missed service appointments. A staff member concludes that Somali parents do not value the appointments. The current records show missed visits but contain no information about notice language, travel, scheduling or the families’ reasons.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 56,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "How should the team reassess its interpretation?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 57,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Use community identity to explain the missed visits and plan a lesson for the families.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 58,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "The records do not establish that explanation. It assigns a belief from group membership and bypasses questions about how the appointments were arranged.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 59,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Ignore the earlier report because it cannot describe current families.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 60,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "The report can suggest questions about barriers, even though it cannot answer them for these families. Discarding it loses potentially useful context.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 61,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Ask affected families about their experience through accessible communication and review the appointment process, separating findings from hypotheses.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 62,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This uses the study to inform inquiry while grounding any response in current evidence. The inquiry may reveal service barriers, different reasons for different families, or information the records did not capture.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 63,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after What the Minnesota evidence is — and is not?",
+          "after": "For optional practice, how would you separate a research finding from an assumption about a current person or service?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 64,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+          "after": "Identify one research finding, one limit on that finding and one question it raises for current practice.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 65,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Use a fictional example or work you are authorized to review, without identifying or confidential information.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 66,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and follow any required access, reporting or consultation process.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 67,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "title"
+          ],
+          "before": "Book both",
+          "after": "Coordinate the arrangements",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 68,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "Interpreter plus accommodation. Do not make the parent carry both.",
+          "after": "Confirm each person’s needs and connect the responsible roles so the family does not have to assemble the service response.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 69,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Language: a qualified interpreter (not the child).",
+          "after": "Confirm the language or languages needed for spoken and written communication, and arrange qualified assistance through the applicable process. Do not assume a child or relative can interpret.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 70,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Disability: the ADA process if they asked; captions, space, time, and plain materials if you already know the channel.",
+          "after": "Ask about communication and other access needs relevant to the activity. Consider known barriers as well as requests, and consult the responsible disability-access role rather than waiting for someone to use a technical term.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 71,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Time: compounded meetings run longer. Design for that.",
+          "after": "Check the arrangements together: platform, entrance, materials, seating and the time needed to communicate. Agree on a workable pace with participants and providers; there is no universal rule to double the meeting time.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 72,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "Doors: ADA separate from EOAD separate from the interpreter vendor.",
+          "after": "Identify who will confirm the arrangements, inform the participants and respond if something fails. Use the relevant formal process for unresolved access or civil-rights concerns. Coordination does not transfer the organization’s responsibility to a vendor or family member.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 73,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "Each provider confirms its own booking, but no one checks whether the combined arrangements support the person’s participation.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 74,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify who will coordinate the arrangements and how participants will know what to expect. Work within your role and involve the responsible office when a formal process applies.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 75,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Book both” and apply it to one live DHS decision connected to Disability and Language Together.",
+          "after": "Coordinate different access arrangements while respecting the person’s participation and chosen support.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 76,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Interpreter plus accommodation. Do not make the parent carry both.",
+          "after": "Confirm each person’s needs and connect the responsible roles so the family does not have to assemble the service response.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 77,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "In optional practice, explain the evidence supporting your choice, what remains unknown and how the responsible role would check the outcome. No saved personal commitment is required.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 78,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify who will coordinate the arrangements and how participants will know what to expect.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 79,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "Fictional practice: Jules uses a communication board and asks for time to prepare responses. Jules wants a chosen support person to attend; that person prefers Spanish. The interpreter has accepted the booking, but the meeting agenda allows only rapid spoken responses and no one has confirmed how Jules will use the board during the discussion.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 80,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "How should the organizer coordinate the meeting?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 81,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Keep the rapid agenda and ask the support person to answer for Jules.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 82,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "That substitutes another person’s answers without establishing Jules’s wishes. A support person’s participation does not remove the need to hear Jules directly.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 83,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Cancel the interpreter because Jules has a communication board.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 84,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "The board and Spanish interpretation serve different communication needs. Removing one arrangement does not resolve the other.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 85,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Confirm Jules’s preferred participation and support arrangements, then coordinate the agenda, communication board and interpretation with the responsible roles.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 86,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This treats the arrangements as a connected plan. Check the pacing and turn-taking before the meeting, and make clear who will respond if the setup is not working.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 87,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Book both?",
+          "after": "For optional practice, what would you check before concluding that the arrangement is effective?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 88,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+          "after": "Identify who will coordinate the arrangements and how participants will know what to expect.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 89,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Use a fictional example or work you are authorized to review, without identifying or confidential information.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 90,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and follow any required access, reporting or consultation process.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 91,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "title"
+          ],
+          "before": "One person, two channels",
+          "after": "Check whether access worked",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 92,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "Then you are done with this title unless a live decision still has no who.",
+          "after": "Review the person’s experience of participation as well as the services booked, and distinguish what worked from what still needs attention.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 93,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Name one case or lobby that needs both gates.",
+          "after": "Choose a fictional service interaction or one you are authorized to examine. Describe roles and access needs without names, case details or other confidential information.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 94,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Name what you will book.",
+          "after": "Separate the arrangements made from their effects. What evidence shows that the person could understand, communicate and participate? Ask for their account in an accessible way.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 95,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Name what you will not reduce to a culture briefing.",
+          "after": "Identify any unresolved barrier and the role able to respond. A group description, a completed booking or silence after a meeting is not sufficient evidence that the arrangement worked.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 96,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "Set a date for the change or identify the required reporting or consultation process.",
+          "after": "Explain the next step and how it will be checked. Retain effective arrangements, revise those that do not work, or seek the required review. Follow applicable reporting and consultation duties.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 97,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team counts completed bookings and closes the review while a reported participation barrier remains unanswered.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 98,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify which arrangements worked, what remains unresolved and how the next response will be checked. Work within your role and involve the responsible office when a formal process applies.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 99,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “One person, two channels” and apply it to one live DHS decision connected to Disability and Language Together.",
+          "after": "Use the person’s experience and relevant service evidence to decide what to retain, revise or refer.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 100,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Language assistance and disability access can interact. Ask about actual communication needs and check both parts of the service route.",
+          "after": "Review the person’s experience of participation as well as the services booked, and distinguish what worked from what still needs attention.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 101,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "In optional practice, explain the evidence supporting your choice, what remains unknown and how the responsible role would check the outcome. No saved personal commitment is required.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 102,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Identify which arrangements worked, what remains unresolved and how the next response will be checked.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 103,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "Fictional practice: After a meeting, a participant says the entrance and interpreter worked well but the follow-up instructions arrived as a file they could not read on their device. The team’s checklist records the interpreter booking and accessible room, so its summary says all access needs were met.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 104,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "What should the follow-up review do?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 105,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Close the issue because all booked services were delivered.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 106,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "The participant has identified a further barrier. Completion of the bookings does not establish usable follow-up information.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 107,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Replace every arrangement, including those the participant found effective.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 108,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "The evidence supports retaining the effective arrangements. Replacing them all is not a substitute for addressing the inaccessible follow-up file.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 109,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Keep the effective arrangements, confirm a usable format for the instructions and identify who will provide it and check that it can be used.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 110,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This ties the response to the reported experience. Record the relevant follow-through through the appropriate process without adding unnecessary personal information to learning notes.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 111,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after One person, two channels?",
+          "after": "For optional practice, what would you check before concluding that the arrangement is effective?",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 112,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+          "after": "Identify which arrangements worked, what remains unresolved and how the next response will be checked.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 113,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Use a fictional example or work you are authorized to review, without identifying or confidential information.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 114,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and follow any required access, reporting or consultation process.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 115,
+          "path": [
+            "jobAid",
+            "title"
+          ],
+          "before": "Compounded Access Job Aid",
+          "after": "Coordinating Disability and Language Access",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 116,
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "Two gates. Book both. No culture capsule.",
+          "after": "Confirm individual needs, coordinate the arrangements and check whether they work together.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 117,
+          "path": [
+            "jobAid",
+            "quote"
+          ],
+          "before": "An interpreter and a step are not the same channel.",
+          "after": "Arranging a service and establishing that a person can participate are different checks.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 118,
+          "path": [
+            "jobAid",
+            "use",
+            "purpose"
+          ],
+          "before": "Use this aid while applying Disability and Language Together to a current DHS policy, service, or workplace decision.",
+          "after": "Use this aid to examine a service, meeting or workplace arrangement. Learning practice is optional; applicable access and formal process duties still apply.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 119,
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "An interpreter and a step are not the same channel.",
+          "after": "Arranging a service and establishing that a person can participate are different checks.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 120,
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a fictional meeting or work you are authorized to review. Identify the language and disability-access needs that have been confirmed, what remains uncertain, and who can coordinate a response. Explain how you would check whether the arrangements work together. Follow the formal requirements that apply, and keep identifying or confidential details out of learning notes.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 121,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "heading"
+          ],
+          "before": "Both",
+          "after": "Before and after the interaction",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 122,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            0
+          ],
+          "before": "Language booked.",
+          "after": "Confirm language preferences for spoken and written communication, and arrange qualified assistance through the applicable process.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 123,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Disability booked / ADA door.",
+          "after": "Confirm communication, physical-access and material-format needs with the person and the responsible role; do not infer them from an identity label.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 124,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            2
+          ],
+          "before": "Time doubled.",
+          "after": "Coordinate the platform, place, materials and pace. Allow time for the arrangements actually needed, then check whether they worked together.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 125,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            3
+          ],
+          "before": "The child is not the interpreter.",
+          "after": "Do not assume a child or relative can interpret. Follow the applicable language-access and disability-access process.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 126,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "heading"
+          ],
+          "before": "Not",
+          "after": "Limits to remember",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 127,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "A people briefing instead of a wait-time change.",
+          "after": "A cultural briefing does not establish what a person needs or resolve a current access barrier.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 128,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "One vendor for every access need.",
+          "after": "One provider may coordinate several services, but the number of vendors does not establish whether each need is met.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 129,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "Merging Tribal consultation into this.",
+          "after": "This aid does not replace Tribal consultation, civil-rights procedures or other formal responsibilities.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 130,
+          "path": [
+            "sources",
+            0,
+            "title"
+          ],
+          "before": "MDH — Families of children with autism in the Somali community (2014)",
+          "after": "Minnesota Department of Health (2014): A Qualitative Study of Families of Children with Autism in the Somali Community: Comparing the Experiences of Immigrant Groups",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 131,
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "https://www.health.state.mn.us/",
+          "after": "https://www.lrl.mn.gov/docs/2014/mandated/140404.pdf",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 132,
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Evidence of compounded barriers. Not a culture capsule. (Misfiled in the zip as “language access law.”)",
+          "after": "Historical qualitative research. Read the methods and reported experiences; do not use it as a current eligibility guide or an individual cultural profile.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 133,
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "Disability access as a design.",
+          "after": "Related learning on responsibility for disability access.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        },
+        {
+          "fieldId": 134,
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "The other gate.",
+          "after": "Related learning on arranging language assistance and reviewing how it works.",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved."
+        }
+      ],
+      "referenceRepairs": [
+        {
+          "fieldId": 130,
+          "path": [
+            "sources",
+            0,
+            "title"
+          ],
+          "before": "MDH — Families of children with autism in the Somali community (2014)",
+          "after": "Minnesota Department of Health (2014): A Qualitative Study of Families of Children with Autism in the Somali Community: Comparing the Experiences of Immigrant Groups",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved.",
+          "review": {
+            "status": "accepted",
+            "evidence": "Exact2014 MDH legislative report located and methods/findings checked; replaces homepage citation with the actual report.",
+            "reviewer": "coverage_review",
+            "date": "2026-11-15"
+          }
+        },
+        {
+          "fieldId": 131,
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "https://www.health.state.mn.us/",
+          "after": "https://www.lrl.mn.gov/docs/2014/mandated/140404.pdf",
+          "reason": "Manual full-course language, evidence and assessment-coherence revision; formal duties and recorded narration preserved.",
+          "review": {
+            "status": "accepted",
+            "evidence": "Exact2014 MDH legislative report located and methods/findings checked; replaces homepage citation with the actual report.",
+            "reviewer": "coverage_review",
+            "date": "2026-11-15"
+          }
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "limitations": [
+          "Protected introduction retained exactly, including older metaphors; recording not rewritten.",
+          "Study is historical qualitative evidence, not a current legal or service eligibility guide.",
+          "Fictional scenarios apply concepts; they are not reported DHS incidents."
+        ],
+        "date": "2026-11-15",
+        "method": "Manual complete source and final pack review, all135 exact pairs and four assessments independently checked by coverage_review; primary MDH2014 methods and report scope verified. Receipt disability-language-course-acceptance.json."
+      }
     }
   ]
 }

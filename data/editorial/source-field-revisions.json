@@ -3949,6 +3949,47 @@
           "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
         }
       ]
+    },
+    {
+      "legacyId": "asset-84da028e5513e4f18b6e7edb97fda8d6",
+      "href": "/learn/equity-toolkit/curriculum/07",
+      "sourceSha256": "2acc3fd8941a7b931c9a02868a407be8b2077d0c1cbbc51301c338949fc4dcf4",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Prepare launch communications while assuming the proposed approach will be approved.",
+          "after": "Treat authorization of the reminder approach as approval of every implementation detail and launch without checking the conditions.",
+          "sourceFile": "lib/content/equity-everyday-decisions.json",
+          "sourcePath": [
+            "modules",
+            6,
+            "practice",
+            "options",
+            1,
+            "text"
+          ],
+          "sourceRecordId": "lib--content--equity-everyday-decisions--modules-6",
+          "sourceManifest": "community-everyday-curriculum-batch.json",
+          "reason": "Make the distractor consistent with the question, which already states that a change is authorized."
+        },
+        {
+          "field": "text",
+          "before": "You can prepare questions, but before implementing a change confirm what was actually authorized, by whom and under which requirements.",
+          "after": "Authorization has a scope and conditions. Confirm which implementation details, resources and assistance arrangements are covered, and resolve outstanding requirements before launch.",
+          "sourceFile": "lib/content/equity-everyday-decisions.json",
+          "sourcePath": [
+            "modules",
+            6,
+            "practice",
+            "options",
+            1,
+            "feedback"
+          ],
+          "sourceRecordId": "lib--content--equity-everyday-decisions--modules-6",
+          "sourceManifest": "community-everyday-curriculum-batch.json",
+          "reason": "Explain the specific error without falsely suggesting the scenario has no authorization."
+        }
+      ]
     }
   ],
   "intentionalExclusions": [
