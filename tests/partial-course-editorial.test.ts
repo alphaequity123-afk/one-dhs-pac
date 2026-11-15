@@ -8,8 +8,8 @@ import complete from "../data/editorial/resource-revisions.json";
 
 describe("partial course instruction review", () => {
   it("changes only the accepted repeated instruction and keeps whole-course coverage separate", () => {
-    expect(fields.courses).toHaveLength(36);
-    expect(readings.revisions).toHaveLength(36);
+    expect(fields.courses).toHaveLength(35);
+    expect(readings.revisions).toHaveLength(35);
     const source = JSON.parse(gunzipSync(readFileSync("data/kb/source/course-parent-reading.json.gz")).toString("utf8"));
     const fullSlugs = new Set(complete.revisions.map(r => r.slug));
     for (const course of fields.courses) {
@@ -25,9 +25,9 @@ describe("partial course instruction review", () => {
       expect(revised.scope).toBe("partial_instruction_fields_only");
     }
     const coverage = JSON.parse(gunzipSync(readFileSync("data/editorial/coverage.json.gz")).toString("utf8"));
-    expect(coverage.reviewedCoursePages).toBe(66);
-    expect(coverage.partiallyRevisedCourseParents).toBe(36);
-    expect(coverage.acceptedCourseInstructionFields).toBe(108);
+    expect(coverage.reviewedCoursePages).toBe(79);
+    expect(coverage.partiallyRevisedCourseParents).toBe(35);
+    expect(coverage.acceptedCourseInstructionFields).toBe(105);
     for (const row of coverage.entries.filter((r: { partialCourseInstructionReview: boolean }) => r.partialCourseInstructionReview)) {
       expect(row.status).toBe("editorial_review_pending");
     }

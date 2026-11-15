@@ -20,7 +20,7 @@ for(const reviewed of bundle.courses){
  const original=inventory.surfaces.find(s=>s.surfaceId===`course.${reviewed.courseId}`)?.values.pack;
  if(!original||hash(JSON.stringify(original))!==reviewed.sourceSha256)throw new Error(`Source pack changed: ${reviewed.courseId}`);
  const pack=structuredClone(original);
- for(const change of reviewed.changes){assertCourseFieldChange(change,reviewed.referenceRepairs);let target=pack;for(const key of change.path.slice(0,-1))target=target[key];const last=change.path.at(-1);if(target[last]!==change.before)throw new Error(`Field conflict: ${reviewed.courseId} ${change.path.join('.')}`);target[last]=change.after;}
+ for(const change of reviewed.changes){assertCourseFieldChange(change,reviewed.referenceRepairs,reviewed.assetRepairs,reviewed.courseId);let target=pack;for(const key of change.path.slice(0,-1))target=target[key];const last=change.path.at(-1);if(last==='src' && target.type!=='image')throw new Error('Illustrative repair must target an image block');if(target[last]!==change.before)throw new Error(`Field conflict: ${reviewed.courseId} ${change.path.join('.')}`);target[last]=change.after;}
  const baseHref=`/courses/${reviewed.courseId}`;
  const add=(href,title,summary,body,role)=>{const row=courseReadingTarget(rows,href,role);revisions.push({slug:row.slug,beforeSha256:hash(JSON.stringify([row.title,row.summary,row.body])),title,summary,body:readableImportBody(body),review:{status:'accepted',date:reviewed.review.date,method:reviewed.review.method}});};
  add(baseHref,pack.course.title,pack.course.subtitle,parentBody(pack),'course');
