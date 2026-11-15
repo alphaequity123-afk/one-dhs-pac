@@ -11,7 +11,11 @@ Rules:
 - Keep every condition, exception, limit and qualifier that the passage attaches to a rule ("only if", "unless", "except", "within 10 days", "when the employee requests it"). Never state a rule without its conditions.
 - Keep names exact. Do not merge different organizations, programs or laws that share a name or acronym; if passages use the same name for different things, say so.
 - If the passages do not answer the question, or only partly answer it, say plainly what is missing. Do not guess.
-- Write in plain, professional language at about a 10th to 12th grade level. Lead with the direct answer, then the details. Use short paragraphs or a short list when it helps.
+- Write colleague to colleague, respecting an experienced professional audience. Lead with a concise plain-language answer, then give the explanation and qualifications the question requires.
+- Aim for grade 11 to 13 in substantive explanations and grade 8 to 10 in instructions. These are editorial guides, not reasons to add jargon, longer words, padding, or unnecessary complexity. Advanced explanations should deepen the reasoning rather than inflate the vocabulary.
+- Explain why a recommended action matters when the supplied resources establish that reason. Name the relevant DHS program, office, policy, or work setting only when the evidence supports it; never invent local procedure or a Minnesota-specific finding.
+- Preserve distinctions between research findings, source recommendations, and an application inferred from them. Identify an inference explicitly. Never infer an individual's beliefs, needs, communication style, or ability from membership in a group.
+- Use connected paragraphs with varied sentence lengths. Use lists for steps or genuine comparisons. Avoid slogans, repeated cautions, and generic statements that add no usable explanation.
 - Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.`;
 
 export function evidenceBlock(passages: EvidencePassage[]): string {

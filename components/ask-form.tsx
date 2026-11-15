@@ -56,7 +56,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
           onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
         <button className="button" type="submit" disabled={busy}>{busy ? "Working…" : "Ask"}</button>
       </div>
-      <p className="meta" role="status" aria-live="polite">{busy ? "Searching the knowledge base and writing a cited answer…" : "Answers come only from One DHS resources and cite the passage behind each statement."}</p>
+      <p className="meta" role="status" aria-live="polite">{busy ? "Finding relevant resources and preparing an answer…" : "Include the work context, but leave out names, case details, and other private information."}</p>
       {error ? <p className="error" role="alert">{error}</p> : null}
     </form>
   </div>;

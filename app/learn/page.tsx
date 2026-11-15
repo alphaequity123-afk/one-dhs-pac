@@ -19,7 +19,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   return <div className="shell">
     <p className="crumbs"><Link href="/learn">Learn</Link>{selectedArea ? ` › ${selectedArea.title}` : ""}{validTier ? ` › ${tierLabel(validTier)}` : ""}</p>
     <h1>Learn</h1>
-    <p className="reading">Courses are organized by what they help you do and by level. Foundational builds shared understanding, Intermediate is about applying it in your work, and Advanced is deeper practice and leading change. Levels are guidance, not gates.</p>
+    <p className="reading">Choose an outcome area to explore the knowledge and practices it brings together. Foundational courses establish concepts and context; Intermediate courses apply them to work; Advanced courses examine complex decisions and organizational responsibility. Choose a level for the task you face, regardless of your role or previous study.</p>
     <table className="grid-table">
       <caption className="skip">Courses by outcome area and level</caption>
       <thead><tr><th scope="col">Outcome area</th>{TIERS.map(t => <th scope="col" key={t.id}>{t.label}</th>)}</tr></thead>
