@@ -4,6 +4,7 @@ import type { AddedCourse, AddedPart } from "@/lib/kb/added-courses";
 import { mediaFor, readyParts, type MediaManifest } from "@/lib/media/manifest";
 import { CoursePlayer, type PlayerPart } from "@/components/course-player";
 import { GuidedLesson } from "@/components/guided-lesson";
+import { transcriptFor } from "@/lib/media/transcripts";
 
 /** The parts to put in the player: those whose media are ready, with their titles. */
 export function playerParts(course: AddedCourse, manifest: MediaManifest | undefined, part: AddedPart | null): PlayerPart[] {
@@ -39,7 +40,7 @@ export function AddedCourseView({ course, part, title, summary, header, manifest
       {p.sections.some(s => s.teaching) ? part ? <GuidedLesson part={p} /> : <p><Link className="button secondary" href={`/r/${p.slug}`}>Explore the guided lesson</Link></p> : null}
       <details className="transcript">
         <summary>Transcript of part {p.number}</summary>
-        <div className="reading">{p.sections.map(s => <div key={s.heading}>
+        <div className="reading">{(transcriptFor(media.find(m => m.lesson_slug === p.slug)) ?? p.sections).map(s => <div key={s.heading}>
           <h3>{s.heading}</h3>
           {s.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
           {s.teaching ? <>
