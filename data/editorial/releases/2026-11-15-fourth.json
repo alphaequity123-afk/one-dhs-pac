@@ -1,0 +1,729 @@
+{
+  "application": "one-dhs-pac",
+  "commit": "28cd68cda196611f63c533a21946f9906f1836cd",
+  "deployment": "6938c674-d5b2-453e-aacb-85aeb1044e44",
+  "verifiedAt": "2026-11-15T15:26:31.955995+00:00",
+  "baseUrl": "https://web-production-50d04b26.up.railway.app",
+  "scope": "Fourth reviewed release. Full collection rollout remains incomplete; source-field checks are partial records only.",
+  "resources": [
+    {
+      "slug": "cultural-humility-vs-checklist",
+      "bodySha256": "c759f112eba11c929ce6d23a8859e613bbb922a0cd6df273bfa1dd3bc5cafccc"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--both-are-true",
+      "bodySha256": "84d35e8905fbb84456d322ce6efa91cec447d3797ff5d2e87a8c00061063122a"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--when-a-fact-sheet-is-a-trap",
+      "bodySha256": "a38f062d369c313168a5e267e364eb9c1051202c297022cf0bb12047a0e4c9d8"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--when-the-checklist-is-the-right-tool",
+      "bodySha256": "bf52cc190c86a9a57083426798123febe8d39accb4170d4151b0f1c63fa44563"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--ask-then-date",
+      "bodySha256": "876618b6da10d5d3e4e7d4ca9d68c8217ef37e604784d64a0bfe5d1778129978"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score",
+      "bodySha256": "df6845ae1780d0f9a90262cd8dbf86c9eddefdec808618eb81e9181d9b967d8a"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--maps-not-badges",
+      "bodySha256": "7d7435a0aed9f30ec3012e5204eb2bdbf0973610153da629b37eef53c0fcac7c"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--what-these-maps-are-not",
+      "bodySha256": "a3027c60e56355a01f1dc5e7669eb401affafd750046913712e1594085b9109f"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--how-to-use-a-map-on-an-ordinary-workday",
+      "bodySha256": "e84ba882111c766ed6a6c3d4c6a2b2535943b559c293bf3186e7da31ef1b7a51"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--next-on-this-spine",
+      "bodySha256": "981c43db5a879b29d0fdb91eb7ec725c8034e2dd3067ca86c8e9003f34bc123d"
+    },
+    {
+      "slug": "plain-language-in-human-services",
+      "bodySha256": "f1cc98cbf1c48e1989578a378e7b8f878a757d4b12f909018e13e1e0dc4652cf"
+    },
+    {
+      "slug": "plain-language-in-human-services--the-sentence-is-a-gate",
+      "bodySha256": "d9ad967b3f47d6ce14400840b461c3be4d9370cb9f1b02357580cf5eb7e2a8f8"
+    },
+    {
+      "slug": "plain-language-in-human-services--how-to-write-so-someone-can-act",
+      "bodySha256": "6462350ca99180f8b44384551f9c9598a37febdedd3abe820590598652eed988"
+    },
+    {
+      "slug": "plain-language-in-human-services--what-this-is-not",
+      "bodySha256": "b4791a40a7057412790555d0ec4d3cd4fb2338af5c5276b3f15faab1bd58bfa4"
+    },
+    {
+      "slug": "plain-language-in-human-services--rewrite-one-page",
+      "bodySha256": "23a5935b615d1f2a6d68c9172847acce41db4a562a71bde2a744e93b0df35818"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive",
+      "bodySha256": "ba331d6cff68e9571133bebd2972a52ad6ce7c0ba4d90f48604c0e00d6e9b45f"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--look-beyond-who-is-in-the-room",
+      "bodySha256": "a90ea2918bd90bfb2a4b89b5b2afbc801bec503ee06775d66dfa36997a4b0023"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--make-access-and-context-part-of-the-work",
+      "bodySha256": "53966b256dfa5113da6d238170b70d74b762c33abec903d2ffbfefcf999dced0"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--value-different-knowledge-without-making-people-re",
+      "bodySha256": "37940f6369ebc1fcc07fd8b85906e4a5e4dd4b49320bf359738bb9d6f94eb15f"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--disagree-respectfully-and-keep-concerns-visible",
+      "bodySha256": "c589e8a9f68702778e82bd03da901b5bf02b303d6c43da919e09ce7c47d7815c"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--make-opportunities-and-responsibilities-understand",
+      "bodySha256": "6a5199b8b0b2ca69e15c50411a299b991821a41b8682b0ee752d8c2964b3b9c3"
+    },
+    {
+      "slug": "dc-t1-what-makes-a-dsd-team-inclusive--turn-a-shared-intention-into-a-practice-you-can-re",
+      "bodySha256": "266fc41118f6da57444feeb8fdedb5cc9f485cc5372522b97815b08c7165147b"
+    },
+    {
+      "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters",
+      "bodySha256": "d9283cfc0a3e4feb3d00ef6728227dfb439b1ece4a0c8c69b63f7ae32da44376"
+    },
+    {
+      "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters--belonging-is-more-than-fitting-in",
+      "bodySha256": "3e4663780fbad7f1c97adfee02d6296da74e4c0d89e80b958ec4af1dcda63bd0"
+    },
+    {
+      "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters--build-connection-without-requiring-sameness",
+      "bodySha256": "88867fa51f1df599e6f8dce1be2083e4aefbefe9637593d3a21a339762e93787"
+    },
+    {
+      "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters--support-well-being-without-diagnosing-colleagues",
+      "bodySha256": "15d6bcfadeb1e6a9f9fc7fb9119f75cc5ccd03382aed28bf3badf915d24fb3e9"
+    },
+    {
+      "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters--understand-retention-without-predicting-a-person",
+      "bodySha256": "2b097b86946417cb013bbfb01d4755b60c2e6c60d65eb691aac7433d604ce32a"
+    },
+    {
+      "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters--connect-belonging-to-useful-public-service",
+      "bodySha256": "a65e0c64a8325956e6262d72fcaefef540334625c3f62929fce6fee11f54a3e1"
+    },
+    {
+      "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters--listen-and-improve-with-honest-evidence",
+      "bodySha256": "100ce43f171623ff40d84fe6251eef7e342b7cf6df2800cdfaf4a4bffcc8bbf3"
+    },
+    {
+      "slug": "dc-t5-naming-your-team-s-unwritten-rules",
+      "bodySha256": "9240ee2d45a4cfc5a0c11b0cd1d955ab1baff75d94f9c3b2a2c5ca92c51a1d3c"
+    },
+    {
+      "slug": "dc-t5-naming-your-team-s-unwritten-rules--notice-the-expectation-before-naming-a-rule",
+      "bodySha256": "d56b060c1bfd5e02abfd986480623064e0c866190e4fd9bb9a3f69faf42a2aed"
+    },
+    {
+      "slug": "dc-t5-naming-your-team-s-unwritten-rules--understand-how-an-expectation-acquired-meaning",
+      "bodySha256": "865ac07afff2e1482bd85d57dde1109230fff6f8c51ad4a81a634215de98ed61"
+    },
+    {
+      "slug": "dc-t5-naming-your-team-s-unwritten-rules--map-how-the-expectation-is-reinforced",
+      "bodySha256": "940fb38892c761b3a317f01f81a2c43444b88bf54bd4b65ebd9c61d4a87e79ff"
+    },
+    {
+      "slug": "dc-t5-naming-your-team-s-unwritten-rules--verify-the-boundary-between-a-habit-and-authority",
+      "bodySha256": "0ab9cd00e66427300653a672c9ad700d33d89f39e6ac1501366412f41026f65f"
+    },
+    {
+      "slug": "dc-t5-naming-your-team-s-unwritten-rules--develop-a-clear-work-agreement",
+      "bodySha256": "bed34ab972d35d23b980fc08caf34d8d08910342bc0285895dbbc8defec2cb21"
+    },
+    {
+      "slug": "dc-t5-naming-your-team-s-unwritten-rules--review-the-practice-and-your-own-assumptions",
+      "bodySha256": "8d62a2a8e46886f16a64f652173eff30f8a0f4de23c602adee6011acb30a39a1"
+    },
+    {
+      "slug": "dhs-equity-analysis-toolkit",
+      "bodySha256": "792d2c48419a1c4891c6b94d6567677aa551bae55a688699fbf2ee6df52a5a78"
+    },
+    {
+      "slug": "dhs-equity-analysis-toolkit--what-we-actually-mean",
+      "bodySha256": "fee9b5aaf4a74786dcc3e3f18f9955884dff385d7987c09b7c3b5499f50ece0f"
+    },
+    {
+      "slug": "dhs-equity-analysis-toolkit--how-we-still-skip-the-toolkit",
+      "bodySha256": "d8a23e1c74ae352b091b95e729322cc23ed5f98b00b3e3389c5f4b2b89224edc"
+    },
+    {
+      "slug": "dhs-equity-analysis-toolkit--who-is-missed-when-we-write-everyone",
+      "bodySha256": "bbcf6c59e5104d7f74e727a47ed4a46a8055f92f1a971d5303b69013b34d3ddd"
+    },
+    {
+      "slug": "dhs-equity-analysis-toolkit--cover-sheet-vs-walk-the-tool",
+      "bodySha256": "4d31fa43748a8590f9ad1b88a7b14f1f0368e8dee0d30de1e5dffda7a14212bf"
+    },
+    {
+      "slug": "dhs-equity-analysis-toolkit--the-eight-step-loop",
+      "bodySha256": "417ff324aff4d156976b5b099ca3b86fae15f58054daa2aaea993931feb1107f"
+    },
+    {
+      "slug": "dhs-equity-analysis-toolkit--practice-on-live-work",
+      "bodySha256": "07af0b467cae0e30dd293f952f90d69a43b3c3c46451f24bd2f284d6d2c6846f"
+    },
+    {
+      "slug": "anti-racism-resource",
+      "bodySha256": "e712a7fe8d85ebc66a79720705bb44303747412d85397a0a4b13c85f93db34ff"
+    },
+    {
+      "slug": "anti-racism-resource--whose-work-this-is",
+      "bodySha256": "d3e78fe5244c5247a1e0b5e4a0317b78a6d38a4ec9d7e259909437114678923b"
+    },
+    {
+      "slug": "anti-racism-resource--organizational-culture",
+      "bodySha256": "917211d71d44f5ddb99b1488ab00b5c88b51459f3bfaf2d8d50fa595372fb1fa"
+    },
+    {
+      "slug": "anti-racism-resource--tokenism",
+      "bodySha256": "75670ec6ddad3a458a3262b265ffc27d1f9c436e141cc2072b614764271be226"
+    },
+    {
+      "slug": "anti-racism-resource--a-continuum-not-a-score",
+      "bodySha256": "46d8e5b58e5a69d853e0c07df1185e5f48c9bd6f92c4c3028045e67f5c521394"
+    },
+    {
+      "slug": "anti-racism-resource--club-and-compliance",
+      "bodySha256": "0050c70a75520841fdbceda82cf07f883697e95d0a8ab18dfd8bd91cf668f75d"
+    },
+    {
+      "slug": "anti-racism-resource--affirming-is-not-transforming",
+      "bodySha256": "a27b96d59aa14fe41edc3343410e0d35f1852d2d6e54146b4f41a4db78575606"
+    },
+    {
+      "slug": "anti-racism-resource--place-one-live-piece-of-work",
+      "bodySha256": "7eeefb89dd6b7dee607398ee73287def59203755843aec55d544c17352e0933e"
+    },
+    {
+      "slug": "critical-incidents-in-the-work",
+      "bodySha256": "a06c884b06294188dd8b644d0c41266cc77c8eab1e382e91ecd9190e952f83a7"
+    },
+    {
+      "slug": "critical-incidents-in-the-work--what-counts",
+      "bodySha256": "ca8751cc34c4f7a0b100187bdd70dc3af97abce4a4e38ae072494810d5697a5b"
+    },
+    {
+      "slug": "critical-incidents-in-the-work--write-it-without-a-villain",
+      "bodySha256": "fedeb22ce940d88e156b215d4ead6b0f7524821224cdaa03d4cb7c8cc7b42a1f"
+    },
+    {
+      "slug": "critical-incidents-in-the-work--when-a-circle-is-not-the-method",
+      "bodySha256": "302079b19077880e8a99406a74e886ff524011fcb4ab3bf64d33fbd006ba8459"
+    },
+    {
+      "slug": "critical-incidents-in-the-work--one-incident",
+      "bodySha256": "aef8728020ce1034314ed9ff0f57d40ce3a67552a0dc5d241612c84581cf16a3"
+    },
+    {
+      "slug": "intercultural-conflict-styles",
+      "bodySha256": "2dff3196b5a936909b228c91c9307ed5941b675e7d7bf2e2ea3fab8f45aec4fe"
+    },
+    {
+      "slug": "intercultural-conflict-styles--practice-conversation-4",
+      "bodySha256": "54ecea62c2da3d3b77c26e5e42860a9e3a171e4ae2c700329d4ff1bb4d268b8a"
+    },
+    {
+      "slug": "intercultural-conflict-styles--at-this-desk",
+      "bodySha256": "1abcf25e02424ef2eb61865a2e5c19e23cad7c3508a496b1d7aaf383724d8508"
+    },
+    {
+      "slug": "intercultural-conflict-styles--when-style-is-not-the-issue",
+      "bodySha256": "a637ef8d49f75d7fa3536de5d63587cc27d2e259479ef1d861e8d2d541845ef9"
+    },
+    {
+      "slug": "intercultural-conflict-styles--one-disagreement",
+      "bodySha256": "2cb2561c496b3206a0e47a79acf29799006de4e00da7b19d45b979beb9b4aa92"
+    }
+  ],
+  "readingChecksPassed": true,
+  "sharedRouteChecks": [
+    {
+      "route": "/",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/learn",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/library",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/ask",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/manage/login",
+      "mobileOverflow": false
+    }
+  ],
+  "sourceFieldChecks": [
+    {
+      "legacyId": "profile-american-people-and-place-0",
+      "slug": "community-american--people-and-place",
+      "fields": 1
+    },
+    {
+      "legacyId": "profile-american-people-and-place-1",
+      "slug": "community-american--people-and-place-2",
+      "fields": 1
+    },
+    {
+      "legacyId": "profile-minnesota-all-walks-of-life-2",
+      "slug": "community-minnesota--all-walks-of-life-3",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-somali-disability-0",
+      "slug": "community-somali--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-9c8e35875e663596fdef8e56a8822985",
+      "slug": "adaptive-wilderness-within-reach-organization-connected-with-the-disability-serv",
+      "fields": 4
+    },
+    {
+      "legacyId": "asset-2e3a4496475bafbcdd10621ae9604925",
+      "slug": "aging-and-disability-services-administration-role-in-disability-services",
+      "fields": 1
+    },
+    {
+      "legacyId": "program-reading-reading-001",
+      "slug": "so-you-want-to-talk-about-race",
+      "fields": 2
+    },
+    {
+      "legacyId": "research-american-disability-0",
+      "slug": "community-american--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-african-american-disability-0",
+      "slug": "community-african-american--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-amharic-organizations-overview-0",
+      "slug": "community-amharic--organizations-overview",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-829a9ea281847040ba441b9ef16bf911",
+      "slug": "annual-reporting-by-providers-that-pay-subminimum-wages-minnesota-statutes-256b",
+      "fields": 4
+    },
+    {
+      "legacyId": "asset-6c1e6fa69e7b30e85eb487453d347827",
+      "slug": "democratic-and-participatory-leadership",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-bd0501d7cfe22e794ea43b99046d9d45",
+      "slug": "combining-approaches-across-the-conflict-lifecycle",
+      "fields": 3
+    },
+    {
+      "legacyId": "asset-e991ead0d4a68424383535017db1a930",
+      "slug": "capstone-rewrite-the-response",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-amharic-disability-0",
+      "slug": "community-amharic--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-burmese-disability-0",
+      "slug": "community-burmese--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-deaf-deafblind-hard-of-hearing-disability-0",
+      "slug": "community-deaf-deafblind-hard-of-hearing--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-french-disability-0",
+      "slug": "community-french--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-hmong-disability-0",
+      "slug": "community-hmong--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-khmer-disability-0",
+      "slug": "community-khmer--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-korean-disability-0",
+      "slug": "community-korean--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-lebanese-disability-0",
+      "slug": "community-lebanese--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-f5e575444c08a02680c6e6aa5122e454",
+      "slug": "equity-director-toolkit",
+      "fields": 3
+    },
+    {
+      "legacyId": "asset-216cf364de4d602f86d2b40dcbdcad52",
+      "slug": "equity-director-toolkit-data-evaluation-and-service-improvement-tools",
+      "fields": 2
+    },
+    {
+      "legacyId": "asset-38df85a66d0973f795d3277a1af5b9a3",
+      "slug": "equity-review-intake-and-triage-template",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-9c35d4d6a3afb6c18cd020ffd3d6b77e",
+      "slug": "workforce-process-review-worksheet-template",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-340bc4eb9a4e11abc84208dcdabc4b4e",
+      "slug": "put-equity-into-practice",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-4d3bd899386e806ea14c908af245f982",
+      "slug": "review-progress",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-bb6904d1f43c2463d142a341c97cd6d4",
+      "slug": "dhs-equity-policy",
+      "fields": 6
+    },
+    {
+      "legacyId": "asset-2eb5e1cd0721bfc8ba3e7d6e44790aa7",
+      "slug": "adsa-goal-1-eliminate-disparities-adsa-1-4",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-f2af74a7a4b05c6e62af93013ea5ffe9",
+      "slug": "adsa-goal-2-community-engagement-adsa-2-4",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-c40ac2584777837e17f9e3ac2f753b8e",
+      "slug": "adsa-goal-2-community-engagement-adsa-2-5",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-26120e07ab4bd819e6fb9793527dd446",
+      "slug": "adsa-goal-5-contracts-and-procurement-adsa-5-1",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-614a6c49d1db874a7512fff26172717e",
+      "slug": "equity-strategic-framework",
+      "fields": 7
+    },
+    {
+      "legacyId": "asset-6d04f26f3066b238870e5e7bb916f351",
+      "slug": "how-autocratic-or-directive-leadership-resolves-a-conflict-a-notice-deadline-and",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-3d7c21775e75017df31da7607304142e",
+      "slug": "how-servant-leadership-resolves-a-conflict-the-informal-interpreter",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-2661a375559fc1df69eace765378fb0a",
+      "slug": "how-transformative-or-equity-centered-leadership-resolves-a-conflict-incomplete",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-47c64658a24bfb80a93033b518425584",
+      "slug": "how-transactional-leadership-resolves-a-conflict-who-hears-about-extra-hours",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-43f41d824e4f8c1cee45726d9677859a",
+      "slug": "bureaucratic-or-procedural-leadership-when-to-use-it-complements-and-practice",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-77d856ac2c1b59de61e82b12938b7428",
+      "slug": "adaptive-and-situational-leadership-when-to-use-it-complements-and-practice",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-e1e59a21541d0879d945059415e983e0",
+      "slug": "leadership-scenario-the-all-staff-meeting-accessible-meetings-and-accommodation",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-783540ee29aeaabf2854a26d3537f8ec",
+      "slug": "leadership-scenario-one-budget-two-needs-scarce-resources-and-competing-prioriti",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-1af829a25282ff2e8a4c296ab91423e6",
+      "slug": "leadership-scenario-credit-and-names-a-leader-s-own-mistake-and-repair",
+      "fields": 2
+    },
+    {
+      "legacyId": "pn-partnership-spine",
+      "slug": "six-commitments-for-working-in-partnership",
+      "fields": 3
+    },
+    {
+      "legacyId": "pn-embed-early",
+      "slug": "building-equity-into-an-idea-while-it-takes-shape",
+      "fields": 2
+    },
+    {
+      "legacyId": "ja-launch-embed-checklist",
+      "slug": "equity-and-access-checklist-for-new-work",
+      "fields": 1
+    },
+    {
+      "legacyId": "ja-language-access-checklist",
+      "slug": "language-access-checklist",
+      "fields": 2
+    },
+    {
+      "legacyId": "ja-plain-language",
+      "slug": "plain-language-and-accessible-documents-checklist",
+      "fields": 1
+    },
+    {
+      "legacyId": "ja-access-checks",
+      "slug": "access-checks-before-a-meeting-outreach-or-session",
+      "fields": 2
+    },
+    {
+      "legacyId": "ja-equity-impact-questions",
+      "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+      "fields": 1
+    },
+    {
+      "legacyId": "pn-intercultural-method",
+      "slug": "using-community-context-without-profiling",
+      "fields": 1
+    },
+    {
+      "legacyId": "pn-when-to-escalate",
+      "slug": "when-to-seek-additional-guidance-and-where-to-begin",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-community-somali",
+      "slug": "community-somali",
+      "fields": 2
+    },
+    {
+      "legacyId": "asset-community-hmong",
+      "slug": "community-hmong",
+      "fields": 4
+    },
+    {
+      "legacyId": "asset-community-karen",
+      "slug": "community-karen",
+      "fields": 4
+    },
+    {
+      "legacyId": "asset-community-oromo",
+      "slug": "community-oromo",
+      "fields": 4
+    },
+    {
+      "legacyId": "asset-community-african-american",
+      "slug": "community-african-american",
+      "fields": 3
+    },
+    {
+      "legacyId": "asset-community-latino",
+      "slug": "community-latino",
+      "fields": 3
+    },
+    {
+      "legacyId": "asset-community-vietnamese",
+      "slug": "community-vietnamese",
+      "fields": 3
+    },
+    {
+      "legacyId": "asset-community-khmer",
+      "slug": "community-khmer",
+      "fields": 5
+    },
+    {
+      "legacyId": "asset-community-lao",
+      "slug": "community-lao",
+      "fields": 2
+    },
+    {
+      "legacyId": "asset-community-russian-speaking",
+      "slug": "community-russian-speaking",
+      "fields": 2
+    },
+    {
+      "legacyId": "asset-community-arabic-speaking",
+      "slug": "community-arabic-speaking",
+      "fields": 2
+    },
+    {
+      "legacyId": "asset-community-deaf-deafblind-hard-of-hearing",
+      "slug": "community-deaf-deafblind-hard-of-hearing",
+      "fields": 3
+    },
+    {
+      "legacyId": "asset-community-rural",
+      "slug": "community-rural",
+      "fields": 3
+    },
+    {
+      "legacyId": "ja-inclusive-hiring-lifecycle",
+      "slug": "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+      "fields": 3
+    },
+    {
+      "legacyId": "lm-facilitation-application",
+      "slug": "facilitation-that-participants-can-use-in-their-work",
+      "fields": 2
+    },
+    {
+      "legacyId": "lm-how-this-program-works",
+      "slug": "how-to-use-this-program",
+      "fields": 1
+    },
+    {
+      "legacyId": "pn-pay-classification-advancement",
+      "slug": "pay-classification-and-advancement-what-a-supervisor-can-change-and-what-needs-a",
+      "fields": 2
+    },
+    {
+      "legacyId": "pn-mentoring-sponsorship",
+      "slug": "mentoring-sponsorship-and-reverse-mentoring-three-different-things",
+      "fields": 2
+    },
+    {
+      "legacyId": "pn-stay-interviews-and-retention",
+      "slug": "stay-conversations-learning-why-people-stay-before-they-leave",
+      "fields": 3
+    },
+    {
+      "legacyId": "ja-procurement-contract-equity",
+      "slug": "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+      "fields": 2
+    },
+    {
+      "legacyId": "ja-engagement-influence-ladder",
+      "slug": "engagement-that-shares-influence-inform-consult-involve-collaborate-design-toget",
+      "fields": 1
+    },
+    {
+      "legacyId": "ja-report-back",
+      "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+      "fields": 1
+    },
+    {
+      "legacyId": "pn-cultural-humility-briefs-as-questions",
+      "slug": "using-community-material-as-questions-not-descriptions",
+      "fields": 3
+    },
+    {
+      "legacyId": "lm-plain-language-carries-complexity",
+      "slug": "plain-language-carries-complexity-it-does-not-remove-it",
+      "fields": 2
+    },
+    {
+      "legacyId": "lm-psychological-safety-and-repair",
+      "slug": "psychological-safety-and-repair-practices-not-personality",
+      "fields": 3
+    },
+    {
+      "legacyId": "lm-power-and-positional-authority",
+      "slug": "positional-power-seeing-it-naming-it-and-using-it-well",
+      "fields": 5
+    },
+    {
+      "legacyId": "ext-emerging-leaders-institute",
+      "slug": "state-of-minnesota-emerging-leaders-institute",
+      "fields": 4
+    },
+    {
+      "legacyId": "pn-measurement-without-surveillance",
+      "slug": "measuring-whether-equity-work-is-working-without-scoring-people",
+      "fields": 5
+    },
+    {
+      "legacyId": "pn-accessible-leadership-pathways",
+      "slug": "accessible-leadership-pathways-and-sponsorship-for-staff-with-disabilities",
+      "fields": 8
+    },
+    {
+      "legacyId": "ja-leadership-criteria-job-relatedness",
+      "slug": "leadership-criteria-are-they-job-related-or-do-they-screen-out-disabled-staff",
+      "fields": 3
+    },
+    {
+      "legacyId": "ja-accommodation-across-transitions",
+      "slug": "accommodations-across-transitions-closing-the-accommodation-cliff",
+      "fields": 5
+    },
+    {
+      "legacyId": "lm-intersectionality-foundations",
+      "slug": "intersectionality-why-one-category-at-a-time-misses-people",
+      "fields": 2
+    },
+    {
+      "legacyId": "lm-structural-racism-and-institutions",
+      "slug": "structural-racism-and-institutional-power-how-neutral-rules-produce-unequal-resu",
+      "fields": 2
+    },
+    {
+      "legacyId": "pn-idi-and-tool-registry",
+      "slug": "the-idi-and-other-tools-inputs-to-practice-not-the-practice-itself",
+      "fields": 3
+    },
+    {
+      "legacyId": "pn-role-aware-entry",
+      "slug": "start-from-the-work-you-are-doing-role-aware-entry-points",
+      "fields": 1
+    }
+  ],
+  "sourceCitationLinksChecked": 2,
+  "mediaProtectionCheckPassed": true,
+  "validation": {
+    "applicationTestsPassed": 78,
+    "retainedResourcesRebuilt": 9453,
+    "typecheckPassed": true,
+    "productionBuildPassed": true
+  },
+  "searchIndex": {
+    "publishedResources": 9453,
+    "passages": 55753,
+    "newlyEmbedded": 535,
+    "missing": 0
+  },
+  "askSourceLinkedAnswerVerified": true
+}

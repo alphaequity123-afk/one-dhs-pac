@@ -765,6 +765,175 @@
       ],
       "excludedMatches": [],
       "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-0",
+      "fieldId": 0,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-1-1"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-0",
+      "fieldId": 1,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-1-1"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-0",
+      "fieldId": 2,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-1-2"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-5",
+      "fieldId": 0,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-6-2"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-5",
+      "fieldId": 1,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-6-2"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-5",
+      "fieldId": 2,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-6-3"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-5",
+      "fieldId": 3,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-6-3"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-5",
+      "fieldId": 4,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-6-4"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-5",
+      "fieldId": 5,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-6-8"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-water-curriculum-batch.json",
+      "recordId": "lib--content--water-we-swim-in--modules-5",
+      "fieldId": 6,
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "matches": [
+        "water-module-6-9"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field",
+      "scope": "One of ten paragraph corrections within two canonical written-module body fields; seven retained reading chunks. Not a recording or whole-module fact recertification."
+    },
+    {
+      "manifest": "community-equity-goals-batch.json",
+      "recordId": "lib--program--equity-goals--goals-0",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-goals.json",
+      "matches": [],
+      "excludedMatches": [
+        "asset-8ebd33b7e6a661a5ba9bcb2760f82810",
+        "asset-program-a955c84f6b12a7cf277f3371"
+      ],
+      "status": "excluded_source_asset_not_retained",
+      "reason": "The exact authored prose exists only in exported source-code assets excluded by the retained-content policy. No learner reading body is present to revise."
+    },
+    {
+      "manifest": "community-equity-goals-batch.json",
+      "recordId": "lib--program--equity-goals--goals-1",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-goals.json",
+      "matches": [],
+      "excludedMatches": [
+        "asset-8ebd33b7e6a661a5ba9bcb2760f82810"
+      ],
+      "status": "excluded_source_asset_not_retained",
+      "reason": "The exact authored prose exists only in exported source-code assets excluded by the retained-content policy. No learner reading body is present to revise."
+    },
+    {
+      "manifest": "community-equity-goals-batch.json",
+      "recordId": "lib--program--equity-goals--goals-2",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-goals.json",
+      "matches": [],
+      "excludedMatches": [
+        "asset-8ebd33b7e6a661a5ba9bcb2760f82810"
+      ],
+      "status": "excluded_source_asset_not_retained",
+      "reason": "The exact authored prose exists only in exported source-code assets excluded by the retained-content policy. No learner reading body is present to revise."
+    },
+    {
+      "manifest": "community-equity-goals-batch.json",
+      "recordId": "lib--program--equity-goals--goals-5",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-goals.json",
+      "matches": [],
+      "excludedMatches": [
+        "asset-8ebd33b7e6a661a5ba9bcb2760f82810"
+      ],
+      "status": "excluded_source_asset_not_retained",
+      "reason": "The exact authored prose exists only in exported source-code assets excluded by the retained-content policy. No learner reading body is present to revise."
     }
   ],
   "registryEntries": [
