@@ -17,6 +17,9 @@ import { createInterface } from "node:readline";
 import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/text.ts";
 import { gunzipSync } from "node:zlib";
 import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
+import { readableImportBody } from "../../lib/kb/import-text.ts";
+import { createHash } from "node:crypto";
+import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -40,6 +43,21 @@ async function readExport(): Promise<ExportDoc[]> {
   const stream = exportPath.endsWith(".gz") ? createReadStream(exportPath).pipe(createGunzip()) : createReadStream(exportPath);
   for await (const line of createInterface({ input: stream, crlfDelay: Infinity })) if (line.trim()) rows.push(JSON.parse(line));
   return rows;
+}
+
+/** The legacy export includes presentation metadata; this reading view selects the original instructional fields. */
+function applyParentReading(docs: ExportDoc[]): ExportDoc[] {
+  const path = `${root}data/kb/source/course-parent-reading.json.gz`;
+  if (!existsSync(path)) return docs;
+  const snapshot = JSON.parse(gunzipSync(readFileSync(path)).toString("utf8")) as { entries: Array<{ legacyId: string; href: string; sourceSha256: string; body: string }> };
+  const byId = new Map(snapshot.entries.map(entry => [entry.legacyId, entry]));
+  return docs.map(doc => {
+    const entry = byId.get(doc.id);
+    if (!entry) return doc;
+    const hash = createHash("sha256").update(doc.text ?? "").digest("hex");
+    if (entry.href !== doc.href || hash !== entry.sourceSha256) throw new Error(`Source changed for ${doc.href}; rebuild its structured reading view before importing.`);
+    return { ...doc, text: entry.body };
+  });
 }
 
 const COLLECTION_IDS: Record<string, string> = {};
@@ -66,7 +84,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
   const make = (doc: ExportDoc, c: Classified, fields: Partial<ImportResource> & { slug: string; kind: string }): ImportResource => {
     const source = (doc.publicResearchSources ?? []).find(s => s.url);
     return {
-      legacy_id: doc.id, legacy_href: doc.href, title: doc.title, summary: stripInternalIds(normalizeWhitespace(doc.summary ?? "")).slice(0, 1200), body: stripInternalIds(normalizeWhitespace(doc.text ?? ""), [doc.id]),
+      legacy_id: doc.id, legacy_href: doc.href, title: doc.title, summary: stripInternalIds(normalizeWhitespace(doc.summary ?? "")).slice(0, 1200), body: readableImportBody(doc.text ?? "", [doc.id]),
       collection_id: collectionId(c.collection), collection_title: c.collection, parent_slug: null, position: 0, tier: c.tier, outcome_area_id: c.outcome,
       audience: c.audience && c.audience !== "—" && c.audience !== "Reference" ? [c.audience] : [], source_url: source?.url ?? null, source_name: source?.name ?? source?.title ?? null,
       status: "published", links: [], ...fields,
@@ -190,10 +208,14 @@ export function addedCourseResources(course: AddedCourse): ImportResource[] {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const docs = await readExport();
+  const docs = applyParentReading(await readExport());
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
-  const { resources, skipped } = buildImport(docs, classified, decisions);
+  const built = buildImport(docs, classified, decisions);
+  const editorialPath = `${root}data/editorial/resource-revisions.json`;
+  const revisions: EditorialRevision[] = existsSync(editorialPath) ? JSON.parse(readFileSync(editorialPath, "utf8")).revisions : [];
+  const resources = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, revisions);
+  const skipped = built.skipped;
   writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => resources.filter(pred).length;
   console.log(JSON.stringify({

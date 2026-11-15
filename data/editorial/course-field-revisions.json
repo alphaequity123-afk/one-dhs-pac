@@ -1,0 +1,3270 @@
+{
+  "schemaVersion": 1,
+  "courses": [
+    {
+      "courseId": "cultural-humility-vs-checklist",
+      "sourceSha256": "a920344f0cb891efb38a2c43660a2928e4d876bd4d629c90cb0fa4666a7ca34f",
+      "changes": [
+        {
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "Cultural humility is curiosity that does not end, not a checklist to finish. Even so, the form still needs a who, data, and a date.",
+          "after": "Use cultural humility to question what you assume about people, and structured analysis to examine the decisions your team makes.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For all DHS employees. Voluntary. This course does not assign a score. NCCC checklists and cultural-humility materials are evidence. The toolkit remains the method on a decision before it locks. Not a people fact sheet.",
+          "after": "For DHS employees who develop policies, communicate with the public, deliver services, or support colleagues. Participation is voluntary. This course connects individual inquiry with organizational analysis without assigning staff a score.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "treatment"
+          ],
+          "before": "Original instructional build · intercultural evidence",
+          "after": "Original DHS instructional design based on intercultural and procedural evidence.",
+          "reason": "Clarified that the materials are designed specifically for DHS, and reinforced the use of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            0
+          ],
+          "before": "Identify how cultural humility vs. a checklist affects a DHS decision, service, or workplace process.",
+          "after": "Distinguish what a cultural brief, a conversation, and an organizational checklist can each contribute to a DHS decision.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            1
+          ],
+          "before": "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+          "after": "Explain how a team can follow a required process while remaining open to information that challenges its initial assumptions.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Develop a proportionate next step that identifies the concern, the responsible role, and the evidence needed to review the result.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            0
+          ],
+          "before": "Make and reconsider scenario decisions without being assigned a score.",
+          "after": "Make and revise scenario-based decisions in the course without performance grading.",
+          "reason": "Clarified activity and maintained evidence of completion without assigning evaluative scores."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "Use the activities to explain your reasoning and, if helpful, keep a private note about how you could apply it.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            2
+          ],
+          "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
+          "after": "Integrate what you learn into a current DHS project through the Equity Analysis Toolkit.",
+          "reason": "Specifies the transfer of learning into current professional practice using an existing DHS resource."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Choose a practice example or a work decision within your responsibility. Identify what the available information misses and how you could learn more before recommending a change.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "Ask the person. Complete the analysis. Do not finish a people.",
+          "after": "Ask the person, examine the process, and follow through on what the evidence shows.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "purpose"
+          ],
+          "before": "Use this aid while applying Cultural Humility vs. a Checklist to a current DHS policy, service, or workplace decision.",
+          "after": "Refer to this aid when using the Cultural Humility vs. Checklist approach within a current DHS policy, service, or workplace review.",
+          "reason": "Clarified scope and emphasized use within actual DHS application."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "You do not finish learning a people. You do finish the who, the data, and the date on the work in front of you.",
+          "after": "Keep individual preferences, organizational evidence, and formal responsibilities distinct as you decide what to do next.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            0
+          ],
+          "before": "I might be wrong.",
+          "after": "Recognize that your perspective may not be complete.",
+          "reason": "Shifted from informal phrasing to a professional statement fostering self-awareness and accountability."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            2
+          ],
+          "before": "Book the interpreter.",
+          "after": "Ask about communication needs and arrange appropriate support.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Toolkit before the lock.",
+          "after": "Use the analysis process that applies to the decision before it is finalized.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "CLAS boxes that are channels.",
+          "after": "Check how language-access arrangements work in practice, including how people learn about and use them.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "Organizational checklists as system evidence — not a staff score.",
+          "after": "Support checklist responses with organizational evidence and identify what remains uncertain.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "A fact sheet is not a person. A blank analysis is not humility.",
+          "after": "Learning about a community does not establish what an individual wants. Following a structured process does not remove the need for that conversation.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "caption"
+          ],
+          "before": "Humility without a dated channel is an attitude. A checklist without curiosity is sameness-as-fairness with extra boxes.",
+          "after": "A useful review combines questions about the person’s experience with questions about the organization’s process.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "Hold both: you do not finish learning a people, and you do finish the who, the data, and the date on the work in front of you.",
+          "after": "<p>Cultural humility starts with recognizing that your interpretation may be incomplete. A brief can help you prepare for a conversation, but the person receiving services remains the source of their own priorities and preferences. Asking a question matters only if the answer can influence what you understand or do next.</p><p>Structured analysis addresses a different responsibility: explaining how a decision was developed, whose experience informed it, and what benefits or burdens were considered. A team can complete every field yet overlook an important perspective. It can also express curiosity without following through on a concern. Use the applicable agency process while asking what the available information leaves unresolved; neither a completed form nor a considerate conversation establishes that the resulting service is accessible.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            0,
+            "text"
+          ],
+          "before": "Correct. Forms are colonial, so skip the toolkit.",
+          "after": "Skip the Equity Analysis Toolkit because using a form is incompatible with cultural humility.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Humility is how you meet a person. The toolkit is how a decision thinks before it locks. Refusing to name the who is sameness-as-fairness with better language.",
+          "after": "Use the relevant analysis tool while asking the people affected what the available information misses.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            2,
+            "text"
+          ],
+          "before": "Only NCCC checklists count as valid analysis.",
+          "after": "Use only NCCC checklists, regardless of the decision or applicable DHS process.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            3,
+            "text"
+          ],
+          "before": "Never use a form in this work.",
+          "after": "Avoid all forms and documentation when working across cultural differences.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Hold both.",
+          "after": "Correct. Effective practice requires balancing humility toward people with structured methods that clarify and document the decision process.",
+          "reason": "Expands on why holding both perspectives is necessary, adding real reasoning for the confirmation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "The Equity Policy still requires a look before the lock.",
+          "after": "Cultural humility does not replace an applicable agency requirement. Identify the process that governs the decision, and use inquiry to improve the information considered within it.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Determine your area of influence within this process. Identify collaborators and gather the supporting information that will inform a responsible next action.",
+          "reason": "Clarifies the practical staff action, elevating from generic phrases to specific process language."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A team can complete learning or documentation while leaving the concern that prompted the review unresolved.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Reflect on how this principle may affect a decision you participate in. Research the specific data and obligations connected to that situation before taking further steps.",
+          "reason": "Connects the reflection required to capturing relevant data and analyzing responsibility with greater specificity for DHS context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "title"
+          ],
+          "before": "When a fact sheet is a trap",
+          "after": "The limits of a fact sheet",
+          "reason": "The original heading, “When a fact sheet is a trap,” is ambiguous and slightly informal. The revision refines the lesson’s focus on understanding the constraints of using fact sheets in culturally responsive work without reducing people to generalizations."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "“How Hmong families are” is a capsule. Ask this family.",
+          "after": "A claim about “how Hmong families are” turns background information into a stereotype. Ask what matters to the particular person or family.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Community health guides can brief you on history and language so you are not starting from zero. They cannot tell you what this parent wants. Humility is: I might be wrong; I will ask; I will book the interpreter instead of performing knowledge.</p>",
+          "after": "<p>A community brief can introduce history, language, and experiences with institutions that staff might otherwise overlook. Its value is to improve preparation and questions, not to supply answers on another person’s behalf. A description drawn from one study or setting also needs its limitations kept visible when you use it in Minnesota human services.</p><p>For example, a service worker may read that some families value involvement in planning. That does not establish whom a particular person wants involved, what information they wish to share, or whether the available meeting arrangements work. Ask the person about those choices, arrange the communication support they need, and revisit your interpretation when their answer differs from your expectation. Community knowledge and individual self-determination belong in the same conversation.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "Put this lesson to work",
+          "after": "Applying the lesson",
+          "reason": "The revised heading uses active voice and clarifies that the section concerns practical application, maintaining conciseness."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Identify which interpretation is yours and which preference the person has actually expressed. Ask a question that could distinguish them.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A general statement from a brief becomes a service recommendation without checking whether it fits the person’s circumstances or wishes.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Ask whom the person wants involved and what support would make participation useful. Explain which arrangements you can change and which need another role.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “When a fact sheet is a trap” and apply it to one live DHS decision connected to Cultural Humility vs. a Checklist.",
+          "after": "Explain how the limitations of fact sheets influence decision-making in DHS work, and apply this reasoning to one active service, form, policy, or process where individual engagement is essential.",
+          "reason": "Focuses the objective on understanding and applying the lesson’s reasoning to a real case, not just identifying but also using it in live work."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "“How Hmong families are” is a capsule. Ask this family.",
+          "after": "A brief about a group or culture cannot substitute for learning about the actual person. Engage directly with the individual or family your work affects.",
+          "reason": "Clarifies and specifies the takeaway by emphasizing the necessary distinction between general information and individual engagement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Consider how relying solely on summaries or general guides could influence a decision in your assigned responsibilities. Review all relevant specifics and roles before taking action.",
+          "reason": "Specifies the risks of overreliance on summaries, prompts consideration specific to one’s actual job duties, and makes the need for review explicit."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "If applicable, select a practical, actionable next step within your authority. Coordinate with the responsible person to define what you will assess and set an agreed timeline for follow-up.",
+          "reason": "Clarifies that not all learners may have the same authority, and highlights coordination and specific follow-up."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "title"
+          ],
+          "before": "When the checklist is the right tool",
+          "after": "When a checklist is the right tool",
+          "reason": "Adjusted for parallel phrasing with other lesson headings, clarifying the focus on process rather than the object."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "NCCC organizational checklists, CLAS, the toolkit — those are designs.",
+          "after": "An organizational checklist can direct attention to policies, resources, and service conditions. Its usefulness depends on the evidence behind each response.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "A box can be Adaptation",
+          "after": "Use a checklist to examine the system",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "tabs",
+            0,
+            "body"
+          ],
+          "before": "<p>Who, data, voice, benefits and burdens, date. Required method. Not a personality quiz.</p>",
+          "after": "<p>The Equity Analysis Toolkit supports a structured examination of a decision, including affected people, relevant information, benefits, burdens, and follow-through. Follow the applicable DHS process for the decision in front of you. Completing a learning activity does not itself complete that process or establish that a proposed change has been approved.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "tabs",
+            1,
+            "label"
+          ],
+          "before": "CLAS / language plan",
+          "after": "CLAS or language plan",
+          "reason": "Clarified the label for staff by specifying the two types of plans covered, using standard DHS terminology."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "tabs",
+            1,
+            "body"
+          ],
+          "before": "<p>Did we tell people the interpreter exists? That is a box worth completing.</p>",
+          "after": "<p>A language-access checklist may ask whether people are informed about interpreter services. A checked box should lead to a concrete explanation of how that information is provided and whether the person can use the service. Notification alone does not demonstrate that interpretation was available, timely, or useful in the encounter.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "tabs",
+            2,
+            "label"
+          ],
+          "before": "NCCC org checklist",
+          "after": "NCCC organizational checklist",
+          "reason": "Corrected to match the proper reference for the tool as used in practice and the cited source."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "tabs",
+            2,
+            "body"
+          ],
+          "before": "<p>Does the institution have a policy, a budget, training? Evidence for a system look — not a score of staff.</p>",
+          "after": "<p>NCCC organizational checklists support reflection on conditions such as policies, budgets, and training. Use the responses to identify evidence and questions for further inquiry. The checklist does not establish an individual employee’s competence or prove that people experience equitable access.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "Put this lesson to work",
+          "after": "Practice: Apply this lesson",
+          "reason": "Standardized exercise heading to match others, specifying that this is an application exercise and not generic advice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Identify where you can take action within your current work. Determine who must be involved and what information or policy details will inform a sound next step.",
+          "reason": "Expanded for clarity on identifying actionable workplace changes and referencing the relevant policies or data."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team records that interpretation is available without checking whether people know how to request it or can use it when needed.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Choose one checklist response and identify the information supporting it. Discuss any gap with the role responsible for the service condition.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “When the checklist is the right tool” and apply it to one live DHS decision connected to Cultural Humility vs. a Checklist.",
+          "after": "Recognize when a checklist or structured tool is necessary and apply this understanding to a real DHS process or decision connected to Cultural Humility vs. a Checklist.",
+          "reason": "Clarified the objective to focus on the circumstances under which a checklist is required and explicitly connect it to practical decision-making at DHS."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "NCCC organizational checklists, CLAS, the toolkit — those are designs.",
+          "after": "A checklist identifies questions to examine. The evidence and follow-through determine what the organization can reasonably conclude.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Consider how structured tools clarify information and responsibilities relevant to a DHS decision. Review requirements and intended outcomes before acting.",
+          "reason": "Focused on practical review of information and clarified the purpose of the structured process."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "If this approach applies, select a realistic action item, confirm roles and responsibilities, and set clear milestones for review with the appropriate person.",
+          "reason": "Clarified that next steps should fit actual roles and responsibilities, providing actionable guidance instead of a generic step."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Choose a practice example or an appropriate work issue. Identify a proposed response and the role that can consider it; agree a follow-up where it is within your responsibility.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "In a practice service review, a team marks interpreter services as available because a contract is in place. Staff have not checked how people learn about the service, how requests are arranged, or what happens when an interpreter is unavailable.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What should the team do with this checklist response?",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Treat the contract as sufficient evidence that everyone can use interpreter services.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "A contract establishes an arrangement, not the experience of obtaining support. The team still needs to understand how the service works in practice.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Stop using the checklist because a checked box cannot prove an outcome.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "The checklist can still identify a useful question. The limitation calls for evidence and follow-up, rather than abandoning structured review.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Keep the contract information, identify the unanswered access questions, and ask the responsible roles how those conditions are checked.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "This preserves what is known while making the evidence gap visible. The next step examines information, requests, and actual availability without assuming that a checked box establishes access.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after When the checklist is the right tool?",
+          "after": "What specific change will you make this week based on When the checklist is the right tool?",
+          "reason": "Refined prompt to direct the learner to a concrete, actionable next step."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Cultural Humility vs. a Checklist.",
+          "after": "Apply this lesson to a current DHS process related to Cultural Humility vs. a Checklist.",
+          "reason": "Changed 'piece of work' to 'process' for precision and consistent DHS terminology."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, one proposed response, the responsible role, and how follow-up could occur.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Refer to the right-door guide if a formal responsibility or accountable office is implicated in your change or escalation.",
+          "reason": "Refined instruction for using formal escalation or guidance procedures at DHS, improving specificity and clarity."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "title"
+          ],
+          "before": "Ask, then date",
+          "after": "Ask questions and set the review date",
+          "reason": "Clarified the title to directly convey the needed actions: inquiry and setting a follow-up, for better alignment with the actual work task."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "Curiosity in the room. Name who the form was built for. Date the next move.",
+          "after": "Turn a useful question into a responsible next step. Explain what can change, who can act, and how the person will learn what happened.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Name one person you were about to reduce to a fact sheet.",
+          "after": "Choose a practice example or a work issue that can be discussed without identifying a service recipient or colleague. What assumption could the team check?",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Write the question you will ask instead.",
+          "after": "Write a question that invites the person’s own priorities without suggesting the answer. What response would cause the team to reconsider its approach?",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Name the analysis box you will still complete.",
+          "after": "Identify the decision and the applicable review process. What information is still needed, and which role can act on it?",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "Name what you will not call humility if the channel stays identical and unnamed.",
+          "after": "Choose a proportionate way to follow up. How will the team distinguish completing an activity from improving the person’s opportunity to use a service?",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "Put this lesson to work",
+          "after": "Apply this lesson",
+          "reason": "Changed heading to plain language that reinforces the action-oriented approach and avoids rhetorical devices."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Determine your area of influence for this decision, who should be consulted or included in the process, and what information is needed to guide the next step.",
+          "reason": "Clarified staff action by specifying how to identify influence, stakeholders, and required information."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The person describes a barrier, but the team records only that engagement occurred and gives no explanation of the next step.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Summarize the concern without identifying personal details, confirm the responsible role, and explain how a response will be communicated.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Ask, then date” and apply it to one live DHS decision connected to Cultural Humility vs. a Checklist.",
+          "after": "Explain how a question, an accountable next step, and a response to participants can connect cultural humility to a DHS decision.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "A community brief can prepare you to ask better questions. The person’s own account remains important when deciding what fits.",
+          "after": "A community summary may improve your ability to ask purposeful questions, but individual experiences always inform what is appropriate in practice.",
+          "reason": "Clarified distinction between community information and individual relevance; removed casual phrasing."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful.",
+          "after": "Identify a feasible action step for your role and outline which factors or information you would verify before implementing or describing a procedural change.",
+          "reason": "Specified the instruction, connecting directly to the importance of due diligence prior to recommending a change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Choose a practice example or an appropriate work issue. Identify a proposed response and the role that can consider it; agree a follow-up where it is within your responsibility.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "During a practice review, community participants explain that a response process is difficult to use. The team records that engagement occurred, but the summary does not retain the concern or identify who will respond. Participants receive a thank-you message with no explanation of the next step.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What follow-through would make the engagement more useful?",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Count the meeting as completed and close the issue because participants had an opportunity to speak.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "An opportunity to speak does not show that the concern informed the decision. Closing the issue would leave the response barrier and responsibility unresolved.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Promise that every requested change will be implemented before checking authority or feasibility.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "A promise beyond the team’s authority can undermine trust. Meaningful follow-through requires an honest account of what can change and what needs further review.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Confirm the concern, identify the role that can respond, and explain what will be considered and how participants will hear back.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "This connects the contribution to a decision and a responsible next step. It allows the team to explain both changes and constraints without treating acknowledgement as resolution.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Ask, then date?",
+          "after": "What change will you implement this week based on Ask questions and set the review date?",
+          "reason": "Focused transfer prompt on application—not just 'difference' but specific action taken as a result."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Cultural Humility vs. a Checklist.",
+          "after": "Apply this lesson to a specific DHS task or work item involving Cultural Humility vs. a Checklist.",
+          "reason": "Added specificity by naming 'task or work item' and the relevant framework."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, one proposed process improvement, the responsible role, and a proportionate follow-up.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Refer to the right-door guide if the situation involves a formal responsibility or a required step with an accountable office.",
+          "reason": "Clarified what triggers use of the right-door guide; emphasized connection to formal responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "quote"
+          ],
+          "before": "You do not finish learning a people. You do finish the who, the data, and the date on the work in front of you.",
+          "after": "Community knowledge can improve your questions. It cannot determine an individual’s answer.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Ask.",
+          "after": "Ask what matters to the person and check your interpretation of their answer.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            3
+          ],
+          "before": "No capsule.",
+          "after": "Use cultural briefs to prepare questions, not to predict a person’s preferences.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-15",
+        "method": "Full-source editorial revision and independent agent review, including manual repair of model-draft errors.",
+        "limitations": [
+          "Recorded introductions remain unchanged to match their audio.",
+          "Some retained generic practice prompts remain candidates for deeper instructional development."
+        ]
+      }
+    },
+    {
+      "courseId": "intercultural-competence-without-a-score",
+      "sourceSha256": "17998b70a88dceb225f6f6fd598e51d13b0cb0f88e69f3a2f4b1845af5dbde73",
+      "changes": [
+        {
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "UNESCO, Bennett and the continuum offer maps for thinking about intercultural competence. A quiz in this hub is not such a map, and your competence is not reduced to a score.",
+          "after": "Use intercultural frameworks to examine assumptions, ask better questions, and adapt your practice. This course does not assess or assign anyone an intercultural orientation.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For all DHS employees. Voluntary. This course does not assign a score. The IDI stays where it already lives. DMIS and UNESCO are evidence. This course does not diagnose you.",
+          "after": "For all DHS employees. Participation is voluntary. The course introduces conceptual frameworks and their limits; it does not administer the IDI or create a substitute assessment.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            0
+          ],
+          "before": "Identify how intercultural competence without a score affects a DHS decision, service, or workplace process.",
+          "after": "Distinguish learning about an intercultural framework from assessing an individual’s development.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            1
+          ],
+          "before": "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+          "after": "Examine how an assumption about normal or fair treatment can overlook differences in a DHS service or workplace process.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Identify an observable concern, a question that could clarify it, and a response within the appropriate role’s responsibility.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            0
+          ],
+          "before": "Make and reconsider scenario decisions without being assigned a score.",
+          "after": "Make and revise decisions in scenario activities without being assessed using a numerical or categorical score.",
+          "reason": "Clarified context: describes types of activities rather than just broad scenario decisions, and reiterates the absence of scoring."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "Explain your reasoning in the practice activities. You may keep a private note about a possible application; no personal account needs to be submitted.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            2
+          ],
+          "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
+          "after": "Integrate concepts from this course into an active project within the Equity Analysis Toolkit.",
+          "reason": "Stronger active verb and specificity about applying concepts, not generic 'learning'."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Select a current topic from your work. In the application area, specify its intended audience, who experiences negative impact or additional effort, and one actionable change or escalation to propose.",
+          "reason": "Expanded the instruction for clarity, emphasizing specificity and the link to impact and responsibility, matching process detail expectations."
+        },
+        {
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "Maps for the process. No quiz. Race is not “culture.”",
+          "after": "Use concepts to improve inquiry and practice. Keep assessment separate.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "purpose"
+          ],
+          "before": "Use this aid while applying Intercultural Competence without a Score to a current DHS policy, service, or workplace decision.",
+          "after": "Refer to this aid while applying Intercultural Competence without a Score to a specific DHS policy, service, or operational decision.",
+          "reason": "Clarified “use” as referencing the aid during concrete work tasks and removed ambiguous instructional language."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "You can be culturally aware and still ship an English-only form.",
+          "after": "Check what people can actually understand and do. For example, an English-only form may leave a language need unresolved even after staff complete cultural learning.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Identify a current job responsibility or project in your area. Specify its intended stakeholders, potential barriers or burdens created, and one recommended change or escalation.",
+          "reason": "Clarified the instruction and audience, converted the entry into an explicit professional task."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            0
+          ],
+          "before": "Orientation of the process, not the person.",
+          "after": "Describe the assumptions, opportunities, and barriers you can observe in the work.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Minimization / Polarization / Acceptance / Adaptation as work habits.",
+          "after": "Use developmental concepts to frame questions, without assigning an orientation to a person, group, or process.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Homemade IDI.",
+          "after": "Do not attempt to replicate the IDI with informal quizzes or unauthorized assessments.",
+          "reason": "Made explicit that informal or unauthorized assessments are not permitted, avoiding ambiguous staff interpretations."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "A stage in a performance review.",
+          "after": "Do not use developmental stage labels as criteria or documentation in performance evaluations.",
+          "reason": "Clarified not to equate or use intercultural stages within performance management, stated in standard HR language."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "Collapse race into culture.",
+          "after": "Do not conflate race or racial equity concerns with cultural difference; address each explicitly within its proper scope.",
+          "reason": "Explicitly distinguished between race and culture, providing guidance for correct use in DHS decisions."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "You already have Minimization and Acceptance. This is why those maps exist — and where they stop.",
+          "after": "Developmental models can support reflection on cultural difference. Their concepts do not make an informal quiz or a workplace observation into an assessment.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "caption"
+          ],
+          "before": "If you leave this course with a stage assigned, the design failed.",
+          "after": "Leaving this course with a personal stage label instead of a practical application means the training did not achieve its purpose.",
+          "reason": "Clarifies that the aim is practical application, not personal categorization, and aligns with the DHS's operational focus."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "tabs",
+            0,
+            "body"
+          ],
+          "before": "<p>A developmental model of intercultural sensitivity. Denial, Defense, Minimization, Acceptance, Adaptation. The IDI (Hammer) is a proprietary assessment on a related continuum. This program uses the <strong>idea</strong> as a map. It does not administer the instrument here.</p>",
+          "after": "<p>Bennett’s Developmental Model of Intercultural Sensitivity, or DMIS, describes six positions: Denial, Defense, Minimization, Acceptance, Adaptation, and Integration. The related Intercultural Development Continuum used by the IDI describes five orientations: Denial, Polarization, Minimization, Acceptance, and Adaptation. These are distinct models; their terms should not be combined into a single list.</p><p>This course uses concepts to prompt questions about assumptions and responses to difference. It does not administer either an assessment or a homemade substitute, and it does not assign an orientation to a person, group, or process.</p><p>Framework references: <a href=\"https://www.idrinstitute.org/dmis/\">Developmental Model of Intercultural Sensitivity</a>; <a href=\"https://www.idiinventory.com/idc\">Intercultural Development Continuum</a>.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "tabs",
+            1,
+            "body"
+          ],
+          "before": "<p>Intercultural competences as a set of ways of relating across difference. Useful language. Not a DHS scorecard.</p>",
+          "after": "<p>UNESCO’s framework conceptualizes intercultural competences as diverse ways of relating across cultural differences. This language informs our work, but it is not used for scoring or ranking staff at DHS.</p>",
+          "reason": "Clarified the use of the framework in DHS and specified that it is not for evaluation or ranking, supporting course boundaries and professional application."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "tabs",
+            2,
+            "body"
+          ],
+          "before": "<p>What Minimization does; Acceptance; From noticing to shifting. Those are the practice courses. This one is the legend on the map.</p>",
+          "after": "<p>This course provides the foundational language—such as Minimization, Acceptance, and the process of moving from noticing to changing institutional practices—that you will use in practice-focused courses. Think of this lesson as the legend to the map, helping interpret subsequent applications.</p>",
+          "reason": "Clarified the relationship between this course and practical application lessons, reinforcing the instructional sequence and function of the content."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "question"
+          ],
+          "before": "A supervisor wants a homemade quiz “like the IDI” at the end of this course. What is the strongest reply?",
+          "after": "A supervisor proposes creating a homemade quiz that imitates the IDI to conclude this course. What is the most appropriate response, given the program guidelines?",
+          "reason": "Restated for precision and alignment with DHS context, explicitly connecting the example to the organizational rules and program boundaries."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            0,
+            "text"
+          ],
+          "before": "Proceed. That is useful measurement.",
+          "after": "Create an informal quiz and use the result to assign staff an intercultural orientation.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "No. Staff who took the IDI already did so elsewhere. This hub does not score. The map is for the work.",
+          "after": "Discuss the frameworks and their limits without imitating an assessment or assigning orientations.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            2,
+            "text"
+          ],
+          "before": "Only IDI, LLC may speak of stages, so do not mention the continuum.",
+          "after": "Avoid discussing developmental models because only IDI, LLC may describe cultural development.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            3,
+            "text"
+          ],
+          "before": "Maps are forbidden in this program.",
+          "after": "Remove every conceptual framework from the program.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. That is the contract of this program.",
+          "after": "Correct. This program permits discussion of models as conceptual tools, without imitating proprietary assessments or assigning individual scores.",
+          "reason": "Elaborated the rationale in a professional tone, making the boundaries explicit per program governance."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "We attribute the map. We do not imitate the instrument.",
+          "after": "We properly attribute conceptual models and apply them to DHS work processes, but do not replicate or simulate proprietary assessment tools.",
+          "reason": "Clarified for staff why attribution and application are permitted, but not imitation of the instrument."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Determine which element of this process or decision is within your authority or influence. Identify the relevant colleagues or partners needed for effective change, and gather the information necessary to support a meaningful next step.",
+          "reason": "Strengthened clarity and professional tone, using full sentences and specifying the importance of information gathering for staff actions."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team completes the training without examining the assumptions or concern that prompted the review. Retaining a process can be reasonable when the evidence supports that decision; leaving the question unexamined is the problem.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Select a current work process, identify a specific change or the need to escalate formally, assign responsibility to a team member, and set a clear date for review.",
+          "reason": "Clarified expectations for the next step and specified the importance of ownership and timeliness in workplace processes."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Maps, not badges” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+          "after": "Describe how the principle of using ‘Maps, not badges’ applies to an actual DHS decision, and implement it in a live example related to Intercultural Competence without a Score.",
+          "reason": "Restated to emphasize application to real DHS work and decision-making, clarifying the conceptual scope."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "You already have Minimization and Acceptance. This is why those maps exist — and where they stop.",
+          "after": "Developmental concepts can help you formulate questions. An observation or practice response is not a validated assessment result.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Consider how this concept relates to a decision or process in your current work. Consult relevant resources and organizational responsibilities before recommending or implementing changes.",
+          "reason": "Improved clarity and specificity, directing action toward informed decision-making."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "If this applies to your work, collaborate with the responsible person to choose a realistic next step. Clearly define what evidence or outcome you will review, and establish a timeline for checking progress.",
+          "reason": "Enhanced specificity about collaborative and outcome-focused next steps."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Select one active process, propose a concrete change or escalation, assign a responsible person, and set a review date for follow-up.",
+          "reason": "Aligned with workplace action sequencing and specificity required for follow-up in DHS work."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "A team is tasked with applying the concepts from this lesson. Before reviewing or improving a current process, one member suggests labeling people based on their understanding of the framework.",
+          "reason": "Clarified setup and professional focus on process, not labeling; provides clear application context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "Given this situation, what is the most effective way for the team to use the framework in their work?",
+          "reason": "Clarified to point the scenario toward effective application, consistent with instructional focus."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "This program does not use conceptual maps as a basis for evaluating or qualifying individuals for participation. Focus remains on the process, not on personal ratings.",
+          "reason": "Clarified for staff that evaluation is not the goal; encourages focus on work, not personal assessment."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Choosing to avoid the conversation maintains the default process and any unexamined blind spots. The focus should be on analyzing and improving work, not on personal assessment.",
+          "reason": "Explicitly frames the risks of avoidance and reinforces the focus on institutional, not personal, analysis."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Shared language about process enables the team to analyze and address real work issues, rather than categorizing individuals by perceived competence.",
+          "reason": "Clarified connection to team practice, emphasizing practical process improvement, not personal ranking."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "title"
+          ],
+          "before": "What these maps are not",
+          "after": "What these maps are not for",
+          "reason": "Clarifies the limits of intercultural frameworks in DHS work. The revised title directs attention to the serious boundary between intercultural concepts and other domains, such as race and compliance tools, as developed in the lesson content."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "Not race. Not a people. Not a pass on the toolkit.",
+          "after": "Culture, race, disability, and institutional power can interact. A cultural framework should deepen inquiry without replacing attention to those conditions.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Keep related things distinct",
+          "after": "Keep culture, power, and individual experience in view",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Race and racial equity have their own titles. Intercultural maps can hide race as “culture.” Do not.",
+          "after": "Examine racial equity explicitly when it is relevant. Describing a conflict only as a cultural misunderstanding can obscure unequal authority, discrimination, or different treatment. Cultural inquiry can contribute to that examination, but it does not replace it.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "A competence framework is not a Somali fact sheet.",
+          "after": "Use a community brief to prepare questions about the setting and its history. It cannot establish a person’s priorities, preferred communication, or response to a service; ask the person and retain the limits of group-level findings.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "You can be “culturally aware” and still ship an English-only form. That is Minimization with a certificate.",
+          "after": "Consider a practice team that publishes an English-only form for readers with different language needs. The useful questions concern who can understand and use it, what support is available, and who can improve the arrangement. The form alone does not establish anyone’s intercultural orientation.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Not race. Not a people. Not a pass on the toolkit.",
+          "after": "Intercultural concepts can inform inquiry about difference and power, but they do not replace evidence, applicable agency procedures, or the perspectives of affected people.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "Notice the orientation in the process — not in a colleague’s character.",
+          "after": "Focus on how the process handles cultural difference, not on assigning attributes to individuals.",
+          "reason": "Improved specificity and clarity; removed metaphorical language and made the summary directly relevant to the work context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Ask: is this process treating difference as a problem to erase (Minimization), a ranking (Polarization), or a who we can name and then a channel we can change (Acceptance → Adaptation)? Write the process. Do not write “Jordan is in Denial.”</p>",
+          "after": "<p>Begin with an observable part of a DHS process. A team may expect people to raise concerns aloud in a meeting, interpret a familiar professional term, or request a different format without being told that options exist. Those expectations can seem neutral to the people who designed the process. Ask what they assume, who can use them, and what information would challenge the team’s interpretation.</p><p>The developmental concepts provide questions rather than labels. An emphasis on shared needs may obscure a relevant difference; noticing that difference still leaves the question of how to respond. Describe the assumption and its effect in ordinary language, consult the people affected, and propose a change within the appropriate role’s authority. Do not record that a colleague, community, or process is at a particular stage.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "items",
+            0
+          ],
+          "before": "Name one live process.",
+          "after": "Identify a current DHS process involved in your work.",
+          "reason": "Clarified the instruction to specify that the process should be current and tied to actual DHS work, not abstract naming."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "items",
+            1
+          ],
+          "before": "Name which orientation the process is using.",
+          "after": "Describe an expectation built into the process and the evidence that it may affect people differently. What would you need to check before drawing a conclusion?",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "items",
+            2
+          ],
+          "before": "Name what you will not write about a person.",
+          "after": "Identify one question or adjustment that would test your interpretation without labeling anyone’s motives or developmental orientation.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Specify the aspects of this process you can influence, identify the required participants, and gather information necessary for the next improvement step.",
+          "reason": "Clarified professional action steps and made the planning more concrete and actionable."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team leaves an identified assumption or barrier unexamined and gives no explanation of how it will respond. A sound review may support retaining, revising, or referring a practice.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Use cultural frameworks to ask more precise questions about a situation. Do not use them to assign a colleague a developmental score.",
+          "after": "Use intercultural frameworks to analyze work processes and improve how they address cultural difference. Do not use these frameworks to rate or judge colleagues or clients.",
+          "reason": "Increased specificity, connected to real-world analysis and removed vague language."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful.",
+          "after": "Identify a practical follow-up within your current responsibilities. Explain how you would verify that a proposed change addresses the identified issue effectively.",
+          "reason": "Clarified that the next step should be specific to the learner’s actual responsibilities and include an explanation of the evaluation process."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "Conflict styles, critical incidents, humility vs. checklist — still no score.",
+          "after": "Each subsequent topic applies this map to a different workday challenge—without using it to grade people.",
+          "reason": "Replaces clipped list with a concise summary that explains progression and links to professional application."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>If the workday is a disagreement, take Conflict Styles. If something already went sideways, take Critical Incidents. If you are reaching for a fact sheet, take Humility vs. Checklist.</p>",
+          "after": "<p>Choose follow-on learning according to the question in your work. Intercultural Conflict Styles can help you examine a disagreement without treating a style as a diagnosis. Critical Incidents in the Work offers a way to revisit an encounter and distinguish observation from explanation. Cultural Humility vs. a Checklist considers how individual inquiry and structured organizational analysis contribute different kinds of information.</p><p>Return to the people and conditions involved after using a framework. A useful learning outcome is a more precise question, a better-supported interpretation, or an appropriate change in practice. Completion of a course does not establish that a service improved; that requires evidence from how the change works.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Conflict styles, critical incidents, humility vs. checklist — still no score.",
+          "after": "Apply the concept of intercultural competence maps to workplace issues without transforming it into an assessment or rating of individuals.",
+          "reason": "Restates the takeaway as a clear professional guideline, connected to evidence and practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Use the concept to clarify which aspect of the process or decision can be improved. Check what information and responsibilities shape your action before determining a change.",
+          "reason": "Connects the takeaway to process analysis and clarifies thoughtful next steps."
+        },
+        {
+          "path": [
+            "jobAid",
+            "quote"
+          ],
+          "before": "You can be culturally aware and still ship an English-only form.",
+          "after": "Awareness of cultural difference does not establish that a service is understandable, accessible, or responsive to the person using it.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-15",
+        "method": "Full-source editorial revision and independent agent review, including manual repair of model-draft errors.",
+        "limitations": [
+          "Recorded introductions remain unchanged to match their audio.",
+          "Some retained generic practice prompts remain candidates for deeper instructional development."
+        ],
+        "evidenceSources": [
+          "https://www.idrinstitute.org/dmis/",
+          "https://www.idiinventory.com/idc"
+        ]
+      }
+    },
+    {
+      "courseId": "plain-language-in-human-services",
+      "sourceSha256": "88012ff76efe3c471cd7dcbd44978b35f9293734c699baf767546342f87bd7d4",
+      "changes": [
+        {
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "A form only a lawyer can finish is a closed gate. Plain language in human services keeps that gate open, so people can understand and complete what they need.",
+          "after": "Write forms, notices, and service information so people can find what matters, understand their options, and take the next step.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For DHS employees who write a form, a letter, a portal, or a script. Voluntary. No score. Plain language is English access. Other languages still need translation and interpreters.",
+          "after": "For DHS employees who draft or review forms, letters, portals, or scripts. Participation is voluntary. Plain language supports understanding; ask about language and communication needs rather than assuming that clearer English provides every form of access.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "treatment"
+          ],
+          "before": "Original instructional build · language and access evidence",
+          "after": "Course materials are based on original instructional content and established evidence on language and access in human services.",
+          "reason": "Clarified the meaning of 'original instructional build' and made the sources of evidence explicit for professional context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "If they cannot act on the letter, the process already chose.",
+          "after": "A notice can contain the required information and still leave a reader uncertain about what to do. Review its meaning, organization, and available support together.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "Minimization: the legal language is the same for everyone, so it is fair. Adaptation: name who can finish this form, then rewrite or add a channel.",
+          "after": "<p>In human services, a communication often asks the reader to make a consequential choice, provide information, or respond to a decision. A document can include accurate terms while making that task unnecessarily difficult. Staff should examine what the reader needs to find, understand, and do rather than assuming that sending identical wording gives everyone the same opportunity to respond.</p><p>Plain language preserves necessary precision while making the explanation usable. State the purpose and next step, explain terms the reader needs, and retain relevant conditions and exceptions. Where exact official wording must remain, work with the responsible role on a plain-language explanation and appropriate communication support. A learning exercise does not authorize changing a legal deadline, eligibility condition, or required notice language.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "question"
+          ],
+          "before": "A denial letter is legally complete and unreadable. Strongest read?",
+          "after": "A denial letter meets legal requirements but is written so that the person affected cannot understand it. What is the most appropriate response?",
+          "reason": "The revised question is a full sentence and directly presents the operational issue for decision, clarifying that the unreadability is the core access barrier."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            0,
+            "text"
+          ],
+          "before": "Legal wins. Access is extra.",
+          "after": "The legal requirement is met, so nothing further is necessary for access.",
+          "reason": "Rephrased to capture the reasoning that legal sufficiency is presumed to be adequate, making clear what this choice represents."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Legal can still be plain. If they cannot act, the gate closed. Rewrite, or write why counsel will not.",
+          "after": "Work with the responsible reviewer to improve the explanation while retaining required wording, and arrange appropriate support for understanding and responding.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            2,
+            "text"
+          ],
+          "before": "Only communications may edit letters.",
+          "after": "Only the communications team is authorized to revise official letters.",
+          "reason": "This answer choice is now explicit about the stated process boundary."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            3,
+            "text"
+          ],
+          "before": "Plain language replaces interpreters.",
+          "after": "Plain language makes interpreters unnecessary for people with limited English proficiency.",
+          "reason": "Clarifies the rationale behind this distractor response to make it fit the context and show why it is incorrect."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Counsel is a door if they own the words. The who is still yours to name.",
+          "after": "The response addresses comprehension while preserving the decision and applicable requirements. If exact wording must remain, a companion explanation or another communication method may help; check the applicable review process rather than assuming that one role controls every notice.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "Plain English is not Somali. You still book the interpreter.",
+          "after": "Accuracy and usable communication need to be considered together. Clearer English does not replace interpretation, translation, or disability-related support when those are needed.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team completes the learning activity but continues using the existing process without review. Nobody is made responsible for following up, and no one assesses the impact or who may face the resulting burden.",
+          "reason": "Clarified consequences and the administrative issues in the failure, as required by DHS procedural context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after The sentence is a gate?",
+          "after": "What will you do differently this week as a result of understanding 'The sentence is a gate?'",
+          "reason": "Reworded to provide a clear, specific prompt directly tied to the lesson's central idea."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "title"
+          ],
+          "before": "How to write so someone can act",
+          "after": "Writing for action: DHS plain language in practice",
+          "reason": "Expanded for clarity and direct connection to work; makes the focus on practical professional action clear, as the course standard requires."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "One idea. The word they use. The action first.",
+          "after": "Lead with the required action, use clear familiar words, and keep each step distinct.",
+          "reason": "Clarifies summary from slogan to specific concrete direction, focusing on actual writing steps in line with the professional standard."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Put the action first: what they must do, by when.",
+          "after": "State the required action first, including what must be done and by which date.",
+          "reason": "Clarifies 'action first' instruction by specifying required task and deadline, providing DHS-relevant structure."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "One idea per sentence.",
+          "after": "Separate steps when combining them would obscure the action or a condition. Use complete sentences and keep related ideas together.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "The real word: “food support,” not a string of program codes — unless the code is what they will see, and then say both.",
+          "after": "Use everyday terms the person will recognize; for example, use “food support” rather than only program codes. If a code appears on forms, include both the code and a clear explanation.",
+          "reason": "Clarifies expectation about language choice and disambiguates use of program codes with example tied to DHS context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "Cut the throat-clearing (“It has come to our attention”).",
+          "after": "Remove formal and unnecessary introductory phrases that do not contribute new information (e.g., avoid phrases like “It has come to our attention”).",
+          "reason": "Reframes the shorthand about 'throat-clearing' to clearly instruct on professionals not to rely on empty formalities, with an explicit example."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "items",
+            4
+          ],
+          "before": "Read it out loud. If you need a breath, split it.",
+          "after": "Read the draft aloud or review it with another reader. Check whether the order, wording, and sentence structure make the task clear; sentence length alone does not establish comprehension.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "items",
+            0
+          ],
+          "before": "Choose one letter or form you own.",
+          "after": "Select one letter or form you are currently responsible for within your role.",
+          "reason": "Clarifies workplace context for exercise—selecting work the staff member owns or manages as opposed to generic material."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "items",
+            1
+          ],
+          "before": "Write the action in one sentence.",
+          "after": "Draft a single sentence that clearly expresses the action the reader must take.",
+          "reason": "Makes the instruction explicit and professional, tying it to staff's real DHS writing tasks."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "items",
+            2
+          ],
+          "before": "Name one word you will stop using.",
+          "after": "Identify one unfamiliar term. Replace it with a clearer equivalent if the meaning is preserved, or retain and explain it when the person needs the official term.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "heading"
+          ],
+          "before": "Put this lesson to work",
+          "after": "Apply this lesson in your DHS work",
+          "reason": "Clarifies that the lesson should lead to practical application within DHS job roles."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Determine which steps of this work you actively influence, identify necessary collaborators, and gather information needed for practical, effective action.",
+          "reason": "Clarifies staff responsibility for identifying their influence, potential collaborators, and information required—focusing on workplace practicality."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team considers the document finished without examining an identified comprehension or access concern. A review may reasonably retain wording when the evidence and applicable requirements support it.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Select a current work item, document one specific action or escalation, designate an owner for the change, and set a definite date for review and follow-up.",
+          "reason": "Specifies each step for accountability, ensuring practical tracking in line with DHS process standards."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “How to write so someone can act” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+          "after": "Identify how applying plain language makes DHS communications actionable, and demonstrate this by revising a current work item within your program area.",
+          "reason": "Clarifies the practical objective—translating learning into an actual work product, consistent with course standards."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "One idea. The word they use. The action first.",
+          "after": "Lead with the key action in a clear sentence using familiar, accessible words.",
+          "reason": "Moves from vague summary to an actionable, concrete principle central to plain language in the DHS context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Reflect on how these steps apply to a decision you influence in your work. Confirm all key requirements and responsibilities before making or recommending changes.",
+          "reason": "Clarifies that actions must be considered in live context, and rooted in real responsibilities and current requirements."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "If this guidance is relevant to your current role, coordinate with the responsible staff member to agree on a realistic next step. Document what you will check, and establish when you will revisit results.",
+          "reason": "Clarifies the professional collaboration and monitoring expected in DHS work processes."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Select a real-time DHS assignment, document an action or escalation, record the designated responsible owner, and identify the scheduled review date for follow-up.",
+          "reason": "Clarifies process and record requirements for accountability in DHS work."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "A team is finalizing a process related to this lesson, but has not yet reviewed which clients are affected, the specific access needs, who carries additional burden, or how follow-through will be monitored.",
+          "reason": "Adds specificity to the context; clarifies what is missing before process closure."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "What actions should be taken before finalizing this work?",
+          "reason": "Clarifies the prompt, targeting proactive review before implementation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Proceed with the established process now; plan to gather feedback only after implementation.",
+          "reason": "Clarifies sequence of action, laying out consequence of post-implementation feedback."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "Relying solely on feedback after the process is locked may reveal issues or negative impacts, but does not allow affected individuals or staff to influence or improve the work before it becomes policy or practice.",
+          "reason": "Expands to emphasize risks and missed improvement opportunities, relating directly to DHS procedure."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Have one colleague with relevant lived experience review and approve the plan.",
+          "reason": "Clarifies task and keeps the scenario professional and actionable."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "A colleague can identify a concern, but one perspective does not establish that the document works for everyone. Use a proportionate review appropriate to the intended readers and the decision.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Identify the specific work product, the people affected, all access and legal requirements, viable alternatives, the responsible owner, and the scheduled review date.",
+          "reason": "Provides clarity and structure to the recommended action, specifying each element needed."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "Correct. A specific, live process improved through this approach creates clear accountability and allows measurable follow-up.",
+          "reason": "Clarifies why the recommended approach is correct in terms of measurable, trackable improvement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after How to write so someone can act?",
+          "after": "What specific change will you make this week to apply the guidance from Writing for action?",
+          "reason": "Clarifies that a specific, actionable change should result from the lesson."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Plain Language in Human Services.",
+          "after": "Apply what you have learned to a current DHS project or document that requires plain language.",
+          "reason": "Makes the suggested action specific to a DHS context and current work."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify who is affected by the change, specify one clear process adjustment, record who is responsible for implementation, and set a follow-up date.",
+          "reason": "Clarifies that participants need to document roles, steps, and schedule review—consistent with workplace process."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "If your work involves a statutory, policy, or civil rights requirement, consult the appropriate office to ensure compliance and proper handling.",
+          "reason": "Makes the instruction actionable, specifying the role of formal consultation and clarifying its importance."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "title"
+          ],
+          "before": "What this is not",
+          "after": "Limits of plain language",
+          "reason": "Clarifies the scope, emphasizing boundaries of plain language within DHS requirements and professional guidance."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "Not translation. Not dumbing down. Not a pass on ASL or captions.",
+          "after": "Plain English alone does not meet every access need. It does not substitute for translation, accessible formats, or interpreters.",
+          "reason": "Removes repetitive negatives and clarifies professional practice for DHS work, grounding the summary in actual service context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Plain language in English helps people who read English, including many who also use another language. It does not replace translation of vital documents or an interpreter in the room. Literacy, language, and disability can all close the same form. Next title if the problem is a whole plan; disability-and-language if both gates fail.</p>",
+          "after": "<p>Plain language concerns how information is organized and explained in the language being used. It can improve an English document, but it does not make that document understandable to someone who needs another language. Ask about the person’s language and communication needs, and use the applicable arrangements for translation or interpretation rather than deciding from appearance, accent, or a group profile.</p><p>Disability access raises related but distinct questions. Clear wording does not provide captions, sign language interpretation, or a document format someone can use with assistive technology. More than one support may be needed. Examine the person’s task, the communication method, and the available support together; do not treat a readability score as proof that access has been provided.</p>",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Clear wording supports understanding while language assistance and accessible formats may also be needed. Check the reader’s actual next action.",
+          "after": "Clear wording can support understanding, but language assistance and disability access remain distinct responsibilities and practical needs.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful.",
+          "after": "Ask what communication support is needed and check the process that applies. Do not infer that a plain-language revision resolves every barrier.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "title"
+          ],
+          "before": "Rewrite one page",
+          "after": "Revise one page for clarity",
+          "reason": "Heading revised for clarity and direct tie to the lesson's core actionable point; matches the intent of instructing staff to perform a specific review and revision."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "Then the language-access plan if the channel is bigger than a letter.",
+          "after": "Revise one document, then check whether the communication process also needs attention. Some barriers involve more than the words on the page.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "They can say what to do by when.",
+          "after": "The reader can state clearly what action to take and when it is due.",
+          "reason": "Wording revised for specificity and clarity. The checklist item now defines successful plain-language revision as the recipient understanding their next step and relevant deadline."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "You did not skip the interpreter because the English got shorter.",
+          "after": "Interpreter services are not omitted because of simplified English.",
+          "reason": "Reworded to remove ambiguity and clarify that using plain English does not remove the need for interpretation when required by policy."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Date the rewrite, or write that counsel owns the identical legal text.",
+          "after": "Record the revision and its purpose if that is part of the work process. If exact wording must remain, discuss a companion explanation and appropriate support with the responsible reviewer.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "Put this lesson to work",
+          "after": "Apply this lesson in practice",
+          "reason": "Heading updated for clarity and immediacy, emphasizing real-world application of the lesson."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Identify which aspects of the document or channel you can change, who else must be involved, and what supporting information is required for next steps.",
+          "reason": "Revised for role specificity: addresses the document/channel, and names 'supporting information' instead of just 'information,' tying to actual process improvement steps."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "If the team stops at training without updating documents or assigning responsibility, no effective change or review occurs, and the burden remains unexamined.",
+          "reason": "Expanded to describe the real-world problem; explains why failing to assign ownership and review burden is inadequate, increasing specificity."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Select a current work product, identify one actionable revision or formal escalation, designate a responsible person, and set a review date for follow-up.",
+          "reason": "Clarified for action and accountability. Each step is specified as it must occur in DHS practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Rewrite one page” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+          "after": "Explain the concrete steps to revise a document in plain language and apply this process to a current decision or policy within DHS.",
+          "reason": "Stated in more explicit, actionable terms for application in an actual DHS work setting."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Then the language-access plan if the channel is bigger than a letter.",
+          "after": "A repeated barrier may require coordination beyond a single document, such as reviewing language-access arrangements or response channels. Identify the issue and the role that can address it.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Evaluate how plain-language practices affect a decision or document within your responsibilities. Review relevant policies and information before making a change.",
+          "reason": "Clarifies that the learner must connect lesson content to their own duties, and should check established rules before acting."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "If applicable to your role, take one actionable step and coordinate with the proper contact. Agree on what will be tracked and when results will be reported.",
+          "reason": "Clarifies joint responsibility and reporting without generic repetition, focusing on staff coordination and accountability."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Select a current work product, document one substantive revision or escalation, assign responsibility, and note a review date.",
+          "reason": "Clear, sequential, and refers consistently to the steps for documenting and following up a change or escalation in DHS."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "A team is finalizing a policy or communication. Usual procedures are prepared, but potential impacts, language barriers, user effort, and responsibility for follow-through have not yet been reviewed or documented.",
+          "reason": "Expanded for context and specificity, naming concern about access and review in plain communication practices."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "What should be done before the changes are finalized?",
+          "reason": "Wording clarifies the focus on required staff actions before closure, directly tied to review and improvement in plain language application."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Proceed with the standard process and collect user feedback only after rollout.",
+          "reason": "Clarifies the option as describing business-as-usual, improving the specificity for staff considering post-implementation harms."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "Gathering feedback after finalization may reveal problems but removes the opportunity for affected parties and data to shape the design before implementation.",
+          "reason": "Clarifies why post-hoc feedback limits meaningful change, promoting pre-decision review as advocated by the course."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Request approval from a single colleague familiar with the impacted group’s experience.",
+          "reason": "More fully explains the nature of the option and the risk of insufficiently broad consultation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "One colleague can offer useful information without representing every intended reader. The decision maker still needs to consider relevant evidence, access arrangements, and applicable review requirements.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Identify the document and intended reader groups, examine the access concern and applicable requirements, and agree a responsible next step.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This response connects the concern to relevant evidence and a responsible next step. The review may support revising the document, providing additional support, or retaining wording with a clear explanation; making a change alone does not establish effectiveness.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Rewrite one page?",
+          "after": "What specific action will you take this week after applying Revise one page for clarity?",
+          "reason": "Updates the prompt for clarity and consistency with revised lesson title and focus on explicit action."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Plain Language in Human Services.",
+          "after": "Use this lesson to revise an existing document connected to Plain Language in Human Services.",
+          "reason": "Clarifies which work item to apply the lesson to, shifting from generic 'apply lesson' to specific document revision."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe intended reader groups without identifying individuals, the proposed revision, the responsible role, and how its usefulness could be checked.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Consult the right-door guidance if legal compliance or an accountable office must be involved in the change.",
+          "reason": "Clarifies the use of procedural guidance and when escalation is necessary, ensuring accurate application within DHS."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            0
+          ],
+          "before": "Identify how plain language in human services affects a DHS decision, service, or workplace process.",
+          "after": "Identify the action, timing, and help a reader needs from a DHS communication.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            1
+          ],
+          "before": "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+          "after": "Revise explanatory wording while preserving applicable legal language, conditions, and the meaning of the decision.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Distinguish a clearer document from a usable communication process, including language and disability access.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "Explain a revision and its purpose in the practice activities. You may keep a private example for your own use.",
+          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
+          "reason": "Removes unsupported tracking and compulsory personal reflection."
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-15",
+        "method": "Full-source editorial revision and independent agent review, including manual repair of model-draft errors.",
+        "limitations": [
+          "Recorded introductions remain unchanged to match their audio.",
+          "Some retained generic practice prompts remain candidates for deeper instructional development."
+        ]
+      }
+    }
+  ]
+}

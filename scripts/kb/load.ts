@@ -32,6 +32,12 @@ const collections = new Map(rows.map(r => [r.collection_id, r.collection_title])
 for (const [id, title] of collections) await db`insert into collections (id, title) values (${id}, ${title}) on conflict (id) do update set title = excluded.title`;
 
 const idBySlug = new Map<string, string>();
+const priorRows = await db<Array<{ id: string; slug: string; title: string; summary: string; body: string; parent_id: string | null; has_passages: boolean }>>`
+  select r.id, r.slug, r.title, r.summary, r.body, r.parent_id,
+    exists(select 1 from passages p where p.resource_id = r.id) as has_passages from resources r`;
+const priorBySlug = new Map(priorRows.map(r => [r.slug, r]));
+const changedIds = new Set<string>();
+const preservedOwnerEdits: string[] = [];
 let done = 0;
 for (const r of rows) {
   const parentId = r.parent_slug ? idBySlug.get(r.parent_slug) ?? null : null;
@@ -42,8 +48,20 @@ for (const r of rows) {
     on conflict (slug) do update set legacy_href = excluded.legacy_href, kind = excluded.kind, title = excluded.title, summary = excluded.summary, body = excluded.body,
       collection_id = excluded.collection_id, parent_id = excluded.parent_id, position = excluded.position, tier = excluded.tier, outcome_area_id = excluded.outcome_area_id,
       audience = excluded.audience, source_url = excluded.source_url, source_name = excluded.source_name
+    where not exists (select 1 from resource_events e where e.resource_id = resources.id and e.action = 'edited')
     returning id`;
-  idBySlug.set(r.slug, row.id);
+  const prior = priorBySlug.get(r.slug);
+  if (!row) {
+    // An owner edit wins over imported content. Keep its identity for navigation and links.
+    const saved = prior ?? (await db<Array<{ id: string }>>`select id from resources where slug = ${r.slug}`)[0];
+    if (!saved) throw new Error(`Could not preserve edited resource ${r.slug}.`);
+    idBySlug.set(r.slug, saved.id);
+    preservedOwnerEdits.push(r.slug);
+    if (!prior?.has_passages) changedIds.add(saved.id);
+  } else {
+    idBySlug.set(r.slug, row.id);
+    if (!prior || !prior.has_passages || prior.title !== r.title || prior.summary !== r.summary || prior.body !== r.body || prior.parent_id !== parentId) changedIds.add(row.id);
+  }
   if (++done % 1000 === 0) console.log(`resources ${done}/${rows.length}`);
 }
 for (const r of rows) for (const link of r.links) {
@@ -51,7 +69,12 @@ for (const r of rows) for (const link of r.links) {
   if (to) await db`insert into resource_links (from_id, to_id, kind) values (${idBySlug.get(r.slug)!}, ${to}, ${link.kind}) on conflict do nothing`;
 }
 let passages = 0, embedded = 0; done = 0;
-const queue = [...idBySlug.values()];
+// A changed parent title is part of its children's indexed context.
+for (const r of rows) if (r.parent_slug && changedIds.has(idBySlug.get(r.parent_slug)!)) {
+  // Reindex reads the saved database body, so owner wording stays intact while its parent context updates.
+  changedIds.add(idBySlug.get(r.slug)!);
+}
+const queue = [...changedIds];
 await Promise.all(Array.from({ length: withEmbeddings ? 3 : 4 }, async () => {
   for (let id = queue.shift(); id; id = queue.shift()) {
     const result = await reindexResource(db, id, embedder);
@@ -59,5 +82,5 @@ await Promise.all(Array.from({ length: withEmbeddings ? 3 : 4 }, async () => {
     if (++done % 1000 === 0) console.log(`passages for ${done}/${idBySlug.size} resources`);
   }
 }));
-console.log(JSON.stringify({ resources: rows.length, passages, embedded }));
+console.log(JSON.stringify({ resources: rows.length, reindexed: changedIds.size, preservedOwnerEdits, passages, embedded }));
 await db.end();

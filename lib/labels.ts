@@ -1,7 +1,7 @@
 export const TIERS = [
-  { id: "foundational", label: "Foundational", blurb: "Know: shared language, policy and core concepts." },
-  { id: "intermediate", label: "Intermediate", blurb: "Do: apply practices in your work and on your team." },
-  { id: "advanced", label: "Advanced", blurb: "Lead: deeper practice, coaching and systems change." },
+  { id: "foundational", label: "Foundational", blurb: "Examine core concepts, policy context, and the assumptions that shape everyday work." },
+  { id: "intermediate", label: "Intermediate", blurb: "Apply those concepts to practical decisions, weigh alternatives, and explain your approach." },
+  { id: "advanced", label: "Advanced", blurb: "Work through complex situations, evaluate organizational practice, and guide sustained improvement." },
 ] as const;
 
 export function tierLabel(tier: string | null): string {

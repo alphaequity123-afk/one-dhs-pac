@@ -40,11 +40,15 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
     <h1>{resource.title}</h1>
     {pills}
     {ownerLink}
+    {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
     {children.length ? <>
-      {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}`}><strong>{child.title}</strong></Link><p>{child.summary.slice(0, 220)}</p></li>)}</ol>
-    </> : <div className="reading" style={{ marginTop: "1.25rem" }}>{(paragraphs.length ? paragraphs : [resource.summary]).map((p, i) => <p key={i}>{p}</p>)}</div>}
+    </> : null}
+    {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context">
+      <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
+      <div className="reading resource-body">{paragraphs.map((p, i) => <p key={i} style={{ whiteSpace: "pre-line" }}>{p}</p>)}</div>
+    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{paragraphs.map((p, i) => <p key={i} style={{ whiteSpace: "pre-line" }}>{p}</p>)}</div> : null}
     {resource.source_url ? <p className="meta">Original source: <a href={resource.source_url} rel="noreferrer">{resource.source_name || resource.source_url}</a></p> : null}
   </div>;
 }

@@ -11,7 +11,7 @@ const Body = z.object({
 });
 
 export async function POST(request: Request) {
-  if (!databaseConfigured()) return NextResponse.json({ error: "Ask is not connected to the knowledge base in this environment." }, { status: 503 });
+  if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
   try {
