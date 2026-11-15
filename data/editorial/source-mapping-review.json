@@ -934,6 +934,454 @@
       ],
       "status": "excluded_source_asset_not_retained",
       "reason": "The exact authored prose exists only in exported source-code assets excluded by the retained-content policy. No learner reading body is present to revise."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--african-american--people-9",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-african-american-person-9"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--colombian--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/colombian.json",
+      "matches": [
+        "research-colombian-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--colombian--disability",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/colombian.json",
+      "matches": [
+        "research-colombian-disability-0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--ethiopian--people-6",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/ethiopian.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-ethiopian-person-6"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--european-american--people-8",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/european-american.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-european-american-person-8"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--european-american--people-9",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/european-american.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-european-american-person-9"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--filipino--people-14",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/filipino.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-filipino-person-14"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--indian--people-2",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/indian.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-indian-person-2"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--lao--people-1",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/lao.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-lao-person-1"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-retained-source-review-batch.json",
+      "recordId": "lib--content--community-research--vietnamese--people-9",
+      "fieldId": 0,
+      "sourceFile": "lib/content/community-research/vietnamese.json",
+      "matches": [],
+      "excludedMatches": [
+        "research-vietnamese-person-9"
+      ],
+      "status": "excluded_individual_profile",
+      "reason": "Individual biographies are excluded by the approved import scope. Related reference additions stay with the original source biography; no imported body or source citation is fabricated."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--african-american--sections-1",
+      "sourceFile": "lib/content/community-360/african-american.json",
+      "sourcePath": [
+        "sections",
+        1,
+        "body"
+      ],
+      "originalBodySha256": "dd314a97676e7ebc110af6bfaf131b890ef4c7735d34cffcf89fc258d95f93d1",
+      "acceptedBodySha256": "d3fda281148b28bb535d47164dc4260e09f0f00d937b92eb3962249c6b1d6cfe",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-african-american-all-walks-of-life-0",
+        "profile-african-american-all-walks-of-life-1"
+      ],
+      "unchangedChunks": [
+        "profile-african-american-all-walks-of-life-2",
+        "profile-african-american-all-walks-of-life-3",
+        "profile-african-american-all-walks-of-life-4",
+        "profile-african-american-all-walks-of-life-5"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--african-american--sections-10",
+      "sourceFile": "lib/content/community-360/african-american.json",
+      "sourcePath": [
+        "sections",
+        10,
+        "body"
+      ],
+      "originalBodySha256": "d4e272082dacacb5d6a7af17cfcd0b06bd0c7c19746252003b2d25143bf6c486",
+      "acceptedBodySha256": "2da5dd92aee95c596f4b33005abfb60b8036c99a61afa396901dd4401530afc6",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-african-american-health-and-wellbeing-broadly-1"
+      ],
+      "unchangedChunks": [
+        "profile-african-american-health-and-wellbeing-broadly-0"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--african-american--sections-3",
+      "sourceFile": "lib/content/community-360/african-american.json",
+      "sourcePath": [
+        "sections",
+        3,
+        "body"
+      ],
+      "originalBodySha256": "bf8b4a65863cefa305b9cb916deb18dc86461370502d8eb0168bde015afc5ebb",
+      "acceptedBodySha256": "471b08ff7f8f65b5eae18389915e32b75337ea9aeaa8987f8c4e805f9d4d024b",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-african-american-businesses-and-commercial-life-0",
+        "profile-african-american-businesses-and-commercial-life-1"
+      ],
+      "unchangedChunks": [
+        "profile-african-american-businesses-and-commercial-life-2",
+        "profile-african-american-businesses-and-commercial-life-3"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--african-american--sections-7",
+      "sourceFile": "lib/content/community-360/african-american.json",
+      "sourcePath": [
+        "sections",
+        7,
+        "body"
+      ],
+      "originalBodySha256": "00bed2274017314c347718356bce2b67362c391d73a1c986932c225e1e3001c6",
+      "acceptedBodySha256": "7ae00df12751dff13f45fc9fec49712863738cafb978d8ab6543a21ed757a960",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-african-american-arts-media-sports-and-culture-0"
+      ],
+      "unchangedChunks": [
+        "profile-african-american-arts-media-sports-and-culture-1",
+        "profile-african-american-arts-media-sports-and-culture-2",
+        "profile-african-american-arts-media-sports-and-culture-3"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--american--sections-1",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        1,
+        "body"
+      ],
+      "originalBodySha256": "233e5d3ae9256f3cf5c181cc95058b789ea095939a2471f11e2f7500713da22a",
+      "acceptedBodySha256": "8aac09c1eed72f6d6b0d51ccb509295ae62e06d5d2eca54c8c7acaba0ce6446b",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-all-walks-of-life-0",
+        "profile-american-all-walks-of-life-2"
+      ],
+      "unchangedChunks": [
+        "profile-american-all-walks-of-life-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--american--sections-10",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        10,
+        "body"
+      ],
+      "originalBodySha256": "f9546b5ecf605172e9360bb8b2af89d23d7df8a78b852c3cb2fb06d466ffc4b8",
+      "acceptedBodySha256": "f4775c02f3f9faf42138e64f8916ecfa0468faf24aa7540b3bb7c71d8a81014a",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-health-and-wellbeing-broadly-0"
+      ],
+      "unchangedChunks": [
+        "profile-american-health-and-wellbeing-broadly-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--american--sections-11",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        11,
+        "body"
+      ],
+      "originalBodySha256": "46b9286600f197cb27d029ff988b5bd94cefebd4ec5d7617acfb5b0fc0e5f0ad",
+      "acceptedBodySha256": "46dbdb8eb8e44364bbe4cf662eda7cd66187e525022b8c9a88321e8852adda8d",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-disability-0",
+        "profile-american-disability-2"
+      ],
+      "unchangedChunks": [
+        "profile-american-disability-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--american--sections-2",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        2,
+        "body"
+      ],
+      "originalBodySha256": "2d14782627a6c0f847f48945626f825bcff2a5edff869bac7fa7c1b6541e880f",
+      "acceptedBodySha256": "24577fe71d586b3bc65019d4442d7d0bf713864b58adeda1d49b4ce9798c410f",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-work-and-the-economy-2"
+      ],
+      "unchangedChunks": [
+        "profile-american-work-and-the-economy-0",
+        "profile-american-work-and-the-economy-1",
+        "profile-american-work-and-the-economy-3"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--american--sections-4",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        4,
+        "body"
+      ],
+      "originalBodySha256": "f8abf79a6f3b70255f92205df3efda3085ae580edef90d564d8780b57a1e7d1f",
+      "acceptedBodySha256": "aa77be299a03d1458fb1e42c0d6de0faf3653669550d9d081f20fba956a8a75b",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-religion-and-spiritual-life-0",
+        "profile-american-religion-and-spiritual-life-2"
+      ],
+      "unchangedChunks": [
+        "profile-american-religion-and-spiritual-life-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--american--sections-5",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        5,
+        "body"
+      ],
+      "originalBodySha256": "26e66c3ed730c3179d6cb223995c316a572609217db34db9f9aa875b4fc0f4cb",
+      "acceptedBodySha256": "5f7c67a8ab5b757d1be18d53058b09dd290ff63f7a5be0a44457b54d59f5125a",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-celebrations-and-observances-0",
+        "profile-american-celebrations-and-observances-1"
+      ],
+      "unchangedChunks": [],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--american--sections-6",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        6,
+        "body"
+      ],
+      "originalBodySha256": "7cd5c6a6e1a524e11051b95a02eaa31605ee6f450f3bbd6cbc1c5d528ac4febd",
+      "acceptedBodySha256": "b779dc1f8f3a3534acf23153a3e48ed7f019e47bf080084f2f4369b5be7cb494",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-family-home-and-daily-life-0",
+        "profile-american-family-home-and-daily-life-1"
+      ],
+      "unchangedChunks": [],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--amharic--sections-12",
+      "sourceFile": "lib/content/community-360/amharic.json",
+      "sourcePath": [
+        "sections",
+        12,
+        "body"
+      ],
+      "originalBodySha256": "7bcee1569499011790249bf43b538053c2e65618f4dc574d6fdd6cfd33403009",
+      "acceptedBodySha256": "c219ff312e06987aafdb8dd63f6193ba96300a036acdce201010e349816d8aa3",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-amharic-what-is-changing-now-0"
+      ],
+      "unchangedChunks": [],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--amharic--sections-2",
+      "sourceFile": "lib/content/community-360/amharic.json",
+      "sourcePath": [
+        "sections",
+        2,
+        "body"
+      ],
+      "originalBodySha256": "5264487e09f647fe76030e39c3815db2a1d5bf90c458b99596a565887f3ce352",
+      "acceptedBodySha256": "5a2a968f9823fa491ca38e35a8598e4d226a18514dfd50b356f29b33d05f57c2",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-amharic-work-and-the-economy-0",
+        "profile-amharic-work-and-the-economy-1"
+      ],
+      "unchangedChunks": [],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--amharic--sections-4",
+      "sourceFile": "lib/content/community-360/amharic.json",
+      "sourcePath": [
+        "sections",
+        4,
+        "body"
+      ],
+      "originalBodySha256": "70b3aab4b4319b946b0cd66c46533ade0a993cf4ac71c42d94f5593d85058cd6",
+      "acceptedBodySha256": "c77e59570ff11b0a97bf52c37f90b6e6f412370ff70babaed746dd85b7bb1a22",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-amharic-religion-and-spiritual-life-0",
+        "profile-amharic-religion-and-spiritual-life-2",
+        "profile-amharic-religion-and-spiritual-life-3"
+      ],
+      "unchangedChunks": [
+        "profile-amharic-religion-and-spiritual-life-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--amharic--sections-5",
+      "sourceFile": "lib/content/community-360/amharic.json",
+      "sourcePath": [
+        "sections",
+        5,
+        "body"
+      ],
+      "originalBodySha256": "f847b9f899f5852048b4daf5ba71e5d8f120c15af9d47bab676554a85462cf63",
+      "acceptedBodySha256": "8aef0af734926d6cfd3de3151e39e80e5d3d5882901535f8a213e890e6102ce1",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-amharic-celebrations-and-observances-0",
+        "profile-amharic-celebrations-and-observances-2"
+      ],
+      "unchangedChunks": [
+        "profile-amharic-celebrations-and-observances-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
+    },
+    {
+      "manifest": "community-twenty-sections-batch.json",
+      "recordId": "lib--content--community-360--amharic--sections-6",
+      "sourceFile": "lib/content/community-360/amharic.json",
+      "sourcePath": [
+        "sections",
+        6,
+        "body"
+      ],
+      "originalBodySha256": "ff237f87bf07f76dda3f7f8dfb2814b87653721858061c7a7a3745321a83b0bd",
+      "acceptedBodySha256": "6df9f1b20a489d63b90d21abee3ffa7e564f022c985cbd71a9d78d9c43186e50",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-amharic-family-home-and-daily-life-0",
+        "profile-amharic-family-home-and-daily-life-1"
+      ],
+      "unchangedChunks": [],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited."
     }
   ],
   "registryEntries": [

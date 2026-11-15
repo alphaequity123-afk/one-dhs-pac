@@ -3293,6 +3293,662 @@
           "reason": "Accepted written curriculum paragraph correction; finished recordings and captions unchanged."
         }
       ]
+    },
+    {
+      "legacyId": "research-colombian-disability-0",
+      "href": "/minnesota-communities/colombian",
+      "sourceSha256": "e198aa3f86bbbb07ffa707d0c073e7bf1152a8727d71fa8be4a9fc80025759b0",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Which language do you prefer for meetings and written materials: Spanish, English or both? If you sign, which sign language do you use?",
+          "after": "Which language or languages do you prefer for meetings and written materials? If you use a sign language, which one?",
+          "sourceFile": "lib/content/community-research/colombian.json",
+          "sourcePath": [
+            "disability",
+            "questions",
+            6
+          ],
+          "sourceRecordId": "lib--content--community-research--colombian--disability",
+          "sourceManifest": "community-retained-source-review-batch.json",
+          "reason": "Keep an open, relevant practice question or concrete account without restrictive language choices, assumed process failure or unsupported general audience reaction."
+        },
+        {
+          "field": "text",
+          "before": "Colombia's national institute for Deaf people, INSOR, works in Colombian Sign Language (Lengua de Señas Colombiana), recognized in Colombian law since 1996, and keeps a national registry of its interpreters. It is a different language from ASL, so ask rather than assume. Use trained interpreters, not children or relatives, and do not assume that someone from Colombia reads or speaks Spanish. An adoptee raised in Minnesota may speak only English.",
+          "after": "Colombia's national institute for Deaf people, INSOR, works in Colombian Sign Language (Lengua de Señas Colombiana), recognized in Colombian law since 1996, and keeps a national registry of its interpreters. It is a different language from ASL, so ask rather than assume. Arrange qualified interpreting through the appropriate language-access or disability-access process; do not assume a child or relative can serve as an interpreter. Do not assume that someone from Colombia reads or speaks Spanish. An adoptee raised in Minnesota may speak only English.",
+          "sourceFile": "lib/content/community-research/colombian.json",
+          "sourcePath": [
+            "disability",
+            "context",
+            3,
+            "body",
+            1
+          ],
+          "sourceRecordId": "lib--content--community-research--colombian--disability",
+          "sourceManifest": "community-retained-source-review-batch.json",
+          "reason": "Preserve qualified assistance while avoiding an absolute family prohibition that ignores applicable guidance. No new legal exception list."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-african-american-all-walks-of-life-0",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "1d0f53707189c1570f2c756dc8c111b18db1734da72dc953c17d0f24384e5429",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Nothing here describes any one person. Every number below is from a survey, with a range around it.\n\nThe overall picture. Compass's African American profile for 2020 to 2024 shows a median household income of $48,200, give or take $2,398. In the same profile, 36.2 percent of households earn under $35,000 and 22.2 percent earn $100,000 or more. Both ends are large, and more than one household in five is at the higher end. Owner-occupied homes are 30.1 percent. Of adults 25 and older, 89.5 percent finished high school and 21.9 percent hold a bachelor's degree or more. Among working-age adults, 67.3 percent are employed. Below poverty: 21.4 percent (Minnesota Compass).",
+          "after": "The population estimates below describe groups, not any one person. Survey estimates have uncertainty; the sources also include historical accounts and other reported figures.\n\nThe overall picture. Compass's African American profile for 2020 to 2024 shows a median household income of $48,200, give or take $2,398. In the same profile, 36.2 percent of households earn under $35,000 and 22.2 percent earn $100,000 or more. Both ends are large, and more than one household in five is at the higher end. Owner-occupied homes are 30.1 percent. Of adults 25 and older, 89.5 percent finished high school and 21.9 percent hold a bachelor's degree or more. Among working-age adults, 67.3 percent are employed. Below poverty: 21.4 percent (Minnesota Compass).",
+          "sourceFile": "lib/content/community-360/african-american.json",
+          "sourcePath": [
+            "sections",
+            1,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--african-american--sections-1",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-african-american-all-walks-of-life-1",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "87b087a6674693b2990d92f52de5d9acccdbef2c75934324c4ff7fce0d1621a3",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Wealth. No Minnesota count of Black millionaires or study of wealthy Black families was found. What exists points to a deep gap in household wealth, measured for all Black Minnesotans together. The 2024 Status of Women and Girls in Minnesota report, as filed with the Minnesota House, says the median net worth of Black households in Minnesota is $0, against $211,000 for white households and $18,000 for Latino households, and calls Minnesota's racial wealth gap the third largest in the country; the passage does not state the year of its data (Status of Women & Girls in Minnesota 2024, via Minnesota House). The Minnesota Budget Project, drawing on Prosperity Now's 2020 scorecard and 2016 data, said wealth figures were then available only for white Minnesotans, and that almost three-quarters of Black households lacked enough savings to cover three months of basic needs (Minnesota Budget Project). These are statewide medians. They do not describe any one family, and they sit beside the fifth of households earning $100,000 or more.",
+          "after": "Wealth. The sources cited here do not provide a Minnesota count of Black millionaires or a study of wealthy Black families. What exists points to a deep gap in household wealth, measured for all Black Minnesotans together. The 2024 Status of Women and Girls in Minnesota report, as filed with the Minnesota House, says the median net worth of Black households in Minnesota is $0, against $211,000 for white households and $18,000 for Latino households, and calls Minnesota's racial wealth gap the third largest in the country; the passage does not state the year of its data (Status of Women & Girls in Minnesota 2024, via Minnesota House). The Minnesota Budget Project, drawing on Prosperity Now's 2020 scorecard and 2016 data, said wealth figures were then available only for white Minnesotans, and that almost three-quarters of Black households lacked enough savings to cover three months of basic needs (Minnesota Budget Project). These sources report different measures of wealth, savings and income, using different years and populations. They should not be treated as interchangeable estimates or as descriptions of any one family. The income profile also shows that more than one-fifth of households earn $100,000 or more.",
+          "sourceFile": "lib/content/community-360/african-american.json",
+          "sourcePath": [
+            "sections",
+            1,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--african-american--sections-1",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-african-american-health-and-wellbeing-broadly-1",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "05a6fa452577ec663fe565fb26e56f525a56a69b5c84776d53fb8771b42c6ba8",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Community-rooted care. NorthPoint Health and Wellness has served North Minneapolis since 1968, at 2220 Plymouth Avenue North, with medical, dental, behavioral and eye care and human services (NorthPoint). Roots Community Birth Center, founded by Rebecca Polston, was described in 2016 as the only African American-owned birth center in the state (Minnesota Daily, Oct. 31, 2016) and still practices at 1901 44th Avenue North (Roots). The Cultural Wellness Center, founded in 1996 with Elder Atum Azzahir as founder and director, offers doula training, rites of passage and a Community Health Hub Kitchen (Cultural Wellness Center; Spokesman-Recorder). Sabathani's programs cover maternal health, a Healing Circle for Black Mothers, smoking cessation and more (Sabathani).\n\nCoverage. In the Compass profile, 5.6 percent lack health insurance (Minnesota Compass).",
+          "after": "Community-rooted care. NorthPoint Health and Wellness has served North Minneapolis since 1968, at 2220 Plymouth Avenue North, with medical, dental, behavioral and eye care and human services (NorthPoint). Roots Community Birth Center, founded by Rebecca Polston, was described in 2016 as the only African American-owned birth center in the state (Minnesota Daily, Oct. 31, 2016) and still practices at 1901 44th Avenue North (Roots). The Cultural Wellness Center, founded in 1996 with Elder Atum Azzahir as founder and director, offers doula training, rites of passage and a Community Health Hub Kitchen (Cultural Wellness Center; Spokesman-Recorder). Sabathani's programs cover maternal health, a Healing Circle for Black Mothers, smoking cessation and more (Sabathani).\n\nCoverage. Within the population represented in this Compass African American profile, 5.6 percent lack health insurance (Minnesota Compass).",
+          "sourceFile": "lib/content/community-360/african-american.json",
+          "sourcePath": [
+            "sections",
+            10,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--african-american--sections-10",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-african-american-businesses-and-commercial-life-0",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "c757987a0dc482097d4595da84cb24d4f2969b026d1a54b8c124bd990e0823fb",
+      "changes": [
+        {
+          "field": "text",
+          "before": "A separate list gives each business with its current status. It names Black-owned businesses without always being able to separate U.S.-born from African-born or Caribbean owners, and the sources do not always say. What stands out:\n\nBusiness districts. West Broadway and Plymouth Avenue in North Minneapolis; 38th Street and Fourth Avenue on the Southside; Selby Avenue and University Avenue in St. Paul's Rondo and Frogtown. The West Broadway Business and Area Coalition, led by Kristall Porter, talks publicly about displacement, insurance costs and commercial financing (BuyBlack.org, May 27, 2026). The Capri Theater dates to 1927 (same source).",
+          "after": "A separate list describes each business and its reported status; check the linked business before relying on that information. It names Black-owned businesses without always being able to separate U.S.-born from African-born or Caribbean owners, and the sources do not always say. What stands out:\n\nBusiness districts. West Broadway and Plymouth Avenue in North Minneapolis; 38th Street and Fourth Avenue on the Southside; Selby Avenue and University Avenue in St. Paul's Rondo and Frogtown. The West Broadway Business and Area Coalition, led by Kristall Porter, talks publicly about displacement, insurance costs and commercial financing (BuyBlack.org, May 27, 2026). The Capri Theater dates to 1927 (same source).",
+          "sourceFile": "lib/content/community-360/african-american.json",
+          "sourcePath": [
+            "sections",
+            3,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--african-american--sections-3",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-african-american-businesses-and-commercial-life-1",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "09186a583223ae07be46d6ef244e706ad22581a2b087f81afacfb5998658a799",
+      "changes": [
+        {
+          "field": "text",
+          "before": "A list made by the community's own paper. The Spokesman-Recorder and Sister Spokesman named 50 finalists for 2026, by nomination count, in food, hair and nails, wellness, retail and professional services, confirming each as Black-owned with a website and physical location. Winners are to be announced Nov. 7, 2026 (Spokesman-Recorder, July 17, 2026). Many finalists' own pages show them operating in 2026. Camden Social, Alfonso and Kathryn Mayfield's restaurant at 4601 Lyndale Avenue North, takes reservations (Camden Social; KSTP). Black Garnet Books on University Avenue hosted a University of Minnesota Black History Month event on Feb. 3, 2026 (University of Minnesota). Strive, a downtown Minneapolis bookstore and publisher founded by Mary Taris in 2018, posts weekday hours (Strive), and Lutunji's Palate, a bakery-cafe and social enterprise in Elliot Park, books holiday parties (Lutunji's Palate). Kente Circle offers family and couples therapy on East 38th Street (Kente Circle), and The Curl District is a natural hair salon in St. Paul (The Curl District).\n\nBanking. First Independence Bank, Black-owned and founded in Detroit in 1970, became the first Black-owned full-service bank in the Twin Cities in 2022. It opened at 627 University Avenue West on June 24, 2026, and keeps a branch at 2217 East Lake Street (Spokesman-Recorder, June 29, 2026).",
+          "after": "A list made by the community's own paper. The Spokesman-Recorder and Sister Spokesman named 50 finalists for 2026, by nomination count, in food, hair and nails, wellness, retail and professional services, confirming each as Black-owned with a website and physical location. The July announcement listed Nov. 7, 2026, as the date for naming winners (Spokesman-Recorder, July 17, 2026). Many finalists' own pages show them operating in 2026. Camden Social, Alfonso and Kathryn Mayfield's restaurant at 4601 Lyndale Avenue North, takes reservations (Camden Social; KSTP). Black Garnet Books on University Avenue hosted a University of Minnesota Black History Month event on Feb. 3, 2026 (University of Minnesota). Strive, a downtown Minneapolis bookstore and publisher founded by Mary Taris in 2018, posts weekday hours (Strive), and Lutunji's Palate, a bakery-cafe and social enterprise in Elliot Park, books holiday parties (Lutunji's Palate). Kente Circle offers family and couples therapy on East 38th Street (Kente Circle), and The Curl District is a natural hair salon in St. Paul (The Curl District).\n\nBanking. First Independence Bank, Black-owned and founded in Detroit in 1970, became the first Black-owned full-service bank in the Twin Cities in 2022. It opened at 627 University Avenue West on June 24, 2026, and keeps a branch at 2217 East Lake Street (Spokesman-Recorder, June 29, 2026).",
+          "sourceFile": "lib/content/community-360/african-american.json",
+          "sourcePath": [
+            "sections",
+            3,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--african-american--sections-3",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-african-american-arts-media-sports-and-culture-0",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "6c51a82c2e4b7183d16a30baadc34412e2667d3fe578493b5587bc0c781542bd",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Press and radio. The Spokesman and the Recorder first appeared Aug. 10, 1934 (Spokesman-Recorder, Aug. 4, 2026). Newman's granddaughter Tracey Williams-Dillard is CEO and publisher, and the family says it has never missed a publication day. The paper's own account and a magazine profile date the merger of the two titles and her leadership to 2000 (Mpls.St.Paul Magazine, Feb. 19, 2024). In 2026 she said corporate leaders and wealthy people are not investing in the Black press (Spokesman-Recorder). The city's Heritage Preservation Commission voted 8-0 on Oct. 6, 2026, to recommend the building at 3744 Fourth Avenue South for the National Register, with the state review board considering it Nov. 10 (Spokesman-Recorder, Oct. 16, 2026). Gordon Parks got his start as a staff photographer there, the paper says (Spokesman-Recorder). Insight News publishes from 1815 Bryant Avenue North (Insight News). KMOJ began as a five-watt North Minneapolis station in 1976 and in 2019 reported more than 50 weekly hours of public affairs (Ampers, Aug. 22, 2019). Its own site could not be reached.",
+          "after": "Press and radio. The Spokesman and the Recorder first appeared Aug. 10, 1934 (Spokesman-Recorder, Aug. 4, 2026). Newman's granddaughter Tracey Williams-Dillard is CEO and publisher, and the family says it has never missed a publication day. The paper's own account and a magazine profile date the merger of the two titles and her leadership to 2000 (Mpls.St.Paul Magazine, Feb. 19, 2024). In 2026 she said corporate leaders and wealthy people are not investing in the Black press (Spokesman-Recorder). The city's Heritage Preservation Commission voted 8-0 on Oct. 6, 2026, to recommend the building at 3744 Fourth Avenue South for the National Register, with a state review board consideration scheduled for Nov. 10, according to that October report (Spokesman-Recorder, Oct. 16, 2026). Gordon Parks got his start as a staff photographer there, the paper says (Spokesman-Recorder). Insight News publishes from 1815 Bryant Avenue North (Insight News). KMOJ began as a five-watt North Minneapolis station in 1976 and in 2019 reported more than 50 weekly hours of public affairs (Ampers, Aug. 22, 2019). Its own site could not be reached.",
+          "sourceFile": "lib/content/community-360/african-american.json",
+          "sourcePath": [
+            "sections",
+            7,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--african-american--sections-7",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-all-walks-of-life-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "7df35bad3defd1a846f56aea147d09f6f90c6f8db03a2f51616c0fe59e1cd41a",
+      "changes": [
+        {
+          "field": "text",
+          "before": "All figures in this section come from the Compass 2020 to 2024 profile, in 2024 dollars, unless another source is named (Minnesota Compass).",
+          "after": "Figures in this section come from the Compass 2020 to 2024 profile unless another source is named. Its financial amounts are expressed in 2024 dollars (Minnesota Compass).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            1,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-1",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-all-walks-of-life-2",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "2c49c5cc4fd80a636d53d75700f6aa545d2b7546b305259dc663601e9143d44c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Gaps inside the mainstream. The same averages hide large differences by race. The Federal Reserve Bank of Minneapolis found Black homeownership in the Twin Cities fell to 29 percent in 2024, the widest Black-white gap of any comparable metro, at 46.9 points (CBS Minnesota, May 10, 2026). A Minnesota Housing official traced the gap in part to racial covenants and decades of unequal wealth building (KTTC, June 17, 2026). Health coverage shows a similar pattern (section 11).",
+          "after": "Gaps inside the mainstream. The same averages hide large differences by race. The Federal Reserve Bank of Minneapolis found Black homeownership in the Twin Cities fell to 29 percent in 2024, the widest Black-white gap of any comparable metro, at 46.9 percentage points (CBS Minnesota, May 10, 2026). A Minnesota Housing official traced the gap in part to racial covenants and decades of unequal wealth building (KTTC, June 17, 2026). Health coverage shows a similar pattern (section 11).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            1,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-1",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-health-and-wellbeing-broadly-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "90c9f634ffd40587ebd21853ea093eb79f0a4c9cd45a8fde713daa8ffc978c14",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Insurance through work, government, or not at all. Coverage in Minnesota runs mainly through employers and public programs. The Minnesota Health Access Survey found 51.4 percent of Minnesotans covered through an employer in 2025, up from 49.3 percent in 2023. Public coverage (Medical Assistance, MinnesotaCare, Medicare, Tricare) fell from 44.1 to 39.6 percent, and individually bought coverage held at 3.2 percent. The uninsured rate rose from a record low of 3.8 percent in 2023 to 5.8 percent in 2025, about 116,000 more people. It reached 12.5 percent among adults 26 to 34 (MDH and SHADAC, March 2026).\n\nWho goes without. Uninsured rates in 2025 were 3.8 percent for White Minnesotans, 10.1 percent for Black Minnesotans, 20.7 percent for Hispanic Minnesotans and 13 percent for people with incomes below twice the poverty line. Rural areas rose from 4.3 to 6.7 percent and metro areas from 3.4 to 5.7 percent (Minnesota Department of Health, March 10, 2026).\n\nHealth care as an industry. Health care is the state's largest employer group (section 3), and Mayo Clinic in Rochester is the largest single employer.\n\nOverdoses. Overdose deaths fell 26 percent from 2023 to 2024, with the steepest drop, 31 percent, in Greater Minnesota counties, and opioid-involved deaths fell 32 percent, the Minnesota Department of Health reported (Minnesota Medical Association, Oct. 30, 2025).",
+          "after": "Insurance through work, government, or not at all. Coverage in Minnesota runs mainly through employers and public programs. The Minnesota Health Access Survey found 51.4 percent of Minnesotans covered through an employer in 2025, up from 49.3 percent in 2023. Public coverage (Medical Assistance, MinnesotaCare, Medicare, Tricare) fell from 44.1 to 39.6 percent, and individually bought coverage held at 3.2 percent. The uninsured rate rose from a record low of 3.8 percent in 2023 to 5.8 percent in 2025, about 116,000 more people. It reached 12.5 percent among adults 26 to 34 (MDH and SHADAC, March 2026).\n\nWho goes without. Uninsured rates in 2025 were 3.8 percent for White Minnesotans, 10.1 percent for Black Minnesotans, 20.7 percent for Hispanic Minnesotans and 13 percent for people with incomes below twice the poverty line. Rural areas rose from 4.3 to 6.7 percent and metro areas from 3.4 to 5.7 percent (Minnesota Department of Health, March 10, 2026).\n\nHealth care as an industry. Health care and social assistance together form the state's largest employment sector (section 3), and Mayo Clinic in Rochester is the largest single employer.\n\nOverdoses. Overdose deaths fell 26 percent from 2023 to 2024, with the steepest drop, 31 percent, in Greater Minnesota counties, and opioid-involved deaths fell 32 percent, the Minnesota Department of Health reported (Minnesota Medical Association, Oct. 30, 2025).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            10,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-10",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-disability-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "46d9825bcf15b1c1e9a7c1f7af96a130dde7ff6ad79ba9b19566558855a82bf7",
+      "changes": [
+        {
+          "field": "text",
+          "before": "How many. Compass counts 11.7 percent of Minnesotans with a disability, and 8.3 percent of those under 65 (Minnesota Compass).\n\nWork. The Minnesota Council on Disability reports a 2023 employment rate of 22.5 percent for people with disabilities against 65.8 percent for people without, and an unemployment rate of 7.2 percent against 3.5 percent (Minnesota Council on Disability).\n\nSubminimum wages: a live disagreement. Section 14(c) of the federal Fair Labor Standards Act, passed in 1938, allows people with disabilities to be paid less than the minimum wage, The Arc Minnesota notes. The Metropolitan Center for Independent Living estimates about 3,500 Minnesotans earn around $4 an hour, often for about 10 hours a week, in segregated settings (MCIL). The Arc Minnesota backed a 2025 bill, SF 2149, to end the practice by 2028 and called it \"archaic and discriminatory\" (The Arc Minnesota testimony, March 10, 2025). Letters to a 2024 Senate committee came from parents and providers on the side of ending it. One provider wrote that opponents say the change would ruin people's lives, and a parent who supported the bill wrote that for people in day programs, work should be a choice, not a requirement (Senate committee letters, March 2024). As checked for this page, the state minimum wage statute contains no phase-out date (Minn. Stat. 177.24).",
+          "after": "How many. Compass counts 11.7 percent of Minnesotans with a disability, and 8.3 percent of those under 65 (Minnesota Compass).\n\nWork. The Minnesota Council on Disability cites national 2023 figures: an employment-population ratio of 22.5 percent for people with disabilities and 65.8 percent for people without, and  unemployment rates of 7.2 percent and 3.5 percent, respectively (Minnesota Council on Disability; U.S. Bureau of Labor Statistics, 2023 national data). These national estimates cover the civilian noninstitutional population age 16 and older. They are not Minnesota employment estimates.\n\nSubminimum wages: a live disagreement. Section 14(c) of the federal Fair Labor Standards Act permits an employer with a federal certificate to pay a subminimum wage under specified conditions when a worker’s disability affects earning or productive capacity for the work performed. Disability status alone does not establish that those conditions apply (U.S. Department of Labor). The Metropolitan Center for Independent Living estimates about 3,500 Minnesotans earn around $4 an hour, often for about 10 hours a week, in segregated settings (MCIL). The Arc Minnesota backed a 2025 bill, SF 2149, to end the practice by 2028 and called it \"archaic and discriminatory\" (The Arc Minnesota testimony, March 10, 2025). Letters to a 2024 Senate committee came from parents and providers on the side of ending it. One provider wrote that opponents say the change would ruin people's lives, and a parent who supported the bill wrote that for people in day programs, work should be a choice, not a requirement (Senate committee letters, March 2024). As checked for this page, the state minimum wage statute contains no phase-out date (Minn. Stat. 177.24).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            11,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-11",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ],
+      "sourceAdditions": [
+        {
+          "label": "U.S. Bureau of Labor Statistics, 2023 national data",
+          "href": "https://www.bls.gov/news.release/archives/disabl_02222024.htm",
+          "note": "Primary-source support for the scoped population or legal eligibility clarification.",
+          "review": {
+            "status": "accepted",
+            "evidence": "Root accepted the full repaired paragraph after checking primary sources; community-twenty-sections-batch.json verifiedSources records the exact evidence."
+          }
+        },
+        {
+          "label": "U.S. Department of Labor",
+          "href": "https://www.dol.gov/agencies/whd/workers-with-disabilities",
+          "note": "Primary-source support for the scoped population or legal eligibility clarification.",
+          "review": {
+            "status": "accepted",
+            "evidence": "Root accepted the full repaired paragraph after checking primary sources; community-twenty-sections-batch.json verifiedSources records the exact evidence."
+          }
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-disability-2",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "d0def73d667fd24c70872cf99430dd065984315a487a104c81dbf13b52abd003",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Questions this page leaves open. Do survey counts match how people see themselves? Who in Minnesota decides that a person counts as disabled: a doctor, a county assessor, the census question, or the person? What does the label open, such as waivers or workplace accommodation, and what does it close, such as a full wage under 14(c)? How much disability among veterans, older adults and workers in physical jobs comes from service, aging or injury? No Minnesota source opened for this page answered these by group, and they should stay questions.",
+          "after": "Questions this page leaves open. Do survey counts match how people see themselves? Who in Minnesota decides that a person counts as disabled: a doctor, a county assessor, the census question, or the person? How do the different eligibility rules for waivers, workplace accommodation and employment protections affect access? A disability label alone does not answer those questions or determine a person’s wage rights. How much disability among veterans, older adults and workers in physical jobs comes from service, aging or injury? No Minnesota source opened for this page answered these by group, and they should stay questions.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            11,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-11",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-work-and-the-economy-2",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "6e2db0230d1f7870858831b707edcb7c98f1c271eb2a7d11be66511e4677d1b6",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The rules of work, as Minnesota writes them. Workplace norms that feel \"normal\" are often set in law:\n- The state minimum wage is $11.41 an hour in 2026 and rises to $11.87 on Jan. 1, 2027 (Minnesota Department of Labor and Industry).\n- Workers earn at least one hour of sick and safe time for every 30 hours worked, up to 48 hours a year (Minn. Stat. 181.9446).\n- Noncompete clauses in employment agreements are void (Minn. Stat. 181.988).\n- Employees may leave work long enough to vote, on Election Day or during in-person early voting, without penalty or loss of pay (Minn. Stat. 204C.04).\n- Minnesota Paid Leave began Jan. 1, 2026. In its first six months it drew about 100,000 applications and approved roughly 75,000, paying about $600 million. The average weekly benefit was about $1,083, and medical and bonding leave were most common, a DEED deputy commissioner said (KTTC, July 7, 2026). Not everyone agrees with it. The Republican candidate for governor, the Speaker of the Minnesota House, has called the mandate \"a tax on every business\" and wants to roll it back (MultiState).",
+          "after": "The rules of work, as Minnesota writes them. Some workplace expectations are legal requirements. Their scope and exceptions matter:\n- The state minimum wage is $11.41 an hour in 2026 and rises to $11.87 on Jan. 1, 2027 (Minnesota Department of Labor and Industry).\n- Employees covered by Minnesota’s earned sick and safe time law generally accrue at least one hour  for every 30 hours worked, up to 48 hours a year under the accrual method unless the employer permits a higher amount. Coverage generally includes employees anticipated to work at least 80 hours in a year for the employer in Minnesota; the law also permits specified front-loading arrangements (Minnesota DLI) (Minn. Stat. 181.9446).\n- Minnesota generally bars employment noncompete agreements entered into on or after July 1, 2023, with specified exceptions for a business sale or dissolution. The statute distinguishes noncompetes from nondisclosure and nonsolicitation agreements (Minn. Stat. 181.988).\n- Employees may leave work long enough to vote, on Election Day or during in-person early voting, without penalty or loss of pay (Minn. Stat. 204C.04).\n- Minnesota Paid Leave began Jan. 1, 2026. In its first six months it drew about 100,000 applications and approved roughly 75,000, paying about $600 million. The average weekly benefit was about $1,083, and medical and bonding leave were most common, a DEED deputy commissioner said (KTTC, July 7, 2026). Not everyone agrees with it. The Republican candidate for governor, the Speaker of the Minnesota House, has called the mandate \"a tax on every business\" and wants to roll it back (MultiState).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            2,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-2",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ],
+      "sourceAdditions": [
+        {
+          "label": "Minnesota DLI",
+          "href": "https://dli.mn.gov/sick-leave",
+          "note": "Primary-source support for the scoped population or legal eligibility clarification.",
+          "review": {
+            "status": "accepted",
+            "evidence": "Root accepted the full repaired paragraph after checking primary sources; community-twenty-sections-batch.json verifiedSources records the exact evidence."
+          }
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-religion-and-spiritual-life-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "6225fe7c6b43d4219e24584b3a1b881a1cff42f344d31c99babaf19826f909dc",
+      "changes": [
+        {
+          "field": "text",
+          "before": "What the numbers show. Pew Research Center's 2023-24 Religious Landscape Study describes Minnesota adults this way: 22 percent mainline Protestant, 20 percent evangelical Protestant, 18 percent Catholic, 1 percent in historically Black Protestant churches, 3 percent Muslim, and smaller shares of other faiths. Lutherans of all kinds make up about 23 percent: 16 percent in mainline Lutheran bodies, including 12 percent in the Evangelical Lutheran Church in America (ELCA), and 7 percent in evangelical Lutheran bodies, including 5 percent in the Lutheran Church-Missouri Synod. The religiously unaffiliated make up 29 percent: 5 percent atheist, 9 percent agnostic and 15 percent \"nothing in particular.\" Pew gives a margin of error of 5.7 points for Minnesota (Pew Research Center). In short, Minnesota's mainstream is still mostly Christian, unusually Lutheran, and home to a large group of people with no religion.\n\nOlder churches are shrinking. A 2018 report covered by Patch found the ELCA had nearly 200,000 fewer Minnesota members than in 2000 and had lost about 150 churches, with more than 1,000 of its remaining churches under 50 members. Catholic numbers held steady, but about 80 Catholic churches had closed since 2000. The decline reached rural, suburban and urban churches alike (Patch, July 9, 2018). Newer figures for the state could not be opened.",
+          "after": "What the numbers show. Pew Research Center's 2023-24 Religious Landscape Study describes Minnesota adults this way: 22 percent mainline Protestant, 20 percent evangelical Protestant, 18 percent Catholic, 1 percent in historically Black Protestant churches, 3 percent Muslim, and smaller shares of other faiths. Lutherans of all kinds make up about 23 percent: 16 percent in mainline Lutheran bodies, including 12 percent in the Evangelical Lutheran Church in America (ELCA), and 7 percent in evangelical Lutheran bodies, including 5 percent in the Lutheran Church-Missouri Synod. The religiously unaffiliated make up 29 percent: 5 percent atheist, 9 percent agnostic and 15 percent \"nothing in particular.\" Pew gives a margin of error of 5.7 points for Minnesota (Pew Research Center). The survey describes a Christian majority, substantial Lutheran affiliation, and  a large religiously unaffiliated population. Those categories do not establish an individual’s beliefs or practices.\n\nOlder churches are shrinking. A 2018 report covered by Patch found the ELCA had nearly 200,000 fewer Minnesota members than in 2000 and had lost about 150 churches, with more than 1,000 of its remaining churches under 50 members. Catholic numbers held steady, but about 80 Catholic churches had closed since 2000. The decline reached rural, suburban and urban churches alike (Patch, July 9, 2018). Newer figures for the state could not be opened.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            4,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-4",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-religion-and-spiritual-life-2",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "9adce82015ac17aa153087160a92f947dd2659e8430dd0e44d051a4a9c1c3a98",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Content note: This passage describes the 2025 shooting at Annunciation Catholic Church, in which two children were killed. Readers may skip to the next paragraph.\n\nFaith and tragedy. On Aug. 27, 2025, a gunman fired into Annunciation Catholic Church in Minneapolis during a school Mass, killing two children and injuring 28 other people, MPR News reported. Afterward, parents organized, the church's new pastor helped children with questions about life, death and God, and gun bills were introduced at the Capitol (MPR News, Annunciation coverage).\n\nPeople of no faith. The 29 percent who are unaffiliated still take part in the civic calendar, holidays and rites of passage described here. Pew's Minnesota page does not break down how they mark weddings or funerals, and no Minnesota source on that question was found.",
+          "after": "Content note: This passage describes the 2025 shooting at Annunciation Catholic Church, in which two children were killed. Readers may skip to the next paragraph.\n\nFaith and tragedy. On Aug. 27, 2025, a gunman fired into Annunciation Catholic Church in Minneapolis during a school Mass, killing two children and injuring 28 other people, MPR News reported. Afterward, parents organized, the church's new pastor helped children with questions about life, death and God, and gun bills were introduced at the Capitol (MPR News, Annunciation coverage).\n\nReligiously unaffiliated people. The 29 percent classified as unaffiliated include people with different beliefs and practices. Pew’s Minnesota page does not explain how they observe civic holidays, weddings or funerals. The sources cited here do not establish those practices; ask the individual rather than inferring them from affiliation.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            4,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-4",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-celebrations-and-observances-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "4ec24d60903d019463d73f3e65676dfdcf9ae865a5962e42e1d8770fe23b25a0",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Minnesota law names the legal holidays on which public business stops: New Year's Day (Jan. 1); Martin Luther King's Birthday (third Monday in January); Washington's and Lincoln's Birthday (third Monday in February); Memorial Day (last Monday in May); Juneteenth (June 19); Independence Day (July 4); Labor Day (first Monday in September); Indigenous Peoples Day (second Monday in October); Veterans Day (Nov. 11); Thanksgiving (fourth Thursday in November); and Christmas (Dec. 25). When a fixed-date holiday falls on a Sunday, Monday is the holiday; on a Saturday, Friday is. The state's executive branch also closes the Friday after Thanksgiving but does not close on Indigenous Peoples Day. Other branches, counties and cities choose for themselves (Minn. Stat. 645.44, subd. 5). The calendar file lists dates for 2026 to 2028.",
+          "after": "Minnesota law generally prohibits public business on the following legal holidays, with exceptions for necessity and legislative business: New Year's Day (Jan. 1); Martin Luther King's Birthday (third Monday in January); Washington's and Lincoln's Birthday (third Monday in February); Memorial Day (last Monday in May); Juneteenth (June 19); Independence Day (July 4); Labor Day (first Monday in September); Indigenous Peoples Day (second Monday in October); Veterans Day (Nov. 11); Thanksgiving (fourth Thursday in November); and Christmas (Dec. 25). For New Year’s Day, Juneteenth, Independence Day, Veterans Day and Christmas, the statute observes a Sunday holiday  on the following Monday and a Saturday holiday on the preceding Friday. The state's executive branch also closes the Friday after Thanksgiving but does not close on Indigenous Peoples Day. Other branches and political subdivisions may decide whether Indigenous Peoples Day and the Friday after Thanksgiving are holidays (Minn. Stat. 645.44, subd. 5). The examples below describe reported events and observances; an individual’s participation should not be inferred from a public calendar.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-5",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-celebrations-and-observances-1",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "be95819072741928f1ab5ba70a775a330f0effbeb19b7066f965358c66bb7a35",
+      "changes": [
+        {
+          "field": "text",
+          "before": "- New Year's Day. A legal holiday by statute. No Minnesota-specific public tradition was documented for this page.\n- Martin Luther King Jr. Day. General Mills and UNCF held the 36th annual Dr. Martin Luther King Jr. Holiday Breakfast at the Minneapolis Convention Center on Jan. 19, 2026, with Soledad O'Brien and Freeman Hrabowski as keynote speakers (General Mills, Dec. 16, 2025). Colleges such as St. Olaf hold a month of events (St. Olaf College). The African American page covers the day's deeper meaning.\n- Washington's and Lincoln's Birthday. Often called Presidents' Day. Minnesota law keeps the older name (Minn. Stat. 645.44).\n- St. Patrick's Day. St. Paul held its 60th annual parade on March 17, 2026, from Mears Park along Fifth Street to Rice Park, led by the year's Miss Shamrock. MPR described the crowd as \"green-clad Irish and Irish wannabes\" (MPR News, March 17, 2026).\n- Easter. A major Christian feast. It is not a state legal holiday. No Minnesota-wide public observance was documented for this page beyond congregations' own services.\n- Memorial Day. Fort Snelling National Cemetery hosts a wreath-laying with music, speeches, a rifle volley and Taps, and the governor usually speaks. In 2025 it began at 9:45 a.m. (KTTC, May 26, 2025).\n- Juneteenth. The governor signed the bill making Juneteenth a state holiday on Feb. 3, 2023 (MPR News, Feb. 3, 2023). The African American page covers community celebrations.\n- Independence Day. In 2026 the holiday marked the nation's 250th anniversary. Because July 4 fell on a Saturday, many people had Friday off. Events ranged from the Minneapolis Park Board's Red, White and Boom! on the riverfront to small-town parades in Delano, Ely and Stillwater (MPR News, June 26, 2026; FOX 9, June 30, 2026). Historic Fort Snelling and the Oliver Kelley Farm held historical celebrations (Minnesota Historical Society).\n- Labor Day. For many Minnesotans the holiday is the last day of the State Fair, which runs for the 12 days ending on Labor Day (Minnesota State Fair). The first fair was held in 1859, and the fair moved to its permanent grounds between St. Paul and Minneapolis in 1885 (MNopedia). Public schools generally may not start until after Labor Day (Minn. Stat. 120A.40).\n- Indigenous Peoples Day. Minnesota law has named the second Monday in October Indigenous Peoples Day, replacing Columbus Day in public-employer contracts (Minn. Stat. 645.44). This page does not go further. That history belongs with the Tribal Nations and the offices that serve them.\n- Halloween. Anoka calls itself the \"Halloween Capital of the World.\" Its organizers say civic leaders started a citywide celebration in 1920 to keep young people from pranks (Anoka Halloween, history). The 2026 Grande Day Parade ran on Main Street on Saturday, Oct. 24, from 1 to 3:30 p.m. (Anoka Halloween).\n- Election Day. Minnesota's general election is Nov. 3, 2026. By Oct. 16, election officials had accepted 202,252 absentee ballots, 17 percent more than at the same point in 2022 (KAXE, Oct. 19, 2026). Workers have a legal right to time off to vote (section 3).\n- Veterans Day. The state's official program has been held in Inver Grove Heights, with a breakfast for veterans and families and music by the 34th Infantry Division Red Bull Band (CBS Minnesota).\n- Thanksgiving. Each year the governor welcomes an official Thanksgiving turkey to the Capitol with the Minnesota Turkey Growers Association, honoring the state's more than 600 turkey farms (WDIO).\n- Christmas. A Christian feast and a legal holiday. In Duluth, Bentleyville \"Tour of Lights\" calls itself America's largest free walk-through lighting display and runs Nov. 21 to Dec. 26, 2026, its 23rd season (Bentleyville).",
+          "after": "- New Year's Day. A legal holiday by statute. No Minnesota-specific public tradition was documented for this page.\n- Martin Luther King Jr. Day. General Mills and UNCF held the 36th annual Dr. Martin Luther King Jr. Holiday Breakfast at the Minneapolis Convention Center on Jan. 19, 2026, with Soledad O'Brien and Freeman Hrabowski as keynote speakers (General Mills, Dec. 16, 2025). Colleges such as St. Olaf hold a month of events (St. Olaf College). The African American page covers the day's deeper meaning.\n- Washington's and Lincoln's Birthday. Often called Presidents' Day. Minnesota law keeps the older name (Minn. Stat. 645.44).\n- St. Patrick's Day. St. Paul held its 60th annual parade on March 17, 2026, from Mears Park along Fifth Street to Rice Park, led by the year's Miss Shamrock. MPR described the crowd as \"green-clad Irish and Irish wannabes\" (MPR News, March 17, 2026).\n- Easter. A major Christian feast. It is not a state legal holiday. No Minnesota-wide public observance was documented for this page beyond congregations' own services.\n- Memorial Day. Fort Snelling National Cemetery hosts a wreath-laying with music, speeches, a rifle volley and Taps, and the governor usually speaks. In 2025 it began at 9:45 a.m. (KTTC, May 26, 2025).\n- Juneteenth. The governor signed the bill making Juneteenth a state holiday on Feb. 3, 2023 (MPR News, Feb. 3, 2023). The African American page covers community celebrations.\n- Independence Day. In 2026 the holiday marked the nation's 250th anniversary. Because July 4 fell on a Saturday, many people had Friday off. Events ranged from the Minneapolis Park Board's Red, White and Boom! on the riverfront to small-town parades in Delano, Ely and Stillwater (MPR News, June 26, 2026; FOX 9, June 30, 2026). Historic Fort Snelling and the Oliver Kelley Farm held historical celebrations (Minnesota Historical Society).\n- Labor Day. For many Minnesotans the holiday is the last day of the State Fair, which runs for the 12 days ending on Labor Day (Minnesota State Fair). The first fair was held in 1859, and the fair moved to its permanent grounds between St. Paul and Minneapolis in 1885 (MNopedia). Public schools generally may not start until after Labor Day (Minn. Stat. 120A.40).\n- Indigenous Peoples Day. Minnesota law has named the second Monday in October Indigenous Peoples Day, replacing Columbus Day in public-employer contracts (Minn. Stat. 645.44). This page does not go further. That history belongs with the Tribal Nations and the offices that serve them.\n- Halloween. Anoka calls itself the \"Halloween Capital of the World.\" Its organizers say civic leaders started a citywide celebration in 1920 to keep young people from pranks (Anoka Halloween, history). The 2026 Grande Day Parade ran on Main Street on Saturday, Oct. 24, from 1 to 3:30 p.m. (Anoka Halloween).\n- Election Day. Minnesota’s 2026 general election date was Nov. 3. By Oct. 16, election officials had accepted 202,252 absentee ballots, 17 percent more than at the same point in 2022 (KAXE, Oct. 19, 2026). Workers have a legal right to time off to vote (section 3).\n- Veterans Day. The state's official program has been held in Inver Grove Heights, with a breakfast for veterans and families and music by the 34th Infantry Division Red Bull Band (CBS Minnesota).\n- Thanksgiving. Each year the governor welcomes an official Thanksgiving turkey to the Capitol with the Minnesota Turkey Growers Association, honoring the state's more than 600 turkey farms (WDIO).\n- Christmas. A Christian feast and a legal holiday. In Duluth, Bentleyville \"Tour of Lights\" calls itself America's largest free walk-through lighting display and runs Nov. 21 to Dec. 26, 2026, its 23rd season (Bentleyville).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-5",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-family-home-and-daily-life-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "072b11ec978b1bbeeefc1a68da60fa2e5eb8d7d8a7b63261f345ce8c23dc78f9",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Households. Compass counts 2,307,855 households averaging 2.41 people. Married couples without children under 18 make up 30.0 percent, married couples with children 19.1 percent, single mothers with children 3.7 percent, single fathers 1.2 percent, and unmarried couples 8.0 percent. People living alone are 29.9 percent of households (Minnesota Compass). The \"typical\" two-parent family with children is about one household in five.\n\nFewer children. \"We haven't had replacement level fertility in Minnesota since 2006,\" state demographer Megan Dayton told Twin Cities Business. The state's birth rate fell from 14.16 per 1,000 people in 2007 to 11.71 in 2019, and demographers projected deaths would outnumber births around 2040 (Twin Cities Business, 2021). Newer state birth figures could not be opened. Child care costs (section 2) are one pressure that families name.\n\nCars and commutes. Most households have a car: 39.4 percent have two and 23.1 percent have three or more, while 6.6 percent have none. Almost half of workers who leave home get to work in under 20 minutes, and 28.7 percent travel 30 minutes or more (Minnesota Compass).",
+          "after": "Households. Compass counts 2,307,855 households averaging 2.41 people. Married couples without children under 18 make up 30.0 percent, married couples with children 19.1 percent, single mothers with children 3.7 percent, single fathers 1.2 percent, and unmarried couples 8.0 percent. People living alone are 29.9 percent of households (Minnesota Compass). Married-couple households with children account for about one household in five in this profile; that category does not include every household with two parents.\n\nFewer children. \"We haven't had replacement level fertility in Minnesota since 2006,\" state demographer Megan Dayton told Twin Cities Business. The state's birth rate fell from 14.16 per 1,000 people in 2007 to 11.71 in 2019, and demographers projected deaths would outnumber births around 2040 (Twin Cities Business, 2021). Newer state birth figures could not be opened. Child care costs (section 2) are one pressure that families name.\n\nCars and commutes. Most households have a car: 39.4 percent have two and 23.1 percent have three or more, while 6.6 percent have none. Almost half of workers who leave home get to work in under 20 minutes, and 28.7 percent travel 30 minutes or more (Minnesota Compass).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            6,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-6",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-family-home-and-daily-life-1",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "0a0626faf70fd0395785e53908eea54d1aecffa76d7fefa4faff64d1e19f273d",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Food. Minnesota supplies 16 percent of all U.S. turkeys, with turkey making up 61 percent of the state's poultry production, according to the governor's office (WDIO). Schools in the national lunch program must take part in the state's free school meals program, and schools may not shame or single out a student who owes money for meals (Minn. Stat. 124D.111).\n\nChildhood. Organized activities reach a large share of teenagers. In 2024-25, 232,347 students took part in Minnesota State High School League athletics, 10th most in the country. Adding fine arts activities and robotics brought participation to an all-time high of 277,773 (MSHSL, Aug. 19, 2025). At the State Fair, 115 4-H members sold livestock in the 2026 Purple Ribbon Auction, which raised more than $1.35 million (Minnesota State Fair).\n\nAging. People 65 and older are 17.3 percent of Minnesotans. Poverty in that age group is 7.9 percent, slightly below the statewide rate (Minnesota Compass).\n\nWeddings, dress, divorce. No Minnesota-specific source on wedding customs, dress norms or divorce was opened for this page. National patterns should not be assumed to describe any one family.",
+          "after": "Food. Minnesota supplies 16 percent of all U.S. turkeys, with turkey making up 61 percent of the state's poultry production, according to the governor's office (WDIO). Schools in the national lunch program must take part in the state's free school meals program, and schools may not shame or single out a student who owes money for meals (Minn. Stat. 124D.111).\n\nChildhood. Organized activities are another part of school life. For 2024-25, the Minnesota State High School League reported athletic participation of 232,347, ranking Minnesota tenth in the national survey. Its combined figure for athletics, fine arts  and robotics was 277,773. These participation totals should not be used to calculate the share of distinct teenagers involved without confirming how repeat participation is counted (MSHSL, Aug. 19, 2025). At the State Fair, 115 4-H members sold livestock in the 2026 Purple Ribbon Auction, which raised more than $1.35 million (Minnesota State Fair).\n\nAging. People 65 and older are 17.3 percent of Minnesotans. Poverty in that age group is 7.9 percent, slightly below the statewide rate (Minnesota Compass).\n\nWeddings, dress, divorce. No Minnesota-specific source on wedding customs, dress norms or divorce was opened for this page. National patterns should not be assumed to describe any one family.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            6,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-6",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-what-is-changing-now-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "803c897f20e17fcf93d61c542f8d30457d339f51e71dfad4f59802c3afac733e",
+      "changes": [
+        {
+          "field": "text",
+          "before": "- Immigration enforcement and visas (2025-2026). Chala wrote that Operation Metro Surge, the federal enforcement effort concentrated in Minneapolis and St. Paul from December 2025 through February 2026, publicly targeted Somali Minnesotans but chilled every East African community, and that partial or total visa bans on 39 African countries, including Ethiopia and Eritrea, were keeping families apart (MinnPost, June 2026). The soccer federation nearly moved its tournament because members were afraid (MPR News, June 30, 2026). The Ethiopian page covers the end of Temporary Protected Status for Ethiopia.\n- War again, October 2026. Fighting in Tigray and continuing conflict in the Amhara region (section 9) reach Amharic-speaking families here through relatives, news and social media. No Minnesota reporting on that reaction was found.\n- New church buildings. Debre Selam Medhanealem opened its Seward church in April 2026; Debre Bisrat's new Rosemount church burned in July (Ethiopian page).\n- Language policy. Minnesota's Enterprise Translations Office, created in 2023 to standardize translation across about 25 state agencies, had two staff each for Spanish, Hmong and Somali as of September 2025, and its budget to reimburse outside translation had been cut from $250,000 to $100,000 a year (Sahan Journal, Sept. 22, 2025). The report names no Amharic translators on the office's staff.\n- Generations. Heritage language licenses, bilingual seals and English youth services all point to a community deciding how to keep Amharic while its children grow up in English.",
+          "after": "- Immigration enforcement and visas (2025-2026). In a June 2026 community commentary, Endalkachew Chala described fear associated with Operation Metro Surge and family separation associated with visa restrictions. This is his account of community experience, not evidence of every individual’s response or current immigration eligibility (MinnPost, June 2026). MPR reported that the soccer federation nearly moved its tournament because members were afraid (MPR News, June 30, 2026). The Ethiopian page discusses Temporary Protected Status; current eligibility must be checked against the responsible federal source.\n- War again, October 2026. Fighting in Tigray and continuing conflict in the Amhara region (section 9) raise questions about how relatives, news and social media may affect families in Minnesota. The sources reviewed here do not document those local responses. Staff should ask about a person’s concerns rather than presume an effect from language or origin.\n- New church buildings. Debre Selam Medhanealem opened its Seward church in April 2026; Debre Bisrat's new Rosemount church burned in July (Ethiopian page).\n- Language policy. Minnesota's Enterprise Translations Office, created in 2023 to standardize translation across about 25 state agencies, had two staff each for Spanish, Hmong and Somali as of September 2025, and its budget to reimburse outside translation had been cut from $250,000 to $100,000 a year (Sahan Journal, Sept. 22, 2025). The report names no Amharic translators on the office's staff.\n- Generations. Heritage language licenses, bilingual seals and English youth services offer different approaches to language learning. These institutional choices do not establish what every family or young person wants.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            12,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-12",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Manually scoped source/denominator/attribution repair after complete original and candidate review."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-work-and-the-economy-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "4636610474934d9f0cf62ad498461ff654e72c7dcafb6bca4990a0a9f406870a",
+      "changes": [
+        {
+          "field": "text",
+          "before": "There is no Minnesota data on what Amharic speakers do for a living. A few kinds of work are tied directly to the language.\n\nInterpreting. Interpreting is paid work that depends on the language, and Minnesota sets few rules for it. The Minnesota Department of Health keeps a voluntary roster of spoken-language health care interpreters. Listing requires no proof of skill, the department says it is not authorized to verify what interpreters report, and some insurers require roster listing in order to bill (MDH). In a 2015 report to the Legislature, MDH said the roster grew from about 100 interpreters in January 2010 to about 3,600 by December 2014, across 225 languages. An Amharic and Oromo interpreter quoted in that report objected to enforcement against interpreters and said pay in medical interpreting was low (MDH, Interpreting in Health Care Settings, 2015, via Legislative Reference Library). How many Amharic interpreters are on the roster today could not be established; MDH's roster pages give no count by language.\n\nCourt interpreting is set by the Minnesota Judicial Branch. Its roster and certification pages would not open, so whether any court-certified Amharic interpreter works in Minnesota could not be confirmed.",
+          "after": "The sources reviewed for this page do not provide a Minnesota occupational profile specifically for Amharic speakers. A few kinds of work are tied directly to the language.\n\nInterpreting. Interpreting is paid work that depends on language skills. Roster listing, interpreter qualifications and the requirements of a particular service setting are separate questions. The Minnesota Department of Health keeps a voluntary roster of spoken-language health care interpreters. Listing requires no proof of skill, the department says it is not authorized to verify what interpreters report, and some insurers require roster listing in order to bill (MDH). In a 2015 report to the Legislature, MDH said the roster grew from about 100 interpreters in January 2010 to about 3,600 by December 2014, across 225 languages. An Amharic and Oromo interpreter quoted in that report objected to enforcement against interpreters and said pay in medical interpreting was low (MDH, Interpreting in Health Care Settings, 2015, via Legislative Reference Library). How many Amharic interpreters are on the roster today could not be established; MDH's roster pages give no count by language.\n\nCourt interpreting is set by the Minnesota Judicial Branch. Its roster and certification pages would not open, so whether any court-certified Amharic interpreter works in Minnesota could not be confirmed.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            2,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-2",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-work-and-the-economy-1",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "c05e170d89b1be369db0a3e190266c552a81f088d45492438c2b06db5e5c5773",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Teaching. A 2023 Minnesota law created a free pathway for heritage language teachers to earn licenses. Sahan Journal reported in January 2025 that the first cohort of 47 teachers included Amharic and Tigrinya among its languages (Sahan Journal, Jan. 6, 2025). The report does not say how many were Amharic teachers.\n\nFood, retail and services. The grocery, restaurant and coffee trades are where Amharic is most heard in daily commerce (section 4). In 1999, the Merkato grocer's main business was teff flour and injera, sometimes more than 1,000 pieces on a weekend (MPR News, 1999).\n\nMany jobs at once. The path of one Amharic-language publisher shows how work often stacks up. Sahan Journal reported in 2020 that after arriving in Minnesota, Henok Degfu worked at a Minneapolis bakery and then held nearly every housekeeping job at two hotels, up to director, while producing his English and Amharic newspaper at night and on weekends. He left hotel work at the end of 2017, when his outlet's advertising could support six full-time employees. The same story quoted Seble Asnake, owner of an adult foster care business in Columbia Heights, who had lived in Minnesota 34 years (Sahan Journal, July 14, 2020). Care work and small business both run through these accounts, but no Minnesota data show how common they are.\n\nLanguage as a workplace issue. A Minnesota-specific study of Amharic speakers at work, or of unions with Amharic-speaking members, did not turn up.",
+          "after": "Teaching. A 2023 Minnesota law created a free pathway for heritage language teachers to earn licenses. Sahan Journal reported in January 2025 that the first cohort of 47 teachers included Amharic and Tigrinya among its languages (Sahan Journal, Jan. 6, 2025). The report does not say how many were Amharic teachers.\n\nFood, retail and services. The grocery, restaurant and coffee businesses described in section 4 provide examples of Amharic  in daily commerce; these accounts do not establish how common its use is across industries. In 1999, the Merkato grocer's main business was teff flour and injera, sometimes more than 1,000 pieces on a weekend (MPR News, 1999).\n\nMany jobs at once. One Amharic-language publisher’s career illustrates the demands of combining employment and a new business; it does not establish a typical career path. Sahan Journal reported in 2020 that after arriving in Minnesota, Henok Degfu worked at a Minneapolis bakery and then held nearly every housekeeping job at two hotels, up to director, while producing his English and Amharic newspaper at night and on weekends. He left hotel work at the end of 2017, when his outlet's advertising could support six full-time employees. The same story quoted Seble Asnake, owner of an adult foster care business in Columbia Heights, who had lived in Minnesota 34 years (Sahan Journal, July 14, 2020). Care work and small business appear in these accounts, but the cited sources do not establish their prevalence among Amharic speakers in Minnesota.\n\nLanguage as a workplace issue. The sources reviewed here do not include a Minnesota-specific study of Amharic speakers at work or of unions with Amharic-speaking members.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            2,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-2",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-religion-and-spiritual-life-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "30fe970f6489af9c5ba5c37aef5e1110bcd0ee0e6007997811403a98ef21c925",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Amharic is a language of worship for many Ethiopian Christians in Minnesota, and the churches are among the strongest Amharic-language institutions in the state. Ethiopian Minnesotans also include Catholic, Evangelical and Muslim communities, and some people of no faith; how many of them worship or gather in Amharic is not documented.\n\nOrthodox Tewahedo. In the Ethiopian Orthodox church, the ancient language Ge'ez is used in the liturgy, alongside Amharic.",
+          "after": "Amharic is a language of worship for many Ethiopian Christians in Minnesota, and the congregations described below are examples of institutions using the language. Ethiopian Minnesotans also include Catholic, Evangelical and Muslim communities, and some people of no faith; how many of them worship or gather in Amharic is not documented.\n\nOrthodox Tewahedo. In the Ethiopian Orthodox church, the ancient language Ge'ez is used in the liturgy, alongside Amharic.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            4,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-4",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-religion-and-spiritual-life-2",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "eb4bcfd942966da4cf32b4489aae40fbbeba30898049c9f8236701d748bb3a09",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Evangelical. The Ethiopian Evangelical Church in Minnesota, at 7360 33rd St. N. in Oakdale, lists a Sunday worship service in Amharic, a Wednesday service in Amharic, a Saturday young adult service in Amharic and a Sunday youth service in English (EECMN). That pattern, Amharic for adults and English for youth, shows in one schedule how a congregation is handling the generational shift. The Evangelical Mekane Yesus Lutheran Church Fellowship in Minnesota, 1566 W. Thomas Ave., St. Paul, reported average weekly attendance of 64 for 2025; its listing does not name a worship language (Lutheran Church-Missouri Synod locator). Other Amharic-speaking Protestant congregations surely exist, but no other could be confirmed.\n\nLanguage classes in congregations. Endalkachew Chala, a scholar and community member, wrote in June 2026 that there are roughly eight active Ethiopian and Eritrean Orthodox congregations in the metro, alongside Catholic, Evangelical and Muslim communities, and that each runs Amharic and Tigrinya classes for second-generation children (MinnPost, June 2026). That is his description, and individual schedules were not checked.",
+          "after": "Evangelical. The Ethiopian Evangelical Church in Minnesota, at 7360 33rd St. N. in Oakdale, lists a Sunday worship service in Amharic, a Wednesday service in Amharic, a Saturday young adult service in Amharic and a Sunday youth service in English (EECMN). The schedule shows several language offerings within one congregation. It does not establish every adult’s or young person’s language preference. The Evangelical Mekane Yesus Lutheran Church Fellowship in Minnesota, 1566 W. Thomas Ave., St. Paul, reported average weekly attendance of 64 for 2025; its listing does not name a worship language (Lutheran Church-Missouri Synod locator). The sources reviewed here do not confirm additional Amharic-speaking Protestant congregations.\n\nLanguage classes in congregations. Endalkachew Chala, a scholar and community member, wrote in June 2026 that there are roughly eight active Ethiopian and Eritrean Orthodox congregations in the metro, alongside Catholic, Evangelical and Muslim communities, and that each runs Amharic and Tigrinya classes for second-generation children (MinnPost, June 2026). That is his description, and individual schedules were not checked.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            4,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-4",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-religion-and-spiritual-life-3",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "660bc553a8a0c2fd6bb93de2901b6fb571f89bcb6b90e8bba7f88621ec01fd2f",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Where language divides worship. In 2005, MPR News reported that two Minneapolis churches held services in Oromo, and that at one of them, Bethany Lutheran on Franklin Avenue, there were \"unlikely\" to be Ethiopians other than Oromo at the service. The reporter described a \"loose self-segregation\" rooted in the strife back home (MPR News, May 19, 2005). That was 21 years ago and may have changed. It is a reminder that an Amharic-language service is a home for some Ethiopian Christians and not for others.\n\nMuslim Amharic speakers. No Minnesota source described a mosque or Muslim association that worships or teaches in Amharic. The Ethiopian and Oromo pages discuss Ethiopian Muslim life more broadly.\n\nFasting. Grumdahl reported in 2024 that observant Tewahedo Christians over age 7 fast about 180 days a year, giving up meat and dairy (Mpls.St.Paul Magazine, 2024). That affects meals at events, medicine taken \"with food,\" and morning appointments.",
+          "after": "Where language divides worship. In 2005, MPR News reported that two Minneapolis churches held services in Oromo, and that at one of them, Bethany Lutheran on Franklin Avenue, there were \"unlikely\" to be Ethiopians other than Oromo at the service. The reporter described a \"loose self-segregation\" rooted in the strife back home (MPR News, May 19, 2005). That was 21 years ago and may have changed. It is a reminder that an Amharic-language service is a home for some Ethiopian Christians and not for others.\n\nMuslim Amharic speakers. No Minnesota source described a mosque or Muslim association that worships or teaches in Amharic. The Ethiopian and Oromo pages discuss Ethiopian Muslim life more broadly.\n\nFasting. Grumdahl reported in 2024 that observant Tewahedo Christians over age 7 fast about 180 days a year, giving up meat and dairy (Mpls.St.Paul Magazine, 2024). This reported practice may be relevant to meals or appointment arrangements, but it does not establish what an individual observes. Ask the person whether an arrangement needs to change. Questions about fasting and medication should be addressed with a qualified health professional.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            4,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-4",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-celebrations-and-observances-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "681b9e83b69bdbc165ab0e6fcd37382f85ad0dff3b262a262feb26871eed1aa3",
+      "changes": [
+        {
+          "field": "text",
+          "before": "These are the observances most tied to Amharic-speaking church and community life. Dates and Minnesota events are in `calendar-entries.json`.",
+          "after": "The sources below describe selected observances and Minnesota events connected with Amharic-speaking church and community life. They do not establish which occasions any individual observes.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-5",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-celebrations-and-observances-2",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "9152a2ee56240279f9339d322a38bffbbe6fb6e712c1f3f9a51259ac259eb3ba",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Muslim Amharic speakers mark Ramadan, Eid al-Fitr, Eid al-Adha and Mawlid; nothing specific to Amharic-speaking Muslims in Minnesota was found.",
+          "after": " Ramadan, Eid al-Fitr, Eid al-Adha and Mawlid are Muslim observances relevant to further inquiry. The sources reviewed here do not establish how Amharic-speaking Muslims in Minnesota observe them. Ask the person about dates or practices relevant to the service being discussed.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            5,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-5",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-family-home-and-daily-life-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "92e0c142b91ec0eb3531ee84a55da9bc2495847a16a6a491635d8ebf6cae242a",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Households. Compass counts about 12,436 Ethiopian-community households averaging 3.30 people. One-third are married couples with children, and 26.1 percent are people living alone (Minnesota Compass).\n\nLanguage across generations. The community is young: Compass counts 43.8 percent of the Ethiopian umbrella as 17 or younger (Minnesota Compass), and those children are going through English-language schools. In one Oakdale church, adults worship in Amharic while young people have their own English service (EECMN). In 2005 an Oromo community member, Robson Itawa, put the worry plainly: the language will not die, he said, but for the second generation it will be mixed with English (MPR News, 2005). His words were about Oromo, but Amharic-speaking parents face the same question. Weekend church classes, heritage language teachers and the state's bilingual seals (section 10) are the ways families and schools are answering it.\n\nInterpreting at home. Whether children in Amharic-speaking homes end up interpreting for their parents, and how often, has not been studied in Minnesota as far as could be found. The current page's warning against using children as interpreters is sound practice in any language.",
+          "after": "Households. Compass counts about 12,436 Ethiopian-community households averaging 3.30 people. These figures describe the broader Ethiopian community, not Amharic speakers specifically. One-third are married couples with children, and 26.1 percent are people living alone (Minnesota Compass).\n\nLanguage across generations. The community is young: Compass counts 43.8 percent of the Ethiopian umbrella as 17 or younger (Minnesota Compass), and those children are going through English-language schools. In one Oakdale church, adults worship in Amharic while young people have their own English service (EECMN). In 2005 an Oromo community member, Robson Itawa, put the worry plainly: the language will not die, he said, but for the second generation it will be mixed with English (MPR News, 2005). His words describe an Oromo community member’s concern, not evidence of what Amharic-speaking parents believe. They suggest a question to explore with families: what languages do they want to maintain, and what support would help? Weekend church classes, heritage language teachers and the state’s bilingual seals (section 10) are available approaches, not evidence of a shared preference.\n\nInterpreting at home. The sources reviewed here do not establish how often children interpret for parents in Amharic-speaking Minnesota households. Staff should arrange qualified interpreting through the applicable language-access process rather than assume a child can interpret for a parent. Food. A retailer’s description illustrates the place of injera in the households he knows; it should not be treated as a rule for every family.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            6,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-6",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-amharic-family-home-and-daily-life-1",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "4b7a74f2b14cff5ee078ce33934db08e8fb19ba2fc299eb8a731ea57ba463b18",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Food. Injera is daily bread. \"Everybody at home has injera,\" Kebede Abay told the Post Bulletin, comparing it to bread for Americans (Post Bulletin, 2024). Coffee ceremonies, with beans roasted and brewed in a clay jebena, are part of hospitality at home and at restaurants such as Selam (From MPLS With Love).\n\nDress, marriage and aging. Little was found that is specific to Amharic-speaking Minnesotans. Event invitations ask people to wear traditional dress (Mefthe). Only 3.5 percent of the Ethiopian umbrella is 65 or older (Minnesota Compass), so the first large generation of Amharic-speaking elders is still ahead. The language needs of that generation in nursing homes, home care and memory care are a question to plan for, not yet a documented fact.",
+          "after": " \"Everybody at home has injera,\" Kebede Abay told the Post Bulletin, comparing it to bread for Americans (Post Bulletin, 2024). Coffee ceremonies, with beans roasted and brewed in a clay jebena, are part of hospitality at home and at restaurants such as Selam (From MPLS With Love).\n\nDress, marriage and aging. Little was found that is specific to Amharic-speaking Minnesotans. Event invitations ask people to wear traditional dress (Mefthe). Only 3.5 percent of the Ethiopian umbrella is 65 or older (Minnesota Compass), but that broader age profile does not establish the number or future language needs of Amharic-speaking elders. For nursing homes, home care and memory care, the practical question is how to identify each person’s language needs and respond to them.",
+          "sourceFile": "lib/content/community-360/amharic.json",
+          "sourcePath": [
+            "sections",
+            6,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--amharic--sections-6",
+          "sourceManifest": "community-twenty-sections-batch.json",
+          "reason": "Bounded repairs to denominator, attribution, research limits and individual inquiry; gratuitous candidate synonym substitutions omitted."
+        }
+      ]
     }
   ],
   "intentionalExclusions": [
