@@ -2,7 +2,7 @@ import "server-only";
 import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond } from "./openai";
 import { retrieve, type RetrievedPassage } from "./retrieve";
-import { ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerInput, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
+import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
   answer: string;
@@ -22,10 +22,21 @@ export async function ask(question: string, history: Array<{ question: string; a
   const searchQuestion = history.length ? `${history.slice(-1)[0].question} ${question}` : question;
 
   let t = Date.now();
-  const { passages } = await retrieve(searchQuestion, { limit: 40 });
+  // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
+  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40 }).then(found => found.passages, error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
-  if (!passages.length) return finish(question, { answer: "I couldn't find anything in One DHS People, Access and Culture that covers this. Try different words, or browse the Library.", citations: [], outcome: "no_evidence", timings, retrieved: 0 }, started, []);
-  if (!aiConfigured()) return finish(question, { answer: "Ask can't write answers right now. The most relevant resources are listed below.", citations: passages.slice(0, 5).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: p.content.slice(0, 300), sourceUrl: p.sourceUrl })), outcome: "unavailable", timings, retrieved: passages.length }, started, passages);
+  // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
+  if (!passages.length) {
+    t = Date.now();
+    const general = await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history));
+    mark("answer_ms", t);
+    return finish(question, { answer: general, citations: [], outcome: "answered", timings, retrieved: 0 }, started, []);
+  }
+  const fromLibrary = (found: RetrievedPassage[]) => answerFromPassages(found.slice(0, 3).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })));
+  if (!aiConfigured()) {
+    const library = fromLibrary(passages);
+    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length }, started, passages);
+  }
 
   t = Date.now();
   let chosen = passages.slice(0, EVIDENCE_COUNT);
@@ -39,12 +50,35 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   const evidence: EvidencePassage[] = chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl }));
   t = Date.now();
-  const draft = await respond({ model: MODELS.answer(), instructions: ANSWER_INSTRUCTIONS, input: answerInput(question, evidence, history), timeoutMs: 60_000 });
+  let draft: string;
+  try { draft = await write(ANSWER_INSTRUCTIONS, answerInput(question, evidence, history)); }
+  catch (error) {
+    // Writing failed after every attempt: give what the library itself says rather than a notice.
+    console.error("answer writing failed; answering from the library text", error);
+    mark("answer_ms", t);
+    const library = fromLibrary(chosen);
+    if (!library.text) throw error;
+    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length }, started, passages);
+  }
   mark("answer_ms", t);
   const checked = checkCitations(draft, evidence);
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
   return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length }, started, passages);
+}
+
+/** Write the answer, trying again and then a second model before giving up. */
+async function write(instructions: string, input: string): Promise<string> {
+  const attempts = [MODELS.answer(), MODELS.answer(), MODELS.rerank()];
+  let last: unknown;
+  for (const model of attempts) {
+    try {
+      const text = (await respond({ model, instructions, input, timeoutMs: 60_000 })).trim();
+      if (text) return text;
+      last = new Error("empty answer");
+    } catch (error) { last = error; }
+  }
+  throw last instanceof Error ? last : new Error("answer writing failed");
 }
 
 async function finish(question: string, result: AskResult, started: number, retrieved: RetrievedPassage[]): Promise<AskResult> {
