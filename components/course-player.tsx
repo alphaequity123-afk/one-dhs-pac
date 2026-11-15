@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { chapterAt, formatTime, seekTo, spokenTime } from "@/lib/media/player";
 import type { MediaPart } from "@/lib/media/manifest";
 
@@ -32,16 +32,6 @@ function PartPlayer({ part }: { part: PlayerPart }) {
   const carry = useRef<{ time: number; playing: boolean } | null>(null);
   const crossOrigin = /^https:/.test(part.captions) ? "anonymous" as const : undefined;
 
-  useEffect(() => {
-    const el = media.current;
-    if (!el || mode !== "video") return;
-    // Captions are on by default. The default attribute covers most browsers; this covers the rest.
-    const show = () => { for (const track of Array.from(el.textTracks ?? [])) if (track.kind === "captions") { track.mode = "showing"; break; } };
-    show();
-    el.addEventListener("loadedmetadata", show, { once: true });
-    return () => el.removeEventListener("loadedmetadata", show);
-  }, [mode]);
-
   const switchTo = (next: "video" | "audio") => {
     if (next === mode) return;
     const el = media.current;
@@ -60,17 +50,17 @@ function PartPlayer({ part }: { part: PlayerPart }) {
   return <div className="player">
     <div className="player-media">
       {mode === "video"
-        ? <video ref={media} controls preload="metadata" playsInline poster={part.poster} crossOrigin={crossOrigin} onTimeUpdate={onTime} onSeeked={onTime} onLoadedMetadata={resume}>
+        ? <video ref={media} controls controlsList="nodownload" preload="metadata" playsInline poster={part.poster} crossOrigin={crossOrigin} onTimeUpdate={onTime} onSeeked={onTime} onLoadedMetadata={resume}>
             <source src={part.video} type="video/mp4" />
-            <track kind="captions" src={part.captions} srcLang="en" label="English captions" default />
+            <track kind="captions" src={part.captions} srcLang="en" label="English captions" />
             Your browser cannot play this video. The transcript is on this page.
           </video>
-        : <audio ref={media} controls preload="metadata" onTimeUpdate={onTime} onSeeked={onTime} onLoadedMetadata={resume}>
+        : <audio ref={media} controls controlsList="nodownload" preload="metadata" onTimeUpdate={onTime} onSeeked={onTime} onLoadedMetadata={resume}>
             <source src={part.audio} type="audio/mpeg" />
             Your browser cannot play this audio. The transcript is on this page.
           </audio>}
       <div className="listen-choice" role="group" aria-label="Watch or listen">
-        <button type="button" className="choice" aria-pressed={mode === "video"} onClick={() => switchTo("video")}>Watch with captions</button>
+        <button type="button" className="choice" aria-pressed={mode === "video"} onClick={() => switchTo("video")}>Watch</button>
         <button type="button" className="choice" aria-pressed={mode === "audio"} onClick={() => switchTo("audio")}>Listen only</button>
       </div>
     </div>

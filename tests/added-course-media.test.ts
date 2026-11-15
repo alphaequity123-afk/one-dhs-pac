@@ -12,7 +12,8 @@ import { AddedCourseView } from "../components/added-course";
 import { ManifestSchema } from "../lib/kb/manifest";
 
 const course = findAddedCourse("assertive-communication")!.course;
-const notReady = mediaFor("assertive-communication")!;
+const published = mediaFor("assertive-communication")!;
+const notReady: MediaManifest = { ...published, parts: published.parts.map(p => ({ ...p, ready: false, chapters: [] })) };
 const chapters = (n: number) => Array.from({ length: n }, (_, i) => ({ title: `Chapter ${i + 1}`, start: i * 60 }));
 const readyManifest = (): MediaManifest => MediaManifestSchema.parse({
   ...notReady, parts: notReady.parts.map(p => ({ ...p, ready: true, chapters: chapters(p.part === 1 ? 12 : 8) })),
@@ -54,7 +55,7 @@ describe("added courses", () => {
 });
 
 describe("media manifest", () => {
-  it("every manifest is valid, and the Assertive Communication media start out not ready", () => {
+  it("every manifest is valid, and an unpublished media fixture stays hidden", () => {
     expect(MEDIA_MANIFESTS.length).toBeGreaterThan(0);
     expect(readyParts(notReady)).toEqual([]);
   });
@@ -95,13 +96,15 @@ describe("player helpers", () => {
 
 describe("course player and page", () => {
   const parts = readyParts(readyManifest()).map(p => ({ ...p, title: course.parts[p.part - 1].title }));
-  it("renders an HTML5 video with poster, metadata preload, inline play and captions on by default", () => {
+  it("renders an HTML5 video with poster, metadata preload, inline play and optional captions", () => {
     const markup = html(createElement(CoursePlayer, { parts }));
     expect(markup).toMatch(/<video[^>]*controls/);
+    expect(markup).toContain('controlsList="nodownload"');
     expect(markup).toMatch(/<video[^>]*preload="metadata"/);
     expect(markup).toMatch(/<video[^>]*playsInline|<video[^>]*playsinline/);
     expect(markup).toMatch(/<video[^>]*poster="\/media\/assertive-communication\/v1\/poster.png"/);
-    expect(markup).toMatch(/<track kind="captions"[^>]*default/);
+    expect(markup).toMatch(/<track kind="captions"/);
+    expect(markup).not.toMatch(/<track[^>]*default/);
     expect(markup).toContain("Listen only");
   });
   it("gives each chapter a real button and marks the current one", () => {
