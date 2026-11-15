@@ -3990,6 +3990,694 @@
           "reason": "Explain the specific error without falsely suggesting the scenario has no authorization."
         }
       ]
+    },
+    {
+      "legacyId": "tool-idi",
+      "href": "/library/tool-idi",
+      "sourceSha256": "bca8e2735c9f2c2af8c69853c2496eaad8d3f3819fcf921c5e1c961fba3263c4",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Qualified administrators give this proprietary, licensed assessment for individual and group intercultural development. You may describe it, refer to qualified administration, and discuss developmental orientations generally, but never reproduce protected content or use results for selection, performance, access, or profiling.",
+          "after": "The Intercultural Development Inventory is a licensed assessment administered by an IDI Qualified Administrator. This program explains its developmental framework but does not administer the assessment, reproduce protected material, or use individual results for employment decisions or access to learning.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "summary",
+          "before": "Qualified administrators give this proprietary, licensed assessment for individual and group intercultural development. You may describe it, refer to qualified administration, and discuss developmental orientations generally, but never reproduce protected content or use results for selection, performance, access, or profiling.",
+          "after": "The Intercultural Development Inventory is a licensed assessment administered by an IDI Qualified Administrator. This program explains its developmental framework but does not administer the assessment, reproduce protected material, or use individual results for employment decisions or access to learning.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Purpose: describes a developmental orientation toward cultural difference along a continuum from monocultural to intercultural mindsets. This program's continuum draws on both: the licensed IDI instrument describes five orientations — Denial, Polarization, Minimization, Acceptance, and Adaptation — and the program's sixth, Integration, comes from Bennett's Developmental Model of Intercultural Sensitivity and the program's own application; it is not an IDI orientation. In this program, Integration means the people a process affects help design it; in Bennett's model, where the name comes from, it describes identity across cultures. The full continuum moves from not noticing cultural difference, through judging it, through treating it as unimportant next to human sameness, toward genuinely valuing, adapting to, and integrating multiple cultural frames. Used for coaching, group development, and planning.",
+          "after": "Purpose and model: the IDI places results along the Intercultural Development Continuum, whose five orientations are Denial, Polarization, Minimization, Acceptance and Adaptation. Integration belongs to Bennett's separate Developmental Model of Intercultural Sensitivity, where it concerns identity across cultural worldviews. Community participation in service design is a program practice; it is not a sixth IDI orientation or an assessment result.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Evidence base: published validity research by the instrument's developers and independent studies; check current literature.",
+          "after": "Evidence: review the publisher's research and validation material alongside relevant independent studies. Consider the population, methods, uses and limitations of each study before drawing a conclusion about a particular setting.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Limits: describes orientation, not competence or character. Results depend on honest self-report and on qualified debrief. It is not a hiring, promotion, or evaluation instrument.",
+          "after": "Interpretation: the publisher describes individual and group reports as snapshots of an approach to cultural differences and commonalities. Individual results are discussed with a licensed Qualified Administrator. A result is not a judgment of character or a complete account of workplace behavior; this program does not use it for hiring, promotion or performance evaluation.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            3
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Program use: this program may describe the IDI and route to qualified administration. It does not administer, score, store, or interpret individual results, and it does not reproduce licensed material. The owner's source record keeps the phrase IBI orientation as an alias for supplied IDI material.",
+          "after": "Program use: learn about the framework, consider questions for development, and seek qualified administration if an assessment is appropriate. This program does not administer, score, store or interpret individual results. It does not reproduce protected assessment material. Learning and reflection can begin without taking an assessment.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            5
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        }
+      ]
+    },
+    {
+      "legacyId": "tool-implicit-association",
+      "href": "/library/tool-implicit-association",
+      "sourceSha256": "5ebe661d02eab9074386c023f2a6cc318fe087a41aa30fa4f41f758af9cfc45d",
+      "changes": [
+        {
+          "field": "text",
+          "before": "These public research tools demonstrate automatic associations, supporting individual reflection on how bias can operate without awareness. They are not a measure of a person’s bias, do not predict behavior on their own, and are never a workplace assessment.",
+          "after": "Implicit-association tasks examine associations through response patterns such as reaction times. A single result does not establish someone's character or reliably predict a specific action. This program links to these resources for optional reflection and does not use individual results for workplace decisions.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "summary",
+          "before": "These public research tools demonstrate automatic associations, supporting individual reflection on how bias can operate without awareness. They are not a measure of a person’s bias, do not predict behavior on their own, and are never a workplace assessment.",
+          "after": "Implicit-association tasks examine associations through response patterns such as reaction times. A single result does not establish someone's character or reliably predict a specific action. This program links to these resources for optional reflection and does not use individual results for workplace decisions.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Purpose: demonstrate that automatic associations exist and can differ from stated beliefs.",
+          "after": "Purpose: compare the relative ease of associating concepts, evaluations or stereotypes. Implicit and explicitly reported attitudes may differ; the task does not establish whether a person consciously endorses an association.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Evidence base and limits: substantial research on the existence of implicit associations; considerable debate about individual-level reliability and prediction of behavior. Treat results as a reflection prompt, not a diagnosis.",
+          "after": "Evidence and limits: Project Implicit describes continuing debate about repeated scores and behavioral prediction. The publisher reports associations with behavior in aggregate, while cautioning against predictions about one person on one occasion. It also cautions against treating one result as a permanent personal characteristic. Use the result as a question for reflection, not a diagnosis.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Program use: reference for voluntary private reflection only. The program does not administer, store, or discuss individual results.",
+          "after": "Program use: optional reflection without submitting or discussing individual results here. External research sites have their own participation and data-handling terms; read those before deciding whether to use a task. This program does not administer the tests or collect their results.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        }
+      ]
+    },
+    {
+      "legacyId": "water-essay-why-look-at-our-own-culture-0",
+      "href": "/learn/water-we-swim-in/essay",
+      "sourceSha256": "0cd955e804d10c09e661fd4ac9a5a32f8b59d30a774ce1bc1f84d1efc9d4157c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Most training on culture asks staff to learn about other people's cultures. That work matters, and the companion profiles in this series do it in depth. But there is a gap in that approach. The culture a person grew up in rarely feels like a culture at all. It feels like normal, the neutral background against which everyone else looks \"cultural.\"\n\nThe novelist David Foster Wallace put this in a parable in his 2005 commencement speech at Kenyon College. Two young fish meet an older fish who asks how the water is, and one of the young fish later asks the other, \"What the hell is water?\" Wallace's own summary was that the most obvious, important realities are often the hardest to see and talk about (Farnam Street transcript of Wallace's Kenyon speech). That is the spirit of this essay. For many people in Minnesota's public agencies, mainstream Minnesota culture is the water.",
+          "after": "Learning about other communities matters, and the companion profiles in this series support that work. This essay adds another question: how do our own learned expectations shape what we notice and treat as normal? Familiar habits can feel neutral even when they reflect a particular cultural experience.\n\nThe novelist David Foster Wallace put this in a parable in his 2005 commencement speech at Kenyon College. Two young fish meet an older fish who asks how the water is, and one of the young fish later asks the other, \"What the hell is water?\" Wallace's own summary was that the most obvious, important realities are often the hardest to see and talk about (Farnam Street transcript of Wallace's Kenyon speech). That is the spirit of this essay. For many people in Minnesota's public agencies, mainstream Minnesota culture is the water.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "essay",
+            "sections",
+            0,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--essay-sections-0",
+          "sourceManifest": "community-water-essay-framing-batch.json",
+          "reason": "Match the previously accepted Water module framing: explain context without unsupported universal comparisons, model conflation or individual/group stage inference."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-essay-why-look-at-our-own-culture-1",
+      "href": "/learn/water-we-swim-in/essay",
+      "sourceSha256": "c8d1916f83c26f9f654dadc7fb46fc7be649b7a1d1889b58405c009df18fa613",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Intercultural researchers have a more formal way of saying the same thing. Milton Bennett, whose model of intercultural development is described in section 14, writes that at the earliest stages people experience their own culture as more \"central to reality\" than others, and that the categories they have for perceiving their own culture are far more complex than those they have for anyone else's (Bennett, Developmental Model of Intercultural Sensitivity, IDRI, 2017). Put plainly: the people least likely to notice how culture shapes a meeting, a form or a service plan are often the people whose culture shaped them.\n\nSeeing one's own culture is not the same as criticizing it. Minnesota's majority culture has given the state real gifts, from its cooperatives and civic habits to its volunteering and its early civil rights laws, and those are described here with respect. It has also, by the testimony of many Minnesotans of color, immigrants and newcomers, made some things hard to say out loud. Both are true. A public servant who can see both is better equipped to serve a state that is changing fast.\n\nThree cautions apply throughout.",
+          "after": "Intercultural researchers have a more formal way of saying the same thing. Milton Bennett, whose model of intercultural development is described in section 14, writes that at the earliest stages people experience their own culture as more \"central to reality\" than others, and that the categories they have for perceiving their own culture are far more complex than those they have for anyone else's (Bennett, Developmental Model of Intercultural Sensitivity, IDRI, 2017). A useful question for staff is which expectations a meeting,  form or  service plan takes for granted, and whose experience those expectations reflect.\n\nSeeing one's own culture is not the same as criticizing it. Minnesota's majority culture has given the state real gifts, from its cooperatives and civic habits to its volunteering and its early civil rights laws, and those are described here with respect. It has also, by the testimony of many Minnesotans of color, immigrants and newcomers, made some things hard to say out loud. Both are true. A public servant who can see both is better equipped to serve a state that is changing fast.\n\nThree cautions apply throughout.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "essay",
+            "sections",
+            0,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--essay-sections-0",
+          "sourceManifest": "community-water-essay-framing-batch.json",
+          "reason": "Match the previously accepted Water module framing: explain context without unsupported universal comparisons, model conflation or individual/group stage inference."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-essay-why-look-at-our-own-culture-2",
+      "href": "/learn/water-we-swim-in/essay",
+      "sourceSha256": "8f4c9e6091b3456201db4cbff9212377e30d8ed00e541a93fd879d28299a850c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "- Patterns are not people. A pattern found across a state, a region or a country describes an average. It cannot tell anyone how a particular coworker, family or client thinks. Many of the researchers cited here say so directly.\n- \"Minnesota culture\" is plural. The state's majority culture grew mostly from Northern European, Protestant and Catholic, farm and small-town roots. Minnesotans of every background now share in it and change it. Many Minnesotans also live in more than one culture at once.\n- Evidence varies in strength. Some claims below rest on large surveys or published studies. Others rest on interviews, essays or humor. Each is labeled.",
+          "after": "- Patterns are not people. A pattern reported across a state,  region or  country describes the source's population and context, which may come from a survey, a study or a particular account. It cannot tell anyone how a particular coworker, family or client thinks. Many of the researchers cited here say so directly.\n- \"Minnesota culture\" is plural. The state's majority culture grew mostly from Northern European, Protestant and Catholic, farm and small-town roots. Minnesotans of every background now share in it and change it. Many Minnesotans also live in more than one culture at once.\n- Evidence varies in strength. Some claims below rest on large surveys or published studies. Others rest on interviews, essays or humor. Each is labeled.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "essay",
+            "sections",
+            0,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--essay-sections-0",
+          "sourceManifest": "community-water-essay-framing-batch.json",
+          "reason": "Match the previously accepted Water module framing: explain context without unsupported universal comparisons, model conflation or individual/group stage inference."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-essay-frameworks-for-reflection-0",
+      "href": "/learn/water-we-swim-in/essay",
+      "sourceSha256": "47fc7a6904c136f5f0657c8d027c3dfd25e5b6227df62adba09f037f3e0e284c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This section offers two related tools for self-reflection. They are background, not a diagnosis of Minnesotans. No study measuring the intercultural development of Minnesotans, of Minnesota state employees or of DHS staff was found.\n\nBennett's Developmental Model of Intercultural Sensitivity. Milton Bennett's model describes six stages in how people experience cultural difference. The first three, Denial, Defense and Minimization, are \"ethnocentric\": one's own culture is experienced as more central to reality. The last three, Acceptance, Adaptation and Integration, are \"ethnorelative\": all cultures are experienced as alternative ways of organizing reality (Bennett, 2017, Intercultural Development Research Institute). In brief, in Bennett's words and summary:",
+          "after": "This section considers frameworks for self-reflection. This review did not identify a  study measuring the intercultural development of Minnesotans,  Minnesota state employees or DHS staff. The material therefore does not establish a developmental orientation for any of those populations.\n\nBennett's Developmental Model of Intercultural Sensitivity. Milton Bennett's model describes six stages in how people experience cultural difference. The first three, Denial, Defense and Minimization, are \"ethnocentric\": one's own culture is experienced as more central to reality. The last three, Acceptance, Adaptation and Integration, are \"ethnorelative\": all cultures are experienced as alternative ways of organizing reality (Bennett, 2017, Intercultural Development Research Institute). In brief, in Bennett's words and summary:",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "essay",
+            "sections",
+            13,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--essay-sections-13",
+          "sourceManifest": "community-water-essay-framing-batch.json",
+          "reason": "Match the previously accepted Water module framing: explain context without unsupported universal comparisons, model conflation or individual/group stage inference."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-essay-frameworks-for-reflection-2",
+      "href": "/learn/water-we-swim-in/essay",
+      "sourceSha256": "d892754ff586e29ebaf80103b90265f85ca048cb23346da3b86191ba9c310b87",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Bennett offers example questions for reflection. For Minimization, he suggests asking people how much cultural difference matters in their relationships with people of other cultures, compared with human similarity. For an agency at the Integration stage: \"How often is intercultural competence used as a criterion for hiring or advancement?\" (Bennett, 2017). He also notes the model's main criticism, that its assumption of linear progress may reflect a \"Western\" or \"male\" bias.\n\nThe fit with Minnesota's majority culture is worth considering, as a question. A culture that values treating everyone the same, prefers to emphasize what people share, avoids open conflict and is proud of being fair may find Minimization comfortable and natural. Myers's report of Minnesotans saying \"the only race is the human race\" (CBS Minnesota, 2020) and Lavin-Loucks's account of colorblindness (The Society Pages, 2020) sound like what Bennett describes. But that is an observation about a cultural style, not a measurement, and many individual Minnesotans will recognize themselves in other stages entirely.",
+          "after": "Bennett offers example questions for reflection. For Minimization, he suggests asking people how much cultural difference matters in their relationships with people of other cultures, compared with human similarity. For an agency at the Integration stage: \"How often is intercultural competence used as a criterion for hiring or advancement?\" (Bennett, 2017). He also notes the model's main criticism, that its assumption of linear progress may reflect a \"Western\" or \"male\" bias.\n\n Myers's report of Minnesotans saying \"the only race is the human race\" (CBS Minnesota, 2020) and Lavin-Loucks's account of colorblindness (The Society Pages, 2020) raise a practical question: when does emphasizing sameness obscure a difference that matters for access or participation? Examine the particular practice, the people affected and the available evidence. These accounts do not establish a developmental stage for Minnesota, an agency or a person.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "essay",
+            "sections",
+            13,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--essay-sections-13",
+          "sourceManifest": "community-water-essay-framing-batch.json",
+          "reason": "Match the previously accepted Water module framing: explain context without unsupported universal comparisons, model conflation or individual/group stage inference."
+        }
+      ]
+    },
+    {
+      "legacyId": "water-essay-frameworks-for-reflection-3",
+      "href": "/learn/water-we-swim-in/essay",
+      "sourceSha256": "32631e6197c74e78872dcf186fbd1e836b70d3ea7190e42f3f86a2486af373a2",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Using the frameworks well. Each framework in this essay, Hall's context, Hofstede's dimensions, Meyer's scales, Elazar's political cultures, Rentfrow's regions, Vandello and Cohen's index, Harrington and Gelfand's tightness and Bennett's stages, describes averages or ideal types. They are most useful as mirrors: ways of noticing one's own default settings. They are least useful as labels for other people.",
+          "after": "Using the frameworks well. The frameworks in this essay serve different purposes. Some compare populations or institutions; others examine communication or the experience of cultural difference. They cannot be combined into one score. Use each within its stated scope to question familiar expectations, and ask people about their own meaning and needs. A population pattern or a single interaction does not establish an individual's developmental orientation.",
+          "sourceFile": "lib/content/water-we-swim-in.json",
+          "sourcePath": [
+            "essay",
+            "sections",
+            13,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--water-we-swim-in--essay-sections-13",
+          "sourceManifest": "community-water-essay-framing-batch.json",
+          "reason": "Match the previously accepted Water module framing: explain context without unsupported universal comparisons, model conflation or individual/group stage inference."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-businesses-and-commercial-life-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "6058d3e35132dacbb2ae4e8ec22a4107eea994bcf1e011791aeba3775ba139ad",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Mainstream American commercial life, from the enclosed mall to the big-box store, has deep Minnesota roots. The list of businesses checked for this page is in the accompanying businesses file. Here are the main threads.\n\nAmerica's first indoor mall. Southdale Center in Edina, which a Minnesota Historical Society video on MNopedia calls \"America's First Indoor Mall,\" opened on Oct. 8, 1956, with 72 stores and two anchors. About 75,000 people came to the opening. Dayton's department store hired designer Victor Gruen after a study found only 126 \"ideal shopping weather\" days a year (MNopedia, Southdale Center). Mall of America in Bloomington opened in 1992 on the old Metropolitan Stadium site with 330 stores. It reports 32 million visitors a year and more than $3 billion in yearly economic impact (Mall of America, About). It hosted a free Minnesota America 250 exhibit and ceremony over the July 4, 2026 weekend (Dakota County).\n\nNational brands with local headquarters. Target, Best Buy, General Mills and 3M are among the household names based here (section 3). Grocery shopping runs through chains such as Cub and Lunds & Byerlys. Holiday Stationstores now operates under Circle K, whose parent company is named on Holiday's site (Holiday Stationstores). Hormel's SPAM Museum in Austin is open daily (SPAM Museum).",
+          "after": "Mainstream American commercial life, from the enclosed mall to the big-box store, has deep Minnesota roots. The accompanying business list includes the examples discussed here. Here are the main threads.\n\nAmerica's first indoor mall. Southdale Center in Edina, which a Minnesota Historical Society video on MNopedia calls \"America's First Indoor Mall,\" opened on Oct. 8, 1956, with 72 stores and two anchors. About 75,000 people came to the opening. Dayton's department store hired designer Victor Gruen after a study found only 126 \"ideal shopping weather\" days a year (MNopedia, Southdale Center). Mall of America in Bloomington opened in 1992 on the old Metropolitan Stadium site with 330 stores. It reports 32 million visitors a year and more than $3 billion in yearly economic impact (Mall of America, About). It hosted a free Minnesota America 250 exhibit and ceremony over the July 4, 2026 weekend (Dakota County).\n\nNational brands with local headquarters. Target, Best Buy, General Mills and 3M are among the household names based here (section 3). Grocery shopping runs through chains such as Cub and Lunds & Byerlys. Holiday Stationstores now operates under Circle K, whose parent company is named on Holiday's site (Holiday Stationstores). Hormel's SPAM Museum in Austin is open daily (SPAM Museum).",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            3,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-3",
+          "sourceManifest": "community-american-business-label-batch.json",
+          "reason": "Use public-facing business-list label, not internal source-file wording."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-businesses-and-commercial-life-2",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "1cca10168303b12364b558dad7676de75ea698c05d28830cd7185fd40367ec08",
+      "changes": [
+        {
+          "field": "text",
+          "before": "How deep this list goes. The businesses file is a sample of mainstream institutions and landmarks, not a directory. Countless ordinary firms make up this part of the economy, and listing them would not describe a culture.",
+          "after": "How deep this list goes. The business list is a sample of mainstream institutions and landmarks, not a directory. Countless ordinary firms make up this part of the economy, and listing them would not describe a culture.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            3,
+            "body"
+          ],
+          "sourceRecordId": "lib--content--community-360--american--sections-3",
+          "sourceManifest": "community-american-business-label-batch.json",
+          "reason": "Use public-facing business-list label, not internal source-file wording."
+        }
+      ]
+    },
+    {
+      "legacyId": "ja-sm-hiring-decisions",
+      "href": "/library/ja-sm-hiring-decisions",
+      "sourceSha256": "3c5148822a25f98e492602e38ed5d3dd71fcbbb9ac60f2d3b4413373062c9e20",
+      "changes": [
+        {
+          "field": "text",
+          "before": "To help you run a selection you can explain to anyone who asks.",
+          "after": "Prepare job-related criteria, conduct an accessible selection process, and document the reasons for the decision.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "summary"
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "summary",
+          "before": "To help you run a selection you can explain to anyone who asks.",
+          "after": "Prepare job-related criteria, conduct an accessible selection process, and document the reasons for the decision.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "summary"
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Legal facts as of October 2026. Check with Human Resources for changes, including any ruling in United States v. Minnesota.",
+          "after": "This aid accompanies the October 2026 course. Before a selection, confirm the current agreement, agency procedures and any relevant court orders with Human Resources.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "whyItMatters"
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Remember. Decide on job-related criteria set before you see candidates. Do not weigh race, sex, disability or any other protected trait in an individual selection. Reach widely. Keep every door open to anyone. Same answer to pressure in any direction. Write what is true, and keep it.",
+          "after": "Remember. Establish job-related criteria before reviewing candidates and apply them consistently. Do not use race, sex, disability or another protected trait as a substitute for evidence of qualifications. Follow applicable nondiscrimination, accommodation and selection requirements. Raise any conflicting direction with Human Resources or the Affirmative Action Officer, and preserve an accurate decision record.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "body",
+            0
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Before posting. Ask Human Resources about the required order: under MAPE Article 16, posting, interest bids, layoff lists, claims, then other means. Check other agreements. Get the position description. Write four to six criteria from the duties, with anchors. Date them. Test each requirement: who does it exclude, and does the job need it? State language needs as skills. State cultural competence as behaviors. Do not use cultural intelligence, IDI or results from this app. Ask how justification works today.",
+          "after": "Before posting. Ask Human Resources which agreement and vacancy provisions apply. MAPE Article 16 addresses posting, interest bids, seniority-unit layoff lists, claiming and other appointment methods, with eligibility rules and exceptions; the summary is not an unconditional sequence for every vacancy. Use the position description to set a manageable set of criteria and scoring anchors. Date them and examine whether each requirement is necessary for the work. Describe language skills and intercultural work as observable capabilities, not identity proxies. Do not use learning reflections or results from this app to rank candidates.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Reaching people. Share widely, including disability and community networks and greater Minnesota. Keep events and messages open to anyone. Include the accommodation notice. Forward any request promptly. Give the same information to everyone.",
+          "after": "Reaching people. Share recruitment information widely, including through disability and community networks and in greater Minnesota. Make selection opportunities available under the applicable eligibility rules. Include the accommodation notice and promptly route requests through the responsible process. Provide consistent information in accessible formats.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "The interview. Same questions, same order, same time. Neutral follow-ups. Nothing about health, family, faith, national origin or age. Arrange access early. Score the answer, not the delivery. Score independently first. Then discuss. When someone says \"fit\": \"Which criterion? What did they say?\"",
+          "after": "The interview. Use consistent core questions, job-related scoring criteria and neutral follow-ups. Arrange required accommodations; identical timing or format is not always equitable access. Ask about the work and the ability to perform its duties, rather than seeking irrelevant personal information. Route accommodation questions through Human Resources or the ADA coordinator, and do not independently seek medical details. Evaluate relevant evidence rather than accent, manner or vague impressions of fit. Score independently before discussing the evidence together.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "body",
+            3
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "The decision. Compare side by side, and write a reason tied to the criteria. If directed to weigh a trait: decide on criteria, ask for any written basis, and report to Human Resources or the Affirmative Action Officer. If justification is required: write the truth, from your dated records. Keep criteria, scores and reasons unchanged. Ask about retention and preservation.",
+          "after": "The decision. Compare the evidence against the established criteria and record the reason for the selection. If a direction appears to conflict with those criteria or nondiscrimination requirements, ask Human Resources or the Affirmative Action Officer to resolve it before proceeding. Provide any required justification from accurate, dated records. Preserve the original criteria, scores and reasons; document corrections transparently rather than rewriting the record to defend a result. Follow applicable retention and preservation requirements.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-hiring-decisions",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.ja-sm-hiring-decisions",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        }
+      ]
+    },
+    {
+      "legacyId": "ja-sm-rules-fall-2026",
+      "href": "/library/ja-sm-rules-fall-2026",
+      "sourceSha256": "d30a6b4fd7443ce12372fa425a868dff80a65cb88e63ab2d400ee5366134d819",
+      "changes": [
+        {
+          "field": "text",
+          "before": "A one-page reminder of what binds you, what is an enforcement position, and what to do while the rules move. Dated October 2026. Check before relying on it.",
+          "after": "Use this dated guide to distinguish legal and policy duties from enforcement guidance, and to identify what needs current confirmation before you act.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "summary"
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "summary",
+          "before": "A one-page reminder of what binds you, what is an enforcement position, and what to do while the rules move. Dated October 2026. Check before relying on it.",
+          "after": "Use this dated guide to distinguish legal and policy duties from enforcement guidance, and to identify what needs current confirmation before you act.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "summary"
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Remember. General information, not legal advice. This app is voluntary and does not satisfy Minn. Stat. 43A.21. The state's own training does. \"Reported\" means the source was secondary. Verify it before you repeat it as fact.",
+          "after": "Remember. This is general information, not legal advice or a substitute for official agency direction. Learning in this app does not satisfy required state training. Confirm assigned training and applicable duties through the agency’s designated process. A secondary report can help locate a development, but check the underlying rule, order or official guidance before relying on it.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "body",
+            0
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Binding on you now. Immediately report harassment and discrimination concerns to Human Resources or the Affirmative Action Officer (Policies 1436 and 1329). Promptly forward accommodation requests and tell the person who decides. Never ask for medical information (Policy 1433). One Title VII standard for all employees (Ames). \"Some harm\" is enough (Muldrow). The Human Rights Act covers harassment under \"discriminate\" (2024 c. 105). Complete the state's required training (43A.21, Supervisor Core or Manager Core). Ask Human Resources what applies.",
+          "after": "Apply current policy. Under Policies 1436 and 1329, managers and supervisors must immediately report all allegations or incidents of protected-class harassment or discrimination, including sexual harassment, to Human Resources or the agency Affirmative Action Officer. Promptly forward accommodation requests and tell the requester who will decide. Under Policy 1433, supervisors must not request medical information from someone seeking an accommodation; the ADA coordinator handles any appropriate documentation request. Complete assigned state training. Ames rejects a heightened evidentiary burden for majority-group Title VII claimants. Muldrow concerns discriminatory job transfers: harm to an employment term or condition need not be significant. These holdings do not replace review of the facts and applicable requirements.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Enforcement positions to know. EEOC technical assistance, March 19, 2025: training, mentoring and access can be terms of employment. No identity-sorted programs. Client preference is no defense to race or color discrimination. DOJ guidance, July 29, 2025: non-binding, with practical force through OMB M-25-33. No required affirmation or confession. No penalties for dissent. Federal agencies have stepped back from disparate impact and an integration mandate. Courts, states and private plaintiffs are not bound by those opinions.",
+          "after": "Understand enforcement guidance. The EEOC’s March 2025 technical assistance addresses discrimination in hiring, training, mentoring and other employment opportunities. The DOJ’s July 29, 2025 funding-recipient guidance identifies non-binding best practices; OMB M-25-33 directs federal agencies to follow that guidance in administering federal programs. Distinguish those agency positions from statutes and court rulings. Have the responsible legal or Human Resources office review program-specific implications, including participation criteria and retaliation protections, rather than treating a course summary as a legal determination.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Say it this way. Disparate impact: \"Federal enforcement has largely moved away from it. The Title VII provision and Minnesota law still exist. We use data to review our process, not to decide about an individual.\" Olmstead: \"The decision and the statutes remain. The federal enforcement position has changed. Minnesota's commitments continue.\" United States v. Minnesota: \"It is pending. No court has ruled. I will share what Human Resources tells me.\"",
+          "after": "When rules or litigation change. Identify the exact law, regulation, order or guidance, its date, the people or programs it covers, and what the agency has directed staff to do. A change in federal enforcement does not by itself establish that a state duty has ended. For United States v. Minnesota, obtain the current case status and any operative orders through Human Resources or legal counsel. Do not repeat an earlier statement that no court has ruled as though it were a current finding.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "body",
+            3
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Dates to hold. April 26, 2027: DOJ Title II web rule, entities of 50,000 or more. May 11, 2027: HHS Section 504 web rule, recipients with 15 or more employees (reported). March 1, 2027 and July 15, 2027: discovery and dispositive motion dates in United States v. Minnesota (reported). Accessibility under state standards applies now.",
+          "after": "Accessibility dates to confirm. DOJ’s current Title II web-rule guidance lists April 26, 2027 for state and local entities with populations of 50,000 or more. HHS’s May 7, 2026 announcement lists May 11, 2027 for covered recipients with 15 or more employees. These dates concern specified web and mobile accessibility standards; they do not suspend existing access duties or state accessibility requirements. Confirm the rule’s scope and current agency implementation schedule. Obtain litigation deadlines from the current docket or responsible legal office rather than this aid.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Do next. Write your reason before your next assignment, schedule change or hire. Save your Human Resources, Affirmative Action Officer, ADA coordinator and labor relations contacts. Set calendar reminders to ask what has changed in January, April and July 2027.",
+          "after": "Do next. Before an assignment, schedule change or hiring decision, identify the relevant criteria and any required review. Keep current Human Resources, Affirmative Action Officer, ADA coordinator and labor-relations contacts available. Set a proportionate review date for changing guidance, and act sooner when a new requirement or concern calls for it.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-rules-fall-2026",
+            "body",
+            5
+          ],
+          "sourceRecordId": "resource.ja-sm-rules-fall-2026",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        }
+      ]
+    },
+    {
+      "legacyId": "ja-sm-why-this-is-supervisor-work",
+      "href": "/library/ja-sm-why-this-is-supervisor-work",
+      "sourceSha256": "3ac32d34641ff2dee373081cc9e0d58f141f9df88c492556754c7091cfb9a340",
+      "changes": [
+        {
+          "field": "text",
+          "before": "A one-page reminder of why this is a supervisor's work, what evidence supports, and what to do next.",
+          "after": "Connect learning to supervisory decisions, examine what the evidence supports, and choose how to review the effects of your practice.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "summary"
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "summary",
+          "before": "A one-page reminder of why this is a supervisor's work, what evidence supports, and what to do next.",
+          "after": "Connect learning to supervisory decisions, examine what the evidence supports, and choose how to review the effects of your practice.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "summary"
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Remember. Training teaches. Your decisions decide. Apart from the Equity Analysis Toolkit, which is required of all DHS staff, this app is voluntary. It keeps no scores, sends nothing to your supervisor or employer, and does not satisfy Minn. Stat. 43A.21. Nothing here promises to reduce disparities. Check what happens in your own unit.",
+          "after": "Remember. Learning can inform a decision, but completion alone does not show that practice or outcomes improved. This program does not offer training credits. Optional learning supports DHS responsibilities under the Equity Policy, including applicable equity-analysis requirements and assigned agency training. Complete required training through the agency’s designated process. Follow the privacy notice for the feature you use, and keep confidential personnel or case information in authorized work systems.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "body",
+            0
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "What the evidence supports. Knowledge and near-term attitudes can move. Lasting behavior and outcomes are harder. Awareness alone has a poor record. Better support: structured decisions, visible criteria, named responsibility, and feedback from your own team. Mandatory versus voluntary is unsettled. Formal tools can backfire without review.",
+          "after": "What the evidence supports. Bezrukova and colleagues’ 2016 meta-analysis found stronger effects on knowledge and training reactions than on attitudes or behavior, with results varying by design and context. Chang and colleagues’ 2019 trial at one organization found different attitude and behavior effects across groups. Neither establishes that completing a course improves outcomes in a particular DHS unit. Use clear criteria, accountable decisions and feedback, then examine what actually happens rather than assuming a tool or training is effective.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Where equity gets decided. Who gets your time. Who gets visible and routine work. What you write, and what follows from a rating. How you hire. How fast you move requests and reports. Whether everyone can take part in the meeting.",
+          "after": "Where supervisors influence equity. Examine access to your time and support; the distribution of visible and routine work; the evidence used in ratings and hiring; how requests and reports are handled; and whether staff can participate in meetings. Identify which decisions you control and which require another role or process.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Four habits. Write the criteria first. Keep a simple record. Ask your team the same questions, about the work. Look at the result and change the process.",
+          "after": "Four habits. Establish relevant criteria before deciding. Keep required records in the appropriate system. Invite feedback through consistent, accessible questions about the work. Review the evidence and decide whether to retain a sound practice, address a barrier or seek further review.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "body",
+            3
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Watch for. \"We handle that here\" after a course or a program. An average that hides who was harmed. Paperwork filled in after you have decided. Asking one person to speak for a group.",
+          "after": "Watch for unsupported conclusions. A completed course does not prove that a concern has been addressed. An average can conceal different experiences. Records written after a decision may miss how it was reached. One person’s account should be heard without treating that person as a representative of an entire group.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        },
+        {
+          "field": "text",
+          "before": "Do next. Write your four lines: decision, tool, date, check. Use the tool once this week. Look at it again in 90 days.",
+          "after": "Do next. Choose a decision or practice within your role. Identify the evidence, the responsible people, any required process and when its effects should be reviewed. If you use a fictional example for optional learning, keep it separate from official records. For real work, follow applicable duties and review timing rather than treating a fixed practice interval as a requirement.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-sm-why-this-is-supervisor-work",
+            "body",
+            5
+          ],
+          "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
+          "sourceManifest": "supervisor-last-three-accepted.json",
+          "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        }
+      ]
     }
   ],
   "intentionalExclusions": [

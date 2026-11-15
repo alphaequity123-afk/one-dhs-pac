@@ -1404,6 +1404,102 @@
       ],
       "excludedMatches": [],
       "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-water-essay-framing-batch.json",
+      "recordId": "lib--content--water-we-swim-in--essay-sections-0",
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "sourcePath": [
+        "essay",
+        "sections",
+        0,
+        "body"
+      ],
+      "originalBodySha256": "41b3480abd08f2179b37f712316912b392ef6060e60b87bfd375c1d367e4581c",
+      "acceptedBodySha256": "c600b75b6ff19dad95d54c1a57c27f83e9e40863713b7b48a7547499dba10e20",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "water-essay-why-look-at-our-own-culture-0",
+        "water-essay-why-look-at-our-own-culture-1",
+        "water-essay-why-look-at-our-own-culture-2"
+      ],
+      "unchangedChunks": [],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited.",
+      "expectedNormalizedBodySha256": "677c7fb29c40d2af8b8ae849ebf9e64bc974245517d0475b1f8483b637aab373",
+      "allChunkIds": [
+        "water-essay-why-look-at-our-own-culture-0",
+        "water-essay-why-look-at-our-own-culture-1",
+        "water-essay-why-look-at-our-own-culture-2"
+      ]
+    },
+    {
+      "manifest": "community-water-essay-framing-batch.json",
+      "recordId": "lib--content--water-we-swim-in--essay-sections-13",
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "sourcePath": [
+        "essay",
+        "sections",
+        13,
+        "body"
+      ],
+      "originalBodySha256": "0669131b873086f91efb7ccb6745ed81f484c7d7ed61f555b933f01b7bf6fce4",
+      "acceptedBodySha256": "b1a5121a14301893b3c387f863f12d3004095692a9cd1a8b915e4abf81d8cba1",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "water-essay-frameworks-for-reflection-0",
+        "water-essay-frameworks-for-reflection-2",
+        "water-essay-frameworks-for-reflection-3"
+      ],
+      "unchangedChunks": [
+        "water-essay-frameworks-for-reflection-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited.",
+      "expectedNormalizedBodySha256": "1af7f704bd070ba3586f55b5c903ea2d592e3b8972ac29154c4062d56b9b418b",
+      "allChunkIds": [
+        "water-essay-frameworks-for-reflection-0",
+        "water-essay-frameworks-for-reflection-1",
+        "water-essay-frameworks-for-reflection-2",
+        "water-essay-frameworks-for-reflection-3"
+      ]
+    },
+    {
+      "manifest": "community-water-essay-framing-batch.json",
+      "recordId": "lib--content--water-we-swim-in--essay-limits",
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "sourcePath": [
+        "essay",
+        "limits"
+      ],
+      "status": "excluded_canonical_essay_limits_not_exported",
+      "matches": [],
+      "proof": "Canonical export contains essay section chunks, but no essay.limits reading. Source-only correction retained in its originating application."
+    },
+    {
+      "manifest": "community-american-business-label-batch.json",
+      "recordId": "lib--content--community-360--american--sections-3",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        3,
+        "body"
+      ],
+      "originalBodySha256": "5fd9b7f7544840cacd07fbb6ca86c32c4edf23ed17c329b2ba44fab0b00dd63b",
+      "acceptedBodySha256": "5af3e420aba1719029d19faa484be49141da8bbaea162c09e36a99abe7e5c081",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-businesses-and-commercial-life-0",
+        "profile-american-businesses-and-commercial-life-2"
+      ],
+      "unchangedChunks": [
+        "profile-american-businesses-and-commercial-life-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited.",
+      "expectedNormalizedBodySha256": "5d5e14ca059c18679ed270fbf7d45a3cd6b1b507aae4084da2d462dc2b25d134",
+      "allChunkIds": [
+        "profile-american-businesses-and-commercial-life-0",
+        "profile-american-businesses-and-commercial-life-1",
+        "profile-american-businesses-and-commercial-life-2"
+      ]
     }
   ],
   "registryEntries": [
@@ -4652,6 +4748,1303 @@
       "route": "/library/pn-role-aware-entry",
       "matches": [
         "pn-role-aware-entry"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-493c0a48c6abff307c20a9d2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "step0Guidance"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-493c0a48c6abff307c20a9d2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-493c0a48c6abff307c20a9d2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "reviewRule6Label"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "reviewRule6Message"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "artifactField5Help"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-493c0a48c6abff307c20a9d2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "reviewRule0Label"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "reviewRule0Message"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-4",
+      "path": [
+        "step4Guidance"
+      ],
+      "route": "/practice/gp-4",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-493c0a48c6abff307c20a9d2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-5",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-5",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-aeb9d0c3566b6de8ecf46fc7"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-6",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-6",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-a502a2ea432867484e2d7d2a"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-6",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-6",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-6",
+      "path": [
+        "step0Guidance"
+      ],
+      "route": "/practice/gp-6",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-a502a2ea432867484e2d7d2a"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-6",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-6",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-6",
+      "path": [
+        "artifactField4Help"
+      ],
+      "route": "/practice/gp-6",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-a502a2ea432867484e2d7d2a"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-6",
+      "path": [
+        "askStarters",
+        2
+      ],
+      "route": "/practice/gp-6",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-7",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-7",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-067fcd775bf69bb5008eadce"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-7",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-7",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-7",
+      "path": [
+        "step0Guidance"
+      ],
+      "route": "/practice/gp-7",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-067fcd775bf69bb5008eadce"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-7",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-7",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-7",
+      "path": [
+        "artifactField1Label"
+      ],
+      "route": "/practice/gp-7",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-067fcd775bf69bb5008eadce"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-7",
+      "path": [
+        "artifactField1Help"
+      ],
+      "route": "/practice/gp-7",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-067fcd775bf69bb5008eadce"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-7",
+      "path": [
+        "artifactField10Help"
+      ],
+      "route": "/practice/gp-7",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-067fcd775bf69bb5008eadce"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-7b738d39243ea9775b49c8f2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "readyToUse",
+        1
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-7b738d39243ea9775b49c8f2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "step1Guidance"
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-7b738d39243ea9775b49c8f2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "artifactField4Help"
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-7b738d39243ea9775b49c8f2"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "reviewRule0Label"
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-8",
+      "path": [
+        "reviewRule0Message"
+      ],
+      "route": "/practice/gp-8",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-9",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-9",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c6de28e5bdc1b413fa84b93a"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-9",
+      "path": [
+        "needsWork",
+        0
+      ],
+      "route": "/practice/gp-9",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c6de28e5bdc1b413fa84b93a"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-9",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-9",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-9",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-9",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-10",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-10",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-af1b56cfb5be8fb47c9a2a8b"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-10",
+      "path": [
+        "needsWork",
+        1
+      ],
+      "route": "/practice/gp-10",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-af1b56cfb5be8fb47c9a2a8b"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-10",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-10",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-10",
+      "path": [
+        "step1Guidance"
+      ],
+      "route": "/practice/gp-10",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-af1b56cfb5be8fb47c9a2a8b"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-10",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-10",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "startingCompetence"
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-33d3a3317be89079f39316f5"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-33d3a3317be89079f39316f5"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "step4Guidance"
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-33d3a3317be89079f39316f5"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "artifactField4Help"
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-33d3a3317be89079f39316f5"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "artifactField10Help"
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-33d3a3317be89079f39316f5"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "askStarters",
+        0
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "readyToUse",
+        2
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-33d3a3317be89079f39316f5"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-11",
+      "path": [
+        "needsWork",
+        1
+      ],
+      "route": "/practice/gp-11",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-33d3a3317be89079f39316f5"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-201b673395e34454092718e1"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "step1Guidance"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-201b673395e34454092718e1"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "step2Guidance"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-201b673395e34454092718e1"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "step5Guidance"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-201b673395e34454092718e1"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "reviewRule0Label"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "reviewRule0Message"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-12",
+      "path": [
+        "step5Title"
+      ],
+      "route": "/practice/gp-12",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-201b673395e34454092718e1"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "startingCompetence"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "graduatedLooksLike"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "step0Guidance"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "step3Guidance"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "step4Guidance"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "step5Guidance"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "artifactField3Help"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "readyToUse",
+        2
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "askStarters",
+        2
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "needsWork",
+        0
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "readyToUse",
+        0
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b416767e63f61a24ca33deed"
+      ],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "reviewRule0Label"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "graduation-path.gp-13",
+      "path": [
+        "reviewRule0Message"
+      ],
+      "route": "/practice/gp-13",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_source_application_practice_ui",
+      "reason": "Source application practice screen and its review/privacy controls are not retained reading destinations in this build. No claim about equivalent DHS UI behavior is imported."
+    },
+    {
+      "target": "resource.tool-idi",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/tool-idi",
+      "matches": [
+        "tool-idi"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-idi",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/tool-idi",
+      "matches": [
+        "tool-idi"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-idi",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/tool-idi",
+      "matches": [
+        "tool-idi"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-idi",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/tool-idi",
+      "matches": [
+        "tool-idi"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-idi",
+      "path": [
+        "body",
+        5
+      ],
+      "route": "/library/tool-idi",
+      "matches": [
+        "tool-idi"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-implicit-association",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/tool-implicit-association",
+      "matches": [
+        "tool-implicit-association"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-implicit-association",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/tool-implicit-association",
+      "matches": [
+        "tool-implicit-association"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-implicit-association",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/tool-implicit-association",
+      "matches": [
+        "tool-implicit-association"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.tool-implicit-association",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/tool-implicit-association",
+      "matches": [
+        "tool-implicit-association"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-hiring-decisions",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/ja-sm-hiring-decisions",
+      "matches": [
+        "ja-sm-hiring-decisions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-hiring-decisions",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/ja-sm-hiring-decisions",
+      "matches": [
+        "ja-sm-hiring-decisions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-hiring-decisions",
+      "path": [
+        "body",
+        0
+      ],
+      "route": "/library/ja-sm-hiring-decisions",
+      "matches": [
+        "ja-sm-hiring-decisions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-hiring-decisions",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/ja-sm-hiring-decisions",
+      "matches": [
+        "ja-sm-hiring-decisions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-hiring-decisions",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/ja-sm-hiring-decisions",
+      "matches": [
+        "ja-sm-hiring-decisions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-hiring-decisions",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/ja-sm-hiring-decisions",
+      "matches": [
+        "ja-sm-hiring-decisions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-hiring-decisions",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/ja-sm-hiring-decisions",
+      "matches": [
+        "ja-sm-hiring-decisions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-rules-fall-2026",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/ja-sm-rules-fall-2026",
+      "matches": [
+        "ja-sm-rules-fall-2026"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-rules-fall-2026",
+      "path": [
+        "body",
+        0
+      ],
+      "route": "/library/ja-sm-rules-fall-2026",
+      "matches": [
+        "ja-sm-rules-fall-2026"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-rules-fall-2026",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/ja-sm-rules-fall-2026",
+      "matches": [
+        "ja-sm-rules-fall-2026"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-rules-fall-2026",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/ja-sm-rules-fall-2026",
+      "matches": [
+        "ja-sm-rules-fall-2026"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-rules-fall-2026",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/ja-sm-rules-fall-2026",
+      "matches": [
+        "ja-sm-rules-fall-2026"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-rules-fall-2026",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/ja-sm-rules-fall-2026",
+      "matches": [
+        "ja-sm-rules-fall-2026"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-rules-fall-2026",
+      "path": [
+        "body",
+        5
+      ],
+      "route": "/library/ja-sm-rules-fall-2026",
+      "matches": [
+        "ja-sm-rules-fall-2026"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-why-this-is-supervisor-work",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/ja-sm-why-this-is-supervisor-work",
+      "matches": [
+        "ja-sm-why-this-is-supervisor-work"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-why-this-is-supervisor-work",
+      "path": [
+        "body",
+        0
+      ],
+      "route": "/library/ja-sm-why-this-is-supervisor-work",
+      "matches": [
+        "ja-sm-why-this-is-supervisor-work"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-why-this-is-supervisor-work",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/ja-sm-why-this-is-supervisor-work",
+      "matches": [
+        "ja-sm-why-this-is-supervisor-work"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-why-this-is-supervisor-work",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/ja-sm-why-this-is-supervisor-work",
+      "matches": [
+        "ja-sm-why-this-is-supervisor-work"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-why-this-is-supervisor-work",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/ja-sm-why-this-is-supervisor-work",
+      "matches": [
+        "ja-sm-why-this-is-supervisor-work"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-why-this-is-supervisor-work",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/ja-sm-why-this-is-supervisor-work",
+      "matches": [
+        "ja-sm-why-this-is-supervisor-work"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-sm-why-this-is-supervisor-work",
+      "path": [
+        "body",
+        5
+      ],
+      "route": "/library/ja-sm-why-this-is-supervisor-work",
+      "matches": [
+        "ja-sm-why-this-is-supervisor-work"
       ],
       "excludedMatches": [],
       "status": "mapped_exact_route_and_field"

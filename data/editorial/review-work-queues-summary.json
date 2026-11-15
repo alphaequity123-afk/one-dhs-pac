@@ -1,17 +1,20 @@
 {
   "inventory": 9453,
   "queueCounts": {
-    "community_context_and_directory_editorial_review": 3497,
+    "community_context_and_directory_editorial_review": 3491,
     "accepted_authored_course_revision": 66,
     "authored_learning_editorial_review": 4781,
     "authored_reference_or_tool_editorial_review": 600,
     "authored_policy_explanation_and_scope_review": 274,
     "recorded_transcript_fidelity_not_prose_rewrite": 232,
+    "retained_after_complete_editorial_read": 6,
     "recording_bound_course_authored_framing_only": 3
   },
   "acceptedAuthoredCoursePages": 66,
+  "retainedEditorialResources": 6,
+  "totalEditoriallyReviewed": 72,
   "recordedTranscriptBodiesNotAwaitingRewrite": 232,
-  "authoredOrMixedPagesStillRequiringReview": 9155,
+  "authoredOrMixedPagesStillRequiringReview": 9149,
   "recordingBoundCoursePagesWithFramingReview": 3,
   "rebuiltLegacyDestinationsOutsideImportedInventory": 183,
   "canonicalSourceRecordsWithoutRetainedMapping": 1551,

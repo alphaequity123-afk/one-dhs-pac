@@ -1,0 +1,98 @@
+{
+  "application": "one-dhs-pac",
+  "commit": "62b655770bbce9626d89a1e282d8b542a902ddf0",
+  "deployment": "6137b364-73db-420b-84e7-e8a15a4dba21",
+  "deploymentStatus": "SUCCESS",
+  "verifiedAt": "2026-11-15T16:09:10.467183+00:00",
+  "scope": "Five newly reviewed Disability and Language course/lesson pages and two revised Everyday reading fields verified live. Whole collection rollout remains incomplete.",
+  "cumulative": {
+    "fullyReviewedCourseLessonPages": 66,
+    "fullyReviewedCoursePacks": 11,
+    "partiallyRevisedCourseParents": 36,
+    "partialCourseInstructionFields": 108,
+    "partiallyRevisedSourceRecords": 124,
+    "partialCanonicalSourceFields": 194
+  },
+  "countBasis": "Prior61 full course/lesson pages plus5 new. Disability parent moved from partial to full, leaving36partial parents. Prior123source records plus1Everyday reading. Partial source counts never imply whole-page acceptance.",
+  "courseChecks": {
+    "checkedAt": "2026-11-15T16:08:18.464Z",
+    "passed": true,
+    "checks": [
+      {
+        "slug": "disability-and-language",
+        "bodyMatches": true,
+        "paragraphs": 42
+      },
+      {
+        "slug": "disability-and-language--two-gates",
+        "bodyMatches": true,
+        "paragraphs": 43
+      },
+      {
+        "slug": "disability-and-language--what-the-minnesota-evidence-is-and-is-not",
+        "bodyMatches": true,
+        "paragraphs": 42
+      },
+      {
+        "slug": "disability-and-language--book-both",
+        "bodyMatches": true,
+        "paragraphs": 36
+      },
+      {
+        "slug": "disability-and-language--one-person-two-channels",
+        "bodyMatches": true,
+        "paragraphs": 35
+      },
+      {
+        "route": "/",
+        "mobileOverflow": false
+      },
+      {
+        "route": "/learn",
+        "mobileOverflow": false
+      },
+      {
+        "route": "/library",
+        "mobileOverflow": false
+      },
+      {
+        "route": "/ask",
+        "mobileOverflow": false
+      },
+      {
+        "route": "/manage/login",
+        "mobileOverflow": false
+      }
+    ],
+    "errors": []
+  },
+  "sourceChecks": {
+    "checkedAt": "2026-11-15T16:08:17.338Z",
+    "passed": true,
+    "checked": [
+      {
+        "legacyId": "asset-84da028e5513e4f18b6e7edb97fda8d6",
+        "slug": "equity-in-everyday-decisions-carry-out-an-authorized-change",
+        "fields": 2
+      }
+    ]
+  },
+  "validation": {
+    "tests": 89,
+    "testFiles": 21,
+    "importedResources": 9453,
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "approvedMediaFidelity": "passed",
+    "protectedRecordedBodies": 232
+  },
+  "importLog": {
+    "reindexedResources": 6,
+    "preservedOwnerEdits": []
+  },
+  "limitations": [
+    "Approved spoken media unchanged, not newly recorded.",
+    "No new total passage or embedding count claimed.",
+    "Broader resource, course and shared page review continues."
+  ]
+}
