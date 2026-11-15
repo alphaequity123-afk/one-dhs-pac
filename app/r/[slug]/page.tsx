@@ -7,6 +7,7 @@ import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { findAddedCourse } from "@/lib/kb/added-courses";
 import { AddedCourseView } from "@/components/added-course";
+import { ResourceReading } from "@/components/resource-reading";
 
 export const dynamic = "force-dynamic";
 
@@ -47,8 +48,8 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
     </> : null}
     {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context">
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
-      <div className="reading resource-body">{paragraphs.map((p, i) => <p key={i} style={{ whiteSpace: "pre-line" }}>{p}</p>)}</div>
-    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{paragraphs.map((p, i) => <p key={i} style={{ whiteSpace: "pre-line" }}>{p}</p>)}</div> : null}
+      <div className="reading resource-body"><ResourceReading paragraphs={paragraphs} /></div>
+    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}><ResourceReading paragraphs={paragraphs} /></div> : null}
     {resource.source_url ? <p className="meta">Original source: <a href={resource.source_url} rel="noreferrer">{resource.source_name || resource.source_url}</a></p> : null}
   </div>;
 }

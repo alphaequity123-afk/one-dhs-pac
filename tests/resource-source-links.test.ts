@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ResourceReading } from "../components/resource-reading";
+
+const render = (paragraphs: string[]) => renderToStaticMarkup(createElement(ResourceReading, { paragraphs }));
+describe("readable source structure", () => {
+  it("uses headings for explicit instructional section labels without guessing at body text", () => {
+    expect(render(["Learning objective", "Ask the person what support they want."])).toContain("<h2>Learning objective</h2>");
+    expect(render(["Sources"])).toBe("<h2>Sources</h2>");
+    expect(render(["A brief explanation"])).toContain("<p");
+  });
+  it("preserves URL punctuation and balanced parentheses while making external sources clickable", () => {
+    const html = render(["See (https://example.org/topic_(context)). Read https://example.org/guide?a=1&b=2."]);
+    expect(html).toContain('href="https://example.org/topic_(context)"');
+    expect(html).toContain('</a>). Read ');
+    expect(html).toContain('href="https://example.org/guide?a=1&amp;b=2"');
+    expect(html).toContain('</a>.</p>');
+  });
+  it("keeps source markup inert and does not invent links for unmapped legacy paths", () => {
+    const html = render(['<img src=x onerror=alert(1)> /c/old-course javascript:alert(1)']);
+    expect(html).toContain('&lt;img');
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('<a');
+  });
+});

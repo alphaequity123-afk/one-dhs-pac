@@ -79,6 +79,7 @@ main { min-height: 60vh; padding-bottom: 3rem; }
 .list li p { margin: .2rem 0 0; color: #353532; }
 .crumbs { font-size: .92rem; margin: 1.2rem 0 .5rem; color: var(--muted); }
 .reading { max-width: 46rem; }
+.resource-body { overflow-wrap: anywhere; }
 .reading p { margin: 0 0 1rem; }
 
 form.inline { display: inline; }
