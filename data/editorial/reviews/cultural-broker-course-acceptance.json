@@ -1,0 +1,97 @@
+{
+  "status": "accepted_written_course_editorial_review",
+  "courseId": "cultural-broker-as-a-role",
+  "reviewedAt": "2026-11-15T18:32:43.593Z",
+  "reviewer": "independent_review",
+  "candidateSha256": "349f223f251f55a05b64c7f5224125a436f17342d50ea03e9fe3f24175b34a41",
+  "draftChangesReviewed": 145,
+  "changedStringFields": 146,
+  "corrections": [
+    {
+      "path": [
+        "course",
+        "lessons",
+        1,
+        "blocks",
+        0,
+        "cards",
+        2,
+        "back"
+      ],
+      "current": "<p>A broker may help someone understand how to reach an appropriate process, within their role and information-sharing permissions. That does not authorize the broker to investigate, decide or informally settle a complaint. Identify the applicable complaint route and responsible office; follow any reporting duties and deadlines.</p>",
+      "corrected": "<p>A broker may help someone understand how to reach an appropriate process, within their role and information-sharing permissions. That does not authorize the broker to investigate, decide or informally settle a complaint. Identify the applicable complaint route and the person or area responsible; for discrimination or civil-rights concerns, that is the Equal Opportunity and Access Division. Follow any reporting duties and deadlines.</p>",
+      "reason": "House rule: 'responsible office' must be 'the person or area responsible'. Also restores the specific civil-rights route the original named (EOAD) and that governance.relatedDoor still names, so the required complaint path is not made vaguer."
+    },
+    {
+      "path": [
+        "course",
+        "lessons",
+        1,
+        "blocks",
+        0,
+        "cards",
+        0,
+        "back"
+      ],
+      "current": "<p>Interpreting requires appropriate language competence and an authorized role for the encounter. A broker may also be qualified and assigned to interpret, but the brokerage title alone establishes neither. Confirm the arrangement through the responsible language-access process and explain any distinct roles to participants.</p>",
+      "corrected": "<p>Interpreting requires appropriate language competence and an authorized role for the encounter. A broker may also be qualified and assigned to interpret, but the brokerage title alone establishes neither. If the broker is not qualified and assigned to interpret, arrange a qualified interpreter through the responsible language-access process, and explain any distinct roles to participants.</p>",
+      "reason": "Standard 3: the original told staff to book a qualified interpreter unless the broker is qualified and assigned; the draft's 'confirm the arrangement' drops the explicit qualified-interpreter instruction. Restored without changing the draft's correct point that roles can overlap."
+    },
+    {
+      "path": [
+        "course",
+        "lessons",
+        1,
+        "scenario",
+        "options",
+        2,
+        "label"
+      ],
+      "current": "Use the responsible language-access process to establish an appropriate arrangement; confirm competence and authorization before assigning any interpreting task.",
+      "corrected": "Use the responsible language-access process to arrange a qualified interpreter; assign interpreting to the broker only if competence and authorization are confirmed.",
+      "reason": "Standard 3: the recommended answer should name the qualified-interpreter outcome for a meeting happening now, not only 'an appropriate arrangement'. Still the best option; recommended flag and response remain consistent."
+    },
+    {
+      "path": [
+        "course",
+        "lessons",
+        1,
+        "scenario",
+        "options",
+        1,
+        "response"
+      ],
+      "current": "Roles can overlap when the relevant requirements are met. An absolute prohibition would erase that distinction.",
+      "corrected": "Roles can overlap when the relevant requirements are met. A blanket ban would also rule out a broker who is separately qualified and assigned to interpret, and it still leaves today's meeting without an interpreter.",
+      "reason": "Plain language: 'An absolute prohibition would erase that distinction' is unclear about which distinction. Rewording keeps the same teaching point and explains why the option is weaker than the recommended one."
+    },
+    {
+      "path": [
+        "jobAid",
+        "use",
+        "remember",
+        1
+      ],
+      "current": "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process.",
+      "corrected": "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the person or area responsible and follow the required process.",
+      "reason": "House rule: 'responsible office'. This field is NOT in the 145-change list (unchanged from the original), but it is visible text in the revised job aid and should be fixed in the same pass; it adds one field to the change set."
+    }
+  ],
+  "mechanicalChecks": {
+    "exactBefore": true,
+    "uniquePaths": true,
+    "appliedEqualsFinal": true,
+    "embeddedDraftEqualsFinal": true,
+    "allDiffsListedInChanges": true,
+    "keysAndListLengthsUnchanged": true,
+    "protectedFieldsUnchanged": true,
+    "quizCorrectAndRecommendedFlagsUnchanged": true,
+    "introTranscriptAndAudioUnchanged": true,
+    "coverImageAndImageSrcUnchanged": true,
+    "hrefChangesDeclaredInReferenceRepairs": true,
+    "referenceRepairsMatchChanges": true,
+    "sourceSha256MatchesOriginal": true,
+    "newHrefPlausibleAndCorrect": true
+  },
+  "notes": "Mechanical checks run by script: every 'before' matches the original, applying all 145 changes reproduces final.cultural-broker-as-a-role.json exactly (and the embedded draft), no keys or list lengths changed, protected fields (correct, recommended, category/categories, coverImage, introAudio, introTranscript, id, image src) unchanged; the only href change (sources[0]) is declared in referenceRepairs and points to the NCCC PDF whose title page matches the new full title (Bridging the Cultural Divide in Health Care Settings: The Essential Role of Cultural Broker Programs, Spring/Summer 2004, developed for the National Health Service Corps). Source fidelity: liaison/cultural guide/mediator/catalyst for change, 'multiple roles', and 'may not necessarily be members of a particular cultural group' are all in the guide; the guide lists interpreting as a possible broker skill/role, which matches the draft's 'roles can overlap when qualified and authorized'. No invented statistics, pay rules or legal duties; the original's unsupported 'paid role' claim is correctly replaced with 'applicable compensation or contracting arrangements' and an explicit 'no universal pay rule'. Scenarios are labelled fictional; 'Somali' appears only as the identity a manager wrongly relies on, never as a trait. Quiz integrity: the knowledge check (option 1 correct) and all four scenarios (option 2 recommended) remain clearly the best answers and feedback agrees. Required processes: complaint, reporting and Tribal government-to-government consultation are all stated as non-substitutable; corrections tighten qualified interpreting and the named civil-rights route. Optional practice is marked optional; formal duties are not. Alt text checked against the photos: cover shows a woman and a man with documents at a table in an office with a view of a domed building — 'Two people discuss documents at an office table' is accurate ('office' here describes a room, not a responsible party). Lesson photo shows two women at a round table, the one on the right writing, with a third person seated in the background — the alt is accurate; mentioning the background person is optional. Neither alt infers ethnicity or religion. Wording: no AI/tutor/DEI/we-us/staff names/status labels in changed fields; 'office' as responsible party found once in a changed field and once in an unchanged job-aid field (both corrected). Minor, not corrected: transfer options are statements under a prompt asking 'which question'; harmless for an unscored reflection."
+}

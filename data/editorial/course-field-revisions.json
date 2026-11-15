@@ -33116,6 +33116,1893 @@
           "The unchanged recorded introduction still refers to topics narrowed or removed in the written revision; recorded content has not been revalidated or represented as newly synchronized."
         ]
       }
+    },
+    {
+      "courseId": "cultural-broker-as-a-role",
+      "sourceSha256": "6bc0b85b0384029139e305d5413e8e06e6a6de8095b49001419d988363d92b39",
+      "changes": [
+        {
+          "fieldId": 0,
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "A cultural broker is a role that helps two systems meet. A broker does not speak for a whole people, is not an unpaid educator, and is not the interpreter unless that is the job.",
+          "after": "Define how a cultural broker will support understanding between a service organization and the people it serves, with clear responsibilities and appropriate support."
+        },
+        {
+          "fieldId": 1,
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For all DHS employees who hire a broker, hold the role, or are asked to “be” a broker. Voluntary. This course does not assign a score. The NCCC cultural-broker guide is evidence. This is not a culture capsule.",
+          "after": "For human services employees who arrange, perform or supervise cultural-broker work. Participation and learning activities are optional. The course uses NCCC guidance as background and fictional DHS applications to examine role boundaries; it does not establish a DHS job classification, compensation rule or substitute for applicable formal processes."
+        },
+        {
+          "fieldId": 2,
+          "path": [
+            "course",
+            "treatment"
+          ],
+          "before": "Original instructional build · language and access evidence",
+          "after": "Original instructional design for human services staff, informed by cultural-brokering guidance."
+        },
+        {
+          "fieldId": 3,
+          "path": [
+            "course",
+            "coverAlt"
+          ],
+          "before": "Two colleagues sit at a government table.",
+          "after": "Two people discuss documents at an office table."
+        },
+        {
+          "fieldId": 4,
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            0
+          ],
+          "before": "Identify how cultural broker as a role affects a DHS decision, service, or workplace process.",
+          "after": "Explain what a cultural broker can contribute to a service conversation or organizational decision without speaking for a whole community."
+        },
+        {
+          "fieldId": 5,
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            1
+          ],
+          "before": "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+          "after": "Distinguish brokerage from interpreting, staff education, formal complaint handling and government-to-government consultation."
+        },
+        {
+          "fieldId": 6,
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Evaluate a proposed role using its purpose, competence, authority, workload and accountability, explaining whether to retain, revise or refer the arrangement."
+        },
+        {
+          "fieldId": 7,
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "Use the optional scenarios to explain your reasoning and reconsider it after reading the feedback; no saved personal commitment is required."
+        },
+        {
+          "fieldId": 8,
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            2
+          ],
+          "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
+          "after": "If useful, examine a fictional arrangement or work you are authorized to review, without including confidential information."
+        },
+        {
+          "fieldId": 9,
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, examine a fictional brokerage request or work you are authorized to review. Identify the purpose, relevant competence, role boundaries and responsible decision-maker. Explain whether the evidence supports retaining the arrangement, revising it or seeking further review. Keep confidential details out of learning notes and follow formal duties that apply."
+        },
+        {
+          "fieldId": 10,
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, examine a fictional brokerage request or work you are authorized to review. Identify the purpose, relevant competence, role boundaries and responsible decision-maker. Explain whether the evidence supports retaining the arrangement, revising it or seeking further review. Keep confidential details out of learning notes and follow formal duties that apply."
+        },
+        {
+          "fieldId": 11,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "NCCC: bridging the divide in a care or service setting. A job, with a written scope.",
+          "after": "A cultural broker can help people and organizations understand one another; define the contribution through relevant experience, purpose and responsibility."
+        },
+        {
+          "fieldId": 12,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "alt"
+          ],
+          "before": "Two systems meeting at a table.",
+          "after": "Two women talk across a table while one takes notes."
+        },
+        {
+          "fieldId": 13,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "caption"
+          ],
+          "before": "If the only qualification is “you are Hmong,” that is not a role. That is extracting labor from identity.",
+          "after": "Community identity alone does not establish the competence, authority or workload arrangements needed for a cultural-broker role."
+        },
+        {
+          "fieldId": 14,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "What the evidence is",
+          "after": "The contribution and its limits"
+        },
+        {
+          "fieldId": 15,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "<p>The National Center for Cultural Competence (Georgetown) wrote <em>The Essential Role of Cultural Broker Programs</em> for the National Health Service Corps: a broker helps the institution and the community understand each other. That is useful. It is not a personality. It is not a substitute for language access or for Tribal consultation.</p>",
+          "after": "<p>The National Center for Cultural Competence’s 2004 guide describes cultural brokering in health care as work that connects people and service systems. It discusses liaison, guidance, mediation and organizational change, emphasizing community relationships and organizational support. Brokers may hold other roles and need not share the identity of every person they support. The guide is practice guidance, not a DHS employment directive.</p><p>In a fictional DHS outreach project, a broker might help staff understand why an invitation is being misunderstood and help residents understand what the agency is asking. The useful contribution runs in both directions: residents can question the agency’s assumptions, and staff can explain the decision and its limits. The broker does not supply everyone’s answer or approve the decision on the community’s behalf.</p><p>Before requesting this work, identify the specific problem and the experience it requires. Discuss responsibilities, available time, supervision and employment or contracting arrangements through the responsible process. Recognizing expertise should lead to a supported role, not an indefinite second job assigned because of ethnicity.</p>"
+        },
+        {
+          "fieldId": 16,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "question"
+          ],
+          "before": "Leadership says: “You’re Somali — be our broker.” No job description, no pay difference. What is the strongest read?",
+          "after": "A supervisor asks an employee to act as the unit’s cultural broker solely because the employee is Somali, without discussing tasks, competence, workload or authority. What is the strongest response?"
+        },
+        {
+          "fieldId": 17,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            0,
+            "text"
+          ],
+          "before": "This is representation, so it is good practice.",
+          "after": "Accept the assignment as sufficient because a shared identity guarantees community representation."
+        },
+        {
+          "fieldId": 18,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Identity as a second job. A broker is a scoped, paid role — or it is theater. Offer the work; do not assign it by ethnicity.",
+          "after": "Clarify the work and relevant competence, then resolve responsibilities, workload and employment arrangements through the responsible process. Ethnicity alone does not define the role."
+        },
+        {
+          "fieldId": 19,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. A role, not a people.",
+          "after": "The problem is an undefined, identity-based assignment. A defensible arrangement requires relevant competence and a clear, supported role; this course does not establish a universal pay rule."
+        },
+        {
+          "fieldId": 20,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "Lived experience may be offered. It is not the staffing plan.",
+          "after": "A broker may work within an agency or a community organization. What matters here is the actual assignment and its requirements, not an assumption that identity supplies all the needed expertise."
+        },
+        {
+          "fieldId": 21,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For optional practice, identify a brokerage request and explain the task, relevant competence and support it would need."
+        },
+        {
+          "fieldId": 22,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "An employee is assigned to represent a community without a defined task, relevant competence or consideration of workload."
+        },
+        {
+          "fieldId": 23,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Discuss the defined contribution and staffing arrangements with the responsible people, then check whether the role supports the project’s purpose."
+        },
+        {
+          "fieldId": 24,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “A scoped role” and apply it to one live DHS decision connected to Cultural Broker as a Role.",
+          "after": "Evaluate a brokerage request using its purpose and requirements rather than the employee’s identity."
+        },
+        {
+          "fieldId": 25,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "A cultural broker needs a clear purpose and role. Confirm the task, responsibilities and arrangements rather than assigning work from identity.",
+          "after": "A cultural broker needs a defined purpose, relevant experience and organizational support; identity alone does not supply the role."
+        },
+        {
+          "fieldId": 26,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful.",
+          "after": "The broker can inform mutual understanding without speaking for every community member or assuming the agency’s decision authority."
+        },
+        {
+          "fieldId": 27,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Explain your reasoning in the optional scenario and compare the feedback. No personal disclosure or saved commitment is required."
+        },
+        {
+          "fieldId": 28,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, identify a brokerage request and explain the task, relevant competence and support it would need. Use fictional or authorized work and omit confidential details."
+        },
+        {
+          "fieldId": 29,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "In this fictional DHS outreach project, a program wants to understand why residents are not responding to an invitation. The manager asks one Somali employee to “speak for the community” while keeping all existing assignments. No tasks, participation plan or time allocation have been discussed."
+        },
+        {
+          "fieldId": 30,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "What should the manager establish before relying on this assignment?"
+        },
+        {
+          "fieldId": 31,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Ask the employee to approve the invitation as representative of all Somali residents."
+        },
+        {
+          "fieldId": 32,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "One employee’s knowledge cannot establish every resident’s perspective or approve a decision for a whole community."
+        },
+        {
+          "fieldId": 33,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Ask the employee to do the outreach after hours so existing work is unaffected."
+        },
+        {
+          "fieldId": 34,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "Moving an undefined request outside ordinary hours does not resolve competence, workload or employment responsibilities."
+        },
+        {
+          "fieldId": 35,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Define the outreach question, relevant experience and participation approach, then agree a supported role through the responsible staffing process."
+        },
+        {
+          "fieldId": 36,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This identifies the work the program needs and the conditions for doing it. The employee can contribute expertise without becoming the sole voice for a community."
+        },
+        {
+          "fieldId": 37,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after A scoped role?",
+          "after": "If this lesson is relevant to your work, which question would help you review the arrangement?"
+        },
+        {
+          "fieldId": 38,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Cultural Broker as a Role.",
+          "after": "For optional practice, identify a brokerage request and explain the task, relevant competence and support it would need."
+        },
+        {
+          "fieldId": 39,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Explain what the available evidence establishes and what still needs checking."
+        },
+        {
+          "fieldId": 40,
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and whether the arrangement should be retained, revised or referred for further review."
+        },
+        {
+          "fieldId": 41,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "Not the interpreter. Not EOAD. Not “explain your people.”",
+          "after": "Separate responsibilities so that brokerage supports access without replacing qualified interpreting, authorized complaint handling or Tribal consultation."
+        },
+        {
+          "fieldId": 42,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Keep the jobs apart",
+          "after": "Related work requires its own competence and authority"
+        },
+        {
+          "fieldId": 43,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "cards",
+            0,
+            "front"
+          ],
+          "before": "Interpreter",
+          "after": "Interpreting"
+        },
+        {
+          "fieldId": 44,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "cards",
+            0,
+            "back"
+          ],
+          "before": "<p>Language. Trained. Unless the broker’s job description includes interpreting and the person is qualified, book a qualified interpreter.</p>",
+          "after": "<p>Interpreting requires appropriate language competence and an authorized role for the encounter. A broker may also be qualified and assigned to interpret, but the brokerage title alone establishes neither. If the broker is not qualified and assigned to interpret, arrange a qualified interpreter through the responsible language-access process, and explain any distinct roles to participants.</p>"
+        },
+        {
+          "fieldId": 45,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "cards",
+            1,
+            "front"
+          ],
+          "before": "Educator of staff",
+          "after": "Staff education"
+        },
+        {
+          "fieldId": 46,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "cards",
+            1,
+            "back"
+          ],
+          "before": "<p>See Culture without Theater. Do not make the broker the unpaid curriculum.</p>",
+          "after": "<p>A broker may contribute to staff learning when that work is agreed, appropriately supported and within their competence. Define the question, preparation time and limits. Do not expect one colleague to explain an entire community or repeatedly provide extra education solely because of identity.</p>"
+        },
+        {
+          "fieldId": 47,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "cards",
+            2,
+            "front"
+          ],
+          "before": "Complaint process",
+          "after": "Complaint handling"
+        },
+        {
+          "fieldId": 48,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "cards",
+            2,
+            "back"
+          ],
+          "before": "<p>EOAD. A broker is not the civil-rights door.</p>",
+          "after": "<p>A broker may help someone understand how to reach an appropriate process, within their role and information-sharing permissions. That does not authorize the broker to investigate, decide or informally settle a complaint. Identify the applicable complaint route and the person or area responsible; for discrimination or civil-rights concerns, that is the Equal Opportunity and Access Division. Follow any reporting duties and deadlines.</p>"
+        },
+        {
+          "fieldId": 49,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "cards",
+            3,
+            "back"
+          ],
+          "before": "<p>Government to government. Not a cultural-broker module.</p>",
+          "after": "<p>Government-to-government consultation concerns the relationship between the state and Tribal Nations. A brokerage meeting or conversation with one community member does not substitute for the authorized consultation process. When a matter may involve a Nation, use the responsible Tribal-relations route to establish the applicable requirements.</p>"
+        },
+        {
+          "fieldId": 50,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For optional practice, distinguish two roles in one encounter and identify what competence, authority and explanation each requires."
+        },
+        {
+          "fieldId": 51,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A request expands into interpreting, complaint handling or another formal role without checking competence and authority."
+        },
+        {
+          "fieldId": 52,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Confirm the applicable process and role before acting; meet any immediate access or reporting duty without waiting for this learning exercise."
+        },
+        {
+          "fieldId": 53,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “What the role is not” and apply it to one live DHS decision connected to Cultural Broker as a Role.",
+          "after": "Distinguish an agreed brokerage role from a request requiring other competence or authority."
+        },
+        {
+          "fieldId": 54,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Not the interpreter. Not EOAD. Not “explain your people.”.",
+          "after": "Brokerage and interpreting are different responsibilities, although one person may hold both when qualified and authorized."
+        },
+        {
+          "fieldId": 55,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Staff education needs an agreed purpose, preparation and support rather than an expectation based on identity."
+        },
+        {
+          "fieldId": 56,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "A broker cannot replace the applicable complaint, reporting or government-to-government consultation process."
+        },
+        {
+          "fieldId": 57,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Explain your reasoning in the optional scenario and compare the feedback. No personal disclosure or saved commitment is required."
+        },
+        {
+          "fieldId": 58,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, distinguish two roles in one encounter and identify what competence, authority and explanation each requires. Use fictional or authorized work and omit confidential details."
+        },
+        {
+          "fieldId": 59,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "In this fictional service meeting, a broker is assigned to help staff and participants understand the outreach process. An interpreter cancels. A manager asks the broker to interpret the meeting because the broker speaks both languages, but interpreting competence and authorization have not been established."
+        },
+        {
+          "fieldId": 60,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "How should the manager address the changed situation?"
+        },
+        {
+          "fieldId": 61,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Proceed because bilingual ability and a brokerage title establish interpreting competence."
+        },
+        {
+          "fieldId": 62,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "Those facts do not establish that the person can perform the required interpreting or is authorized to do so."
+        },
+        {
+          "fieldId": 63,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Decide that a broker can never interpret, even when separately qualified and assigned."
+        },
+        {
+          "fieldId": 64,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "Roles can overlap when the relevant requirements are met. A blanket ban would also rule out a broker who is separately qualified and assigned to interpret, and it still leaves today's meeting without an interpreter."
+        },
+        {
+          "fieldId": 65,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Use the responsible language-access process to arrange a qualified interpreter; assign interpreting to the broker only if competence and authorization are confirmed."
+        },
+        {
+          "fieldId": 66,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "The manager must resolve the actual access need. The broker’s existing role does not supply missing qualifications, but a separately established interpreting role is not ruled out."
+        },
+        {
+          "fieldId": 67,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after What the role is not?",
+          "after": "If this lesson is relevant to your work, which question would help you review the arrangement?"
+        },
+        {
+          "fieldId": 68,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Cultural Broker as a Role.",
+          "after": "For optional practice, distinguish two roles in one encounter and identify what competence, authority and explanation each requires."
+        },
+        {
+          "fieldId": 69,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Explain what the available evidence establishes and what still needs checking."
+        },
+        {
+          "fieldId": 70,
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and whether the arrangement should be retained, revised or referred for further review."
+        },
+        {
+          "fieldId": 71,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "title"
+          ],
+          "before": "If you hold the role — write the scope",
+          "after": "Define and review the scope of work"
+        },
+        {
+          "fieldId": 72,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "Who asked. What you will do. When you stop.",
+          "after": "Specify the purpose, participants, tasks and limits so everyone can distinguish the broker’s contribution from decisions held elsewhere."
+        },
+        {
+          "fieldId": 73,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "A one-page scope",
+          "after": "Questions for a written scope"
+        },
+        {
+          "fieldId": 74,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "What systems you bridge (unit and a community organization — not “all Somalis”).",
+          "after": "Purpose and relationships: identify the service problem, people or organizations involved, and the broker’s contribution. “Represent all Somali residents” is not a defined assignment; helping a program understand feedback on a specific outreach process is more precise."
+        },
+        {
+          "fieldId": 75,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Hours and pay.",
+          "after": "Support and work arrangements: clarify time, workload, supervision and applicable compensation or contracting arrangements with the responsible authority. Identify how the broker will obtain help when a request exceeds the agreed role."
+        },
+        {
+          "fieldId": 76,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "What you will not interpret, investigate, or teach.",
+          "after": "Tasks and boundaries: specify what the broker will do, what information may be shared, and which interpreting, educational or other responsibilities require separate competence and authorization. Agree how a changed request will be reviewed."
+        },
+        {
+          "fieldId": 77,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "items",
+            3
+          ],
+          "before": "Who the family still meets as the decision-maker (the worker, not the broker, unless the broker is the assigned worker).",
+          "after": "Decision responsibility and review: explain who can make the service or organizational decision, how the person receiving services will participate, and when the arrangement will be reviewed. The broker’s knowledge informs a decision; it does not automatically transfer authority."
+        },
+        {
+          "fieldId": 78,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For optional practice, review a proposed scope for one task that is clear and one boundary that needs clarification."
+        },
+        {
+          "fieldId": 79,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A scope gives the broker responsibility for a decision that belongs to another role, leaving participants unclear about how to obtain a review."
+        },
+        {
+          "fieldId": 80,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Clarify the decision pathway and revise unsupported task assignments through the responsible authority, while retaining useful and authorized work."
+        },
+        {
+          "fieldId": 81,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “If you hold the role — write the scope” and apply it to one live DHS decision connected to Cultural Broker as a Role.",
+          "after": "Identify and resolve a gap in a proposed brokerage scope."
+        },
+        {
+          "fieldId": 82,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Who asked. What you will do. When you stop.",
+          "after": "A written scope should make tasks, support, information boundaries and decision responsibility understandable."
+        },
+        {
+          "fieldId": 83,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Clarify changed requests before assuming that the existing role covers them."
+        },
+        {
+          "fieldId": 84,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Preserve useful authorized work while resolving a task that exceeds the broker’s competence or authority."
+        },
+        {
+          "fieldId": 85,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Explain your reasoning in the optional scenario and compare the feedback. No personal disclosure or saved commitment is required."
+        },
+        {
+          "fieldId": 86,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, review a proposed scope for one task that is clear and one boundary that needs clarification. Use fictional or authorized work and omit confidential details."
+        },
+        {
+          "fieldId": 87,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "A fictional DHS program drafts a scope asking a broker to explain a referral process and gather participant feedback. It also says the broker will “resolve eligibility disagreements,” although the broker has no eligibility decision-making authority. Time and reporting arrangements are otherwise clear."
+        },
+        {
+          "fieldId": 88,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "Which response preserves the useful work while addressing the gap?"
+        },
+        {
+          "fieldId": 89,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Keep the wording because a trusted broker should be able to settle any disagreement."
+        },
+        {
+          "fieldId": 90,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "Trust and knowledge do not create eligibility decision-making authority."
+        },
+        {
+          "fieldId": 91,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Cancel all brokerage work because the draft contains one task outside the role."
+        },
+        {
+          "fieldId": 92,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "The defined communication and feedback work may still be useful. The unsupported decision task needs correction, not necessarily abandonment of the entire arrangement."
+        },
+        {
+          "fieldId": 93,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Clarify the broker’s explanatory and feedback role, identify the authorized eligibility or appeal route, and revise the unsupported decision task with the responsible authority."
+        },
+        {
+          "fieldId": 94,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "A precise scope can preserve the broker’s contribution while making decision and review responsibilities visible to participants."
+        },
+        {
+          "fieldId": 95,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after If you hold the role — write the scope?",
+          "after": "If this lesson is relevant to your work, which question would help you review the arrangement?"
+        },
+        {
+          "fieldId": 96,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Cultural Broker as a Role.",
+          "after": "For optional practice, review a proposed scope for one task that is clear and one boundary that needs clarification."
+        },
+        {
+          "fieldId": 97,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Explain what the available evidence establishes and what still needs checking."
+        },
+        {
+          "fieldId": 98,
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and whether the arrangement should be retained, revised or referred for further review."
+        },
+        {
+          "fieldId": 99,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "title"
+          ],
+          "before": "Name the role or stop extracting labor",
+          "after": "Check whether the arrangement works"
+        },
+        {
+          "fieldId": 100,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "Then use Disability and Language if both access gates are still failing.",
+          "after": "Review the broker’s contribution, the participant’s experience and unresolved access needs before deciding whether the arrangement should continue or change."
+        },
+        {
+          "fieldId": 101,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Apply this",
+          "after": "Review the work, not just the role description"
+        },
+        {
+          "fieldId": 102,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            0
+          ],
+          "before": "Are you using a person as a broker without a written role?",
+          "after": "Compare the actual requests with the agreed scope. Ask whether the broker, staff and participants understand the same purpose and boundaries, and whether the broker has the time and support to carry out the work."
+        },
+        {
+          "fieldId": 103,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            1
+          ],
+          "before": "Write the scope or stop the request.",
+          "after": "Use relevant evidence to distinguish a functioning arrangement from a gap. A completed meeting or positive staff impression does not establish that the person understood the decision or could participate. Retain sound practice; address identified problems through the responsible process."
+        },
+        {
+          "fieldId": 104,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "items",
+            2
+          ],
+          "before": "Book the interpreter separately.",
+          "after": "Confirm language and disability-access arrangements when either is relevant. Brokerage does not replace those responsibilities. One person may hold more than one role only when the applicable competence and authorization are established; separate responsibilities do not always require separate people."
+        },
+        {
+          "fieldId": 105,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For optional practice, identify evidence that a brokerage arrangement is useful and what additional information would reveal an unresolved access need."
+        },
+        {
+          "fieldId": 106,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The review counts meetings or staff satisfaction while overlooking a participant’s unresolved access concern."
+        },
+        {
+          "fieldId": 107,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Connect the concern to the responsible access process and check the result with the participant, preserving the parts of the arrangement that work."
+        },
+        {
+          "fieldId": 108,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Name the role or stop extracting labor” and apply it to one live DHS decision connected to Cultural Broker as a Role.",
+          "after": "Use participant experience and operational evidence to review a brokerage arrangement."
+        },
+        {
+          "fieldId": 109,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Then use Disability and Language if both access gates are still failing.",
+          "after": "Evidence of success includes the participant’s ability to use the service, not only a completed meeting."
+        },
+        {
+          "fieldId": 110,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "An access problem may require another responsible process even when the brokerage arrangement is working."
+        },
+        {
+          "fieldId": 111,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Retain a supported arrangement when evidence warrants it and respond to identified gaps within the relevant authority."
+        },
+        {
+          "fieldId": 112,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "Explain your reasoning in the optional scenario and compare the feedback. No personal disclosure or saved commitment is required."
+        },
+        {
+          "fieldId": 113,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, identify evidence that a brokerage arrangement is useful and what additional information would reveal an unresolved access need. Use fictional or authorized work and omit confidential details."
+        },
+        {
+          "fieldId": 114,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+          "after": "In a fictional follow-up, a broker’s scope and work arrangements are clear. Staff report that meetings run smoothly. A participant says they understand the discussion but still cannot use the next-step contact method because of a disability-access barrier. The manager proposes declaring the arrangement successful based on staff feedback alone."
+        },
+        {
+          "fieldId": 115,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "prompt"
+          ],
+          "before": "What should happen before the work is locked?",
+          "after": "What would make the review more useful?"
+        },
+        {
+          "fieldId": 116,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use the usual process now and ask for feedback after implementation.",
+          "after": "Count smooth meetings as proof that all access needs have been met."
+        },
+        {
+          "fieldId": 117,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design.",
+          "after": "Staff experience is one source of evidence; it does not resolve the participant’s reported barrier."
+        },
+        {
+          "fieldId": 118,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Ask one colleague with relevant lived experience to approve the plan.",
+          "after": "Assign the broker responsibility for fixing every disability-access issue."
+        },
+        {
+          "fieldId": 119,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility.",
+          "after": "The broker can help communicate the concern within their role, but a reported barrier may require action by a different responsible process or specialist."
+        },
+        {
+          "fieldId": 120,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Retain the supported brokerage work where it is functioning, route the reported barrier to the appropriate access process, and check whether the participant can use the next step."
+        },
+        {
+          "fieldId": 121,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "The review distinguishes the broker’s contribution from unresolved organizational responsibilities. A sound part of the arrangement can remain while a specific barrier receives an authorized response."
+        },
+        {
+          "fieldId": 122,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Name the role or stop extracting labor?",
+          "after": "If this lesson is relevant to your work, which question would help you review the arrangement?"
+        },
+        {
+          "fieldId": 123,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Cultural Broker as a Role.",
+          "after": "For optional practice, identify evidence that a brokerage arrangement is useful and what additional information would reveal an unresolved access need."
+        },
+        {
+          "fieldId": 124,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Explain what the available evidence establishes and what still needs checking."
+        },
+        {
+          "fieldId": 125,
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Identify the responsible role and whether the arrangement should be retained, revised or referred for further review."
+        },
+        {
+          "fieldId": 126,
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "A scoped role. Not a people. Not the interpreter. Not EOAD.",
+          "after": "Clarify the broker’s contribution, support, role boundaries and decision responsibility."
+        },
+        {
+          "fieldId": 127,
+          "path": [
+            "jobAid",
+            "quote"
+          ],
+          "before": "If the only qualification is “you are Hmong,” that is not a role.",
+          "after": "Relevant experience matters; community identity alone does not define a work assignment."
+        },
+        {
+          "fieldId": 128,
+          "path": [
+            "jobAid",
+            "use",
+            "purpose"
+          ],
+          "before": "Use this aid while applying Cultural Broker as a Role to a current DHS policy, service, or workplace decision.",
+          "after": "Use this optional aid to review a fictional brokerage arrangement or work you are authorized to examine. It supports preparation and reflection, not a new staffing rule or substitute for formal duties."
+        },
+        {
+          "fieldId": 129,
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "If the only qualification is “you are Hmong,” that is not a role.",
+          "after": "Keep the person’s choices, the broker’s contribution and the agency’s decision responsibilities distinct. Omit identifying or confidential information from learning notes."
+        },
+        {
+          "fieldId": 130,
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            1
+          ],
+          "before": "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process.",
+          "after": "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the person or area responsible and follow the required process."
+        },
+        {
+          "fieldId": 131,
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, examine a fictional brokerage request or work you are authorized to review. Identify the purpose, relevant competence, role boundaries and responsible decision-maker. Explain whether the evidence supports retaining the arrangement, revising it or seeking further review. Keep confidential details out of learning notes and follow formal duties that apply."
+        },
+        {
+          "fieldId": 132,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "heading"
+          ],
+          "before": "Role",
+          "after": "Define the work"
+        },
+        {
+          "fieldId": 133,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            0
+          ],
+          "before": "Written scope.",
+          "after": "Specify the purpose, tasks, information boundaries and responsible decision-maker."
+        },
+        {
+          "fieldId": 134,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Paid.",
+          "after": "Clarify time, workload, supervision and applicable compensation or contracting arrangements through the responsible process."
+        },
+        {
+          "fieldId": 135,
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            2
+          ],
+          "before": "Named systems — not a whole people.",
+          "after": "Name the people or organizations involved and the contribution sought; do not assign representation of an entire community."
+        },
+        {
+          "fieldId": 136,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "heading"
+          ],
+          "before": "Not",
+          "after": "Check related responsibilities"
+        },
+        {
+          "fieldId": 137,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Hallway interpreter.",
+          "after": "Interpreting requires appropriate competence and authorization, even when the interpreter also acts as a broker."
+        },
+        {
+          "fieldId": 138,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "Unpaid educator.",
+          "after": "Staff education requires an agreed task and support; identity alone is not an assignment to teach others."
+        },
+        {
+          "fieldId": 139,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "Complaint door.",
+          "after": "Use the applicable complaint and reporting processes; brokerage does not authorize an investigation or decision."
+        },
+        {
+          "fieldId": 140,
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            3
+          ],
+          "before": "Tribal consultation.",
+          "after": "Government-to-government consultation follows its authorized process and cannot be replaced by a brokerage meeting."
+        },
+        {
+          "fieldId": 141,
+          "path": [
+            "sources",
+            0,
+            "title"
+          ],
+          "before": "NCCC — The Essential Role of Cultural Broker Programs (2004)",
+          "after": "NCCC — Bridging the Cultural Divide in Health Care Settings: The Essential Role of Cultural Broker Programs (2004)"
+        },
+        {
+          "fieldId": 142,
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "https://nccc.georgetown.edu/",
+          "after": "https://nccc.georgetown.edu/culturalbroker/Cultural_Broker_EN.pdf"
+        },
+        {
+          "fieldId": 143,
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Evidence for the role. Not a DHS job description.",
+          "after": "Background guidance on cultural-broker roles and organizational support. The health-care examples inform reflection; they are not a DHS job description or universal compensation requirement."
+        },
+        {
+          "fieldId": 144,
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "Tokenism — the trap this course refuses.",
+          "after": "Related learning on participation and tokenism, including the limits of assigning one person to represent a whole community."
+        },
+        {
+          "fieldId": 145,
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "Keep the jobs apart.",
+          "after": "Related guidance on establishing appropriate interpreting arrangements and clarifying responsibilities during an encounter."
+        }
+      ],
+      "referenceRepairs": [
+        {
+          "fieldId": 141,
+          "path": [
+            "sources",
+            0,
+            "title"
+          ],
+          "before": "NCCC — The Essential Role of Cultural Broker Programs (2004)",
+          "after": "NCCC — Bridging the Cultural Divide in Health Care Settings: The Essential Role of Cultural Broker Programs (2004)",
+          "reason": "Full-pack editorial revision: defined cultural-broker role, coherent qualifications, four distinct application cases and optional evidence-informed practice.",
+          "review": {
+            "status": "accepted",
+            "reviewer": "independent_review",
+            "date": "2026-11-15",
+            "evidence": "Independent reviewer confirmed against the NCCC 2004 guide: the new link is the NCCC PDF and its title page matches the full title."
+          }
+        },
+        {
+          "fieldId": 142,
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "https://nccc.georgetown.edu/",
+          "after": "https://nccc.georgetown.edu/culturalbroker/Cultural_Broker_EN.pdf",
+          "reason": "Full-pack editorial revision: defined cultural-broker role, coherent qualifications, four distinct application cases and optional evidence-informed practice.",
+          "review": {
+            "status": "accepted",
+            "reviewer": "independent_review",
+            "date": "2026-11-15",
+            "evidence": "Independent reviewer confirmed against the NCCC 2004 guide: the new link is the NCCC PDF and its title page matches the full title."
+          }
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-15",
+        "method": "Complete written course, assessment, job-aid and primary-source (NCCC 2004) review; 146 field changes accepted by independent review with 5 corrections. Receipt cultural-broker-course-acceptance.json.",
+        "limitations": [
+          "Original introductory recording/transcript, assessment flags and categories are unchanged.",
+          "The recorded introduction has not been revalidated against the revised written course.",
+          "The transfer prompt asks which question would help while its options are statements; left as is in an unscored reflection."
+        ]
+      }
     }
   ]
 }
