@@ -1,0 +1,89 @@
+{
+  "scope": "Three canonical authored body fields: two Water essay sections and two internal-file labels within one American business section. Full accepted section reconstruction; no recorded speech or new business-fact certification.",
+  "records": [
+    {
+      "manifest": "community-water-essay-framing-batch.json",
+      "recordId": "lib--content--water-we-swim-in--essay-sections-0",
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "sourcePath": [
+        "essay",
+        "sections",
+        0,
+        "body"
+      ],
+      "originalBodySha256": "41b3480abd08f2179b37f712316912b392ef6060e60b87bfd375c1d367e4581c",
+      "acceptedBodySha256": "c600b75b6ff19dad95d54c1a57c27f83e9e40863713b7b48a7547499dba10e20",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "water-essay-why-look-at-our-own-culture-0",
+        "water-essay-why-look-at-our-own-culture-1",
+        "water-essay-why-look-at-our-own-culture-2"
+      ],
+      "unchangedChunks": [],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited.",
+      "expectedNormalizedBodySha256": "677c7fb29c40d2af8b8ae849ebf9e64bc974245517d0475b1f8483b637aab373",
+      "allChunkIds": [
+        "water-essay-why-look-at-our-own-culture-0",
+        "water-essay-why-look-at-our-own-culture-1",
+        "water-essay-why-look-at-our-own-culture-2"
+      ]
+    },
+    {
+      "manifest": "community-water-essay-framing-batch.json",
+      "recordId": "lib--content--water-we-swim-in--essay-sections-13",
+      "sourceFile": "lib/content/water-we-swim-in.json",
+      "sourcePath": [
+        "essay",
+        "sections",
+        13,
+        "body"
+      ],
+      "originalBodySha256": "0669131b873086f91efb7ccb6745ed81f484c7d7ed61f555b933f01b7bf6fce4",
+      "acceptedBodySha256": "b1a5121a14301893b3c387f863f12d3004095692a9cd1a8b915e4abf81d8cba1",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "water-essay-frameworks-for-reflection-0",
+        "water-essay-frameworks-for-reflection-2",
+        "water-essay-frameworks-for-reflection-3"
+      ],
+      "unchangedChunks": [
+        "water-essay-frameworks-for-reflection-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited.",
+      "expectedNormalizedBodySha256": "1af7f704bd070ba3586f55b5c903ea2d592e3b8972ac29154c4062d56b9b418b",
+      "allChunkIds": [
+        "water-essay-frameworks-for-reflection-0",
+        "water-essay-frameworks-for-reflection-1",
+        "water-essay-frameworks-for-reflection-2",
+        "water-essay-frameworks-for-reflection-3"
+      ]
+    },
+    {
+      "manifest": "community-american-business-label-batch.json",
+      "recordId": "lib--content--community-360--american--sections-3",
+      "sourceFile": "lib/content/community-360/american.json",
+      "sourcePath": [
+        "sections",
+        3,
+        "body"
+      ],
+      "originalBodySha256": "5fd9b7f7544840cacd07fbb6ca86c32c4edf23ed17c329b2ba44fab0b00dd63b",
+      "acceptedBodySha256": "5af3e420aba1719029d19faa484be49141da8bbaea162c09e36a99abe7e5c081",
+      "status": "mapped_exact_section_reconstruction",
+      "matches": [
+        "profile-american-businesses-and-commercial-life-0",
+        "profile-american-businesses-and-commercial-life-2"
+      ],
+      "unchangedChunks": [
+        "profile-american-businesses-and-commercial-life-1"
+      ],
+      "proof": "Concatenated original export chunk tokens equal full canonical before; concatenated revised tokens equal full independently accepted after. Source links added separately where newly cited.",
+      "expectedNormalizedBodySha256": "5d5e14ca059c18679ed270fbf7d45a3cd6b1b507aae4084da2d462dc2b25d134",
+      "allChunkIds": [
+        "profile-american-businesses-and-commercial-life-0",
+        "profile-american-businesses-and-commercial-life-1",
+        "profile-american-businesses-and-commercial-life-2"
+      ]
+    }
+  ]
+}

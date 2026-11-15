@@ -4,11 +4,13 @@ import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
 import bundle from "../data/editorial/source-field-revisions.json";
 import proof from "../data/editorial/reviews/community-twenty-source-proof.json";
+import additionalProof from "../data/editorial/reviews/additional-section-source-proof.json";
 
 const docs = gunzipSync(readFileSync("data/kb/source/one-dsd-export.jsonl.gz")).toString("utf8").split("\n").filter(Boolean).map(line => JSON.parse(line));
 it("reconstructs every accepted complete section from changed and unchanged legacy chunks", () => {
   expect(proof.records).toHaveLength(16);
-  for (const record of proof.records) {
+  expect(additionalProof.records).toHaveLength(3);
+  for (const record of [...proof.records, ...additionalProof.records]) {
     const body = record.allChunkIds.map(id => {
       const original = docs.find(d => d.id === id);
       expect(original).toBeTruthy();
