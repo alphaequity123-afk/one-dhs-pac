@@ -95,8 +95,8 @@
             2
           ],
           "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
-          "after": "Integrate what you learn into a current DHS project through the Equity Analysis Toolkit.",
-          "reason": "Specifies the transfer of learning into current professional practice using an existing DHS resource."
+          "after": "If useful, apply the ideas to a fictional example or an appropriate work question. Consult the relevant review process when considering an actual DHS decision.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -732,8 +732,8 @@
             "appliedNextStep"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Choose a practice example or an appropriate work issue. Identify a proposed response and the role that can consider it; agree a follow-up where it is within your responsibility.",
-          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+          "after": "For optional practice, examine one checklist response. Distinguish an arrangement, such as an interpreter contract, from evidence that people can obtain the support. Identify a proportionate follow-up with the responsible role.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -852,8 +852,8 @@
             "prompt"
           ],
           "before": "What will you do differently this week after When the checklist is the right tool?",
-          "after": "What specific change will you make this week based on When the checklist is the right tool?",
-          "reason": "Refined prompt to direct the learner to a concrete, actionable next step."
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -878,8 +878,8 @@
             1
           ],
           "before": "Name the affected people, one process change, the owner, and a review date.",
-          "after": "Describe affected roles or groups without names, one proposed response, the responsible role, and how follow-up could occur.",
-          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1083,8 +1083,8 @@
             "appliedNextStep"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Choose a practice example or an appropriate work issue. Identify a proposed response and the role that can consider it; agree a follow-up where it is within your responsibility.",
-          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+          "after": "For optional practice, outline how a team could report back on a concern. State what was heard, what can be considered, who can respond, and how participants would learn the outcome.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1203,8 +1203,8 @@
             "prompt"
           ],
           "before": "What will you do differently this week after Ask, then date?",
-          "after": "What change will you implement this week based on Ask questions and set the review date?",
-          "reason": "Focused transfer prompt on application—not just 'difference' but specific action taken as a result."
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1229,8 +1229,8 @@
             1
           ],
           "before": "Name the affected people, one process change, the owner, and a review date.",
-          "after": "Describe affected roles or groups without names, one proposed process improvement, the responsible role, and a proportionate follow-up.",
-          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1301,6 +1301,199 @@
           "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
           "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
           "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a fictional example or an appropriate work issue. Describe affected roles or groups without names, identify what is known and uncertain, and recommend a proportionate next step to the responsible role. The evidence may support retaining a practice, revising it, or seeking further review.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a fictional example or an appropriate work issue. Describe affected roles or groups without names, identify what is known and uncertain, and recommend a proportionate next step to the responsible role. The evidence may support retaining a practice, revising it, or seeking further review.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "If useful to your work, compare a completed review with the question that prompted it. Explain what the evidence supports and what still needs to be asked; a completed form alone does not settle the concern.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Both are true?",
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Use the concept to examine the work, check what is known and uncertain, and agree a responsible next step.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "This uses the concept to improve inquiry without ranking people. Evidence may support retaining a sound practice, revising it, or referring an unresolved question; a change is not automatically the right result.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "If useful to your work, compare a completed review with the question that prompted it. Explain what the evidence supports and what still needs to be asked; a completed form alone does not settle the concern.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "If useful to your work, use a cultural brief to prepare an open question. Explain how you would check your interpretation with the person instead of predicting a preference from group membership.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after When a fact sheet is a trap?",
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Use the concept to examine the work, check what is known and uncertain, and agree a responsible next step.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "This uses the concept to improve inquiry without ranking people. Evidence may support retaining a sound practice, revising it, or referring an unresolved question; a change is not automatically the right result.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Organizational evidence. Not a person score.",
+          "after": "Georgetown’s National Center for Cultural Competence provides organizational self-assessment resources. Use the relevant tool’s guidance and examine supporting evidence; this course does not turn a checklist into a rating of a person.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "The checklist that is the method.",
+          "after": "Related program learning on the DHS Equity Analysis Toolkit. Check the current agency process and the scope of the decision rather than treating this course as the official procedure.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "When you need a role, not a fact sheet.",
+          "after": "Related program learning on cultural brokering as a role. Use it to examine when contextual knowledge or communication support may help, while still asking the person about their own priorities.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
         }
       ],
       "review": {
@@ -1310,6 +1503,15 @@
         "limitations": [
           "Recorded introductions remain unchanged to match their audio.",
           "Some retained generic practice prompts remain candidates for deeper instructional development."
+        ],
+        "followupReviews": [
+          {
+            "date": "2026-11-15",
+            "status": "accepted",
+            "changedFields": 23,
+            "reviewer": "root; coverage_review checked translation precision",
+            "scope": "Authored application, job-aid and source-note consistency only. No quiz flags or recorded text changed."
+          }
         ]
       }
     },
@@ -1398,8 +1600,8 @@
             2
           ],
           "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
-          "after": "Integrate concepts from this course into an active project within the Equity Analysis Toolkit.",
-          "reason": "Stronger active verb and specificity about applying concepts, not generic 'learning'."
+          "after": "If useful, apply the ideas to a fictional example or an appropriate work question. Consult the relevant review process when considering an actual DHS decision.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1408,8 +1610,8 @@
             "appliedNextStep"
           ],
           "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
-          "after": "Select a current topic from your work. In the application area, specify its intended audience, who experiences negative impact or additional effort, and one actionable change or escalation to propose.",
-          "reason": "Expanded the instruction for clarity, emphasizing specificity and the link to impact and responsibility, matching process detail expectations."
+          "after": "For optional practice, choose a fictional example or an appropriate work issue. Describe affected roles or groups without names, identify what is known and uncertain, and recommend a proportionate next step to the responsible role. The evidence may support retaining a practice, revising it, or seeking further review.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1448,8 +1650,8 @@
             "doNext"
           ],
           "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
-          "after": "Identify a current job responsibility or project in your area. Specify its intended stakeholders, potential barriers or burdens created, and one recommended change or escalation.",
-          "reason": "Clarified the instruction and audience, converted the entry into an explicit professional task."
+          "after": "For optional practice, choose a fictional example or an appropriate work issue. Describe affected roles or groups without names, identify what is known and uncertain, and recommend a proportionate next step to the responsible role. The evidence may support retaining a practice, revising it, or seeking further review.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1715,8 +1917,8 @@
             "next"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Select a current work process, identify a specific change or the need to escalate formally, assign responsibility to a team member, and set a clear date for review.",
-          "reason": "Clarified expectations for the next step and specified the importance of ownership and timeliness in workplace processes."
+          "after": "For optional practice, turn one developmental concept into a question about an observable work process. Explain what information could support or challenge your interpretation without assigning a stage to anyone.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1790,8 +1992,8 @@
             "appliedNextStep"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Select one active process, propose a concrete change or escalation, assign a responsible person, and set a review date for follow-up.",
-          "reason": "Aligned with workplace action sequencing and specificity required for follow-up in DHS work."
+          "after": "For optional practice, turn one developmental concept into a question about an observable work process. Explain what information could support or challenge your interpretation without assigning a stage to anyone.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -1856,8 +2058,8 @@
             "response"
           ],
           "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
-          "after": "Correct. Shared language about process enables the team to analyze and address real work issues, rather than categorizing individuals by perceived competence.",
-          "reason": "Clarified connection to team practice, emphasizing practical process improvement, not personal ranking."
+          "after": "This uses the concept to improve inquiry without ranking people. Evidence may support retaining a sound practice, revising it, or referring an unresolved question; a change is not automatically the right result.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2161,6 +2363,345 @@
           "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
           "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
           "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a fictional example or an appropriate work issue. Describe affected roles or groups without names, identify what is known and uncertain, and recommend a proportionate next step to the responsible role. The evidence may support retaining a practice, revising it, or seeking further review.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Maps, not badges?",
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Use the concept to examine the work, check what is known and uncertain, and agree a responsible next step.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, identify what a developmental model can help you ask and what it cannot establish. Separate questions about cultural difference from evidence about racism, access, and formal responsibilities.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after What these maps are not?",
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Use the concept to examine the work, check what is known and uncertain, and agree a responsible next step.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "This uses the concept to improve inquiry without ranking people. Evidence may support retaining a sound practice, revising it, or referring an unresolved question; a change is not automatically the right result.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, identify what a developmental model can help you ask and what it cannot establish. Separate questions about cultural difference from evidence about racism, access, and formal responsibilities.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team completes the learning without examining the concern, checking who may face a barrier, or identifying a responsible follow-up. Retaining a practice can be justified; leaving the concern unexamined is the failure.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "If relevant to your work, identify an assumption built into a routine process and ask how affected people experience it. Use the answer to consider retaining, revising, or referring the practice within the appropriate authority.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after How to use a map on an ordinary workday?",
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Use the concept to examine the work, check what is known and uncertain, and agree a responsible next step.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "This uses the concept to improve inquiry without ranking people. Evidence may support retaining a sound practice, revising it, or referring an unresolved question; a change is not automatically the right result.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "If relevant to your work, identify an assumption built into a routine process and ask how affected people experience it. Use the answer to consider retaining, revising, or referring the practice within the appropriate authority.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Choose follow-on learning that addresses a specific question, such as interpreting a disagreement or reviewing an encounter. Explain what evidence you would need before applying the concept to a work decision.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Next on this spine?",
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe affected roles or groups without names, the question to resolve, and the role that can consider a proportionate response.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Use the concept to examine the work, check what is known and uncertain, and agree a responsible next step.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "This uses the concept to improve inquiry without ranking people. Evidence may support retaining a sound practice, revising it, or referring an unresolved question; a change is not automatically the right result.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Choose follow-on learning that addresses a specific question, such as interpreting a disagreement or reviewing an encounter. Explain what evidence you would need before applying the concept to a work decision.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team completes the learning without examining the concern, checking who may face a barrier, or identifying a responsible follow-up. Retaining a practice can be justified; leaving the concern unexamined is the failure.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Map. Not administered here.",
+          "after": "This link opens related program learning on minimization, not Bennett’s original publication. The course distinguishes developmental concepts from an administered assessment.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "Evidence. Not a DHS badge.",
+          "after": "UNESCO’s document repository is a starting point for locating its work on intercultural competence. The link is a repository, not evidence that this course confers a qualification.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "The floor this legend belongs to.",
+          "after": "Related program learning on how emphasizing sameness can leave relevant differences unexamined. Use the concept to ask about a practice rather than label a person or community.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
         }
       ],
       "review": {
@@ -2174,6 +2715,15 @@
         "evidenceSources": [
           "https://www.idrinstitute.org/dmis/",
           "https://www.idiinventory.com/idc"
+        ],
+        "followupReviews": [
+          {
+            "date": "2026-11-15",
+            "status": "accepted",
+            "changedFields": 33,
+            "reviewer": "root; coverage_review checked translation precision",
+            "scope": "Authored application, job-aid and source-note consistency only. No quiz flags or recorded text changed."
+          }
         ]
       }
     },
@@ -2353,8 +2903,8 @@
             "prompt"
           ],
           "before": "What will you do differently this week after The sentence is a gate?",
-          "after": "What will you do differently this week as a result of understanding 'The sentence is a gate?'",
-          "reason": "Reworded to provide a clear, specific prompt directly tied to the lesson's central idea."
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2539,8 +3089,8 @@
             "next"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Select a current work item, document one specific action or escalation, designate an owner for the change, and set a definite date for review and follow-up.",
-          "reason": "Specifies each step for accountability, ensuring practical tracking in line with DHS process standards."
+          "after": "For optional practice, revise a short public or fictional passage for clarity while preserving conditions, deadlines, and necessary terms. Compare versions and explain why each proposed change helps the intended reader.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2614,8 +3164,8 @@
             "appliedNextStep"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Select a real-time DHS assignment, document an action or escalation, record the designated responsible owner, and identify the scheduled review date for follow-up.",
-          "reason": "Clarifies process and record requirements for accountability in DHS work."
+          "after": "For optional practice, revise a short public or fictional passage for clarity while preserving conditions, deadlines, and necessary terms. Compare versions and explain why each proposed change helps the intended reader.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2708,8 +3258,8 @@
             "label"
           ],
           "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
-          "after": "Identify the specific work product, the people affected, all access and legal requirements, viable alternatives, the responsible owner, and the scheduled review date.",
-          "reason": "Provides clarity and structure to the recommended action, specifying each element needed."
+          "after": "Identify the document, intended reader groups, access concern, and applicable requirements; agree a proportionate review with the responsible role.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2722,8 +3272,8 @@
             "response"
           ],
           "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
-          "after": "Correct. A specific, live process improved through this approach creates clear accountability and allows measurable follow-up.",
-          "reason": "Clarifies why the recommended approach is correct in terms of measurable, trackable improvement."
+          "after": "This connects the concern to evidence and a role that can respond. A review may support retaining sound wording, clarifying an explanation, or arranging additional support. Making a change alone does not establish that the communication works.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2734,8 +3284,8 @@
             "prompt"
           ],
           "before": "What will you do differently this week after How to write so someone can act?",
-          "after": "What specific change will you make this week to apply the guidance from Writing for action?",
-          "reason": "Clarifies that a specific, actionable change should result from the lesson."
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2760,8 +3310,8 @@
             1
           ],
           "before": "Name the affected people, one process change, the owner, and a review date.",
-          "after": "Identify who is affected by the change, specify one clear process adjustment, record who is responsible for implementation, and set a follow-up date.",
-          "reason": "Clarifies that participants need to document roles, steps, and schedule review—consistent with workplace process."
+          "after": "Describe intended reader groups without names, the question to resolve, and the role that can review the wording or support needed.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2937,8 +3487,8 @@
             "failure"
           ],
           "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
-          "after": "If the team stops at training without updating documents or assigning responsibility, no effective change or review occurs, and the burden remains unexamined.",
-          "reason": "Expanded to describe the real-world problem; explains why failing to assign ownership and review burden is inadequate, increasing specificity."
+          "after": "The team leaves an identified communication concern unexamined or gives no explanation of its response. A documented review may support retaining wording, revising it, or arranging additional support.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -2950,8 +3500,8 @@
             "next"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Select a current work product, identify one actionable revision or formal escalation, designate a responsible person, and set a review date for follow-up.",
-          "reason": "Clarified for action and accountability. Each step is specified as it must occur in DHS practice."
+          "after": "If this applies to your work, review an authorized document with the responsible role. Recommend retaining or revising wording, adding an explanation, or arranging support according to the evidence and applicable requirements.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -3025,8 +3575,8 @@
             "appliedNextStep"
           ],
           "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
-          "after": "Select a current work product, document one substantive revision or escalation, assign responsibility, and note a review date.",
-          "reason": "Clear, sequential, and refers consistently to the steps for documenting and following up a change or escalation in DHS."
+          "after": "If this applies to your work, review an authorized document with the responsible role. Recommend retaining or revising wording, adding an explanation, or arranging support according to the evidence and applicable requirements.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -3145,8 +3695,8 @@
             "prompt"
           ],
           "before": "What will you do differently this week after Rewrite one page?",
-          "after": "What specific action will you take this week after applying Revise one page for clarity?",
-          "reason": "Updates the prompt for clarity and consistency with revised lesson title and focus on explicit action."
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -3171,8 +3721,8 @@
             1
           ],
           "before": "Name the affected people, one process change, the owner, and a review date.",
-          "after": "Describe intended reader groups without identifying individuals, the proposed revision, the responsible role, and how its usefulness could be checked.",
-          "reason": "Editorial correction after full-source and independent review; preserves factual scope and learning purpose."
+          "after": "Describe intended reader groups without names, the question to resolve, and the role that can review the wording or support needed.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
         },
         {
           "path": [
@@ -3254,6 +3804,326 @@
           "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
           "after": "Use the practice decision to explain your reasoning. You may keep a private note about a next step; no personal reflection needs to be submitted.",
           "reason": "Removes unsupported tracking and compulsory personal reflection."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a public example or a document you are authorized to review. Explain what the reader needs to understand and do, check any required wording, and recommend retaining, revising, or referring the wording based on the evidence. Keep identifying and confidential information out of learning notes.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a public example or a document you are authorized to review. Explain what the reader needs to understand and do, check any required wording, and recommend retaining, revising, or referring the wording based on the evidence. Keep identifying and confidential information out of learning notes.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "For optional practice, choose a public example or a document you are authorized to review. Explain what the reader needs to understand and do, check any required wording, and recommend retaining, revising, or referring the wording based on the evidence. Keep identifying and confidential information out of learning notes.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            2
+          ],
+          "before": "Apply the learning to a current piece of work in the Equity Analysis Toolkit.",
+          "after": "If useful, apply the ideas to a fictional example or an appropriate work question. Consult the relevant review process when considering an actual DHS decision.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, examine a public or fictional notice. Identify its purpose, the reader’s next step, and any uncertainty about meaning or access. Explain what to retain, clarify, or refer to the responsible reviewer.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe intended reader groups without names, the question to resolve, and the role that can review the wording or support needed.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Identify the document, intended reader groups, access concern, and applicable requirements; agree a proportionate review with the responsible role.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This connects the concern to evidence and a role that can respond. A review may support retaining sound wording, clarifying an explanation, or arranging additional support. Making a change alone does not establish that the communication works.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, examine a public or fictional notice. Identify its purpose, the reader’s next step, and any uncertainty about meaning or access. Explain what to retain, clarify, or refer to the responsible reviewer.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, distinguish a wording issue from a need for language assistance or disability access. Explain what you would ask the person and which responsible role could help arrange the requested support.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after What this is not?",
+          "after": "How could you apply this lesson to a practice example or an appropriate work question?",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Describe intended reader groups without names, the question to resolve, and the role that can review the wording or support needed.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+          "after": "Identify the document, intended reader groups, access concern, and applicable requirements; agree a proportionate review with the responsible role.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record.",
+          "after": "This connects the concern to evidence and a role that can respond. A review may support retaining sound wording, clarifying an explanation, or arranging additional support. Making a change alone does not establish that the communication works.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For optional practice, distinguish a wording issue from a need for language assistance or disability access. Explain what you would ask the person and which responsible role could help arrange the requested support.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team completes the learning without examining the concern, checking who may face a barrier, or identifying a responsible follow-up. Retaining a practice can be justified; leaving the concern unexamined is the failure.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "Action first. One idea. The real word. Not a substitute for an interpreter.",
+          "after": "Make the purpose and next step clear while preserving meaning and arranging appropriate communication support.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "A form only a lawyer can finish is a closed gate.",
+          "after": "Ask whether the intended reader can find, understand, and act on the information. Clear wording does not replace translation, interpreting, or disability access.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            0
+          ],
+          "before": "Action and date first.",
+          "after": "State the purpose and next step clearly, including any applicable deadline.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "One idea per sentence.",
+          "after": "Separate instructions when combining them obscures an action or condition; explain necessary technical terms.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            2
+          ],
+          "before": "Read it out loud.",
+          "after": "Read the passage for meaning and organization, and seek appropriate feedback on what readers understand.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Translate vital documents.",
+          "after": "Identify vital documents, confirm the applicable language-access requirements, and arrange the required translation through the responsible process.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "Book the interpreter.",
+          "after": "Ask what communication support is needed and work with the responsible role to arrange it.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "Captions and ASL are not “plain English.”",
+          "after": "Treat captions, sign-language interpreting, and other disability-access arrangements as distinct from a plain-language rewrite.",
+          "reason": "Align optional application with evidence, role authority, and the revised teaching; do not require a change or imply a submission feature."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Health-literacy evidence. Not the staff file.",
+          "after": "The Center for Health Care Strategies provides health-literacy resources. Use the guidance to examine whether communication is understandable and usable for its intended audience.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "Easy-to-understand materials in the languages people use.",
+          "after": "National CLAS Standard 8 addresses understandable print and multimedia materials and signage in languages commonly used by the populations in the service area. Consult the standard in context; a learning summary does not establish which legal duties apply to a particular decision.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "Plain English does not replace this room.",
+          "after": "Related program learning on working with an interpreter. Clear English wording and language assistance address different needs; ask what support is needed rather than assuming one replaces the other.",
+          "reason": "Explain the source’s purpose and limits in plain language without claiming a broad repository is an exact primary publication."
         }
       ],
       "review": {
@@ -3263,6 +4133,15 @@
         "limitations": [
           "Recorded introductions remain unchanged to match their audio.",
           "Some retained generic practice prompts remain candidates for deeper instructional development."
+        ],
+        "followupReviews": [
+          {
+            "date": "2026-11-15",
+            "status": "accepted",
+            "changedFields": 39,
+            "reviewer": "root; coverage_review checked translation precision",
+            "scope": "Authored application, job-aid and source-note consistency only. No quiz flags or recorded text changed."
+          }
         ]
       }
     },
@@ -16981,6 +17860,15 @@
           "before": "Lesson 1, to take with you",
           "after": "Original course commentary on analysis after approval",
           "reason": "The quoted program-authored line no longer appears in revised lesson1; preserve words but correct attribution. Not a recorded quotation."
+        },
+        {
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Choose a current DHS proposal for practice. Identify who it is intended to serve and who may face barriers. Use the evidence to recommend retaining, revising or referring the approach, and identify who should review that recommendation."
         }
       ],
       "review": {
@@ -16996,6 +17884,15 @@
         "evidenceSources": [
           "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
           "https://mn.gov/oeoa/resources/equity-analysis-toolkit/"
+        ],
+        "followupReviews": [
+          {
+            "date": "2026-11-15",
+            "status": "accepted",
+            "changedFields": 1,
+            "reviewer": "root; coverage_review checked translation precision",
+            "scope": "Authored application, job-aid and source-note consistency only. No quiz flags or recorded text changed."
+          }
         ]
       }
     },
@@ -20418,6 +21315,15 @@
           "before": "https://mn.gov/dhs/",
           "after": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
           "reason": "Explicit source-link correction: Exact official DHS Equity Policy PDF read and verified, replacing generic agency homepage."
+        },
+        {
+          "path": [
+            "course",
+            "governance",
+            "toolkitQuestion"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Choose a current DHS decision to examine with the Equity Analysis Toolkit. Consider whom the practice serves, who may face additional burdens, and whether the evidence supports retaining, revising, or referring it for review."
         }
       ],
       "referenceRepairs": [
@@ -20478,6 +21384,15 @@
           "https://libguides.pratt.edu/c.php?g=1299784&p=9549288",
           "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/community/documents/Continuum_AntiRacist.pdf",
           "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf"
+        ],
+        "followupReviews": [
+          {
+            "date": "2026-11-15",
+            "status": "accepted",
+            "changedFields": 1,
+            "reviewer": "root; coverage_review checked translation precision",
+            "scope": "Authored application, job-aid and source-note consistency only. No quiz flags or recorded text changed."
+          }
         ]
       }
     },
