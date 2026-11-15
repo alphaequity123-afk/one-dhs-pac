@@ -24,6 +24,8 @@ import { applySourceRevisions, type SourceRevision } from "../../lib/kb/source-e
 import { assertRecordedResourceFidelity } from "../../lib/kb/recorded-fidelity.ts";
 import { syncCourseSourceAttribution } from "../../lib/kb/source-attribution.ts";
 import { applyLinkRepairs } from "../../lib/kb/link-repairs.ts";
+import { responsibleWording } from "../../lib/kb/responsible-wording.ts";
+import { withoutSystemNotices } from "../../lib/kb/system-notices.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -227,8 +229,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const reviewedCourses = JSON.parse(readFileSync(`${root}data/editorial/course-field-revisions.json`, "utf8")).courses;
   const attributed = process.argv.includes("--without-editorial") ? revised : syncCourseSourceAttribution(revised, reviewedCourses).resources;
   const linkRepairs = JSON.parse(readFileSync(`${root}data/editorial/link-repairs.json`, "utf8")).repairs;
-  const resources = process.argv.includes("--without-editorial") ? attributed : applyLinkRepairs(attributed, linkRepairs).resources;
+  const repaired = process.argv.includes("--without-editorial") ? attributed : applyLinkRepairs(attributed, linkRepairs).resources;
   const recordedBindings = JSON.parse(readFileSync(`${root}data/editorial/protected-recorded-resources.json`, "utf8")).entries;
+  // Owner rule: whoever holds a responsibility is "the person or area responsible", never an office.
+  // Recorded material keeps its exact words, so it still matches its audio.
+  const spoken = new Set<string>(recordedBindings.map((binding: { legacyId: string }) => binding.legacyId));
+  const resources = process.argv.includes("--without-editorial") ? repaired : repaired.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") ? resource
+    : { ...resource, title: responsibleWording(resource.title), summary: withoutSystemNotices(responsibleWording(resource.summary)), body: withoutSystemNotices(responsibleWording(resource.body)) });
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
   writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
