@@ -1,6 +1,6 @@
 /**
  * Load data/kb/resources.jsonl into the database, then split every resource into passages.
- *   node scripts/kb/load.ts [--embed]     (--embed also builds the meaning index with OpenAI embeddings)
+ *   node scripts/kb/load.ts [--embed|--no-embed]   (with OPENAI_API_KEY set, the meaning index is built automatically)
  * Safe to run again: resources are matched by slug, and unchanged passages keep their embeddings.
  */
 import postgres from "postgres";
@@ -10,8 +10,11 @@ import type { ImportResource } from "./build-import.ts";
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set.");
-const db = postgres(url, { max: 4, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp/.test(url) ? false : "require" });
-const withEmbeddings = process.argv.includes("--embed");
+const db = postgres(url, { max: 4, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : "require" });
+// Embeddings are built whenever a key is available (only new or changed passages are sent), so the deploy's
+// pre-step keeps the meaning index current. --embed makes the key required; --no-embed skips it.
+const withEmbeddings = process.argv.includes("--embed")
+  || (Boolean(process.env.OPENAI_API_KEY) && !process.argv.includes("--no-embed"));
 const embedder: Embedder | undefined = withEmbeddings ? async texts => {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw new Error("OPENAI_API_KEY is required for --embed.");

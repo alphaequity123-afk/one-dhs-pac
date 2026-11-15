@@ -7,7 +7,7 @@ export function sql(): postgres.Sql {
   if (!client) {
     const url = process.env.DATABASE_URL;
     if (!url) throw new Error("DATABASE_URL is not set.");
-    client = postgres(url, { max: 5, idle_timeout: 20, prepare: false, ssl: /localhost|127\.0\.0\.1|host=\/tmp/.test(url) ? false : "require" });
+    client = postgres(url, { max: 5, idle_timeout: 20, prepare: false, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : "require" });
   }
   return client;
 }
