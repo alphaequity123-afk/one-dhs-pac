@@ -887,6 +887,297 @@
           "reason": "Preserve evidence-led choice rather than requiring change regardless of findings."
         }
       ]
+    },
+    {
+      "legacyId": "asset-614a6c49d1db874a7512fff26172717e",
+      "href": "/equity-framework",
+      "sourceSha256": "3e5cbfb566b79d9a1d1a5dbafdaa020a19188eea1f784af73bd72175db19b167",
+      "changes": [
+        {
+          "field": "text",
+          "before": "An adapted planning framework for connecting six practice pillars, an improvement cycle, measures and practical resources. The program constitution is the operational spine and governing source; these pillars support its application and do not replace its duties, roles or requirements.",
+          "after": "This adapted planning framework connects six practice pillars, an improvement cycle, measures and practical resources. Use it alongside the proposed program charter. Neither document replaces applicable law, official DHS policy or the authority of the people responsible for a decision.",
+          "sourceFile": "lib/program/equity-framework.ts",
+          "sourcePath": [
+            "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-3",
+            "0"
+          ],
+          "sourceRecordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-3",
+          "sourceManifest": "community-equity-framework-batch.json",
+          "reason": "Clarify proposed guidance, verified app behavior, evidence limits or official authority; avoid automatic requirements and outcome claims."
+        },
+        {
+          "field": "summary",
+          "before": "An adapted planning framework for connecting six practice pillars, an improvement cycle, measures and practical resources. The program constitution is the operational spine and governing source; these pillars support its application and do not replace its duties, roles or requirements.",
+          "after": "This adapted planning framework connects six practice pillars, an improvement cycle, measures and practical resources. Use it alongside the proposed program charter. Neither document replaces applicable law, official DHS policy or the authority of the people responsible for a decision.",
+          "sourceFile": "lib/program/equity-framework.ts",
+          "sourcePath": [
+            "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-3",
+            "0"
+          ],
+          "sourceRecordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-3",
+          "sourceManifest": "community-equity-framework-batch.json",
+          "reason": "Clarify proposed guidance, verified app behavior, evidence limits or official authority; avoid automatic requirements and outcome claims."
+        },
+        {
+          "field": "text",
+          "before": "The Equity Strategic Framework makes equity, access and belonging a sustained part of leadership practice, workforce systems, service delivery, community relationships and decision-making. It moves the organization from isolated activities toward coordinated, measurable and accountable equity work.¹ Use its pillars and improvement cycle as optional planning aids under the program constitution. Confirm applicable policy, source authority and responsible decisions for the work; a suggested pillar or measure does not establish a requirement.",
+          "after": "The Equity Strategic Framework is intended to connect leadership, workforce practices, service delivery, community relationships and decisions with sustained equity work.¹ Its pillars and improvement cycle are optional planning aids. Confirm applicable policy, source authority and responsibility for each decision. A suggested activity or measure does not create a new agency requirement or demonstrate that an outcome has improved.",
+          "sourceFile": "lib/program/equity-framework.ts",
+          "sourcePath": [
+            "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-4",
+            "0"
+          ],
+          "sourceRecordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-4",
+          "sourceManifest": "community-equity-framework-batch.json",
+          "reason": "Clarify proposed guidance, verified app behavior, evidence limits or official authority; avoid automatic requirements and outcome claims."
+        },
+        {
+          "field": "text",
+          "before": "Require an equity impact review for significant policies, programs, contracts, budget decisions and organizational changes.",
+          "after": "Use current DHS Equity Policy and the official Toolkit to determine the review required for policies, programs, contracts, budgets and organizational changes.",
+          "sourceFile": "lib/program/equity-framework.ts",
+          "sourcePath": [
+            "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+            "7"
+          ],
+          "sourceRecordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+          "sourceManifest": "community-equity-framework-batch.json",
+          "reason": "Clarify proposed guidance, verified app behavior, evidence limits or official authority; avoid automatic requirements and outcome claims."
+        },
+        {
+          "field": "text",
+          "before": "Use trained interview panels that rotate members, ask the same job-related questions and score against the same written criteria.",
+          "after": "Use trained interview panels, consistent job-related core questions and written scoring criteria, with needed accommodations. Arrange panel participation with the hiring authority.",
+          "sourceFile": "lib/program/equity-framework.ts",
+          "sourcePath": [
+            "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+            "24"
+          ],
+          "sourceRecordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+          "sourceManifest": "community-equity-framework-batch.json",
+          "reason": "Clarify proposed guidance, verified app behavior, evidence limits or official authority; avoid automatic requirements and outcome claims."
+        },
+        {
+          "field": "text",
+          "before": "Formalize Tribal consultation processes and make sure staff complete appropriate consultation training.",
+          "after": "Follow established government-to-government consultation procedures with the authorized Tribal relations office, and confirm the appropriate training for staff.",
+          "sourceFile": "lib/program/equity-framework.ts",
+          "sourcePath": [
+            "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+            "76"
+          ],
+          "sourceRecordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+          "sourceManifest": "community-equity-framework-batch.json",
+          "reason": "Clarify proposed guidance, verified app behavior, evidence limits or official authority; avoid automatic requirements and outcome claims."
+        },
+        {
+          "field": "text",
+          "before": "Require corrective-action plans when targets are not met or disparities worsen.",
+          "after": "Review missed targets or worsening disparities with the responsible offices, examine the evidence and agree on any corrective action required.",
+          "sourceFile": "lib/program/equity-framework.ts",
+          "sourcePath": [
+            "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+            "93"
+          ],
+          "sourceRecordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+          "sourceManifest": "community-equity-framework-batch.json",
+          "reason": "Clarify proposed guidance, verified app behavior, evidence limits or official authority; avoid automatic requirements and outcome claims."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-6d04f26f3066b238870e5e7bb916f351",
+      "href": "/learn/leadership-styles/directive#conflict",
+      "sourceSha256": "5cf4b5f63f228a0ecd8ed6eed451080449cb56f9487839ac2fad032eaa348553",
+      "changes": [
+        {
+          "field": "text",
+          "before": "“I'm making the call. The notice goes out on time with a short message, in the languages we most often receive requests for, that says how to get help. Full translations follow within ten business days. I own this decision. In a month we will check whether anyone missed something because of it, and we will change our timeline for the next notice.”",
+          "after": "“I will confirm the notice requirements and language-access arrangements with the responsible staff before release. We need a plan that meets the deadline and lets affected families understand and act on the notice. If those requirements cannot both be met, I will raise the conflict with the authorized decision-maker now. We will review what happened and improve preparation for the next notice.”",
+          "sourceFile": "lib/content/leadership-styles-lessons.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-1",
+            "9"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-1",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-3d7c21775e75017df31da7607304142e",
+      "href": "/learn/leadership-styles/servant#conflict",
+      "sourceSha256": "13624a2f9f318697319de6c42f2fdd580008f7bc8bbe2ef2e468848ea961cb5a",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The leader treats the extra work as real work. They stop routing interpreting to staff unless it is a recognized part of the job, arrange professional interpreting through the usual process, recognize the work already done, and adjust the newer staff member's workload. Then they ask both colleagues what support they need.",
+          "after": "The leader treats the extra work as real work. They stop informal interpreting assignments, arrange qualified interpreting through the established process, and check whether any staff interpreting role is authorized and appropriately qualified. They recognize the work already done, review the newer staff member's workload, and ask both colleagues what support they need.",
+          "sourceFile": "lib/content/leadership-styles-lessons.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-3",
+            "9"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-3",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-2661a375559fc1df69eace765378fb0a",
+      "href": "/learn/leadership-styles/transformative#conflict",
+      "sourceSha256": "114e54f3f820daaa3a751117334fbee1a8da2956f0888b5d224f69a5a69fa5af",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The leader asks: Where did this documentation rule come from? Which documents are hardest to get, and for whom? What help do applicants get, and when? Who can change the rule? The leader involves applicants and community partners, and follows the Tribal consultation and coordination processes that apply to work affecting American Indian applicants. Then the team tests a change, such as accepting more kinds of documents or giving help earlier, and checks the results.",
+          "after": "The leader asks: Where did this documentation rule come from? Which documents are hardest to get, and for whom? What help do applicants get, and when? Who can change the rule? The leader involves applicants and community partners and checks with the responsible Tribal-relations office about any consultation or coordination obligations. With the required approval, the team tests an allowed change, such as accepting other permitted documents or providing help earlier, and checks the results.",
+          "sourceFile": "lib/content/leadership-styles-lessons.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-6",
+            "9"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-6",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-47c64658a24bfb80a93033b518425584",
+      "href": "/learn/leadership-styles/transactional#conflict",
+      "sourceSha256": "a0a4cd3cf1127070d1b0d875b7b7a64e83856f64a6c0644af40899c1e40c10d5",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The leader posts openings in one place with a reasonable response window, uses a rotation, and tracks who is offered hours and who accepts them by schedule type. The leader reviews whether “available on short notice” is really required, since it may disadvantage caregivers.",
+          "after": "The leader checks the applicable scheduling rules and bargaining agreement with Human Resources. Within those requirements, the leader makes openings visible, provides an appropriate response window, and reviews who receives offers and who accepts them. The review asks whether short-notice availability is necessary for the work and how the process affects staff with different schedules or caring responsibilities.",
+          "sourceFile": "lib/content/leadership-styles-lessons.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-9",
+            "8"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-9",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-43f41d824e4f8c1cee45726d9677859a",
+      "href": "/learn/leadership-styles/procedural#when-to-use",
+      "sourceSha256": "7a9cc08eb1fe81b1ea90dc85cf7c3476d609de9c2508d1606431289410d144c2",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Following the procedure would delay an urgent access fix.",
+          "after": "A procedure is being used as a reason to leave an urgent access barrier unresolved. Seek an authorized timely response while following applicable requirements.",
+          "sourceFile": "lib/content/leadership-styles-lessons.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-10",
+            "21"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-10",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-77d856ac2c1b59de61e82b12938b7428",
+      "href": "/learn/leadership-styles/adaptive-situational#when-to-use",
+      "sourceSha256": "0daf7d687dc76a9572794b30e03b08e3f9fdf063cc7649832b6c58cf1ff9bd8f",
+      "changes": [
+        {
+          "field": "text",
+          "before": "State the reason for any difference in treatment.",
+          "after": "Explain the work-related reasons for differences in support or treatment without disclosing another employee's disability, accommodation, or other private information.",
+          "sourceFile": "lib/content/leadership-styles-lessons.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-12",
+            "24"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-12",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-e1e59a21541d0879d945059415e983e0",
+      "href": "/learn/leadership-styles/scenarios#scenario-accessible-meetings",
+      "sourceSha256": "51033e7c464079a41afedb4ce107c4a977743408663a276cb1f5d516df166033",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Reasonable accommodation requests follow the agency's established accommodation process. A supervisor should not decide whether a disability is real, ask for medical details, or put the question to coworkers. The supervisor's job is to connect the person to the process promptly, keep the disclosure private, and meanwhile remove barriers that can be removed for everyone. Access is not something a team votes on.",
+          "after": "Reasonable accommodation requests follow the agency's established process. A supervisor should not put the request to coworkers or make assumptions about whether a disability is real. Connect the person promptly with the designated decision-maker, explain who needs the information to handle the request, and protect it from unnecessary disclosure. Supporting information belongs in the authorized process. Meanwhile, address access barriers within your authority; a team vote does not decide an individual request.",
+          "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-1",
+            "8"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-1",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-783540ee29aeaabf2854a26d3537f8ec",
+      "href": "/learn/leadership-styles/scenarios#scenario-scarce-resources",
+      "sourceSha256": "23aac929b6e43a0281308fdbd041093173e8c4bcc2d0ea442eca7b2752253e09",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The Department of Human Services (DHS) Equity Policy and the Equity Analysis Toolkit are existing agency requirements for examining how a budget decision affects people. The person or area with budget authority makes the final decision. Using the toolkit does not decide the answer; it structures the comparison.",
+          "after": "DHS Equity Policy sets requirements for applying an equity lens to budget work; the official Equity Analysis Toolkit supports that review. First confirm any existing language-access, accessibility, or other obligations with the responsible office; a choice between proposed projects does not suspend those duties. The person with budget authority decides among the available lawful options. The Toolkit structures the comparison rather than deciding the answer.",
+          "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-4",
+            "7"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-4",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-1af829a25282ff2e8a4c296ab91423e6",
+      "href": "/learn/leadership-styles/scenarios#scenario-leader-repair",
+      "sourceSha256": "7133931e4af0b0144ee4fd61ea1181d50f38ce57dd996b5bc10267ad182d5b0e",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is a leadership repair, not usually a formal matter. But if a staff member raises a pattern of treatment based on race or national origin, it should be handled through the authorized process. The manager should not ask the staff member to make the manager feel better.",
+          "after": "Correct the credit and address the repeated name confusion. Repair does not replace any applicable reporting or response obligation when the conduct raises a concern about race or national origin. Use the authorized process rather than deciding that an apology settles the concern. Do not ask the staff member to reassure the manager.",
+          "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-6",
+            "7"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-6",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        },
+        {
+          "field": "text",
+          "before": "The mistake becomes a charming quirk. It ignores that the confusion is not random and that it cost someone credit.",
+          "after": "The response treats a repeated mistake as a charming quirk and avoids its effect on professional recognition. The example calls for examining the pattern; it does not establish the manager's motive.",
+          "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+          "sourcePath": [
+            "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-6",
+            "8"
+          ],
+          "sourceRecordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-6",
+          "sourceManifest": "community-leadership-final-batch.json",
+          "reason": "Preserve illustrative leadership distinction while clarifying authority, formal duties, privacy, or evidence limits."
+        }
+      ]
     }
   ],
   "intentionalExclusions": [

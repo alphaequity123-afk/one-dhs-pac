@@ -337,6 +337,434 @@
       ],
       "excludedMatches": [],
       "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-2",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-3",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-4",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-5",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-6",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-7",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-8",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-9",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-10",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-11",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-12",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-constitution-resources-batch.json",
+      "recordId": "lib--program--constitution.ts--foundationResponsibilities-13",
+      "fieldId": 1,
+      "sourceFile": "lib/program/constitution.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-3",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [
+        "asset-614a6c49d1db874a7512fff26172717e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-4",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [
+        "asset-614a6c49d1db874a7512fff26172717e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+      "fieldId": 7,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [
+        "asset-614a6c49d1db874a7512fff26172717e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+      "fieldId": 24,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [
+        "asset-614a6c49d1db874a7512fff26172717e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+      "fieldId": 76,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [
+        "asset-614a6c49d1db874a7512fff26172717e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-11",
+      "fieldId": 93,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [
+        "asset-614a6c49d1db874a7512fff26172717e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-15",
+      "fieldId": 3,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-15",
+      "fieldId": 13,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-15",
+      "fieldId": 23,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-15",
+      "fieldId": 25,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-15",
+      "fieldId": 38,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-15",
+      "fieldId": 42,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-23",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-23",
+      "fieldId": 2,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-23",
+      "fieldId": 4,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-23",
+      "fieldId": 5,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-31",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-31",
+      "fieldId": 3,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-34",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-35",
+      "fieldId": 7,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-40",
+      "fieldId": 1,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-equity-framework-batch.json",
+      "recordId": "lib--program--equity-framework.ts--EQUITY_FRAMEWORK-44",
+      "fieldId": 0,
+      "sourceFile": "lib/program/equity-framework.ts",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-1",
+      "fieldId": 9,
+      "sourceFile": "lib/content/leadership-styles-lessons.ts",
+      "matches": [
+        "asset-6d04f26f3066b238870e5e7bb916f351"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-3",
+      "fieldId": 9,
+      "sourceFile": "lib/content/leadership-styles-lessons.ts",
+      "matches": [
+        "asset-3d7c21775e75017df31da7607304142e"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-6",
+      "fieldId": 9,
+      "sourceFile": "lib/content/leadership-styles-lessons.ts",
+      "matches": [
+        "asset-2661a375559fc1df69eace765378fb0a"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-9",
+      "fieldId": 8,
+      "sourceFile": "lib/content/leadership-styles-lessons.ts",
+      "matches": [
+        "asset-47c64658a24bfb80a93033b518425584"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-10",
+      "fieldId": 21,
+      "sourceFile": "lib/content/leadership-styles-lessons.ts",
+      "matches": [
+        "asset-43f41d824e4f8c1cee45726d9677859a"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-lessons.ts--LEADERSHIP_STYLE_LESSONS-12",
+      "fieldId": 24,
+      "sourceFile": "lib/content/leadership-styles-lessons.ts",
+      "matches": [
+        "asset-77d856ac2c1b59de61e82b12938b7428"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-1",
+      "fieldId": 8,
+      "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+      "matches": [
+        "asset-e1e59a21541d0879d945059415e983e0"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-4",
+      "fieldId": 7,
+      "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+      "matches": [
+        "asset-783540ee29aeaabf2854a26d3537f8ec"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-6",
+      "fieldId": 7,
+      "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+      "matches": [
+        "asset-1af829a25282ff2e8a4c296ab91423e6"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
+    },
+    {
+      "manifest": "community-leadership-final-batch.json",
+      "recordId": "lib--content--leadership-styles-scenarios.ts--LEADERSHIP_SCENARIO_FAMILIES-6",
+      "fieldId": 8,
+      "sourceFile": "lib/content/leadership-styles-scenarios.ts",
+      "matches": [
+        "asset-1af829a25282ff2e8a4c296ab91423e6"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_field"
     }
   ]
 }
