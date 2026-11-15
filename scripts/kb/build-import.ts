@@ -20,6 +20,7 @@ import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/ad
 import { readableImportBody } from "../../lib/kb/import-text.ts";
 import { createHash } from "node:crypto";
 import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
+import { applySourceRevisions, type SourceRevision } from "../../lib/kb/source-editorial.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -208,7 +209,9 @@ export function addedCourseResources(course: AddedCourse): ImportResource[] {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const docs = applyParentReading(await readExport());
+  const sourceRevisionsPath = `${root}data/editorial/source-field-revisions.json`;
+  const sourceRevisions: SourceRevision[] = existsSync(sourceRevisionsPath) ? JSON.parse(readFileSync(sourceRevisionsPath, "utf8")).entries : [];
+  const docs = applyParentReading(applySourceRevisions(await readExport(), sourceRevisions));
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
   const built = buildImport(docs, classified, decisions);

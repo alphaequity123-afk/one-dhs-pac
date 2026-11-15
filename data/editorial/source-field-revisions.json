@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "review": {
+    "status": "accepted",
+    "method": "Root-reviewed canonical source edits, mapped by exact text and guarded by original export hash.",
+    "scope": "Eight source fields; no whole-resource editorial acceptance."
+  },
+  "entries": [
+    {
+      "legacyId": "profile-american-people-and-place-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "a466689d7d72df0910dbeef17d9eda2f3435ffd60338f9f5e9418434911e9148",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Many people stay put. Stacker's county ranking, built from 2024 five-year Census estimates, shows how rooted some places are. In Morrison County 86.8 percent of residents were born in Minnesota, and every county in its top 50 was above 70 percent (Stacker, Aug. 7, 2026). In the Compass profile, 87.8 percent of Minnesotans lived in the same home a year earlier, and 11.8 percent had moved from somewhere else in the U.S. (Minnesota Compass). No statewide born-in-Minnesota figure could be opened for this page.",
+          "after": "Many people stay put. Stacker's county ranking, built from 2024 five-year Census estimates, shows how rooted some places are. In Morrison County 86.8 percent of residents were born in Minnesota, and every county in its top 50 was above 70 percent (Stacker, Aug. 7, 2026). In the Compass profile, 87.8 percent of Minnesotans lived in the same home a year earlier, and 11.8 percent had moved from somewhere else in the U.S. (Minnesota Compass). This review did not obtain a statewide figure for residents born in Minnesota.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            0,
+            "body"
+          ],
+          "reason": "Describe the limits of this review precisely without implying that no newer evidence exists. Preserve all figures and sources."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-people-and-place-1",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "5849d458f322f9dc658bc6d5e9dd1bbb77ae7d782ba8f2de09916f54437ec7a8",
+      "changes": [
+        {
+          "field": "text",
+          "before": "People who answer \"American\" to the ancestry question. In the 2012 ACS, about 4 percent of Minnesotans wrote \"American\" as their ancestry, compared with 29 percent who named Nordic roots and 35 percent German. The \"American\" group grew by 76,500 people, or 55.8 percent, over five years. The Star Tribune report, carried by the Grand Forks Herald, linked the rise to younger people from generations of intermarriage who no longer name one homeland (Grand Forks Herald, Sept. 21, 2013). That is the latest Minnesota figure that could be opened. It is more than a decade old, and newer census tables were not reachable.",
+          "after": "People who answer \"American\" to the ancestry question. In the 2012 ACS, about 4 percent of Minnesotans wrote \"American\" as their ancestry, compared with 29 percent who named Nordic roots and 35 percent German. The \"American\" group grew by 76,500 people, or 55.8 percent, over five years. The Star Tribune report, carried by the Grand Forks Herald, linked the rise to younger people from generations of intermarriage who no longer name one homeland (Grand Forks Herald, Sept. 21, 2013). This review obtained no newer Minnesota figure. The estimate is more than a decade old, and newer census tables were not accessible during the review.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            0,
+            "body"
+          ],
+          "reason": "Describe the limits of this review precisely without implying that no newer evidence exists. Preserve all figures and sources."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-minnesota-all-walks-of-life-2",
+      "href": "/minnesota-communities/minnesota",
+      "sourceSha256": "5bc8747f3a2bff719e66a1110c4275a0ca567672ac59cce2445cfb6b84c3b313",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The gap inside the averages. The comfortable averages hide wide differences by race. Minnesota Housing reports that in 2024, 77 percent of White households owned their homes, compared with 62 percent of Asian and Pacific Islander, 54 percent of Latino, 47 percent of Native American and 28 percent of Black households (Minnesota Housing). University of Minnesota professor Samuel L. Myers Jr. calls this \"the Minnesota Paradox\": by his account the state is one of the best places to live in America and, measured by racial gaps in unemployment, income, homeownership, arrests, test scores and more, among the worst for Black residents (Humphrey School, Roy Wilkins Center). He traces the gaps to policies that became \"baked in,\" including racial covenants and the destruction of Black neighborhoods for Interstate 94. MNopedia dates Minneapolis racial covenants to 1910 and their legal ban to 1953 (MNopedia, racial housing covenants). The Minnesota Spokesman-Recorder launched a 2024 essay series by residents working on the paradox (Minnesota Spokesman-Recorder, Nov. 14, 2024).",
+          "after": "Differences within the statewide averages. Statewide averages do not show how income, housing, and other conditions differ among racial groups. Minnesota Housing reports that in 2024, 77 percent of White households owned their homes, compared with 62 percent of Asian and Pacific Islander, 54 percent of Latino, 47 percent of Native American and 28 percent of Black households (Minnesota Housing). University of Minnesota professor Samuel L. Myers Jr. calls this \"the Minnesota Paradox\": by his account the state is one of the best places to live in America and, measured by racial gaps in unemployment, income, homeownership, arrests, test scores and more, among the worst for Black residents (Humphrey School, Roy Wilkins Center). He traces the gaps to policies that became \"baked in,\" including racial covenants and the destruction of Black neighborhoods for Interstate 94. MNopedia dates Minneapolis racial covenants to 1910 and their legal ban to 1953 (MNopedia, racial housing covenants). The Minnesota Spokesman-Recorder launched a 2024 essay series by residents working on the paradox (Minnesota Spokesman-Recorder, Nov. 14, 2024).",
+          "sourceFile": "lib/content/community-360/minnesota.json",
+          "sourcePath": [
+            "sections",
+            1,
+            "body"
+          ],
+          "reason": "Replace subjective comfortable-averages framing with the specific limitation taught by the figures, retaining every statistic, quotation and attribution."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-somali-disability-0",
+      "href": "/minnesota-communities/somali",
+      "sourceSha256": "320cbaa538a6bef9828998ac99c983ce4d962b41f86c8ea8516d752031418168",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Somali here means people who identify with Somalia or its diaspora, who differ in generation, region, education, faith practice and path to Minnesota, and Somali Bantu families may speak Maay Maay rather than standard Somali. Almost all the Minnesota research we found is about autism in children. We found no Minnesota study of physical, sensory, psychiatric or adult disability among Somali Minnesotans, and none on Deaf or DeafBlind Somali Minnesotans. Two main reports are more than ten years old.",
+          "after": "This background is intended to help you prepare questions. It does not describe any individual or family. Somali here refers to people who identify with Somalia or its diaspora, and who differ in generation, region, education, faith practices, and routes to Minnesota. Somali Bantu families may speak Maay Maay rather than standard Somali. Nearly all Minnesota research identified is about autism in children. We found no Minnesota study on physical, sensory, psychiatric, or adult disability among Somali Minnesotans, and none on Deaf or DeafBlind Somali Minnesotans. The two main reports cited are more than ten years old.",
+          "sourceFile": "lib/content/community-research/somali.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "reason": "Shortened and clarified several sentences for more direct, professional communication. Reframed opening and some transitions to improve flow and lead with guidance; used parallel structure for research limitations."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-9c8e35875e663596fdef8e56a8822985",
+      "href": "/community-outreach/organizations/adaptive-wilderness-within-reach",
+      "sourceSha256": "4cb2722fa689c0382b6253b6b64c417ba026217257bff2f8f9b3f8850cb1ba08",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022. It runs adaptive outdoor programs, such as kayaking, fishing, dog sledding and cross-country skiing, in the Ely area. Its stated mission is to make wild places more accessible for people with physical disabilities.",
+          "after": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022 that offers adaptive outdoor programs in the Ely area. Programs include kayaking, fishing, dog sledding, and cross-country skiing. Its stated mission is to make wild places more accessible to people with physical disabilities.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "summary"
+          ],
+          "reason": "Combined sentences for clarity and flow. Clarified that the mission statement is a direct claim of the organization. Kept concise overview at the start."
+        },
+        {
+          "field": "summary",
+          "before": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022. It runs adaptive outdoor programs, such as kayaking, fishing, dog sledding and cross-country skiing, in the Ely area. Its stated mission is to make wild places more accessible for people with physical disabilities.",
+          "after": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022 that offers adaptive outdoor programs in the Ely area. Programs include kayaking, fishing, dog sledding, and cross-country skiing. Its stated mission is to make wild places more accessible to people with physical disabilities.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "summary"
+          ],
+          "reason": "Combined sentences for clarity and flow. Clarified that the mission statement is a direct claim of the organization. Kept concise overview at the start."
+        },
+        {
+          "field": "text",
+          "before": "In its own words, \"people with physical disabilities\" and people living with permanent physical disabilities.",
+          "after": "The organization states it serves \"people with physical disabilities\" and individuals living with permanent physical disabilities.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "whoItServes"
+          ],
+          "reason": "Slightly revised for professional tone and to clarify quoted versus paraphrased wording."
+        },
+        {
+          "field": "text",
+          "before": "Ely, in northeastern Minnesota. Its mailing address is in Minneapolis.",
+          "after": "Programs operate in Ely, in northeastern Minnesota. The organization’s mailing address is in Minneapolis.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "whereItWorks"
+          ],
+          "reason": "Distinguish service area from mailing address without claiming headquarters are in Ely."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-2e3a4496475bafbcdd10621ae9604925",
+      "href": "/community-outreach/how-the-system-connects#structure",
+      "sourceSha256": "26c7f5f26ab0642c40a8c0831f1dd89548f608b21883568a4f480953da66e120",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The part of the Department of Human Services that holds the divisions for older adults and people with disabilities. Its divisions include the Aging and Adult Services Division, the Disability Services Division, the Nursing Facility Rates and Policy Division, and the Deaf, DeafBlind, and Hard of Hearing Services Division.",
+          "after": "This administration is part of the Department of Human Services and includes divisions serving older adults and people with disabilities. Its divisions include the Aging and Adult Services Division, the Disability Services Division, the Nursing Facility Rates and Policy Division, and the Deaf, DeafBlind, and Hard of Hearing Services Division.",
+          "sourceFile": "lib/content/hub/system-connections.json",
+          "sourcePath": [
+            "structure",
+            0,
+            "whatItDoesForDisabilityServices"
+          ],
+          "reason": "Use a complete sentence to explain the organizational relationship; preserve listed division names and source boundaries."
+        }
+      ]
+    },
+    {
+      "legacyId": "program-reading-reading-001",
+      "href": "/learn/readings/reading-001",
+      "sourceSha256": "607d7711b3aaba9c2d0a62ebd83df3cc3667aec15fb4b11508a2819b3601f968",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before she published this book, which is a plain-language guide to talking about race in the United States, written for people of color and for white readers who want to join these talks but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to talk about it protects the status quo rather than keeping the peace.",
+          "after": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before publishing this book. It is a plain-language guide to discussing race in the United States, written for people of color and for white readers who want to join these conversations but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to discuss it protects the status quo rather than keeping the peace.",
+          "sourceFile": "lib/content/reading-collection.json",
+          "sourcePath": [
+            0,
+            "overview",
+            0
+          ],
+          "reason": "Separate author background, audience, and attributed argument into connected sentences without strengthening or changing the author’s claim."
+        },
+        {
+          "field": "summary",
+          "before": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before she published this book, which is a plain-language guide to talking about race in the United States, written for people of color and for white readers who want to join these talks but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to talk about it protects the status quo rather than keeping the peace.",
+          "after": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before publishing this book. It is a plain-language guide to discussing race in the United States, written for people of color and for white readers who want to join these conversations but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to discuss it protects the status quo rather than keeping the peace.",
+          "sourceFile": "lib/content/reading-collection.json",
+          "sourcePath": [
+            0,
+            "overview",
+            0
+          ],
+          "reason": "Separate author background, audience, and attributed argument into connected sentences without strengthening or changing the author’s claim."
+        }
+      ]
+    }
+  ]
+}
