@@ -16998,6 +16998,3488 @@
           "https://mn.gov/oeoa/resources/equity-analysis-toolkit/"
         ]
       }
+    },
+    {
+      "courseId": "anti-racism-resource",
+      "sourceSha256": "a118cbaaf4caff9ca22f5af881664ebcf8a78e9bfb940a252fedeb7d3f2a3c12",
+      "changes": [
+        {
+          "path": [
+            "course",
+            "subtitle"
+          ],
+          "before": "See anti-racism as ordinary daily work rather than a poster on the wall. Privilege does the education, structure does the change, and the work moves along a continuum.",
+          "after": "Examine how racial privilege and institutional power shape everyday DHS decisions. Use evidence about organizational culture, tokenism, and the anti-racism continuum to assess practices and identify justified next steps.",
+          "reason": "Replaces slogans with a clear summary of the course concepts and their application to DHS work."
+        },
+        {
+          "path": [
+            "course",
+            "scope"
+          ],
+          "before": "For every DHS employee. Voluntary. No score. The Anti-Racism Resource Guide is evidence, not the staff file. Not a substitute for EOAD, labor relations, or Tribal consultation.",
+          "after": "For all DHS staff · Voluntary, unscored learning · No reflection submission required · Does not replace EOAD, labor relations, or Tribal consultation processes",
+          "reason": "Keeps the scope concise while clarifying participation, reflection privacy, and the limits of the learning activity."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Choose and document one defensible change, the person who owns it, and the date the team will review it.",
+          "after": "Explain whether the evidence supports retaining, revising, or referring a practice, who is responsible for the next step, and when review would be useful.",
+          "reason": "Allows an evidence-based review to retain a practice rather than requiring a change or documentation of personal reflection."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "evidence",
+            1
+          ],
+          "before": "Complete the practical activities and record a one-minute transfer commitment.",
+          "after": "Use the practical activities to test your reasoning and identify a next step relevant to your role.",
+          "reason": "Removes the requirement to record a commitment and describes the learning purpose without implying completion tracking."
+        },
+        {
+          "path": [
+            "course",
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Choose a current DHS decision to examine with the Equity Analysis Toolkit. Consider whom the practice serves, who may face additional burdens, and whether the evidence supports retaining, revising, or referring it for review.",
+          "reason": "Replaces the mandatory workspace instruction with a concrete application that permits more than change or escalation."
+        },
+        {
+          "path": [
+            "jobAid",
+            "subtitle"
+          ],
+          "before": "Privilege does the education. The continuum reads systems. Tokenism is not a seat.",
+          "after": "Examine responsibility, meaningful participation, and institutional power in a current DHS decision.",
+          "reason": "Replaces three compressed slogans with a concise description of the job aid's practical purpose."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "remember",
+            0
+          ],
+          "before": "Dismantling racism is predominantly the work of those with racial privilege and power inside the institution.",
+          "after": "The person responsible for a decision should examine its racial equity implications rather than treating a BIPOC colleague's lived experience as a substitute for analysis.",
+          "reason": "Replaces repetition of the quote field with concrete guidance about decision responsibility and the limits of relying on lived experience."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "doNext"
+          ],
+          "before": "Bring one current piece of work into the application workspace. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+          "after": "Select a current DHS policy, service, or workplace decision. Examine the evidence about participation and burdens, then identify whether to retain the practice, propose a revision, or refer the concern to the responsible office.",
+          "reason": "Makes the job aid usable without requiring a workspace entry or presuming that every review must produce a change."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Is this analysis, or unpaid education?",
+          "after": "Have those responsible reviewed the available evidence, or are they asking a BIPOC colleague to supply the analysis and explain racism to the group?",
+          "reason": "Clarifies the distinction between responsible analysis and shifting educational work onto a colleague."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "heading"
+          ],
+          "before": "Tokenism test",
+          "after": "Signs of tokenism",
+          "reason": "Frames the questions as evidence to examine rather than a definitive diagnostic test."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Are marginalized staff in the strategy, or only in the photo?",
+          "after": "Can marginalized staff influence the strategy before decisions are final, or are they included mainly in publicity?",
+          "reason": "Makes meaningful participation concrete by distinguishing influence over decisions from symbolic visibility."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "Is this new, or a repeat of a failed initiative?",
+          "after": "If a similar initiative failed before, what evidence shows that this effort addresses the barriers it left in place?",
+          "reason": "Turns a binary question into an evidence-focused review of whether a repeated initiative addresses earlier failures."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "Did a policy, budget, or gate move — or only a month, a council, a flyer?",
+          "after": "What evidence connects the event, council, or recruitment campaign to changes in policy, resources, retention, or decision-making power?",
+          "reason": "Replaces the vague gate metaphor with specific institutional conditions and avoids treating an event or council alone as proof of tokenism."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "heading"
+          ],
+          "before": "Continuum — this object, not a person",
+          "after": "Continuum: examine practices, not people",
+          "reason": "Keeps the heading brief while replacing the impersonal term object with the actual focus of review."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            0
+          ],
+          "before": "1 Exclusive — open exclusion as policy.",
+          "after": "1 Exclusive — Institutional policy openly maintains racial exclusion or segregation and dominant-group power.",
+          "reason": "Preserves the stage's meaning while explaining both exclusion and the institutional power it maintains."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            1
+          ],
+          "before": "2 Club — tokens with the “right” views; we don’t have a problem.",
+          "after": "2 Club — Participation is limited to a few people who accept dominant White norms, while the institution denies or avoids examining racism.",
+          "reason": "Replaces dehumanizing shorthand with an explanation of conditional inclusion and the norms that govern it."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            2
+          ],
+          "before": "3 Compliance — open door, little contextual change; assimilate.",
+          "after": "3 Compliance — Formal inclusion policies expand access, but culture and decision-making change little; people are still expected to assimilate.",
+          "reason": "Explains the distinction between formal access and institutional change without relying on clipped fragments."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            3
+          ],
+          "before": "4 Affirming — training and identity; structure still largely intact.",
+          "after": "4 Affirming — The institution names systemic racism, provides training, and begins accountability, while structures maintaining White advantage remain largely intact.",
+          "reason": "Preserves the stage's substantive progress and its central limitation rather than reducing it to training and identity."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            4
+          ],
+          "before": "5 Transforming — audit and restructure; shared power.",
+          "after": "5 Transforming — The institution audits and restructures its practices to support full participation by People of Color and shared decision-making power.",
+          "reason": "Explains what restructuring is intended to accomplish and retains the focus on participation and power."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            3,
+            "items",
+            0
+          ],
+          "before": "Name one hire, rule, or meeting.",
+          "after": "Choose one current DHS hiring decision, rule, or meeting so the review has a specific focus.",
+          "reason": "Names the DHS context and explains why the review should focus on one decision."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            3,
+            "items",
+            1
+          ],
+          "before": "Name who it lands on.",
+          "after": "Identify the communities affected and whose perspectives informed the decision; do not assume one person represents an entire group.",
+          "reason": "Replaces a vague metaphor with concrete attention to affected communities, participation, and variation within groups."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            3,
+            "items",
+            3
+          ],
+          "before": "Move a default or write why you will not.",
+          "after": "Use the evidence to decide whether to retain the practice, propose a revision, or refer a concern. Identify who has authority to act and when to review the result, so the next step fits the finding.",
+          "reason": "Removes the forced-change instruction and the requirement to write a justification, while retaining responsibility and follow-up."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "note"
+          ],
+          "before": "Evidence for stamina, culture, tokenism, and the Crossroads continuum. Rebuilt as original One DHS staff learning.",
+          "after": "Pratt Institute Libraries’ Institutional/Structural guide discusses racial stamina, organizational culture, tokenism and the Crossroads continuum in an institutional and campus context. The DHS practice examples in this course are authored applications, not findings from Pratt about DHS. Guide: https://libguides.pratt.edu/c.php?g=1299784&p=9549288",
+          "reason": "Actual full guide located and read; distinguish source setting from authored DHS applications."
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "note"
+          ],
+          "before": "Jackson, Hardiman, later adaptations. Map of institutions, not a test of employees.",
+          "after": "The Crossroads continuum describes institutional patterns associated with Jackson, Hardiman and later adaptations. Use it here to examine practices and power, not to rank employees. An accessible copy is available at https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/community/documents/Continuum_AntiRacist.pdf",
+          "reason": "Retain original reference and provide verified accessible mirror; scope course application."
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "note"
+          ],
+          "before": "Antiracist, multicultural, and intercultural as related outcomes. Not a score.",
+          "after": "The DHS Equity Policy commits the agency to antiracist, multicultural and intercultural practice and sets employee responsibilities. Current policy: https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
+          "reason": "Provide exact primary policy URL supporting agency responsibilities."
+        },
+        {
+          "path": [
+            "sources",
+            3,
+            "note"
+          ],
+          "before": "Method cousin to the DHS Equity Analysis Toolkit.",
+          "after": "Provides a racial equity impact assessment approach for comparison with the DHS Equity Analysis Toolkit; it does not replace the Toolkit.",
+          "reason": "Replaces the vague method-cousin metaphor with a specific explanation that does not imply procedural equivalence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "summary"
+          ],
+          "before": "Dismantling racism is not unpaid teaching by the person who already pays the cost.",
+          "after": "Staff with institutional power and racial privilege have particular responsibility for addressing racism without shifting the educational burden to BIPOC colleagues.",
+          "reason": "Replaces a slogan with a direct summary of responsibility and the unequal burden addressed in this lesson."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "caption"
+          ],
+          "before": "The guide is blunt: those with racial privilege do the education. BIPOC staff are not the curriculum.",
+          "after": "The guide emphasizes responsibility among staff with racial privilege rather than reliance on BIPOC colleagues to provide racial education.",
+          "reason": "Keeps the caption brief while replacing objectifying language with the guide’s instructional point."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "What the guide actually says",
+          "after": "Responsibility for addressing institutional racism",
+          "reason": "Names the subject directly rather than using a conversational claim about what the guide actually says."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "<p>Institutional and structural racism is not a personal failing you fix in the hallway. It is everyone’s work. It can be perpetrated by anyone of any race. Dismantling it is predominantly the work of people who hold racial privilege and power inside the institution.</p><p>BIPOC staff already live the harm. They are then asked to prove it happened and to teach the room how racism works. That double shift is not Inclusion. It is extraction.</p>",
+          "after": "<p>Institutional and structural racism cannot be reduced to individual prejudice or resolved through interpersonal conversations alone. People of any race can perpetuate discriminatory practices, but responsibility for dismantling those practices is not distributed equally. The guide places particular responsibility on people who hold racial privilege and institutional power because they can influence resources, decision criteria, and whose knowledge receives consideration.</p><p>BIPOC staff may face both racial harm and an additional expectation to explain racism to colleagues or establish that the harm occurred. Treating their participation as a substitute for preparation shifts the institution’s educational and analytical responsibilities onto them. In a Minnesota DHS policy or service review, the process owner should examine available evidence and prepare the analysis rather than expect a BIPOC colleague to supply it. Colleagues’ contributions should inform that work without being treated as the views of an entire racial group.</p>",
+          "reason": "Explains institutional responsibility, avoids universal claims about individual experiences, and connects the lesson to DHS policy and service reviews."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "body"
+          ],
+          "before": "Racial stamina is a practice. It is not a request that the person harmed keep explaining.",
+          "after": "Racial stamina means continuing to examine racism and respond to correction, rather than expecting the person harmed to sustain the discussion.",
+          "reason": "Defines the concept through observable conduct instead of repeating a slogan."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "heading"
+          ],
+          "before": "What stamina looks like on a Tuesday",
+          "after": "Practicing racial stamina at work",
+          "reason": "Replaces a vague weekday metaphor with a concise description of the activity."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "items",
+            0,
+            "body"
+          ],
+          "before": "<p>How race was explained in your family, school, and first job. Sameness-as-fairness is a curriculum. Name it.</p>",
+          "after": "<p>Consider how your family, school, or early workplaces explained race and fairness. An assumption that identical treatment is always fair can obscure differences in access or burden. When reviewing a DHS form or service process, examine whether that assumption shapes the questions you ask and the evidence you consider.</p>",
+          "reason": "Turns a clipped reflection prompt into an explanation of how learned assumptions can affect DHS work."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "items",
+            1,
+            "body"
+          ],
+          "before": "<p>Who can lock the packet. Who can only comment. Who will be asked to “give the race lens” with no time on the clock.</p>",
+          "after": "<p>In a DHS review meeting, distinguish who can approve the proposal from those who can only offer comments. Notice whether a BIPOC colleague is expected to provide racial-equity analysis without preparation time or support. These differences matter because an invitation to speak does not necessarily provide influence over the decision.</p>",
+          "reason": "Makes institutional power concrete and explains why participation and decision authority must be examined separately."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "items",
+            2,
+            "body"
+          ],
+          "before": "<p>This stage includes failure. Repeating the same miss after it is named is the problem. Leading by how you repair is the work.</p>",
+          "after": "<p>When someone identifies a racial assumption or discriminatory effect in your work, examine the concern before defending your intent. Determine what the evidence supports and what falls within your authority to address. Repair may involve correcting the analysis, revising a practice, or referring the concern to the responsible office; an apology alone does not resolve an institutional problem.</p>",
+          "reason": "Replaces vague references to failure and repair with proportionate staff actions that allow review, revision, or referral."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            4,
+            "question"
+          ],
+          "before": "A chair looks at the only Black staff person: “Walk us through how this lands for communities of color.” The toolkit is blank. What is the strongest read?",
+          "after": "Practice example: A DHS team is reviewing a service form. The chair asks the only Black staff member, “Walk us through how this lands for communities of color.” The Equity Analysis Toolkit has not been started. What is the strongest interpretation?",
+          "reason": "Frames the invented situation explicitly as a practice example and supplies a concrete DHS task without changing the answer logic."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            4,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Privilege does the homework. When someone is harmed, use the appropriate reporting or support process.",
+          "after": "Correct. The chair is shifting the team’s unprepared analysis onto one colleague because of race. The process owner should prepare the analysis using available evidence and appropriate input, without treating one person as a representative of all communities of color. If the discussion raises a report of harm, follow the applicable reporting or support process.",
+          "reason": "Explains why the correct answer fits this case and distinguishes analytical responsibility from responding to reported harm."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            4,
+            "feedbackIncorrect"
+          ],
+          "before": "The guide does not make BIPOC staff the educator-of-record for the institution.",
+          "after": "The concern is not that the colleague’s experience lacks value. The chair is relying on racial identity to fill a gap in the team’s preparation. The process owner remains responsible for the analysis; neither avoiding race nor treating every racial-equity question as a complaint addresses that responsibility.",
+          "reason": "Provides case-specific corrective feedback and explains the errors represented by the other options."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            5,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For a DHS policy, form, or meeting you help shape, identify who prepares the racial-equity analysis and who can act on its findings. This distinguishes your influence from decisions that require another person’s authority.",
+          "reason": "Replaces generic guidance with a role-specific examination of preparation and decision authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            5,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "The team invites BIPOC staff to explain racial concerns but gives them neither preparation time nor influence over the decision. The invitation appears inclusive while leaving the analytical burden and institutional power unchanged.",
+          "reason": "Names the lesson-specific failure pattern and explains why apparent inclusion may still reproduce inequity."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            5,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Discuss with the process owner whether the evidence supports retaining the approach, revising it, or referring a concern. Identify who will handle any follow-up and when the team will revisit the findings so responsibility does not fall back on the colleague who raised the issue.",
+          "reason": "Allows an evidence-based decision rather than mandating change and explains the purpose of follow-up responsibility."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Whose work this is” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+          "after": "Explain how racial privilege and institutional authority shape responsibility for racial-equity analysis in a DHS policy, service, or workplace decision.",
+          "reason": "Replaces a circular objective with the specific reasoning learners should be able to apply."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Dismantling racism is not unpaid teaching by the person who already pays the cost.",
+          "after": "Addressing institutional racism is a shared responsibility, with particular responsibility resting on people who hold racial privilege and decision-making power.",
+          "reason": "States the substantive distinction between shared responsibility and unequal institutional power."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "A BIPOC colleague’s experience can inform a review, but it does not replace preparation or represent every member of a racial group.",
+          "reason": "Replaces a generic takeaway with the lesson’s distinction between valued experience and assigned representational labor."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "The process owner remains responsible for examining evidence and arranging follow-up, rather than leaving that work to the person who identified a racial concern.",
+          "reason": "Makes responsibility concrete without inventing a mandatory change or assuming that every concern has the same resolution."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Use the scenario and knowledge check to test whether you can distinguish meaningful participation from a shifted educational burden.",
+          "reason": "Keep standing optional/privacy notice in course scope and focus this field on evidence of learning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Use the Equity Analysis Toolkit to examine who supplies evidence and who holds decision authority in one current DHS review. Identify whether the available evidence supports retaining the practice, revising it, or seeking review from the responsible office.",
+          "reason": "Connects application to the named toolkit and permits a defensible range of outcomes instead of requiring a predetermined change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Whose work this is?",
+          "after": "In a DHS decision you help shape this week, how could you prepare the racial-equity analysis without placing that responsibility on a BIPOC colleague?",
+          "reason": "Replaces a generic transfer question with a concrete prompt about the learner’s preparation and responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "summary"
+          ],
+          "before": "Culture is the pattern that turns values into Tuesday — not the all-staff slide.",
+          "after": "Organizational culture reflects how decisions are made and whose participation is supported, not simply the values an organization states.",
+          "reason": "Replaces the slogan with a plain summary of the relationship between stated values, decision-making, and participation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Schein, without the seminar",
+          "after": "How organizational culture takes shape",
+          "reason": "Removes the dismissive reference to a seminar and introduces the explanation directly."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Organizational culture is a pattern of basic behaviors, espoused values, and assumptions that shape how people perceive, think, and feel — until those patterns become shared meaning. Values that never become practice are theater.</p><p>Managers and leaders are responsible for programs and practices that advance a diverse, equitable, and inclusive workplace. Sustainable change means: break barriers that constrain BIPOC staff engagement and effectiveness; improve structures, policies, and practices; then the culture follows. Representation without that work is a photo.</p>",
+          "after": "<p>Organizational culture develops through shared assumptions, stated values, and repeated practices that shape how people interpret situations and make decisions. A commitment to racial equity expresses an intention; daily decisions show whether that commitment influences how the organization works.</p><p>At Minnesota DHS, this distinction applies to hiring, workplace participation, and the administration of services, including work within the Disability Services Division. Managers and leaders are responsible for programs and practices that advance a diverse, equitable, and inclusive workplace. They need to examine barriers that constrain Black, Indigenous, and other staff of color in their participation and effectiveness. Institutional racism can persist when representation increases but policies, decision-making authority, and access to support remain unexamined.</p><p>For a practice example, consider a DHS unit reviewing a hiring process alongside its stated equity commitments. The review would examine who sets selection criteria, how those criteria are applied, and whether they create barriers unrelated to the work. Evidence should guide whether the responsible staff retain a practice, revise it within their authority, or refer a concern for further review. Revising the equity statement alone does not establish that the hiring process has become more equitable.</p>",
+          "reason": "Explains how culture operates, retains the focus on institutional racism and leadership responsibility, and adds a clearly framed DHS practice example without prescribing an unsupported process change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "If the default did not move, the values sentence did not work.",
+          "after": "An equity statement establishes a commitment; evidence from decisions and their effects shows whether everyday practice supports that commitment.",
+          "reason": "Replaces an absolute slogan with a defensible distinction between a stated commitment and evidence of its implementation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "heading"
+          ],
+          "before": "What actually changes culture",
+          "after": "Values, practices, and lasting change",
+          "reason": "Makes the heading accurately describe all three cards rather than implying that each card describes a change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "cards",
+            0,
+            "back"
+          ],
+          "before": "<p>What we say on the wall and in the Equity Policy. Allowed. Not a finding.</p>",
+          "after": "<p>An espoused value is a stated commitment, such as the commitment expressed in the Minnesota DHS Equity Policy. It provides direction, but does not by itself demonstrate equitable practice.</p>",
+          "reason": "Defines the term in complete prose and explains the evidentiary limit of a policy statement without dismissing its purpose."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "cards",
+            1,
+            "back"
+          ],
+          "before": "<p>Who is hired, who is believed, who waits, who writes the rule. This is culture.</p>",
+          "after": "<p>Culture is expressed in recurring decisions about hiring, whose concerns receive serious consideration, who waits for services, and who helps write rules. These practices show how authority and opportunity are distributed.</p>",
+          "reason": "Connects the original examples to institutional authority and opportunity rather than leaving them as a clipped list."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "cards",
+            2,
+            "back"
+          ],
+          "before": "<p>Barriers down. Structure rewritten. Not a heritage-month campaign in place of a policy.</p>",
+          "after": "<p>Sustainable change addresses identified barriers in structures, policies, and practices, then examines whether those barriers have been reduced. A heritage-month campaign cannot substitute for addressing a policy that sustains racial inequity.</p>",
+          "reason": "Explains what makes change sustainable and preserves the distinction between cultural recognition and addressing structural inequity."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            3,
+            "question"
+          ],
+          "before": "A unit rewrites the equity paragraph and leaves the eligibility engine. What is the strongest read?",
+          "after": "Practice example: A DHS unit claims that rewriting its equity statement has changed its culture, but leaves its eligibility system unexamined and unchanged. What is the strongest assessment of that claim?",
+          "reason": "Clarifies the ambiguous eligibility-engine reference and focuses the question on an unsupported claim of culture change, while preserving the existing correct answer."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            3,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Shared meaning is in the default.",
+          "after": "Correct. The revised statement does not establish that eligibility decisions have become more equitable. The unit needs evidence about how the system applies criteria and affects access before claiming that its culture has changed.",
+          "reason": "Explains why the selected answer is correct and identifies the evidence missing from this specific example."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            3,
+            "feedbackIncorrect"
+          ],
+          "before": "Schein is not a poster theory.",
+          "after": "Revising an equity statement can clarify expectations, but it does not show whether eligibility practices support those expectations. Assess the claim against how decisions are made and whom they affect, rather than treating the statement as proof of change.",
+          "reason": "Replaces dismissive feedback with an explanation that distinguishes useful policy language from evidence of changed practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            4,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Select a DHS workplace or service decision you can help review. Identify who controls its criteria and what evidence would show whether daily practice supports the stated equity commitment.",
+          "reason": "Replaces generic direction with a task centered on decision authority, criteria, and evidence of organizational culture."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            4,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A team treats revised values language as proof of improvement without examining whether hiring criteria, staff participation, or service access still reproduce racial barriers.",
+          "reason": "Names the lesson-specific failure and preserves the substantive concern about racial barriers without assuming every existing practice must change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            4,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Discuss the evidence with the person responsible for the practice. Recommend retaining it, revising it, or referring the concern for further review, and explain why. Agree when to revisit any unresolved question so the review leads to a supported decision.",
+          "reason": "Allows evidence-based retention, revision, or referral and explains the purpose of follow-up instead of requiring a predetermined change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Organizational culture” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+          "after": "Distinguish stated equity commitments from everyday organizational practices, and use evidence from a DHS hiring or service decision to examine whether they align.",
+          "reason": "Replaces a generic course-title reference with a clear, assessable objective specific to organizational culture."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Culture is the pattern that turns values into Tuesday — not the all-staff slide.",
+          "after": "Shared assumptions and recurring decisions shape organizational culture; stated values alone do not establish how people experience the workplace or services.",
+          "reason": "Provides a substantive takeaway instead of repeating the summary slogan."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Review who sets criteria, whose concerns influence decisions, and whether recurring practices create racial barriers to staff participation or service access.",
+          "reason": "Identifies concrete dimensions of culture that staff can examine in the work described."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "A defensible review may support retaining a practice, revising it, or referring a concern to the responsible office. The conclusion should follow the evidence and respect decision-making authority.",
+          "reason": "Clarifies that review does not require change and ties the response to evidence and formal responsibility."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "You can use the scenario and knowledge check to test whether you can distinguish a stated commitment from evidence of everyday practice.",
+          "reason": "Keep standing optional/privacy notice in course scope and focus this field on evidence of learning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For a practice review, compare one DHS equity commitment with a related hiring or service decision. Identify the evidence needed to assess alignment and who has authority to address any concern.",
+          "reason": "Makes the application specific to the lesson and removes the requirement to choose a change or escalation before reviewing evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Organizational culture?",
+          "after": "Which DHS hiring or service practice could you compare with a stated equity commitment, and what evidence would help you assess whether they align?",
+          "reason": "Replaces a presumption of changed behavior with a concrete transfer question grounded in evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "summary"
+          ],
+          "before": "A symbolic seat is not diversity. Optics without infrastructure isolate the person used as proof.",
+          "after": "Tokenism uses representation to signal inclusion without giving people meaningful influence, support, or opportunities to remain and advance.",
+          "reason": "Replaces a slogan with a concise explanation that distinguishes representation from meaningful inclusion."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Tokenism is including a person as a symbolic effort — to prevent criticism — so the group can look diverse. The invitation is often not about the work. It is about the identity the institution wants to display: race, ethnicity, gender, disability.</p><p>It shows up as: diversity at the entry level, not in leadership. Events without policies. Black and Latinx faces in marketing for an organization that does not retain them. A diversity council with no diversity at the table that decides. Hiring without retention. Asking one person to be the voice of the agency when an equity concern hits the news. Heritage-month branding as the year’s racial-equity work.</p>",
+          "after": "<p>Tokenism occurs when an organization includes someone primarily to display diversity or deflect criticism rather than support meaningful participation. The person’s race, ethnicity, gender, or disability becomes evidence of inclusion, while their expertise and influence receive less attention.</p><p>The Anti-Racism Resource Guide describes patterns such as diversity in entry-level positions but not leadership, recruitment without retention, and diversity councils disconnected from decision-making. Other examples include featuring Black and Latinx staff in marketing while failing to retain them, or expecting one employee to speak for the agency when an equity concern becomes public. Cultural events and heritage-month activities can have value, but they cannot substitute for addressing discriminatory policies or barriers to advancement.</p><p>In DHS recruitment and workplace planning, examine the relationship between public representation and employees’ actual opportunities. Ask whether the people featured or invited can influence decisions, receive support, and advance within the organization.</p>",
+          "reason": "Develops the definition, preserves the source examples, and connects the analysis to DHS recruitment without treating every event or invitation as proof of tokenism."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "One person is not a people. One seat is not Adaptation. One campaign is not a structure.",
+          "after": "An employee’s participation does not make that person a representative of an entire community or establish that institutional barriers have been removed.",
+          "reason": "Replaces clipped slogans and an unexplained reference to Adaptation with a clear distinction between individual participation and institutional change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "heading"
+          ],
+          "before": "Questions that separate optics from infrastructure",
+          "after": "Questions about participation and support",
+          "reason": "Uses a brief, concrete heading instead of the vague contrast between optics and infrastructure."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "items",
+            0,
+            "title"
+          ],
+          "before": "Are marginalized staff in the strategy?",
+          "after": "Can marginalized staff influence the strategy?",
+          "reason": "Clarifies that decision-making influence, rather than attendance alone, is the question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "items",
+            0,
+            "body"
+          ],
+          "before": "<p>Or only in the photo and the listening session after the lock?</p>",
+          "after": "<p>Examine when staff are invited and what decisions remain open to their input. Participation after a plan is final offers little influence, especially when staff are then featured as evidence of inclusion. In a DHS recruitment effort, ask whether their contributions can shape the approach rather than only appear in its materials.</p>",
+          "reason": "Explains why timing matters and gives a concrete application to the recruitment work described in the lesson."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "items",
+            1,
+            "title"
+          ],
+          "before": "Is this the beginning, or a repeat of a failed initiative?",
+          "after": "What has changed since the last effort?",
+          "reason": "Shortens the heading and directs attention to evidence rather than assuming a prior initiative failed."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "items",
+            1,
+            "body"
+          ],
+          "before": "<p>If past hiring did not change retention, a new poster is not a new effort.</p>",
+          "after": "<p>Compare the proposed effort with what happened previously. If recruitment brought people into the organization but did not improve retention, examine the available evidence about why they left. Repeating the publicity does not address those conditions; the review should determine which practices to retain, revise, or refer to the responsible office.</p>",
+          "reason": "Replaces a dismissive slogan with a reasoned review of recruitment and retention that does not predetermine a process change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "items",
+            2,
+            "title"
+          ],
+          "before": "Are there policies?",
+          "after": "What supports participation beyond the invitation?",
+          "reason": "Broadens the question from the mere existence of policies to the support and authority needed for participation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "items",
+            2,
+            "body"
+          ],
+          "before": "<p>If the only product is a council, an event, or a month, you are looking at tokenism until a rule, a budget, or a gate moves.</p>",
+          "after": "<p>Look beyond the existence of a council, event, or campaign to the policies, resources, and decision-making authority that support it. Ask whether the effort addresses an identified barrier and whether staff contributions receive consideration. An event alone does not establish tokenism, but it is not evidence that discriminatory practices or unequal access to advancement have been addressed.</p>",
+          "reason": "Removes an unsupported automatic finding of tokenism while preserving scrutiny of institutional power and discriminatory barriers."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            3,
+            "heading"
+          ],
+          "before": "Cost to the person used as proof",
+          "after": "Consequences for the employee",
+          "reason": "Keeps the heading brief and professional without defining a person by the institution’s use of them."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            3,
+            "body"
+          ],
+          "before": "<p>Being the only one is isolating. Support may not appear when a microaggression happens. Visibility becomes pressure to represent an entire group — or invisibility as a figurehead. Stress, depression, and anxiety are not a private failing. They are a predictable result of a structural setup.</p>",
+          "after": "<p>Employees treated as symbols of diversity may face isolation and pressure to represent an entire group, while having little influence over decisions. They may also lack support when racial microaggressions occur or find that their expertise is overlooked despite their public visibility.</p><p>These conditions can contribute to stress, anxiety, and depression; they are not evidence of an employee’s personal failing. Experiences vary, so do not infer an individual’s mental health from their position or identity. In reviewing DHS workplace practices, examine the expectations, support, and authority attached to the role rather than asking the employee to resolve the institutional problem alone.</p>",
+          "reason": "Preserves the seriousness of the harms while removing deterministic mental-health claims and explaining the relevant workplace review."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            4,
+            "question"
+          ],
+          "before": "An administration puts Black and Latinx staff on the recruitment flyer. Leadership and the 90-day process are unchanged. What is the strongest read?",
+          "after": "Practice example: A DHS administration features Black and Latinx staff on a recruitment flyer and presents it as proof of meaningful workplace inclusion, but has not examined leadership representation or its 90-day process. The example does not establish individual experiences or outcomes. Which answer best identifies the tokenism concern?",
+          "reason": "State the unsupported inclusion claim explicitly so keyed answer and feedback do not infer an unstated fact."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            4,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Intention beyond optics is the distinction.",
+          "after": "Correct. The concern is that the administration presents staff diversity as evidence of inclusion without examining hiring, retention, or decision-making authority. A substantive response reviews those practices and addresses barriers supported by the evidence; a new flyer alone cannot do that.",
+          "reason": "Explains why the keyed answer is strongest and distinguishes evidence-based action from publicity."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            4,
+            "feedbackIncorrect"
+          ],
+          "before": "The guide names this pattern. Presence is not power.",
+          "after": "Featuring Black and Latinx staff is not itself the problem, and recruitment materials are not forbidden. The concern is using their visibility as proof of inclusion while leaving hiring, retention, and decision-making practices unexamined. Responsibility extends beyond marketing to those who control those practices.",
+          "reason": "Provides case-specific corrective feedback that addresses the distractors without dismissing representation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            5,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For an optional practice activity, choose a DHS recruitment effort, council, or workplace initiative you can influence. Identify who controls its decisions and what evidence would show whether participation is meaningful.",
+          "reason": "Replaces a repeated generic instruction with a lesson-specific activity and makes its voluntary learning status explicit."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            5,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A team may count diverse participants or publish their photographs without checking whether they can influence decisions or receive support. That approach can conceal exclusion and leave the employees carrying the burden of representing the organization.",
+          "reason": "Names the particular failure mechanism and its consequences instead of repeating a generic warning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            5,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Use the evidence to discuss whether the responsible person should retain a practice, revise it, or refer a concern. Agree what to review and when, so the team can judge participation and support rather than publicity alone.",
+          "reason": "Allows evidence-based retention, revision, or referral and explains the purpose of follow-up without assigning authority the learner may not hold."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Tokenism” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+          "after": "Distinguish symbolic representation from meaningful participation in a DHS recruitment or workplace decision by examining influence, support, retention, and advancement.",
+          "reason": "Replaces a generic course-title reference with a specific, observable learning objective."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "A symbolic seat is not diversity. Optics without infrastructure isolate the person used as proof.",
+          "after": "Representation matters, but it does not by itself show that employees have influence, institutional support, or equitable opportunities for advancement.",
+          "reason": "Preserves the value of representation while explaining why it is insufficient evidence of inclusion."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Assess tokenism by examining how an initiative works: who shapes decisions, whose expertise is recognized, and whether recruitment is supported by retention efforts.",
+          "reason": "Replaces generic advice with the specific evidence relevant to tokenism."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "An evidence-based review may support retaining a practice, revising it, or referring a concern to the responsible office. The next step should address the identified issue rather than assume every initiative needs the same change.",
+          "reason": "Clarifies the range of defensible outcomes and avoids imposing change without evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "The scenario and knowledge check offer practice distinguishing visible representation from meaningful influence.",
+          "reason": "Keep standing optional/privacy notice in course scope and focus this field on evidence of learning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Consider one current DHS recruitment or workplace initiative. Identify what you would need to know about staff influence, support, and retention before recommending that a practice be retained, revised, or referred for further review.",
+          "reason": "Makes the application specific to tokenism and requires reasoning before recommending action, not documentation of a predetermined change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Tokenism?",
+          "after": "What would you examine in a current DHS initiative to distinguish meaningful participation from symbolic representation?",
+          "reason": "Replaces a presumed commitment to change with a focused transfer question tied to the lesson’s central distinction."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "summary"
+          ],
+          "before": "The institution can sit in more than one stage at once. You do not sit people.",
+          "after": "An institution may show characteristics of several stages across its practices and relationships. Examine the evidence rather than assigning people a stage.",
+          "reason": "Replaces an unclear metaphor with the central distinction between examining institutional practices and labeling individuals."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Crossroads, rebuilt for an agency that defaults to sameness-as-fairness",
+          "after": "Using the Crossroads continuum",
+          "reason": "Removes an unsupported agency-wide characterization and keeps the heading focused on the instructional task."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>As an institution improves anti-racist effort, it moves along an action continuum toward an anti-racist, multicultural organization. The map runs: monocultural → multicultural → anti-racist → anti-racist multicultural. Differences seen as deficits → tolerated → seen as assets.</p><p>This program does not score employees. The continuum is a reading of systems — policies, teaching, decision-making, who holds power. An agency can be in different stages toward different communities at the same time. Ask: what is this unit actually doing? Whom did we consult?</p>",
+          "after": "<p>The Crossroads continuum describes institutional patterns, from explicit racial exclusion to full participation and shared power in an anti-racist, multicultural organization. Its stages distinguish how institutions respond to racial differences: treating them as deficits, tolerating their presence, or valuing them through participation and institutional change.</p><p>In this course, use the model to examine policies, workplace learning, decision-making and institutional power. A stage description alone does not establish how the whole organization operates. An agency may show characteristics of different stages across practices and relationships with communities. A multicultural policy, for example, does not establish whether people can influence the decisions that affect them.</p><p>As a practice example, a Minnesota DHS Disability Services Division team could examine participation in a policy review. The team would consider who helped define the issue, whose recommendations influenced the draft, and who retained decision authority. These questions connect a possible stage description to evidence about institutional practice, rather than assumptions about employees or communities.</p>",
+          "reason": "Avoid categorical unsupported claim that the continuum is not an organizational assessment instrument; explain this course application and limits."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "You do not IDI the building. You read the decision, the hire, and the rule.",
+          "after": "Support a stage description with evidence about participation, decision authority, and institutional practice—not employees’ presumed attitudes.",
+          "reason": "Replaces a slogan that confused the IDI with institutional analysis with specific guidance about relevant evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            2,
+            "events",
+            0,
+            "body"
+          ],
+          "before": "Open exclusion or segregation. Racist status quo as policy. Dominant-group power maintained in the open.",
+          "after": "The institution openly excludes or segregates people by race. Its policies preserve a racist status quo and explicitly maintain dominant-group power.",
+          "reason": "Turns fragments into connected prose while retaining the stage's explicit findings about racism and institutional power."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            2,
+            "events",
+            1,
+            "body"
+          ],
+          "before": "A limited number of “token” people allowed in with the “right” views. “We don’t have a problem.” Business as usual is the White norm.",
+          "after": "The institution admits a limited number of people from excluded groups who accept dominant-group views and expectations. White norms remain the unquestioned basis for routine decisions, while the institution denies that racism is a problem.",
+          "reason": "Explains conditional inclusion and dominant White norms without relying on shorthand or presenting a quotation without context."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            2,
+            "events",
+            2,
+            "body"
+          ],
+          "before": "Official multicultural policy. Open doors. Recruitment onto committees. Little change in culture, policy, or decision-making. Tokens must assimilate.",
+          "after": "The institution adopts multicultural policies and recruits people from excluded groups onto committees, but changes little in its culture or decision-making. Participation still depends on assimilation into dominant-group norms.",
+          "reason": "Clarifies why formal inclusion can coexist with institutional control and pressure to assimilate."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            2,
+            "events",
+            3,
+            "body"
+          ],
+          "before": "Names systemic racism. Trains. Recruits. Builds some accountability. Identity as anti-racist. White advantage in structure still largely intact.",
+          "after": "The institution names systemic racism, offers anti-racism training, and recruits people historically denied access. It identifies as anti-racist and begins building accountability, while structures that maintain White advantage remain largely intact.",
+          "reason": "Connects the stage's substantive efforts with its structural limitation instead of listing disconnected activities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            2,
+            "events",
+            4,
+            "body"
+          ],
+          "before": "Audits and restructures institutional life. Inclusive decision-making and power-sharing. Anti-racist diversity as an asset, not a program.",
+          "after": "The institution audits and restructures its practices to support full participation by People of Color, inclusive decision-making, and shared power. Anti-racist multicultural diversity becomes integral to institutional work rather than a separate program.",
+          "reason": "Explains what restructuring is intended to accomplish and preserves the distinction between institutional transformation and a separate initiative."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            2,
+            "events",
+            5,
+            "body"
+          ],
+          "before": "A future vision — not a claim. Full participation and shared power. Allies against other oppressions. Work beyond the building.",
+          "after": "This stage describes a future vision of full participation and shared power, not a status established by completing training. The institution works against racism and other forms of oppression, including through relationships beyond its own boundaries.",
+          "reason": "Preserves the aspirational limit and explains the broader commitments in complete sentences."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            3,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. Voluntary. No scores. The map is for the work in front of you.",
+          "after": "Correct. Examining a specific policy or hiring process keeps the discussion grounded in institutional evidence. A policy statement alone cannot establish how power is shared in practice.",
+          "reason": "Provides a substantive explanation of the correct answer instead of repeating course participation notices."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            3,
+            "feedbackIncorrect"
+          ],
+          "before": "This program does not sit people. It sits work.",
+          "after": "The continuum describes institutional patterns, not employees’ character or competence. Examine how a policy or hiring process works; neither a ranking of colleagues nor an equity policy establishes the institution’s stage.",
+          "reason": "Replaces an opaque slogan with corrective feedback addressing the actual answer choices."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            4,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "Choose a DHS policy review or hiring process you know well enough to examine. Identify who controls the decision and what evidence shows whose input can influence it.",
+          "reason": "Replaces generic direction with a bounded task and evidence questions specific to institutional participation and authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            4,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A team treats its multicultural policy or committee membership as proof of transformation without checking whether participation changes decisions or whether White advantage remains embedded in its practices.",
+          "reason": "Names the lesson-specific analytical failure rather than repeating a generic failure statement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            4,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Compare the evidence with the stage descriptions and identify what remains uncertain. Discuss with the responsible person whether the practice should be retained, revised, or referred for further review, so the response follows the findings.",
+          "reason": "Adds uncertainty and proportionate follow-through without requiring a process change or escalation regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “A continuum, not a score” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+          "after": "Use the Crossroads continuum to examine evidence about participation and decision authority in a DHS policy or hiring process without rating employees.",
+          "reason": "Replaces a generic course-title reference with a specific, observable learning objective."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "The institution can sit in more than one stage at once. You do not sit people.",
+          "after": "Different practices within one institution may reflect different stages, so a single policy or training effort cannot establish an agency-wide stage.",
+          "reason": "States the scope limit clearly and explains why broad stage claims are not supported by isolated evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Evidence about whose input influences decisions helps distinguish formal inclusion from changes in institutional power.",
+          "reason": "Replaces generic advice with the central analytical distinction taught in this lesson."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "A defensible response may retain, revise, or refer a practice for further review; the choice depends on the evidence and the responsible person’s authority.",
+          "reason": "Clarifies that applying the model does not automatically require change and preserves formal decision responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "The scenario and knowledge check offer opportunities to distinguish institutional analysis from employee ranking.",
+          "reason": "Keep standing optional/privacy notice in course scope and focus this field on evidence of learning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "For a current DHS decision, identify evidence supporting a stage description and any information still missing. Use those findings to frame a discussion with the person responsible for the practice.",
+          "reason": "Provides a feasible transfer step without requiring a change, assigning authority to the learner, or demanding written reflection."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after A continuum, not a score?",
+          "after": "Which DHS decision could you examine this week, and what evidence would help you distinguish formal inclusion from shared decision-making?",
+          "reason": "Makes the transfer prompt specific to the continuum's central distinction rather than presuming that every learner must change a practice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "summary"
+          ],
+          "before": "Sameness-as-fairness lives here: we don’t have a problem; the door is open; the default did not move.",
+          "after": "An institution may welcome participation while preserving the norms and decision-making power that sustain racial inequity.",
+          "reason": "Replaces a slogan with a direct explanation of the distinction between access and institutional change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Where Minimization sits on this map",
+          "after": "Participation without shared power",
+          "reason": "Removes the unsupported equivalence between Minimization and institutional stages while naming the lesson’s central distinction."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>A Club institution tolerates a few people with the “proper” credentials, may still exclude in practice, and treats dominant-culture norms as the right way. Diversity is engaged only on club members’ terms and inside their comfort zone.</p><p>A Compliance organization makes pronouncements, recruits onto committees, expands the list of groups it names, and remains relatively unaware of privilege, paternalism, and control. Tokens must assimilate. That is Minimization with a policy cover sheet.</p>",
+          "after": "<p>The Club and Compliance stages describe institutions that permit some participation without substantially changing who sets the terms. In the Club stage, dominant-group members retain control over acceptable credentials, conduct, and concerns. White cultural norms remain the institutional standard, and racial inequity receives attention only within the dominant group’s comfort zone.</p><p>In the Compliance stage, an organization announces multicultural commitments, recruits members of historically excluded groups, and offers committee seats. These actions can expand access while leaving institutional culture, policies, and decision-making largely unchanged. Participants are still expected to assimilate, while privilege, paternalism, and control receive limited examination.</p><p>For a DHS hiring review, examine whether the posting’s criteria reflect the work or preserve preferences that unnecessarily restrict access. The question is not simply whether everyone sees the same posting, but whether its requirements create unjustified barriers. Use evidence about the criteria and their effects rather than treating recruitment language alone as proof of equity.</p>",
+          "reason": "Explains both stages in connected prose, preserves the analysis of White institutional power, and adds an explicitly situated DHS hiring application without equating conceptual models."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            1,
+            "heading"
+          ],
+          "before": "Three failure modes that look like fairness",
+          "after": "How stated fairness can preserve inequity",
+          "reason": "Replaces informal failure-mode language with a concise heading that explains the shared concern."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            1,
+            "tabs",
+            0,
+            "body"
+          ],
+          "before": "<p>“We don’t have a problem.” A limited number of people allowed in. Business as usual is unnamed Whiteness. Issues taken up only inside comfort.</p>",
+          "after": "<p>In the Club stage, a small number of people from excluded groups may participate if they accept the dominant group’s expectations. White norms remain unnamed and largely unquestioned. A claim that there is no problem can prevent examination of whose concerns are heard and who controls decisions.</p>",
+          "reason": "Replaces fragments and an unattributed quotation with a clear account of conditional inclusion and institutional control."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            1,
+            "tabs",
+            1,
+            "body"
+          ],
+          "before": "<p>Open-door language. Committee seats. Little contextual change. Assimilation still required. Unaware of continuing control.</p>",
+          "after": "<p>In the Compliance stage, open-door commitments and committee recruitment coexist with limited changes to institutional culture or authority. People gain entry but remain expected to assimilate. Examine whether committee members can influence decisions, not merely whether their names appear on a membership list.</p>",
+          "reason": "Explains why representation alone does not establish shared authority and supplies a relevant review question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            1,
+            "tabs",
+            2,
+            "label"
+          ],
+          "before": "Minnesota Nice",
+          "after": "Sameness as fairness",
+          "reason": "Replaces a regional generalization with the specific practice under examination."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            1,
+            "tabs",
+            2,
+            "body"
+          ],
+          "before": "<p>Process that does not sting. Sameness-as-fairness. A values sentence that never enters the eligibility engine, the posting, or the 90-day.</p>",
+          "after": "<p>Identical treatment does not establish fairness when the underlying criteria or routines create racial barriers. In DHS eligibility work, an equity statement alone cannot show whether an eligibility system treats people equitably. Staff need to examine the relevant rules, how the system applies them, and evidence of different effects. Any proposed revision must respect applicable requirements and the authority of those responsible for the process.</p>",
+          "reason": "Replaces vague metaphors and an unexplained reference to a 90-day process with a concrete DHS application and appropriate limits on staff authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            2,
+            "items",
+            1,
+            "text"
+          ],
+          "before": "Toolkit before the lock; owner named; who is affected is written.",
+          "after": "The team uses the Equity Analysis Toolkit before finalizing a decision, identifies affected communities, and names who is responsible for follow-up.",
+          "reason": "Expands shorthand into a complete sorting example and names the existing tool without claiming that its use proves equitable outcomes."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            2,
+            "items",
+            3,
+            "text"
+          ],
+          "before": "Heritage-month branding with no retention plan.",
+          "after": "An organization presents heritage-month branding as its racial-equity work without addressing staff retention.",
+          "reason": "Clarifies that the problem is substituting publicity for substantive work, rather than holding a heritage-month event."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            2,
+            "items",
+            4,
+            "text"
+          ],
+          "before": "Tribal consultation when a Nation is affected.",
+          "after": "A matter affecting a Tribal Nation is referred through Tribal and Urban Indian Relations for the government-to-government consultation path.",
+          "reason": "Names the existing office and consultation path while preserving the item's formal-process category."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            2,
+            "items",
+            5,
+            "text"
+          ],
+          "before": "The posting no longer dresses extras as requirements.",
+          "after": "A job posting is revised so that preferred qualifications are no longer presented as requirements.",
+          "reason": "Replaces metaphorical wording with the specific change to hiring criteria while preserving the sorting answer."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For a DHS hiring or committee decision you can influence, identify who sets the criteria and who has decision-making authority. This helps distinguish an invitation to participate from an opportunity to shape the outcome.",
+          "reason": "Replaces generic advice with a role-appropriate review of criteria and authority, including the reason for that review."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A team cites a more diverse committee as evidence of progress but does not examine whether members can influence its agenda or decisions. Representation then substitutes for evidence that institutional power has changed.",
+          "reason": "Provides a case-specific failure pattern and explains why membership counts alone are insufficient."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Discuss the evidence with the person responsible for the process. Decide whether to retain the practice, revise it, or refer an unresolved concern to the responsible office. Agree on what follow-up would show whether the decision addresses the barrier identified.",
+          "reason": "Allows evidence-based retention, revision, or referral instead of requiring a change or escalation regardless of findings."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Club and compliance” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+          "after": "Distinguish Club and Compliance patterns, then use evidence to examine access and decision-making authority in a DHS hiring or committee process.",
+          "reason": "Replaces a generic objective with observable reasoning specific to the lesson and DHS work."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Sameness-as-fairness lives here: we don’t have a problem; the door is open; the default did not move.",
+          "after": "Club institutions condition participation on dominant-group norms; Compliance institutions expand formal access while leaving much of the existing culture and control intact.",
+          "reason": "States the meaningful distinction between the two stages without slogans."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "In a DHS hiring review, examine whether stated requirements are justified by the work. Offering everyone the same criteria does not resolve inequity if those criteria impose unjustified barriers.",
+          "reason": "Replaces generic application advice with a concrete explanation of how identical treatment can preserve inequity."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "Committee participation is stronger evidence of shared power when members can influence agendas and decisions. Examine that authority before describing broader membership as institutional change.",
+          "reason": "Adds a distinct takeaway about decision rights rather than repeating a generic next-step instruction."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a completed sort and a saved one-minute commitment.",
+          "after": "The scenario and sorting exercise offer practice distinguishing symbolic inclusion, structural changes, and matters requiring formal reporting or consultation.",
+          "reason": "Describes the learning purpose without implying tracked completion or a requirement to save private reflections."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Use the Equity Analysis Toolkit to examine one current hiring or committee decision. Compare the stated commitment with the criteria and authority used in practice, so any recommendation to retain, revise, or refer the practice rests on evidence.",
+          "reason": "Provides a specific application of the existing toolkit and permits a defensible finding that does not require process change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Club and compliance?",
+          "after": "If you choose to apply this lesson this week, which DHS hiring or committee decision would you examine for barriers to participation or influence?",
+          "reason": "Makes the transfer exercise optional and specific without requiring a commitment to change a practice before reviewing evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "summary"
+          ],
+          "before": "Training and identity statements can leave White advantage intact. Restructuring is the next stage.",
+          "after": "Training can build an understanding of racism while leaving White institutional advantage intact. Transforming addresses the structures that sustain that advantage.",
+          "reason": "Explains the distinction between learning and structural change without implying that completing training establishes institutional transformation."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "The split the guide will not let you blur",
+          "after": "Distinguishing Affirming from Transforming",
+          "reason": "Replaces an adversarial heading with a concise description of the lesson’s central comparison."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>An Affirming institution develops an analysis of systemic racism, sponsors anti-racism training, recruits and promotes people historically denied access, and begins accountability to racially oppressed communities. It still often leaves the structures that maintain White power and privilege relatively untouched.</p><p>A Transforming institution commits to intentional restructuring. It audits institutional life so People of Color participate fully — including worldview, culture, and how power is shared. Anti-racist multicultural diversity becomes an asset of the institution, not a side program.</p><p>Stage 6 is a future vision of a transformed society. It is not a banner you hang after a training cycle.</p>",
+          "after": "<p>Affirming institutions recognize systemic racism; Transforming institutions also address the structures that sustain it. In the continuum, an Affirming institution develops an analysis of systemic racism, sponsors anti-racism training, and recruits and promotes people historically denied access. It begins building accountability to racially oppressed communities, but often leaves structures maintaining White power and privilege relatively untouched.</p><p>A Transforming institution commits to intentional restructuring based on an examination of institutional practices and power. It reviews how policies, resources, and decision-making support or restrict the full participation of People of Color. That participation includes influence over decisions and respect for different worldviews and cultures, rather than representation alone.</p><p>In DHS hiring work, for example, the distinction concerns more than whether managers attended training. A review would examine how job criteria and selection practices affect access, whose perspectives inform decisions, and who has authority to address identified barriers. Evidence may support retaining a practice, revising it, or referring a concern to the responsible office; the continuum itself does not authorize a process change.</p><p>Stage 6 describes a future vision of full participation and shared power in a transformed society. Completing a training cycle does not establish that an institution has reached that vision.</p>",
+          "reason": "Adds a plain summary, explains institutional power and participation, and connects the distinction to DHS hiring without prescribing unsupported changes."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "Awareness is the on-ramp. Structure is the work. Training is not a substitute for a changed operating environment.",
+          "after": "Training supports transformation when staff use what they learn to examine institutional barriers and those with authority address the findings.",
+          "reason": "Replaces repeated metaphors with an explanation of how learning, evidence, and decision-making authority relate."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            2,
+            "question"
+          ],
+          "before": "An administration completes anti-racism training for managers and does not audit the posting, the panel, or the 90-day. Where does that sit?",
+          "after": "Practice example: A DHS administration completes anti-racism training for managers but does not examine its job postings, selection panels, or 90-day process. Which continuum stage best fits the evidence provided?",
+          "reason": "Clearly identifies a practice example, names the DHS work context, and limits the judgment to the evidence while preserving the answer logic."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            2,
+            "feedbackCorrect"
+          ],
+          "before": "Correct. The guide names this: structures remain intact.",
+          "after": "Correct. Training is consistent with Affirming, but this example provides no evidence of structural review or restructuring. It therefore supports Affirming at best, not a finding that hiring practices have been transformed.",
+          "reason": "Explains why the selected answer follows from the scenario and avoids treating training alone as proof of an institution’s overall stage."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            2,
+            "feedbackIncorrect"
+          ],
+          "before": "Affirming work is real. It is not the same as transforming the gates.",
+          "after": "Affirming efforts can build understanding and accountability without changing how hiring decisions are made. In this example, training occurred, but the administration has not examined the practices that determine access and selection. That distinction makes Affirming at best the strongest answer.",
+          "reason": "Provides case-specific corrective feedback instead of relying on an unexplained metaphor about gates."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For an optional application exercise, choose a DHS hiring or workplace practice you can examine within your role. Identify who controls the criteria or decisions and what evidence would show whether the practice creates racial barriers.",
+          "reason": "Distinguishes a learning activity from a required procedure and gives staff a concrete way to examine institutional authority and barriers."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A team treats managers’ training attendance as proof of transformation without examining hiring criteria, selection decisions, or retention concerns. This leaves it unable to explain whether the practices sustaining racial inequity have changed.",
+          "reason": "Replaces generic failure language with a hiring-specific explanation of the evidence gap."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Discuss the evidence with the person responsible for the practice. Consider whether it supports retaining the practice, revising it, or referring a concern, and identify what follow-up would test that conclusion.",
+          "reason": "Allows an evidence-based range of outcomes and connects follow-up to the review finding rather than mandating a change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Affirming is not transforming” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+          "after": "Distinguish Affirming from Transforming by examining evidence of training, institutional accountability, and decision-making power in a DHS hiring or workplace practice.",
+          "reason": "Replaces a generic objective with the specific reasoning and work context taught in this lesson."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Training and identity statements can leave White advantage intact. Restructuring is the next stage.",
+          "after": "Affirming institutions develop anti-racist understanding and accountability, but may leave structures maintaining White power and privilege largely intact.",
+          "reason": "States the substantive characteristics and limits of Affirming rather than repeating the summary."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "learning",
+            "takeaways",
+            1
+          ],
+          "before": "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+          "after": "Transforming requires attention to institutional practices and shared power; training attendance alone does not show that barriers in DHS hiring have been addressed.",
+          "reason": "Replaces generic advice with the lesson’s central distinction and a concrete application."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "learning",
+            "takeaways",
+            2
+          ],
+          "before": "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it.",
+          "after": "A review should connect its conclusion to evidence about access, participation, and decision-making authority, whether the next step is retention, revision, or referral.",
+          "reason": "Explains what makes a review defensible while preserving the possibility that a practice should remain unchanged."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+          "after": "Use the scenario and knowledge check to test whether you can distinguish training activity from evidence of structural change.",
+          "reason": "Keep standing optional/privacy notice in course scope and focus this field on evidence of learning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Use the Equity Analysis Toolkit to examine one current DHS hiring or workplace practice. Identify the evidence needed to assess racial barriers and the person authorized to respond to the findings.",
+          "reason": "Connects application to the named toolkit and clarifies the relationship between evidence gathering and formal decision-making authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Affirming is not transforming?",
+          "after": "Which DHS hiring or workplace practice could you examine this week, and what evidence would distinguish an Affirming effort from structural transformation?",
+          "reason": "Replaces a generic commitment prompt with a focused question about applying the lesson’s reasoning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "title"
+          ],
+          "before": "Place one live piece of work",
+          "after": "Examine one current work decision",
+          "reason": "Replaces the vague phrase “live piece of work” with a clear description of the lesson’s task."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "summary"
+          ],
+          "before": "One live object. One community. One stage reading. Then a move or a written why-not.",
+          "after": "Use the continuum to examine a specific decision, consider its effects on communities, and support your next step with evidence.",
+          "reason": "Replaces clipped fragments with a connected summary that does not assume every review must produce a change."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            0,
+            "heading"
+          ],
+          "before": "Do not diagnose the whole agency in an hour",
+          "after": "Keep the review focused",
+          "reason": "Replaces a dismissive heading with concise guidance about the scope of the analysis."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>The guide asks: What work is the institution doing, and where would you place it? Which communities are supported, and which are not? Did you consult those communities?</p><p>For this title, pick one live piece of work — a hire, a policy, a public comment, a meeting. Name the community it lands on. Place that object on the continuum. If you cannot name a structural move, you are still in compliance or club, whatever the poster says.</p>",
+          "after": "<p>The Anti-Racism Resource Guide asks what an institution is doing, which communities its practices support or exclude, and whether those communities were consulted. Apply those questions to a specific decision rather than drawing conclusions about the entire agency. Evidence about participation, institutional power, and racial inequity matters more than selecting a stage label.</p><p>As an optional learning exercise, choose a current DHS policy, hiring decision, public comment process, or meeting. Practice example: a Disability Services Division team could examine who can contribute to a policy discussion before recommendations are finalized and whose perspectives are missing. Use the continuum to interpret the available evidence, including gaps that prevent a firm conclusion. The review may support retaining a practice, revising it, or referring a concern to the responsible office.</p>",
+          "reason": "Retain substantive application without repeating standing privacy notice."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            1,
+            "items",
+            0,
+            "title"
+          ],
+          "before": "1. Name the object",
+          "after": "1. Define the decision",
+          "reason": "Uses a concrete work term instead of referring to the work as an object."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            1,
+            "items",
+            0,
+            "body"
+          ],
+          "before": "<p>Policy, budget, hire, IT change, comment period — something that will lock.</p>",
+          "after": "<p>Select a policy, budget decision, hire, IT change, or comment period that is still under consideration. Identify what will be decided and when, so your review addresses a choice that staff can still influence.</p>",
+          "reason": "Expands the fragment into practical instructions and explains why timing and decision scope matter."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            1,
+            "items",
+            1,
+            "title"
+          ],
+          "before": "2. Name who it lands on",
+          "after": "2. Identify affected communities",
+          "reason": "Replaces the vague metaphor “lands on” with a precise scope label."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            1,
+            "items",
+            1,
+            "body"
+          ],
+          "before": "<p>Not “diverse communities.” A people, a Nation, a language, a disability group. Variation inside the group still applies.</p>",
+          "after": "<p>Name the communities affected by the decision rather than using a broad label such as “diverse communities.” Consider whose access, participation, or authority may be constrained. Identify what you know from consultation and other evidence, and what remains unknown. Shared racial identity, language, disability, or membership in a Tribal Nation does not mean everyone has the same experience or priorities.</p>",
+          "reason": "Explains what specificity contributes to the analysis while preserving variation within communities and distinguishing evidence from assumptions."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            1,
+            "items",
+            2,
+            "body"
+          ],
+          "before": "<p>Exclusive, Club, Compliance, Affirming, Transforming — for this object. Not for the employee’s soul.</p>",
+          "after": "<p>Compare the evidence with the continuum’s descriptions of Exclusive, Club, Compliance, Affirming, and Transforming practices. Fully inclusive describes a future vision, not an achievement to claim from this exercise. Explain which features fit the decision and which do not; mixed evidence may not support a single stage. Examine institutional practices and power, not employees’ character or intercultural development.</p>",
+          "reason": "Provides a defensible comparison method, preserves the future-oriented sixth stage, and prevents individual ranking or confusion with intercultural assessment."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            1,
+            "items",
+            3,
+            "title"
+          ],
+          "before": "4. Move or write why not",
+          "after": "4. Choose a supported next step",
+          "reason": "Allows retention, revision, or referral rather than requiring change or a written justification."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            1,
+            "items",
+            3,
+            "body"
+          ],
+          "before": "<p>A barrier, a routine practice, a consultation, or a required reporting process. If you will not move it, write that. Theater is the unnamed skip.</p>",
+          "after": "<p>Use the evidence to decide whether to retain the practice, revise a barrier, seek more information, or refer an issue beyond your authority. Explain the reason for that choice so it can be reconsidered if new evidence emerges. If the issue involves a complaint, labor matter, or Tribal consultation, follow the applicable process through the responsible office; this exercise does not replace it.</p>",
+          "reason": "Replaces coercive and dismissive language with proportionate choices and distinguishes learning analysis from formal responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            2,
+            "body"
+          ],
+          "before": "Hearts and Minds through institutional and structural equity. Awareness is the on-ramp. Structure is the work. No scores.",
+          "after": "Anti-racist analysis examines how institutional rules and decision-making distribute access and power. A stage label alone does not show whether a practice reduces racial inequity.",
+          "reason": "Replaces repeated slogans with a substantive explanation of the analysis and its limits."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            3,
+            "control"
+          ],
+          "before": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+          "after": "For the decision you selected, identify who controls the criteria, timing, and opportunities to participate. This helps you distinguish changes within your role from questions that need the decision-maker’s attention.",
+          "reason": "Makes the action specific to institutional power and explains why staff should establish their authority before acting."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            3,
+            "failure"
+          ],
+          "before": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+          "after": "A review is incomplete when the team assigns a continuum stage without examining who can influence the decision or who bears its burdens. The label can then conceal the same exclusion the review was intended to examine.",
+          "reason": "Replaces generic failure language with the specific analytical risk in this lesson."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "blocks",
+            3,
+            "next"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "If the review identifies a concern, discuss the evidence with the person responsible for the decision. Agree on what needs further examination, who will address it, and when to review the response so the concern is not left unresolved.",
+          "reason": "Makes follow-through conditional on findings, respects decision-making authority, and explains the purpose of responsibility and review timing."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "learning",
+            "objective"
+          ],
+          "before": "Identify the practical implication of “Place one live piece of work” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+          "after": "Use the institutional continuum to examine evidence about participation, racial inequity, and decision-making power in one current DHS decision, then justify an appropriate next step.",
+          "reason": "Replaces a generic course-reference objective with the reasoning and application this lesson teaches."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "learning",
+            "takeaways",
+            0
+          ],
+          "before": "Look at a specific work decision and examine how its criteria, information or participation routes might affect people differently.",
+          "after": "Examine how a decision’s criteria, information, and opportunities to participate may reinforce or reduce racial inequity, including whose perspectives influence the outcome.",
+          "reason": "Makes the takeaway specific to anti-racism and institutional influence rather than unspecified differences."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "learning",
+            "evidence"
+          ],
+          "before": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+          "after": "A reasoned application connects the scenario decision to evidence about institutional practices, acknowledges uncertainty, and explains why the proposed next step fits the findings.",
+          "reason": "Removes the implication of tracked completion or a required saved commitment and describes meaningful evidence of learning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+          "after": "Apply the Equity Analysis Toolkit to the selected decision. Identify whose perspectives are represented, what evidence is missing, and whether the findings support retaining, revising, or referring the practice.",
+          "reason": "Connects application to the named DHS tool while allowing the evidence to determine the outcome."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "transfer",
+            "prompt"
+          ],
+          "before": "What will you do differently this week after Place one live piece of work?",
+          "after": "Which current DHS decision could you examine this week, and what evidence would help you choose a next step?",
+          "reason": "Uses a specific, open prompt that encourages application without presuming a process change is necessary."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            4,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Extraction. The process owner does the analysis. Lived experience is not unpaid expertise.",
+          "after": "The chair is shifting an unprepared analysis onto one colleague because of race. The process owner must prepare the analysis and seek relevant perspectives without expecting one person to represent a group.",
+          "reason": "Replace cryptic or overconfident keyed answer; preserve correct flag and question meaning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            3,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Theater. Culture is what the engine still does.",
+          "after": "A revised statement shows a commitment, but evidence about eligibility decisions and their effects is needed before claiming cultural change.",
+          "reason": "Replace cryptic or overconfident keyed answer; preserve correct flag and question meaning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            4,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Tokenism until hiring, retention, and decision rights move.",
+          "after": "The flyer does not establish meaningful inclusion. Examine staff influence, support, advancement and retention before drawing a conclusion about the practices.",
+          "reason": "Replace cryptic or overconfident keyed answer; preserve correct flag and question meaning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            3,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Read the institution — this policy, this hire, this community — without scoring people.",
+          "after": "Examine evidence about institutional policies, decisions and relationships with communities, without scoring employees or communities.",
+          "reason": "Replace cryptic or overconfident keyed answer; preserve correct flag and question meaning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "blocks",
+            2,
+            "options",
+            1,
+            "text"
+          ],
+          "before": "Affirming at best. Identity and training without restructuring the gates.",
+          "after": "Training is consistent with Affirming, but this example does not establish structural transformation in hiring practices.",
+          "reason": "Replace cryptic or overconfident keyed answer; preserve correct flag and question meaning."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "blocks",
+            2,
+            "items",
+            0,
+            "text"
+          ],
+          "before": "“We hired two people of color onto the council. The bylaws are unchanged.”",
+          "after": "A council adds members from excluded groups, but those members cannot influence its agenda or decisions; the institution presents membership alone as evidence of inclusion.",
+          "reason": "Supply the evidence of limited influence needed for the existing Club/Compliance category; unchanged bylaws alone would not establish it."
+        },
+        {
+          "path": [
+            "jobAid",
+            "use",
+            "purpose"
+          ],
+          "before": "Use this aid while applying Anti-Racism as Ordinary Work to a current DHS policy, service, or workplace decision.",
+          "after": "Use this aid to examine a current DHS policy, service or workplace decision. Participation in these learning exercises is optional. Formal workplace responsibilities still follow applicable policy and procedures.",
+          "reason": "Restore optional status in standalone aid without weakening formal duties."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            3,
+            "items",
+            2
+          ],
+          "before": "Place it.",
+          "after": "Compare the evidence with the continuum. Explain which features fit, which do not, and what remains uncertain; a single stage may not describe the practice.",
+          "reason": "Replace unexplained Place it instruction with evidence and uncertainty."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a DHS review chair has not prepared the equity analysis and asks the only Black colleague to explain how the proposal affects all communities of color.",
+          "reason": "Replace repeated generic scenario with this lesson's substantive institutional question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "How should the chair proceed?",
+          "reason": "Match question to the stated practice evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Treat the colleague's answer as the complete racial-equity analysis.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "One person's experience cannot establish effects for all communities or replace the team's preparation.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Avoid discussing race because the request was poorly handled.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Avoidance leaves the substantive question unanswered. The problem is how responsibility was assigned.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Prepare the analysis and invite relevant contributions without making one colleague responsible for explaining an entire group.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. The process owner should prepare, seek relevant perspectives and remain accountable for the analysis.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a unit publishes a stronger equity statement and announces that its culture has changed. It has not examined how eligibility criteria are applied or whether access differs among groups.",
+          "reason": "Replace repeated generic scenario with this lesson's substantive institutional question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What should staff examine before accepting the claim?",
+          "reason": "Match question to the stated practice evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "The wording of the statement is sufficient evidence of changed practice.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "A statement establishes an intention; it does not establish effects in daily work.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "The statement proves that every eligibility decision is discriminatory.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Lack of review does not prove the result of every decision. It identifies an evidence gap.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Compare the commitment with evidence about decisions, access and whose concerns influence practice.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Examine actual practice and acknowledge what the available evidence cannot establish.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: staff of color appear on a recruitment flyer. A leader treats the image as proof that the workplace offers meaningful inclusion, but influence, support and retention have not been examined.",
+          "reason": "Replace repeated generic scenario with this lesson's substantive institutional question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "Which response is best supported?",
+          "reason": "Match question to the stated practice evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "The photograph proves that institutional barriers have been removed.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "Visibility alone does not establish how staff experience decisions or opportunities.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Photographs of staff of color are always tokenism.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "A photograph by itself does not establish tokenism. The relationship between representation and actual practice matters.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Examine whether the visible participation is supported by influence, resources and opportunities.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Investigate the practices rather than treating either diversity imagery or its absence as conclusive evidence.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a policy review includes community recommendations, but a separate hiring process still expects applicants to fit unexamined dominant-group norms. A team wants one continuum stage for the whole agency.",
+          "reason": "Replace repeated generic scenario with this lesson's substantive institutional question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "How can the continuum help?",
+          "reason": "Match question to the stated practice evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Assign every employee the same stage as the agency.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "The continuum describes institutional patterns; it does not score individual employees.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Use the more inclusive policy review to declare the whole agency fully inclusive.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "One practice cannot establish the operation of every part of an agency.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Examine each practice and its evidence, including differences and uncertainty.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Different practices may show different patterns. Explain the scope of the evidence.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a council expands racial representation, but new members cannot add agenda items or influence decisions. Leadership cites membership counts as evidence of shared power.",
+          "reason": "Replace repeated generic scenario with this lesson's substantive institutional question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What should the review address?",
+          "reason": "Match question to the stated practice evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Treat the larger membership count as proof that power is shared.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "Representation matters, but these facts show that participation has limited influence.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Assume all new members have the same views because of racial identity.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Shared identity does not establish common views or priorities.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Examine agenda control, decision authority and whether contributions receive a substantive response.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. The concern is how the institution distributes influence, not whether members hold the right opinions.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: managers complete anti-racism training. The organization calls this transformation without examining job criteria, selection practices or retention.",
+          "reason": "Replace repeated generic scenario with this lesson's substantive institutional question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What conclusion fits the evidence?",
+          "reason": "Match question to the stated practice evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Training completion establishes that the organization has reached the fully inclusive stage.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "The fully inclusive stage is a broader future vision, not a training completion status.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Training has no value unless every practice changes immediately.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "Training can support learning and accountability. Its value does not remove the need to examine practice.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Training may support Affirming; evidence of structural review and shared power is still needed to support a transformation claim.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. Distinguish learning activity from evidence about institutional structures and outcomes.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "context"
+          ],
+          "before": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+          "after": "Practice example: a team reviews participation in a policy decision. Some evidence supports the current approach, but the team has not heard from a community that could face a burden.",
+          "reason": "Replace repeated generic scenario with this lesson's substantive institutional question."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "prompt"
+          ],
+          "before": "How should the team use the concept?",
+          "after": "What is a defensible next step?",
+          "reason": "Match question to the stated practice evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "options",
+            0,
+            "label"
+          ],
+          "before": "Use it to identify who needs more development before they can participate.",
+          "after": "Declare the current practice equitable because some participants support it.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "The program does not turn a reflection map or learning concept into a character score or gate to participation.",
+          "after": "Support from some participants does not resolve the missing perspective or establish effects for everyone.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Avoid the concept entirely because disagreement could be uncomfortable.",
+          "after": "Change the practice immediately only to show that the review produced action.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room.",
+          "after": "A change is not automatically an improvement. The response should follow evidence and responsibilities.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Use it to examine the process, name what the default misses, and choose one owned change.",
+          "after": "Identify the missing perspective and its importance, then agree how to investigate before making a supported recommendation.",
+          "reason": "Preserve order and recommended flag; remove mandatory change regardless of evidence."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people.",
+          "after": "Correct. The next step may be further inquiry, a justified revision or retention, or referral through an applicable process.",
+          "reason": "Explain why the choice follows or exceeds the evidence without diagnosing people."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+          "after": "Choose a current decision relevant to this lesson and your role.",
+          "reason": "Keep application optional and concrete."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify affected roles or groups, the evidence available and the question that still needs attention. Omit names and case details.",
+          "reason": "Remove automatic change and private identifying information requirement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree the appropriate next step with the responsible person; use a formal reporting or consultation process when applicable.",
+          "reason": "Tie action to evidence and existing authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+          "after": "Choose a current decision relevant to this lesson and your role.",
+          "reason": "Keep application optional and concrete."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify affected roles or groups, the evidence available and the question that still needs attention. Omit names and case details.",
+          "reason": "Remove automatic change and private identifying information requirement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree the appropriate next step with the responsible person; use a formal reporting or consultation process when applicable.",
+          "reason": "Tie action to evidence and existing authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+          "after": "Choose a current decision relevant to this lesson and your role.",
+          "reason": "Keep application optional and concrete."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify affected roles or groups, the evidence available and the question that still needs attention. Omit names and case details.",
+          "reason": "Remove automatic change and private identifying information requirement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree the appropriate next step with the responsible person; use a formal reporting or consultation process when applicable.",
+          "reason": "Tie action to evidence and existing authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+          "after": "Choose a current decision relevant to this lesson and your role.",
+          "reason": "Keep application optional and concrete."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify affected roles or groups, the evidence available and the question that still needs attention. Omit names and case details.",
+          "reason": "Remove automatic change and private identifying information requirement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree the appropriate next step with the responsible person; use a formal reporting or consultation process when applicable.",
+          "reason": "Tie action to evidence and existing authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+          "after": "Choose a current decision relevant to this lesson and your role.",
+          "reason": "Keep application optional and concrete."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify affected roles or groups, the evidence available and the question that still needs attention. Omit names and case details.",
+          "reason": "Remove automatic change and private identifying information requirement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            4,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree the appropriate next step with the responsible person; use a formal reporting or consultation process when applicable.",
+          "reason": "Tie action to evidence and existing authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+          "after": "Choose a current decision relevant to this lesson and your role.",
+          "reason": "Keep application optional and concrete."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify affected roles or groups, the evidence available and the question that still needs attention. Omit names and case details.",
+          "reason": "Remove automatic change and private identifying information requirement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            5,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree the appropriate next step with the responsible person; use a formal reporting or consultation process when applicable.",
+          "reason": "Tie action to evidence and existing authority."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "transfer",
+            "options",
+            0
+          ],
+          "before": "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+          "after": "Choose a current decision relevant to this lesson and your role.",
+          "reason": "Keep application optional and concrete."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "transfer",
+            "options",
+            1
+          ],
+          "before": "Name the affected people, one process change, the owner, and a review date.",
+          "after": "Identify affected roles or groups, the evidence available and the question that still needs attention. Omit names and case details.",
+          "reason": "Remove automatic change and private identifying information requirement."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            6,
+            "transfer",
+            "options",
+            2
+          ],
+          "before": "Use the right-door guide if a formal duty or accountable office may be involved.",
+          "after": "Agree the appropriate next step with the responsible person; use a formal reporting or consultation process when applicable.",
+          "reason": "Tie action to evidence and existing authority."
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "#",
+          "after": "https://libguides.pratt.edu/c.php?g=1299784&p=9549288",
+          "reason": "Explicit source-link correction: Actual Pratt Institutional/Structural guide located and read in full; exact source matches original course topics."
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "href"
+          ],
+          "before": "https://ncwwi.org/files/Cultural_Responsiveness__Disproportionality/Continuum_AntiRacist.pdf",
+          "after": "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/community/documents/Continuum_AntiRacist.pdf",
+          "reason": "Explicit source-link correction: Independent reviewer verified exact Crossroads continuum at accessible University of Rochester mirror; former NCWWI link unavailable."
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "href"
+          ],
+          "before": "https://mn.gov/dhs/",
+          "after": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
+          "reason": "Explicit source-link correction: Exact official DHS Equity Policy PDF read and verified, replacing generic agency homepage."
+        }
+      ],
+      "referenceRepairs": [
+        {
+          "path": [
+            "sources",
+            0,
+            "href"
+          ],
+          "before": "#",
+          "after": "https://libguides.pratt.edu/c.php?g=1299784&p=9549288",
+          "review": {
+            "status": "accepted",
+            "evidence": "Actual Pratt Institutional/Structural guide located and read in full; exact source matches original course topics.",
+            "reviewer": "coverage_review"
+          }
+        },
+        {
+          "path": [
+            "sources",
+            1,
+            "href"
+          ],
+          "before": "https://ncwwi.org/files/Cultural_Responsiveness__Disproportionality/Continuum_AntiRacist.pdf",
+          "after": "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/community/documents/Continuum_AntiRacist.pdf",
+          "review": {
+            "status": "accepted",
+            "evidence": "Independent reviewer verified exact Crossroads continuum at accessible University of Rochester mirror; former NCWWI link unavailable.",
+            "reviewer": "coverage_review"
+          }
+        },
+        {
+          "path": [
+            "sources",
+            2,
+            "href"
+          ],
+          "before": "https://mn.gov/dhs/",
+          "after": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
+          "review": {
+            "status": "accepted",
+            "evidence": "Exact official DHS Equity Policy PDF read and verified, replacing generic agency homepage.",
+            "reviewer": "coverage_review"
+          }
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-15",
+        "method": "Independent full seven-lesson, source, assessment and job-aid review. Pratt Institutional/Structural guide and Crossroads continuum read; primary DHS policy checked. Seven lesson-specific scenarios, correct answers and sorting evidence verified against unchanged flags/order. Three exact source-reference repairs independently accepted.",
+        "limitations": [
+          "Existing introduction transcript preserved; no narration rewrite or rerecording claimed.",
+          "Job-aid quotation is retained course paraphrase, not certified as a verbatim external quotation.",
+          "Pratt campus material informs authored DHS examples, which are not claims about actual DHS units.",
+          "Acceptance covers instructional language and bounded source fidelity, not certification of all external linked material."
+        ],
+        "evidenceSources": [
+          "https://libguides.pratt.edu/c.php?g=1299784&p=9549288",
+          "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/community/documents/Continuum_AntiRacist.pdf",
+          "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf"
+        ]
+      }
     }
   ]
 }
