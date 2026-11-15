@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { readableImportBody } from '../../lib/kb/import-text.ts';
 import { lessonReading as lessonBody } from './course-reading.mjs';
+import { assertCourseFieldChange } from '../../lib/kb/course-field-guards.ts';
 const args=process.argv.slice(2),source=args[args.indexOf('--source')+1];
 if(!args.includes('--source'))throw new Error('Supply --source with the structured source inventory.');
 const inventory=JSON.parse(readFileSync(source,'utf8'));
@@ -19,7 +20,7 @@ for(const reviewed of bundle.courses){
  const original=inventory.surfaces.find(s=>s.surfaceId===`course.${reviewed.courseId}`)?.values.pack;
  if(!original||hash(JSON.stringify(original))!==reviewed.sourceSha256)throw new Error(`Source pack changed: ${reviewed.courseId}`);
  const pack=structuredClone(original);
- for(const change of reviewed.changes){let target=pack;for(const key of change.path.slice(0,-1))target=target[key];const last=change.path.at(-1);if(target[last]!==change.before)throw new Error(`Field conflict: ${reviewed.courseId} ${change.path.join('.')}`);target[last]=change.after;}
+ for(const change of reviewed.changes){assertCourseFieldChange(change,reviewed.referenceRepairs);let target=pack;for(const key of change.path.slice(0,-1))target=target[key];const last=change.path.at(-1);if(target[last]!==change.before)throw new Error(`Field conflict: ${reviewed.courseId} ${change.path.join('.')}`);target[last]=change.after;}
  const baseHref=`/courses/${reviewed.courseId}`;
  const add=(href,title,summary,body)=>{const row=byHref.get(href);if(!row)throw new Error(`Missing imported resource: ${href}`);revisions.push({slug:row.slug,beforeSha256:hash(JSON.stringify([row.title,row.summary,row.body])),title,summary,body:readableImportBody(body),review:{status:'accepted',date:reviewed.review.date,method:reviewed.review.method}});};
  add(baseHref,pack.course.title,pack.course.subtitle,parentBody(pack));
