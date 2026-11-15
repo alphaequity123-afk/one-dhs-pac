@@ -3,7 +3,7 @@
   "review": {
     "status": "accepted",
     "method": "Root-reviewed canonical source edits, mapped by exact text and guarded by original export hash.",
-    "scope": "Eleven accepted canonical source fields across two batches; no whole-resource editorial acceptance. Eight additional biographical field edits intentionally not imported."
+    "scope": "Sixteen accepted canonical source fields across four batches; no whole-resource editorial acceptance. Eight additional biographical field edits intentionally not imported."
   },
   "entries": [
     {
@@ -240,6 +240,101 @@
             "intro"
           ],
           "reason": "Separate language estimates, ethnicity estimates, local verification limits and use of the directory so readers do not conflate their evidence."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-829a9ea281847040ba441b9ef16bf911",
+      "href": "/community-outreach/policies/subminimum-wage-annual-reporting-requirement",
+      "sourceSha256": "f2b7d462ad4628c16340c102347b77dd9c9124afde8ad0b9b9296ed6677cfa94",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Following the Task Force on Eliminating Subminimum Wages, the 2023 Legislature required home and community-based services providers that pay people with disabilities less than minimum wage to report information each year to the Department of Human Services, under Minnesota Statutes 256B.4906 and Laws 2023, chapter 61, article 1, section 22. The Department publishes the data on its Employment First dashboards; the report for August 1, 2023 to June 30, 2024 was posted in 2025.",
+          "after": "Following the Task Force on Eliminating Subminimum Wages, the 2023 Legislature established annual reporting for specified home and community-based services providers holding a federal certificate or state permit to pay subminimum wages, under Minnesota Statutes 256B.4906 and Laws 2023, chapter 61, article 1, section 22. The reporting scope depends on the credentials and individuals described in the statute, rather than covering all providers. The Department publishes findings on its Employment First dashboards; the report for August 1, 2023 to June 30, 2024 was posted in 2025. Individually identifiable records submitted under this requirement are private.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "summary"
+          ],
+          "reason": "Clarify statutory provider scope and distinguish published findings from private person-level submissions. Retain announcement chronology and references."
+        },
+        {
+          "field": "text",
+          "before": "Since August 1, 2023, home and community-based services providers must report annually to the Department about each person they paid a subminimum wage.",
+          "after": "The specified home and community-based services providers holding a federal certificate or state permit as of August 1, 2023 must report annually about individuals currently paid subminimum wages or paid those wages by the provider as of that date.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "requires",
+            0
+          ],
+          "reason": "Source-specific correction: original paraphrase omitted credential and historical cohort conditions. Verified statute paragraph(a); not an official quotation."
+        },
+        {
+          "field": "text",
+          "before": "Use the report to identify which counties, Tribal Nations and providers still pay subminimum wages and who is affected by disability type and race.",
+          "after": "Use the published findings to examine reported patterns by provider, lead agency and demographic category where the dashboard presents them. Check the period, definitions and limits before drawing conclusions about who is affected.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "equityCheck",
+            0
+          ],
+          "reason": "Avoid treating aggregate dashboard findings as a current person-level roster or assuming every disaggregation is published."
+        },
+        {
+          "field": "text",
+          "before": "For each person on the report, check that their support plan includes a path to competitive, integrated employment if they want one.",
+          "after": "In authorized planning work with a person who receives services, discuss whether their support plan includes a path to competitive, integrated employment if they want one. Use the appropriate individual records and the person’s own goals; do not attempt to identify people from the public dashboard.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "equityCheck",
+            1
+          ],
+          "reason": "Separate public evidence review from authorized individual planning; retain person-choice condition rather than require an explicit prior request."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.revisor.mn.gov/statutes/cite/256B.4906",
+          "paragraphs": [
+            "a",
+            "d",
+            "e",
+            "f"
+          ],
+          "reviewedAt": "2026-11-15",
+          "findings": "Credential and cohort limits; annual reporting; private identifiable data; annual outcome analysis."
+        },
+        {
+          "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=MNDHS-069178",
+          "findings": "Original announcement chronology retained; root reviewer verified report period and publication."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-6c1e6fa69e7b30e85eb487453d347827",
+      "href": "/learn/cultural-intelligence#leadership-style-democratic",
+      "sourceSha256": "f445cca8cafba54d7c80ed0f995302b63cf1ec584e7b006df3c165c2d63b0f63",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Inviting people to a meeting is not the same as sharing power. Budget time, interpreting and accessibility, compensate community expertise when appropriate, and be honest about limits.",
+          "after": "Inviting people to a meeting is not the same as sharing power. Allocate time and budget for interpreting and accessibility, compensate community expertise when appropriate, and be honest about limits.",
+          "sourceFile": "lib/content/cultural-leadership-learning.ts",
+          "sourcePath": [
+            "culturalLeadershipApproaches",
+            "democratic",
+            "watchFor"
+          ],
+          "sourceRecordId": "lib--content--cultural-leadership-learning.ts--culturalLeadershipApproaches-6",
+          "reason": "Make the resource-planning instruction grammatically explicit without changing conditional compensation or participation limits."
         }
       ]
     }
