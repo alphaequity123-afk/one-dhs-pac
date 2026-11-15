@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { AddedCourse, AddedPart } from "@/lib/kb/added-courses";
 import { mediaFor, readyParts, type MediaManifest } from "@/lib/media/manifest";
 import { CoursePlayer, type PlayerPart } from "@/components/course-player";
+import { GuidedLesson } from "@/components/guided-lesson";
 
 /** The parts to put in the player: those whose media are ready, with their titles. */
 export function playerParts(course: AddedCourse, manifest: MediaManifest | undefined, part: AddedPart | null): PlayerPart[] {
@@ -32,14 +33,20 @@ export function AddedCourseView({ course, part, title, summary, header, manifest
       {part
         ? <h2 id={`part-${p.number}-title`}>Key points</h2>
         : <h2 id={`part-${p.number}-title`}><Link href={`/r/${p.slug}`}>Part {p.number}. {p.title}</Link></h2>}
-      <p className="meta">About {p.duration_minutes} minutes, {p.sections.length} chapters</p>
+      <p className="meta">About {p.duration_minutes} minutes{p.sections.some(s => s.teaching) ? " including practice" : ""}, {p.sections.length} chapters</p>
       {part ? null : <h3>Key points</h3>}
       <ul className="key-points">{p.key_points.map(k => <li key={k}>{k}</li>)}</ul>
+      {p.sections.some(s => s.teaching) ? part ? <GuidedLesson part={p} /> : <p><Link className="button secondary" href={`/r/${p.slug}`}>Explore the guided lesson</Link></p> : null}
       <details className="transcript">
         <summary>Transcript of part {p.number}</summary>
         <div className="reading">{p.sections.map(s => <div key={s.heading}>
           <h3>{s.heading}</h3>
           {s.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
+          {s.teaching ? <>
+            <h4>Questions to ask</h4><ul>{s.teaching.ask.map(text => <li key={text}>{text}</li>)}</ul>
+            <h4>Actions to take</h4><ul>{s.teaching.actions.map(text => <li key={text}>{text}</li>)}</ul>
+            {s.teaching.practice ? <><h4>Practice situation</h4><p>{s.teaching.practice.situation}</p><p>{s.teaching.practice.question}</p><p>{s.teaching.practice.feedback}</p></> : null}
+          </> : null}
         </div>)}</div>
       </details>
     </section>)}

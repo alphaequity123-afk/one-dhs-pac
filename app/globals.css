@@ -132,3 +132,33 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .transcript h3 { margin-top: 1.2rem; }
 .source-list { max-width: 46rem; padding-left: 1.2rem; font-size: .95rem; }
 .source-list li { margin-bottom: .5rem; }
+
+/* Illustrated lessons: the established recurring guides, with white teaching surfaces. */
+.guided-lesson { background: #fff; margin-top: 2rem; }
+.lesson-outcomes, .lesson-contents { max-width: 50rem; margin: 1.5rem 0; }
+.lesson-contents ol { columns: 2; gap: 2.5rem; padding-left: 1.4rem; }
+.lesson-contents li { break-inside: avoid; margin-bottom: .65rem; }
+.teaching-chapter { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.teaching-chapter > h3 { font-size: clamp(1.45rem, 3vw, 2rem); max-width: 46rem; margin: .3rem 0 1.2rem; }
+.teaching-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 300px); align-items: center; gap: 2rem; background: #fff; max-width: 60rem; padding: 1rem 0 2rem; }
+.teaching-copy { min-width: 0; }
+.teaching-copy h4 { margin: 1.1rem 0 .4rem; font-size: 1rem; color: var(--blue); }
+.teaching-copy ul { padding-left: 1.2rem; }
+.teaching-copy li { margin-bottom: .5rem; }
+.teaching-points { font-size: 1.2rem; font-weight: 600; color: var(--blue); }
+.staff-question { margin: .45rem 0; border-left: 3px solid var(--green); padding-left: .8rem; }
+.teaching-portrait { display: block; width: 100%; height: auto; max-height: 540px; object-fit: contain; }
+.chapter-explanation { margin-top: 1rem; }
+.lesson-practice { border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 4px; background: #fff; padding: 1.2rem 1.4rem; max-width: 46rem; margin: 1.5rem 0; }
+.lesson-practice h4 { margin-top: 0; font-size: 1.15rem; }
+.lesson-practice summary, .chapter-sources summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+.chapter-sources { max-width: 46rem; margin: 1.2rem 0 2rem; }
+.chapter-sources li, .lesson-next li { margin-bottom: 1rem; }
+.chapter-sources p, .lesson-next p { margin: .3rem 0; }
+.lesson-next { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; max-width: 46rem; }
+@media (max-width: 700px) {
+  .lesson-contents ol { columns: 1; }
+  .teaching-screen { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .teaching-portrait { width: 160px; justify-self: center; }
+  .lesson-practice { padding: 1rem; }
+}
