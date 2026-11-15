@@ -20,9 +20,10 @@ function linkedText(text: string, internalLinks: Record<string, string>): ReactN
       const count = (character: string) => href.split(character).length - 1;
       while (href.endsWith(close) && count(close) > count(open)) href = href.slice(0, -1);
     }
+    const external = /^https?:\/\//.test(href);
+    if (!external) href = href.replace(/[:?]+$/, "");
     if (!href) continue;
     nodes.push(text.slice(cursor, match.index));
-    const external = /^https?:\/\//.test(href);
     const destination = external ? href : internalLinks[href];
     nodes.push(destination && (external || destination.startsWith("/r/"))
       ? <a key={match.index} href={destination} rel={external ? "noreferrer" : undefined}>{href}</a>

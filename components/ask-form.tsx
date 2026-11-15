@@ -2,17 +2,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { AnswerText } from "./answer-text";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Turn = { question: string; answer: string; citations: Citation[]; outcome: string };
-
-/** Answer text with [n] markers turned into links to the numbered source below it. */
-function AnswerText({ text, turn }: { text: string; turn: number }) {
-  return <>{text.split(/\n{2,}/).map((para, i) => <p key={i}>{para.split(/(\[\d+\])/).map((part, j) => {
-    const m = part.match(/^\[(\d+)\]$/);
-    return m ? <sup key={j}><a className="cite" href={`#source-${turn}-${m[1]}`} aria-label={`Source ${m[1]}`}>[{m[1]}]</a></sup> : part;
-  })}</p>)}</>;
-}
 
 export function AskForm({ compact = false, initialQuestion = "" }: { compact?: boolean; initialQuestion?: string }) {
   const router = useRouter();

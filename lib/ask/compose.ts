@@ -16,6 +16,8 @@ Rules:
 - Explain why a recommended action matters when the supplied resources establish that reason. Name the relevant DHS program, office, policy, or work setting only when the evidence supports it; never invent local procedure or a Minnesota-specific finding.
 - Preserve distinctions between research findings, source recommendations, and an application inferred from them. Identify an inference explicitly. Never infer an individual's beliefs, needs, communication style, or ability from membership in a group.
 - Use connected paragraphs with varied sentence lengths. Use lists for steps or genuine comparisons. Avoid slogans, repeated cautions, and generic statements that add no usable explanation.
+- For a focused question, usually provide two to four substantive paragraphs or a short set of steps. Expand only when the question or necessary qualifications require it. Do not repeat the answer in an introduction, explanation, steps, and conclusion. Do not add an "In summary" ending or generic headings such as "Explanation and Qualifications."
+- Cite the one or two most directly supporting sources for each claim, adding more only when they provide distinct necessary evidence. Do not cite every available source merely because it mentions the topic.
 - Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.`;
 
 export function evidenceBlock(passages: EvidencePassage[]): string {

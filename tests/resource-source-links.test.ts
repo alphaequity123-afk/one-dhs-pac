@@ -25,11 +25,12 @@ describe("readable source structure", () => {
   });
   it("uses the verified current destination while retaining the original source text", () => {
     const html = renderToStaticMarkup(createElement(ResourceReading, {
-      paragraphs: ['See (/c/toolkit). An unmapped reference: (/courses/unknown).'],
+      paragraphs: ['See (/c/toolkit). Try /c/toolkit? An unmapped reference: (/courses/unknown).'],
       internalLinks: { '/c/toolkit': '/r/verified-toolkit' },
     }));
     expect(html).toContain('<a href="/r/verified-toolkit">/c/toolkit</a>');
     expect(html).not.toContain('href="/courses/unknown"');
     expect(html).toContain('(/courses/unknown).');
+    expect(html).toContain('/c/toolkit</a>?');
   });
 });
