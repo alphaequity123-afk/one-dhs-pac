@@ -1,0 +1,637 @@
+{
+  "application": "one-dhs-pac",
+  "commit": "a367faf",
+  "deployment": "64af9b3d-d9fd-4ad7-8388-f5a1ba0ae710",
+  "verifiedAt": "2026-11-15T16:04:31.411284+00:00",
+  "scope": "123 source reading records with 192 canonical fields partially revised; not whole-source acceptance. Whole collection rollout incomplete.",
+  "priorFullCoursePagesVerified": 61,
+  "priorPartialCourseParentsVerified": 37,
+  "sourceChecks": {
+    "checkedAt": "2026-11-15T15:57:37.624Z",
+    "passed": true,
+    "checked": [
+      {
+        "legacyId": "profile-american-people-and-place-0",
+        "slug": "community-american--people-and-place",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-people-and-place-1",
+        "slug": "community-american--people-and-place-2",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-minnesota-all-walks-of-life-2",
+        "slug": "community-minnesota--all-walks-of-life-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-somali-disability-0",
+        "slug": "community-somali--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-9c8e35875e663596fdef8e56a8822985",
+        "slug": "adaptive-wilderness-within-reach-organization-connected-with-the-disability-serv",
+        "fields": 4
+      },
+      {
+        "legacyId": "asset-2e3a4496475bafbcdd10621ae9604925",
+        "slug": "aging-and-disability-services-administration-role-in-disability-services",
+        "fields": 1
+      },
+      {
+        "legacyId": "program-reading-reading-001",
+        "slug": "so-you-want-to-talk-about-race",
+        "fields": 2
+      },
+      {
+        "legacyId": "research-american-disability-0",
+        "slug": "community-american--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-african-american-disability-0",
+        "slug": "community-african-american--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-amharic-organizations-overview-0",
+        "slug": "community-amharic--organizations-overview",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-829a9ea281847040ba441b9ef16bf911",
+        "slug": "annual-reporting-by-providers-that-pay-subminimum-wages-minnesota-statutes-256b",
+        "fields": 4
+      },
+      {
+        "legacyId": "asset-6c1e6fa69e7b30e85eb487453d347827",
+        "slug": "democratic-and-participatory-leadership",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-bd0501d7cfe22e794ea43b99046d9d45",
+        "slug": "combining-approaches-across-the-conflict-lifecycle",
+        "fields": 3
+      },
+      {
+        "legacyId": "asset-e991ead0d4a68424383535017db1a930",
+        "slug": "capstone-rewrite-the-response",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-amharic-disability-0",
+        "slug": "community-amharic--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-burmese-disability-0",
+        "slug": "community-burmese--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-deaf-deafblind-hard-of-hearing-disability-0",
+        "slug": "community-deaf-deafblind-hard-of-hearing--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-french-disability-0",
+        "slug": "community-french--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-hmong-disability-0",
+        "slug": "community-hmong--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-khmer-disability-0",
+        "slug": "community-khmer--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-korean-disability-0",
+        "slug": "community-korean--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-lebanese-disability-0",
+        "slug": "community-lebanese--disability-and-access",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-f5e575444c08a02680c6e6aa5122e454",
+        "slug": "equity-director-toolkit",
+        "fields": 3
+      },
+      {
+        "legacyId": "asset-216cf364de4d602f86d2b40dcbdcad52",
+        "slug": "equity-director-toolkit-data-evaluation-and-service-improvement-tools",
+        "fields": 2
+      },
+      {
+        "legacyId": "asset-38df85a66d0973f795d3277a1af5b9a3",
+        "slug": "equity-review-intake-and-triage-template",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-9c35d4d6a3afb6c18cd020ffd3d6b77e",
+        "slug": "workforce-process-review-worksheet-template",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-340bc4eb9a4e11abc84208dcdabc4b4e",
+        "slug": "put-equity-into-practice",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-4d3bd899386e806ea14c908af245f982",
+        "slug": "review-progress",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-bb6904d1f43c2463d142a341c97cd6d4",
+        "slug": "dhs-equity-policy",
+        "fields": 6
+      },
+      {
+        "legacyId": "asset-2eb5e1cd0721bfc8ba3e7d6e44790aa7",
+        "slug": "adsa-goal-1-eliminate-disparities-adsa-1-4",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-f2af74a7a4b05c6e62af93013ea5ffe9",
+        "slug": "adsa-goal-2-community-engagement-adsa-2-4",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-c40ac2584777837e17f9e3ac2f753b8e",
+        "slug": "adsa-goal-2-community-engagement-adsa-2-5",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-26120e07ab4bd819e6fb9793527dd446",
+        "slug": "adsa-goal-5-contracts-and-procurement-adsa-5-1",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-614a6c49d1db874a7512fff26172717e",
+        "slug": "equity-strategic-framework",
+        "fields": 7
+      },
+      {
+        "legacyId": "asset-6d04f26f3066b238870e5e7bb916f351",
+        "slug": "how-autocratic-or-directive-leadership-resolves-a-conflict-a-notice-deadline-and",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-3d7c21775e75017df31da7607304142e",
+        "slug": "how-servant-leadership-resolves-a-conflict-the-informal-interpreter",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-2661a375559fc1df69eace765378fb0a",
+        "slug": "how-transformative-or-equity-centered-leadership-resolves-a-conflict-incomplete",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-47c64658a24bfb80a93033b518425584",
+        "slug": "how-transactional-leadership-resolves-a-conflict-who-hears-about-extra-hours",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-43f41d824e4f8c1cee45726d9677859a",
+        "slug": "bureaucratic-or-procedural-leadership-when-to-use-it-complements-and-practice",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-77d856ac2c1b59de61e82b12938b7428",
+        "slug": "adaptive-and-situational-leadership-when-to-use-it-complements-and-practice",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-e1e59a21541d0879d945059415e983e0",
+        "slug": "leadership-scenario-the-all-staff-meeting-accessible-meetings-and-accommodation",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-783540ee29aeaabf2854a26d3537f8ec",
+        "slug": "leadership-scenario-one-budget-two-needs-scarce-resources-and-competing-prioriti",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-1af829a25282ff2e8a4c296ab91423e6",
+        "slug": "leadership-scenario-credit-and-names-a-leader-s-own-mistake-and-repair",
+        "fields": 2
+      },
+      {
+        "legacyId": "pn-partnership-spine",
+        "slug": "six-commitments-for-working-in-partnership",
+        "fields": 3
+      },
+      {
+        "legacyId": "pn-embed-early",
+        "slug": "building-equity-into-an-idea-while-it-takes-shape",
+        "fields": 2
+      },
+      {
+        "legacyId": "ja-launch-embed-checklist",
+        "slug": "equity-and-access-checklist-for-new-work",
+        "fields": 1
+      },
+      {
+        "legacyId": "ja-language-access-checklist",
+        "slug": "language-access-checklist",
+        "fields": 2
+      },
+      {
+        "legacyId": "ja-plain-language",
+        "slug": "plain-language-and-accessible-documents-checklist",
+        "fields": 1
+      },
+      {
+        "legacyId": "ja-access-checks",
+        "slug": "access-checks-before-a-meeting-outreach-or-session",
+        "fields": 2
+      },
+      {
+        "legacyId": "ja-equity-impact-questions",
+        "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "fields": 1
+      },
+      {
+        "legacyId": "pn-intercultural-method",
+        "slug": "using-community-context-without-profiling",
+        "fields": 1
+      },
+      {
+        "legacyId": "pn-when-to-escalate",
+        "slug": "when-to-seek-additional-guidance-and-where-to-begin",
+        "fields": 1
+      },
+      {
+        "legacyId": "asset-community-somali",
+        "slug": "community-somali",
+        "fields": 2
+      },
+      {
+        "legacyId": "asset-community-hmong",
+        "slug": "community-hmong",
+        "fields": 4
+      },
+      {
+        "legacyId": "asset-community-karen",
+        "slug": "community-karen",
+        "fields": 4
+      },
+      {
+        "legacyId": "asset-community-oromo",
+        "slug": "community-oromo",
+        "fields": 4
+      },
+      {
+        "legacyId": "asset-community-african-american",
+        "slug": "community-african-american",
+        "fields": 3
+      },
+      {
+        "legacyId": "asset-community-latino",
+        "slug": "community-latino",
+        "fields": 3
+      },
+      {
+        "legacyId": "asset-community-vietnamese",
+        "slug": "community-vietnamese",
+        "fields": 3
+      },
+      {
+        "legacyId": "asset-community-khmer",
+        "slug": "community-khmer",
+        "fields": 5
+      },
+      {
+        "legacyId": "asset-community-lao",
+        "slug": "community-lao",
+        "fields": 2
+      },
+      {
+        "legacyId": "asset-community-russian-speaking",
+        "slug": "community-russian-speaking",
+        "fields": 2
+      },
+      {
+        "legacyId": "asset-community-arabic-speaking",
+        "slug": "community-arabic-speaking",
+        "fields": 2
+      },
+      {
+        "legacyId": "asset-community-deaf-deafblind-hard-of-hearing",
+        "slug": "community-deaf-deafblind-hard-of-hearing",
+        "fields": 3
+      },
+      {
+        "legacyId": "asset-community-rural",
+        "slug": "community-rural",
+        "fields": 3
+      },
+      {
+        "legacyId": "ja-inclusive-hiring-lifecycle",
+        "slug": "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "fields": 3
+      },
+      {
+        "legacyId": "lm-facilitation-application",
+        "slug": "facilitation-that-participants-can-use-in-their-work",
+        "fields": 2
+      },
+      {
+        "legacyId": "lm-how-this-program-works",
+        "slug": "how-to-use-this-program",
+        "fields": 1
+      },
+      {
+        "legacyId": "pn-pay-classification-advancement",
+        "slug": "pay-classification-and-advancement-what-a-supervisor-can-change-and-what-needs-a",
+        "fields": 2
+      },
+      {
+        "legacyId": "pn-mentoring-sponsorship",
+        "slug": "mentoring-sponsorship-and-reverse-mentoring-three-different-things",
+        "fields": 2
+      },
+      {
+        "legacyId": "pn-stay-interviews-and-retention",
+        "slug": "stay-conversations-learning-why-people-stay-before-they-leave",
+        "fields": 3
+      },
+      {
+        "legacyId": "ja-procurement-contract-equity",
+        "slug": "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "fields": 2
+      },
+      {
+        "legacyId": "ja-engagement-influence-ladder",
+        "slug": "engagement-that-shares-influence-inform-consult-involve-collaborate-design-toget",
+        "fields": 1
+      },
+      {
+        "legacyId": "ja-report-back",
+        "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "fields": 1
+      },
+      {
+        "legacyId": "pn-cultural-humility-briefs-as-questions",
+        "slug": "using-community-material-as-questions-not-descriptions",
+        "fields": 3
+      },
+      {
+        "legacyId": "lm-plain-language-carries-complexity",
+        "slug": "plain-language-carries-complexity-it-does-not-remove-it",
+        "fields": 2
+      },
+      {
+        "legacyId": "lm-psychological-safety-and-repair",
+        "slug": "psychological-safety-and-repair-practices-not-personality",
+        "fields": 3
+      },
+      {
+        "legacyId": "lm-power-and-positional-authority",
+        "slug": "positional-power-seeing-it-naming-it-and-using-it-well",
+        "fields": 5
+      },
+      {
+        "legacyId": "ext-emerging-leaders-institute",
+        "slug": "state-of-minnesota-emerging-leaders-institute",
+        "fields": 4
+      },
+      {
+        "legacyId": "pn-measurement-without-surveillance",
+        "slug": "measuring-whether-equity-work-is-working-without-scoring-people",
+        "fields": 5
+      },
+      {
+        "legacyId": "pn-accessible-leadership-pathways",
+        "slug": "accessible-leadership-pathways-and-sponsorship-for-staff-with-disabilities",
+        "fields": 8
+      },
+      {
+        "legacyId": "ja-leadership-criteria-job-relatedness",
+        "slug": "leadership-criteria-are-they-job-related-or-do-they-screen-out-disabled-staff",
+        "fields": 3
+      },
+      {
+        "legacyId": "ja-accommodation-across-transitions",
+        "slug": "accommodations-across-transitions-closing-the-accommodation-cliff",
+        "fields": 5
+      },
+      {
+        "legacyId": "lm-intersectionality-foundations",
+        "slug": "intersectionality-why-one-category-at-a-time-misses-people",
+        "fields": 2
+      },
+      {
+        "legacyId": "lm-structural-racism-and-institutions",
+        "slug": "structural-racism-and-institutional-power-how-neutral-rules-produce-unequal-resu",
+        "fields": 2
+      },
+      {
+        "legacyId": "pn-idi-and-tool-registry",
+        "slug": "the-idi-and-other-tools-inputs-to-practice-not-the-practice-itself",
+        "fields": 3
+      },
+      {
+        "legacyId": "pn-role-aware-entry",
+        "slug": "start-from-the-work-you-are-doing-role-aware-entry-points",
+        "fields": 1
+      },
+      {
+        "legacyId": "water-module-1-1",
+        "slug": "the-water-we-swim-in-the-water-we-swim-in-2",
+        "fields": 3
+      },
+      {
+        "legacyId": "water-module-1-2",
+        "slug": "the-water-we-swim-in-the-water-we-swim-in-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "water-module-6-2",
+        "slug": "the-water-we-swim-in-seeing-across-difference-3",
+        "fields": 2
+      },
+      {
+        "legacyId": "water-module-6-3",
+        "slug": "the-water-we-swim-in-seeing-across-difference-4",
+        "fields": 2
+      },
+      {
+        "legacyId": "water-module-6-4",
+        "slug": "the-water-we-swim-in-seeing-across-difference-5",
+        "fields": 1
+      },
+      {
+        "legacyId": "water-module-6-8",
+        "slug": "the-water-we-swim-in-seeing-across-difference-9",
+        "fields": 1
+      },
+      {
+        "legacyId": "water-module-6-9",
+        "slug": "the-water-we-swim-in-seeing-across-difference-10",
+        "fields": 1
+      },
+      {
+        "legacyId": "research-colombian-disability-0",
+        "slug": "community-colombian--disability-and-access",
+        "fields": 2
+      },
+      {
+        "legacyId": "profile-african-american-all-walks-of-life-0",
+        "slug": "community-african-american--all-walks-of-life",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-african-american-all-walks-of-life-1",
+        "slug": "community-african-american--all-walks-of-life-2",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-african-american-health-and-wellbeing-broadly-1",
+        "slug": "community-african-american--health-and-wellbeing-broadly-2",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-african-american-businesses-and-commercial-life-0",
+        "slug": "community-african-american--businesses-and-commercial-life",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-african-american-businesses-and-commercial-life-1",
+        "slug": "community-african-american--businesses-and-commercial-life-2",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-african-american-arts-media-sports-and-culture-0",
+        "slug": "community-african-american--arts-media-sports-and-culture",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-all-walks-of-life-0",
+        "slug": "community-american--all-walks-of-life",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-all-walks-of-life-2",
+        "slug": "community-american--all-walks-of-life-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-health-and-wellbeing-broadly-0",
+        "slug": "community-american--health-and-wellbeing-broadly",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-disability-0",
+        "slug": "community-american--disability",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-disability-2",
+        "slug": "community-american--disability-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-work-and-the-economy-2",
+        "slug": "community-american--work-and-the-economy-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-religion-and-spiritual-life-0",
+        "slug": "community-american--religion-and-spiritual-life",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-religion-and-spiritual-life-2",
+        "slug": "community-american--religion-and-spiritual-life-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-celebrations-and-observances-0",
+        "slug": "community-american--celebrations-and-observances",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-celebrations-and-observances-1",
+        "slug": "community-american--celebrations-and-observances-2",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-family-home-and-daily-life-0",
+        "slug": "community-american--family-home-and-daily-life",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-american-family-home-and-daily-life-1",
+        "slug": "community-american--family-home-and-daily-life-2",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-what-is-changing-now-0",
+        "slug": "community-amharic--what-is-changing-now",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-work-and-the-economy-0",
+        "slug": "community-amharic--work-and-the-economy",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-work-and-the-economy-1",
+        "slug": "community-amharic--work-and-the-economy-2",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-religion-and-spiritual-life-0",
+        "slug": "community-amharic--religion-and-spiritual-life",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-religion-and-spiritual-life-2",
+        "slug": "community-amharic--religion-and-spiritual-life-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-religion-and-spiritual-life-3",
+        "slug": "community-amharic--religion-and-spiritual-life-4",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-celebrations-and-observances-0",
+        "slug": "community-amharic--celebrations-and-observances",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-celebrations-and-observances-2",
+        "slug": "community-amharic--celebrations-and-observances-3",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-family-home-and-daily-life-0",
+        "slug": "community-amharic--family-home-and-daily-life",
+        "fields": 1
+      },
+      {
+        "legacyId": "profile-amharic-family-home-and-daily-life-1",
+        "slug": "community-amharic--family-home-and-daily-life-2",
+        "fields": 1
+      }
+    ]
+  },
+  "releaseChecks": {
+    "deployment": "SUCCESS",
+    "resourceLoad": 9453,
+    "reindexedResources": 29,
+    "preservedOwnerEdits": [],
+    "note": "Deployment logs confirmed loading and serving. No new total-passage or embedding count claimed in this receipt."
+  }
+}
