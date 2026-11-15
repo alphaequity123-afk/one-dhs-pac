@@ -3,7 +3,7 @@
   "review": {
     "status": "accepted",
     "method": "Root-reviewed canonical source edits, mapped by exact text and guarded by original export hash.",
-    "scope": "Eight source fields; no whole-resource editorial acceptance."
+    "scope": "Eleven accepted canonical source fields across two batches; no whole-resource editorial acceptance. Eight additional biographical field edits intentionally not imported."
   },
   "entries": [
     {
@@ -185,6 +185,128 @@
           "reason": "Separate author background, audience, and attributed argument into connected sentences without strengthening or changing the author’s claim."
         }
       ]
+    },
+    {
+      "legacyId": "research-american-disability-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "abc157950ca95f16335537b4e6f1a19071bfa89b2e6b013c877e6c0a5ddaac39",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Here, American means the mainstream U.S. ideas about disability built into the laws, programs and professional training that staff work inside. It is here so you can see that frame as one frame, not a neutral default. Mainstream American is not one community: views differ by generation, region, race, faith, class and disability experience, and many Americans, including many disabled Americans, do not share these ideas. We did not find a Minnesota study of what residents believe about disability, or a national survey on it to use here. Most of the research below is conceptual rehabilitation writing that describes U.S. values by contrast with other cultures. It tells you more about how systems are built than about any person.",
+          "after": "This section examines mainstream U.S. ideas about disability built into the laws, programs and professional training that staff work within. It makes that cultural frame visible as one perspective rather than a neutral default. Use the background to prepare questions; it does not describe any person or family. Mainstream American is not one community: views differ by generation, region, race, faith, class and disability experience, and many Americans, including many disabled Americans, do not share these ideas. We did not find a Minnesota study of what residents believe about disability, or a national survey on it to use here. Most of the research below is conceptual rehabilitation writing that describes U.S. values by contrast with other cultures. It tells you more about how systems are built than about any person.",
+          "sourceFile": "lib/content/community-research/american.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "reason": "Lead with the institutional lens and its purpose, preserving individual variation and every limitation of the evidence below it."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-african-american-disability-0",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "6547fd8cc275e795304c1318c6bc580cda63f9ab300b8bd97dd1309eb5b24d8f",
+      "changes": [
+        {
+          "field": "text",
+          "before": "A survey of 269 Southern churches, published in 2002, found that Black churches offered significantly more mental health and social programs than white churches, and that few churches had formal links with health or mental health providers (Blank and colleagues). Neither study tells you who helps a particular person. Ask who helps and who should be part of decisions, and involve a pastor or congregation only with the person's consent.",
+          "after": "A survey of 269 Southern churches, published in 2002, found that Black churches offered significantly more mental health and social programs than white churches, and that few churches had formal links with health or mental health providers (Blank and colleagues). Neither study identifies who helps any particular person. Ask each person who helps them and who they want involved in decisions; include a pastor or congregation only with the person's consent.",
+          "sourceFile": "lib/content/community-research/african-american.json",
+          "sourcePath": [
+            "disability",
+            "context",
+            1,
+            "body",
+            1
+          ],
+          "reason": "Clarify that the individual chooses who participates; preserve both studies, their scope and the consent condition."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-amharic-organizations-overview-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "0c98515bf111313c3ec16f4bfecdd9ae97585943bf1399aac341ef8d8d7a795c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Minnesota has no reliable current count of Amharic speakers. The Census Bureau estimated 9,490 Amharic speakers age 5 and older in Minnesota for 2009-2013 (give or take 1,009), seventh among states; since then its standard tables group Amharic with Somali and other Afro-Asiatic languages. Minnesota schools reported 2,379 students with Amharic as their primary home language in 2024-25, 948 of them English learners. MPR reported in 2005 that the State Demographer's office estimated about 7,500 Ethiopian immigrants in the state, and that immigrant groups said the number was about double. An undated project request to the Minnesota House estimates 45,000 to 50,000 people in and around the Twin Cities who identify as Ethiopian or Ethiopian American, but that is a figure from a funding request, and it counts ethnicity and not language. Not every Ethiopian speaks Amharic as a first language, and Oromo, Tigrinya and Anywaa speakers have their own organizations. Worthington's daily newspaper reported on an Ethiopian Orthodox congregation there in 2020 and 2022, under the names Menbere Tsehay Saint Mary and Tsadakane Mariam, and we could not confirm its current address or whether these are one congregation. The list below is starting points for learning. It is not complete, and listing here says nothing about who a person trusts.",
+          "after": "Minnesota has no reliable current count of Amharic speakers. The Census Bureau estimated 9,490 Amharic speakers age 5 and older in Minnesota for 2009-2013 (give or take 1,009), seventh among states; since then its standard tables group Amharic with Somali and other Afro-Asiatic languages. Minnesota schools reported 2,379 students with Amharic as their primary home language in 2024-25, 948 of them English learners. MPR reported in 2005 that the State Demographer's office estimated about 7,500 Ethiopian immigrants in the state, and that immigrant groups said the number was about double.\n\nAn undated project request to the Minnesota House estimates 45,000 to 50,000 people in and around the Twin Cities who identify as Ethiopian or Ethiopian American, but that is a figure from a funding request, and it counts ethnicity and not language. Not every Ethiopian speaks Amharic as a first language, and Oromo, Tigrinya and Anywaa speakers have their own organizations.\n\nWorthington's daily newspaper reported on an Ethiopian Orthodox congregation there in 2020 and 2022, under the names Menbere Tsehay Saint Mary and Tsadakane Mariam, and we could not confirm its current address or whether these are one congregation.\n\nThe list below offers starting points for learning. It is not complete, and listing here says nothing about who a person trusts.",
+          "sourceFile": "lib/content/community-research/amharic.json",
+          "sourcePath": [
+            "organizations",
+            "intro"
+          ],
+          "reason": "Separate language estimates, ethnicity estimates, local verification limits and use of the directory so readers do not conflate their evidence."
+        }
+      ]
+    }
+  ],
+  "intentionalExclusions": [
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        1
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        2
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        4
+      ],
+      "fields": 2,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        11
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        12
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        13
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        16
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
     }
   ]
 }
