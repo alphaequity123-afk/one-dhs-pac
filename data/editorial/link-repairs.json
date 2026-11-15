@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "note": "Outside links found dead by the 2026-11-15 crawl of the live site, each replaced by a page that was fetched and confirmed. Applied as exact address replacements after all other content steps.",
+  "repairs": [
+    { "before": "https://ihe.uga.edu/news/stories/2021/mandala-explores-impact-racialized-feeling-rules", "after": "https://ihe.uga.edu/mandala-explores-impact-of-racialized-feeling-rules/", "review": { "status": "accepted", "date": "2026-11-15", "evidence": "Old address returns 404. New address returns 200 with the title 'Mandala Explores Impact of Racialized Feeling Rules - Institute of Higher Education'." } },
+    { "before": "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/community/documents/Continuum_AntiRacist.pdf", "after": "https://seattle.gov/documents/departments/neighborhoods/ppatch/tips/continuum_antiracist.pdf", "review": { "status": "accepted", "date": "2026-11-15", "evidence": "Old address returns 404. New address returns 200, a PDF whose first line is 'Continuum on Becoming an Anti-Racist Multicultural Organization', crediting Crossroads Ministry." } },
+    { "before": "https://cehsp.d.umn.edu/departments-centers/departments/social-work", "after": "https://cehsp.d.umn.edu/departments-centers/departments/sw", "review": { "status": "accepted", "date": "2026-11-15", "evidence": "Old address returns 404. New address returns 200 with the title 'Department of Social Work', University of Minnesota Duluth." } },
+    { "before": "https://www.visitsaintpaul.com/events-calendar/2026-cinco-de-mayo-fiesta", "after": "https://westsidefiestas.com/", "review": { "status": "accepted", "date": "2026-11-15", "evidence": "Old single-year listing returns 404. New address returns 200: West Side Fiestas, the organizer's site for the recurring Cinco de Mayo event on Cesar Chavez Street." } }
+  ]
+}
