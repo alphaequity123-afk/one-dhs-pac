@@ -1,0 +1,35 @@
+{
+  "application": "one-dhs-pac",
+  "commit": "f31a7a2",
+  "deployment": "519b1b88-05a3-4db4-a2f7-1ae9fddc03ce",
+  "verifiedAt": "2026-11-15T15:50:08.032223+00:00",
+  "scope": "Correct one target and restore original transcript. This amends the fourth and fifth release coverage qualification; full collection rollout remains incomplete.",
+  "intendedCourseLessonPagesVerified": 61,
+  "partialCourseParentsPreviouslyVerified": 37,
+  "partialSourceReadingsPreviouslyVerified": 94,
+  "independentIdentityChecks": {
+    "checkedAt": "2026-11-15T15:48:31.519Z",
+    "passed": true,
+    "checks": [
+      {
+        "slug": "intercultural-conflict-styles--style-is-not-character",
+        "kind": "lesson",
+        "legacyHref": "/courses/intercultural-conflict-styles/cs-notice",
+        "exactBody": true
+      },
+      {
+        "slug": "intercultural-conflict-styles--practice-conversation-4",
+        "kind": "transcript",
+        "legacyHref": "/courses/intercultural-conflict-styles/cs-notice",
+        "exactBody": true
+      }
+    ]
+  },
+  "index": {
+    "publishedResources": 9453,
+    "passages": 55756,
+    "newlyEmbedded": 7,
+    "missing": 0
+  },
+  "media": "Approved recordings, chapters and spoken scripts unchanged; all208 imported transcript bodies matched baseline during preparation."
+}
