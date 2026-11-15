@@ -4,6 +4,7 @@ type SourceDocument = { id: string; href: string; title: string; summary: string
 export type SourceRevision = {
   legacyId: string; href: string; sourceSha256: string;
   changes: Array<{ field: "text" | "summary"; before: string; after: string }>;
+  sourceAdditions?: Array<{ label: string; href: string; note: string; review: { status: string; evidence: string } }>;
 };
 
 /** Apply reviewed canonical-source fields to their exact exported record, preserving all source metadata. */
@@ -22,6 +23,14 @@ export function applySourceRevisions<T extends SourceDocument>(docs: T[], entrie
       const value = revised[change.field];
       if (!change.before || value.split(change.before).length !== 2) throw new Error(`Source field is missing or ambiguous: ${doc.id}`);
       revised[change.field] = value.replace(change.before, () => change.after);
+    }
+    for (const source of entry.sourceAdditions ?? []) {
+      const url = new URL(source.href);
+      if (source.review.status !== "accepted" || !source.review.evidence.trim()
+        || url.protocol !== "https:" || url.username || url.password) throw new Error(`Unreviewed source addition: ${doc.id}`);
+      if (!revised.text.includes(source.href)) {
+        revised.text += `\n\nAdditional source\n\n${source.label}\n\n${source.href}\n\n${source.note}`;
+      }
     }
     return revised;
   });

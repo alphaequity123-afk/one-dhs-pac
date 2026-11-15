@@ -766,5 +766,3256 @@
       "excludedMatches": [],
       "status": "mapped_exact_field"
     }
+  ],
+  "registryEntries": [
+    {
+      "target": "about.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/about",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-979bddc4a8caafdda41370de"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "about.page",
+      "path": [
+        "purposeBody"
+      ],
+      "route": "/about",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-979bddc4a8caafdda41370de"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "about.page",
+      "path": [
+        "purposeBoundary"
+      ],
+      "route": "/about",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-979bddc4a8caafdda41370de"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "about.page",
+      "path": [
+        "sourcesBody"
+      ],
+      "route": "/about",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-979bddc4a8caafdda41370de"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "start.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/start",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b34dafd9a78e18086e34202d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "start.page",
+      "path": [
+        "formIntro"
+      ],
+      "route": "/start",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b34dafd9a78e18086e34202d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "start.page",
+      "path": [
+        "roleSupervisorOrManagerGuidance"
+      ],
+      "route": "/start",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b34dafd9a78e18086e34202d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "start.page",
+      "path": [
+        "rolePolicyProgramOrServiceProfessionalGuidance"
+      ],
+      "route": "/start",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b34dafd9a78e18086e34202d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "start.page",
+      "path": [
+        "roleDataResearchOrQualityProfessionalGuidance"
+      ],
+      "route": "/start",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b34dafd9a78e18086e34202d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "start.page",
+      "path": [
+        "roleFiscalProcurementOrContractsProfessionalGuidance"
+      ],
+      "route": "/start",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b34dafd9a78e18086e34202d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "start.page",
+      "path": [
+        "roleEquityDirectorOrSpecialistGuidance"
+      ],
+      "route": "/start",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-b34dafd9a78e18086e34202d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "areas.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/areas",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-dc6567ba8b0d1e25aeeb6271"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.page",
+      "path": [
+        "stagesIntro"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.page",
+      "path": [
+        "stageOrientationPurpose"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.page",
+      "path": [
+        "stageInterculturalPracticePurpose"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.page",
+      "path": [
+        "stageSystemsPracticePurpose"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.page",
+      "path": [
+        "stageLeadershipContinuityPurpose"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.hub",
+      "path": [
+        "intro"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.hub",
+      "path": [
+        "interculturalNote"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.hub",
+      "path": [
+        "accessNote"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.hub",
+      "path": [
+        "facilitationNote"
+      ],
+      "route": "/learn",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-eabea78578bd867f3417dd61"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.cultural-intelligence",
+      "path": [
+        "intro"
+      ],
+      "route": "/learn/cultural-intelligence",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4a972050f524679b02af9e18"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.cultural-intelligence",
+      "path": [
+        "foundationBody"
+      ],
+      "route": "/learn/cultural-intelligence",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4a972050f524679b02af9e18"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "learn.cultural-intelligence",
+      "path": [
+        "applyRoutine"
+      ],
+      "route": "/learn/cultural-intelligence",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4a972050f524679b02af9e18"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "community-outreach.home",
+      "path": [
+        "cycleIntro"
+      ],
+      "route": "/community-outreach",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f0101509e65f851f53ddbb24"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "community-outreach.home",
+      "path": [
+        "stepUnderstand"
+      ],
+      "route": "/community-outreach",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f0101509e65f851f53ddbb24"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "community-outreach.home",
+      "path": [
+        "stepLearn"
+      ],
+      "route": "/community-outreach",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f0101509e65f851f53ddbb24"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "community-outreach.home",
+      "path": [
+        "stepReport"
+      ],
+      "route": "/community-outreach",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f0101509e65f851f53ddbb24"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "practice.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-fe9032eee2ac626ae520b9fc"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "practice.page",
+      "path": [
+        "choicesIntro"
+      ],
+      "route": "/practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-fe9032eee2ac626ae520b9fc"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "practice.page",
+      "path": [
+        "moreBody"
+      ],
+      "route": "/practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-fe9032eee2ac626ae520b9fc"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "paths.index",
+      "path": [
+        "introLede"
+      ],
+      "route": "/paths",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-590a797a9a9fb9091c4009f5"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "ask.page",
+      "path": [
+        "introKicker"
+      ],
+      "route": "/ask",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_rebuilt_ask_interface",
+      "reason": "The source Ask interface is not an imported reading. The new application has its own Ask interface and instructions, owned by the application review."
+    },
+    {
+      "target": "ask.page",
+      "path": [
+        "privacyNotice"
+      ],
+      "route": "/ask",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_rebuilt_ask_interface",
+      "reason": "The source Ask interface is not an imported reading. The new application has its own Ask interface and instructions, owned by the application review."
+    },
+    {
+      "target": "ask.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/ask",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_rebuilt_ask_interface",
+      "reason": "The source Ask interface is not an imported reading. The new application has its own Ask interface and instructions, owned by the application review."
+    },
+    {
+      "target": "ask.page",
+      "path": [
+        "reviewDraftHelp"
+      ],
+      "route": "/ask",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_rebuilt_ask_interface",
+      "reason": "The source Ask interface is not an imported reading. The new application has its own Ask interface and instructions, owned by the application review."
+    },
+    {
+      "target": "library.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/library",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-bf712d9d280a1d8f63829c4c"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "library.page",
+      "path": [
+        "noResultsBody"
+      ],
+      "route": "/library",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-bf712d9d280a1d8f63829c4c"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "communities.index",
+      "path": [
+        "introLede"
+      ],
+      "route": "/minnesota-communities",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-d949595551163b595896695c"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "communities.index",
+      "path": [
+        "releasedExplanation"
+      ],
+      "route": "/minnesota-communities",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-d949595551163b595896695c"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "one-dsd.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/one-dsd",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f728db8f9f2a84057da7a48e"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "one-dsd.page",
+      "path": [
+        "door0Description"
+      ],
+      "route": "/one-dsd",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f728db8f9f2a84057da7a48e"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "one-dsd.page",
+      "path": [
+        "door2Description"
+      ],
+      "route": "/one-dsd",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f728db8f9f2a84057da7a48e"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "support.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/support",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-0b9f34c92865bdd17b725eff"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "support.page",
+      "path": [
+        "door0Description"
+      ],
+      "route": "/support",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-0b9f34c92865bdd17b725eff"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "my-work.page",
+      "path": [
+        "introLede"
+      ],
+      "route": "/my-work",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-95d7892935e45125aa0a344a"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.access-language",
+      "path": [
+        "summary"
+      ],
+      "route": "/areas/access-language",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-5434d83456c9fec12ed3e077"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.access-language",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/areas/access-language",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-5434d83456c9fec12ed3e077"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.community-engagement",
+      "path": [
+        "summary"
+      ],
+      "route": "/areas/community-engagement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-1067c0796a285bc1f8468dda"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.community-engagement",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/areas/community-engagement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-1067c0796a285bc1f8468dda"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.culture-trust",
+      "path": [
+        "summary"
+      ],
+      "route": "/areas/culture-trust",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-825c1f0a2ad758f049da27b7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.culture-trust",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/areas/culture-trust",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-825c1f0a2ad758f049da27b7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.leadership-systems",
+      "path": [
+        "summary"
+      ],
+      "route": "/areas/leadership-systems",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-52c7372fbaa04dca2e209797"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.leadership-systems",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/areas/leadership-systems",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-52c7372fbaa04dca2e209797"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.measurement",
+      "path": [
+        "summary"
+      ],
+      "route": "/areas/measurement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6c757f7c52b1afea6951395a"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.measurement",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/areas/measurement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6c757f7c52b1afea6951395a"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.measurement",
+      "path": [
+        "firstQuestions",
+        1
+      ],
+      "route": "/areas/measurement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6c757f7c52b1afea6951395a"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.measurement",
+      "path": [
+        "taskEvaluationPlanOutcome"
+      ],
+      "route": "/areas/measurement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6c757f7c52b1afea6951395a"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.policy-program-service",
+      "path": [
+        "summary"
+      ],
+      "route": "/areas/policy-program-service",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-814675e23feddb9d21b69da7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.policy-program-service",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/areas/policy-program-service",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-814675e23feddb9d21b69da7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.workforce",
+      "path": [
+        "summary"
+      ],
+      "route": "/areas/workforce",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-315d04f313deae825f62b66d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "domain.workforce",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/areas/workforce",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-315d04f313deae825f62b66d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.communications-training",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/communications-training",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-1d806ba9a8b76632773825e9"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.contracts-fiscal",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/contracts-fiscal",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-99941626d897ac8c32454931"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.data-quality",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/data-quality",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f78485508648b10d9eedd675"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.eidbi-children",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/eidbi-children",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-89f2cbf426bf02ea5641ad7f"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.employment",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/employment",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-5315083155d44ee40722dbf0"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.hcbs-policy",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/hcbs-policy",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-e7eeae6f1b6203012311fb94"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.leadership-strategy",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/leadership-strategy",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-ec4142dd65f46d0862d3fcd7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.mnchoices-access",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/mnchoices-access",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-ea1e8a276d204172988317e0"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.olmstead",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/olmstead",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-d8cdaa9ad5147a37ab318464"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.positive-supports",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/positive-supports",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-98c68b5072050bba5fd2b42d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.support-planning",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/support-planning",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-d929543b27ad0a01f4eed825"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-program.tbi-guardianship",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/programs/tbi-guardianship",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-00d2d14dce746f0c965de07a"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-accessible-form",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-accessible-form",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4ef54b0738a5679cf3ff1e46"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-accessible-form",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-accessible-form",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4ef54b0738a5679cf3ff1e46"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-accommodation-cliff",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-accommodation-cliff",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-891e9b619d57a57cab1d054d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-accommodation-cliff",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-accommodation-cliff",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-891e9b619d57a57cab1d054d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-accommodation-cliff",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-accommodation-cliff",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-891e9b619d57a57cab1d054d"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-advancement-conversation",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-advancement-conversation",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c13d5fc8fd61127bc055a7eb"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-advancement-conversation",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-advancement-conversation",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c13d5fc8fd61127bc055a7eb"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-advancement-conversation",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-advancement-conversation",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c13d5fc8fd61127bc055a7eb"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-hiring-panel",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-hiring-panel",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-deec44c279c0e8fd17c6f8ea"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-hiring-panel",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-hiring-panel",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-deec44c279c0e8fd17c6f8ea"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-hiring-panel",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-hiring-panel",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-deec44c279c0e8fd17c6f8ea"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-policy-change",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-policy-change",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f0d61667b1febe18c83a31a6"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-policy-change",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-policy-change",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f0d61667b1febe18c83a31a6"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-service-redesign",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-service-redesign",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-e02651fb67c7cadc2b5f07e0"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-service-redesign",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-service-redesign",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-e02651fb67c7cadc2b5f07e0"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-service-redesign",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-service-redesign",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-e02651fb67c7cadc2b5f07e0"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-engagement-late",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-engagement-late",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-5cf6da9c17ac825a442d26ec"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-engagement-late",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-engagement-late",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-5cf6da9c17ac825a442d26ec"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-engagement-late",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-engagement-late",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-5cf6da9c17ac825a442d26ec"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-report-back",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-report-back",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6271acb2afc3420c44de9842"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-report-back",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-report-back",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6271acb2afc3420c44de9842"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-report-back",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-report-back",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6271acb2afc3420c44de9842"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-interpreter-first-contact",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-interpreter-first-contact",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c9692909480c1a5022d08456"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-interpreter-first-contact",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-interpreter-first-contact",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c9692909480c1a5022d08456"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-interpreter-first-contact",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-interpreter-first-contact",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c9692909480c1a5022d08456"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-team-silence",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-team-silence",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-df79e2d8826bfba42cf2a4e7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-team-silence",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-team-silence",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-df79e2d8826bfba42cf2a4e7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-team-silence",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-team-silence",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-df79e2d8826bfba42cf2a4e7"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-repair-after-harm",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-repair-after-harm",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-66a568bf52b747c80590ca3c"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-repair-after-harm",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-repair-after-harm",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-66a568bf52b747c80590ca3c"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-repair-after-harm",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-repair-after-harm",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-66a568bf52b747c80590ca3c"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-leadership-bottleneck",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-leadership-bottleneck",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4c75a9a6c9b5708dce95d189"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-leadership-bottleneck",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-leadership-bottleneck",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4c75a9a6c9b5708dce95d189"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-leadership-bottleneck",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-leadership-bottleneck",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4c75a9a6c9b5708dce95d189"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-small-group-data",
+      "path": [
+        "whatToNotice",
+        0
+      ],
+      "route": "/one-dsd/scenarios/dsd-small-group-data",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-851effe817e9c0e61fc7d806"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-small-group-data",
+      "path": [
+        "whatToNotice",
+        1
+      ],
+      "route": "/one-dsd/scenarios/dsd-small-group-data",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-851effe817e9c0e61fc7d806"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "dsd-scenario.dsd-small-group-data",
+      "path": [
+        "whatToNotice",
+        2
+      ],
+      "route": "/one-dsd/scenarios/dsd-small-group-data",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-851effe817e9c0e61fc7d806"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "resource.pn-partnership-spine",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/resources/pn-partnership-spine",
+      "matches": [
+        "pn-partnership-spine"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-partnership-spine",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/resources/pn-partnership-spine",
+      "matches": [
+        "pn-partnership-spine"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-partnership-spine",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/resources/pn-partnership-spine",
+      "matches": [
+        "pn-partnership-spine"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-embed-early",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/resources/pn-embed-early",
+      "matches": [
+        "pn-embed-early"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-embed-early",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/resources/pn-embed-early",
+      "matches": [
+        "pn-embed-early"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-launch-embed-checklist",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/resources/ja-launch-embed-checklist",
+      "matches": [
+        "ja-launch-embed-checklist"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-language-access-checklist",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/resources/ja-language-access-checklist",
+      "matches": [
+        "ja-language-access-checklist"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-language-access-checklist",
+      "path": [
+        "body",
+        5
+      ],
+      "route": "/resources/ja-language-access-checklist",
+      "matches": [
+        "ja-language-access-checklist"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-plain-language",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/resources/ja-plain-language",
+      "matches": [
+        "ja-plain-language"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-access-checks",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/resources/ja-access-checks",
+      "matches": [
+        "ja-access-checks"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-access-checks",
+      "path": [
+        "body",
+        6
+      ],
+      "route": "/resources/ja-access-checks",
+      "matches": [
+        "ja-access-checks"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "workforce.dhs",
+      "path": [
+        "roles",
+        3,
+        "text"
+      ],
+      "route": "/consultant/workforce/dhs",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped_source_version_difference",
+      "reason": "The current canonical workforce field does not occur in the historical export. Its source identity and wording need reconciliation before any update; not counted as applied."
+    },
+    {
+      "target": "workforce.dsd",
+      "path": [
+        "leadership",
+        1
+      ],
+      "route": "/consultant/workforce/dsd",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped_source_version_difference",
+      "reason": "The current canonical workforce field does not occur in the historical export. Its source identity and wording need reconciliation before any update; not counted as applied."
+    },
+    {
+      "target": "workforce.dsd",
+      "path": [
+        "roles",
+        1,
+        "text"
+      ],
+      "route": "/consultant/workforce/dsd",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "unmapped_source_version_difference",
+      "reason": "The current canonical workforce field does not occur in the historical export. Its source identity and wording need reconciliation before any update; not counted as applied."
+    },
+    {
+      "target": "amplify.mentoring",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/amplify/mentoring",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-04ac07b84a35342dc91795d6"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.mentoring",
+      "path": [
+        "section2Body"
+      ],
+      "route": "/one-dsd/amplify/mentoring",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-04ac07b84a35342dc91795d6"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.well-being",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/amplify/well-being",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6424a9cd44bc79fcfafa6427"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.well-being",
+      "path": [
+        "section2Body"
+      ],
+      "route": "/one-dsd/amplify/well-being",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-6424a9cd44bc79fcfafa6427"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.ideas",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/amplify/ideas",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c6e05f0bc4c28dc5f64b1903"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.ideas",
+      "path": [
+        "section5Body"
+      ],
+      "route": "/one-dsd/amplify/ideas",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-c6e05f0bc4c28dc5f64b1903"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.materials",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/amplify/materials",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f889edaa44923c15381a1603"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.home",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/amplify",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-f9cc5ad7d68d15de57fc23bd"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.gatherings",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/amplify/gatherings",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4c10a016ac9c00468e710dda"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.gatherings",
+      "path": [
+        "section5Body"
+      ],
+      "route": "/one-dsd/amplify/gatherings",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-4c10a016ac9c00468e710dda"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.co-leads",
+      "path": [
+        "intro"
+      ],
+      "route": "/one-dsd/amplify/co-leads",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-2de79101862c9aa422031ca0"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "amplify.co-leads",
+      "path": [
+        "section4Body"
+      ],
+      "route": "/one-dsd/amplify/co-leads",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-2de79101862c9aa422031ca0"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "practice.measurement",
+      "path": [
+        "intro"
+      ],
+      "route": "/practice/measurement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-d587b1d813d7079265f72576"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "practice.measurement",
+      "path": [
+        "privacy"
+      ],
+      "route": "/practice/measurement",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-d587b1d813d7079265f72576"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "community-connections.home",
+      "path": [
+        "return"
+      ],
+      "route": "/learn/community-connections",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-16cc844e32b6a465ace3f743"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "resource.ja-equity-impact-questions",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/ja-equity-impact-questions",
+      "matches": [
+        "ja-equity-impact-questions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-equity-impact-questions",
+      "path": [
+        "nextActions",
+        1,
+        "label"
+      ],
+      "route": "/library/ja-equity-impact-questions",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_unexported_navigation_label",
+      "reason": "This source navigation label is absent from the retained export; the reading body is mapped separately. No new link or capability is inferred."
+    },
+    {
+      "target": "resource.pn-intercultural-method",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/pn-intercultural-method",
+      "matches": [
+        "pn-intercultural-method"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-when-to-escalate",
+      "path": [
+        "body",
+        5
+      ],
+      "route": "/library/pn-when-to-escalate",
+      "matches": [
+        "pn-when-to-escalate"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-when-to-escalate",
+      "path": [
+        "nextActions",
+        0,
+        "label"
+      ],
+      "route": "/library/pn-when-to-escalate",
+      "matches": [],
+      "excludedMatches": [],
+      "status": "excluded_unexported_navigation_label",
+      "reason": "This source navigation label is absent from the retained export; the reading body is mapped separately. No new link or capability is inferred."
+    },
+    {
+      "target": "community-brief.somali",
+      "path": [
+        "nameNote"
+      ],
+      "route": "/minnesota-communities/somali",
+      "matches": [
+        "asset-community-somali"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.somali",
+      "path": [
+        "whatToAsk",
+        0
+      ],
+      "route": "/minnesota-communities/somali",
+      "matches": [
+        "asset-community-somali"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.hmong",
+      "path": [
+        "whoAndWhere"
+      ],
+      "route": "/minnesota-communities/hmong",
+      "matches": [
+        "asset-community-hmong"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.hmong",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/hmong",
+      "matches": [
+        "asset-community-hmong"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.hmong",
+      "path": [
+        "whatNotToAssume",
+        3
+      ],
+      "route": "/minnesota-communities/hmong",
+      "matches": [
+        "asset-community-hmong"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.hmong",
+      "path": [
+        "whatToAsk",
+        0
+      ],
+      "route": "/minnesota-communities/hmong",
+      "matches": [
+        "asset-community-hmong"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.karen",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/karen",
+      "matches": [
+        "asset-community-karen"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.karen",
+      "path": [
+        "whatToAsk",
+        3
+      ],
+      "route": "/minnesota-communities/karen",
+      "matches": [
+        "asset-community-karen"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.karen",
+      "path": [
+        "accessChecks",
+        1
+      ],
+      "route": "/minnesota-communities/karen",
+      "matches": [
+        "asset-community-karen"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.karen",
+      "path": [
+        "whatToAsk",
+        0
+      ],
+      "route": "/minnesota-communities/karen",
+      "matches": [
+        "asset-community-karen"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.oromo",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/oromo",
+      "matches": [
+        "asset-community-oromo"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.oromo",
+      "path": [
+        "nameNote"
+      ],
+      "route": "/minnesota-communities/oromo",
+      "matches": [
+        "asset-community-oromo"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.oromo",
+      "path": [
+        "accessChecks",
+        0
+      ],
+      "route": "/minnesota-communities/oromo",
+      "matches": [
+        "asset-community-oromo"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.oromo",
+      "path": [
+        "whatToAsk",
+        0
+      ],
+      "route": "/minnesota-communities/oromo",
+      "matches": [
+        "asset-community-oromo"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.african-american",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/minnesota-communities/african-american",
+      "matches": [
+        "asset-community-african-american"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.african-american",
+      "path": [
+        "whatToAsk",
+        1
+      ],
+      "route": "/minnesota-communities/african-american",
+      "matches": [
+        "asset-community-african-american"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.african-american",
+      "path": [
+        "deeper0Body"
+      ],
+      "route": "/minnesota-communities/african-american",
+      "matches": [
+        "asset-community-african-american"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.latino",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/minnesota-communities/latino",
+      "matches": [
+        "asset-community-latino"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.latino",
+      "path": [
+        "nameUncertainty"
+      ],
+      "route": "/minnesota-communities/latino",
+      "matches": [
+        "asset-community-latino"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.latino",
+      "path": [
+        "whatToAsk",
+        0
+      ],
+      "route": "/minnesota-communities/latino",
+      "matches": [
+        "asset-community-latino"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.vietnamese",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/minnesota-communities/vietnamese",
+      "matches": [
+        "asset-community-vietnamese"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.vietnamese",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/vietnamese",
+      "matches": [
+        "asset-community-vietnamese"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.vietnamese",
+      "path": [
+        "accessChecks",
+        0
+      ],
+      "route": "/minnesota-communities/vietnamese",
+      "matches": [
+        "asset-community-vietnamese"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.khmer",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/minnesota-communities/khmer",
+      "matches": [
+        "asset-community-khmer"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.khmer",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/khmer",
+      "matches": [
+        "asset-community-khmer"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.khmer",
+      "path": [
+        "nameNote"
+      ],
+      "route": "/minnesota-communities/khmer",
+      "matches": [
+        "asset-community-khmer"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.khmer",
+      "path": [
+        "whatToAsk",
+        0
+      ],
+      "route": "/minnesota-communities/khmer",
+      "matches": [
+        "asset-community-khmer"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.khmer",
+      "path": [
+        "accessChecks",
+        0
+      ],
+      "route": "/minnesota-communities/khmer",
+      "matches": [
+        "asset-community-khmer"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.lao",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/minnesota-communities/lao",
+      "matches": [
+        "asset-community-lao"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.lao",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/lao",
+      "matches": [
+        "asset-community-lao"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.russian-speaking",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/russian-speaking",
+      "matches": [
+        "asset-community-russian-speaking"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.russian-speaking",
+      "path": [
+        "whatToAsk",
+        0
+      ],
+      "route": "/minnesota-communities/russian-speaking",
+      "matches": [
+        "asset-community-russian-speaking"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.arabic-speaking",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/minnesota-communities/arabic-speaking",
+      "matches": [
+        "asset-community-arabic-speaking"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.arabic-speaking",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/arabic-speaking",
+      "matches": [
+        "asset-community-arabic-speaking"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.deaf-deafblind-hard-of-hearing",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/minnesota-communities/deaf-deafblind-hard-of-hearing",
+      "matches": [
+        "asset-community-deaf-deafblind-hard-of-hearing"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.deaf-deafblind-hard-of-hearing",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/deaf-deafblind-hard-of-hearing",
+      "matches": [
+        "asset-community-deaf-deafblind-hard-of-hearing"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.deaf-deafblind-hard-of-hearing",
+      "path": [
+        "accessChecks",
+        0
+      ],
+      "route": "/minnesota-communities/deaf-deafblind-hard-of-hearing",
+      "matches": [
+        "asset-community-deaf-deafblind-hard-of-hearing"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.rural",
+      "path": [
+        "withinGroupDiversity"
+      ],
+      "route": "/minnesota-communities/rural",
+      "matches": [
+        "asset-community-rural"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.rural",
+      "path": [
+        "accessChecks",
+        2
+      ],
+      "route": "/minnesota-communities/rural",
+      "matches": [
+        "asset-community-rural"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "community-brief.rural",
+      "path": [
+        "whatNotToAssume",
+        0
+      ],
+      "route": "/minnesota-communities/rural",
+      "matches": [
+        "asset-community-rural"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-inclusive-hiring-lifecycle",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/ja-inclusive-hiring-lifecycle",
+      "matches": [
+        "ja-inclusive-hiring-lifecycle"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-inclusive-hiring-lifecycle",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/ja-inclusive-hiring-lifecycle",
+      "matches": [
+        "ja-inclusive-hiring-lifecycle"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-inclusive-hiring-lifecycle",
+      "path": [
+        "body",
+        7
+      ],
+      "route": "/library/ja-inclusive-hiring-lifecycle",
+      "matches": [
+        "ja-inclusive-hiring-lifecycle"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-facilitation-application",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/lm-facilitation-application",
+      "matches": [
+        "lm-facilitation-application"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-how-this-program-works",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/lm-how-this-program-works",
+      "matches": [
+        "lm-how-this-program-works"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-pay-classification-advancement",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/pn-pay-classification-advancement",
+      "matches": [
+        "pn-pay-classification-advancement"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-pay-classification-advancement",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/pn-pay-classification-advancement",
+      "matches": [
+        "pn-pay-classification-advancement"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-mentoring-sponsorship",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/pn-mentoring-sponsorship",
+      "matches": [
+        "pn-mentoring-sponsorship"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-mentoring-sponsorship",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/pn-mentoring-sponsorship",
+      "matches": [
+        "pn-mentoring-sponsorship"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-stay-interviews-and-retention",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/pn-stay-interviews-and-retention",
+      "matches": [
+        "pn-stay-interviews-and-retention"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-stay-interviews-and-retention",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/pn-stay-interviews-and-retention",
+      "matches": [
+        "pn-stay-interviews-and-retention"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-stay-interviews-and-retention",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/pn-stay-interviews-and-retention",
+      "matches": [
+        "pn-stay-interviews-and-retention"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-procurement-contract-equity",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/ja-procurement-contract-equity",
+      "matches": [
+        "ja-procurement-contract-equity"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-procurement-contract-equity",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/ja-procurement-contract-equity",
+      "matches": [
+        "ja-procurement-contract-equity"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-engagement-influence-ladder",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/ja-engagement-influence-ladder",
+      "matches": [
+        "ja-engagement-influence-ladder"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-report-back",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/ja-report-back",
+      "matches": [
+        "ja-report-back"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-cultural-humility-briefs-as-questions",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/pn-cultural-humility-briefs-as-questions",
+      "matches": [
+        "pn-cultural-humility-briefs-as-questions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-cultural-humility-briefs-as-questions",
+      "path": [
+        "body",
+        0
+      ],
+      "route": "/library/pn-cultural-humility-briefs-as-questions",
+      "matches": [
+        "pn-cultural-humility-briefs-as-questions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-cultural-humility-briefs-as-questions",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/pn-cultural-humility-briefs-as-questions",
+      "matches": [
+        "pn-cultural-humility-briefs-as-questions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-plain-language-carries-complexity",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/lm-plain-language-carries-complexity",
+      "matches": [
+        "lm-plain-language-carries-complexity"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-plain-language-carries-complexity",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/lm-plain-language-carries-complexity",
+      "matches": [
+        "lm-plain-language-carries-complexity"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-psychological-safety-and-repair",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/lm-psychological-safety-and-repair",
+      "matches": [
+        "lm-psychological-safety-and-repair"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-psychological-safety-and-repair",
+      "path": [
+        "body",
+        5
+      ],
+      "route": "/library/lm-psychological-safety-and-repair",
+      "matches": [
+        "lm-psychological-safety-and-repair"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-psychological-safety-and-repair",
+      "path": [
+        "body",
+        0
+      ],
+      "route": "/library/lm-psychological-safety-and-repair",
+      "matches": [
+        "lm-psychological-safety-and-repair"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-power-and-positional-authority",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/lm-power-and-positional-authority",
+      "matches": [
+        "lm-power-and-positional-authority"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-power-and-positional-authority",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/lm-power-and-positional-authority",
+      "matches": [
+        "lm-power-and-positional-authority"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-power-and-positional-authority",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/lm-power-and-positional-authority",
+      "matches": [
+        "lm-power-and-positional-authority"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-power-and-positional-authority",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/lm-power-and-positional-authority",
+      "matches": [
+        "lm-power-and-positional-authority"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "throughLine"
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "characteristic4Detail"
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "characteristic9Detail"
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "engagementPoints",
+        1
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "uncoveringPoints",
+        2
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "uncoveringPoints",
+        4
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "appliedPoints",
+        2
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "equity.practice",
+      "path": [
+        "appliedPoints",
+        4
+      ],
+      "route": "/about#equity-in-practice",
+      "matches": [],
+      "excludedMatches": [
+        "asset-program-cd9e1989dd81099abcc5ae71"
+      ],
+      "status": "excluded_rebuilt_ui_surface",
+      "reason": "The exact legacy source field belongs to an intentionally excluded site-page record. The new DHS interface is reviewed separately; no duplicate reading is created."
+    },
+    {
+      "target": "resource.ext-emerging-leaders-institute",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/ext-emerging-leaders-institute",
+      "matches": [
+        "ext-emerging-leaders-institute"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ext-emerging-leaders-institute",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/ext-emerging-leaders-institute",
+      "matches": [
+        "ext-emerging-leaders-institute"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ext-emerging-leaders-institute",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/ext-emerging-leaders-institute",
+      "matches": [
+        "ext-emerging-leaders-institute"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-measurement-without-surveillance",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/pn-measurement-without-surveillance",
+      "matches": [
+        "pn-measurement-without-surveillance"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-measurement-without-surveillance",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/pn-measurement-without-surveillance",
+      "matches": [
+        "pn-measurement-without-surveillance"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-measurement-without-surveillance",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/pn-measurement-without-surveillance",
+      "matches": [
+        "pn-measurement-without-surveillance"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-measurement-without-surveillance",
+      "path": [
+        "body",
+        5
+      ],
+      "route": "/library/pn-measurement-without-surveillance",
+      "matches": [
+        "pn-measurement-without-surveillance"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-measurement-without-surveillance",
+      "path": [
+        "body",
+        7
+      ],
+      "route": "/library/pn-measurement-without-surveillance",
+      "matches": [
+        "pn-measurement-without-surveillance"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-accessible-leadership-pathways",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/pn-accessible-leadership-pathways",
+      "matches": [
+        "pn-accessible-leadership-pathways"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-accessible-leadership-pathways",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/pn-accessible-leadership-pathways",
+      "matches": [
+        "pn-accessible-leadership-pathways"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-accessible-leadership-pathways",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/pn-accessible-leadership-pathways",
+      "matches": [
+        "pn-accessible-leadership-pathways"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-accessible-leadership-pathways",
+      "path": [
+        "body",
+        9
+      ],
+      "route": "/library/pn-accessible-leadership-pathways",
+      "matches": [
+        "pn-accessible-leadership-pathways"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-accessible-leadership-pathways",
+      "path": [
+        "body",
+        11
+      ],
+      "route": "/library/pn-accessible-leadership-pathways",
+      "matches": [
+        "pn-accessible-leadership-pathways"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-accessible-leadership-pathways",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/pn-accessible-leadership-pathways",
+      "matches": [
+        "pn-accessible-leadership-pathways"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-accessible-leadership-pathways",
+      "path": [
+        "body",
+        7
+      ],
+      "route": "/library/pn-accessible-leadership-pathways",
+      "matches": [
+        "pn-accessible-leadership-pathways"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-leadership-criteria-job-relatedness",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/ja-leadership-criteria-job-relatedness",
+      "matches": [
+        "ja-leadership-criteria-job-relatedness"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-leadership-criteria-job-relatedness",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/ja-leadership-criteria-job-relatedness",
+      "matches": [
+        "ja-leadership-criteria-job-relatedness"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-leadership-criteria-job-relatedness",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/ja-leadership-criteria-job-relatedness",
+      "matches": [
+        "ja-leadership-criteria-job-relatedness"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-accommodation-across-transitions",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/ja-accommodation-across-transitions",
+      "matches": [
+        "ja-accommodation-across-transitions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-accommodation-across-transitions",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/ja-accommodation-across-transitions",
+      "matches": [
+        "ja-accommodation-across-transitions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-accommodation-across-transitions",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/ja-accommodation-across-transitions",
+      "matches": [
+        "ja-accommodation-across-transitions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.ja-accommodation-across-transitions",
+      "path": [
+        "body",
+        3
+      ],
+      "route": "/library/ja-accommodation-across-transitions",
+      "matches": [
+        "ja-accommodation-across-transitions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-intersectionality-foundations",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/lm-intersectionality-foundations",
+      "matches": [
+        "lm-intersectionality-foundations"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-intersectionality-foundations",
+      "path": [
+        "body",
+        1
+      ],
+      "route": "/library/lm-intersectionality-foundations",
+      "matches": [
+        "lm-intersectionality-foundations"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-structural-racism-and-institutions",
+      "path": [
+        "body",
+        2
+      ],
+      "route": "/library/lm-structural-racism-and-institutions",
+      "matches": [
+        "lm-structural-racism-and-institutions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.lm-structural-racism-and-institutions",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/lm-structural-racism-and-institutions",
+      "matches": [
+        "lm-structural-racism-and-institutions"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-idi-and-tool-registry",
+      "path": [
+        "summary"
+      ],
+      "route": "/library/pn-idi-and-tool-registry",
+      "matches": [
+        "pn-idi-and-tool-registry"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-idi-and-tool-registry",
+      "path": [
+        "body",
+        4
+      ],
+      "route": "/library/pn-idi-and-tool-registry",
+      "matches": [
+        "pn-idi-and-tool-registry"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    },
+    {
+      "target": "resource.pn-role-aware-entry",
+      "path": [
+        "whyItMatters"
+      ],
+      "route": "/library/pn-role-aware-entry",
+      "matches": [
+        "pn-role-aware-entry"
+      ],
+      "excludedMatches": [],
+      "status": "mapped_exact_route_and_field"
+    }
   ]
 }
