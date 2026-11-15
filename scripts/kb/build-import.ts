@@ -18,6 +18,7 @@ import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/tex
 import { gunzipSync } from "node:zlib";
 import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
 import { readableImportBody } from "../../lib/kb/import-text.ts";
+import { createHash } from "node:crypto";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -41,6 +42,21 @@ async function readExport(): Promise<ExportDoc[]> {
   const stream = exportPath.endsWith(".gz") ? createReadStream(exportPath).pipe(createGunzip()) : createReadStream(exportPath);
   for await (const line of createInterface({ input: stream, crlfDelay: Infinity })) if (line.trim()) rows.push(JSON.parse(line));
   return rows;
+}
+
+/** The legacy export includes presentation metadata; this reading view selects the original instructional fields. */
+function applyParentReading(docs: ExportDoc[]): ExportDoc[] {
+  const path = `${root}data/kb/source/course-parent-reading.json.gz`;
+  if (!existsSync(path)) return docs;
+  const snapshot = JSON.parse(gunzipSync(readFileSync(path)).toString("utf8")) as { entries: Array<{ legacyId: string; href: string; sourceSha256: string; body: string }> };
+  const byId = new Map(snapshot.entries.map(entry => [entry.legacyId, entry]));
+  return docs.map(doc => {
+    const entry = byId.get(doc.id);
+    if (!entry) return doc;
+    const hash = createHash("sha256").update(doc.text ?? "").digest("hex");
+    if (entry.href !== doc.href || hash !== entry.sourceSha256) throw new Error(`Source changed for ${doc.href}; rebuild its structured reading view before importing.`);
+    return { ...doc, text: entry.body };
+  });
 }
 
 const COLLECTION_IDS: Record<string, string> = {};
@@ -191,7 +207,7 @@ export function addedCourseResources(course: AddedCourse): ImportResource[] {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const docs = await readExport();
+  const docs = applyParentReading(await readExport());
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
   const { resources, skipped } = buildImport(docs, classified, decisions);
