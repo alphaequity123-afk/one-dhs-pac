@@ -125,5 +125,68 @@
     "missing": 0
   },
   "askReturnedAnswerWithSources": true,
-  "mediaProtectionCheckPassed": true
+  "mediaProtectionCheckPassed": true,
+  "sourceFieldChecks": [
+    {
+      "legacyId": "profile-american-people-and-place-0",
+      "slug": "community-american--people-and-place",
+      "fields": 1
+    },
+    {
+      "legacyId": "profile-american-people-and-place-1",
+      "slug": "community-american--people-and-place-2",
+      "fields": 1
+    },
+    {
+      "legacyId": "profile-minnesota-all-walks-of-life-2",
+      "slug": "community-minnesota--all-walks-of-life-3",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-somali-disability-0",
+      "slug": "community-somali--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-9c8e35875e663596fdef8e56a8822985",
+      "slug": "adaptive-wilderness-within-reach-organization-connected-with-the-disability-serv",
+      "fields": 4
+    },
+    {
+      "legacyId": "asset-2e3a4496475bafbcdd10621ae9604925",
+      "slug": "aging-and-disability-services-administration-role-in-disability-services",
+      "fields": 1
+    },
+    {
+      "legacyId": "program-reading-reading-001",
+      "slug": "so-you-want-to-talk-about-race",
+      "fields": 2
+    },
+    {
+      "legacyId": "research-american-disability-0",
+      "slug": "community-american--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-african-american-disability-0",
+      "slug": "community-african-american--disability-and-access",
+      "fields": 1
+    },
+    {
+      "legacyId": "research-amharic-organizations-overview-0",
+      "slug": "community-amharic--organizations-overview",
+      "fields": 1
+    },
+    {
+      "legacyId": "asset-829a9ea281847040ba441b9ef16bf911",
+      "slug": "annual-reporting-by-providers-that-pay-subminimum-wages-minnesota-statutes-256b",
+      "fields": 4
+    },
+    {
+      "legacyId": "asset-6c1e6fa69e7b30e85eb487453d347827",
+      "slug": "democratic-and-participatory-leadership",
+      "fields": 1
+    }
+  ],
+  "sourceFieldsVerifiedAt": "2026-11-15T14:52:52.419Z"
 }
