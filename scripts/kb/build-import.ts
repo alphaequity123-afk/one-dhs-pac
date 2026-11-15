@@ -22,6 +22,7 @@ import { createHash } from "node:crypto";
 import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
 import { applySourceRevisions, type SourceRevision } from "../../lib/kb/source-editorial.ts";
 import { assertRecordedResourceFidelity } from "../../lib/kb/recorded-fidelity.ts";
+import { syncCourseSourceAttribution } from "../../lib/kb/source-attribution.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -221,7 +222,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const revisions: EditorialRevision[] = existsSync(editorialPath) ? JSON.parse(readFileSync(editorialPath, "utf8")).revisions : [];
   const partialPath = `${root}data/editorial/partial-course-resource-revisions.json`;
   const partialRevisions: EditorialRevision[] = existsSync(partialPath) ? JSON.parse(readFileSync(partialPath, "utf8")).revisions : [];
-  const resources = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, [...revisions, ...partialRevisions]);
+  const revised = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, [...revisions, ...partialRevisions]);
+  const reviewedCourses = JSON.parse(readFileSync(`${root}data/editorial/course-field-revisions.json`, "utf8")).courses;
+  const resources = process.argv.includes("--without-editorial") ? revised : syncCourseSourceAttribution(revised, reviewedCourses).resources;
   const recordedBindings = JSON.parse(readFileSync(`${root}data/editorial/protected-recorded-resources.json`, "utf8")).entries;
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
