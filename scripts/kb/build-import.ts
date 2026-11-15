@@ -19,6 +19,7 @@ import { gunzipSync } from "node:zlib";
 import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
 import { readableImportBody } from "../../lib/kb/import-text.ts";
 import { createHash } from "node:crypto";
+import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -210,7 +211,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const docs = applyParentReading(await readExport());
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
-  const { resources, skipped } = buildImport(docs, classified, decisions);
+  const built = buildImport(docs, classified, decisions);
+  const editorialPath = `${root}data/editorial/resource-revisions.json`;
+  const revisions: EditorialRevision[] = existsSync(editorialPath) ? JSON.parse(readFileSync(editorialPath, "utf8")).revisions : [];
+  const resources = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, revisions);
+  const skipped = built.skipped;
   writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => resources.filter(pred).length;
   console.log(JSON.stringify({
