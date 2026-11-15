@@ -3990,6 +3990,170 @@
           "reason": "Explain the specific error without falsely suggesting the scenario has no authorization."
         }
       ]
+    },
+    {
+      "legacyId": "tool-idi",
+      "href": "/library/tool-idi",
+      "sourceSha256": "bca8e2735c9f2c2af8c69853c2496eaad8d3f3819fcf921c5e1c961fba3263c4",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Qualified administrators give this proprietary, licensed assessment for individual and group intercultural development. You may describe it, refer to qualified administration, and discuss developmental orientations generally, but never reproduce protected content or use results for selection, performance, access, or profiling.",
+          "after": "The Intercultural Development Inventory is a licensed assessment administered by an IDI Qualified Administrator. This program explains its developmental framework but does not administer the assessment, reproduce protected material, or use individual results for employment decisions or access to learning.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "summary",
+          "before": "Qualified administrators give this proprietary, licensed assessment for individual and group intercultural development. You may describe it, refer to qualified administration, and discuss developmental orientations generally, but never reproduce protected content or use results for selection, performance, access, or profiling.",
+          "after": "The Intercultural Development Inventory is a licensed assessment administered by an IDI Qualified Administrator. This program explains its developmental framework but does not administer the assessment, reproduce protected material, or use individual results for employment decisions or access to learning.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Purpose: describes a developmental orientation toward cultural difference along a continuum from monocultural to intercultural mindsets. This program's continuum draws on both: the licensed IDI instrument describes five orientations — Denial, Polarization, Minimization, Acceptance, and Adaptation — and the program's sixth, Integration, comes from Bennett's Developmental Model of Intercultural Sensitivity and the program's own application; it is not an IDI orientation. In this program, Integration means the people a process affects help design it; in Bennett's model, where the name comes from, it describes identity across cultures. The full continuum moves from not noticing cultural difference, through judging it, through treating it as unimportant next to human sameness, toward genuinely valuing, adapting to, and integrating multiple cultural frames. Used for coaching, group development, and planning.",
+          "after": "Purpose and model: the IDI places results along the Intercultural Development Continuum, whose five orientations are Denial, Polarization, Minimization, Acceptance and Adaptation. Integration belongs to Bennett's separate Developmental Model of Intercultural Sensitivity, where it concerns identity across cultural worldviews. Community participation in service design is a program practice; it is not a sixth IDI orientation or an assessment result.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Evidence base: published validity research by the instrument's developers and independent studies; check current literature.",
+          "after": "Evidence: review the publisher's research and validation material alongside relevant independent studies. Consider the population, methods, uses and limitations of each study before drawing a conclusion about a particular setting.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Limits: describes orientation, not competence or character. Results depend on honest self-report and on qualified debrief. It is not a hiring, promotion, or evaluation instrument.",
+          "after": "Interpretation: the publisher describes individual and group reports as snapshots of an approach to cultural differences and commonalities. Individual results are discussed with a licensed Qualified Administrator. A result is not a judgment of character or a complete account of workplace behavior; this program does not use it for hiring, promotion or performance evaluation.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            3
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Program use: this program may describe the IDI and route to qualified administration. It does not administer, score, store, or interpret individual results, and it does not reproduce licensed material. The owner's source record keeps the phrase IBI orientation as an alias for supplied IDI material.",
+          "after": "Program use: learn about the framework, consider questions for development, and seek qualified administration if an assessment is appropriate. This program does not administer, score, store or interpret individual results. It does not reproduce protected assessment material. Learning and reflection can begin without taking an assessment.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-idi",
+            "body",
+            5
+          ],
+          "sourceRecordId": "resource.tool-idi",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        }
+      ]
+    },
+    {
+      "legacyId": "tool-implicit-association",
+      "href": "/library/tool-implicit-association",
+      "sourceSha256": "5ebe661d02eab9074386c023f2a6cc318fe087a41aa30fa4f41f758af9cfc45d",
+      "changes": [
+        {
+          "field": "text",
+          "before": "These public research tools demonstrate automatic associations, supporting individual reflection on how bias can operate without awareness. They are not a measure of a person’s bias, do not predict behavior on their own, and are never a workplace assessment.",
+          "after": "Implicit-association tasks examine associations through response patterns such as reaction times. A single result does not establish someone's character or reliably predict a specific action. This program links to these resources for optional reflection and does not use individual results for workplace decisions.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "summary",
+          "before": "These public research tools demonstrate automatic associations, supporting individual reflection on how bias can operate without awareness. They are not a measure of a person’s bias, do not predict behavior on their own, and are never a workplace assessment.",
+          "after": "Implicit-association tasks examine associations through response patterns such as reaction times. A single result does not establish someone's character or reliably predict a specific action. This program links to these resources for optional reflection and does not use individual results for workplace decisions.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "summary"
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Purpose: demonstrate that automatic associations exist and can differ from stated beliefs.",
+          "after": "Purpose: compare the relative ease of associating concepts, evaluations or stereotypes. Implicit and explicitly reported attitudes may differ; the task does not establish whether a person consciously endorses an association.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Evidence base and limits: substantial research on the existence of implicit associations; considerable debate about individual-level reliability and prediction of behavior. Treat results as a reflection prompt, not a diagnosis.",
+          "after": "Evidence and limits: Project Implicit describes continuing debate about repeated scores and behavioral prediction. The publisher reports associations with behavior in aggregate, while cautioning against predictions about one person on one occasion. It also cautions against treating one result as a permanent personal characteristic. Use the result as a question for reflection, not a diagnosis.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        },
+        {
+          "field": "text",
+          "before": "Program use: reference for voluntary private reflection only. The program does not administer, store, or discuss individual results.",
+          "after": "Program use: optional reflection without submitting or discussing individual results here. External research sites have their own participation and data-handling terms; read those before deciding whether to use a task. This program does not administer the tests or collect their results.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.tool-implicit-association",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.tool-implicit-association",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Independently accepted exact authored field in assessment-tool-revisions-review.json"
+        }
+      ]
     }
   ],
   "intentionalExclusions": [
