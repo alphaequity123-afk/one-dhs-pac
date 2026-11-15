@@ -11,7 +11,7 @@ export const metadata = { title: "Edit resource" };
 export const dynamic = "force-dynamic";
 
 const DONE: Record<string, string> = {
-  edit: "Saved. The new wording is searchable now.",
+  edit: "Saved. Published resources use the updated wording in search and Ask.",
   publish: "Published. It is now in search and Ask.",
   unpublish: "Unpublished. It has left search and Ask.",
   archive: "Archived. It has left search and Ask and can be restored.",
@@ -42,7 +42,7 @@ export default async function ManageResourcePage({ params, searchParams }: { par
     {error ? <p className="error" role="alert">{error}</p> : null}
 
     <h2>Status</h2>
-    {uses.length ? <div className="notice"><strong>{uses.length} published {uses.length === 1 ? "resource depends" : "resources depend"} on this.</strong> Parts of it are unpublished or archived with it. Resources that link to it keep working but lose the link.
+    {uses.length ? <div className="notice"><strong>{uses.length} published {uses.length === 1 ? "resource depends" : "resources depend"} on this resource.</strong> Unpublishing or archiving it also removes its published parts from public access. Other resources remain available, but people cannot open this resource while it is unpublished or archived.
       <ul>{uses.slice(0, 8).map(u => <li key={u.slug + u.relation}><Link href={`/r/${u.slug}`}>{u.title}</Link> ({u.relation})</li>)}</ul>{uses.length > 8 ? <p>and {uses.length - 8} more.</p> : null}</div> : null}
     <p>
       {resource.status === "draft" || resource.status === "unpublished" ? <StatusButton id={id} action="publish" label="Publish" kind="" /> : null}

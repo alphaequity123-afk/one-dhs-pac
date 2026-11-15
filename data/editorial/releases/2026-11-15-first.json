@@ -1,0 +1,94 @@
+{
+  "application": "one-dhs-pac",
+  "commit": "bb8ac90a4bdaf12572f26a7837a3121ad9b9b5a6",
+  "deployment": "c035465a-e862-4764-9a5f-c89ee29f637b",
+  "verifiedAt": "2026-11-15T14:10:11.705209+00:00",
+  "baseUrl": "https://web-production-50d04b26.up.railway.app",
+  "scope": "First reviewed field revisions; not full-collection completion",
+  "resources": [
+    {
+      "slug": "cultural-humility-vs-checklist",
+      "bodySha256": "ac7aa6430aafc66ff0705daae7cb168583b22e81489d0f2d220e5cfda3ba9175"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--both-are-true",
+      "bodySha256": "8d4d50df2746cdf43c9efb3ce4997701f5f3b60779f882b1d4265975b25168a4"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--when-a-fact-sheet-is-a-trap",
+      "bodySha256": "f7e7b1518990283a73e74b210d854639ae46772fee2c72835a309040180b57c0"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--when-the-checklist-is-the-right-tool",
+      "bodySha256": "0906a1557d7a03a33434a1aa073d772b09d7276dafbf71f45278d6e31109f782"
+    },
+    {
+      "slug": "cultural-humility-vs-checklist--ask-then-date",
+      "bodySha256": "b92ceadc525322b57685eba7e726a8d2f28c61f6c3a55d0e68a176dc254ee7db"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score",
+      "bodySha256": "6b1e4b3f3d61de106a3f68864d2502f9ddaf869ee65467f5b5b93467343f0e67"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--maps-not-badges",
+      "bodySha256": "d0a4692a0d5017657f1148af493df5c29dd40736389762858e79c3ce0da8f4ec"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--what-these-maps-are-not",
+      "bodySha256": "be1a380e443b001e8b690e9a53ef19bcdd75704d23b278ac21f22df157402976"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--how-to-use-a-map-on-an-ordinary-workday",
+      "bodySha256": "e8d0bd5a8244b7477b2a3e8fe064ed113934b15f67bdb28b27e434b4318b1874"
+    },
+    {
+      "slug": "intercultural-competence-without-a-score--next-on-this-spine",
+      "bodySha256": "06d5cf403c6cde8d2e258d049486fe961e9198f453c5a200e4566731ed5c64bb"
+    },
+    {
+      "slug": "plain-language-in-human-services",
+      "bodySha256": "d72efe830ac8b001d04a4b8fff8b21fcb5754d7e79c86d22b8d57da2dbf1b727"
+    },
+    {
+      "slug": "plain-language-in-human-services--the-sentence-is-a-gate",
+      "bodySha256": "41f25d12fec543ddd43e90965157236e81c83827d80946288dccf20c0b7bee19"
+    },
+    {
+      "slug": "plain-language-in-human-services--how-to-write-so-someone-can-act",
+      "bodySha256": "33d8d728294a7c46fad401ec0ad95cf6673ca668bb79a06a4119d1594d3e8acc"
+    },
+    {
+      "slug": "plain-language-in-human-services--what-this-is-not",
+      "bodySha256": "fb71a6858e70a244c7d4c81361b3e17871ad4e04da41d7a047db6e3ce04e9f3b"
+    },
+    {
+      "slug": "plain-language-in-human-services--rewrite-one-page",
+      "bodySha256": "7cb0ef0be05c51a2828b80b508499c71ec53f4d3ea8bc3ec11b347d7768b0de8"
+    }
+  ],
+  "readingChecksPassed": true,
+  "sharedRouteChecks": [
+    {
+      "route": "/",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/learn",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/library",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/ask",
+      "mobileOverflow": false
+    },
+    {
+      "route": "/manage/login",
+      "mobileOverflow": false
+    }
+  ],
+  "part2PlaybackChaptersCaptionsTranscriptPassed": true
+}

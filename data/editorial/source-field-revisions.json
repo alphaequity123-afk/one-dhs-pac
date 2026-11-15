@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "review": {
+    "status": "accepted",
+    "method": "Root-reviewed canonical source edits, mapped by exact text and guarded by original export hash.",
+    "scope": "Sixteen accepted canonical source fields across four batches; no whole-resource editorial acceptance. Eight additional biographical field edits intentionally not imported."
+  },
+  "entries": [
+    {
+      "legacyId": "profile-american-people-and-place-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "a466689d7d72df0910dbeef17d9eda2f3435ffd60338f9f5e9418434911e9148",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Many people stay put. Stacker's county ranking, built from 2024 five-year Census estimates, shows how rooted some places are. In Morrison County 86.8 percent of residents were born in Minnesota, and every county in its top 50 was above 70 percent (Stacker, Aug. 7, 2026). In the Compass profile, 87.8 percent of Minnesotans lived in the same home a year earlier, and 11.8 percent had moved from somewhere else in the U.S. (Minnesota Compass). No statewide born-in-Minnesota figure could be opened for this page.",
+          "after": "Many people stay put. Stacker's county ranking, built from 2024 five-year Census estimates, shows how rooted some places are. In Morrison County 86.8 percent of residents were born in Minnesota, and every county in its top 50 was above 70 percent (Stacker, Aug. 7, 2026). In the Compass profile, 87.8 percent of Minnesotans lived in the same home a year earlier, and 11.8 percent had moved from somewhere else in the U.S. (Minnesota Compass). This review did not obtain a statewide figure for residents born in Minnesota.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            0,
+            "body"
+          ],
+          "reason": "Describe the limits of this review precisely without implying that no newer evidence exists. Preserve all figures and sources."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-american-people-and-place-1",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "5849d458f322f9dc658bc6d5e9dd1bbb77ae7d782ba8f2de09916f54437ec7a8",
+      "changes": [
+        {
+          "field": "text",
+          "before": "People who answer \"American\" to the ancestry question. In the 2012 ACS, about 4 percent of Minnesotans wrote \"American\" as their ancestry, compared with 29 percent who named Nordic roots and 35 percent German. The \"American\" group grew by 76,500 people, or 55.8 percent, over five years. The Star Tribune report, carried by the Grand Forks Herald, linked the rise to younger people from generations of intermarriage who no longer name one homeland (Grand Forks Herald, Sept. 21, 2013). That is the latest Minnesota figure that could be opened. It is more than a decade old, and newer census tables were not reachable.",
+          "after": "People who answer \"American\" to the ancestry question. In the 2012 ACS, about 4 percent of Minnesotans wrote \"American\" as their ancestry, compared with 29 percent who named Nordic roots and 35 percent German. The \"American\" group grew by 76,500 people, or 55.8 percent, over five years. The Star Tribune report, carried by the Grand Forks Herald, linked the rise to younger people from generations of intermarriage who no longer name one homeland (Grand Forks Herald, Sept. 21, 2013). This review obtained no newer Minnesota figure. The estimate is more than a decade old, and newer census tables were not accessible during the review.",
+          "sourceFile": "lib/content/community-360/american.json",
+          "sourcePath": [
+            "sections",
+            0,
+            "body"
+          ],
+          "reason": "Describe the limits of this review precisely without implying that no newer evidence exists. Preserve all figures and sources."
+        }
+      ]
+    },
+    {
+      "legacyId": "profile-minnesota-all-walks-of-life-2",
+      "href": "/minnesota-communities/minnesota",
+      "sourceSha256": "5bc8747f3a2bff719e66a1110c4275a0ca567672ac59cce2445cfb6b84c3b313",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The gap inside the averages. The comfortable averages hide wide differences by race. Minnesota Housing reports that in 2024, 77 percent of White households owned their homes, compared with 62 percent of Asian and Pacific Islander, 54 percent of Latino, 47 percent of Native American and 28 percent of Black households (Minnesota Housing). University of Minnesota professor Samuel L. Myers Jr. calls this \"the Minnesota Paradox\": by his account the state is one of the best places to live in America and, measured by racial gaps in unemployment, income, homeownership, arrests, test scores and more, among the worst for Black residents (Humphrey School, Roy Wilkins Center). He traces the gaps to policies that became \"baked in,\" including racial covenants and the destruction of Black neighborhoods for Interstate 94. MNopedia dates Minneapolis racial covenants to 1910 and their legal ban to 1953 (MNopedia, racial housing covenants). The Minnesota Spokesman-Recorder launched a 2024 essay series by residents working on the paradox (Minnesota Spokesman-Recorder, Nov. 14, 2024).",
+          "after": "Differences within the statewide averages. Statewide averages do not show how income, housing, and other conditions differ among racial groups. Minnesota Housing reports that in 2024, 77 percent of White households owned their homes, compared with 62 percent of Asian and Pacific Islander, 54 percent of Latino, 47 percent of Native American and 28 percent of Black households (Minnesota Housing). University of Minnesota professor Samuel L. Myers Jr. calls this \"the Minnesota Paradox\": by his account the state is one of the best places to live in America and, measured by racial gaps in unemployment, income, homeownership, arrests, test scores and more, among the worst for Black residents (Humphrey School, Roy Wilkins Center). He traces the gaps to policies that became \"baked in,\" including racial covenants and the destruction of Black neighborhoods for Interstate 94. MNopedia dates Minneapolis racial covenants to 1910 and their legal ban to 1953 (MNopedia, racial housing covenants). The Minnesota Spokesman-Recorder launched a 2024 essay series by residents working on the paradox (Minnesota Spokesman-Recorder, Nov. 14, 2024).",
+          "sourceFile": "lib/content/community-360/minnesota.json",
+          "sourcePath": [
+            "sections",
+            1,
+            "body"
+          ],
+          "reason": "Replace subjective comfortable-averages framing with the specific limitation taught by the figures, retaining every statistic, quotation and attribution."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-somali-disability-0",
+      "href": "/minnesota-communities/somali",
+      "sourceSha256": "320cbaa538a6bef9828998ac99c983ce4d962b41f86c8ea8516d752031418168",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Somali here means people who identify with Somalia or its diaspora, who differ in generation, region, education, faith practice and path to Minnesota, and Somali Bantu families may speak Maay Maay rather than standard Somali. Almost all the Minnesota research we found is about autism in children. We found no Minnesota study of physical, sensory, psychiatric or adult disability among Somali Minnesotans, and none on Deaf or DeafBlind Somali Minnesotans. Two main reports are more than ten years old.",
+          "after": "This background is intended to help you prepare questions. It does not describe any individual or family. Somali here refers to people who identify with Somalia or its diaspora, and who differ in generation, region, education, faith practices, and routes to Minnesota. Somali Bantu families may speak Maay Maay rather than standard Somali. Nearly all Minnesota research identified is about autism in children. We found no Minnesota study on physical, sensory, psychiatric, or adult disability among Somali Minnesotans, and none on Deaf or DeafBlind Somali Minnesotans. The two main reports cited are more than ten years old.",
+          "sourceFile": "lib/content/community-research/somali.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "reason": "Shortened and clarified several sentences for more direct, professional communication. Reframed opening and some transitions to improve flow and lead with guidance; used parallel structure for research limitations."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-9c8e35875e663596fdef8e56a8822985",
+      "href": "/community-outreach/organizations/adaptive-wilderness-within-reach",
+      "sourceSha256": "4cb2722fa689c0382b6253b6b64c417ba026217257bff2f8f9b3f8850cb1ba08",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022. It runs adaptive outdoor programs, such as kayaking, fishing, dog sledding and cross-country skiing, in the Ely area. Its stated mission is to make wild places more accessible for people with physical disabilities.",
+          "after": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022 that offers adaptive outdoor programs in the Ely area. Programs include kayaking, fishing, dog sledding, and cross-country skiing. Its stated mission is to make wild places more accessible to people with physical disabilities.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "summary"
+          ],
+          "reason": "Combined sentences for clarity and flow. Clarified that the mission statement is a direct claim of the organization. Kept concise overview at the start."
+        },
+        {
+          "field": "summary",
+          "before": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022. It runs adaptive outdoor programs, such as kayaking, fishing, dog sledding and cross-country skiing, in the Ely area. Its stated mission is to make wild places more accessible for people with physical disabilities.",
+          "after": "Adaptive Wilderness Within Reach is a nonprofit founded in 2022 that offers adaptive outdoor programs in the Ely area. Programs include kayaking, fishing, dog sledding, and cross-country skiing. Its stated mission is to make wild places more accessible to people with physical disabilities.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "summary"
+          ],
+          "reason": "Combined sentences for clarity and flow. Clarified that the mission statement is a direct claim of the organization. Kept concise overview at the start."
+        },
+        {
+          "field": "text",
+          "before": "In its own words, \"people with physical disabilities\" and people living with permanent physical disabilities.",
+          "after": "The organization states it serves \"people with physical disabilities\" and individuals living with permanent physical disabilities.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "whoItServes"
+          ],
+          "reason": "Slightly revised for professional tone and to clarify quoted versus paraphrased wording."
+        },
+        {
+          "field": "text",
+          "before": "Ely, in northeastern Minnesota. Its mailing address is in Minneapolis.",
+          "after": "Programs operate in Ely, in northeastern Minnesota. The organization’s mailing address is in Minneapolis.",
+          "sourceFile": "lib/content/hub/organizations.json",
+          "sourcePath": [
+            "organizations",
+            0,
+            "whereItWorks"
+          ],
+          "reason": "Distinguish service area from mailing address without claiming headquarters are in Ely."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-2e3a4496475bafbcdd10621ae9604925",
+      "href": "/community-outreach/how-the-system-connects#structure",
+      "sourceSha256": "26c7f5f26ab0642c40a8c0831f1dd89548f608b21883568a4f480953da66e120",
+      "changes": [
+        {
+          "field": "text",
+          "before": "The part of the Department of Human Services that holds the divisions for older adults and people with disabilities. Its divisions include the Aging and Adult Services Division, the Disability Services Division, the Nursing Facility Rates and Policy Division, and the Deaf, DeafBlind, and Hard of Hearing Services Division.",
+          "after": "This administration is part of the Department of Human Services and includes divisions serving older adults and people with disabilities. Its divisions include the Aging and Adult Services Division, the Disability Services Division, the Nursing Facility Rates and Policy Division, and the Deaf, DeafBlind, and Hard of Hearing Services Division.",
+          "sourceFile": "lib/content/hub/system-connections.json",
+          "sourcePath": [
+            "structure",
+            0,
+            "whatItDoesForDisabilityServices"
+          ],
+          "reason": "Use a complete sentence to explain the organizational relationship; preserve listed division names and source boundaries."
+        }
+      ]
+    },
+    {
+      "legacyId": "program-reading-reading-001",
+      "href": "/learn/readings/reading-001",
+      "sourceSha256": "607d7711b3aaba9c2d0a62ebd83df3cc3667aec15fb4b11508a2819b3601f968",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before she published this book, which is a plain-language guide to talking about race in the United States, written for people of color and for white readers who want to join these talks but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to talk about it protects the status quo rather than keeping the peace.",
+          "after": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before publishing this book. It is a plain-language guide to discussing race in the United States, written for people of color and for white readers who want to join these conversations but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to discuss it protects the status quo rather than keeping the peace.",
+          "sourceFile": "lib/content/reading-collection.json",
+          "sourcePath": [
+            0,
+            "overview",
+            0
+          ],
+          "reason": "Separate author background, audience, and attributed argument into connected sentences without strengthening or changing the author’s claim."
+        },
+        {
+          "field": "summary",
+          "before": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before she published this book, which is a plain-language guide to talking about race in the United States, written for people of color and for white readers who want to join these talks but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to talk about it protects the status quo rather than keeping the peace.",
+          "after": "Ijeoma Oluo is a Seattle-based writer and editor who built a large following by writing about race online before publishing this book. It is a plain-language guide to discussing race in the United States, written for people of color and for white readers who want to join these conversations but fear getting it wrong. Her core claim is that race already shapes every interaction, so refusing to discuss it protects the status quo rather than keeping the peace.",
+          "sourceFile": "lib/content/reading-collection.json",
+          "sourcePath": [
+            0,
+            "overview",
+            0
+          ],
+          "reason": "Separate author background, audience, and attributed argument into connected sentences without strengthening or changing the author’s claim."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-american-disability-0",
+      "href": "/minnesota-communities/american",
+      "sourceSha256": "abc157950ca95f16335537b4e6f1a19071bfa89b2e6b013c877e6c0a5ddaac39",
+      "changes": [
+        {
+          "field": "text",
+          "before": "This is background for preparing questions. It does not describe any person or family. Here, American means the mainstream U.S. ideas about disability built into the laws, programs and professional training that staff work inside. It is here so you can see that frame as one frame, not a neutral default. Mainstream American is not one community: views differ by generation, region, race, faith, class and disability experience, and many Americans, including many disabled Americans, do not share these ideas. We did not find a Minnesota study of what residents believe about disability, or a national survey on it to use here. Most of the research below is conceptual rehabilitation writing that describes U.S. values by contrast with other cultures. It tells you more about how systems are built than about any person.",
+          "after": "This section examines mainstream U.S. ideas about disability built into the laws, programs and professional training that staff work within. It makes that cultural frame visible as one perspective rather than a neutral default. Use the background to prepare questions; it does not describe any person or family. Mainstream American is not one community: views differ by generation, region, race, faith, class and disability experience, and many Americans, including many disabled Americans, do not share these ideas. We did not find a Minnesota study of what residents believe about disability, or a national survey on it to use here. Most of the research below is conceptual rehabilitation writing that describes U.S. values by contrast with other cultures. It tells you more about how systems are built than about any person.",
+          "sourceFile": "lib/content/community-research/american.json",
+          "sourcePath": [
+            "disability",
+            "intro"
+          ],
+          "reason": "Lead with the institutional lens and its purpose, preserving individual variation and every limitation of the evidence below it."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-african-american-disability-0",
+      "href": "/minnesota-communities/african-american",
+      "sourceSha256": "6547fd8cc275e795304c1318c6bc580cda63f9ab300b8bd97dd1309eb5b24d8f",
+      "changes": [
+        {
+          "field": "text",
+          "before": "A survey of 269 Southern churches, published in 2002, found that Black churches offered significantly more mental health and social programs than white churches, and that few churches had formal links with health or mental health providers (Blank and colleagues). Neither study tells you who helps a particular person. Ask who helps and who should be part of decisions, and involve a pastor or congregation only with the person's consent.",
+          "after": "A survey of 269 Southern churches, published in 2002, found that Black churches offered significantly more mental health and social programs than white churches, and that few churches had formal links with health or mental health providers (Blank and colleagues). Neither study identifies who helps any particular person. Ask each person who helps them and who they want involved in decisions; include a pastor or congregation only with the person's consent.",
+          "sourceFile": "lib/content/community-research/african-american.json",
+          "sourcePath": [
+            "disability",
+            "context",
+            1,
+            "body",
+            1
+          ],
+          "reason": "Clarify that the individual chooses who participates; preserve both studies, their scope and the consent condition."
+        }
+      ]
+    },
+    {
+      "legacyId": "research-amharic-organizations-overview-0",
+      "href": "/minnesota-communities/amharic",
+      "sourceSha256": "0c98515bf111313c3ec16f4bfecdd9ae97585943bf1399aac341ef8d8d7a795c",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Minnesota has no reliable current count of Amharic speakers. The Census Bureau estimated 9,490 Amharic speakers age 5 and older in Minnesota for 2009-2013 (give or take 1,009), seventh among states; since then its standard tables group Amharic with Somali and other Afro-Asiatic languages. Minnesota schools reported 2,379 students with Amharic as their primary home language in 2024-25, 948 of them English learners. MPR reported in 2005 that the State Demographer's office estimated about 7,500 Ethiopian immigrants in the state, and that immigrant groups said the number was about double. An undated project request to the Minnesota House estimates 45,000 to 50,000 people in and around the Twin Cities who identify as Ethiopian or Ethiopian American, but that is a figure from a funding request, and it counts ethnicity and not language. Not every Ethiopian speaks Amharic as a first language, and Oromo, Tigrinya and Anywaa speakers have their own organizations. Worthington's daily newspaper reported on an Ethiopian Orthodox congregation there in 2020 and 2022, under the names Menbere Tsehay Saint Mary and Tsadakane Mariam, and we could not confirm its current address or whether these are one congregation. The list below is starting points for learning. It is not complete, and listing here says nothing about who a person trusts.",
+          "after": "Minnesota has no reliable current count of Amharic speakers. The Census Bureau estimated 9,490 Amharic speakers age 5 and older in Minnesota for 2009-2013 (give or take 1,009), seventh among states; since then its standard tables group Amharic with Somali and other Afro-Asiatic languages. Minnesota schools reported 2,379 students with Amharic as their primary home language in 2024-25, 948 of them English learners. MPR reported in 2005 that the State Demographer's office estimated about 7,500 Ethiopian immigrants in the state, and that immigrant groups said the number was about double.\n\nAn undated project request to the Minnesota House estimates 45,000 to 50,000 people in and around the Twin Cities who identify as Ethiopian or Ethiopian American, but that is a figure from a funding request, and it counts ethnicity and not language. Not every Ethiopian speaks Amharic as a first language, and Oromo, Tigrinya and Anywaa speakers have their own organizations.\n\nWorthington's daily newspaper reported on an Ethiopian Orthodox congregation there in 2020 and 2022, under the names Menbere Tsehay Saint Mary and Tsadakane Mariam, and we could not confirm its current address or whether these are one congregation.\n\nThe list below offers starting points for learning. It is not complete, and listing here says nothing about who a person trusts.",
+          "sourceFile": "lib/content/community-research/amharic.json",
+          "sourcePath": [
+            "organizations",
+            "intro"
+          ],
+          "reason": "Separate language estimates, ethnicity estimates, local verification limits and use of the directory so readers do not conflate their evidence."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-829a9ea281847040ba441b9ef16bf911",
+      "href": "/community-outreach/policies/subminimum-wage-annual-reporting-requirement",
+      "sourceSha256": "f2b7d462ad4628c16340c102347b77dd9c9124afde8ad0b9b9296ed6677cfa94",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Following the Task Force on Eliminating Subminimum Wages, the 2023 Legislature required home and community-based services providers that pay people with disabilities less than minimum wage to report information each year to the Department of Human Services, under Minnesota Statutes 256B.4906 and Laws 2023, chapter 61, article 1, section 22. The Department publishes the data on its Employment First dashboards; the report for August 1, 2023 to June 30, 2024 was posted in 2025.",
+          "after": "Following the Task Force on Eliminating Subminimum Wages, the 2023 Legislature established annual reporting for specified home and community-based services providers holding a federal certificate or state permit to pay subminimum wages, under Minnesota Statutes 256B.4906 and Laws 2023, chapter 61, article 1, section 22. The reporting scope depends on the credentials and individuals described in the statute, rather than covering all providers. The Department publishes findings on its Employment First dashboards; the report for August 1, 2023 to June 30, 2024 was posted in 2025. Individually identifiable records submitted under this requirement are private.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "summary"
+          ],
+          "reason": "Clarify statutory provider scope and distinguish published findings from private person-level submissions. Retain announcement chronology and references."
+        },
+        {
+          "field": "text",
+          "before": "Since August 1, 2023, home and community-based services providers must report annually to the Department about each person they paid a subminimum wage.",
+          "after": "The specified home and community-based services providers holding a federal certificate or state permit as of August 1, 2023 must report annually about individuals currently paid subminimum wages or paid those wages by the provider as of that date.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "requires",
+            0
+          ],
+          "reason": "Source-specific correction: original paraphrase omitted credential and historical cohort conditions. Verified statute paragraph(a); not an official quotation."
+        },
+        {
+          "field": "text",
+          "before": "Use the report to identify which counties, Tribal Nations and providers still pay subminimum wages and who is affected by disability type and race.",
+          "after": "Use the published findings to examine reported patterns by provider, lead agency and demographic category where the dashboard presents them. Check the period, definitions and limits before drawing conclusions about who is affected.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "equityCheck",
+            0
+          ],
+          "reason": "Avoid treating aggregate dashboard findings as a current person-level roster or assuming every disaggregation is published."
+        },
+        {
+          "field": "text",
+          "before": "For each person on the report, check that their support plan includes a path to competitive, integrated employment if they want one.",
+          "after": "In authorized planning work with a person who receives services, discuss whether their support plan includes a path to competitive, integrated employment if they want one. Use the appropriate individual records and the person’s own goals; do not attempt to identify people from the public dashboard.",
+          "sourceFile": "lib/content/hub/dsd-policies.json",
+          "sourcePath": [
+            "policies",
+            0,
+            "equityCheck",
+            1
+          ],
+          "reason": "Separate public evidence review from authorized individual planning; retain person-choice condition rather than require an explicit prior request."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.revisor.mn.gov/statutes/cite/256B.4906",
+          "paragraphs": [
+            "a",
+            "d",
+            "e",
+            "f"
+          ],
+          "reviewedAt": "2026-11-15",
+          "findings": "Credential and cohort limits; annual reporting; private identifiable data; annual outcome analysis."
+        },
+        {
+          "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=MNDHS-069178",
+          "findings": "Original announcement chronology retained; root reviewer verified report period and publication."
+        }
+      ]
+    },
+    {
+      "legacyId": "asset-6c1e6fa69e7b30e85eb487453d347827",
+      "href": "/learn/cultural-intelligence#leadership-style-democratic",
+      "sourceSha256": "f445cca8cafba54d7c80ed0f995302b63cf1ec584e7b006df3c165c2d63b0f63",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Inviting people to a meeting is not the same as sharing power. Budget time, interpreting and accessibility, compensate community expertise when appropriate, and be honest about limits.",
+          "after": "Inviting people to a meeting is not the same as sharing power. Allocate time and budget for interpreting and accessibility, compensate community expertise when appropriate, and be honest about limits.",
+          "sourceFile": "lib/content/cultural-leadership-learning.ts",
+          "sourcePath": [
+            "culturalLeadershipApproaches",
+            "democratic",
+            "watchFor"
+          ],
+          "sourceRecordId": "lib--content--cultural-leadership-learning.ts--culturalLeadershipApproaches-6",
+          "reason": "Make the resource-planning instruction grammatically explicit without changing conditional compensation or participation limits."
+        }
+      ]
+    }
+  ],
+  "intentionalExclusions": [
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        1
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        2
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        4
+      ],
+      "fields": 2,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        11
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        12
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        13
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    },
+    {
+      "sourceFile": "lib/content/community-research/african-american.json",
+      "sourcePath": [
+        "people",
+        16
+      ],
+      "fields": 1,
+      "reason": "Individual biographies intentionally excluded by existing DHS import decisions."
+    }
+  ]
+}

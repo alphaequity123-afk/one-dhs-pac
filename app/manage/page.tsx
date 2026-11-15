@@ -24,6 +24,7 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
   return <div className="shell">
     <p className="crumbs">Manage</p>
     <h1>Manage resources</h1>
+    <p>Find a resource to edit its content or change its publication status. Changes to a course can also affect access to its lessons.</p>
     <p>{STATUSES.map(s => <Link key={s} className="tool" style={{ marginRight: ".4rem" }} aria-current={s === status ? "page" : undefined} href={`/manage?status=${s}`}>{s[0].toUpperCase() + s.slice(1)} ({(counts.find(c => c.status === s)?.count ?? 0).toLocaleString("en-US")})</Link>)}</p>
     <form action="/manage" role="search" style={{ maxWidth: "36rem" }}>
       <input type="hidden" name="status" value={status} />
