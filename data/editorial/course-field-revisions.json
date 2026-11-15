@@ -24902,6 +24902,21 @@
             "reviewer": "root and coverage_review",
             "date": "2026-11-15"
           }
+        },
+        {
+          "path": [
+            "sources",
+            0,
+            "title"
+          ],
+          "before": "Intercultural conflict styles (Stanford & ICS literature)",
+          "after": "Mitchell R. Hammer (2005): The Intercultural Conflict Style Inventory",
+          "review": {
+            "status": "accepted",
+            "evidence": "The root and independent reviewer accepted all141 candidate fields against the primary Hammer2005 article. Its title and named author appear on page1 of the provider-hosted PDF; the old source label claimed Stanford and ICS literature while pointing back to this course.",
+            "reviewer": "root and coverage_review",
+            "date": "2026-11-15"
+          }
         }
       ],
       "review": {
