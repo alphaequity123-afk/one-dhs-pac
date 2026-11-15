@@ -57,6 +57,7 @@ for (const r of rows) {
     if (!saved) throw new Error(`Could not preserve edited resource ${r.slug}.`);
     idBySlug.set(r.slug, saved.id);
     preservedOwnerEdits.push(r.slug);
+    if (!prior?.has_passages) changedIds.add(saved.id);
   } else {
     idBySlug.set(r.slug, row.id);
     if (!prior || !prior.has_passages || prior.title !== r.title || prior.summary !== r.summary || prior.body !== r.body || prior.parent_id !== parentId) changedIds.add(row.id);
@@ -70,7 +71,8 @@ for (const r of rows) for (const link of r.links) {
 let passages = 0, embedded = 0; done = 0;
 // A changed parent title is part of its children's indexed context.
 for (const r of rows) if (r.parent_slug && changedIds.has(idBySlug.get(r.parent_slug)!)) {
-  if (!preservedOwnerEdits.includes(r.slug)) changedIds.add(idBySlug.get(r.slug)!);
+  // Reindex reads the saved database body, so owner wording stays intact while its parent context updates.
+  changedIds.add(idBySlug.get(r.slug)!);
 }
 const queue = [...changedIds];
 await Promise.all(Array.from({ length: withEmbeddings ? 3 : 4 }, async () => {
