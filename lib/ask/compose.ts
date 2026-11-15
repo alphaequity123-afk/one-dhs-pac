@@ -26,7 +26,9 @@ export function answerInput(question: string, passages: EvidencePassage[], histo
 export const RERANK_INSTRUCTIONS = `You judge which passages help answer a staff member's question. For each passage id, give a relevance score: 3 = directly answers it, 2 = clearly useful, 1 = loosely related, 0 = not useful. Reply with JSON only: {"scores": {"<id>": <score>, ...}}.`;
 
 export function rerankInput(question: string, candidates: Array<{ id: number; title: string; content: string }>): string {
-  return `Question: ${question}\n\n` + candidates.map(c => `id ${c.id} | ${c.title}\n${c.content.slice(0, 700)}`).join("\n\n");
+  // The Responses API requires the word "json" in the input itself (not only the instructions) for json_object output.
+  return `Question: ${question}\n\n` + candidates.map(c => `id ${c.id} | ${c.title}\n${c.content.slice(0, 700)}`).join("\n\n")
+    + `\n\nReply in JSON: {"scores": {"<id>": <score>}} for every id above.`;
 }
 
 export function parseRerank(text: string): Map<number, number> {
