@@ -4,6 +4,7 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm run kb:build
 RUN npm run build
 
 # The runtime keeps the whole app, not only the standalone server, because the import

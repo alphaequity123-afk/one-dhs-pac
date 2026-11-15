@@ -32,6 +32,14 @@ cp .env.example .env.local     # then fill in DATABASE_URL, OWNER_PASSWORD and S
 
 ## Run the import
 
+The Docker build generates the import file. Railway's web service must run
+`npm run deploy:prepare` before deployment: this migrates the database, loads the
+curated resources and blocks, and fills missing search vectors. Running migrations
+alone creates an empty catalog that cannot answer questions. The preparation step
+requires the server-side OpenAI key and stops the release if indexing fails.
+Existing passage vectors are retained, and publication states are preserved by the
+resource loader. Set the service's pre-deploy timeout to allow the initial import.
+
 Run these in order. Each can be run again safely.
 
 ```
