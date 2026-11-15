@@ -1,0 +1,18 @@
+{
+  "status": "independent_review_accepted",
+  "candidate": "C:\\Users\\garyb\\Downloads\\One DSD Equity Program (11)\\one-dhs-editorial-content\\output\\disability-language-candidate.json",
+  "candidateSha256": "6401b5800cbcd54dcabf52e248e0063aaa6d4007d42f8769f31a99ed89e9a35e",
+  "finalPackSha256": "dc7e9ca386bed958c61db047c3b02f48a37cc8fb843586206cff6bca7b1c1596",
+  "acceptedChangedFieldCount": 135,
+  "reviewer": "coverage_review",
+  "scope": "All four lessons, job aid, objectives, scenarios, feedback, transfer and source notes read; all135 exact pairs reviewed. Final two lesson2 repairs checked. Original recorded introduction preserved, not newly synchronized or rewritten. Some inherited generic takeaways remain but do not contradict specific instruction.",
+  "sourceVerification": "Exact MDH2014 report opened independently; executive summary and methods printed10–13 read.33keyinformants,70parents(38Somali,15Hmong,17Latino), community recruitment and dated qualitative scope confirmed. Explicit source0 title/href replacement accepted.",
+  "evidence": [
+    "https://www.lrl.mn.gov/docs/2014/mandated/140404.pdf"
+  ],
+  "guards": {
+    "exactBefore": true,
+    "finalEqualsOnlyDeclaredChanges": true,
+    "assessmentFlagsMediaAndRecordedSpeechUnchanged": true
+  }
+}
