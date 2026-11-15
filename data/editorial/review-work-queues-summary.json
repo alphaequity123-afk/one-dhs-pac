@@ -1,0 +1,29 @@
+{
+  "inventory": 9453,
+  "queueCounts": {
+    "community_context_and_directory_editorial_review": 3497,
+    "accepted_authored_course_revision": 61,
+    "authored_learning_editorial_review": 4810,
+    "authored_reference_or_tool_editorial_review": 600,
+    "authored_policy_explanation_and_scope_review": 274,
+    "recorded_transcript_fidelity_not_prose_rewrite": 208,
+    "recording_bound_course_authored_framing_only": 3
+  },
+  "acceptedAuthoredCoursePages": 61,
+  "recordedTranscriptBodiesNotAwaitingRewrite": 208,
+  "authoredOrMixedPagesStillRequiringReview": 9184,
+  "recordingBoundCoursePagesWithFramingReview": 3,
+  "rebuiltLegacyDestinationsOutsideImportedInventory": 183,
+  "canonicalSourceRecordsWithoutRetainedMapping": 1551,
+  "mappingCounts": {
+    "candidate_requires_context": 3355,
+    "exact_identity": 4728,
+    "mapping_unresolved": 1370
+  },
+  "limits": [
+    "A classification is a work boundary, not editorial acceptance or verification of current source facts.",
+    "Official quotations and synchronized speech are preserved at field level; mixed policy/context pages still require authored-framing review.",
+    "Transcript fidelity and title/summary review remain separate obligations; preserving speech does not certify synchronization.",
+    "Prepared and live revision counts are tracked in release receipts; this ledger is not a publication receipt."
+  ]
+}

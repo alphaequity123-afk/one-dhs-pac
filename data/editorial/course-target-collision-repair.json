@@ -1,0 +1,10 @@
+{
+  "issue": "Legacy href collision selected the final transcript excerpt instead of the actual cs-notice lesson.",
+  "affectedPreviouslyPublishedSlug": "intercultural-conflict-styles--practice-conversation-4",
+  "correctLessonSlug": "intercultural-conflict-styles--style-is-not-character",
+  "scope": "One resource target corrected; all208 imported transcript bodies match pre-editorial baseline b757e4b exactly. No audio/video assets or source structured speech changed.",
+  "transcriptBodiesCompared": 208,
+  "transcriptBodiesWithDifferences": 0,
+  "restoredBody": "receiving the packet and the decision?",
+  "verification": "Strict role selection rejects missing/ambiguous lesson/course identities and excludes media regardless of row order."
+}
