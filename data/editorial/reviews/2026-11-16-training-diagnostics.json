@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "9618c6e22e9e396a8f1f9d62eb492f86495786be662edd6e0965b9dff57f2e32",
+      "sourceSha256": "8146f28fb872a5b73cb09341922e8674bd50da04cc71f477a30618e05622a533",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -227,25 +227,25 @@
         {
           "version": "supervisors",
           "metrics": {
-            "words": 1276,
-            "sents": 114,
-            "asl": 11.192982456140351,
-            "fk": 4.893915195512292,
-            "fog": 7.173117747346423,
-            "smog": 8.090928345107859,
-            "poly": 6.739811912225705,
-            "long": 18.96551724137931,
-            "short": 35.96491228070175,
-            "ease": 79.91158362206458
+            "words": 1437,
+            "sents": 77,
+            "asl": 18.662337662337663,
+            "fk": 11.083997144122407,
+            "fog": 14.062012309193939,
+            "smog": 13.151546489573473,
+            "poly": 16.49269311064718,
+            "long": 32.42867084203201,
+            "short": 6.4935064935064934,
+            "ease": 48.835524767508105
           },
           "repeatedSentences": [],
-          "namedWorkReferences": 1
+          "namedWorkReferences": 2
         }
       ]
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "a4e68da5b0e16f85bab4e2d15e5b31204221f35ca760dc7a02cbd0a3aed8ad67",
+      "sourceSha256": "b713ee872b7cc51b78b1ddf2719c58e5de68be1019b7293bfd8d50a5d477c6bc",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -448,16 +448,16 @@
         {
           "version": "supervisors",
           "metrics": {
-            "words": 1195,
-            "sents": 94,
-            "asl": 12.712765957446809,
-            "fk": 4.989401317546516,
-            "fog": 7.227365797204666,
-            "smog": 7.842898305834171,
-            "poly": 5.355648535564853,
-            "long": 15.230125523012552,
-            "short": 29.78723404255319,
-            "ease": 81.93388564942582
+            "words": 1429,
+            "sents": 70,
+            "asl": 20.414285714285715,
+            "fk": 11.495994101769472,
+            "fog": 14.519808057582726,
+            "smog": 13.416576221114681,
+            "poly": 15.8852344296711,
+            "long": 31.700489853044086,
+            "short": 1.4285714285714286,
+            "ease": 49.00211371588526
           },
           "repeatedSentences": [],
           "namedWorkReferences": 0
