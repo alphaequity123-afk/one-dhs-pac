@@ -224,7 +224,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const sourceRevisionsPath = `${root}data/editorial/source-field-revisions.json`;
   const sourceRevisions: SourceRevision[] = existsSync(sourceRevisionsPath) ? JSON.parse(readFileSync(sourceRevisionsPath, "utf8")).entries : [];
   const parents = applyStructuredReading(applySourceRevisions(await readExport(), sourceRevisions), "course-parent-reading.json.gz");
-  const docs = applyStructuredReading(parents, "course-lesson-reading.json.gz");
+  const docs = applyStructuredReading(applyStructuredReading(parents, "course-lesson-reading.json.gz"), "book-reading.json.gz");
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
   const built = buildImport(docs, classified, decisions);
