@@ -32,9 +32,10 @@ export function blockReading(block) {
   }
 }
 export function lessonReading(lesson, pack) {
+  const objectives = [...new Set([lesson.learning?.objective, ...(lesson.learning?.objectives ?? [])].filter(value => typeof value === 'string' && value.trim()))];
   return join([
     lesson.summary, (lesson.blocks ?? []).map(blockReading),
-    'Learning objective', lesson.learning?.objective,
+    objectives.length > 1 ? 'Learning objectives' : 'Learning objective', objectives,
     'Key points', lesson.learning?.takeaways,
     'Practice and reflection', lesson.learning?.evidence, lesson.learning?.appliedNextStep,
     'Practice situation', lesson.scenario?.context, lesson.scenario?.prompt,
