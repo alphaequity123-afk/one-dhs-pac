@@ -1,0 +1,20 @@
+import Link from "next/link";
+import { upcomingObservances, observanceDate } from "@/lib/calendar";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "DHS Culture Calendar" };
+
+export default function Calendar() {
+  const upcoming = upcomingObservances(undefined, 60);
+  return <div className="shell">
+    <p className="crumbs"><Link href="/">One DHS</Link> › Culture Calendar</p>
+    <h1>DHS Culture Calendar</h1>
+    <p className="reading">Explore upcoming observances across Minnesota communities. Follow each source for current details; dates and ways of observing can differ among communities and individuals.</p>
+    <ul className="list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`} id={`${entry.id}-${entry.start}`}>
+      <h2>{entry.name}</h2>
+      <p>{observanceDate(entry.start)}{entry.end !== entry.start ? `–${observanceDate(entry.end)}` : ""}{!entry.confirmed ? " · Date to confirm with the source" : ""}</p>
+      {entry.sources.map(source => <p key={source.href}><a href={source.href}>{source.title}</a></p>)}
+    </li>)}</ul>
+    <p><Link href="/library?collection=cultural-calendar">Explore the full collection of observance readings</Link></p>
+  </div>;
+}

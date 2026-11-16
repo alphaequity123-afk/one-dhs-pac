@@ -1,4 +1,4 @@
-/* The landing page, as approved for One DSD (2026-10-25 pilot), adapted for the agency-wide app. */
+/* Landing-page spacing, cards, and colors from the approved pilot. */
 .od.dsd-home {
   --od-navy: #003865;
   --od-ink: #172b3c;
@@ -60,6 +60,8 @@
 }
 .dsd-home .pilot-primary { min-height: 48px; padding: 10px 24px; background: var(--od-navy); color: #fff; }
 .dsd-home .pilot-primary:hover { background: #17527d; color: #fff; }
+/* One DHS colors ordinary links site-wide; the landing page's filled buttons keep white text. */
+main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover { color: #fff; }
 .dsd-home .pilot-secondary { min-height: 44px; margin-top: 6px; padding: 8px 20px; border: 1.5px solid var(--od-link); color: var(--od-link); }
 .dsd-home .pilot-secondary:hover { background: var(--od-soft); }
 .dsd-home .pilot-pathways { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
@@ -89,7 +91,7 @@
 .od .home-title{padding-block:28px 22px}
 .od .home-title h1{margin:0 0 6px;font-family:inherit;font-size:clamp(2rem,4.4vw,3rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--od-navy)}
 .od .home-title p{color:var(--od-muted);font-size:1.12rem;max-width:62ch}
-/* Keep the pilot’s full-width crop for both the photo and video. */
+/* Keep the pilotâ€™s full-width crop for both the photo and video. */
 .od .home-hero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3840/1748;object-fit:cover;object-position:center;margin:0 auto}
 .home-hero-motion { position: relative; margin-inline: auto; }
 .home-hero-frame { position: relative; }
@@ -113,3 +115,9 @@
   .home-hero-video[data-visible="true"] { visibility: hidden; }
   .od .home-hero-motion-control { display: none; }
 }
+
+.home-water { display: grid; gap: 24px; align-items: center; border: 1px solid var(--od-line); border-radius: 24px; overflow: hidden; background: white; }
+.home-water img { width: 100%; height: auto; }
+.home-water > div { padding: 24px; }
+.home-water .pilot-primary { margin-top: 16px; }
+@media (min-width: 760px) { .home-water { grid-template-columns: 1fr 1fr; } }

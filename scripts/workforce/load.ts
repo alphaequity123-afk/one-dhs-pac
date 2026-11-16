@@ -5,6 +5,7 @@
  * Runs after scripts/kb/load-blocks.ts, which links block items to resources. Reads data/workforce/tags.json.
  */
 import { fileURLToPath } from "node:url";
+import "./check.ts";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import postgres from "postgres";
 import { COMPETENCIES, JOB_FAMILIES, familyDepths, type CompetencyId, type JobFamilyId } from "../../lib/workforce/matrix.ts";

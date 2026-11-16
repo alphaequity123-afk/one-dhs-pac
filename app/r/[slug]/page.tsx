@@ -9,6 +9,8 @@ import { findAddedCourse } from "@/lib/kb/added-courses";
 import { AddedCourseView } from "@/components/added-course";
 import { ResourceReading } from "@/components/resource-reading";
 import { publishedSourceLinks } from "@/lib/kb/source-links";
+import Image from "next/image";
+import { resourceImage } from "@/lib/kb/resource-images";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +40,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   const added = findAddedCourse(resource.slug);
   if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{pills}{ownerLink}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
+  const hero = resourceImage(resource.legacy_href);
   return <div className="shell">
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
@@ -47,6 +50,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
     {pills}
     {ownerLink}
     {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
+    {hero ? <Image src={hero.src} alt={hero.alt} width={1536} height={1024} sizes="(max-width: 760px) 100vw, 736px" style={{ width: "100%", maxWidth: "46rem", height: "auto", borderRadius: "1rem", marginBlock: "1.5rem" }} /> : null}
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}`}><strong>{child.title}</strong></Link><p>{child.summary.slice(0, 220)}</p></li>)}</ol>

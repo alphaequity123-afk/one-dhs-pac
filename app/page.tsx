@@ -4,6 +4,10 @@ import { AskForm } from "@/components/ask-form";
 import { HeroMotion } from "@/components/hero-motion";
 import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
+import { HomeTaskFinder } from "@/components/home-task-finder";
+import { upcomingObservances, observanceDate } from "@/lib/calendar";
+
+export const dynamic = "force-dynamic";
 
 /**
  * The landing page as originally approved (the One DSD home: full-width hero with its short motion loop, the title,
@@ -16,17 +20,20 @@ const pathways = [
 ] as const;
 
 export default function HomePage() {
+  const upcoming = upcomingObservances();
   const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
   return <div className="dsd-home od">
     <section className="home-hero" aria-labelledby="home-title">
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
         <p>Learning, guidance and tools for equity in the work and workplace of the Minnesota Department of Human Services.</p>
+        <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
       <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
     </section>
 
     <div className="pilot-wrap">
+      <HomeTaskFinder />
       <section className="pilot-section pilot-task" aria-label="Ask">
         <AskForm compact />
       </section>
@@ -48,12 +55,31 @@ export default function HomePage() {
         </li>)}</ul>
       </section>
 
+      <section className="pilot-section" aria-labelledby="pilot-calendar">
+        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the DHS Culture Calendar</Link></div>
+        <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
+          <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
+            <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
+            <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
+          </Link>
+        </li>)}</ul>
+      </section>
+
+      <section className="pilot-section home-water" aria-labelledby="water-title">
+        <Image src="/images/home/water-we-swim-in.jpg" alt="Two staff members meet with a family around a table in a bright room." width={1000} height={667} sizes="(min-width: 760px) 480px, 100vw" />
+        <div><h2 id="water-title">The Water We Swim In</h2>
+          <p>Explore culture at work through the American and Minnesota briefs and the Equity Analysis Toolkit.</p>
+          <Link className="pilot-primary" href="/library?collection=curricula-water-we-swim-in-self-directed">Open the collection</Link>
+        </div>
+      </section>
+
       <section className="pilot-section" aria-labelledby="pilot-more">
         <h2 id="pilot-more">For your work</h2>
         <ul className="pilot-list">
           <li><Link href="/work"><strong>Your work</strong><span>What fits your job family first, and work from other job families.</span></Link></li>
+          <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>A narrated training with a version for each job family.</span></Link></li>
-          <li><Link href="/library?collection=cultural-calendar"><strong>Cultural calendar</strong><span>Observances across Minnesota communities.</span></Link></li>
+          <li><Link href="/work?family=executive"><strong>Leadership and the program</strong><span>Resources for decisions that span teams and administrations.</span></Link></li>
         </ul>
       </section>
     </div>
