@@ -1,6 +1,6 @@
 {
   "intro_by": "C1",
-  "intro": "If your work is appeals, HR, legal, communications or training, you decide how other people’s accounts get written down. I have seen a process that was fair on paper still leave someone unsure who was deciding their case. In this version, you run a fair hearing by phone with an interpreter, and the same three moments come up in an interview, a public message or a course.",
+  "intro": "If your work involves appeals, HR, legal services, communications or training, you may influence how another person’s account enters the record and is explained. I have seen a documented process leave someone unsure who was hearing their account or what would happen after the conversation. This version follows a DHS fair hearing, asking how you check communication, distinguish testimony from an interpretation and explain the reasons for a recommendation.",
   "cast": [
     {
       "role": "appellant",
@@ -27,13 +27,13 @@
   "level": "intermediate",
   "title": "The Hearing Record",
   "learner_role": "You are a human services judge in the DHS Appeals Division. You run fair hearings, decide what goes in the record, weigh the evidence and write a recommended decision. You stay impartial between the person appealing and the agency. You control the order of the hearing, the questions you ask and how testimony is described in the decision.",
-  "background": "The appellant is appealing a reduction in her in-home support hours after a new assessment. The hearing is by phone. She is using a phone interpreter. Her sister is on the line. A county representative speaks for the county agency that did the assessment. You have ninety minutes scheduled and another hearing after it. What the appellant can follow, how her answers are heard, and how her account appears in your decision will shape whether this hearing is fair in fact, not only on paper. If your work is HR, communications, legal or training, the same three moments come up in an interview, a public message or a course: who understands the process, how someone’s account is written down, and what the final document says about them.",
+  "background": "An appellant challenges a reduction in her in-home support hours following a new assessment, with a telephone hearing scheduled for ninety minutes. A phone interpreter, the appellant’s sister and a representative of the county that conducted the assessment have joined the call. You have another hearing afterward, but the schedule does not establish whether communication is working or the necessary evidence has been heard. The case facts and proposed outcome are fictional; actual hearings follow the governing law and current Appeals Division procedures. Related questions about understanding a process and accurately recording an account arise in other enterprise roles, whose authority and procedures differ from a judge’s.",
   "start": "d1-opening",
   "decisions": [
     {
       "id": "d1-opening",
       "recovery": false,
-      "setup": "Before you begin, the appellant asks through the interpreter whether her sister can answer questions about her daily routine, “because she sees it every day.” The interpreter mentions a delay on the line and asks the appellant to repeat herself twice. The interpreter comes from the approved vendor. Your standard opening script runs four minutes and uses legal terms.",
+      "setup": "Before the hearing begins, the appellant asks through the interpreter whether her sister can describe the daily routine she observes. The interpreter reports a connection delay and asks for two repetitions, despite being supplied through the approved vendor arrangement. Your standard opening covers the hearing process in legal terms, and you need to retain the required information while checking how participants can follow it.",
       "prompt": "How do you open the hearing?",
       "choices": [
         {
@@ -44,11 +44,11 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The script is complete and accurate. The appellant answers “yes” when asked if she understands. Her sister is unsure whether she is allowed to speak and stays silent. Twenty minutes into testimony, it becomes clear the appellant thought you worked for the county.",
+          "consequence": "After the standard opening, the appellant answers yes when asked whether she understands, but her sister does not offer testimony or seek clarification. Twenty minutes later, the appellant asks why someone from the county is deciding the appeal, revealing that your role remains unclear to her.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "The script covers every required point, the way a correct address covers the building. Whether the appellant can use it is a separate question. Plain words about who you are, what you decide and what roles people can have would have answered it."
+              "text": "Completing the required opening does not establish that participants understood it. Retain the required information, explain your role and the process in plain words, and ask which points need clarification."
             },
             {
               "style": "another-perspective",
@@ -56,7 +56,7 @@
             },
             {
               "style": "feed-forward",
-              "text": "After the required opening, try: “In plain words: I don’t work for the county. I listen to both sides and decide what the evidence shows. What questions do you have before we start?”"
+              "text": "Alongside the required opening, explain that you hear the evidence impartially and prepare a recommendation through the agency’s decision process. Ask what questions remain about your role or what happens next."
             }
           ],
           "next": "r1-who-are-you"
@@ -69,15 +69,15 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The interpreter switches to a better line. You explain, in plain words, that you are independent of the county, what you decide and what you do not, and that her sister could be a witness, someone there for support, or an authorized representative. The appellant says she wants to answer for herself, and wants her sister to testify afterward about what she sees each day. You explain how that works and swear in both. The county representative says he has no objection. The hearing starts ten minutes later than planned, and everyone on the line knows who is who.",
+          "consequence": "After the interpreter changes connections, you ask participants to confirm that they can hear and explain how to identify any further communication problem. You retain the required opening information and explain your impartial role, the recommendation you prepare and how the final decision is made. The appellant asks to answer herself and have her sister testify about the daily routine, so you clarify that participation under the hearing procedure. Both witnesses are sworn, and the hearing proceeds with those arrangements stated on the record, without assuming that every later question will be understood.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You treated the interpreter contract as an arrangement, not proof that interpretation was working, and you checked. Then you asked the appellant what help she wanted instead of deciding it. Both moves used your control of the hearing to widen her real choices."
+              "text": "You checked the communication arrangement and asked how the appellant wanted her sister involved. Following through under the hearing procedure preserves those choices without treating the vendor arrangement as proof that interpretation is working."
             },
             {
               "style": "another-perspective",
-              "text": "The county representative benefits too. A record where the appellant clearly understood the process is harder to challenge later."
+              "text": "Both parties can refer to the participation arrangements stated on the record. Their clarity supports the hearing process without guaranteeing that the recommendation will withstand any later challenge."
             }
           ],
           "next": "d2-testimony"
@@ -90,15 +90,15 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The appellant says yes. Her sister answers clearly. When you ask about mornings, the appellant tries to add something through the interpreter, but her sister is already speaking. The county representative asks whether the appellant herself will testify about what she can and cannot do.",
+          "consequence": "The appellant agrees to her sister answering, but begins adding information through the interpreter while her sister is still describing mornings. Their accounts overlap, and the county representative asks whether the appellant will also testify about the assistance she needs. The initial agreement has not settled how to hear both accounts without one replacing or interrupting the other.",
           "feedback": [
             {
               "style": "normalize-reframe",
-              "text": "Saving time on a full calendar is a real pressure, and her sister’s knowledge is real. But the appellant asked whether her sister could help. She did not say she wanted her sister to speak for her. Asking what kind of help she wanted keeps her in the hearing."
+              "text": "The appellant agreed to her sister answering, so the problem is not an absence of consent to that arrangement. Her attempt to add information shows why you also need to clarify how her own account will be heard."
             },
             {
               "style": "compare-coach",
-              "text": "The stronger choice asks the appellant, then explains the roles: her sister can be a witness after the appellant testifies. That keeps both voices in the record."
+              "text": "Ask what each person will contribute and explain the participation arrangements under the hearing procedure. A relative’s relevant testimony need not replace the appellant’s opportunity to give her own account."
             }
           ],
           "next": "r1-who-are-you"
@@ -111,11 +111,11 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Testimony begins. Twice the interpreter asks the appellant to repeat, and twice her answer comes back shorter than what she seemed to say. You cannot tell what was lost. The record shows interpretation was provided. It cannot show whether it worked.",
+          "consequence": "The interpreter requests two more repetitions during testimony, and you hear a difference in length between the appellant’s speech and the interpreted answer. That difference alone does not establish an omission, but the reported connection problem has not been checked or resolved. The record documents that an interpreter was present without establishing whether all participants could follow the particular exchanges.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "A contract establishes an arrangement, not the experience of getting support. The readings use this exact case: a checked box for interpreter services does not show interpretation was timely or useful in the moment."
+              "text": "An approved vendor arrangement does not resolve a reported connection problem. Check the actual communication and follow the hearing procedure when adequate interpretation is unavailable; a shorter interpreted response alone does not prove missing content."
             },
             {
               "style": "feed-forward",
@@ -133,7 +133,7 @@
     {
       "id": "d2-testimony",
       "recovery": false,
-      "setup": "You ask the appellant whether she can bathe without help. Through the interpreter, she describes her mornings, the stiffness in her hands, the way her mother used to help her, and then says, “On bad days, no.” The county representative says, “She isn’t answering the question. She’s being evasive.” You are taking notes for your findings.",
+      "setup": "When you ask about bathing, the appellant describes her morning routine, stiffness in her hands and help her mother previously provided. Through the interpreter she adds, “On bad days, no,” after which the county representative calls the answer evasive and says it does not address the question. You are taking notes for the findings and must distinguish the testimony from that characterization while identifying what still needs clarification.",
       "prompt": "What do you do?",
       "choices": [
         {
@@ -144,11 +144,11 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The appellant says bad days come three or four times a week, and on those days she cannot hold the shower handle. That is the detail the assessment did not capture. The county representative asks his own follow-up, and her answer is consistent. Your notes now hold her account and the facts you need, without a word about her being evasive.",
+          "consequence": "The appellant explains that difficulty occurs three or four times weekly and that she cannot hold the shower handle on those days. The county representative asks a follow-up, and her answer is consistent with that account, adding detail not captured in the assessment. Your notes distinguish her testimony from the representative’s characterization, leaving credibility and the required findings to be assessed from the evidence.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You separated what she said from the meaning the county representative added. A long answer, a pause or a story first can carry many meanings. None of them is proof of evasion. Your follow-up was purposeful, so it got the evidence without asking her to change how she speaks. Carry that into your findings: weigh credibility on the evidence, not on the order her answers come in."
+              "text": "You separated the appellant’s account from the representative’s characterization and asked about the factual point that remained unclear. The added detail can inform the findings without turning answer order or conversational familiarity into proof of truthfulness."
             },
             {
               "style": "another-perspective",
@@ -165,7 +165,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The appellant answers “yes” and “no” for the rest of the hearing. The record is tidy. It no longer contains what she knows about her own bad days. Your notes describe her testimony as indirect, and that word will be in front of you when you weigh it.",
+          "consequence": "The appellant gives brief affirmative or negative responses to the next questions, without explaining how often difficulty occurs or what assistance she needs. Her earlier description remains in the record, but your note about indirect answers sits beside an unresolved factual question rather than supplying an answer.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -190,7 +190,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "The county representative objects that you are taking her side. The appellant hears your comment through the interpreter and says nothing. You have defended her by explaining her through a group she never mentioned, and the county representative now has a reason to question your impartiality.",
+          "consequence": "The county representative objects that you are taking the appellant’s side, while she hears the interpreted comment without offering a response. You have introduced a group explanation she did not supply, leaving both the individual meaning of her answer and the concern about impartiality unresolved.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -198,7 +198,7 @@
             },
             {
               "style": "compare-coach",
-              "text": "The stronger response does not explain her at all. It records what she said and asks a plain follow-up. That protects her account and your impartiality at the same time."
+              "text": "Record the individual account and clarify its factual meaning without assigning a group explanation. This supports impartial inquiry while leaving the actual evidence and applicable requirements to determine the findings."
             }
           ],
           "next": "r2-she-was-answering"
@@ -211,7 +211,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The hearing moves on. The appellant’s “bad days” answer stays vague because no one followed up. The county representative’s word, evasive, sits in your notes next to her testimony.",
+          "consequence": "You move to another question without clarifying how often the appellant has difficulty or which part of bathing requires assistance. The representative’s characterization appears beside her testimony in your notes, creating a risk that an unexamined interpretation will influence the later findings.",
           "feedback": [
             {
               "style": "another-perspective",
@@ -219,7 +219,7 @@
             },
             {
               "style": "compare-coach",
-              "text": "Staying quiet did not keep you neutral; it let one reading of her answer stand. A plain follow-up question is neutral and gets the facts."
+              "text": "Silence did not clarify the factual question or examine the representative’s characterization. A focused follow-up can address the gap without treating either party’s interpretation as established."
             }
           ],
           "next": "r2-she-was-answering"
@@ -229,7 +229,7 @@
     {
       "id": "d3-decision",
       "recovery": false,
-      "setup": "The evidence supports part of the reduction, for one task, but not the reduction for bathing. During testimony, the interpreter also flagged that the assessment phrase “household tasks” had been interpreted to the appellant as a word meaning only cleaning, while the assessment used it more broadly. You are writing the recommended decision.",
+      "setup": "For this fictional decision exercise, the supplied assessment exhibits support a reduction for one task but do not support reducing the bathing hours. During the hearing, the interpreter also identifies a possible mismatch between the broader assessment phrase “household tasks” and the narrower meaning conveyed to the appellant. Depending on your earlier choices, parts of her testimony or her understanding of the hearing may still need clarification before the record is complete. Consider how to address those gaps through the hearing procedure and explain what the completed record supports in your recommended decision.",
       "prompt": "How do you write the decision?",
       "choices": [
         {
@@ -240,7 +240,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Your decision describes her testimony about her hands and her bad days in her own terms, as fully as the record holds it. It explains why the bathing hours are restored and why the other reduction stands. It notes the interpretation issue and how her answers on that point were weighed. It explains the further review options as your division’s procedure states them. The appellant will not get everything she asked for. She will be able to read why.",
+          "consequence": "Before completing the recommendation, you address any remaining testimony or communication gaps through the hearing procedure and distinguish them from established evidence. You describe the appellant’s account accurately, explain the proposed findings on each task and identify how the interpretation issue affected your analysis. The recommendation supports restoring bathing hours while retaining the other reduction on the completed fictional record, leaving final action to the authorized decision process. Clear reasons and appropriate language access support the appellant’s review of the result, without guaranteeing that the wording alone makes it understandable to her.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -248,7 +248,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "Think of a reviewing judge, or the county, reading this later. An accurate account of her testimony and a named interpretation issue make the decision easier to understand and to defend."
+              "text": "A reviewer can follow which evidence supports each proposed finding and how the communication issue was addressed. That transparency helps examine the reasoning without guaranteeing a particular outcome on further review."
             },
             {
               "style": "feed-forward",
@@ -265,7 +265,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The decision is legally complete. It describes the appellant’s testimony as “appellant testified to limitations on some days.” Her sister reads it to her. The appellant asks whether you understood what she said about her hands.",
+          "consequence": "The recommendation uses the template phrase “appellant testified to limitations on some days,” without explaining the relevant details of her account. When her sister reads the document to her, the appellant asks whether you understood what she said about her hands. Using the template does not itself establish that the record is complete or that every necessary finding has been explained.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -286,7 +286,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The appellant’s hours are fully restored in the recommendation. The county asks for reconsideration, pointing out that the interpretation issue affected only one term, and that the evidence on the other task was clear. The decision is now harder to defend than it needed to be.",
+          "consequence": "Your recommendation restores all hours without connecting each proposed finding to the evidence and applicable requirements for the task. The county challenges that reasoning, identifying the separate task whose reduction the supplied exhibits supported and questioning the scope of the interpretation issue. The existence of a communication problem does not, by itself, establish the outcome for every disputed service task.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -307,11 +307,11 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The decision is readable and fair on its terms. The problem with how “household tasks” was interpreted is not in it, so no one responsible for the assessment or interpretation ever hears about it. The next appellant meets the same phrase.",
+          "consequence": "The recommendation describes the testimony plainly but does not explain the possible interpretation mismatch or how that issue was addressed. A later reader cannot determine from that document what the mismatch meant for the evidence or whether any further review occurred. The omission does not prove that nobody will notice the concern, but it removes information that could support an authorized follow-up.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "The plain writing is a real strength. The stronger choice also names the issue, because a gap left out of the record cannot inform anything later."
+              "text": "Plain writing supports understanding, but it does not replace an explanation of how a relevant communication problem was addressed. Document the issue and its significance as required, and use an authorized route for any broader process concern."
             },
             {
               "style": "reflective-prompt",
@@ -325,7 +325,7 @@
     {
       "id": "r1-who-are-you",
       "recovery": true,
-      "setup": "Partway in, the appellant says through the interpreter, “I don’t understand who you are. Are you with the county?” It is not clear she knows what role she or her sister has in the hearing.",
+      "setup": "During the hearing, the appellant asks through the interpreter whether you work for the county that reduced her support hours. Her question identifies an unresolved point about your role, while the arrangements for her sister’s participation and the interpreter connection also need checking.",
       "prompt": "What do you do?",
       "choices": [
         {
@@ -336,7 +336,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You explain that you are independent of the county. The interpreter moves to a clearer line. The appellant asks for her sister to testify after her, and you explain how. The rest of the hearing runs with everyone clear on their role.",
+          "consequence": "You explain your impartial role and the recommendation process, then check the clearer connection and invite questions about what happens next. The appellant asks for her sister to testify after her, and you explain how that will occur under the hearing procedure. You then continue with those arrangements documented, while remaining alert to further questions instead of declaring that everyone now understands.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -357,7 +357,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "The appellant says “yes” again. You are not sure the second reading helped more than the first.",
+          "consequence": "The appellant again answers yes after hearing the same role explanation more slowly, but you do not ask which part was unclear. Her response does not establish whether the distinction between the county and the hearing role has become understandable to her.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -378,7 +378,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The appellant goes on testifying, still unsure whether she is talking to the side that cut her hours.",
+          "consequence": "You continue testimony without answering the appellant’s present question about whether you represent the county that reduced her hours. The promised written explanation will arrive after she has already been asked to give evidence in a process she has questioned.",
           "feedback": [
             {
               "style": "another-perspective",
@@ -386,7 +386,7 @@
             },
             {
               "style": "normalize-reframe",
-              "text": "Keeping a hearing moving is part of the job. A one-minute explanation now costs less than a record built on a misunderstanding."
+              "text": "Scheduling pressure does not answer a question about who is hearing the case. Clarifying the role now supports participation before testimony continues, without assuming the explanation will take a fixed amount of time."
             }
           ],
           "next": "d2-testimony"
@@ -396,7 +396,7 @@
     {
       "id": "r2-she-was-answering",
       "recovery": true,
-      "setup": "Her sister speaks up: “She was answering. Let her finish what she was saying.” The appellant is quiet.",
+      "setup": "The appellant’s sister asks you to let her finish, explaining that the account about her morning was addressing the bathing question. The appellant has not added anything further, and the record still needs clarification about how often difficulty occurs and what assistance she describes.",
       "prompt": "How do you respond?",
       "choices": [
         {
@@ -407,7 +407,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The appellant finishes. Bad days come three or four times a week, and she cannot hold the shower handle on those days. The record now has the detail it was missing.",
+          "consequence": "You invite the appellant to finish and ask the factual follow-up, after which she describes difficulty holding the shower handle three or four times weekly. The additional testimony addresses the gap in her earlier account, while its significance still needs examination alongside the other evidence.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -415,7 +415,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "Her sister took a risk speaking up. Your response told both sisters that a correction is welcome here."
+              "text": "The sister’s comment led you back to the unfinished account, and the appellant supplied additional detail. That response demonstrates a specific correction without establishing how either sister will experience the rest of the hearing."
             }
           ],
           "next": "d3-decision"
@@ -428,7 +428,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The hearing moves on. The appellant’s answer about bad days is still unfinished.",
+          "consequence": "You acknowledge the sister’s point and continue to another question, leaving the appellant’s account about difficult days unfinished at that stage. The statement that she may add more later has not yet produced the clarification needed for the findings.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -449,7 +449,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Her sister apologizes. The appellant does not offer more. The record stays as it was.",
+          "consequence": "Her sister apologizes after the procedural reminder, and the appellant does not add further detail before you continue questioning. The frequency of the reported difficulty and the assistance described remain unresolved despite the more orderly sequence of speakers.",
           "feedback": [
             {
               "style": "normalize-reframe",

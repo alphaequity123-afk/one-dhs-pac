@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "307b763cc67002a38a325bb587a68bfcad885d3ebcbe85ac9ed30fe2578af894",
+      "sourceSha256": "75bc3c48d769d05578df098a2a0e11902403da86d43ab0bb186b704cd65d6d8e",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -107,24 +107,19 @@
         {
           "version": "enterprise-services",
           "metrics": {
-            "words": 1165,
-            "sents": 93,
-            "asl": 12.526881720430108,
-            "fk": 6.990419493285341,
-            "fog": 9.783284877013244,
-            "smog": 10.113206634629153,
-            "poly": 11.931330472103005,
-            "long": 22.660944206008583,
-            "short": 35.483870967741936,
-            "ease": 67.256524066639
+            "words": 1484,
+            "sents": 69,
+            "asl": 21.507246376811594,
+            "fk": 14.131653580217979,
+            "fog": 16.90478534317747,
+            "smog": 15.198779798353499,
+            "poly": 20.754716981132077,
+            "long": 38.14016172506739,
+            "short": 0.0,
+            "ease": 32.05244950974648
           },
-          "repeatedSentences": [
-            {
-              "text": "the hearing moves on.",
-              "count": 2
-            }
-          ],
-          "namedWorkReferences": 0
+          "repeatedSentences": [],
+          "namedWorkReferences": 1
         },
         {
           "version": "executive",
@@ -250,7 +245,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "3ae1dadadf28a3df64a3c299df176df6aeb4945a5088ba09d3d8baf70e51608f",
+      "sourceSha256": "0693e1b6942272471335d0a1862e0ff065b8ef656be5f85c83b08007c256c9d4",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -341,19 +336,19 @@
         {
           "version": "enterprise-services",
           "metrics": {
-            "words": 1187,
-            "sents": 91,
-            "asl": 13.043956043956044,
-            "fk": 5.9197207846913,
-            "fog": 8.418930353555458,
-            "smog": 8.966050929538996,
-            "poly": 8.003369839932603,
-            "long": 18.955349620893006,
-            "short": 26.373626373626372,
-            "ease": 75.8538513382153
+            "words": 1484,
+            "sents": 73,
+            "asl": 20.328767123287673,
+            "fk": 11.882963113392165,
+            "fog": 14.573555366835286,
+            "smog": 13.465812952265544,
+            "poly": 16.10512129380054,
+            "long": 31.873315363881403,
+            "short": 0.0,
+            "ease": 46.07542535908135
           },
           "repeatedSentences": [],
-          "namedWorkReferences": 2
+          "namedWorkReferences": 3
         },
         {
           "version": "executive",
