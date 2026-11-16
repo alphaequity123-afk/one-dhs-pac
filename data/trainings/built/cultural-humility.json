@@ -5491,7 +5491,7 @@
   },
   {
    "intro_by": "C7",
-   "intro": "If you supervise a team, what you write and what you notice decides who gets the next chance. In this version you draft mid-year feedback, run a case review, and hear a request in a one-to-one. Each moment asks you to check your own reading before it becomes part of someone’s record.",
+   "intro": "If you supervise a team, your feedback and assignment decisions can affect whose contribution is recognized and who gains experience. I have seen a familiar way of participating become an expectation that no one had actually explained to a new colleague. Here, you review performance evidence, examine a service-plan assumption and respond to a request for accessible updates.",
    "cast": [
     {
      "role": "newer-team-member",
@@ -5540,7 +5540,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "In the one-to-one you say, “Your written comments caught two errors. I want to understand how you like to contribute.” She says that in her county job, raising an unfinished question in a group felt like challenging the lead before understanding the purpose. She would rather think first. No one told her this team expects ideas in the room. You realize the team needs her input before decisions close, and her written comments arrive in time. Your feedback names her catches and adds a clear expectation about timing. She is considered for the stretch assignment on the strength of her work.",
+       "consequence": "You recognize the two errors her written comments caught, then ask how she prepares contributions and what expectations were explained when she joined. She describes preferring time to think and says her previous workplace handled unfinished questions differently, without presenting that preference as a community trait. You confirm that her comments arrive before the team’s decisions close and explain the timing needed for future reviews. The feedback describes her work, and you consider her for the stretch assignment against its requirements rather than treating speaking frequency as evidence of commitment.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -5548,7 +5548,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "To the newer team member, the draft sentence would have said her best work did not count. Being asked how she contributes told her that her way of working is visible to you."
+         "text": "Her written comments provide evidence of contribution, while your conversation clarifies how that input can arrive when the team needs it. Ask how she experiences the revised expectations rather than assuming the conversation has secured her trust."
         },
         {
          "style": "reflective-prompt",
@@ -5565,7 +5565,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "You share the draft with her before Thursday. The longtime team member is named lead on the new plan type. She reads the draft and asks for a few extra minutes in her one-to-one. If the sentence is finalized, the next supervisor will read it first.",
+       "consequence": "You share the draft before Thursday and name the longtime team member to lead the new plan type without examining the newer colleague’s written contributions. She asks for additional time in her one-to-one after reading the draft, which has not yet been finalized. Both the feedback and the basis for the assignment remain available for review; neither becomes defensible simply because it has been written down.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -5590,11 +5590,11 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The feedback is kind and vague. She does not learn that her written catches mattered, or that the team needs her input before decisions close. The longtime team member gets the assignment. She asks for time in Thursday’s one-to-one. Nothing in writing is unfair, yet the visible style still decided who got the chance to grow.",
+       "consequence": "The draft omits participation and gives no specific account of the errors her written comments caught or when the team needs input. You give the assignment to the longtime team member based on his visible role in discussions, without comparing relevant work evidence. The newer colleague asks for time in Thursday’s one-to-one, leaving both the incomplete feedback and the assignment rationale open to examination.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Avoiding the question keeps the feedback safe but leaves the expectation unclear. Unexplained expectations make a newcomer’s contribution harder to see. Naming what you observed would have been fairer than silence."
+         "text": "Leaving participation out avoided an unsupported sentence but also omitted useful performance evidence. Review the assignment rationale as well as the draft, because an unstated assumption can still affect access to experience."
         },
         {
          "style": "reflective-prompt",
@@ -5611,19 +5611,19 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "She reads the draft line and asks to talk on Thursday. She is upset that a guess about her identity could go into her file. The kind intention does not change what the sentence does: it explains her through a label instead of through her work.",
+       "consequence": "She reads the draft and asks to discuss the explanation you have attached to her identity, saying it does not describe her reason for writing afterward. The statement has not entered her final review, so you can still correct it and examine whether the same assumption affected another decision. Your intention to be patient does not supply evidence for the explanation you wrote.",
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Reaching for an explanation that sounds understanding is common. It still assigns a meaning she never gave. Her background does not explain her preference; only she can."
+         "text": "An explanation that sounds sympathetic can still assign a meaning the employee never supplied. Ask about her approach and assess the work requirements without treating identity as an explanation of individual behavior."
         },
         {
          "style": "compare-coach",
-         "text": "A stronger move asks her directly and writes what you observed. That takes one conversation and keeps her file about her work."
+         "text": "Describe the work you observed and clarify the expectations that apply. A conversation may help you understand her approach, but it does not guarantee that every issue can be settled at once."
         },
         {
          "style": "another-perspective",
-         "text": "To the newer team member, a guess about her background in her file would be worse than no comment. It would tell future readers something about her that may not be true."
+         "text": "An unsupported statement about identity could mislead later readers of the review. Correct the statement and check whether the same inference affected another personnel decision."
         }
        ],
        "next": "r1-the-correction"
@@ -5633,7 +5633,7 @@
     {
      "id": "r1-the-correction",
      "recovery": true,
-     "setup": "On Thursday, the newer team member says, “I want to be clear. I write after meetings because I want to give a full answer. That is not what the draft says about me. And no one told me how this team expects input.” The feedback has not yet been finalized.",
+     "setup": "On Thursday, the newer team member explains that she writes after meetings because she wants to give a complete answer. She asks you to review both the draft feedback and the reasoning behind any assignment decision, including how her written contributions were considered. No one had explained when this team needs input, and the feedback has not yet been finalized.",
      "prompt": "The newer team member has corrected your account. How do you respond?",
      "choices": [
       {
@@ -5644,15 +5644,15 @@
         "trust": "high",
         "engagement": "medium"
        },
-       "consequence": "You say, “I put my own reading on your quiet in meetings. That was mine, not what you meant. I will change the feedback.” You do not ask her to tell you it is fine. You agree she will send comments within a day of a meeting, and you will say in meetings when written input is welcome. The revised feedback names her catches, and you tell her what you changed. You also think about the longtime team member’s comment, and decide to tell the whole team how and when input is needed.",
+       "consequence": "You identify the inference you made or the contribution you omitted, then revise the draft to describe her work and the timing the team needs. You explain the revision without asking her to reassure you, and agree how written input will reach reviewers before decisions close. You also review whether an unsupported assumption affected the stretch assignment, using the appropriate supervisory process for any resulting correction. That review does not automatically remove the other employee from the assignment, but it prevents a revised sentence from standing in for examination of the decision.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You named the specific inference and fixed the record where it would travel. That matters more than a private change of mind. Build on it by explaining the team’s expectations to everyone, so the next new person does not face the same gap."
+         "text": "You corrected the written account and examined its possible effect on an assignment. Explain shared expectations to the team, while handling any individual personnel correction through the appropriate process."
         },
         {
          "style": "another-perspective",
-         "text": "For the newer team member, correcting her supervisor was a risk. A plain acknowledgment, without asking her to reassure you, makes it easier to raise the next thing."
+         "text": "Acknowledging the correction without requesting reassurance leaves room for the employee’s account. Continued follow-through, rather than a single conversation, provides evidence of how you respond when feedback challenges your judgment."
         }
        ],
        "next": "d2-the-case-review"
@@ -5665,11 +5665,11 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "She listens. She says she understands you meant well. The draft stays as written. The conversation was about your intention, not her correction. She leaves knowing that what the draft says about her has not changed.",
+       "consequence": "She acknowledges your explanation, but you leave the draft and any assignment rationale unchanged rather than examining the correction she offered. The conversation has therefore added an account of your intention without addressing the evidence behind your earlier description or omission. Her acknowledgment does not establish that she agrees with the draft or considers the matter resolved.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Your intention was probably good. Defending it asks her to manage your feelings instead of letting her correction change your account. Naming the specific inference does more."
+         "text": "Explaining your intention has not answered the employee’s correction. Revisit the evidence, the draft and any affected decision rather than asking her acknowledgment to stand in for that work."
         },
         {
          "style": "feed-forward",
@@ -5686,11 +5686,11 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "She thanks you. But the draft still reads as it did, and no one has said how the team wants input. A sincere apology happened. Its effect on her file, once the feedback is final, and on the next meeting, is still unknown.",
+       "consequence": "She thanks you for apologizing, while the draft remains unchanged and the team’s expectations for timely input are still unexplained. You have not reviewed whether the earlier assumption affected an assignment, so that question remains open alongside the written feedback. Declaring the matter resolved goes beyond the changes you have actually made.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "The apology was sincere, and that counts. Declaring it resolved claims more than you know. The draft still carries the old reading."
+         "text": "The apology acknowledges a concern, but the draft and any affected decision still need examination. Describe what you have actually corrected and what remains to be reviewed."
         },
         {
          "style": "reflective-prompt",
@@ -5704,7 +5704,7 @@
     {
      "id": "d2-the-case-review",
      "recovery": false,
-     "setup": "At the weekly case review, one reviewer presents a plan from a county case manager. The person receiving services declined an in-home support worker. The case manager’s note says, “Family from this community prefers to handle care themselves; declined services.” The presenting reviewer says, “That makes sense. I read that families from that community keep things in the family.” Two others nod. Identity has just come into the work.",
+     "setup": "At the weekly review, a county case manager’s plan states that the person receiving services declined an in-home support worker. Its note attributes that decision to a preference among families from the person’s community, without recording an explanation from the person. The presenting reviewer supports that account by referring to something he read about the community, and two colleagues nod. You need to decide how the review will handle an explanation that the available record has not established.",
      "prompt": "The presenting reviewer has used a general statement about a community to explain one person’s choice. How do you respond in the case review?",
      "choices": [
       {
@@ -5715,7 +5715,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "You say, “Thanks for raising it. Let me separate two things. What did the person say? What did the note add?” The team looks again. The person declined in-home help. The note added the reason. The presenting reviewer says, “I guess we don’t know why.” The second reviewer points out that declining could mean many things: privacy, timing, who the worker would be, or something else. The review sends one question back to the case manager: what did the person say they want, and whom do they want involved? Afterward, the presenting reviewer says he will use that question in his own reviews.",
+       "consequence": "You ask the reviewers to distinguish the recorded decision from the reason attributed to it, and the presenting reviewer acknowledges that the reason is unknown. The second reviewer offers several possible explanations, which the team treats as questions rather than substitute conclusions about this person. The review asks the case manager to clarify the person’s own preferences and whom they want involved, using the applicable planning process. The presenting reviewer says he intends to use that distinction in future reviews, although the requested clarification is still needed in this case.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -5723,7 +5723,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the presenting reviewer, being corrected in front of peers could have felt like being called biased. Thanking him for raising it let him look again without defending himself."
+         "text": "The reviewer acknowledged the gap after you asked about the evidence. A question can make that distinction clear, but it does not guarantee comfort or remove the need to correct an unsupported record."
         },
         {
          "style": "reflective-prompt",
@@ -5740,15 +5740,15 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The review approves the plan. The note stays in the record and becomes the explanation later readers see. Next year, another case manager offers fewer services because the record says the family prefers to handle care. No one asked the person what they wanted. The team has learned that a general statement settles an individual case.",
+       "consequence": "The review approves the plan without asking the case manager to clarify the person’s explanation or preferences through the applicable planning process. The community-based claim remains in the record, where a later reader could mistake it for information supplied by the person. No future service decision is established here; the current problem is that an unsupported explanation has been allowed to travel with the plan.",
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Community knowledge can be useful, and the presenting reviewer meant it that way. But a general statement can prepare a question. It cannot answer for one person."
+         "text": "Knowledge about a community can suggest useful questions, but it does not establish why an individual declined a particular service. The review needs information from the person through the appropriate planning process."
         },
         {
          "style": "compare-coach",
-         "text": "Compare this with asking what the person said and what the note added. That question takes a minute and keeps the record from carrying a guess forward."
+         "text": "Ask what the person said and what the note added, then follow through on the clarification. The time required will vary; a brief question alone does not correct a record or establish the person’s wishes."
         }
        ],
        "next": "d3-the-one-to-one-request"
@@ -5761,19 +5761,19 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The presenting reviewer goes red and stops talking. So does everyone else. The plan goes back to the case manager with a note to remove the cultural comment, but no question about what the person wants. The next time identity comes up in a review, nobody mentions it.",
+       "consequence": "You identify the stereotype and move to the next case, sending the plan back with instructions to remove the unsupported community claim. The review does not ask what the person wanted or why the particular support was declined, so the relevant planning question remains unanswered. Removing the claim addresses part of the record, but does not supply the information needed to understand this person’s decision.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "You saw the problem quickly. Naming it as a label shut the conversation down. Asking what the person said and what the note added would have taught the same thing and kept people talking."
+         "text": "Naming a stereotype can be appropriate. The missing step is examining the evidence and obtaining the person’s preferences before treating the planning question as settled."
         },
         {
          "style": "normalize-reframe",
-         "text": "Wanting to stop a stereotype on the spot is a good instinct. Anxiety in a room lowers curiosity, though. People learn more when it feels safe enough to look again."
+         "text": "A supervisor can address an unsupported generalization clearly while keeping attention on the person and the record. Neither a firm correction nor a gentle question guarantees how colleagues will respond."
         },
         {
          "style": "another-perspective",
-         "text": "To the team, this said that raising culture in a review is risky. The next moment like this may go unspoken."
+         "text": "The team has heard that the generalization is unacceptable, but has not practiced how to replace it with relevant evidence. Continue the review rather than leaving the lesson at removal of a phrase."
         }
        ],
        "next": "d3-the-one-to-one-request"
@@ -5786,7 +5786,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The second reviewer pauses. She says she can speak for herself, not for a community, and families she knows make all kinds of choices. The room is uncomfortable. She was put on the spot because of who she is, and the person in the plan is still unasked.",
+       "consequence": "The second reviewer says she can describe her own experience but cannot explain this person’s decision or represent an entire community. Her response does not confirm the note, and the team still lacks an account of the person’s preferences. Asking her because of a shared background has added a burden without resolving the question the case manager needs to clarify.",
        "feedback": [
         {
          "style": "another-perspective",
@@ -5794,7 +5794,7 @@
         },
         {
          "style": "compare-coach",
-         "text": "The person who can answer is the one receiving services. Sending the question back to the case manager gets their answer."
+         "text": "Use the case manager’s planning process to ask what the person wants and whom they want involved. A shared background does not authorize a colleague to answer for them."
         },
         {
          "style": "reflective-prompt",
@@ -5819,15 +5819,15 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "You say, “Thank you for telling me. I need to send this to the person who decides these requests. I will do it today, and here is who that is.” You do not ask about her hearing. That afternoon you forward the request and tell her who will follow up. You also ask the longtime team member to post huddle notes in the team channel each morning, a team routine you can change now. Two other staff say the notes help them too. The formal request moves on through its own process.",
+       "consequence": "You forward the request that afternoon and identify the decision maker, while leaving medical-documentation questions to the ADA Coordinator. In a private conversation, you ask which updates she misses and whether written notes would address that practical barrier. You begin notes as a routine within your authority without sharing the reason for her request with colleagues. You check whether they help her participate, while the formal process continues; notes helping other staff does not establish that her access need has been met.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You recognized the request without needing special words, and you kept the formal process apart from what you could change today. Not asking about her diagnosis kept help from depending on disclosure. Build on it by checking with her whether the notes work."
+         "text": "You recognized the request, protected its privacy and forwarded it promptly. A practical adjustment can proceed within your authority while the accommodation process determines what is effective."
         },
         {
          "style": "another-perspective",
-         "text": "For the team member who asked for written updates, medical questions from her supervisor would have made help depend on sharing something private. Being told right away who decides gives her control of what happens next."
+         "text": "Identifying the decision maker explains the next step; it does not give the employee sole control over the outcome. Ask about the work barrier without seeking medical details, and keep her informed as the process continues."
         },
         {
          "style": "reflective-prompt",
@@ -5844,7 +5844,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "She goes quiet and says she will think about it. She does not bring the request back. She keeps missing parts of the huddle, and she is now less sure she can raise things with you.",
+       "consequence": "She pauses and says she will think about your question, while you have not yet forwarded the request or arranged written updates. Her response does not withdraw the request or show that the barrier has disappeared, so the obligation to process it remains. You need to correct your handling rather than wait for her to repeat the request or bring medical material to you.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5852,7 +5852,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "To the team member who asked for written updates, a question about her diagnosis made help feel conditional on disclosure. Practical help should not depend on sharing a personal history."
+         "text": "Your medical question introduced a demand outside your supervisory role in this process. Correct it and forward the request; do not treat her hesitation as a withdrawal."
         }
        ],
        "next": "end"
@@ -5865,7 +5865,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "She did not ask you to share her request. When you mention trouble hearing, people glance at her. The longtime team member argues for keeping it spoken. The team votes to keep the current format. Her request has become a group decision about her, and the formal process has not started.",
+       "consequence": "You describe a hearing-related request to colleagues who do not need that information, then invite a vote on the huddle format. The team chooses to keep spoken updates, but that preference does not decide the accommodation request or remove the need to forward it. You must address the disclosure through the appropriate agency process while promptly routing the still-unresolved request.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5873,7 +5873,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "To the team member who asked for written updates, this turned something private into a public debate about her needs."
+         "text": "The request should be handled with people who need the information to process or implement it. Omitting a name does not necessarily protect privacy when colleagues can infer whose situation is being discussed."
         },
         {
          "style": "feed-forward",
@@ -5890,7 +5890,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "You mean well, and the huddle is louder for a week. Then it drifts back. The request was never forwarded, so no one who can decide on it knows it exists. She asked once. She is unlikely to ask again.",
+       "consequence": "The huddle leader speaks louder for several days, but you have not checked whether that change addresses the employee’s access barrier. You also have not forwarded her request, leaving the decision maker unable to act on the information she supplied to you. The request still needs prompt processing rather than waiting several weeks to see whether your proposed adjustment is sufficient.",
        "feedback": [
         {
          "style": "normalize-reframe",
