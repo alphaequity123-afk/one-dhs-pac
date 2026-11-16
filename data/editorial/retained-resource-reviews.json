@@ -1818,6 +1818,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-795474f585c2b14d0a4b5c8e",
+      "slug": "gc-employee-resource-groups",
+      "legacyHref": "/courses/gc-employee-resource-groups",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-employee-resource-groups.json",
+      "sourceRecordId": "gc-employee-resource-groups",
+      "sourcePath": [],
+      "sourceSha256": "877b1d466b15b977efe8aa1ae0264406eafcf933ed4e8d415f8915aad9414da5",
+      "readingSha256": "218f7d70fd546ee49e8ac44297ef3bfafb10a5d1af6dc4a3434670371dd20a22",
+      "bodySha256": "436feb443295817a60725753082ae68dd7998a87e584e003f7b080ebfe0435f8",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-erg-complete-review.json",
+        "receiptSha256": "ca6e8d56443672ca43488dddd4785ea1c32425afe85226420e78be896907df55",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f6e6ef6d02e759d01359fb3e",
+      "slug": "gc-employee-resource-groups--what-ergs-and-affinity-spaces-are-in-state-service",
+      "legacyHref": "/courses/gc-employee-resource-groups/gc-employee-resource-groups-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-employee-resource-groups.json",
+      "sourceRecordId": "gc-employee-resource-groups",
+      "sourcePath": [],
+      "sourceSha256": "877b1d466b15b977efe8aa1ae0264406eafcf933ed4e8d415f8915aad9414da5",
+      "readingSha256": "a8d19eb010255512eff40b6894d8a15f4f824ea5fdff1294874c4ab54ff72d79",
+      "bodySha256": "dba3ab6c8682c0fdaa148df8cc7d60f455fce3f927a27532cfad2c854a1049e4",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-erg-complete-review.json",
+        "receiptSha256": "ca6e8d56443672ca43488dddd4785ea1c32425afe85226420e78be896907df55",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-c2ff41338a3863dc2c320477",
+      "slug": "gc-employee-resource-groups--sponsorship-without-extracting-unpaid-labor",
+      "legacyHref": "/courses/gc-employee-resource-groups/gc-employee-resource-groups-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-employee-resource-groups.json",
+      "sourceRecordId": "gc-employee-resource-groups",
+      "sourcePath": [],
+      "sourceSha256": "877b1d466b15b977efe8aa1ae0264406eafcf933ed4e8d415f8915aad9414da5",
+      "readingSha256": "bb1a2c00e60d7236e7506ba5b281cbab4c7b25f92146f727cdeaeb3ed1298fda",
+      "bodySha256": "dbf47936e1dcae293e781f9a932378fe6dbd8246484e25d93caba195cfbb5a3f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-erg-complete-review.json",
+        "receiptSha256": "ca6e8d56443672ca43488dddd4785ea1c32425afe85226420e78be896907df55",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-98304af7b173ecc856876604",
+      "slug": "gc-employee-resource-groups--how-supervisors-support-time-and-recognition",
+      "legacyHref": "/courses/gc-employee-resource-groups/gc-employee-resource-groups-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-employee-resource-groups.json",
+      "sourceRecordId": "gc-employee-resource-groups",
+      "sourcePath": [],
+      "sourceSha256": "877b1d466b15b977efe8aa1ae0264406eafcf933ed4e8d415f8915aad9414da5",
+      "readingSha256": "132a9e829c8e693b3423f266a6f01fb082f07727a2b04e1d54e324cfb262fef7",
+      "bodySha256": "860be4b419969f4a7dfef811958ae99fed0444f7b57837b0565c27e06c1ed2ee",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-erg-complete-review.json",
+        "receiptSha256": "ca6e8d56443672ca43488dddd4785ea1c32425afe85226420e78be896907df55",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f385de443bffd558fa794bfa",
+      "slug": "gc-employee-resource-groups--confidentiality-data-and-boundaries",
+      "legacyHref": "/courses/gc-employee-resource-groups/gc-employee-resource-groups-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-employee-resource-groups.json",
+      "sourceRecordId": "gc-employee-resource-groups",
+      "sourcePath": [],
+      "sourceSha256": "877b1d466b15b977efe8aa1ae0264406eafcf933ed4e8d415f8915aad9414da5",
+      "readingSha256": "eb49abc3aecb3b8fb4410a32fe6430d9c084c1347f4698258e9efe2be1d382bf",
+      "bodySha256": "6185e079207bf564c29ba4db016de83cd98d916ab4c6436454fd69b71adb803d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-erg-complete-review.json",
+        "receiptSha256": "ca6e8d56443672ca43488dddd4785ea1c32425afe85226420e78be896907df55",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
