@@ -63,3 +63,21 @@ export async function areaCounts(): Promise<Map<string, number>> {
   const rows = await sql()<Array<{ area_id: string; n: number }>>`select area_id, count(*)::int as n from resource_areas group by area_id`;
   return new Map(rows.map(r => [r.area_id, r.n]));
 }
+
+export type AreaCollection = { id: string; title: string; count: number };
+
+/** Collections for an area's door: the listed ones, or those most of whose resources belong to the area. */
+export async function areaCollections(area: string, listed: string[]): Promise<AreaCollection[]> {
+  if (listed.length) return sql()<AreaCollection[]>`
+    select c.id, c.title, count(r.id)::int as count from collections c
+    join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null
+    where c.id = any(${listed}) group by c.id, c.title`;
+  return sql()<AreaCollection[]>`
+    with mine as (select distinct ra.resource_id from resource_areas ra
+      where ra.area_id = ${area} or ra.area_id in (select o.id from org_areas o where o.parent_id = ${area}))
+    select c.id, c.title, count(m.resource_id)::int as count from collections c
+    join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null
+    left join mine m on m.resource_id = r.id
+    group by c.id, c.title having count(m.resource_id) >= 3 and count(m.resource_id) * 2 >= count(r.id)
+    order by count(m.resource_id) desc limit 8`;
+}

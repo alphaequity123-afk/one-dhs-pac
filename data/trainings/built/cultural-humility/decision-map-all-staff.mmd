@@ -1,0 +1,26 @@
+flowchart TD
+  d1-email["What do you say about Teresa's email?"]
+  d1-email -->|"“Dale checked the address, so the letter is accurate. Let's send Teres"| r1-reply
+  d1-email -->|"“The address is right, but her point is which door is the public one. "| d2-comments
+  d1-email -->|"“If Teresa got lost, others probably did too. Let's rewrite the letter"| d2-comments
+  d1-email -->|"“Before we change anything, do we know anything about her? Maybe she's"| r1-reply
+  d2-comments["How do you respond to the thread?"]
+  d2-comments -->|"Stay out of the thread so it does not turn into an argument, and messa"| d3-follow-through
+  d2-comments -->|"Reply in the thread: Kim's north-sign and bus-side points are useful, "| d3-follow-through
+  d2-comments -->|"Reply to keep things moving: “Good points from Kim, and Dale's right t"| r2-correction
+  d2-comments -->|"Message Dale privately to calm things down: “Go easy on Kim. Kim proba"| r2-label
+  r1-reply["Second chance: Do you say anything about the draft reply?"]
+  r1-reply -->|"Post in the chat: “I reread her email. She found the building; it was "| d2-comments
+  r1-reply -->|"Let it go. Dale has handled this letter for years, the meeting already"| d2-comments
+  r2-correction["Second chance: What do you say to Kim?"]
+  r2-correction -->|"“I am so sorry, Kim. I really was just trying to help the thread move "| d3-follow-through
+  r2-correction -->|"“Thank you for telling me. I got that wrong: it was about checking you"| d3-follow-through
+  r2-label["Second chance: What do you say to Kim?"]
+  r2-label -->|"“I am so sorry, Kim. I was only trying to get Dale to ease up on you. "| d3-follow-through
+  r2-label -->|"“Thank you for telling me. I got it wrong: I guessed a reason and told"| d3-follow-through
+  d3-follow-through["What do you suggest for closing the loop?"]
+  d3-follow-through -->|"“The letter is fixed, so mark it closed, and send Teresa a thank-you t"| end_node
+  d3-follow-through -->|"“Tell Teresa what changed and what went to facilities, ask if the new "| end_node
+  d3-follow-through -->|"“Let's tell Teresa a new Visitors sign is going up. She circled the bu"| end_node
+  d3-follow-through -->|"“Teresa clearly knows what visitors need. Let's thank her and ask her "| end_node
+  end_node(["Reflection and action plan"])
