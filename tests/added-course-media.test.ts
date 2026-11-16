@@ -105,7 +105,7 @@ describe("course player and page", () => {
     expect(markup).toMatch(/<video[^>]*poster="\/media\/assertive-communication\/v1\/poster.png"/);
     expect(markup).toMatch(/<track kind="captions"/);
     expect(markup).not.toMatch(/<track[^>]*default/);
-    expect(markup).toContain("Listen only");
+    expect(markup).toContain(">Listen</button>");
   });
   it("gives each chapter a real button and marks the current one", () => {
     const markup = html(createElement(CoursePlayer, { parts }));
