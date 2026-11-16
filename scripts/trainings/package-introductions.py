@@ -5,7 +5,7 @@ import shutil
 import subprocess
 from pathlib import Path
 from recording_captions import align_words, caption_cues, vtt
-from recording_sources import read, sha, validate_source
+from recording_sources import read, sha, validate_master
 
 
 def write(path, data):
@@ -29,7 +29,7 @@ def main():
     root = Path('output/training-production/role-introductions')
     plan_path = root / 'reviewed-dialogue.json'
     profile = read(args.profile)
-    source = validate_source({'dialogue': plan_path, 'manifest': args.manifest, 'verification': args.verification}, profile)
+    source = validate_master({'dialogue': plan_path, 'manifest': args.manifest, 'verification': args.verification}, profile)
     plan, master = source['plan'], source['master']
     turns = {row['index']: row for row in source['checkpoint']['turns']}
     times = {row['index']: row for row in master['turnTimings']}
@@ -51,10 +51,13 @@ def main():
         frame = root / 'slides' / f'{index}.png'
         assert sha(frame) == layout[index]['frameSha256']
         assert layout[index]['textSha256'] == intro['textSha256'] and layout[index]['figure'] == intro['figure']
-        audit_path = args.audit / f'{index:04d}.json'; audit = read(audit_path)
+        audit_path = Path(row['auditPath']) if 'auditPath' in row else args.audit / f'{index:04d}.json'
+        if 'auditSha256' in row:
+            assert sha(audit_path) == row['auditSha256']
+        audit = read(audit_path)
         assert audit['expected'] == sim['intro'] and audit['binding']['textSha256'] == intro['textSha256']
         assert audit['binding']['audioSha256'] == sha(row['raw'])
-        assert audit['binding']['voiceFingerprint'] == source['fingerprint']
+        assert audit['binding']['voiceFingerprint'] == row.get('sourceFingerprint', source['fingerprint'])
         t0 = times[index]['dialogueStartSeconds'] + offset
         t1 = times[index]['dialogueEndSeconds'] + offset
         # The selected profile has a 280 ms handoff: 120 ms per side cannot include the adjacent voice.
