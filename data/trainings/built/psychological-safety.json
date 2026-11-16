@@ -18,7 +18,7 @@
  ],
  "narrator": {
   "role": "Course facilitator",
-  "voice_notes": "Warm, direct colleague who has held back questions and brushed off a few, and learned from both. Steady pace, short sentences, plain words. Curious, never lecturing or grading. Quoted dialogue in a slightly more conversational tone. Confirm the pronunciation of Edmondson before recording."
+  "voice_notes": "Warm, measured professional delivery. Read the connected explanations naturally, leaving room around questions and examples. Preserve the selected voice identities and the exact meaning of policy boundaries."
  },
  "hero": {
   "src": "/images/trainings/psychological-safety.png",
@@ -44,7 +44,7 @@
       "Psychological Safety",
       "What happens after someone asks, admits a mistake or disagrees"
      ],
-     "narration": "Welcome. Think about the last time you had a question at work and held it back. Maybe you worried you would look unprepared. Maybe the person you would be questioning had more experience, or more say over your next assignment. Maybe the meeting was moving fast, and nobody else seemed confused. Holding back felt reasonable. Most people have done it. This course is about that moment, and about the moment right after someone does speak up. Psychological safety is about what people expect will happen when they ask a question, admit a mistake, raise a concern or disagree. It is not about being nice or comfortable. It is about whether useful information can reach the work. You will look at what the idea means, why the risk is not the same for everyone, and how to raise and receive a question. Then you will step into a workplace simulation where your choices shape what happens next."
+     "narration": "Welcome to Psychological Safety. Consider a recent moment when you had a question at work but decided to keep it to yourself. Perhaps the meeting was moving quickly, or the person you needed to question had considerable influence over your next assignment. Holding back may have seemed reasonable, especially if you expected your question to be taken as evidence that you were unprepared. This course examines those expectations and the responses that strengthen or change them when someone does decide to speak. Psychological safety concerns what people expect will happen when they ask questions, acknowledge mistakes, raise concerns or disagree with colleagues. In DHS work, those expectations can affect whether important information reaches a service decision, a policy review or an incident debrief. You will examine why the risk differs across working relationships, practice raising and receiving questions, and explore the consequences through a workplace simulation."
     },
     {
      "id": "welcome-first-response",
@@ -55,7 +55,7 @@
       "“Could this instruction leave someone without a usable route?”",
       "“We have already discussed that.”"
      ],
-     "narration": "Here is a small exchange from one of the readings behind this course. A colleague asks, “Could this instruction leave someone without a usable route?” The reply is, “We have already discussed that.” Nothing dramatic happened. Yet look at what the reply does. It says a discussion took place. It does not say what that discussion settled. The colleague may need a reference, a correction or a clearer answer. Instead, the reply mostly discourages asking again. If questions keep getting replies like that, people may stop offering the uncertainty the work needs. The reading is careful here. That is a possible pattern, not proof of how everyone feels. So start with the specific response, and the work question it leaves open."
+     "narration": "One reading begins with a colleague asking, “Could this instruction leave someone without a usable route?” The response is, “We have already discussed that.” The reply establishes that a discussion occurred, but it provides no explanation of what was considered or how the concern was resolved. The colleague may need a reference, a correction or a clearer account of which conditions the instruction is intended to cover. Without that information, the exchange can discourage another question while leaving the practical uncertainty exactly where it began. Repeated responses of this kind may teach people to withhold information that would help the team examine its work. That possibility is worth investigating, although one exchange cannot establish how every person experiences the team. Begin with the observable response and the unanswered work question, rather than assigning a motive or diagnosing the whole workplace."
     },
     {
      "id": "welcome-silence-cost",
@@ -63,10 +63,10 @@
      "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Silence has a cost. The points appear on the left, one at a time. On the right, the woman in the coral blouse with locs (C2) stands full length, facing the viewer, one hand open at her side.",
      "on_screen": [
       "Silence has a cost",
-      "Better teams reported more errors",
+      "Reported errors need context",
       "Fear narrows thinking"
      ],
-     "narration": "Why does this matter in public service? Amy Edmondson, a professor at Harvard Business School, is the researcher most associated with the term psychological safety. In her hospital research, the better teams reported more errors, not fewer. They felt able to talk about them. Her work also argues that fear is a poor motivator. It narrows thinking, and it leads people to hold back information that leaders need. Many major failures, in companies and in public organizations, trace back to people who saw a problem and stayed silent. The reading points to human services directly. A case review or an incident debrief that brings problems to the surface, rather than hiding them, matters directly for the safety of the people served. A reflection question from that reading is worth keeping: where would someone hesitate before reporting an error, and what would it cost the person served if they stayed silent?"
+     "narration": "Amy Edmondson's research helps explain why the number of reported problems can be difficult to interpret without understanding the team. In her hospital research, teams that appeared to work better together sometimes reported more errors, prompting closer examination of reporting behavior. A higher count could reflect greater willingness to discuss errors rather than a higher underlying rate of mistakes. The practical implication is that silence can conceal information leaders need, while candid discussion can make problems available for examination. In DHS service reviews and incident debriefs, that distinction matters because unresolved problems may affect people who rely on the service. A team needs to understand both what happened and whether its usual responses encourage staff to report what they notice. Consider where someone might hesitate before reporting an error, and what information the person responsible would lose if that concern remained unspoken."
     },
     {
      "id": "welcome-close-to-home",
@@ -77,7 +77,7 @@
       "How disagreement and mistakes are handled",
       "Who carries repair, and whether input changes anything"
      ],
-     "narration": "This is not only a research topic. One reading reports that staff in the Disability Services Division described limited psychological safety, performance pressure, and doubt that their input changes decisions. The reading calls those practice problems with practice answers. That framing matters. It means the answer is not to find braver employees. It is to change what happens when people speak. How is disagreement handled? How are mistakes treated? Who carries the repair when something lands badly? And does anyone's input actually change anything? Those are things other people can see. They are also things you can practice, whatever your role."
+     "narration": "The program reading on psychological safety and repair describes concerns within the Disability Services Division about pressure and whether staff input changes decisions. That account provides context for the reading; it does not describe every current DSD team or establish conditions across the agency. Its central point is that these concerns call for changes in how people respond at work, rather than asking staff to become braver. A team can look at how it handles disagreement, what happens after a mistake and who takes the lead when a response causes harm. It can also check whether staff input reaches the people making decisions and whether those contributions receive an answer that addresses the question. These practices give colleagues something specific to discuss and improve within their roles, even when their views of the team's overall climate differ."
     },
     {
      "id": "welcome-path",
@@ -88,7 +88,7 @@
       "What it is, and why the risk differs",
       "Asking, receiving, mistakes and formal routes"
      ],
-     "narration": "Here is the path ahead. First, what psychological safety is and is not. Then why speaking up costs some people more than others. Next, how to raise a precise question, and how to receive one about your own work. After that, mistakes and repair. Finally, where team habits end and formal routes begin. Each part closes with a few questions to think over, alone or with a colleague you trust. Before you go on, bring one real moment to mind. A time you held a question back, or a time someone questioned you. Keep it with you as you go."
+     "narration": "The course begins by distinguishing psychological safety from comfort, agreement and an absence of professional accountability. It then examines how position, prior experience and the available ways to contribute can change the risk of speaking up. You will practice raising a precise work question and receiving a question about something you have prepared or decided. The following sections address mistakes, repair and the boundary between everyday team habits and required formal reporting procedures. Reflection questions provide opportunities to connect those ideas with your own work or discuss an example with a trusted colleague. As you begin, bring to mind a time when you held back a question or received one that felt difficult to hear. Returning to that moment throughout the course can help you identify a response you would approach differently and explain why."
     }
    ],
    "check": {
@@ -167,7 +167,7 @@
       "Asking, admitting a mistake, disagreeing",
       "A team condition, not a personality trait"
      ],
-     "narration": "Edmondson defined team psychological safety as a shared belief held by members of a team that the team is safe for interpersonal risk taking. Interpersonal risks are ordinary work acts that could make someone look ignorant, incompetent or disruptive. Asking a question. Admitting a mistake. Raising a concern. Disagreeing with someone more senior. Notice two things about that definition. First, it is shared. It describes how a group works, not how confident one person is. Second, it is about expectations: what people believe will happen if they take that small risk. So the question is not whether someone is naturally bold. The question is how the team responds when someone takes an ordinary work risk."
+     "narration": "Edmondson describes team psychological safety as a shared expectation that members can take interpersonal risks within their working group. Those risks include asking for help, acknowledging an error or questioning a proposal when doing so might affect how colleagues judge you. The concept concerns the team's response to these ordinary work acts, rather than an individual's confidence or willingness to challenge authority. A knowledgeable employee may still withhold a question if earlier questions have been met with ridicule or dismissal. Someone who speaks readily may also encounter different consequences from a colleague with less influence over the same decision. To examine psychological safety, consider what people expect from the group and what actually happens when a question is raised. That focus directs attention toward working conditions the team can change, rather than treating courage as a personal requirement for participation."
     },
     {
      "id": "is-research",
@@ -178,7 +178,7 @@
       "Linked with learning behavior",
       "Association, not proof"
      ],
-     "narration": "Her 1999 study looked at fifty-one work teams in a manufacturing company. Psychological safety was associated with more learning behavior, such as asking for help, discussing errors and raising uncertainty. Learning behavior, in turn, was associated with better team performance. The readings are careful about what that means. The study shows association, not proof that one causes the other. The pattern has appeared in many settings since. Still, it does not certify any team at DHS, and it is not a way to diagnose an employee. Think of it as a useful lens for looking at how your team handles uncertainty."
+     "narration": "Edmondson's 1999 study examined fifty-one work teams in a manufacturing company and compared psychological safety with the ways those teams learned. Teams reporting greater safety also described more learning behavior, such as asking for help, discussing errors and raising questions about uncertain work. Learning behavior was also linked with team performance, giving researchers a reason to examine how working relationships can support better results. These findings show links in the study; they do not prove that one response will cause a certain outcome in another workplace. Applying the ideas at DHS requires a close look at the team's actual tasks, roles and conditions before drawing conclusions about its work. The study cannot certify that a DHS team is safe, and it offers no basis for judging an individual employee. Use it to ask careful questions about how colleagues share information and respond when something needs a closer look."
     },
     {
      "id": "is-not-niceness",
@@ -189,7 +189,7 @@
       "High safety with high expectations",
       "Candor is how standards get met"
      ],
-     "narration": "Here is the most common misunderstanding. Psychological safety is not being nice, avoiding conflict or lowering expectations. Edmondson's goal is high safety combined with high expectations. A team can hold a demanding standard and still make it safe to say that something is not working. In fact, candor is what lets high standards be met. Her book describes candid organizations, such as the film studio Pixar, as demanding rather than comfortable. In her account, candor is how quality gets made. Discomfort is normal when people learn. The real question is whether speaking up gets punished or humiliated. Leaders, in her account, still sanction clear violations. Safety and accountability sit together."
+     "narration": "Psychological safety makes room for candid discussion of demanding work, including conversations that may feel uncomfortable to the people taking part. In The Fearless Organization, Edmondson brings the ability to speak openly together with high expectations for the work and for people's conduct. A team can require sound decisions and careful preparation while still welcoming someone who says that a detail is unclear or wrong. Her account of organizations such as Pixar presents candid review as part of producing quality, rather than a reason to lower standards. The question is whether people can raise a real concern without being shamed or punished simply for drawing attention to it. That expectation does not excuse misconduct or mean that every claim should be accepted without checking the evidence behind it. Clear standards and a useful response to questions help colleagues address problems together instead of hiding them to protect appearances."
     },
     {
      "id": "is-calm-meeting",
@@ -200,7 +200,7 @@
       "Silence can mean many things",
       "Agreement is not evidence of safety"
      ],
-     "narration": "A smooth meeting can feel like a good sign. Nobody objects. Everyone nods. But the readings warn that a meeting with no questions may reflect clarity, a missed opportunity, or worry about the response. The record alone cannot tell you which. Agreement is useful when it is supported. It does not show how the team would handle a challenge. The opposite is also true. A hard conversation does not mean learning is impossible. So do not use calm as proof, and do not use conflict as proof either. Look at what actually happens to a question when someone asks it."
+     "narration": "A meeting with no objections can appear successful, particularly when a team is working under pressure to reach a decision. Yet silence could reflect shared understanding, limited opportunity to contribute or uncertainty about how a question would be received. The meeting record alone does not establish which explanation applies, even when everyone appeared to agree at the time. Supported agreement can help the work progress, but it does not show how the team would respond to a substantive challenge. Similarly, a difficult discussion may involve productive examination of a problem rather than evidence that learning has become impossible. Look beyond the atmosphere to the way a specific question is handled and the information available to resolve it. This gives the team something concrete to examine without treating either calm or conflict as a reliable measure on its own."
     },
     {
      "id": "is-disagreement",
@@ -211,7 +211,7 @@
       "Is the claim supported?",
       "Was the exchange respectful?"
      ],
-     "narration": "A team needs room to challenge a conclusion without the challenge being treated as misconduct. Minnesota Management and Budget's Respectful Workplace policy, Policy 1432, draws the same line. It separates respectful disagreement and normal professional supervision from disrespectful conduct, such as shouting, threats, bullying or demeaning treatment. That gives you two questions to keep apart. Is the claim supported by evidence? And was the exchange respectful? A colleague can be wrong and respectful. A colleague can be right and still speak to someone in a demeaning way. Each question gets its own answer, and neither one cancels the other."
+     "narration": "A useful review allows colleagues to challenge a conclusion while treating each other with respect throughout the discussion and its follow-up. Minnesota Management and Budget's Respectful Workplace policy, Policy 1432, distinguishes normal work activities from conduct that fails to meet that expectation. A difference of opinion or routine direction from a supervisor is not, by itself, evidence that someone has broken the policy. At the same time, raising an important work concern does not excuse threats, bullying or demeaning treatment of another person. Keep the two questions distinct: is the claim supported by evidence, and did the way people spoke to each other meet workplace expectations? A respectful colleague can be wrong, while someone who has found a real problem can still respond in a harmful way. Addressing one issue does not settle the other; use the agency's process when you need help deciding how the policy applies."
     },
     {
      "id": "is-not-a-promise",
@@ -222,7 +222,7 @@
       "Not every idea adopted",
       "Not secrecy, not freedom from accountability"
      ],
-     "narration": "Sometimes a leader tries to build safety by promising too much. Every idea will be accepted. Nothing said here will ever leave this room. Nobody will be held accountable. Those promises sound welcoming. The readings say they go beyond both the concept and anyone's authority. Ideas still need evidence. Some concerns a supervisor has to route formally, such as an allegation of discrimination. Accountability still applies. A more honest invitation sounds like this: “Raise questions here. Here is what is still open, who decides, and what has to go through another process.” That is less dramatic. It is also much easier to believe. The readings add one more distinction. Cultural safety, a team's ability to raise concerns, and an organization's systems for reporting and responding are related, but different. One survey or one session does not measure all three."
+     "narration": "An invitation to speak becomes less credible when it promises results that the person making the promise has no power to deliver. Accepting every idea, keeping everything in the room or setting aside workplace standards would go beyond what psychological safety means. Ideas still need evidence, someone still has responsibility for the decision, and some concerns must be reported through a formal process. A useful invitation explains what remains open, how comments will be considered and which duties limit what can be kept private. Colleagues can then choose how to take part with a clearer understanding of what they can expect from the invitation. The readings also distinguish a team's ability to raise concerns from cultural safety and from the agency's formal reporting and response systems. These ideas may inform one another, but one meeting or survey cannot show that all three are working as intended."
     }
    ],
    "check": {
@@ -319,7 +319,7 @@
       "Position, past responses, visibility, support",
       "Silence is not evidence of no concern"
      ],
-     "narration": "The same invitation can land very differently on two people in the same room. A senior employee and someone in their first month may both hear, “Any questions?” Their position and their past experience differ, so the risk feels different. The readings name several things that shape that risk. Position. How earlier questions were received. How visible the person is. What support they can reach. None of that creates a rule about any one person. It does mean you should not read someone's confidence, experience or agreement from silence alone. And repeatedly asking the least secure person to be braver can leave the real conditions unchanged."
+     "narration": "An invitation to ask questions can carry different consequences for people attending the same meeting and considering the same proposal. A long-serving colleague and someone in their first month may have different expectations about how a challenge will affect their working relationships. Position, earlier responses to questions, visibility and access to support can all influence whether contributing feels worthwhile or carries a personal cost. Those conditions deserve attention, but they do not establish what any particular colleague thinks or explain every instance of silence. Avoid treating quiet participation as evidence of agreement, limited knowledge or a fixed reluctance to speak in a group. Instead, examine how the team provides opportunities to contribute and what happens when someone uses one of those opportunities. Repeatedly asking the person with the least influence to become more confident can leave the conditions creating the risk entirely unchanged."
     },
     {
      "id": "differs-open-door",
@@ -330,7 +330,7 @@
       "The person inviting input may control assignments",
       "Pair the door with usable routes"
      ],
-     "narration": "Many leaders say their door is always open. That statement helps only when what happens next supports it. The person who invites input may also control assignments, evaluations and development. Staff can reasonably weigh those consequences before disagreeing. In one reading's practice case, a temporary staff member sees an access problem in a form. She expects that challenging the project lead in public could harm her future assignments. A prepared written route, or a private conversation, may make that contribution usable. It should not require her to explain her personal history. And a lack of visitors through the open door does not show that no concerns exist."
+     "narration": "An open-door invitation is useful when the experience of raising a concern supports the promise that someone will receive it seriously. The leader offering that invitation may also influence assignments, evaluations and development opportunities, which staff can reasonably consider before disagreeing. In one practice case, a temporary staff member notices an access problem in a form prepared under a project lead's direction. She worries that challenging the lead publicly could affect future assignments, even though the form still needs a substantive review. A prepared written question or a private conversation may provide a workable way to contribute the information before a decision is made. The team should not require her to explain personal experiences before making that route available or examining the concern. A leader who receives no visits therefore needs more evidence before concluding that everyone understands the work or has no concerns."
     },
     {
      "id": "differs-who-pays",
@@ -341,7 +341,7 @@
       "A climate that punishes candor silences some people first",
       "Find out; do not guess"
      ],
-     "narration": "The Fearless Organization reading adds a point about inclusion. Staff from underrepresented groups often bear the highest cost for speaking up. So a climate that punishes candor tends to silence them first. The same reading notes a common critique. Edmondson's framework says little about how power and identity shape who feels safe. Her later writing addresses this, the reading notes, but practitioners should still add an equity lens. Here is the guardrail. This is about conditions on a team, not about what any one person feels. You cannot know someone's experience from a group they belong to. The reading asks whether people from different identity groups experience the same level of safety on your team, and how you would find out. Finding out is the point. Guessing is not."
+     "narration": "The program reading of The Fearless Organization asks readers to consider who bears the greatest cost when a workplace discourages candor. Its discussion of inclusion emphasizes that staff from underrepresented groups may encounter additional consequences when questioning an established practice or decision. The reading also critiques approaches that concentrate on team interaction without sufficiently examining power and identity, and it recommends considering those conditions together. This is a question about how a workplace operates, rather than permission to infer an individual's experience from group membership. Colleagues who share an identity may describe different experiences, and no person should be expected to represent everyone with that identity. To examine the issue, ask how people can contribute, how their concerns are received and what they themselves report about those conditions. Keep the scope of each account clear instead of replacing inquiry with an assumption about who feels safe."
     },
     {
      "id": "differs-two-meanings",
@@ -352,7 +352,7 @@
       "A quick question can be active care",
       "A prepared question can be respect"
      ],
-     "narration": "One reading tells a practice story about two colleagues reviewing a draft. One asks questions right away, as the draft is read aloud. The other wants to review the wording first and send a prepared question. At first, each misreads the other. The quick questioner sees the delay as reluctance to challenge the team. The careful preparer sees the quick questions as putting colleagues on the spot. Then each explains what their habit means to them. For one, asking right away showed care: you name a problem while others can still fix it together. For the other, arriving with a considered question respected everyone's preparation and the relationship. Both cared about the work. Those meanings belonged to those two people, who chose to share them. Neither one speaks for a group."
+     "narration": "A practice story follows two colleagues reviewing a draft whose different ways of contributing initially lead them to misread one another. One asks questions as the document is read aloud, while the other prefers to review the wording before sending a prepared question. The first interprets the delay as reluctance to challenge the team; the second experiences the immediate questions as putting colleagues on the spot. When they discuss their habits, the first explains that asking promptly shows care because a problem can still be addressed together. The second explains that arriving with a considered question respects other people's preparation and protects the quality of the working relationship. Both are trying to contribute responsibly, although their visible behavior communicates a different meaning to the person watching it. Their explanations belong to these two colleagues and do not establish a rule about a culture, community or type of employee."
     },
     {
      "id": "differs-widen",
@@ -363,7 +363,7 @@
       "Offer more than one way in",
       "Every route needs a receiver"
      ],
-     "narration": "The lesson is not to list styles or ask people to be tolerant. It is to change what you do. Make the open question visible. Let people raise it in the room, or send a prepared question in time for the decision. Then check that the written route actually reaches the person responsible before the choice closes. A comment box nobody reads is not a real option. Moving someone's contribution out of the room and then forgetting it keeps the look of choice while losing the knowledge. Privately, notice which signal you tend to reward. Speed. Certainty. Preparation. Direct challenge. Each one can be a form of care."
+     "narration": "The practical response to different ways of contributing is to arrange the work so that relevant information can reach the decision. Name the question that remains open, explain when a response is needed and provide a way to contribute a prepared comment. A written route is useful only if someone receives the contribution, examines it and brings it to the person responsible before the decision closes. A comment box that nobody reads offers the appearance of choice while leaving the team's knowledge no better than before. Likewise, moving a question out of a meeting requires a clear next step so that the contribution does not disappear afterward. Consider which signals you tend to reward, such as speed, certainty, preparation or direct challenge, and whether those preferences affect whose contribution is examined. The aim is to improve access to the work discussion while retaining a clear decision process."
     },
     {
      "id": "differs-no-disclosure",
@@ -374,7 +374,7 @@
       "No personal story required",
       "No one speaks for a whole group"
      ],
-     "narration": "One more guardrail. A person should not have to share a personal history, or explain an experience of exclusion, before their question is taken seriously. Nor should anyone be asked to speak for a whole community, or to carry the work of educating others because of who they are. A practical concern about a form or a process can stand on its own. Ask for evidence and perspective, not identity stories. If someone chooses to share more, receive it with care and keep it with them."
+     "narration": "A concern about a form or process should receive attention without requiring the person to share painful experiences to explain why it matters. Belonging to a community also does not make someone responsible for explaining that community or teaching colleagues about every related issue. Ask for the facts or perspective needed to examine the work, and explain why that information would help resolve the question. The person can then contribute without having to defend the concern through a personal history or an account of their identity. If someone chooses to share more, listen carefully and avoid treating that choice as permission to repeat their story elsewhere. Explain any duty to report what you hear, rather than making a promise that everything will remain between the two of you. This approach keeps the work question open while respecting the person's choices about what else they wish to share."
     }
    ],
    "check": {
@@ -455,7 +455,7 @@
       "Observation, consequence, request",
       "“This paragraph names only the web contact.”"
      ],
-     "narration": "When you raise a concern, precision helps the work. One reading offers a simple shape. Name what you observed. Explain how it could affect the task. Ask for what you need. In the reading's practice story, a team member notices that the current source lists two contact options, while a draft notice lists only the web contact. She first considers saying, “You are hiding the access problem.” That adds a motive the material does not show. Instead she says, “This paragraph names only the web contact. The current source includes another option. Which one applies to this notice?” The second version gives the person responsible something concrete to check, instead of a character to defend."
+     "narration": "A precise concern helps colleagues identify what needs examination and distinguish the evidence from an interpretation of someone else's intentions. One reading suggests naming the observation, explaining its possible effect on the task and asking for the clarification or action needed. In its practice story, a team member notices that a source lists two contact options while the draft notice includes only the web contact. Saying that someone is hiding an access problem would add a motive that the available material does not establish. Instead, she points to the paragraph, identifies the additional option in the source and asks which contact arrangements apply to this notice. That question gives the person responsible a specific discrepancy to examine against the applicable conditions and approved wording. The approach keeps attention on whether the notice will work for its intended audience, while leaving room for an explanation the reviewer has not yet seen."
     },
     {
      "id": "raise-honest-uncertainty",
@@ -466,7 +466,7 @@
       "“I may be missing a condition.”",
       "Precision helps; polish is not the price of an answer"
      ],
-     "narration": "You can name your uncertainty honestly. “I may be missing a condition” invites a check without giving up the concern. That is different from an apology that erases the question: “Sorry, I am probably wrong, so ignore this.” Neither inflated certainty nor self-dismissal makes the evidence stronger. And precision should never become an entry fee. A person under pressure may not phrase a concern neatly. If you are on the receiving end, hear the substance and ask a clarifying question. “This instruction names no contact” is easier to examine than “Nobody cares.” But someone who says the second one may still have found something real."
+     "narration": "Naming uncertainty can make a concern easier to examine without withdrawing the substance of what you have observed. Saying that you may be missing a condition invites a check; telling colleagues to ignore you because you are probably wrong erases the question. Neither exaggerated certainty nor an apology that dismisses your own observation improves the evidence available to the team. At the same time, a well-phrased question should not become a requirement that someone must meet before receiving a serious response. People under pressure may describe a real problem in broad or frustrated language, leaving the receiver to ask for a concrete example. A statement that nobody cares about access is harder to examine than a missing contact instruction, but it may point toward the same problem. Hear the substance, clarify what happened and help turn the concern into a question that the responsible person can address."
     },
     {
      "id": "raise-within-role",
@@ -477,7 +477,7 @@
       "Bring the question to the person responsible",
       "You do not have to become the final authority"
      ],
-     "narration": "Choose a realistic route. If the person responsible for the draft is in the meeting, point to the paragraph there. If another role must interpret the condition, help bring the question to that role. You do not need to quietly become the final policy authority, or promise a correction you cannot approve. Clear responsibility for receiving the question matters more than copying a long list of people on a message. And this is worth saying plainly. Better wording is not your job alone. A precise question can still meet a poor response. How the team receives questions matters just as much as how you ask them."
+     "narration": "Choose a route that can bring the concern to someone with responsibility for the decision or the information needed to resolve it. If the draft's author is present, identifying the paragraph may allow the team to examine the question immediately. If interpreting a condition belongs to another role, explain that dependency and help the question reach the person who can answer it. You do not need to become the final policy authority or promise a correction that you have no authority to approve. A clear recipient and an agreed next step are more useful than copying many people without establishing who will respond. Remember that effective communication is a shared responsibility: a precise question can still encounter a dismissive or unhelpful response. Improving the way a concern is raised therefore needs to be accompanied by attention to how the team receives and resolves it."
     },
     {
      "id": "receive-defensive",
@@ -488,7 +488,7 @@
       "Pause before defending",
       "“What next step does it suggest to you?”"
      ],
-     "narration": "Now flip it. Someone questions your work. In another practice story, an experienced colleague has prepared a careful draft. A new colleague asks whether one sentence explains the next contact step accurately. The experienced colleague feels the effort behind the draft is being overlooked. She starts to say, “You would understand if you had been here longer.” The draft may well be sound. But that reply puts length of service where the evidence should be. A more useful opening is, “Thanks for pointing to that sentence. What next step does it suggest to you?” That gathers how the sentence actually reads, so it can be compared with the source."
+     "narration": "Receiving a question about your own work can feel different from examining the same issue in a document prepared by someone else. In a practice story, an experienced colleague has invested considerable care in a draft when a newer colleague questions the next contact step. The experienced colleague feels that the effort behind the document has been overlooked and begins to respond by pointing to the newcomer's limited experience. Length of service may provide useful background, but it cannot establish whether this particular sentence communicates the intended instruction accurately. A more useful opening acknowledges the sentence and asks what next step the newer colleague understood it to require. That response gathers information about how the wording reads before defending the reasoning that produced it. The draft may ultimately be correct, but examining the interpretation gives both colleagues evidence with which to assess it."
     },
     {
      "id": "receive-recognition",
@@ -499,7 +499,7 @@
       "Thank, examine, then answer",
       "A receipt is not an answer"
      ],
-     "narration": "Taking a question seriously does not mean agreeing with it. You can thank the person, check the source, and then explain why the wording is accurate. Or you can change it through the proper review. Or you can name a condition that another role has to settle. The value is in examining it. A warm “Great question,” followed by no look at the sentence, leaves both the work gap and the interpersonal gap in place. Make the answer usable. Tell the person what you found, or who is checking and how the answer will come back. A note that says “received” is not the same thing as an answer."
+     "narration": "Taking a question seriously means examining it and providing a usable response, without assuming that the proposed change must be accepted. After checking the source, you may explain why the existing wording is accurate, revise it through the appropriate review or identify a condition another role must settle. Each outcome can respect the contribution when the reasoning is clear and the person knows what happened to the question. A warm acknowledgment followed by no examination leaves the work unresolved, even if the exchange sounds welcoming on the surface. Explain what you found, or identify who is checking the condition and how the answer will return to the people who need it. An acknowledgment that a message was received establishes delivery; it does not show that the underlying concern has been answered. Following through makes the invitation to question the work credible in practice."
     },
     {
      "id": "receive-no-reassurance",
@@ -510,7 +510,7 @@
       "Good intentions do not answer the question",
       "No loyalty test before the work"
      ],
-     "narration": "One last trap. When a question feels personal, it is tempting to defend your good intention, or to ask the other person to confirm that everything is fine. But your intention to help does not answer whether the instruction worked. If that defense becomes a habit, colleagues learn that feedback mainly creates a need to comfort the receiver. Do not make agreement, loyalty or a personal story the price of getting a question examined. Privately, notice what you hear when someone questions your work. Does a sign of status or preparation make the question sound like disrespect? Asking one clarifying question before you explain is a small practice that changes a lot."
+     "narration": "When feedback feels personal, explaining your intention may seem like the quickest way to restore a comfortable working relationship. Yet wanting to help does not establish whether the instruction, response or decision actually worked for the person affected. If a conversation repeatedly turns toward reassuring the receiver, colleagues may learn that raising a concern creates additional emotional work for them. Avoid making agreement, loyalty or a personal explanation the condition for examining a question about the work itself. Instead, notice whether status, confidence or preparation changes how readily you treat a question as useful rather than disrespectful. A clarifying question can create enough room to understand the concern before you explain the reasoning behind your original response. You can then consider intention alongside the observed effect, without asking the other person to settle your discomfort before the work receives attention."
     }
    ],
    "check": {
@@ -604,7 +604,7 @@
       "Correct it, then examine how it happened",
       "Learning does not erase responsibility"
      ],
-     "narration": "Mistakes are where psychological safety is tested hardest. Picture a service message that goes out with the wrong date. The readings say to keep two needs in view. First, the present problem. The date may need correcting right away, by the person responsible for the message. Second, the learning question. How did the wrong date get in, and how did it get past review? Calling the employee careless can hide a confusing source or a missed review step. Saying mistakes never matter ignores the effect on the people who read the message. A thoughtful response handles the current problem first, then asks a specific learning question."
+     "narration": "A service message containing an incorrect date creates an immediate problem for its readers and a separate question about how the error occurred. The person responsible may need to correct the message promptly so that people do not rely on information the team knows is wrong. Once that need is addressed, the review can examine the source, the preparation process and the checks that preceded release. Calling the employee careless may overlook an unclear source or a review step that failed to identify the discrepancy. Declaring that mistakes do not matter would overlook the effect on people arranging their time or seeking a service. A useful response holds both responsibilities together: address the present problem and examine the conditions and choices that contributed to it. This approach allows learning without treating either personal blame or reassurance as a substitute for correcting the work."
     },
     {
      "id": "mistake-meeting-not-fix",
@@ -615,7 +615,7 @@
       "Supply what the receiver needs now",
       "Then change the specific step"
      ],
-     "narration": "In another practice story, a team member sends a review package without its source attachment. The receiver cannot check a condition and sends it back. The team member offers to talk about the mistake at the next team learning meeting. Reflection may help, but it does not supply the missing attachment. Start with what the work needs now. Then look at how it happened. In the story, the package checklist covered the draft but not its source. The sender also assumed the receiver could find the source alone. A specific fix might add the source to the checklist. A promise never to make a mistake again offers certainty that nobody can deliver."
+     "narration": "In another practice story, a team member sends a review package without the source attachment needed to check a condition. The receiver returns the package because the missing information prevents the review from proceeding, delaying work that depends on the answer. Offering to discuss the mistake at a future learning meeting may be useful, but it does not supply what the receiver needs now. The sender first needs to provide the source and clarify any immediate effect on the review schedule or dependent work. Examination then reveals that the checklist covered the draft but omitted the source, while the sender assumed the receiver could locate it independently. Adding the required source to the checklist addresses a specific weakness that another reviewer can recognize and use. A promise never to make another mistake cannot provide the same practical assurance or show how the process has improved."
     },
     {
      "id": "mistake-two-shortcuts",
@@ -626,7 +626,7 @@
       "Blame one person",
       "Declare that nobody is responsible"
      ],
-     "narration": "Under pressure, teams often reach for one of two shortcuts. One is public blame. Name the person and move on. That can produce a quick explanation. It also discourages people from disclosing errors, and it can hide a gap in the process. The other shortcut is to declare that nobody is responsible, because the system caused it. That can make disclosure easier for a moment. But it goes beyond a leader's authority, and it can leave the next task with no owner. The readings describe a third path: learning with boundaries. Correct the work. Examine conditions and choices together. Keep any formal matter, such as a personnel question, in its own route."
+     "narration": "Teams under pressure may respond to an error by naming a person to blame or declaring that the system alone caused it. Public blame can produce a quick explanation while discouraging disclosure and leaving weaknesses in the process insufficiently examined. A blanket statement that nobody is responsible can also obscure the choices involved and leave the next corrective task without a clear owner. Neither response provides the careful account needed to understand what happened and determine which changes are within the team's authority. Examine the conditions and individual decisions together, using the available evidence rather than deciding the explanation in advance. Identify who will correct the work and what support or review is required to make that correction dependable. Any personnel or other formal matter should follow its appropriate process, rather than being decided through a team learning conversation."
     },
     {
      "id": "repair-power",
@@ -637,7 +637,7 @@
       "Name it and take responsibility",
       "No explaining or forgiving on a schedule"
      ],
-     "narration": "Some mistakes are not about documents. They are about how someone was treated. One reading puts it directly. When a comment or decision lands badly, the person with more power leads the repair. The leader names it and takes responsibility. The person harmed should not have to explain, educate or forgive on a schedule. Most awkward moments come from not knowing, and the fitting response is information and a chance to change. A lack of knowledge does not erase harm, though. And it does not decide whether a formal reporting process applies. Intentional harm goes to the formal channels."
+     "narration": "Repair also concerns how colleagues are treated when a comment or decision dismisses their contribution or causes harm in a working relationship. The reading asks the person with greater power to take responsibility for the response, rather than waiting for the affected person to initiate repair. A leader can name what happened, acknowledge their part and explain what will change without demanding reassurance or forgiveness. Information and a genuine opportunity to change may help when misunderstanding contributed to the problem, but they do not erase its effect. Nor does an explanation that harm was unintentional determine whether a reporting duty or formal process applies. Required reporting must proceed according to policy, without waiting for the person to prove intent or complete a repair conversation. The aim is to address the response within your authority while preserving the responsibilities that belong to the formal process."
     },
     {
      "id": "repair-same-setting",
@@ -648,7 +648,7 @@
       "Credit the concern and say you should have listened",
       "Say what will change"
      ],
-     "narration": "Here is a practice case from the readings. A supervisor of a policy team dismisses a newer analyst's concern that a notice will confuse families. There is no time to revisit it, she says. Two weeks later, a county partner raises the same problem. The supervisor notices the analyst has stopped speaking in meetings. What now? Telling him privately to speak up more puts the burden back on him. Waiting for him to raise it puts repair on the person with less power. The reading's stronger response: at the next team meeting, she says he raised this first, that she should have listened, what will change in the notice, and how she will handle concerns from now on. That works because his concern was raised in an open meeting. If someone raised a concern privately, ask them before you credit them in front of others."
+     "narration": "A supervisor in a policy team dismisses a newer analyst's concern that a notice may confuse families, saying there is no time to revisit it. Two weeks later, a county partner identifies the same problem, and the supervisor notices that the analyst has stopped contributing in meetings. Asking him privately to speak more would place the burden on the colleague whose earlier contribution was dismissed. In the reading's stronger response, the supervisor acknowledges at the next team meeting that the analyst raised the concern first and should have received a substantive answer. She explains what will change in the notice and how she will respond when colleagues raise similar questions in future. Because the original concern and dismissal occurred in the meeting, that setting allows the team to hear the correction. When a concern was raised privately, ask before identifying its contributor publicly, so that recognition does not create an unwanted disclosure."
     },
     {
      "id": "repair-your-response",
@@ -659,7 +659,7 @@
       "Name what you cut off",
       "Check where your first reading traveled"
      ],
-     "narration": "You do not have to be a supervisor to repair a response. If you brushed off a colleague's question, you can say so. “My reply cut off a relevant question. Here is how it will get an answer now.” That is more useful than asking the colleague to confirm that everything is fine. An apology can matter without settling what the other person experienced. Also check where your first reading traveled. Did it end up in a note, a summary, or someone's view of a colleague's ability? A private change of mind may not fix a label that has already moved. Correct what you can, within your role."
+     "narration": "You can repair an unhelpful response within your own responsibilities even when you do not supervise or manage anyone. If you dismissed a relevant question, acknowledge the response directly and explain how the question will receive an answer now. That commitment gives the colleague something practical to assess, without asking them to confirm that the relationship or experience is already resolved. An apology may matter while leaving the other person's interpretation, feelings and choices entirely their own to describe. Also consider whether your initial interpretation traveled into a note, a summary or another person's assessment of the colleague's work. A private change of mind will not automatically correct a label that has already influenced someone else's understanding or decision. Identify what you can correct through the proper process, and distinguish that action from promising an outcome outside your authority."
     }
    ],
    "check": {
@@ -755,7 +755,7 @@
       "Law sets the floor; policy sets a higher standard",
       "You do not have to classify it first"
      ],
-     "narration": "Psychological safety makes it more likely that people raise problems early. It does not replace formal routes, and it does not make anyone an investigator. The respectful workplace reading separates three layers. Federal and Minnesota law set the floor for illegal harassment and discrimination. State policy sets a higher standard for daily conduct. Policy 1436 covers unwelcome conduct tied to a protected class, including offensive jokes, slurs, deliberately misgendering someone, and deliberately mispronouncing their name. Policy 1432 covers disrespect that is not tied to a protected class, such as shouting, bullying or demeaning treatment. Here is the practical point. You do not have to decide which layer something fits before you raise it. Sorting that out belongs to Human Resources and the DHS Equal Opportunity and Access Division."
+     "narration": "Team habits can help concerns surface, but they do not replace agency procedures for discrimination, harassment or disrespectful conduct. Federal and Minnesota law provide legal protections, while state and DHS policies also set expectations and duties in the workplace. Policy 1436 addresses protected-class harassment and discrimination; Policy 1432 covers disrespectful conduct outside its exclusions for protected-class and sexual harassment. Demeaning remarks or misuse of someone's name need to be considered in context, rather than sorted into a category from a brief example alone. You do not have to decide which policy was violated before raising a concern through an available reporting route. Human Resources and the DHS Equal Opportunity and Access Division can explain which process applies and what each person needs to do. Provide a factual account through those routes instead of using a team discussion to investigate the concern or decide its outcome."
     },
     {
      "id": "routes-five-ds",
@@ -766,7 +766,7 @@
       "Distract, delegate, document, delay, direct",
       "Ask the targeted person what they want"
      ],
-     "narration": "If you see disrespect or harassment happen, you have options. Right To Be, a national nonprofit, teaches five of them, known as the five Ds. Distract: interrupt the moment, perhaps with a work question or a short break. Delegate: bring in someone with more authority, such as a supervisor or a meeting chair. Document: make a factual note of what happened. Delay: check in afterward, say it was not okay, and ask what the person needs. Direct: name the behavior briefly, but only when it is safe and likely to help. With any note you make, ask the targeted person what they want done with it, and do not share it without their permission, unless you are a supervisor with a duty to report. Delay is often the most underused option. It leaves the targeted person in control of what happens next."
+     "narration": "Right To Be describes five ways to support someone who is experiencing harassment, with attention to safety and avoiding escalation. Distract means interrupting indirectly, while Delegate means asking someone else to help respond to what you have seen or heard. Document means making an accurate record, and Delay means checking in afterward when you were unable to help at the time. Direct means naming the behavior briefly when it is safe to do so and unlikely to make the situation worse. These choices can help a person in the moment, but they do not replace reporting duties that apply to your DHS role. Ask what the person wants done with notes or other documentation, while explaining any duty to share information through an agency process. Do not circulate their experience for general discussion or promise that their wishes override every duty to report a concern."
     },
     {
      "id": "routes-someone-tells-you",
@@ -777,7 +777,7 @@
       "Listen, thank them, share the routes",
       "Route it; do not investigate"
      ],
-     "narration": "If a colleague brings you a concern, listen and thank them. Do not judge whether it is serious enough. Be honest about what you can and cannot keep confidential. Then share the routes. A supervisor. Human Resources. The Equal Opportunity and Access Division. A union representative. The Employee Assistance Program. And agencies outside DHS, such as the Minnesota Department of Human Rights or the federal Equal Employment Opportunity Commission. Do not interview other people or try to work out what happened. Route the concern; do not investigate it. And watch for retaliation. No one may be punished for reporting, for opposing harassment or discrimination, or for taking part in an investigation. Retaliation can be obvious, like a worse assignment, or subtle, like being left out of meetings."
+     "narration": "When a colleague brings you a concern, listen carefully and explain your role before promising to keep anything between the two of you. DHS policy expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. Those reporting routes and Human Resources can help determine which agency process applies to the concern and what happens next. A union representative or the Employee Assistance Program can offer support, but seeking support does not necessarily make a report to the agency. External routes include the Minnesota Department of Human Rights and the Equal Employment Opportunity Commission, which each have their own procedures. Avoid investigating the matter yourself; share what you know through the proper route and cooperate when asked by an authorized investigator. Raise concerns about retaliation as well, rather than assuming that a change in assignments or exclusion from meetings needs no further attention."
     },
     {
      "id": "routes-supervisors",
@@ -788,7 +788,7 @@
       "Report protected-class concerns immediately",
       "No reassurance or repair comes first"
      ],
-     "narration": "If you are a manager or supervisor, there is a specific duty. Under Policy 1436, managers and supervisors immediately report protected-class allegations or incidents to Human Resources or the agency Affirmative Action Officer, and follow agency procedures. DHS policy directs supervisors to refer these complaints to the Equal Opportunity and Access Division, and not to investigate them. That means no interviewing witnesses, no asking the person to prove what happened, no confronting the person accused, and no mediating. You cannot agree to keep protected-class harassment secret. And a team conversation, an apology or an attempt at repair can never delay that report. Repair may matter later. It is never a gate."
+     "narration": "Policy 1436 requires managers and supervisors to report protected-class allegations or incidents immediately and follow the agency's complaint and investigation procedures. The report goes to Human Resources or the agency Affirmative Action Officer; DHS also directs supervisors to promptly refer these matters to Equal Opportunity and Access. Consult that division about the next steps instead of deciding that you must establish the facts before passing the concern along. Do not wait for proof, confront the person accused or try to settle the concern in a team discussion before making the required report. Explain that duty honestly so the person understands why you cannot promise to keep the matter secret or leave it unreported. Follow the authorized process and cooperate with its directions, while avoiding an inquiry of your own that could interfere with it. An apology or an effort to repair harm does not remove the duty to report or justify delaying it."
     },
     {
      "id": "routes-invite",
@@ -799,7 +799,7 @@
       "Name what is open and who decides",
       "Ask for the strongest case against your idea"
      ],
-     "narration": "Back to everyday team habits. Edmondson's toolkit for leaders has three parts. Set the stage by framing the work as uncertain and tying it to purpose. Invite participation through humility, inquiry and structured forums. Respond productively by appreciating input, removing the stigma from failure, and still sanctioning clear violations. In practice, “Any questions?” at the end of a meeting is often too broad and too late. A useful invitation names what is being decided, what is still uncertain, who decides, and how people can respond before the choice closes. One reading adds a simple habit: before deciding, ask for the strongest case against your own idea. Her book adds one more point. A leader's reaction to the first person who speaks up shapes whether anyone else will."
+     "narration": "Edmondson's leadership toolkit connects how work is framed, how people are invited to contribute and what happens after someone speaks. Start by explaining the purpose of the work and where the team still faces questions that it cannot yet answer. Invite input through genuine inquiry and give colleagues a workable way to respond before the decision has already been made. A useful response values information, examines mistakes and maintains standards, rather than promising that every idea will be accepted without review. In practice, a broad request for questions at the end of a meeting may come too late to affect the work. Explain what is being decided, who decides and when people can raise a concern that will still receive a fair hearing. Asking for the strongest case against your preferred option makes the invitation more concrete; your response shows whether that challenge is welcome."
     },
     {
      "id": "routes-show-change",
@@ -810,7 +810,7 @@
       "Say what changed because someone spoke up",
       "If nothing changed, say why"
      ],
-     "narration": "An invitation is only a beginning. People watch what happens next. Did the question get an answer? Did the answer address what was asked? One reading suggests a regular habit. Say what changed because someone spoke up, and if nothing did, say why. You do not have to agree with every suggestion. What helps is a useful account of how the question was considered. The same reading adds: watch the grind. Constant urgency silences people. Protect time for thinking, and for saying no. Thank people who raise concerns, in a way that respects their preferences. Public thanks may be welcome. It should never expose someone who raised a concern privately."
+     "narration": "An invitation becomes credible through what colleagues can observe after someone contributes a concern, correction or alternative explanation. Explain what changed because the question was examined, or why the available evidence supported keeping the original decision or wording. This account does not need to promise agreement with every suggestion, but it should address the question that was actually raised. If a condition remains unresolved, identify the next step instead of allowing a warm acknowledgment to stand in for an answer. The reading also asks teams to examine constant urgency, because meaningful review requires time to think and a realistic way to challenge a deadline. Thank contributors in a manner that respects their preferences and the circumstances in which they shared the information. Public recognition can be welcome, but it should not expose someone who raised a concern privately or asked not to be identified."
     },
     {
      "id": "routes-no-score",
@@ -821,7 +821,7 @@
       "Silence and counts prove little",
       "Do not rank people by how often they speak"
      ],
-     "narration": "Finally, be careful how you judge progress. Fewer questions could mean clearer instructions, less opportunity, or reluctance to ask. More concerns could mean the route works better, or that a new problem appeared. A count alone cannot settle it. Avoid ranking people by how often they speak, and avoid labels for a quiet colleague. Describe what actually happened. Which questions got answers. Which are still open. What one person told you, kept to its own scope. What nobody has said stays unknown. That kind of honest, mixed account gives the next conversation something real to build on."
+     "narration": "Changes in the number of questions or concerns can inform a review, but they cannot establish the explanation by themselves. Fewer questions might reflect clearer instructions, less opportunity to contribute or greater hesitation about the response people expect to receive. More reports might indicate an accessible route, a newly emerging problem or several conditions that need separate examination. Avoid ranking colleagues by how often they speak or assigning a label to someone whose contribution is quieter or prepared in writing. Describe which questions received substantive answers, which remain open and what the available accounts actually establish about the process. Keep an individual's description within its stated scope, and leave unreported experiences unknown rather than filling them in with assumptions. A careful account of mixed evidence gives the team a stronger basis for improvement than a single score presented as certainty."
     }
    ],
    "check": {
@@ -830,31 +830,31 @@
     "options": [
      {
       "id": "listen-routes-choice",
-      "text": "Thank them, say the jokes are not okay, describe routes such as their supervisor, Human Resources or the Equal Opportunity and Access Division, and ask what they want next.",
+      "text": "Thank them, explain the limits of confidentiality and the DHS reporting expectation, and discuss the appropriate route and support they would like.",
       "strong": true,
       "feedback": [
        {
         "style": "affirm-extend",
-        "text": "You took it seriously, kept the decision with the person, and made the routes concrete. Build on it by offering to go with them if they choose to report. If you supervise or manage, the answer changes: you report it right away, and you tell them that honestly."
+        "text": "You took the concern seriously and explained your responsibilities without promising secrecy. DHS expects employees to promptly report these complaints to a supervisor or Equal Opportunity and Access. Support the person while following that route."
        },
        {
         "style": "feed-forward",
-        "text": "If they choose to tell their supervisor, it helps to mention honestly that a supervisor has to report a concern like this right away."
+        "text": "Managers and supervisors have an immediate reporting duty under Policy 1436. Explain that distinction without implying that a peer can promise to leave a complaint unreported."
        }
       ]
      },
      {
       "id": "send-to-hr",
-      "text": "Write down what they told you and send it to Human Resources yourself today, so the concern reaches people who can act on it before anything like it happens again.",
+      "text": "Forward the account today without explaining your reporting responsibilities or discussing what support the colleague needs, assuming the formal process will address everything.",
       "strong": false,
       "feedback": [
        {
         "style": "normalize-reframe",
-        "text": "Wanting it to reach someone who can act is a caring instinct. As a colleague without a supervisor's duty, though, sending it without asking takes the choice away from the person it happened to."
+        "text": "Reporting through the proper route is appropriate. The gap is leaving the colleague uninformed about your responsibilities and assuming that a report answers their immediate need for support."
        },
        {
         "style": "compare-coach",
-        "text": "A stronger response shares the routes and asks what they want. Your note can support them, if and when they decide to use it."
+        "text": "Explain the next step before making promises. Ask about support and provide a factual account through the appropriate route without conducting your own investigation."
        }
       ]
      },
@@ -865,11 +865,11 @@
       "feedback": [
        {
         "style": "compare-coach",
-        "text": "Finding out what happened is investigating, and it belongs to the people responsible for that process. It can also expose the colleague who confided in you."
+        "text": "Trying to establish intent before reporting can delay the proper process and expose the colleague. Receive the account, explain your role and leave investigation to the authorized process."
        },
        {
         "style": "reflective-prompt",
-        "text": "Whose decision is it whether the teammate hears about this, and when?"
+        "text": "What information belongs in a factual report, and what questions should the authorized investigator examine?"
        }
       ]
      },
@@ -880,11 +880,11 @@
       "feedback": [
        {
         "style": "normalize-reframe",
-        "text": "Honoring their request is respectful, and as a peer you can keep it private. What it leaves out is the routes, which are what make their choice a real one."
+        "text": "Respect for privacy matters, but an unconditional promise can conflict with reporting responsibilities. Being a peer does not remove the DHS expectation to promptly report these complaints."
        },
        {
         "style": "compare-coach",
-        "text": "A stronger response keeps it private and still names the routes, so the decision stays with them and is an informed one."
+        "text": "Explain what you can keep private, what needs to enter the appropriate process and which support options the person can choose."
        }
       ]
      }
@@ -1267,50 +1267,50 @@
      "choices": [
       {
        "id": "d3-options",
-       "text": "“Thanks for telling me. That's not okay, and you don't have to judge how serious it is. Would it help to go over who you could take this to? Your call.”",
+       "text": "“Thank you for telling me. That needs attention. Before I promise privacy, let me explain our reporting responsibilities and the support you can choose. What would help right now?”",
        "measures": {
         "learning": "high",
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "He nods slowly. You tell him this stays with you unless he decides otherwise. You go over the options together: the team lead, Human Resources, the Equal Opportunity and Access Division, a union representative and the Employee Assistance Program. You mention, honestly, that the team lead supervises the team, so if he tells the team lead, the team lead has to report a concern like this right away to Human Resources or the agency Affirmative Action Officer, and Human Resources or the Equal Opportunity and Access Division decide how it is classified. He says he wants to think overnight and may contact Human Resources first. You offer to go with him if he would like company. He says he will let you know, and his shoulders drop a little.",
+       "consequence": "He says he is worried about what happens next. You explain that DHS expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. The appropriate agency staff determine how the concern is classified; he does not need to prove a violation first. You also explain that the team lead has an immediate reporting duty as a supervisor. You discuss the appropriate route together and offer company while following the reporting expectation. He asks about support from his union representative, and you help him locate the contact. You do not promise an outcome or confront the other colleague.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You named it as not okay, lifted the burden of judging it, and left the choice with him. Build on it by checking in later in the week, without pushing him toward a decision."
+         "text": "You took the concern seriously, explained your responsibilities and preserved choices about support without promising secrecy. Follow through on the reporting route and check what support would help next."
         },
         {
          "style": "another-perspective",
-         "text": "From his side, “I don't want to make it a thing” may be a worry about what happens next. Knowing the options and who decides can make that worry smaller."
+         "text": "His concern about what happens next deserves a clear explanation. Knowing the limits at the start is more dependable than learning later that a promise could not be kept."
         },
         {
          "style": "feed-forward",
-         "text": "If you are ever there when it happens, a short interruption or a work question can redirect the moment, and a check-in afterward keeps him in control."
+         "text": "If you witness the behavior, a safe interruption and a later check-in can support him. Those actions accompany reporting duties rather than replace them."
         }
        ],
        "next": "end"
       },
       {
        "id": "d3-tell-lead",
-       "text": "“That's not okay. Supervisors have to act on this kind of thing, so I'll let the team lead know today. That way it gets handled properly and you don't carry it alone.”",
+       "text": "“I will tell the team lead today. Once I send it, there is nothing else we need to discuss; he will handle everything.”",
        "measures": {
         "learning": "medium",
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "His face changes. “Wait. I didn't say I wanted that.” You realize that once the team lead knows, he has to report a concern like this right away, before the newer team member has decided anything, and Human Resources or the Equal Opportunity and Access Division will decide how it is classified. The newer team member says he needs to think, and leaves the room more worried than when he came in.",
+       "consequence": "He asks what the team lead will do and whether the other colleague will know. You have not explained the reporting process or its limits, and you cannot promise how it will unfold. Telling the appropriate person is a valid step, but your assurance that everything will be handled leaves his questions and immediate need for support unanswered.",
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Wanting it handled by someone with authority is a caring, common reaction. As a peer, though, you do not have a supervisor's duty to report, so going to the team lead first takes the decision away from him."
+         "text": "The problem is not reporting through an appropriate route. It is promising a result and closing the conversation before explaining your responsibilities or hearing what support he needs."
         },
         {
          "style": "compare-coach",
-         "text": "A stronger move lays out the options, including the team lead, and is honest that telling a supervisor starts a report. Then he chooses."
+         "text": "Explain the reporting expectation, distinguish what you know from what the agency process will determine, and ask about support without delaying the required next step."
         },
         {
          "style": "reflective-prompt",
-         "text": "Whose next step is this, and what would help him take it?"
+         "text": "Which parts of the next step can you explain accurately, and which outcomes are outside your control?"
         }
        ],
        "next": "end"
@@ -1327,15 +1327,15 @@
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Standing up for him is a generous impulse. Going to the colleague from another team on his behalf, without asking, means finding out what happened yourself and acting before he has chosen anything."
+         "text": "Confronting the colleague yourself can expose the person who spoke to you and interfere with the proper process. Explain your reporting role rather than investigating or promising an informal resolution."
         },
         {
          "style": "another-perspective",
-         "text": "From his side, a peer confronting the other colleague could make him visible in exactly the way he was trying to avoid."
+         "text": "A peer confronting the other colleague may create the exposure he fears without giving him an accurate account of the agency process."
         },
         {
          "style": "feed-forward",
-         "text": "Try asking first: “Do you want to do anything about it? Here are the people you could go to, and I can come with you.”"
+         "text": "A useful opening is: “Here is what I need to report and where it goes. What support would help you while that happens?”"
         }
        ],
        "next": "end"
@@ -1373,7 +1373,7 @@
     "Admitting your own uncertainty so others can look again",
     "Handling your own mistake in the present before turning it into a lesson",
     "Giving a plain account of what happened and where it came from",
-    "Keeping a colleague's concern in their hands while making the options concrete",
+    "Explaining reporting responsibilities while respecting a colleague's privacy and choices about support",
     "Knowing that a supervisor must report a protected-class concern right away, and saying so honestly"
    ],
    "this_week": [
@@ -2978,25 +2978,25 @@
      "choices": [
       {
        "id": "listen-and-routes",
-       "text": "Thank her for telling you and say it was not okay. Ask what she wants, name the routes she could use, and be honest about what you can keep private.",
+       "text": "Thank her, explain the DHS reporting expectation and limits of confidentiality, and ask what support would help while the concern follows the appropriate route.",
        "measures": {
         "learning": "high",
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "She says she does not know yet; she did not want to make it a big thing. You tell her she does not have to decide whether it counts as harassment before raising it; sorting that out belongs to HR and the Equal Opportunity and Access Division. You name her options: her supervisor, HR, that division, her union representative, the Employee Assistance Program. You tell her that reporting is encouraged and that any of these routes is hers to use. You say that since you are not her supervisor, this stays with you unless she decides otherwise, and you offer to go with her if she reports. You ask whether she wants you to write down what she told you; she says yes, just for her. You do not go to the colleague.",
+       "consequence": "She says she had hoped the conversation could stay private. You acknowledge that wish and explain that DHS expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. You describe the appropriate route without deciding whether the account proves a violation. You also distinguish support from a union representative or the Employee Assistance Program from an agency report. She asks you to go with her while the concern is raised, and you agree. You keep the account factual, avoid circulating it among colleagues and do not confront the person she described.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You listened without judging how serious it was, and you kept the choice with her. Being honest about what you could keep private, and offering company rather than taking over, is what a colleague who is not a supervisor can do. Build on it: check in with her in a few days, without pressing for a decision."
+         "text": "You explained your responsibilities before promising privacy and kept choices about support open. Follow the appropriate reporting route without investigating or requiring proof."
         },
         {
          "style": "another-perspective",
-         "text": "She came to you, not her supervisor. That may be because a supervisor has a duty to report, and she wanted time to think. Respecting that is part of why she trusted you."
+         "text": "She may need time to understand the process even though reporting responsibilities still apply. A clear explanation is more reliable than a promise that later has to be withdrawn."
         },
         {
          "style": "feed-forward",
-         "text": "Know the routes before you need them. Find the current contacts for your HR business partner, the Equal Opportunity and Access Division and the Employee Assistance Program, and keep them where you can find them."
+         "text": "Know where to find current reporting contacts and support options. Explain the difference so that seeking support is not mistaken for making an agency report."
         }
        ],
        "next": "d3-the-team-meeting"
@@ -3013,36 +3013,36 @@
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Wanting to fix it fast, and spare her the stress of a process, comes from care. But a quiet word is a decision about her situation, made for her. Ask the targeted person what they want before acting."
+         "text": "Wanting to stop the behavior quickly is understandable. An independent confrontation can expose her and interfere with the proper process; explain your reporting role instead."
         },
         {
          "style": "compare-coach",
-         "text": "Compare “I’ll talk to him” with “What would you like to happen? Here are the routes you could use.” The second keeps her in control."
+         "text": "Compare a promise to settle it yourself with an explanation of where the concern goes and what support you can offer. The second is honest about your authority."
         },
         {
          "style": "reflective-prompt",
-         "text": "When you want to protect someone, how do you check that the help you have in mind is the help they want?"
+         "text": "What would help her understand the next step without promising control over an agency process?"
         }
        ],
        "next": "r2-her-choice"
       },
       {
        "id": "report-it-for-her",
-       "text": "Tell her you are going to forward this to HR today, because conduct like this has to be reported and she should not have to carry the weight of it alone.",
+       "text": "Say you will send the account to the agency and that the conversation is now finished, without explaining the process or asking what support she needs.",
        "measures": {
-        "learning": "low",
+        "learning": "medium",
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "Her face changes. She asks you not to, and says she came to you because you are not her supervisor. You realize you were about to take her decision away from her.",
+       "consequence": "She asks whether the colleague will learn that she spoke to you and what happens after the report. You have not explained your responsibilities or the limits of what you can promise. Reporting through the appropriate route is valid, but ending the conversation leaves her questions about the process and support unanswered.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "You took the conduct seriously, which matters. But the duty to report immediately belongs to managers and supervisors. As a colleague, your part is to ask her first and encourage her to use a route, not to decide for her."
+         "text": "The gap is not the decision to use an appropriate reporting route. It is closing the conversation without explaining your responsibilities, the limits of confidentiality or available support."
         },
         {
          "style": "another-perspective",
-         "text": "From her side, telling one trusted colleague turned, in one sentence, into a report she did not choose. That can make her less likely to tell anyone next time."
+         "text": "A colleague can need a clear explanation and support while reporting proceeds. Those needs do not disappear when the account reaches someone with formal responsibility."
         }
        ],
        "next": "r2-her-choice"
@@ -3244,26 +3244,26 @@
     {
      "id": "r2-her-choice",
      "recovery": true,
-     "setup": "She is still at your desk, about to leave. She has not decided anything, and she has not heard what routes she has.",
+     "setup": "She is still at your desk, about to leave. You have not yet explained the reporting expectation, the process or the support she can choose.",
      "prompt": "What do you say before she goes?",
      "choices": [
       {
        "id": "her-call",
-       "text": "Say, “That’s your decision, not mine. What would help right now?” Then name the routes she could use, and ask whether she wants a note of what she said.",
+       "text": "Say, “I need to be clear about my responsibilities and what I can promise. Let us go over the reporting route and the support that would help you.”",
        "measures": {
         "learning": "high",
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "She sits back down. She says she wants to think about it, and asks for the list of routes. She asks you to write a short note of what she said, dated, and keep it unless she asks for it. You say you will, and that you will not share it without her say-so.",
+       "consequence": "She sits down again and asks you to explain. You describe the DHS employee reporting expectation and the appropriate route, without claiming that you can decide the outcome or keep the account unreported. She asks about union support and whether you can accompany her. You help find the contact and agree to accompany her while following the reporting expectation. You do not circulate the account or investigate it yourself.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You handed the decision back to her in one sentence, without a long apology, and gave her what she needed to choose. Build on it: check in once in the next few days, and let her decide whether to talk."
+         "text": "You corrected the earlier response by explaining your responsibilities and offering specific support. Follow through without promising a result you cannot control."
         },
         {
          "style": "another-perspective",
-         "text": "From her side, hearing “that’s your decision” after a misstep can restore more trust than any explanation of why you meant well."
+         "text": "An honest limit gives her information she can use, even if it is not what she hoped to hear. Support and respect for privacy still matter as the report proceeds."
         }
        ],
        "next": "d3-the-team-meeting"
@@ -3280,11 +3280,11 @@
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "A link is something, and the kind note matters. But a policy page is not the same as naming the routes with her and asking what she wants."
+         "text": "A policy link can help, but it does not replace explaining the applicable reporting expectation and what the available support options do."
         },
         {
          "style": "feed-forward",
-         "text": "If you send something afterward, add the specific routes and one line: “Any of these is yours to choose, or none.”"
+         "text": "Include current reporting contacts, distinguish them from support resources and state what you will do next within your role."
         }
        ],
        "next": "d3-the-team-meeting"
@@ -3301,11 +3301,11 @@
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Respecting a request for privacy is right. But privacy and information are not opposites. You can keep her confidence and still make sure she knows her options."
+         "text": "Respecting privacy means handling the account carefully, not promising to ignore reporting responsibilities. Explain those responsibilities and the support available."
         },
         {
          "style": "reflective-prompt",
-         "text": "What is the difference between pressure and making sure someone knows their choices?"
+         "text": "How can you avoid unnecessary disclosure while still following the appropriate reporting process?"
         }
        ],
        "next": "d3-the-team-meeting"
@@ -3317,8 +3317,8 @@
     "Asking one clarifying question before defending your own draft",
     "Examining a challenge against the source instead of agreeing or citing tenure",
     "Repairing your own brush-off briefly, in the room where it happened",
-    "Receiving a colleague’s private concern without judging it, and keeping the choice with her",
-    "Naming the routes and being honest about what a colleague who is not a supervisor can keep private",
+    "Receiving a colleague's concern seriously and explaining reporting responsibilities before promising privacy",
+    "Distinguishing agency reporting routes from support options and being honest about the limits of confidentiality",
     "Crediting a question with the person’s agreement, without exposing anything private"
    ],
    "this_week": [
@@ -5949,7 +5949,7 @@
    "Ask, admit, disagree, and examine what comes back",
    "A leader's first response shapes whether others speak"
   ],
-  "narration": "You started with a small reply: “We have already discussed that.” Every part of this course came back to what a reply like that teaches. Psychological safety is not comfort, and it is not lower standards. It is a shared expectation that a question, a mistake or a disagreement will be examined, not ridiculed or punished. You build it in small moves that other people can see. Ask a precise question. Receive one about your own work without defending first. Handle a mistake in the present, then learn from it. Lead the repair when you hold more power. Use the formal route when a concern needs one. The response to the first person who speaks, especially from a leader, shapes whether anyone else will. Go back to the moment you brought to mind at the start. What would you do differently now? Start there."
+  "narration": "The course began with a reply that referred to an earlier discussion without answering the question someone had just raised. That exchange illustrates how everyday responses can teach colleagues whether useful information will receive attention or be dismissed. Psychological safety supports candid questions, acknowledgment of mistakes and substantive disagreement alongside demanding standards and professional accountability. You can contribute by raising a precise concern, examining a question about your own work and explaining how an answer will return. When an error occurs, address the present need and then examine the conditions and choices that produced it. When your response causes harm, take responsibility within your authority and follow any reporting duties without waiting for repair. Return to the moment you considered at the beginning and identify one response you would now approach differently. Explain the reason for that change, then consider how another person would recognize it in your next working conversation."
  },
  "facilitator": {
   "purpose": "Help colleagues practice psychological safety as the readings define it: a shared expectation that asking, admitting a mistake, raising a concern or disagreeing will be examined rather than ridiculed or punished, with standards and formal routes still in place. The session gives people room to think out loud, try the simulation together and leave with one concrete practice, without ranking anyone, scoring participation or asking for personal disclosure.",
@@ -5966,7 +5966,7 @@
    "Share the agenda and the simulation premise a day ahead, so people who like to prepare can do so.",
    "Know the current contacts for Human Resources, the Equal Opportunity and Access Division and the Employee Assistance Program.",
    "If you supervise or manage, Policy 1436 requires you to report a protected-class allegation immediately to Human Resources or the agency Affirmative Action Officer and follow agency procedures.",
-   "DHS policy also directs supervisors to refer these complaints to the Equal Opportunity and Access Division and not to investigate them."
+   "DHS policy directs supervisors to promptly refer these complaints to Equal Opportunity and Access and consult that division about the appropriate action. Do not conduct an independent inquiry before referral."
   ],
   "agenda": [
    {
@@ -6014,7 +6014,7 @@
      "Ask: what is one thing that changed on your team because someone spoke up?"
     ],
     "notes": [
-     "If a protected-class harassment or discrimination concern surfaces, thank the person, do not discuss it in the group, and offer to talk privately right after. A facilitator who supervises or manages reports it immediately to Human Resources or the agency Affirmative Action Officer under Policy 1436 and follows agency procedures, without waiting for the session to end. A facilitator who does not supervise shares the routes privately, asks what the person wants, and does not investigate or ask for proof."
+     "If a concern surfaces, thank the person and move discussion of personal details out of the group. Explain applicable reporting responsibilities and support routes. Managers and supervisors report protected-class allegations or incidents immediately under Policy 1436 and follow agency procedures without waiting for the session to end. DHS also expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. Do not promise secrecy or investigate the account yourself."
     ]
    },
    {
@@ -6080,14 +6080,14 @@
     "say": [
      "Huddle: what is the work question, and who can answer it?",
      "Your own mistake: who relies on this, and what do they need from you right now?",
-     "The colleague's concern: whose decision is the next step, and what options does he have?"
+     "The colleague's concern: what are your reporting responsibilities, and what choices about support can you explain?"
     ]
    },
    {
     "moment": "Debriefing the third decision",
     "say": [
      "In the scenario, the team lead supervises the team, so telling him starts a report. If you supervise or manage, that duty is yours too, whoever the person reports to.",
-     "As a peer, the strongest move kept the choice with the newer team member and was honest about what each route would set in motion."
+     "As a peer, explain the DHS employee reporting expectation and the support available. Avoid promising secrecy or treating support options as substitutes for reporting."
     ]
    },
    {
@@ -6110,7 +6110,7 @@
    "If a person is asked to speak for a group: “Nobody here speaks for a whole community. Speak from your own experience if you choose to.”",
    "If someone raises protected-class harassment or discrimination, thank them, do not discuss it in the group, and offer to talk privately right after.",
    "If you supervise or manage, report it immediately to Human Resources or the agency Affirmative Action Officer under Policy 1436 and follow agency procedures. Do not wait for the session to end.",
-   "If you do not supervise, share the routes privately and ask what the person wants. Do not investigate or ask for proof."
+   "If you do not supervise, explain the DHS employee reporting expectation and share support routes privately. Do not promise secrecy, investigate or require proof before raising the concern."
   ],
   "follow_up": [
    "Two weeks later, ask the team which action plan item they tried and what they noticed.",
