@@ -3,18 +3,19 @@
   "queueCounts": {
     "community_context_and_directory_editorial_review": 3491,
     "accepted_authored_course_revision": 84,
-    "authored_learning_editorial_review": 4785,
+    "authored_learning_editorial_review": 4763,
     "authored_reference_or_tool_editorial_review": 600,
     "authored_policy_explanation_and_scope_review": 274,
     "recorded_transcript_fidelity_not_prose_rewrite": 232,
     "retained_after_complete_editorial_read": 6,
-    "recording_bound_course_authored_framing_only": 3
+    "recording_bound_course_authored_framing_only": 3,
+    "accepted_written_training_revision": 22
   },
   "acceptedAuthoredCoursePages": 84,
   "retainedEditorialResources": 6,
-  "totalEditoriallyReviewed": 90,
+  "totalEditoriallyReviewed": 112,
   "recordedTranscriptBodiesNotAwaitingRewrite": 232,
-  "authoredOrMixedPagesStillRequiringReview": 9153,
+  "authoredOrMixedPagesStillRequiringReview": 9131,
   "recordingBoundCoursePagesWithFramingReview": 3,
   "rebuiltLegacyDestinationsOutsideImportedInventory": 183,
   "canonicalSourceRecordsWithoutRetainedMapping": 1551,
@@ -29,5 +30,6 @@
     "Official quotations and synchronized speech are preserved at field level; mixed policy/context pages still require authored-framing review.",
     "Transcript fidelity and title/summary review remain separate obligations; preserving speech does not certify synchronization.",
     "Prepared and live revision counts are tracked in release receipts; this ledger is not a publication receipt."
-  ]
+  ],
+  "acceptedWrittenTrainingVersions": 22
 }

@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "slug": "training-cultural-humility-all-staff",
+      "legacyId": "training:cultural-humility:all-staff",
+      "route": "/trainings/cultural-humility?version=all-staff",
+      "readingSha256": "f3d455d47901545f8736797dc19249b822142ded643812d1f2de1a671ced204e",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-admin-support",
+      "legacyId": "training:cultural-humility:admin-support",
+      "route": "/trainings/cultural-humility?version=admin-support",
+      "readingSha256": "cf7ecd9eea4e9599f4136759470e4871d02c4aa39c423f2b5a5645d5c672833f",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-data-research",
+      "legacyId": "training:cultural-humility:data-research",
+      "route": "/trainings/cultural-humility?version=data-research",
+      "readingSha256": "7f03b6236cf13a03cd7d71fa1f67606a4dc33cecee098e868b30c1bcc76eaa84",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-eligibility-public",
+      "legacyId": "training:cultural-humility:eligibility-public",
+      "route": "/trainings/cultural-humility?version=eligibility-public",
+      "readingSha256": "094e4e6be26b6ab80d29d0f198d572760e975ab6597cca24d587431c010735ec",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-enterprise-services",
+      "legacyId": "training:cultural-humility:enterprise-services",
+      "route": "/trainings/cultural-humility?version=enterprise-services",
+      "readingSha256": "86265e3b51fb79d2550b79fc20de6282640e01cb4b90f575f73fcc4034bd3660",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-executive",
+      "legacyId": "training:cultural-humility:executive",
+      "route": "/trainings/cultural-humility?version=executive",
+      "readingSha256": "3dcf0fb22247efeaacec2eda2aabb6393b5089048ac80e85d33b4355d0edf05b",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-finance-contracts",
+      "legacyId": "training:cultural-humility:finance-contracts",
+      "route": "/trainings/cultural-humility?version=finance-contracts",
+      "readingSha256": "45fc9e8cc2d4501abeb05df7ec773b6bdecd630760183e5859b47e85755329d4",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-licensing-integrity",
+      "legacyId": "training:cultural-humility:licensing-integrity",
+      "route": "/trainings/cultural-humility?version=licensing-integrity",
+      "readingSha256": "ab99341036b5d5d5b8af95689d68df159374bea512c6066d5bc33370b8daa38f",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-managers",
+      "legacyId": "training:cultural-humility:managers",
+      "route": "/trainings/cultural-humility?version=managers",
+      "readingSha256": "3c0288ae109a065ef48604d214b306ec7366c6cdd3b3856c645aa77f92951d98",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-policy-program",
+      "legacyId": "training:cultural-humility:policy-program",
+      "route": "/trainings/cultural-humility?version=policy-program",
+      "readingSha256": "1152ae197f7534b4af680c4d1e132c70c6b996c62324a181b145d45286c70d3f",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-cultural-humility-supervisors",
+      "legacyId": "training:cultural-humility:supervisors",
+      "route": "/trainings/cultural-humility?version=supervisors",
+      "readingSha256": "d3cea1c45804e918f3ad937197c2468f82737e05dbcb2553d13024c93d250299",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-all-staff",
+      "legacyId": "training:psychological-safety:all-staff",
+      "route": "/trainings/psychological-safety?version=all-staff",
+      "readingSha256": "5b8b06733722d743404b12dfff965cf69013508589d8ca60a396f33d18f197f2",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-admin-support",
+      "legacyId": "training:psychological-safety:admin-support",
+      "route": "/trainings/psychological-safety?version=admin-support",
+      "readingSha256": "8fcceef3bf904dba12d6df0e8d501a507184d96ab6a2584330e04859fc0d7618",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-data-research",
+      "legacyId": "training:psychological-safety:data-research",
+      "route": "/trainings/psychological-safety?version=data-research",
+      "readingSha256": "252f6af4623625729d7490ca2d6b3a7191053c5c3c10420669f866677e208cba",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-eligibility-public",
+      "legacyId": "training:psychological-safety:eligibility-public",
+      "route": "/trainings/psychological-safety?version=eligibility-public",
+      "readingSha256": "e42413a12d57d353ac6203f35f22a4d5c5ec8d15018959c6b9b06e894ef54974",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-enterprise-services",
+      "legacyId": "training:psychological-safety:enterprise-services",
+      "route": "/trainings/psychological-safety?version=enterprise-services",
+      "readingSha256": "678f048e9c67f49f0bd3bcb6a24c3e1b4bd2935ee5953ce4b64125c551f79006",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-executive",
+      "legacyId": "training:psychological-safety:executive",
+      "route": "/trainings/psychological-safety?version=executive",
+      "readingSha256": "1cf45f2794c800a7f18719448163aa4353bd022e02f0155d713451dafcdd478a",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-finance-contracts",
+      "legacyId": "training:psychological-safety:finance-contracts",
+      "route": "/trainings/psychological-safety?version=finance-contracts",
+      "readingSha256": "2a641534286a06ef485bdcf6ba766281b0bcb35b85de3c37635399bc811aeabc",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-licensing-integrity",
+      "legacyId": "training:psychological-safety:licensing-integrity",
+      "route": "/trainings/psychological-safety?version=licensing-integrity",
+      "readingSha256": "3618db55dd2d03a5fe2945a5e11a859a1b8f9887f98c677912c271de1ed356aa",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-managers",
+      "legacyId": "training:psychological-safety:managers",
+      "route": "/trainings/psychological-safety?version=managers",
+      "readingSha256": "d7577c5c74bdf3079b9de908fe382d5307cda4690e2de7c1ba89513999a15823",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-policy-program",
+      "legacyId": "training:psychological-safety:policy-program",
+      "route": "/trainings/psychological-safety?version=policy-program",
+      "readingSha256": "6b7c4375966aed6f5307a2d7f8d4ee95b05895d9bbc64e2771936fc54672f578",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    },
+    {
+      "slug": "training-psychological-safety-supervisors",
+      "legacyId": "training:psychological-safety:supervisors",
+      "route": "/trainings/psychological-safety?version=supervisors",
+      "readingSha256": "cfe401cb66cf460e97d5d26cb6a40c500759aa64e38746879212cb2bdca8b60c",
+      "review": {
+        "status": "accepted_written_training_revision",
+        "date": "2026-11-16",
+        "receipt": "data/editorial/reviews/2026-11-16-written-training-review.json",
+        "receiptSha256": "c25cd8fa33e7e647dd365a177f96746f4c80e2bda3f857c77bf4f5ad7b6704d8",
+        "scope": "Generated reading, title and summary from the reviewed written course; recorded media and cited readings are separate."
+      }
+    }
+  ]
+}
