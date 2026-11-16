@@ -35003,6 +35003,622 @@
           "The transfer prompt asks which question would help while its options are statements; left as is in an unscored reflection."
         ]
       }
+    },
+    {
+      "courseId": "cq-eritrean-minnesota",
+      "sourceSha256": "fa3dc9209e9165a4c3381009bd8847be52dc0ca677d7893ff2daffc164a3bb13",
+      "changes": [
+        {
+          "path": [
+            "course",
+            "coverAlt"
+          ],
+          "before": "An Eritrean American family of three generations reviews a form with an Eritrean American county worker.",
+          "after": "Four adults look at a document together around a table.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "learning",
+            "takeaways",
+            3
+          ],
+          "before": "In Minnesota, the Department of Health's cumulative table counts nearly six hundred primary refugee arrivals from Eritrea over the past four decades, with 117 in the most recent year, one of the larger groups after the top four origin countries.",
+          "after": "The Minnesota Department of Health reported 117 primary arrivals from Eritrea in 2024.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "context"
+          ],
+          "before": "Practice case: Daniel, a DSD policy analyst, is drafting background for an engagement plan on day services. He finds a line in an old planning document that describes Eritreans as a subgroup of the Ethiopian community and proposes to reach them only through an Ethiopian community organization. His colleague Selam says she is not sure that is accurate. The plan is due for review next week, and Daniel wants it to be right.",
+          "after": "Fictional practice case: Daniel, a DSD policy analyst, is drafting background for an engagement plan on day services. He finds a line in an old planning document that describes Eritreans as a subgroup of the Ethiopian community and proposes to reach them only through an Ethiopian community organization. His colleague Selam says she is not sure that is accurate. The plan is due for review next week, and Daniel wants it to be right.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "label"
+          ],
+          "before": "Correct the description to treat Eritrean and Ethiopian communities as distinct with shared ties, and add outreach through Eritrean-led organizations such as the Eritrean Community Center of Minnesota.",
+          "after": "Correct the description to recognize distinct national communities and shared ties. Contact Eritrean-led organizations, check their current capacity, and invite their input without assuming any one group represents everyone.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "scenario",
+            "options",
+            2,
+            "response"
+          ],
+          "before": "This is the strongest choice. It is accurate, respects national identity, and adds a direct route to the community while keeping room for shared connections.",
+          "after": "This is the strongest choice. It corrects the description and makes room for direct input while recognizing that no single organization speaks for every person.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Eritrea sits on the Red Sea in the Horn of Africa. Italy made it a colony in the late eighteen-hundreds, and Britain administered it during and after the Second World War. In the early nineteen-fifties it was joined to Ethiopia in a federation, and over the next decade Ethiopia steadily reduced Eritrea's self-government and then annexed it. A war for independence followed and lasted about thirty years. Eritrea became independent in the early nineteen-nineties after a referendum in which nearly every voter chose independence.</p><p>Peace did not last. In the late nineteen-nineties a border dispute with Ethiopia became a full war that killed tens of thousands of soldiers. Since then, the government has kept the country on a war footing. National service is compulsory for men and women from eighteen to forty and is officially limited to eighteen months, but Human Rights Watch and others report that it has often been indefinite since the border war. Families of people who avoid service can be punished. Elections have been postponed, and only four religious bodies are allowed to operate. As a result, Eritreans, many of them young, have left in large numbers.</p><p>The routes out are long and dangerous. The Migration Policy Institute describes Eritreans crossing into Ethiopia and Sudan, where many lived for years in camps or cities, and some moving on through Libya and across the Mediterranean, or through Egypt and toward Israel and the Middle East. Trafficking, detention and extortion along these routes are well documented. Recent wars in Sudan and in northern Ethiopia have made those first countries of refuge less safe.</p><p>In Minnesota, the Department of Health's cumulative table counts nearly six hundred primary refugee arrivals from Eritrea over the past four decades, with 117 in the most recent year, one of the larger groups after the top four origin countries. The real community is larger. Many Eritreans came to Minnesota from other states, through family, or through asylum, and some children were born here. The Eritrean Community Center of Minnesota in St. Paul connects Eritrean Americans to services and culture.</p>",
+          "after": "<p>Eritrea sits on the Red Sea in the Horn of Africa. Italy made it a colony in the late eighteen-hundreds, and Britain administered it during and after the Second World War. In the early nineteen-fifties it was joined to Ethiopia in a federation, and over the next decade Ethiopia steadily reduced Eritrea's self-government and then annexed it. A war for independence followed and lasted about thirty years. Eritrea became independent in 1993 after a referendum in which nearly every voter chose independence.</p><p>Peace did not last. From 1998 to 2000 a border dispute with Ethiopia became a full war that killed tens of thousands of soldiers. Since then, the government has kept the country on a war footing. Human Rights Watch reported in 2024 that national service is compulsory for men and women from eighteen to forty, officially limited to eighteen months, but often indefinite since the border war. Its report describes punishment of relatives of people who evade service, postponed elections and recognition of only four religious bodies. As a result, Eritreans, many of them young, have left in large numbers.</p><p>The routes out are long and dangerous. The Migration Policy Institute describes Eritreans crossing into Ethiopia and Sudan, where many lived for years in camps or cities, and some moving on through Libya and across the Mediterranean, or through Egypt and toward Israel and the Middle East. Trafficking, detention and extortion along these routes are well documented. Recent wars in Sudan and in northern Ethiopia have made those first countries of refuge less safe.</p><p>The Minnesota Department of Health reported 117 primary arrivals from Eritrea in 2024. Primary arrivals are people initially resettled in Minnesota, not everyone who lives here or a count of the whole community. People also arrive through other routes or move here from other states. The Eritrean Community Center of Minnesota in St. Paul connects Eritrean Americans to services and culture.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "Eritrean Minnesotans carry a history of a long independence war, a border war and indefinite national service that has pushed many to leave through dangerous routes. Arrival data show only part of the community.",
+          "after": "Eritrea’s independence struggle, border war and reported indefinite national service help explain some migration histories. Arrival data do not describe every Eritrean Minnesotan or any individual’s experience.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "cards",
+            1,
+            "back"
+          ],
+          "before": "Eritrean Orthodox Tewahedo Church, Roman Catholic Church, Evangelical Lutheran Church, and Sunni Islam. Other groups have faced persecution.",
+          "after": "Human Rights Watch reported in 2024 that four religious bodies were recognized: Eritrean Orthodox Tewahedo, Roman Catholic, Evangelical Lutheran and Sunni Islam. Other groups faced persecution.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            2,
+            "cards",
+            3,
+            "back"
+          ],
+          "before": "A personal name followed by the father's given name, with no shared family surname. Women keep their names at marriage.",
+          "after": "One common pattern uses a personal name followed by a parent’s given name. Practices and documents vary; confirm the person’s name.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            0,
+            "blocks",
+            3,
+            "body"
+          ],
+          "before": "<p>Practice case: Daniel, a DSD policy analyst, is drafting background for an engagement plan on day services. He finds a line in an old planning document that describes Eritreans as a subgroup of the Ethiopian community and proposes to reach them only through an Ethiopian community organization. His colleague Selam says she is not sure that is accurate. The plan is due for review next week, and Daniel wants it to be right.</p>",
+          "after": "<p>Fictional practice case: Daniel, a DSD policy analyst, is drafting background for an engagement plan on day services. He finds a line in an old planning document that describes Eritreans as a subgroup of the Ethiopian community and proposes to reach them only through an Ethiopian community organization. His colleague Selam says she is not sure that is accurate. The plan is due for review next week, and Daniel wants it to be right.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "takeaways",
+            3
+          ],
+          "before": "On forms and in data, list Eritrea and Ethiopia separately, and let people identify their own country of origin and ethnicity.",
+          "after": "When authorized forms or data group Eritrea and Ethiopia incorrectly, raise the issue with the responsible program or data owner.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "evidence"
+          ],
+          "before": "Check whether your interpreter request process lets you record a preference for a different interpreter without a reason. If not, raise the gap with your supervisor or the language access lead.",
+          "after": "Ask your language access lead how to request a different qualified interpreter and record only the preference needed under the applicable process.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Check whether your interpreter request process lets you record a preference for a different interpreter without a reason. If not, raise the gap with your supervisor or the language access lead.",
+          "after": "Ask your language access lead how to request a different qualified interpreter and record only the preference needed under the applicable process.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "context"
+          ],
+          "before": "Practice case: Aster, an Eritrean mother, meets with Kevin, a county disability services worker, about her daughter's services. The Tigrinya interpreter introduces himself and mentions that he grew up in Mekelle, a city in Ethiopia. Aster becomes quiet and gives short answers. After the meeting, she asks Kevin in simple English whether she could have a different interpreter next time, but says she does not want to cause trouble.",
+          "after": "Fictional practice case: Aster, an Eritrean mother, meets with Kevin, a county disability services worker, about her daughter's services. The Tigrinya interpreter introduces himself and mentions that he grew up in Mekelle, a city in Ethiopia. Aster becomes quiet and gives short answers. After the meeting, she asks Kevin in simple English whether she could have a different interpreter next time, but says she does not want to cause trouble.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Thank Aster, note her preference in the file without judgment, and request a different qualified Tigrinya interpreter next time.",
+          "after": "Thank Aster and use the language-access process to request a different qualified interpreter. Record only the preference needed for that process.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "This is the strongest choice. It honors a reasonable preference, protects communication, and does not require Aster to explain or defend her concern.",
+          "after": "This is the strongest choice. Follow the language-access process, protect the information recorded, and do not require Aster to disclose personal history. Availability and timing depend on the process.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Eritrea recognizes nine ethnic groups: Tigrinya, Tigre, Saho, Afar, Bilen, Kunama, Nara, Hidareb (often called Beni Amer) and Rashaida. Each has its own language. Tigrinya speakers are the largest group, and Tigrinya is the language most Eritrean Minnesotans are likely to request, but Tigre, Arabic and others are also spoken. Arabic is widely used, especially among Muslim Eritreans and people from the lowlands. Many Eritreans also learned some Amharic, English or Italian through history, schooling or years spent in other countries.</p><p>Eritrea and Ethiopia share deep ties. Tigrinya is spoken in both Eritrea and the Tigray region of northern Ethiopia, and both countries use the Ge'ez script. Orthodox Christianity, food such as injera, coffee ceremonies, and family relationships cross the border. Many families have relatives in both countries. At the same time, Eritrea's national identity was forged through a long war with Ethiopia and a later border war. For many Eritreans, being described as Ethiopian is not a small mistake. Some Tigrinya speakers from Ethiopia, meanwhile, identify strongly as Tigrayan, and recent conflict in northern Ethiopia has added new pain and tension.</p><p>These facts matter for language access. A Tigrinya interpreter may be Eritrean or Ethiopian. Most interpreters are professionals who keep strict neutrality, and most clients will be fine with any qualified interpreter. But some people will worry about confidentiality in a small community, or about an interpreter's background or political ties. Do not assume someone's preference from their nationality. Ask neutrally: Is this interpreter a good fit for you? Would you prefer a different interpreter next time? Also confirm the language itself. A Muslim Eritrean may prefer Arabic or Tigre, and an elder from a smaller ethnic group may prefer their own language.</p><p>On forms and in data, list Eritrea and Ethiopia separately, and let people identify their own country of origin and ethnicity. Grouping Eritreans under Ethiopian or East African can hide the community and its needs.</p>",
+          "after": "<p>Eritrea recognizes nine ethnic groups: Tigrinya, Tigre, Saho, Afar, Bilen, Kunama, Nara, Hidareb (often called Beni Amer) and Rashaida. Tigrinya speakers are the largest group. Tigrinya, Tigre, Arabic and other languages are spoken; language and ethnic identity do not have a simple one-to-one relationship. Arabic is widely used, especially among Muslim Eritreans and people from the lowlands. Many Eritreans also learned some Amharic, English or Italian through history, schooling or years spent in other countries.</p><p>Eritrea and Ethiopia share deep ties. Tigrinya is spoken in both Eritrea and the Tigray region of northern Ethiopia, and some languages in both countries use the Ge'ez script. Orthodox Christianity, food such as injera, coffee ceremonies, and family relationships cross the border. Many families have relatives in both countries. At the same time, Eritrea's national identity was forged through a long war with Ethiopia and a later border war. For many Eritreans, being described as Ethiopian is not a small mistake. Some Tigrinya speakers from Ethiopia, meanwhile, identify strongly as Tigrayan, and recent conflict in northern Ethiopia has added new pain and tension.</p><p>These facts matter for language access. A Tigrinya interpreter may be Eritrean or Ethiopian. Qualified interpreters have professional responsibilities. Some people will worry about confidentiality in a small community, or about an interpreter's background or political ties. Do not assume someone's preference from their nationality. Ask neutrally: Is this interpreter a good fit for you? Would you prefer a different interpreter next time? Also confirm the language itself. Ask each person which language they prefer.</p><p>When authorized forms or data group Eritrea and Ethiopia incorrectly, raise the issue with the responsible program or data owner. Collect only information needed for an authorized purpose. Grouping Eritreans under Ethiopian or East African can hide the community and its needs.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            2,
+            "body"
+          ],
+          "before": "<p>Practice case: Aster, an Eritrean mother, meets with Kevin, a county disability services worker, about her daughter's services. The Tigrinya interpreter introduces himself and mentions that he grew up in Mekelle, a city in Ethiopia. Aster becomes quiet and gives short answers. After the meeting, she asks Kevin in simple English whether she could have a different interpreter next time, but says she does not want to cause trouble.</p>",
+          "after": "<p>Fictional practice case: Aster, an Eritrean mother, meets with Kevin, a county disability services worker, about her daughter's services. The Tigrinya interpreter introduces himself and mentions that he grew up in Mekelle, a city in Ethiopia. Aster becomes quiet and gives short answers. After the meeting, she asks Kevin in simple English whether she could have a different interpreter next time, but says she does not want to cause trouble.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            1,
+            "blocks",
+            3,
+            "body"
+          ],
+          "before": "<p>Check whether your interpreter request process lets you record a preference for a different interpreter without a reason. If not, raise the gap with your supervisor or the language access lead.</p>",
+          "after": "<p>Ask your language access lead how to request a different qualified interpreter and record only the preference needed under the applicable process.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "objectives",
+            2
+          ],
+          "before": "Describe how Eritrean names are structured and how that affects records.",
+          "after": "Describe one common naming pattern and why staff should confirm the names in a person’s records.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "evidence"
+          ],
+          "before": "Share a short note with your team explaining patronymic naming, in which a person's second name is the father's given name. Suggest it be added to the team's reference materials for record review.",
+          "after": "Explain that patronymic naming is one possible pattern, while names and documents vary. Use the program’s standard verification process and ask the person how their name appears in their records.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "learning",
+            "appliedNextStep"
+          ],
+          "before": "Share a short note with your team explaining patronymic naming, in which a person's second name is the father's given name. Suggest it be added to the team's reference materials for record review.",
+          "after": "Explain that patronymic naming is one possible pattern, while names and documents vary. Use the program’s standard verification process and ask the person how their name appears in their records.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "context"
+          ],
+          "before": "Practice case: Yonas, a DHS eligibility worker, is reviewing a household case. The mother is listed as Helen Tesfay, the father as Berhane Kidane, and the two children as Luwam Berhane and Robel Berhane. A colleague on the quality team flags the case because the mother's last name does not match anyone else's and asks Yonas to confirm she is part of the household. Yonas wants to handle this respectfully.",
+          "after": "Fictional practice case: Yonas, a DHS eligibility worker, is reviewing a household case. The mother is listed as Helen Tesfay, the father as Berhane Kidane, and the two children as Luwam Berhane and Robel Berhane. A colleague on the quality team flags the case because the mother's last name does not match anyone else's and asks Yonas to confirm she is part of the household. Yonas wants to handle this respectfully.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "scenario",
+            "options",
+            0,
+            "response"
+          ],
+          "before": "This is the strongest choice. It corrects the colleague's assumption with accurate context and uses the program's normal rules for household composition, which do not depend on shared surnames.",
+          "after": "This is the strongest choice. Different names do not establish household relationships. Follow the program's applicable verification process without requiring a family to share a surname.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Eritreans are religiously diverse. The Eritrean government officially recognizes four religious bodies: the Eritrean Orthodox Tewahedo Church, the Roman Catholic Church, the Evangelical Lutheran Church, and Sunni Islam. Christians and Muslims each make up a large share of the population. Other groups, including Pentecostal and other evangelical Christians and Jehovah's Witnesses, have faced arrest and detention, and even leaders of recognized churches have been imprisoned. For some Eritrean Minnesotans, faith is one of the reasons they left. In Minnesota, Eritreans may belong to Orthodox, Catholic, Lutheran, Pentecostal or other churches or to mosques, some of them shared with Ethiopian or other East African communities, and some people are not religious.</p><p>Faith can shape daily routines. Orthodox Christians in the region often fast on Wednesdays and Fridays and during longer fasting periods, especially before Easter, avoiding meat, eggs and dairy. Muslim Eritreans may fast during Ramadan and pray at set times. Practice varies widely from person to person. If a meeting involves food or falls on a major holy day, it is fine to ask about preferences, and it is kind to be flexible when someone mentions a fast or observance.</p><p>Naming follows a pattern shared with many Ethiopians. A person has a personal given name followed by their father's given name, and sometimes their grandfather's name. There is no shared family surname. A woman does not change her name at marriage. This means that a mother, father and children usually have different second names, and a child's second name matches the father's first name. On American forms, the father's name is typically entered as a last name. Staff who expect a shared family surname may think records are mismatched, or may address people incorrectly.</p><p>Families are often closely connected across countries. Many people support relatives in Eritrea, in refugee camps, or in other countries. Extended family and elders carry weight in decisions for many families. As always, these are patterns. Ask how a person wants to be addressed, which names appear on their documents, and who they want involved.</p>",
+          "after": "<p>Eritreans are religiously diverse. Human Rights Watch reported in 2024 that the Eritrean government recognized four religious bodies: the Eritrean Orthodox Tewahedo Church, the Roman Catholic Church, the Evangelical Lutheran Church, and Sunni Islam. Christians and Muslims each make up a large share of the population. Other groups, including Pentecostal and other evangelical Christians and Jehovah's Witnesses, have faced arrest and detention, and even leaders of recognized churches have been imprisoned. For some Eritrean Minnesotans, faith is one of the reasons they left. In Minnesota, Eritreans may belong to Orthodox, Catholic, Lutheran, Pentecostal or other churches or to mosques, some of them shared with Ethiopian or other East African communities, and some people are not religious.</p><p>Faith can shape daily routines. Orthodox Christians in the region often fast on Wednesdays and Fridays and during longer fasting periods, especially before Easter, avoiding meat, eggs and dairy. Muslim Eritreans may fast during Ramadan and pray at set times. Practice varies widely from person to person. If a meeting involves food or falls on a major holy day, it is fine to ask about preferences, and it is kind to be flexible when someone mentions a fast or observance.</p><p>Naming follows a pattern shared with many Ethiopians. One common pattern uses a personal given name followed by a parent's given name, sometimes with a grandparent's name. Naming practices and documents vary; Eritrea's 2015 civil code also provides family-name options. Household members may have different names, and forms may place a name in a family-name field. Staff who expect a shared family surname may think records are mismatched, or may address people incorrectly.</p><p>Families are often closely connected across countries. Many people support relatives in Eritrea, in refugee camps, or in other countries. Ask how a person wants to be addressed, which names appear on their documents, and who they want involved. Involvement does not by itself authorize disclosure or decision-making; follow the applicable consent and authority rules.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "Eritreans include Orthodox, Catholic, Lutheran, other Christian and Muslim believers, and names follow a given name plus father's name pattern without a family surname. Ask rather than assume.",
+          "after": "Eritreans have diverse faiths and naming practices. Confirm each person’s preferred name and documents, and ask about individual needs rather than making assumptions.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            2,
+            "body"
+          ],
+          "before": "<p>Practice case: Yonas, a DHS eligibility worker, is reviewing a household case. The mother is listed as Helen Tesfay, the father as Berhane Kidane, and the two children as Luwam Berhane and Robel Berhane. A colleague on the quality team flags the case because the mother's last name does not match anyone else's and asks Yonas to confirm she is part of the household. Yonas wants to handle this respectfully.</p>",
+          "after": "<p>Fictional practice case: Yonas, a DHS eligibility worker, is reviewing a household case. The mother is listed as Helen Tesfay, the father as Berhane Kidane, and the two children as Luwam Berhane and Robel Berhane. A colleague on the quality team flags the case because the mother's last name does not match anyone else's and asks Yonas to confirm she is part of the household. Yonas wants to handle this respectfully.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            3,
+            "body"
+          ],
+          "before": "<p>Share a short note with your team explaining patronymic naming, in which a person's second name is the father's given name. Suggest it be added to the team's reference materials for record review.</p>",
+          "after": "<p>Explain that patronymic naming is one possible pattern, while names and documents vary. Use the program’s standard verification process and ask the person how their name appears in their records.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            5,
+            "feedbackCorrect"
+          ],
+          "before": "Eritrean names usually consist of a personal name followed by the father's given name. There is no shared family surname, and women keep their own names at marriage. Always confirm how names appear on a person's documents.",
+          "after": "In this naming pattern, a child’s second name is the father’s given name. Practices and documents vary, so confirm the names a person uses.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            2,
+            "blocks",
+            5,
+            "feedbackIncorrect"
+          ],
+          "before": "Eritrean names usually consist of a personal name followed by the father's given name. There is no shared family surname, and women keep their own names at marriage. Always confirm how names appear on a person's documents.",
+          "after": "In this naming pattern, a child’s second name is the father’s given name. Practices and documents vary, so confirm the names a person uses.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "context"
+          ],
+          "before": "Practice case: Freweini, a woman in her twenties who arrived recently after several years in Ethiopia, is applying for services with help from Mark, a county worker. When Mark asks for her previous addresses, she hesitates and asks who will see the information. Mark's form also has an optional comment box where a previous worker had noted a client's reasons for leaving Eritrea. Mark is unsure what to say.",
+          "after": "Fictional practice case: Freweini, a woman in her twenties who arrived recently after several years in Ethiopia, is applying for services with help from Mark, a county worker. When Mark asks for her previous addresses, she hesitates and asks who will see the information. Mark's form also has an optional comment box where a previous worker had recorded a client's reasons for leaving Eritrea. Mark is unsure what to say.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "label"
+          ],
+          "before": "Explain plainly why the program needs the addresses, who can see them under data practices rules, and that she does not need to explain why she left Eritrea; leave the optional comment box blank.",
+          "after": "Use the approved program notice to explain the purpose, whether the information is required, consequences of providing or refusing it, and authorized recipients. Leave the optional box unused if the history is unnecessary; follow records rules for any existing entry.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "scenario",
+            "options",
+            1,
+            "response"
+          ],
+          "before": "This is the strongest choice. It gives an accurate answer, respects her concern, collects only what is required, and avoids recording sensitive history the program does not need.",
+          "after": "This is the strongest choice. Use the applicable notice and avoid collecting unnecessary history. Follow records rules for any existing entry; do not erase it simply because it is sensitive.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            0,
+            "body"
+          ],
+          "before": "<p>Many Eritrean Minnesotans are well established, with long work histories, businesses, churches and community organizations. Others arrived more recently after years in camps or cities in Ethiopia, Sudan or elsewhere. Barriers vary. Some people have limited formal schooling because national service interrupted their education. Some had schooling and professions that are not recognized here. Recent arrivals may be adjusting to housing, work and the benefits system all at once, while also sending money to relatives abroad.</p><p>Caution toward government processes is understandable. The Migration Policy Institute reports that the Eritrean government requires members of the diaspora to pay a two percent tax on income, and that people may be asked to sign letters of apology to obtain documents from Eritrean consulates. Eritreans abroad hold a wide range of views about their government, and diaspora politics can be tense. Some people may worry about who will see their information or whether it could reach officials or community members with ties to them. They may be reluctant to discuss where they have lived, how they left, or who their family is.</p><p>For DHS staff, the answer is clarity and restraint. Explain why you are asking for information and who will see it. The Minnesota Government Data Practices Act governs how DHS classifies and protects the data it collects, and your program's notices explain people's rights. Collect immigration status only when a program rule requires it. Do not ask about political views, national service, or how someone traveled to the United States. Many people experienced detention, trafficking or loss along the way, and asking them to retell it can cause harm. If someone shares on their own, listen, acknowledge it, and bring the focus back to what they need.</p><p>Good questions help: Which language would you like us to use? Would you like the same interpreter next time, or a different one? How would you like your name written? Who would you like involved? Offer Eritrean-led organizations such as the Eritrean Community Center of Minnesota as an option, and refer status questions to immigration legal services.</p>",
+          "after": "<p>Many Eritrean Minnesotans are well established, with long work histories, businesses, churches and community organizations. Others arrived more recently after years in camps or cities in Ethiopia, Sudan or elsewhere. Barriers vary. Some people have limited formal schooling because national service interrupted their education. Some had schooling and professions that are not recognized here. Recent arrivals may be adjusting to housing, work and the benefits system all at once, while also sending money to relatives abroad.</p><p>Caution toward government processes is understandable. A 2025 Migration Policy Institute account describes a two percent diaspora tax and requests for letters of apology in connection with consular documents. This reporting does not establish any individual’s experience. Eritreans abroad hold a wide range of views about their government, and diaspora politics can be tense. Some people may worry about who will see their information or whether it could reach officials or community members with ties to them. They may be reluctant to discuss where they have lived, how they left, or who their family is.</p><p>For DHS staff, the answer is clarity and restraint. Explain why you are asking for information and who will see it. Use the approved program notice to explain the purpose and intended use, whether the person must provide the information, known consequences of providing or refusing it, and who is authorized to receive it. Ask the data practices contact if the notice or a question is unclear. Collect immigration information only for an authorized program purpose, following applicable rules and notices. Avoid unnecessary questions about political views, national service or travel. If information is required for an authorized process, follow that process and its applicable notice. Many people experienced detention, trafficking or loss along the way, and asking them to retell it can cause harm. If someone shares on their own, listen, acknowledge it, and bring the focus back to what they need.</p><p>Good questions help: Which language would you like us to use? Would you like the same interpreter next time, or a different one? How would you like your name written? Who would you like involved? Offer Eritrean-led organizations such as the Eritrean Community Center of Minnesota as an option, and refer status questions to immigration legal services.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            1,
+            "body"
+          ],
+          "before": "Explain why you ask and who sees the information, collect only what the service needs, and leave politics, national service and flight stories alone.",
+          "after": "Explain the applicable data practices notice, collect information for authorized purposes, and avoid unnecessary questions about personal history.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "course",
+            "lessons",
+            3,
+            "blocks",
+            2,
+            "body"
+          ],
+          "before": "<p>Practice case: Freweini, a woman in her twenties who arrived recently after several years in Ethiopia, is applying for services with help from Mark, a county worker. When Mark asks for her previous addresses, she hesitates and asks who will see the information. Mark's form also has an optional comment box where a previous worker had noted a client's reasons for leaving Eritrea. Mark is unsure what to say.</p>",
+          "after": "<p>Fictional practice case: Freweini, a woman in her twenties who arrived recently after several years in Ethiopia, is applying for services with help from Mark, a county worker. When Mark asks for her previous addresses, she hesitates and asks who will see the information. Mark's form also has an optional comment box where a previous worker had recorded a client's reasons for leaving Eritrea. Mark is unsure what to say.</p>",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            1
+          ],
+          "before": "Ask whether the interpreter is a good fit and honor requests for a different one without requiring a reason.",
+          "after": "Ask whether the interpreter is a good fit and use the language-access process for a request for someone different.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            0,
+            "items",
+            2
+          ],
+          "before": "Record interpreter preferences so the person does not have to repeat them.",
+          "after": "Record only the interpreter preference needed under the applicable process.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            0
+          ],
+          "before": "Expect a given name plus father's name, with no shared family surname.",
+          "after": "Recognize that naming patterns vary; confirm the names on the person’s documents.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            1
+          ],
+          "before": "Do not flag households because members have different last names.",
+          "after": "Do not infer household composition from whether names match; follow standard verification.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            2
+          ],
+          "before": "List Eritrea and Ethiopia separately on forms and in data.",
+          "after": "Raise inaccurate country categories with the responsible form or data owner.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            1,
+            "items",
+            3
+          ],
+          "before": "Let people identify their own country of origin and ethnicity.",
+          "after": "Let people identify themselves where the information is needed for an authorized purpose.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            0
+          ],
+          "before": "Explain why each question is asked and who will see the answer.",
+          "after": "Use the approved notice to explain purpose, whether a response is required, known consequences, and authorized recipients.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            1
+          ],
+          "before": "Collect immigration status only when a program rule requires it.",
+          "after": "Collect immigration information only for an authorized program purpose, following applicable rules and notices.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "jobAid",
+            "sections",
+            2,
+            "items",
+            2
+          ],
+          "before": "Do not ask about politics, national service or how someone traveled.",
+          "after": "Avoid unnecessary questions about politics, national service or travel; follow authorized requirements and notices.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "sources",
+            4,
+            "note"
+          ],
+          "before": "Supports 588 cumulative primary refugee arrivals from Eritrea. Understates the community, which also grew through secondary migration, asylum and family.",
+          "after": "Historical primary-arrival series; not a census of the community.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "sources",
+            5,
+            "note"
+          ],
+          "before": "Supports the given name plus father's name pattern, women keeping their names at marriage, and Orthodox fasting practices. Profile focuses mainly on Tigrinya speakers from Ethiopia; used here for practices shared across the border.",
+          "after": "Profile focused mainly on Tigrinya speakers from Ethiopia; context does not establish a universal Eritrean naming practice. The 2015 Eritrean civil code describes naming and family-name options: https://www.wipo.int/wipolex/en/legislation/details/22800.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        },
+        {
+          "path": [
+            "sources",
+            6,
+            "note"
+          ],
+          "before": "Supports the center's stated mission of connecting Eritrean Americans in Minnesota to social services and to their culture. Organization's self-description.",
+          "after": "Supports the center's stated mission of connecting Eritrean Americans in Minnesota to social services and to their culture. Organization's self-description. Minnesota’s data practices guidance describes notice elements: https://mn.gov/admin/data-practices/data/warnings/tennessen/.",
+          "reason": "Clarify evidence limits and service responsibilities."
+        }
+      ],
+      "review": {
+        "status": "accepted",
+        "date": "2026-11-16",
+        "method": "Written course, assessment distinction and cited source-context review; recordings excluded."
+      }
     }
   ]
 }
