@@ -25,15 +25,14 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   return <div className="shell">
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     <h1>{selected ? selected.title : "Library"}</h1>
-    <p className="reading">Find guidance, tools and supporting evidence relevant to your work. Search by topic, program or responsibility, or explore a collection to develop a broader perspective. Review each resource’s context and sources as you consider its application to your situation.</p>
-    <p className="reading">Looking for a place to start learning? <Link href="/learn">Explore courses and paths for your role or work.</Link></p>
+    <p className="reading">Search by topic, program, or task, or open a collection to browse related resources. Read the source and its qualifications before applying guidance to a particular decision.</p>
     <form action="/library" role="search" style={{ maxWidth: "40rem" }}>
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} /><button className="button" type="submit">Search</button></div>
     </form>
     {query ? <>
-      <h2>{results.length ? `Results for “${query}”` : `No matches yet for “${query}”`}</h2>
+      <h2>{results.length ? `Results for “${query}”` : `Nothing found for “${query}”`}</h2>
       {!results.length ? <p className="reading">Try a program name or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
       <ul className="list">{results.map(hit => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
@@ -45,7 +44,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <div><span className="pill">{kindLabel(item.kind)}</span>{item.tier ? <span className={`pill ${item.tier}`}>{tierLabel(item.tier)}</span> : null}</div>
         <p>{item.summary.slice(0, 240)}</p>
       </li>)}</ul> : <>
-      <h2>Explore a collection</h2>
+      <h2>Collections</h2>
       <ul className="cards">{collections.map(c => <li className="card" key={c.id}><h3>{c.title}</h3><p>{c.count.toLocaleString("en-US")} resources</p><Link className="more" href={`/library?collection=${c.id}`}>Open {c.title}</Link></li>)}</ul>
     </>}
   </div>;

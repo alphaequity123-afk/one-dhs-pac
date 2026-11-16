@@ -6,7 +6,6 @@ const fixture = vi.hoisted(() => ({
   children: [{ slug: "example-lesson", title: "Apply the evidence", summary: "Practice using a source." }],
 }));
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true }));
-vi.mock("@/lib/learning/catalog", () => ({ pathwayCourses: async () => [] }));
 vi.mock("@/lib/auth", () => ({ currentOwner: async () => undefined }));
 vi.mock("@/lib/kb/source-links", () => ({ publishedSourceLinks: async () => ({}) }));
 vi.mock("@/lib/kb/resources", () => ({ getPublishedResource: async () => fixture.resource, publishedChildren: async () => fixture.children }));

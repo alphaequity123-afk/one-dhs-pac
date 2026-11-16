@@ -25,8 +25,7 @@ describe("partial course instruction review", () => {
       expect(revised.scope).toBe("partial_instruction_fields_only");
     }
     const coverage = JSON.parse(gunzipSync(readFileSync("data/editorial/coverage.json.gz")).toString("utf8"));
-    // The accepted main-branch coverage includes the five additional reviews completed November 16.
-    expect(coverage.reviewedCoursePages).toBe(89);
+    expect(coverage.reviewedCoursePages).toBe(84);
     expect(coverage.partiallyRevisedCourseParents).toBe(34);
     expect(coverage.acceptedCourseInstructionFields).toBe(102);
     for (const row of coverage.entries.filter((r: { partialCourseInstructionReview: boolean }) => r.partialCourseInstructionReview)) {

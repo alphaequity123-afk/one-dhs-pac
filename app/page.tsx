@@ -14,9 +14,9 @@ export const dynamic = "force-dynamic";
  * then three ways in). Owner rule 2026-11-15: the landing page stays as designed; only inner pages get calmer.
  */
 const pathways = [
-  { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Develop your knowledge and judgment through courses and pathways connected to your responsibilities, questions and professional interests.", href: "/learn", action: "Explore learning" },
-  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Examine a decision, draft or proposal with practical tools that help you consider evidence, perspectives and your next steps.", href: `${DSD_SITE}/practice`, action: "Explore guided practices" },
-  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Get to know Minnesota communities through their histories and perspectives, and bring more thoughtful questions to your work.", href: "/library?collection=minnesota-communities", action: "Explore communities" },
+  { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Courses, trainings and readings to build your understanding.", href: "/learn", action: "Open Learn" },
+  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Work through a real decision, meeting, process or review.", href: `${DSD_SITE}/practice`, action: "Open Practice" },
+  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Minnesota communities, their history and how to connect well.", href: "/library?collection=minnesota-communities", action: "Open Communities" },
 ] as const;
 
 export default function HomePage() {
@@ -26,7 +26,7 @@ export default function HomePage() {
     <section className="home-hero" aria-labelledby="home-title">
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
-        <p>Support for the work you do and the people you serve. Explore learning, guidance and practical tools for equity across the Minnesota Department of Human Services.</p>
+        <p>Learning, guidance and tools for equity in the work and workplace of the Minnesota Department of Human Services.</p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
       <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
@@ -44,7 +44,7 @@ export default function HomePage() {
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
-        <h2 id="pilot-pathways">Find a place to begin</h2>
+        <h2 id="pilot-pathways">Three ways in</h2>
         <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
           <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 760px) 33vw, 100vw" />
           <div>
@@ -76,9 +76,9 @@ export default function HomePage() {
       <section className="pilot-section" aria-labelledby="pilot-more">
         <h2 id="pilot-more">For your work</h2>
         <ul className="pilot-list">
-          <li><Link href="/work"><strong>Your work</strong><span>Find learning and tools for your responsibilities, with room to explore beyond your role.</span></Link></li>
+          <li><Link href="/work"><strong>Your work</strong><span>What fits your job family first, and work from other job families.</span></Link></li>
           <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>
-          <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Explore everyday situations through your role, and practice asking questions that leave room to learn.</span></Link></li>
+          <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
           <li><Link href="/work?family=executive"><strong>Leadership and the program</strong><span>Resources for decisions that span teams and administrations.</span></Link></li>
         </ul>
       </section>
