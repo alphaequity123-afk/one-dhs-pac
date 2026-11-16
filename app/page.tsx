@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AskForm } from "@/components/ask-form";
-import { FamilyPicker } from "@/components/family-picker";
+import { AreaPicker, FamilyPicker } from "@/components/family-picker";
+import { AREAS, AREA_COOKIE, parseArea } from "@/lib/workforce/areas";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
 import { cookies } from "next/headers";
@@ -18,13 +19,16 @@ const TASKS: Array<[string, string]> = [
 ];
 
 export default async function HomePage() {
-  const family = parseFamily((await cookies()).get(FAMILY_COOKIE)?.value);
+  const jar = await cookies();
+  const family = parseFamily(jar.get(FAMILY_COOKIE)?.value);
+  const area = parseArea(jar.get(AREA_COOKIE)?.value);
   const familyTitle = JOB_FAMILIES.find(f => f.id === family)?.title;
   return <>
     <section className="hero"><div className="shell">
       <h1>People, Access and Culture</h1>
       <p className="lede">Ask a question about your work, or start from a task.</p>
-      <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
+      <div className="pickers"><FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
+      <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} /></div>
       <AskForm compact />
       <ul className="tasks" aria-label="Common tasks">{TASKS.map(([label, question]) => <li key={label}><Link href={`/ask?q=${encodeURIComponent(question)}`}>{label}</Link></li>)}</ul>
     </div></section>
@@ -32,6 +36,7 @@ export default async function HomePage() {
       <h2>Browse</h2>
       <ul className="cards">
         <li className="card"><h3><Link href="/work">Your work</Link></h3><p>{familyTitle ? `What fits ${familyTitle.toLowerCase()} first, and work from other job families.` : "What fits your job family first."}</p></li>
+        <li className="card"><h3><Link href="/areas">Across DHS</Link></h3><p>Each administration, office and division, and what concerns its work.</p></li>
         <li className="card"><h3><Link href="/learn">Learn</Link></h3><p>Courses by outcome and level.</p></li>
         <li className="card"><h3><Link href="/library">Library</Link></h3><p>Policies, tools and readings.</p></li>
         <li className="card"><h3><Link href="/library?collection=minnesota-communities">Minnesota communities</Link></h3><p>Histories, perspectives and organizations.</p></li>

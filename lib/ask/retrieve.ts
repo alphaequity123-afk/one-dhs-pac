@@ -20,7 +20,7 @@ export type RetrievedPassage = {
   semanticRank: number | null;
 };
 
-export type RetrieveOptions = { limit?: number; tiers?: string[]; collections?: string[]; family?: string | null };
+export type RetrieveOptions = { limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
 
 export function vectorLiteral(values: number[] | null): string | null {
   return values ? `[${values.join(",")}]` : null;
@@ -40,7 +40,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     select s.passage_id, s.resource_id, s.score, s.keyword_rank, s.semantic_rank,
            r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url, p.heading, p.content
     from search_passages(${keywordQuery(question)}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
-                         ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text) s
+                         ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text) s
     join passages p on p.id = s.passage_id
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
@@ -74,8 +74,8 @@ export async function relatedFor(resourceIds: string[], family: string | null, e
 }
 
 export type GraphNode = {
-  resourceId: string; slug: string; title: string; competencies: string[]; deepFor: string[]; fromDsd: boolean;
-  connected: Array<{ title: string; kind: string; deepFor: string[]; fromDsd: boolean }>;
+  resourceId: string; slug: string; title: string; competencies: string[]; deepFor: string[]; fromDsd: boolean; areas: string[];
+  connected: Array<{ title: string; kind: string; deepFor: string[]; fromDsd: boolean; areas: string[] }>;
 };
 
 /**
@@ -85,18 +85,20 @@ export type GraphNode = {
  */
 export async function graphContext(resourceIds: string[], family: string | null): Promise<GraphNode[]> {
   if (!resourceIds.length) return [];
-  const rows = await sql()<Array<{ resource_id: string; slug: string; title: string; competencies: string[] | null; deep_for: string[] | null; origin_unit: string | null;
-    connected: Array<{ title: string; kind: string; deep_for: string[] | null; origin_unit: string | null }> | null }>>`
+  const rows = await sql()<Array<{ resource_id: string; slug: string; title: string; competencies: string[] | null; deep_for: string[] | null; origin_unit: string | null; areas: string[] | null;
+    connected: Array<{ title: string; kind: string; deep_for: string[] | null; origin_unit: string | null; areas: string[] | null }> | null }>>`
     with tops as (select distinct coalesce(s.parent_id, s.id) as id from resources s where s.id = any(${resourceIds}::uuid[]))
     select r.id as resource_id, r.slug, r.title, r.origin_unit,
       (select array_agg(c.competency_id order by c.rank) from resource_competencies c where c.resource_id = r.id) as competencies,
       (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = r.id and j.depth = 'deep') as deep_for,
+      (select array_agg(ra.area_id) from resource_areas ra where ra.resource_id = r.id) as areas,
       (select json_agg(json_build_object('title', n.title, 'kind', g.kind, 'origin_unit', n.origin_unit,
-                 'deep_for', (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = n.id and j.depth = 'deep')))
+                 'deep_for', (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = n.id and j.depth = 'deep'),
+                 'areas', (select array_agg(ra.area_id) from resource_areas ra where ra.resource_id = n.id)))
          from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id) as connected
     from tops t join resources r on r.id = t.id`;
   return rows.map(row => ({
-    resourceId: row.resource_id, slug: row.slug, title: row.title, competencies: row.competencies ?? [], deepFor: row.deep_for ?? [], fromDsd: row.origin_unit === "dsd",
-    connected: (row.connected ?? []).slice(0, 4).map(n => ({ title: n.title, kind: n.kind, deepFor: n.deep_for ?? [], fromDsd: n.origin_unit === "dsd" })),
+    resourceId: row.resource_id, slug: row.slug, title: row.title, competencies: row.competencies ?? [], deepFor: row.deep_for ?? [], fromDsd: row.origin_unit === "dsd", areas: row.areas ?? [],
+    connected: (row.connected ?? []).slice(0, 4).map(n => ({ title: n.title, kind: n.kind, deepFor: n.deep_for ?? [], fromDsd: n.origin_unit === "dsd", areas: n.areas ?? [] })),
   }));
 }

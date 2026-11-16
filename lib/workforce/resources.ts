@@ -39,3 +39,27 @@ export async function crossFamilyResources(family: string, max = 8): Promise<Cro
       order by o.job_family_id, (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
     ) x order by family limit ${max}`;
 }
+
+export type AreaResource = { slug: string; title: string; summary: string; origin_unit: string | null; area_id: string };
+
+/**
+ * What concerns an administration, office or division: the resources specifically about it (a division's own
+ * material shows under its administration too), the reader's job family deepest first.
+ */
+export async function areaResources(area: string, family: string | null, max = 60): Promise<AreaResource[]> {
+  return sql()<AreaResource[]>`
+    select r.slug, r.title, left(coalesce(r.summary, ''), 240) as summary, r.origin_unit, min(ra.area_id) as area_id
+    from resource_areas ra
+    join resources r on r.id = ra.resource_id and r.status = 'published' and r.parent_id is null
+    where ra.area_id = ${area} or ra.area_id in (select c.id from org_areas c where c.parent_id = ${area})
+    group by r.id, r.slug, r.title, r.summary, r.origin_unit, r.priority, r.sequence
+    order by (case when ${family}::text is null then 1 else family_depth_rank(r.id, ${family}::text) end),
+             (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
+    limit ${max}`;
+}
+
+/** How many resources each area holds, for the list of areas. */
+export async function areaCounts(): Promise<Map<string, number>> {
+  const rows = await sql()<Array<{ area_id: string; n: number }>>`select area_id, count(*)::int as n from resource_areas group by area_id`;
+  return new Map(rows.map(r => [r.area_id, r.n]));
+}

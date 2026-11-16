@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import postgres from "postgres";
 import { COMPETENCIES, JOB_FAMILIES, familyDepths, type CompetencyId, type JobFamilyId } from "../../lib/workforce/matrix.ts";
+import { AREAS, type AreaId } from "../../lib/workforce/areas.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const tagsPath = `${root}data/workforce/tags.json`;
@@ -65,6 +66,8 @@ await db.begin(async tx => {
   await tx`update resources r set competency_id = p.competency, all_job_families = false
     from unnest(${primary.map(p => p[0])}::uuid[], ${primary.map(p => p[1])}::text[]) as p(id, competency) where r.id = p.id`;
 });
+// MMB's Leading with DEAI is held aside until the owner has reviewed it (2026-11-15): its old label is not used.
+await db`update resources set competency_id = null where competency_id = 'leading-with-deai'`;
 // From DSD: in a division collection, or naming the division in its title. (A summary that only mentions DSD,
 // such as a community page, does not make a resource the division's own.)
 const DSD_TITLE = "(\\mDSD\\M|Disability Services Division)";
@@ -77,8 +80,32 @@ const [{ dsd }] = await db<Array<{ dsd: number }>>`with marked as (
     returning 1)
   select count(*)::int as dsd from marked`;
 await db`update resources c set origin_unit = p.origin_unit from resources p where c.parent_id = p.id`;
+// Administrations, offices and divisions, and which resources are specifically about each.
+const orderedAreas = [...AREAS.filter(a => !a.parent), ...AREAS.filter(a => a.parent)];
+for (const [i, a] of orderedAreas.entries())
+  await db`insert into org_areas (id, title, kind, parent_id, about, sort) values (${a.id}, ${a.title}, ${a.kind}, ${a.parent}, ${a.about}, ${i})
+    on conflict (id) do update set title = excluded.title, kind = excluded.kind, parent_id = excluded.parent_id, about = excluded.about, sort = excluded.sort`;
+const areasPath = `${root}data/workforce/areas.json`;
+let areaRows = 0;
+if (existsSync(areasPath)) {
+  const areaTags = (JSON.parse(readFileSync(areasPath, "utf8")) as { items: Record<string, AreaId[]> }).items;
+  const pairs: Array<[string, string]> = [];
+  for (const item of items) {
+    const id = (item.legacy_id && byLegacy.get(item.legacy_id)) || bySlug.get(item.id);
+    if (!id) continue;
+    for (const area of areaTags[item.id] ?? []) pairs.push([id, area]);
+  }
+  await db.begin(async tx => {
+    await tx`delete from resource_areas`;
+    for (let i = 0; i < pairs.length; i += 3000) {
+      const part = pairs.slice(i, i + 3000);
+      await tx`insert into resource_areas (resource_id, area_id) select * from unnest(${part.map(p => p[0])}::uuid[], ${part.map(p => p[1])}::text[]) on conflict do nothing`;
+    }
+  });
+  areaRows = pairs.length;
+}
 const [counts] = await db<Array<{ deep: number; practice: number; awareness: number }>>`
   select count(*) filter (where depth = 'deep')::int as deep, count(*) filter (where depth = 'practice')::int as practice,
          count(*) filter (where depth = 'awareness')::int as awareness from resource_job_families`;
-console.log(JSON.stringify({ tagged: primary.length, from_dsd: dsd, unmatched, untagged, competency_rows: compRows.length, family_rows: famRows.length, depths: counts }));
+console.log(JSON.stringify({ tagged: primary.length, from_dsd: dsd, area_rows: areaRows, unmatched, untagged, competency_rows: compRows.length, family_rows: famRows.length, depths: counts }));
 await db.end();

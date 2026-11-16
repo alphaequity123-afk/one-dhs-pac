@@ -1,20 +1,14 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { CookieSelect } from "./cookie-select";
 
 type Family = { id: string; title: string };
 
 /** The reader's job family. It only changes the order of what the app shows first; nothing is hidden. */
 export function FamilyPicker({ families, current, cookie }: { families: Family[]; current: string | null; cookie: string }) {
-  const router = useRouter();
-  return <div className="family-picker">
-    <label htmlFor="job-family">Your work</label>
-    <select id="job-family" value={current ?? ""} onChange={event => {
-      const value = event.target.value;
-      document.cookie = value ? `${cookie}=${value}; path=/; max-age=31536000; samesite=lax` : `${cookie}=; path=/; max-age=0; samesite=lax`;
-      router.refresh();
-    }}>
-      <option value="">All staff</option>
-      {families.map(f => <option key={f.id} value={f.id}>{f.title}</option>)}
-    </select>
-  </div>;
+  return <CookieSelect id="job-family" label="Your work" empty="All staff" options={families} current={current} cookie={cookie} />;
+}
+
+/** Where in DHS the reader works: their administration, office or division. */
+export function AreaPicker({ areas, current, cookie }: { areas: Family[]; current: string | null; cookie: string }) {
+  return <CookieSelect id="work-area" label="Where you work" empty="Across DHS" options={areas} current={current} cookie={cookie} />;
 }

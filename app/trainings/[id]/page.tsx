@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { BranchingSimulation } from "@/components/branching-simulation";
+import { TrainingCheck } from "@/components/training-check";
+import { trainingById, versionFor } from "@/lib/trainings/catalog";
+import { JOB_FAMILIES } from "@/lib/workforce/matrix";
+import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
+
+export const dynamic = "force-dynamic";
+
+const LEVEL: Record<string, string> = { foundational: "Foundational", intermediate: "Intermediate", advanced: "Advanced" };
+const versionTitle = (v: string) => v === "all-staff" ? "All staff" : JOB_FAMILIES.find(f => f.id === v)?.title ?? v;
+
+/** A narrated training: shared segments, then the simulation for the reader's job family (or all staff). */
+export default async function TrainingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ version?: string }> }) {
+  const [{ id }, { version: asked }, jar] = await Promise.all([params, searchParams, cookies()]);
+  const t = trainingById(id);
+  if (!t) notFound();
+  const sim = versionFor(t, parseFamily(jar.get(FAMILY_COOKIE)?.value), asked);
+
+  return <div className="shell training">
+    <p className="crumbs"><Link href="/learn">Learn</Link></p>
+    <h1>{t.title}</h1>
+    <p className="lede-text">{t.subtitle}</p>
+    <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
+
+    <nav className="depth-switch" aria-label="Versions of this training">
+      {t.simulations.map(s => <Link key={s.version} href={`/trainings/${t.id}?version=${s.version}`} aria-current={s.version === sim.version ? "page" : undefined}>{versionTitle(s.version)}</Link>)}
+    </nav>
+
+    <section className="reading">
+      <h2>What you will practice</h2>
+      <ul>{t.objectives.map(o => <li key={o}>{o}</li>)}</ul>
+      <p className="meta">
+        <Link href={`/trainings/${t.id}/transcript?version=${sim.version}`}>Transcript</Link> · <Link href={`/trainings/${t.id}/facilitator`}>Facilitator guide</Link>
+      </p>
+    </section>
+
+    {t.segments.map((seg, n) => <section key={seg.id} className="training-segment" aria-labelledby={`seg-${seg.id}`}>
+      <h2 id={`seg-${seg.id}`}>{n + 1}. {seg.title}</h2>
+      <p className="meta">About {seg.minutes} minutes · <a href={`/trainings/${t.id}/captions/${seg.id}`}>Captions</a></p>
+      {seg.scenes.map(scene => <div key={scene.id} className="scene">
+        {scene.on_screen.length ? <ul className="on-screen">{scene.on_screen.map(line => <li key={line}>{line}</li>)}</ul> : null}
+        <p>{scene.narration}</p>
+      </div>)}
+      {seg.check ? <TrainingCheck prompt={seg.check.prompt} options={seg.check.options} /> : null}
+      {seg.reflection.length ? <div className="reflect"><h3>Reflect</h3><ul>{seg.reflection.map(r => <li key={r}>{r}</li>)}</ul></div> : null}
+    </section>)}
+
+    <BranchingSimulation sim={sim} />
+
+    <section className="reading">
+      <h2>Your action plan</h2>
+      <ul>{t.action_plan.map(a => <li key={a}>{a}</li>)}</ul>
+      <p>{t.closing.narration}</p>
+    </section>
+
+    <section className="reading">
+      <h2>Sources</h2>
+      <ul>{t.sources.map(s => <li key={s.slug}><Link href={`/r/${s.slug}`}>{s.title}</Link></li>)}</ul>
+    </section>
+  </div>;
+}

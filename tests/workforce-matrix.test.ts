@@ -17,6 +17,9 @@ describe("the job family by competency matrix", () => {
     expect(MATRIX["eligibility-public"]["equity-analysis"]).toBe("awareness");
     expect(MATRIX["data-research"]["digital-access"]).toBe("deep");
     expect(MATRIX["admin-support"]["getting-work-done"]).toBe("deep");
+    // The owner's change to the brief's grid (2026-11-15).
+    expect(MATRIX["admin-support"]["language-access"]).toBe("deep");
+    expect(MATRIX["admin-support"]["digital-access"]).toBe("practice");
   });
   it("puts Leading Self at practice for every family, so no one is ranked by rank", () => {
     for (const f of JOB_FAMILY_IDS) expect(MATRIX[f]["leading-self"]).toBe("practice");
