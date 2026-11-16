@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-16",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "dsdDeployment": "dbd9f0c9-db1f-4e2e-8ab6-adbcc61fcb6b",
+  "method": "Live browser interaction using rendered controls and accessibility observations after each step.",
+  "checks": [
+    {"path":"/courses/gc-respectful-workplace/gc-respectful-workplace-1","actions":["Opened knowledge check through topic navigation","Selected incorrect federal-law-replacement answer and checked policy explanation","Retried with correct answer","Opened final scenario, checked wait-for-proof response, retried with designated-reporting response","Cleared both temporary answer selections"]},
+    {"path":"/courses/gc-accountability-public-service/gc-accountability-public-service-4","actions":["Opened final scenario through topic navigation","Checked closing-review-on-referral response","Retried with ownership, private referral and dated-update response","Confirmed distinct feedback and cleared temporary selection"]},
+    {"path":"/courses/gc-coaching-conversations/gc-coaching-conversations-4","actions":["Opened final scenario through topic navigation","Checked wait-for-HR response","Retried with fair-coaching and reporting response","Confirmed required reporting remains explicit in recommended feedback","Cleared temporary selection; browser error log empty"]}
+  ],
+  "completionAndUserNotesChanged": false,
+  "limitations": "Targeted checks of changed guidance and shared exercise controls; these observations do not certify unrelated courses or recorded media. Complete lesson-body comparisons are in the separate course live receipts."
+}
