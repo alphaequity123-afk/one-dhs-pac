@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "dd28cabbbf12406a23a76c0ca96ef9946cc4f249125944722376563e9f1f6a37",
+      "sourceSha256": "943365c392d025701511fbbc9722570892cd776093b5deeb7c53925a9ffa7167",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -26,16 +26,16 @@
         {
           "version": "all-staff",
           "metrics": {
-            "words": 2474,
-            "sents": 142,
-            "asl": 17.422535211267604,
-            "fk": 10.016106436517244,
-            "fog": 12.304503171006639,
-            "smog": 11.837888300445236,
-            "poly": 13.33872271624899,
-            "long": 31.366208569118836,
-            "short": 12.67605633802817,
-            "ease": 54.28354389880107
+            "words": 2470,
+            "sents": 141,
+            "asl": 17.5177304964539,
+            "fk": 10.13146954948747,
+            "fog": 12.46458207712407,
+            "smog": 11.96092245475646,
+            "poly": 13.643724696356275,
+            "long": 31.74089068825911,
+            "short": 12.76595744680851,
+            "ease": 53.62600152180784
           },
           "repeatedSentences": [
             {
@@ -227,7 +227,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "0c859f1f71e186858185f11d408ee0ef34cfe29fb84f2e4e4faec4491434ed95",
+      "sourceSha256": "77d309e579786442df07e3c5757ab94065930a6a81139248d0345376c457139f",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {

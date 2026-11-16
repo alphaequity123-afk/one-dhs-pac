@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-16",
+  "training": "psychological-safety",
+  "status": "reviewed_supporting_material_revision",
+  "countsAsCompleteCourseReview": false,
+  "reviewedScope": [
+    "summary",
+    "objectives",
+    "all six segment checks and their feedback",
+    "all segment reflections",
+    "action plan",
+    "all eleven version introductions"
+  ],
+  "method": "Read supporting material against the reviewed narration and role scenarios. Preserve knowledge-check options and strong flags. Remove unsupported outcome and frequency claims, retain correction follow-through, and align the reporting objective with DHS employee duties.",
+  "changes": [
+    {
+      "path": [
+        "segments",
+        0,
+        "check",
+        "options",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "From the asker's side, the reply can sound like the question itself was the problem. A one-line pointer to what was decided would answer it and save time.",
+      "after": "The reply leaves the substance of the earlier decision unclear. Point to what was settled and check whether it covers this case, rather than assume a brief reference always answers the current question.",
+      "reason": "Align supporting feedback with evidence limits and the reviewed simulation treatment."
+    },
+    {
+      "path": [
+        "segments",
+        2,
+        "check",
+        "options",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Wanting a colleague's good ideas to be seen is generous. The catch is that it makes speaking in the room the measure of contribution, and the written route already works.",
+      "after": "An invitation to speak in meetings can be useful when it does not discount written contributions. The priority here is checking that the existing written route reaches the decision in time.",
+      "reason": "Align supporting feedback with evidence limits and the reviewed simulation treatment."
+    },
+    {
+      "path": [
+        "segments",
+        2,
+        "check",
+        "options",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "A stronger response changes the arrangement instead of the person: written questions reach the decision in time, and live questions stay welcome too.",
+      "after": "Clarify when input is needed and who reviews it, while keeping both written and spoken contributions available where the work allows. Ask the colleague about the arrangement rather than deciding what their quietness means.",
+      "reason": "Align supporting feedback with evidence limits and the reviewed simulation treatment."
+    },
+    {
+      "path": [
+        "segments",
+        4,
+        "check",
+        "options",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You put the people reading the notice first, then made room to learn. Build on that by picking one specific step to change and checking whether it helps next time.",
+      "after": "You began the correction and examined how the error reached the notice. Confirm that affected recipients receive the verified information, then test any process change without assuming distribution alone resolves every consequence.",
+      "reason": "Align supporting feedback with evidence limits and the reviewed simulation treatment."
+    },
+    {
+      "path": [
+        "segments",
+        4,
+        "check",
+        "options",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the teammate, seeing the problem fixed and the process examined, rather than their character, makes it easier to speak up the next time something slips.",
+      "after": "A factual review can acknowledge the value of reporting while retaining accountability. Its effect on future reporting needs observation rather than a guarantee about how the teammate will respond.",
+      "reason": "Align supporting feedback with evidence limits and the reviewed simulation treatment."
+    },
+    {
+      "path": [
+        "segments",
+        4,
+        "check",
+        "options",
+        3,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "Everyone else in the meeting learns something too: that admitting an error gets you named in front of the team.",
+      "after": "Naming a colleague as the explanation leaves the process gap unexamined. Share the information needed for learning and follow the applicable personnel and privacy requirements without unnecessary public attribution.",
+      "reason": "Align supporting feedback with evidence limits and the reviewed simulation treatment."
+    },
+    {
+      "path": [
+        "objectives",
+        4
+      ],
+      "before": "Distinguish team learning from respectful workplace, harassment and discrimination routes, including the immediate reporting duty of managers and supervisors under Policy 1436.",
+      "after": "Distinguish team learning from formal respectful workplace, harassment and discrimination routes, including prompt DHS employee reporting and the immediate duty of managers and supervisors.",
+      "reason": "Align supporting feedback with evidence limits and the reviewed simulation treatment."
+    }
+  ]
+}

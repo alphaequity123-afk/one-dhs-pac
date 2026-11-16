@@ -41,10 +41,20 @@ def main():
     assert profile['assets']['host1Selected']['sha256']=='d8a411fc674f8facbcdedd445a7a5bf219b7c61eefe83875c106bf00eb69a905'
     assert profile['assets']['host2Selected']['sha256']=='2a51f2b3a97a8d9a102dc4c577a30172cd4590fecd43c099cac6255212a420fc'
     assert verification['status']=='passed' and verification['profileId']==profile['profileId']
+    assert verification['wavSha256']==master['wavSha256']
+    assert verification['mp3Sha256']==master['mp3Sha256']
+    assert verification['fingerprint']==master['fingerprint']==checkpoint['fingerprint']
+    assert verification['passesSourceAndIdentityVerification'] and verification['passesFormat']
+    assert checkpoint['status']=='rendered' and checkpoint['completedTurns']==plan['totalTurns']
+    source_binding=read(Path(master['renderCheckpoint']).parent/'input-binding.json')
+    fingerprint=hashlib.sha256(json.dumps(source_binding['inputs'],sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode('utf8')).hexdigest()
+    assert fingerprint==source_binding['fingerprint']==master['fingerprint']
+    assert source_binding['inputs']['profile']==profile and source_binding['inputs']['dialogue']==plan
     assert -18<=verification['loudness']['integratedLufs']<=-14
     assert verification['loudness']['truePeakDbtp']<=-1
     assert master['identitySimilarityMinimum']>=.93
     wav=Path(master['wav']);assert sha(wav)==master['wavSha256']
+    assert sha(master['mp3'])==master['mp3Sha256']
     assert len(master['turnTimings'])==len(plan['turns'])==len(checkpoint['turns'])==plan['totalTurns']
     current={s['id']:s for segment in training['segments'] for s in segment['scenes']}
     current[training['closing']['id']]=training['closing']
