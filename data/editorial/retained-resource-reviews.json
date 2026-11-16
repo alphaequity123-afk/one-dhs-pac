@@ -3120,6 +3120,132 @@
           "Live publication and link behavior require separate verification."
         ]
       }
+    },
+    {
+      "legacyId": "pn-when-to-escalate",
+      "slug": "when-to-seek-additional-guidance-and-where-to-begin",
+      "legacyHref": "/library/pn-when-to-escalate",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-when-to-escalate",
+      "sourcePath": [],
+      "sourceSha256": "2a05ad5c93eb0998b735aba935e650fd95f540d5cd0cce4203c2c41df9463bc3",
+      "readingSha256": "c0413c04562f79fa258a595be056c0ec29215b63c8fb74ab7077eaa2848970de",
+      "bodySha256": "43764875b9015771a4cc66bf755f2815da5955ad9851a27094eae18fdbd3ffc2",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-engagement-tools-complete-review.json",
+        "receiptSha256": "b09cba350c0a390288540703bc2be969344fee906180868a78a2390eb0f5be5c",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "pn-intercultural-method",
+      "slug": "using-community-context-without-profiling",
+      "legacyHref": "/library/pn-intercultural-method",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-intercultural-method",
+      "sourcePath": [],
+      "sourceSha256": "3087342951cd91b9af06dc165604e104c79e96e9c539ec68e36b850885833d5a",
+      "readingSha256": "fa53dd913c79a25cc8f006795bdc929491833929669ec3a0df62f1b30ff85292",
+      "bodySha256": "ce8e87a30efa3412306eac2ac181f616cd656599002f255c0282728d0ae770eb",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-engagement-tools-complete-review.json",
+        "receiptSha256": "b09cba350c0a390288540703bc2be969344fee906180868a78a2390eb0f5be5c",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-engagement-influence-ladder",
+      "slug": "engagement-that-shares-influence-inform-consult-involve-collaborate-design-toget",
+      "legacyHref": "/library/ja-engagement-influence-ladder",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-engagement-influence-ladder",
+      "sourcePath": [],
+      "sourceSha256": "f87ca1a7ca21347eb033bc9c1e68b9b278ed036404fdff1b9c11dff12c05f5c4",
+      "readingSha256": "1b47427686cb9d98f3acfd8e7b95a751e0e956f0db6f1cace1d452a79c7dfda2",
+      "bodySha256": "3f506e6dc4212b04758e07088ab89dbcb8a969dfa3fb101af1f36b83e7e8bb60",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-engagement-tools-complete-review.json",
+        "receiptSha256": "b09cba350c0a390288540703bc2be969344fee906180868a78a2390eb0f5be5c",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-report-back",
+      "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+      "legacyHref": "/library/ja-report-back",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-report-back",
+      "sourcePath": [],
+      "sourceSha256": "aee152f85c95cb05a85d1f5f0a4fd21bfef9264d40f015e1ef8b21999c980e3a",
+      "readingSha256": "ad47f2c200ffa20e23c3e9b0380b6a94b4ccec317d1282076bacd807a3b59ae7",
+      "bodySha256": "f1f3859d85fb9274216841848b1e40e96a49ef840dc64213f7c8ec782cde2422",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-engagement-tools-complete-review.json",
+        "receiptSha256": "b09cba350c0a390288540703bc2be969344fee906180868a78a2390eb0f5be5c",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "pn-cultural-humility-briefs-as-questions",
+      "slug": "using-community-material-as-questions-not-descriptions",
+      "legacyHref": "/library/pn-cultural-humility-briefs-as-questions",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-cultural-humility-briefs-as-questions",
+      "sourcePath": [],
+      "sourceSha256": "5e2aacc06977da92e3e709da144802fd62f2a60a51ce910c7b8504e54626d0c1",
+      "readingSha256": "ee83368e32df6114c0cf568c670d4dba36b420a218577b8701bc5d0d322eaf13",
+      "bodySha256": "5776e9a1788673060d6418d401635d23660fae9a05052b96d5d69336e1e44d04",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-engagement-tools-complete-review.json",
+        "receiptSha256": "b09cba350c0a390288540703bc2be969344fee906180868a78a2390eb0f5be5c",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "lm-plain-language-carries-complexity",
+      "slug": "plain-language-carries-complexity-it-does-not-remove-it",
+      "legacyHref": "/library/lm-plain-language-carries-complexity",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.lm-plain-language-carries-complexity",
+      "sourcePath": [],
+      "sourceSha256": "3c3a9ae234b111cdee43b395095f814b9c150ac599553520d6b588b2447809ef",
+      "readingSha256": "fe47997c35015da4c9e9aba148cb7f1f63c0cc070ff5c0770bbcf4e0c953c17b",
+      "bodySha256": "2ee705155589e8bebb9b87f3848bbf61b13480b73fe09065a2fbec5da4196dad",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-engagement-tools-complete-review.json",
+        "receiptSha256": "b09cba350c0a390288540703bc2be969344fee906180868a78a2390eb0f5be5c",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
     }
   ]
 }
