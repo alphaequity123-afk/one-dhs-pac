@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "57cc1f54cc5ff063376b28b66444349efa66fe3b850b95285feef18086e053f7",
+      "sourceSha256": "9618c6e22e9e396a8f1f9d62eb492f86495786be662edd6e0965b9dff57f2e32",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -146,19 +146,19 @@
         {
           "version": "finance-contracts",
           "metrics": {
-            "words": 1127,
-            "sents": 89,
-            "asl": 12.662921348314606,
-            "fk": 7.692461242435424,
-            "fog": 10.85043916931697,
-            "smog": 10.860243504530262,
-            "poly": 14.463176574977817,
-            "long": 24.134871339840284,
-            "short": 30.337078651685392,
-            "ease": 62.465542107414564
+            "words": 1583,
+            "sents": 84,
+            "asl": 18.845238095238095,
+            "fk": 12.937027569713926,
+            "fog": 16.028303703035228,
+            "smog": 14.554592549557764,
+            "poly": 21.225521162349967,
+            "long": 37.839545167403664,
+            "short": 0.0,
+            "ease": 35.87600310591705
           },
           "repeatedSentences": [],
-          "namedWorkReferences": 0
+          "namedWorkReferences": 1
         },
         {
           "version": "licensing-integrity",
@@ -245,7 +245,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "5bee75860b2c43d9767b0464055fded0d809df89708e689ccdf925acfc4e0ac2",
+      "sourceSha256": "a4e68da5b0e16f85bab4e2d15e5b31204221f35ca760dc7a02cbd0a3aed8ad67",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -375,28 +375,19 @@
         {
           "version": "finance-contracts",
           "metrics": {
-            "words": 1139,
-            "sents": 97,
-            "asl": 11.742268041237113,
-            "fk": 6.062706660753239,
-            "fog": 9.402789569436022,
-            "smog": 9.843565826870087,
-            "poly": 11.764705882352942,
-            "long": 19.402985074626866,
-            "short": 47.422680412371136,
-            "ease": 72.5102766036404
+            "words": 1515,
+            "sents": 72,
+            "asl": 21.041666666666668,
+            "fk": 12.88265264026403,
+            "fog": 15.862211221122113,
+            "smog": 14.434950587195996,
+            "poly": 18.613861386138613,
+            "long": 35.775577557755774,
+            "short": 0.0,
+            "ease": 40.17790635313534
           },
-          "repeatedSentences": [
-            {
-              "text": "no concerns raised.",
-              "count": 2
-            },
-            {
-              "text": "the funded list loads.",
-              "count": 2
-            }
-          ],
-          "namedWorkReferences": 0
+          "repeatedSentences": [],
+          "namedWorkReferences": 2
         },
         {
           "version": "licensing-integrity",

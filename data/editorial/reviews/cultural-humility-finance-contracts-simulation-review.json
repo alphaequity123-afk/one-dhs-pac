@@ -1,0 +1,450 @@
+{
+  "date": "2026-11-16",
+  "training": "cultural-humility",
+  "version": "finance-contracts",
+  "status": "reviewed_simulation_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read all paths. Preserve choices and scoring measures. Repair eligibility continuity across weak paths, retain required financial review, prevent unsupported claims of universal fairness or applicant feelings, and carry unresolved scoring concerns into the debrief.",
+  "verificationSources": [
+    "https://mn.gov/grants/assets/POL_08-06_PreawardRiskAssessmentofPotentialGrantees_2025-07-01_tcm1093-762012.pdf",
+    "https://www.revisor.mn.gov/statutes/cite/16b.981"
+  ],
+  "changes": [
+    {
+      "path": [
+        "intro"
+      ],
+      "before": "If you manage grants or contracts, the requirements you inherit decide who can even apply. I have watched small organizations that families trust give up before the deadline. In this version, you answer an applicant’s question, guide a review panel and debrief an applicant who was not funded.",
+      "after": "If you manage grants or contracts, the requirements you inherit can affect which organizations are able to prepare an application. I have heard applicants describe the staff time and specialized help needed to complete a process designed for a larger organization. Here, you examine an applicant’s question, facilitate a review against published criteria and respond to a concern after an award decision.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "background"
+      ],
+      "before": "The program will fund community organizations to help families find and keep the services they qualify for. The solicitation was built from an older one used for larger statewide contracts. It asks for three years of audited financial statements, a 25-page narrative and upload through the online grants portal only. The question period is open for two more weeks. Several of the organizations the program most hopes to reach have small staffs and have never held a state grant.",
+      "after": "A fictional DHS grant program will fund community organizations that help families find services. Their work also supports continued access when families qualify for those services. Its solicitation borrowed requirements from a larger contract process: three years of audited statements, a twenty-five-page narrative and submission through one online portal. Several intended applicants have small staffs and no previous state grant, while the question period remains open for two weeks. The exercise concerns how you examine requirements, not permission to waive financial review, internal-control checks or any applicable grant law or policy.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "setup"
+      ],
+      "before": "The director of a community organization with four staff writes in during the question period. His organization has reviewed financial statements, not audited ones. Writing 25 pages will take his staff away from families for weeks, and the portal will not accept the file format his bookkeeper uses. He asks: “Can an organization like ours apply?”",
+      "after": "The director of a four-person organization asks whether it can apply. It has reviewed financial statements, he explains, but no audit. He describes the staff time needed for the narrative and a portal that rejects the file format his bookkeeper uses. These facts identify questions to check; they do not establish either the organization’s capacity or which financial records the program must require.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "Your answer is accurate to the document. Two days pass with no reply. If nothing changes, almost every proposal will come from organizations that have held state grants before.",
+      "after": "You refer the director back to the requirements in the solicitation. Two days pass without a further reply to your message. The financial-record question, writing burden and file-format problem remain unexamined, although the lack of a reply does not establish whether he intends to apply.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "Compare pointing to the pages with asking which of these requirements are real and which were carried over from an older solicitation. The first defends the document; the second examines it.",
+      "after": "Ask which requirements are mandated, which reflect an authorized program choice and which were copied without review. A requirement is not unreal merely because it comes from program design, but its purpose and burden can still be examined.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "feedback",
+        2,
+        "text"
+      ],
+      "before": "From the director’s side, the answer confirms what he suspected: the grant was not written with organizations like his in mind.",
+      "after": "The director has described specific obstacles and asked whether his organization can apply. A reference to the same pages does not answer those questions or establish what he thinks about the program.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The person responsible for grants policy confirms that, for this program, the financial review can use statements like the director’s; the audit requirement had been copied from the larger contracts. The page count and portal-only upload were carried over, not required. The program issues an addendum: a shorter narrative, a second way to submit, and a plain explanation of the financial review. Every applicant sees it, not only the director. He writes back that his organization will apply.",
+      "after": "The authorized review confirms that this fictional applicant does not need a certified audit. It also identifies the other financial records the applicant must provide. The program retains the financial and risk checks that apply. A common addendum corrects the copied requirement for three years of audits. The same approved addendum shortens the narrative and provides another submission method, with the changes published for all applicants before the deadline. The director writes that his organization intends to apply, without that intention establishing that its eventual proposal will meet every award requirement.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You separated the real requirement from the habits that grew around it, then used the route that can actually change them. Publishing the answer to everyone kept the process fair while making it usable. Keep asking that question of every requirement you inherit.",
+      "after": "You used an authorized review to distinguish mandatory requirements from design choices and copied wording. Publishing approved changes consistently supports the process while retaining the applicable financial and risk checks.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "When you send the addendum, say what changed and what did not, and why. People trust a limit they can understand.",
+      "after": "Explain what the addendum changes, what remains required and where applicants can find the current instructions. Clear information supports a decision about applying without guaranteeing trust or a successful application.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The director thanks you and starts writing. An hour later, the person responsible for grants policy tells you a waiver for one applicant would be unfair to others and would have to go through an addendum. You write to the director that your answer was not yours to give.",
+      "after": "After your assurance, the director starts preparing the organization’s proposal. The person responsible then explains that you cannot grant that individual exception. You correct the promise and explain that any change must follow the authorized process and be communicated consistently to applicants. The question remains open until that review determines which requirements apply, rather than treating your initial intention as a valid waiver.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The director replies that his organization has managed private grants for ten years and that families come to them because they are not a large agency. He asks whether the program wants organizations like his or not.",
+      "after": "The director reports ten years of private-grant experience and says families choose the organization partly because it is not a large agency. He asks whether the program wants applicants like his, bringing the conversation back to the solicitation rather than accepting your assumption about organizational capacity.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "setup"
+      ],
+      "before": "You facilitate the review panel. Proposal 14 is from the director’s organization. The first reviewer says it “doesn’t read as professional,” and that its plan to reach families through gatherings at a community center and home visits by trusted neighbors is “unproven.” The second reviewer answers, “I know that community. They won’t go to a formal clinic anyway, so this makes sense.” The published criteria cover need, approach, capacity and budget. Nothing in them mentions writing style.",
+      "after": "During the question period, the authorized program review issued a common addendum before submissions closed, clarifying eligible financial records and revising the narrative and submission arrangements. Proposal 14, from the director’s organization, has now reached the panel, where one reviewer calls its writing unprofessional and its outreach approach unproven. Another reviewer supports the approach by claiming that people from that community would not attend a formal clinic, without citing the proposal. The published criteria cover need, approach, capacity and budget, so you must distinguish evidence relevant to those criteria from personal preferences or group assumptions.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You note that writing style is not a criterion, and that neither “professional” nor a belief about a community is evidence. The first reviewer points to the approach section and admits the plan is described clearly, just not in the language he is used to. The second reviewer finds the proposal’s own data on how families found them last year, which is stronger than her general view. The panel scores the approach on what the applicant wrote. The first reviewer still has questions about capacity, and those go into the notes as questions for the applicant.",
+      "after": "You ask each reviewer to identify the criterion and proposal evidence behind the comment, applying the same question to criticism and support. The first reviewer acknowledges that the approach is clear despite unfamiliar wording. The second points to the applicant’s own data on previous outreach. Reviewers use that material to assess the approach and document any remaining capacity questions under the panel’s established procedure. Any request for clarification must follow that procedure, rather than giving one applicant an unapproved opportunity to supplement its proposal.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You caught both shortcuts, the unfavorable one and the favorable one. A belief about a community, even a sympathetic one, is still a profile standing in for the applicant’s own account. Keep using the proposal as the evidence.",
+      "after": "You asked both reviewers to connect their conclusions to the criteria and evidence rather than treating a favorable group assumption as a remedy. Apply that standard through the actual panel procedure, including its rules for clarifications and scoring.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The scores come in far apart. The first reviewer scores the approach low with the comment “unprofessional tone.” The second reviewer scores it high with “culturally appropriate for this community.” Neither comment refers to what the proposal says.",
+      "after": "The reviewers submit widely differing approach scores, supported by comments about unprofessional tone and suitability for the community without citing proposal evidence. Their independent scores remain their own, but the explanations do not show how the published criteria were applied to the application.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The first reviewer goes quiet and scores as he planned. The second reviewer’s statement about the community goes into the notes as the reason for the high score. If the applicant ever reads those notes, they will find a description of their community that they never gave.",
+      "after": "The first reviewer submits the planned score without further discussion, while the second records her community claim as the reason for a higher score. Neither explanation identifies evidence supplied by this applicant, leaving the record dependent on judgments the proposal itself has not supported.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "As you open the score sheet, the second reviewer asks what you are changing. It is not your role to change a reviewer’s score. If you did, the whole panel’s results for this proposal would have to be checked again. The first reviewer’s comment is still in the file.",
+      "after": "The second reviewer asks what you are changing when you open the score sheet to raise the approach score yourself. That action exceeds your role in this exercise and must be addressed through the panel process before the record is finalized. The original unsupported comment also remains unresolved, so an informal score adjustment would not answer the underlying evidence question.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        3,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You noticed a real problem in the review. The fix stepped outside your authority and made the review harder to defend. The stronger choice addresses the comment in the room, through the panel process.",
+      "after": "You identified an unsupported judgment but proposed a correction outside your authority. Stop the unauthorized change and use the panel process to examine the comment and any effect on the scoring record.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "setup"
+      ],
+      "before": "Awards are announced. The director’s organization scored well on approach but was not funded; capacity scores were lower. In the debrief call he says, “This process rewards organizations that can pay grant writers. Families trust us. That didn’t count.” You can explain the scores. The next solicitation is being drafted now by another team.",
+      "after": "The organization was not funded, and its score file includes capacity concerns alongside comments about the proposed outreach approach. Any unsupported comments left from the panel still require attention through the current review procedure; an award announcement does not make them defensible. In the debrief, the director says the process rewards organizations that can pay grant writers and overlooks the trust families place in his organization. Another team is drafting the next solicitation, while you can explain the supported scoring record and route concerns without promising a changed award.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The director is still disappointed, and says so. He also says it helps to hear that the approach scored well and where capacity fell short. You send his point, in his words, to the team drafting the next solicitation. A month later you tell him they are considering a capacity-building option and a shorter first-stage application. Nothing is decided yet, and you say that too.",
+      "after": "You explain the supported scoring reasons and identify any unresolved review concern. You do not assure the director that every earlier comment was justified. You route those concerns through the current procedure and share his specific point about application burdens with the team designing the next solicitation. A month later, you report that the team is considering a capacity-building option and a shorter first stage, with neither change decided. He says the explanation clarifies what was considered, while his disappointment and any current review issue remain distinct from those possible future changes.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You treated his correction as information, not an attack, and you were honest about both the scores and the limits of what you can change. Carrying his words forward, then reporting back, is what made his time count.",
+      "after": "You separated an explanation of supported scoring from concerns that still need review, and described future proposals as undecided. Follow-through gives the applicant an account of what happened to his point without promising a result.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The director says he understands the rules were the same. That was his point. The call ends politely. His comment goes nowhere, and the next solicitation keeps the same capacity section.",
+      "after": "The director explains that he understands the same criteria applied; his concern is what those criteria and application demands actually measure. The call ends without that concern being referred to the next solicitation team or any unsupported scoring comment being addressed. Your assurance of fairness therefore goes beyond what the conversation or review record has established.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The director sounds hopeful. The next solicitation is drafted by another team under its own requirements, and community trust is not added as a criterion. When it is posted, he writes to ask what happened to your promise.",
+      "after": "The director asks when the promised criterion will appear, but you have not obtained a decision from the team responsible for the next solicitation. When the published round does not include it, he writes to ask why the assurance you gave was not fulfilled. The broken commitment adds a new issue without resolving his original concern about the application process.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The director feels heard on the call. The file now says he was disappointed, not what he said about grant writers and trust. Nobody drafting the next solicitation sees his point.",
+      "after": "You listen and explain the scores, then record disappointment in the file. The note omits his point about grant-writing resources and community trust. The next solicitation team receives no account from you of that specific concern, so it cannot consider his evidence through this referral. The polite exchange does not establish whether he felt heard or whether anyone else will raise the same issue.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "setup"
+      ],
+      "before": "The director writes back: “So organizations like ours shouldn’t bother.” The question period still has ten days.",
+      "after": "The director replies that organizations like his may not be able to apply, while ten days remain in the question period. The concern still needs an authorized review, and any earlier promise of a waiver needs correction before he relies on it.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You take the question to the person responsible for grants policy. The addendum goes out with a shorter narrative and a second way to submit. The director decides to apply.",
+      "after": "You obtain the authorized requirements review and correct any earlier promise before describing the approved addendum published for all applicants. It clarifies the financial records still required, shortens the narrative and adds another submission method before the application deadline. The director confirms that he will apply, with the same clarified requirements available to other applicants through the published process.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "His message was not giving up. It was a last check on whether the program meant what it said about reaching groups like his.",
+      "after": "His message identifies a continuing concern about applying. You do not need to infer whether it is frustration, a final test or a decision to withdraw before giving an accurate response.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "Your supervisor agrees the requirements should be checked, and an addendum goes out a week later. The director heard nothing in between and nearly gave up. He applies, with less time to prepare.",
+      "after": "Your supervisor routes the question for review, and the approved common addendum is published a week later during the question period. You have not told the director what was being checked or when to expect an answer while that work proceeds. He says the silence delayed his preparation, then submits under the clarified requirements with less time than an earlier update would have allowed.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Raising it was right. A short reply to the director saying what you were checking, and when he would hear, would have kept him in the process.",
+      "after": "Routing the question was useful, but the applicant also needed an update about the review and expected response. Give only a time you can support, and explain any change to it.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The director replies with one line: they will try, but meeting the audit and the page count means pulling staff from families for weeks. His proposal arrives on the last day, thinner than it could have been.",
+      "after": "The director says he will try to prepare the application, but your reply has not addressed the financial-record or submission questions. Later in the question period, the program’s common addendum clarifies those requirements following an authorized review separate from your response. He submits before the deadline and reports having spent time preparing material under the earlier wording before seeing that clarification.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "setup"
+      ],
+      "before": "The scores for Proposal 14 are far apart, and the comments explain them with tone and with beliefs about a community rather than with the proposal. The panel has not been dismissed.",
+      "after": "The panel is still meeting, with Proposal 14’s comments left unresolved. They rely on writing tone or community assumptions rather than identified evidence. The score sheet has not been finalized, giving you an opportunity to use the established panel process to address those problems. If you began an unauthorized score change, it also needs to be stopped and disclosed through that process.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The first reviewer rewrites his comment to name a capacity question. The second reviewer replaces her community statement with a line from the proposal’s own data. The scores move closer and the file can be explained to the applicant.",
+      "after": "The reviewers revisit the proposal under the panel procedure, replacing the style and community claims with references to evidence and specific capacity questions. Any scoring revision remains with the authorized reviewers, and you document the correction without changing their numbers independently. The explanations are now tied to the criteria, although clearer reasons do not require the reviewers to give identical scores.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You used the process to correct the review instead of working around it. Every comment now points to evidence the applicant could see.",
+      "after": "You used the established review process to replace unsupported explanations with evidence. The aim is a defensible account of the criteria, not forcing scores to converge.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "Your supervisor notes the concern for next time. This round’s scores stand with the comments as written.",
+      "after": "Your supervisor records the concern for future consideration while the current panel finishes with its unsupported comments still attached to the scores. Raising the issue has documented it, but neither that note nor the end of the meeting establishes that the current review is sound.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Raising the concern helps the next review. The panel was still in session, though, and the comments could have been tied to the criteria now.",
+      "after": "The concern is documented, but the current scoring problem remains. Use the applicable escalation and review procedure rather than assuming that a note for the next round resolves this one.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The average puts Proposal 14 just below the funding line. Its file explains the score with “unprofessional tone” and a statement about a community.",
+      "after": "The combined score leaves Proposal 14 below the funding line in this fictional round, while both unsupported comments remain in its file. Averaging the numbers has not supplied evidence for either judgment or explained how the approach was assessed against the published criteria.",
+      "reason": "Preserve choices and measures while making fictional requirements, authority, evidence and branch continuity explicit."
+    }
+  ]
+}
