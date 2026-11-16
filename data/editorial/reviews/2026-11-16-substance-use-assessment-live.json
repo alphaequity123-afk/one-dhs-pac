@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-16",
+  "status": "live_functional_check_passed",
+  "course": "dsd-co-occurring-substance-use",
+  "lesson": 4,
+  "deployment": "15b8c07d-f1ec-47f8-9805-10169465a2fe",
+  "checks": ["Revised naloxone question and correct response displayed", "Incorrect response produced feedback", "Try again cleared the selection and disabled Check answer", "Revised correct response could be selected and submitted with feedback"],
+  "limits": "Lesson completion was not marked. This receipt covers the lesson 4 knowledge-check workflow only."
+}
