@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -12,7 +13,8 @@ export function SiteHeader({ owner }: { owner?: string }) {
     <a className="skip" href="#main">Skip to main content</a>
     <div className="shell brand-row">
       <Link href="/" className="brand" aria-label="One DHS People, Access and Culture home">
-        <strong>One DHS</strong><span>People, Access and Culture</span>
+        <Image className="agency-logo" src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" priority />
+        <span className="brand-name"><strong>One DHS</strong><span>People, Access and Culture</span></span>
       </Link>
       <div className="utilities">
         <Link className="tool" href="/ask" aria-current={pathname === "/ask" ? "page" : undefined}>Ask</Link>
