@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-16",
+  "dsdDeployment": "9f12ec00-4ac8-4e9d-a5a1-3fb2f8edfa73",
+  "agencyDeployment": "3b087ef0-4b50-4474-9932-eb31f9e2ef49",
+  "method": "Fetched deployed server-rendered lesson through both public origins; checked exact revised passages.",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-2",
+      "status": 200,
+      "checks": [
+        {
+          "text": "A question may serve that purpose without requiring the person to answer",
+          "visibleSourceContains": true
+        },
+        {
+          "text": "correct the speculative note through the records procedure",
+          "visibleSourceContains": true
+        },
+        {
+          "text": "a local form cannot change the law",
+          "visibleSourceContains": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-2",
+      "status": 200,
+      "checks": [
+        {
+          "text": "A question may serve that purpose without requiring the person to answer",
+          "visibleSourceContains": true
+        },
+        {
+          "text": "correct the speculative note through the records procedure",
+          "visibleSourceContains": true
+        },
+        {
+          "text": "a local form cannot change the law",
+          "visibleSourceContains": true
+        }
+      ]
+    }
+  ]
+}
