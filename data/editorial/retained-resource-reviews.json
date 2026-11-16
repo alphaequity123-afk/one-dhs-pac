@@ -259,7 +259,7 @@
         "date": "2026-11-16",
         "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
         "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
-        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "receiptSha256": "4274669e0597aad9615dd59dc5d273d9d7f073923f9166d03f47834afdb6a81a",
         "limitations": [
           "Written-course acceptance; recordings and final live verification are separate."
         ]
@@ -273,14 +273,14 @@
       "sourceRecordId": "gc-respectful-workplace",
       "sourcePath": [],
       "sourceSha256": "e2a2292c067716558dd34c36a1e4234a427dc703e9d761c9a9e202b4d7ce5540",
-      "readingSha256": "cdd7387739d56cbf12fccc0986673e5edce0969d3aa89529dfed3605e730456b",
-      "bodySha256": "105b39ab7d158933bd88f4adced304d830d79274956c3ab1b43fe1b6332c8efb",
+      "readingSha256": "8ced6eb22a90dd171c0cb66ca2880be7f8ef608c52ad16931ac21df52440c401",
+      "bodySha256": "dad85c2f72e7520014eeda910bb0df73312c51e97396dbbe52263f611b99cc2f",
       "review": {
         "status": "accepted_retained",
         "date": "2026-11-16",
         "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
         "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
-        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "receiptSha256": "4274669e0597aad9615dd59dc5d273d9d7f073923f9166d03f47834afdb6a81a",
         "limitations": [
           "Written-course acceptance; recordings and final live verification are separate."
         ]
@@ -301,7 +301,7 @@
         "date": "2026-11-16",
         "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
         "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
-        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "receiptSha256": "4274669e0597aad9615dd59dc5d273d9d7f073923f9166d03f47834afdb6a81a",
         "limitations": [
           "Written-course acceptance; recordings and final live verification are separate."
         ]
@@ -315,14 +315,14 @@
       "sourceRecordId": "gc-respectful-workplace",
       "sourcePath": [],
       "sourceSha256": "e2a2292c067716558dd34c36a1e4234a427dc703e9d761c9a9e202b4d7ce5540",
-      "readingSha256": "dd35ad684b578de3a687b38b39e495e43b42d765acefefbf76d2457c3a20da48",
-      "bodySha256": "cb5515cf8b444233596cee55298bc29c91ce1359f8e61906a3cd48e93da4316c",
+      "readingSha256": "aaca7c2100386cf300b2a61d7743973330485698d318d239dec6375638340fa2",
+      "bodySha256": "56f6cc534bb7cba8f22c3e3e1c8ddef5e1a590476386df268c1e112d906bc249",
       "review": {
         "status": "accepted_retained",
         "date": "2026-11-16",
         "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
         "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
-        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "receiptSha256": "4274669e0597aad9615dd59dc5d273d9d7f073923f9166d03f47834afdb6a81a",
         "limitations": [
           "Written-course acceptance; recordings and final live verification are separate."
         ]
@@ -343,7 +343,112 @@
         "date": "2026-11-16",
         "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
         "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
-        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "receiptSha256": "4274669e0597aad9615dd59dc5d273d9d7f073923f9166d03f47834afdb6a81a",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-program-145118fb2f16f28e3a83929f",
+      "slug": "gc-accountability-public-service",
+      "legacyHref": "/courses/gc-accountability-public-service",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accountability-public-service.json",
+      "sourceRecordId": "gc-accountability-public-service",
+      "sourcePath": [],
+      "sourceSha256": "688942de9136dfd6519eedcae3683cdae260c78f9702e7bec376b8e49d6a3045",
+      "readingSha256": "ccac91521971b2523b629b3c72fe106abe4b25b7154af7f27ef39c8ba71ebbae",
+      "bodySha256": "8d87aa4837ca018df7b6f48b5f76fbaed6d658c1165523b1d1868bf3cc21fbae",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accountability-complete-review.json",
+        "receiptSha256": "7d773dc45d408abcf879a098ae4f4cb5b709d2000b13450f93a7ec2cdcf3a5fa",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-be1d28dfa4ea6da1acd8376e",
+      "slug": "gc-accountability-public-service--who-you-answer-to-in-public-service",
+      "legacyHref": "/courses/gc-accountability-public-service/gc-accountability-public-service-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accountability-public-service.json",
+      "sourceRecordId": "gc-accountability-public-service",
+      "sourcePath": [],
+      "sourceSha256": "688942de9136dfd6519eedcae3683cdae260c78f9702e7bec376b8e49d6a3045",
+      "readingSha256": "e663eaa87cfca3e00d4d00f2ebdf6821b5be5394d217f01eb12acbb1c71959a6",
+      "bodySha256": "aa5f22029d689f95e5873e532677ea5f1185f649b7b4e83718611a1173e3365c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accountability-complete-review.json",
+        "receiptSha256": "7d773dc45d408abcf879a098ae4f4cb5b709d2000b13450f93a7ec2cdcf3a5fa",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-30092d80e554917833828937",
+      "slug": "gc-accountability-public-service--making-it-easy-to-be-told-you-are-wrong",
+      "legacyHref": "/courses/gc-accountability-public-service/gc-accountability-public-service-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accountability-public-service.json",
+      "sourceRecordId": "gc-accountability-public-service",
+      "sourcePath": [],
+      "sourceSha256": "688942de9136dfd6519eedcae3683cdae260c78f9702e7bec376b8e49d6a3045",
+      "readingSha256": "e6be166f4c9f3e7e51058e704b09117b9f802b0488546b0dfa6df6f9e01fafd7",
+      "bodySha256": "211fa3e6b00d4bb9942529ea56a0a5ac5cfc026f13d894d0dfb194fd6779e7f8",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accountability-complete-review.json",
+        "receiptSha256": "7d773dc45d408abcf879a098ae4f4cb5b709d2000b13450f93a7ec2cdcf3a5fa",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-73105ee7c00f45365e3aa9f6",
+      "slug": "gc-accountability-public-service--owning-a-mistake-without-defending-it",
+      "legacyHref": "/courses/gc-accountability-public-service/gc-accountability-public-service-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accountability-public-service.json",
+      "sourceRecordId": "gc-accountability-public-service",
+      "sourcePath": [],
+      "sourceSha256": "688942de9136dfd6519eedcae3683cdae260c78f9702e7bec376b8e49d6a3045",
+      "readingSha256": "4024de12fd250600f20ef9ef21bdc051c916b6538ed8a627076183f9b0c62345",
+      "bodySha256": "a2606c77323ddd5ebb039e228059306b9640311356855a6babdc7d5eb8d2cf4f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accountability-complete-review.json",
+        "receiptSha256": "7d773dc45d408abcf879a098ae4f4cb5b709d2000b13450f93a7ec2cdcf3a5fa",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-043dcb4106520b7c6733f526",
+      "slug": "gc-accountability-public-service--following-through-and-knowing-what-belongs-elsewhe",
+      "legacyHref": "/courses/gc-accountability-public-service/gc-accountability-public-service-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accountability-public-service.json",
+      "sourceRecordId": "gc-accountability-public-service",
+      "sourcePath": [],
+      "sourceSha256": "688942de9136dfd6519eedcae3683cdae260c78f9702e7bec376b8e49d6a3045",
+      "readingSha256": "0ae8d7b0e14269dcd4718297f6fdec2e79622e3e152f84ab773bfc88225db6f7",
+      "bodySha256": "13aefb90e4e515e8795a884d0db25cda39c49a070112ce50c7e408a3ead01cc1",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accountability-complete-review.json",
+        "receiptSha256": "7d773dc45d408abcf879a098ae4f4cb5b709d2000b13450f93a7ec2cdcf3a5fa",
         "limitations": [
           "Written-course acceptance; recordings and final live verification are separate."
         ]
