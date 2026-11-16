@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-11-16T15:44:46.406Z",
+  "dsdDeployment": "374712ce-40e2-4d9f-b03c-6020ec7b7ed5",
+  "reviewSha256": "a35a9ec9666e8e726b87ff81630287c3628a90ab49513107218e251492449e6a",
+  "route": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-4",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "checks": [
+    "Hydrated lesson navigation reached knowledge check.",
+    "Selected incorrect blanket-disclosure answer and submitted; privacy feedback appeared.",
+    "Try again cleared feedback and disabled Check answer.",
+    "Selected consent-or-lawful-basis answer and submitted; feedback appeared."
+  ],
+  "limitations": [
+    "Functional browser check; no screenshot or visual-layout verification.",
+    "Did not mark learner completion."
+  ]
+}
