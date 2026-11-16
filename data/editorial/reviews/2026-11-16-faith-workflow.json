@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-16",
+  "courseId": "gc-faith-in-minnesota",
+  "url": "https://web-production-50d04b26.up.railway.app/courses/gc-faith-in-minnesota/gc-faith-in-minnesota-5",
+  "dsdDeployment": "a7c8b26d-d188-4444-8146-2a5939677ffa",
+  "method": "Live browser assessment interactions",
+  "checks": [
+    "Revised calendar, dietary, privacy and voluntary religious-expression guidance visible",
+    "Lesson navigation opens practice and knowledge-check sections",
+    "Incorrect any-cost response displays the substantial-burden explanation and authorized HR review",
+    "Retry clears the response and disables submission",
+    "Substantial-burden response displays the explanation",
+    "Second retry restores unanswered state"
+  ],
+  "notesAndCompletionChanged": false,
+  "limitations": "No audio or visual-layout evaluation; full lesson HTTP content checks recorded separately."
+}
