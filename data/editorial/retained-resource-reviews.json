@@ -3981,6 +3981,111 @@
           "Written acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-2d5f6b0ebed2e1d286774c88",
+      "slug": "dsd-mental-health-psychiatric-disability",
+      "legacyHref": "/courses/dsd-mental-health-psychiatric-disability",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-mental-health-psychiatric-disability.json",
+      "sourceRecordId": "dsd-mental-health-psychiatric-disability",
+      "sourcePath": [],
+      "sourceSha256": "8e83116bccb3351a6a8f87ac021703f2dbbc2f15106f6cebfd1ce40dc2c35065",
+      "readingSha256": "5ffa8182543e35277a9c75230c38347c272198aa8d7c43d93ddabc99af683159",
+      "bodySha256": "a557398a4d68f19eea1225d20ee560cf0d3cadede0b637bec6195dbec4bad223",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-mental-health-complete-review.json",
+        "receiptSha256": "a35a9ec9666e8e726b87ff81630287c3628a90ab49513107218e251492449e6a",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-05cdb7e7607a5bbf4a33273f",
+      "slug": "dsd-mental-health-psychiatric-disability--psychiatric-disability-is-disability",
+      "legacyHref": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-mental-health-psychiatric-disability.json",
+      "sourceRecordId": "dsd-mental-health-psychiatric-disability",
+      "sourcePath": [],
+      "sourceSha256": "8e83116bccb3351a6a8f87ac021703f2dbbc2f15106f6cebfd1ce40dc2c35065",
+      "readingSha256": "1163366c088ed6d3c34bf9106a0b2089951e32a20154ae024d495ce8b1fce9d3",
+      "bodySha256": "deae38b5dbf483d664a17b14eff0a8b0276125194708274edd88d3df98b4bf20",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-mental-health-complete-review.json",
+        "receiptSha256": "a35a9ec9666e8e726b87ff81630287c3628a90ab49513107218e251492449e6a",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-cadc72b9af1c1588ccb3bc4b",
+      "slug": "dsd-mental-health-psychiatric-disability--recovery-stigma-and-diagnostic-overshadowing",
+      "legacyHref": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-mental-health-psychiatric-disability.json",
+      "sourceRecordId": "dsd-mental-health-psychiatric-disability",
+      "sourcePath": [],
+      "sourceSha256": "8e83116bccb3351a6a8f87ac021703f2dbbc2f15106f6cebfd1ce40dc2c35065",
+      "readingSha256": "73e4ec3a7c6c93628b16b5763578978340f162e5d8a84eabd61b77a11e09468a",
+      "bodySha256": "11c36ea99b8073764159e84bf10911d7ec77f399e20cb5dbb1c1c4630657803d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-mental-health-complete-review.json",
+        "receiptSha256": "a35a9ec9666e8e726b87ff81630287c3628a90ab49513107218e251492449e6a",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-005a2e0970abdc96cce93b00",
+      "slug": "dsd-mental-health-psychiatric-disability--crisis-resources-and-crisis-planning-in-minnesota",
+      "legacyHref": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-mental-health-psychiatric-disability.json",
+      "sourceRecordId": "dsd-mental-health-psychiatric-disability",
+      "sourcePath": [],
+      "sourceSha256": "8e83116bccb3351a6a8f87ac021703f2dbbc2f15106f6cebfd1ce40dc2c35065",
+      "readingSha256": "91ae49461fcea657ccd17a5f4f7c2e955a52c025f704d92075e9eee1783a28f7",
+      "bodySha256": "86647ffc7dbfea886d63cb7582bd995a808c9510ec4cea4ae5d5bb3532781969",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-mental-health-complete-review.json",
+        "receiptSha256": "a35a9ec9666e8e726b87ff81630287c3628a90ab49513107218e251492449e6a",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-80155c5eebf82852a2e12335",
+      "slug": "dsd-mental-health-psychiatric-disability--working-across-mental-health-and-disability-servic",
+      "legacyHref": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-mental-health-psychiatric-disability.json",
+      "sourceRecordId": "dsd-mental-health-psychiatric-disability",
+      "sourcePath": [],
+      "sourceSha256": "8e83116bccb3351a6a8f87ac021703f2dbbc2f15106f6cebfd1ce40dc2c35065",
+      "readingSha256": "54f299893d4eec3acfabe78f26138bcccdb36c95f6565c71b1f103dd6af56624",
+      "bodySha256": "04cf30e21b5975069bef1d73684ad8f82913d49afcbe7ecae0ef4e67e6841198",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-mental-health-complete-review.json",
+        "receiptSha256": "a35a9ec9666e8e726b87ff81630287c3628a90ab49513107218e251492449e6a",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
