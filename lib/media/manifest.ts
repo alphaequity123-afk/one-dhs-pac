@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import assertiveCommunication from "../../data/media/assertive-communication.json" with { type: "json" };
+import culturalHumility from "../../data/media/cultural-humility.json" with { type: "json" };
 
 const mediaUrl = z.string().regex(/^(\/[^\s]*|https:\/\/[^\s]+)$/, "Use a site path starting with / or an https address.");
 export const ChapterSchema = z.object({ title: z.string().min(1), start: z.number().nonnegative() }).strict();
@@ -29,7 +30,7 @@ export const MediaManifestSchema = z.object({ course: z.string().min(1), parts: 
 export type MediaPart = z.infer<typeof MediaPartSchema>;
 export type MediaManifest = z.infer<typeof MediaManifestSchema>;
 
-export const MEDIA_MANIFESTS: MediaManifest[] = [assertiveCommunication].map(m => MediaManifestSchema.parse(m));
+export const MEDIA_MANIFESTS: MediaManifest[] = [assertiveCommunication, culturalHumility].map(m => MediaManifestSchema.parse(m));
 
 /** The parts whose media are ready to show, in order. Optionally only the part for one lesson. */
 export function readyParts(manifest: MediaManifest | undefined, lessonSlug?: string): MediaPart[] {

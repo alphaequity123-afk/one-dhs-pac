@@ -3,6 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { BranchingSimulation } from "@/components/branching-simulation";
+import { CoursePlayer } from "@/components/course-player";
+import { mediaFor, readyParts } from "@/lib/media/manifest";
 import { TrainingCheck } from "@/components/training-check";
 import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
@@ -19,12 +21,15 @@ export default async function TrainingPage({ params, searchParams }: { params: P
   const t = trainingById(id);
   if (!t) notFound();
   const sim = versionFor(t, parseFamily(jar.get(FAMILY_COOKIE)?.value), asked);
+  const media = readyParts(mediaFor(t.id));
 
   return <div className="shell training">
     <p className="crumbs"><Link href="/learn">Learn</Link></p>
     <h1>{t.title}</h1>
     <p className="lede-text">{t.subtitle}</p>
-    <Image className="training-hero" src={t.hero.src} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />
+    {/* Media sits right under the title. Before the video is ready, the topic's hero image stands in its place. */}
+    {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.part === 1 ? "What it is and your own assumptions" : "Practice, repair and your work" }))} />
+      : <Image className="training-hero" src={t.hero.src} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
 
     <nav className="versions" aria-label="Versions of this training">
