@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-11-16T12:39:01.166Z",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "path": "/courses/gc-accommodation-transitions/gc-accommodation-transitions-3",
+  "dsdDeployment": "d6307514-fb37-409a-84b5-8ca1e3bd244a",
+  "method": "Observed live embedded application with browser accessibility state after each interaction.",
+  "checks": {
+    "revisedTeachingVisible": true,
+    "hrApprovalScenarioVisible": true,
+    "firstChoiceFeedback": "Offering accommodation helps, but it leaves criteria in place that are not tied to the work and may still screen people out.",
+    "recommendedChoiceFeedback": "This is the strongest response. It keeps real standards, removes proxies and gives candidates several fair ways to show what they can do.",
+    "retryClearsBothSelections": true,
+    "finalAllChoicesEmpty": true,
+    "finalSubmitDisabled": true,
+    "completionRemainedUnchecked": true,
+    "personalNotesUntouched": true
+  }
+}
