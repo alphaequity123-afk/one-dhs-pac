@@ -1844,13 +1844,13 @@
    "level": "intermediate",
    "title": "What the Numbers Can Say",
    "learner_role": "You are a research analyst in a DHS research and evaluation unit. You choose how results are grouped, write the findings and their limits, and present them to the program that asked for the study. The program’s decisions, and the data rules your unit follows, belong to the person or area responsible.",
-   "background": "A program that oversees in-home support services asked for an analysis of a statewide survey. The survey asked people whether they can reach their case manager and whether they understand their service plan. You are reporting results by race, ethnicity and preferred language. The survey was offered online and by phone in English and one other language, and on paper in English only. Far fewer surveys came back from people whose preferred language is not English. The program manager needs findings for a report to the Legislature in three weeks. Three partners, one from each of three community organizations, have agreed to a results session next week.",
+   "background": "A DHS program overseeing in-home support services requested an analysis of a statewide survey about access to case managers and understanding service plans. Your report groups responses by race, ethnicity and preferred language, using a survey offered online and by telephone in English and one other language. The paper version was available only in English, and far fewer completed surveys came from people whose preferred language was not English. The program manager needs findings for a legislative report in three weeks, with a community-partner results session scheduled for next week. Three people representing different community organizations have agreed to participate, providing an opportunity to examine interpretations and limitations before the report is finalized.",
    "start": "d1-the-finding",
    "decisions": [
     {
      "id": "d1-the-finding",
      "recovery": false,
-     "setup": "A colleague’s draft of the key finding reads: “People whose preferred language is not English were less engaged with the survey and less satisfied with their case managers.” What the data shows: fewer surveys returned from that group, and among those who did respond, a lower share said they understand their service plan. The methods checklist says “Language access: yes.”",
+     "setup": "A colleague’s draft states, “People whose preferred language is not English were less engaged with the survey and less satisfied with their case managers.” The data establish that fewer surveys were returned from that group and that, among respondents, a lower proportion reported understanding their service plan. The methods checklist records “Language access: yes,” without distinguishing the languages and formats available to different potential respondents. Consider whether the draft accurately describes the measures collected and what the findings can establish about the people who did not respond.",
      "prompt": "How do you write the finding?",
      "choices": [
       {
@@ -1861,7 +1861,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The program manager likes the clarity and plans to quote the sentence in a briefing. A community partner reads the advance copy and writes back: “Less engaged? The survey was never offered in the language most of our members read.” The finding now carries a reason no one in the data supplied.",
+       "consequence": "The program manager plans to quote the sentence in a briefing, extending its interpretation beyond the analysis where the wording began. A partner reviewing the advance copy responds, “Less engaged? The survey was never offered in the language most of our members read.” The draft attributes a disposition to potential respondents without evidence that distinguishes that explanation from barriers in the survey itself.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -1886,11 +1886,11 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Your finding is longer but harder to misread. The program manager asks why the reasons are questions instead of answers. You explain that several reasons fit the data, including the survey’s own reach, and that the partner session can help sort them out. She agrees to bring the questions to the session.",
+       "consequence": "The revised finding distinguishes returned surveys, reported understanding and collection limits without assigning an explanation to people who did not respond. When the program manager asks why the reasons remain questions, you explain that several possibilities fit the observations, including limitations in survey reach. She agrees to discuss those possibilities with the partners rather than presenting the first interpretation as an established conclusion.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You kept the observation, the limits and the open questions distinct, which is what lets evidence that does not fit the first account stay visible. Extend it to the checklist too: “Language access: yes” should say what was actually offered."
+         "text": "You kept respondent findings, collection limitations and possible explanations distinct, allowing additional evidence to challenge the first interpretation. Apply the same distinction to the checklist by specifying which languages and formats were offered."
         },
         {
          "style": "feed-forward",
@@ -1907,7 +1907,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The sentence reads as expert context. Reading the advance copy, a partner points out that the brief describes one study in another state, and that people she works with rate services all the time when they are asked in a usable way. The brief has become an explanation for people it never described.",
+       "consequence": "A partner reviewing the draft points out that the community brief concerns a study conducted in another state with a different population. She describes people who regularly evaluate services when the questions are offered in a usable format, challenging the explanation attached to your findings. The brief provides background for further inquiry, but its findings have been applied to respondents and nonrespondents it did not study.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -1928,7 +1928,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The report is cleaner. It now says nothing about the people the survey reached least. The program manager reads the totals and concludes there is no meaningful difference by language. Reading the advance copy, a partner asks where their members went.",
+       "consequence": "The revised tables no longer show results for the group least reached by the survey, without explaining that omission in the report. Reading the totals, the program manager concludes that no meaningful difference by language exists, although the analysis does not establish that conclusion. A partner reviewing the advance copy asks what happened to the experiences of the people her organization serves.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -1946,7 +1946,7 @@
     {
      "id": "d2-the-session",
      "recovery": false,
-     "setup": "At the results session, the program manager asks you to “walk them through it and get their sign-off by the end of the hour.” The first partner says the combined category in your tables groups together communities whose experiences of services are very different. The second partner says many people he works with got the survey in a language they read poorly. The third partner has not spoken yet. The data is already collected; the report date is fixed.",
+     "setup": "At the results session, the program manager asks you to “walk them through it and get their sign-off by the end of the hour.” The first partner questions a combined category that groups communities with different service experiences, while the second describes surveys received in a language people read poorly. The third partner has not yet spoken, leaving her interpretation of the findings unknown to the group at this point. Data collection is complete and the reporting deadline is fixed, but some decisions about presentation, limitations and future collection remain open.",
      "prompt": "How do you run the session?",
      "choices": [
       {
@@ -1957,11 +1957,11 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "You add that no one is there to speak for a whole community. The partners relax once they know what their input can shape. The first partner suggests showing the combined category with a note on what it hides. The second partner offers wording for the limits section. The third partner says the questions about “understanding your plan” assume a written plan she has rarely seen people receive. That is a point no one on your team had raised.",
+       "consequence": "You explain that partners can contribute their knowledge without being asked to represent everyone in a community or endorse the complete report. The first suggests a note explaining what the combined category conceals, while the second offers language for describing collection limits. The third questions whether asking about understanding a written plan assumes receipt of a document she rarely sees people receive. Her observation introduces a question about the survey measure itself that the research team had not previously raised.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You made the invitation honest. People can contribute well when they know what can change and what cannot. The third partner’s point shows why: partnership can change the question itself, not just the wording of the answer."
+         "text": "You clarified the decisions available for discussion and received a question about what the survey measure assumes. That contribution can inform further analysis without being treated as proof about every person’s experience."
         },
         {
          "style": "another-perspective",
@@ -1986,7 +1986,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The partners listen politely. The first partner says she cannot sign off on categories that erase her members. The second partner asks what the meeting is for if nothing can change. Forty minutes are gone, and the concerns are headed for a file for a survey that is two years away.",
+       "consequence": "The first partner says she cannot endorse categories that obscure differences among the people her organization serves, while the second questions the meeting’s purpose. Forty minutes pass without identifying a decision their input can affect in the current report, despite its remaining scope for revision. Their concerns are recorded for a survey two years away, leaving the present interpretation and limitations unchanged.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2007,7 +2007,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The room warms. Then you check the codebook on your laptop: the survey did not collect detail at that level, and your unit’s small-number rules would block most split tables anyway. You will have to take the promise back. The second partner sees your face change.",
+       "consequence": "After promising separate tables, you consult the codebook and discover that the survey did not collect the detail needed for that breakdown. Your unit’s small-number rules would also limit disclosure in many proposed tables, requiring further review even where more detailed data were available. You must now correct the commitment and explain which revisions remain possible within the collected information and applicable rules.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2028,7 +2028,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The first partner pauses, then says she can share what members have told her, but she cannot speak for everyone, and people in her community do not all feel the same way. The third partner still has not spoken. The session has turned into a request for a community’s opinion through one person.",
+       "consequence": "The first partner explains that she can describe what members have told her, but their experiences and views are not uniform. The third partner remains silent, while the discussion shifts toward obtaining a community-wide opinion through a single participant. That request goes beyond the interpretation and firsthand information the partner has offered to contribute to the analysis.",
        "feedback": [
         {
          "style": "another-perspective",
@@ -2046,7 +2046,7 @@
     {
      "id": "d3-the-report",
      "recovery": false,
-     "setup": "Two weeks later, the program manager points out that the program sent a new outreach letter halfway through the survey period, and no complaints have come in since. The letter went out in English only. She wants the report to say: “Outreach improved understanding of service plans for all groups.” You also owe the partners an account of what happened to their input.",
+     "setup": "Two weeks later, the program manager notes that an English-only outreach letter was sent halfway through the survey period, with no complaints received afterward. She proposes the conclusion, “Outreach improved understanding of service plans for all groups,” although the survey has not established the letter’s effect. You also owe the partners an explanation of how their input affected the report and which suggestions could not be incorporated.",
      "prompt": "What does the report say, and what do you tell the partners?",
      "choices": [
       {
@@ -2057,11 +2057,11 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The program manager pushes back, then agrees when you point out that the letter reached people in one language, and that no complaints is missing information, not proof. The report now names the outreach, its unknown effect and the survey’s limits. Your note to partners lists each point they raised, what it changed, and the tables that could not be split, with the reason. The second partner replies that this is the first time a study told them what happened afterward.",
+       "consequence": "The program manager initially questions the limitation, then agrees that an English-only letter and an absence of complaints do not establish improved understanding across groups. The report describes the outreach action, its unmeasured effect and the limits of the survey’s reach and interpretation. Your follow-up identifies each partner suggestion, what changed, and why certain tables could not be separated under the available data and disclosure rules. The second partner replies that this is the first study to explain what happened afterward, providing feedback about the follow-up itself.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You kept three things separate that are easy to blur: an action, its effect and the silence after it. That honesty protects the program as much as the partners. Keep doing the follow-up note; it is what turns a session into partnership."
+         "text": "You distinguished the outreach action, its unmeasured effect and the absence of complaints. The follow-up makes the use of partner input visible, while the quality of the partnership still depends on participants’ experience and subsequent work."
         },
         {
          "style": "another-perspective",
@@ -2078,7 +2078,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The report goes forward with the improvement claim. The partners read it and see none of their points. When the next survey shows the same gap, the program has already told the Legislature it was fixed.",
+       "consequence": "The report proceeds with the improvement claim, while the partners find that their concerns about interpretation and reach are absent from the published account. When the next survey shows a similar difference, the program must explain why its earlier report described an improvement that had not been established.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2103,11 +2103,11 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The report is cautious to the point of saying little. The partners’ work on the limits section, and the finding about understanding service plans, both disappear into a general warning. The program manager has nothing to act on.",
+       "consequence": "The report replaces the specific findings and partner contributions with a general statement that the data cannot support any conclusion for the group. The program manager loses both the observed information about respondents and the explanation of collection limits that could inform further work.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Caution can turn into dismissing what is known. The readings warn against saying nothing useful happened because an outcome was not measured. The data does show a gap in reach and in understanding, with limits."
+         "text": "The survey provides information about respondents and its own reach, even though it does not establish the experiences of everyone who did not respond. Report what can be supported within the unit’s rules and explain the remaining uncertainty."
         },
         {
          "style": "reflective-prompt",
@@ -2124,7 +2124,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The report is careful and fair. The program manager is busy, and no note goes to the partners. Months later, the first partner’s organization declines an invitation to the next study, saying they never heard what came of the last one.",
+       "consequence": "The report distinguishes the outreach action from its unknown effect, but no one sends the partners an account of how their contributions were used. Months later, the first partner’s organization declines another invitation, explaining that it never heard what happened after the previous study. Accurate analysis has been retained, while the promised communication about participation remains incomplete.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2142,7 +2142,7 @@
     {
      "id": "r1-rewrite",
      "recovery": true,
-     "setup": "A partner’s comment on the advance copy is in front of you. The session is next week, and the draft can still change. You read the finding again: is it saying what the data shows, or something more?",
+     "setup": "A partner’s comment on the advance copy gives you a reason to examine the finding before next week’s results session. The draft remains open to revision, allowing you to distinguish what the observed responses establish from the additional explanation the wording supplies.",
      "prompt": "What do you change?",
      "choices": [
       {
@@ -2153,7 +2153,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The new draft keeps every group in view within your unit’s rules, says fewer surveys returned, names the two languages and lists three possible reasons as questions. The program manager agrees to bring them to the partners.",
+       "consequence": "The revised draft reports the returned surveys and respondent findings within the unit’s disclosure rules, identifying where results cannot be shown. It names the available survey languages and presents three possible explanations as questions, which the program manager agrees to discuss with partners.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2174,7 +2174,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The limits line helps, but the sentence still points to the people, not the survey. When you send the revision, the partner replies that the motive is still there, just quieter.",
+       "consequence": "The added limitation makes the collection constraint visible, but the main sentence still directs readers toward an untested explanation about people’s engagement. Reviewing the revision, the partner replies that the same attributed motive remains despite the more tentative wording.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2195,7 +2195,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The partners arrive having read “less engaged.” The first twenty minutes of the session go to that sentence.",
+       "consequence": "The partners arrive having read the unchanged description of engagement, and the opening twenty minutes focus on challenging that interpretation. Time available for examining other findings is reduced because the concern raised on the advance copy was deferred.",
        "feedback": [
         {
          "style": "another-perspective",
@@ -2213,7 +2213,7 @@
     {
      "id": "r2-whats-it-for",
      "recovery": true,
-     "setup": "The second partner asks, “So what are we here for?” The program manager looks at you. There are twenty minutes left.",
+     "setup": "The second partner asks, “So what are we here for?” and the program manager looks toward you for a response. Twenty minutes remain in the session, leaving time to clarify which decisions the partners can still inform before the report is finalized.",
      "prompt": "How do you answer?",
      "choices": [
       {
@@ -2224,7 +2224,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The tone changes. The first partner proposes a note under the combined category. The third partner raises her question about written service plans. You leave with three concrete changes and one item to check.",
+       "consequence": "The first partner proposes a note about the combined category, and the third raises her question about whether people received written service plans. The remaining discussion produces three proposed revisions and one question to investigate, connecting participants’ knowledge with decisions still open in the report.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2232,7 +2232,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "The second partner’s question was not hostility. It was a request to know whether his knowledge could matter."
+         "text": "The partner explicitly asked what the session was intended to accomplish. Answering that question clarified the available decisions without requiring an inference about whether his tone reflected hostility."
         }
        ],
        "next": "d3-the-report"
@@ -2245,7 +2245,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The partners accept, but the session ends without their input attached to any decision. The email will have to carry what the hour did not.",
+       "consequence": "The partners accept the promised follow-up, but the session closes without connecting their observations to specific choices in the current report. The email must now clarify the scope and invite responses that could have been discussed during the remaining meeting time.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2266,7 +2266,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The partners take the draft, but it is your work, and they were not asked or paid to write it. Two send edits; one does not reply.",
+       "consequence": "The partners receive a request to rewrite material they were invited to discuss, without a prior agreement about that additional work or compensation. Two send edits and one does not reply, leaving you responsible for the analysis and for clarifying how their contributions will be used.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5952,7 +5952,7 @@
   "narration": "The course began with an appointment letter that gave the correct address while leaving a visitor unable to identify the public entrance. That example shows why professional knowledge and a person's experience need to inform the same decision, even when they answer different questions. Cultural humility involves examining the meaning you add, asking with a useful purpose and considering how your role shapes the response. It also involves allowing another person's account to influence a choice and repairing an interpretation that has caused difficulty or traveled into a record. None of these practices establishes mastery of someone else's culture, and each leaves room for another question or correction. Return to the situation you considered at the beginning and identify what you would now want to understand more clearly. A specific question and a response within your responsibility provide a practical place to continue the work."
  },
  "facilitator": {
-  "purpose": "Help colleagues practice cultural humility as the readings define it: ongoing self-examination, attention to unequal influence and partnership, connected to real responsibilities in DHS work. The session gives people room to think out loud, try the simulation together and leave with one concrete practice, without ranking anyone or asking for personal disclosure.",
+  "purpose": "Help colleagues practice ongoing self-examination, attention to unequal influence and partnership while considering the responsibilities that apply in their DHS roles. Use the simulation to examine interpretations, compare possible responses and identify one concrete practice that participants can apply in their work. Keep discussion focused on the fictional examples so no one needs to disclose personal experiences or represent a community.",
   "delivery": [
    "Individually: each person watches the segments and works through the simulation, then brings one reflection to a team conversation.",
    "As a team session of about 90 minutes: watch segments together, pause for the checks, and run the simulation as a group, voting on each choice.",
@@ -5964,7 +5964,7 @@
    "Read the reflection questions and pick two per segment that fit your group.",
    "Think of a small, low-stakes example from your own work where you added a meaning someone had not given. You may share it to set the tone.",
    "Share the agenda and the simulation premise with participants a day ahead, so people who like to think first can do so.",
-   "Know who handles HR concerns and accommodation requests for your area. If you supervise or manage, MMB Policy 1436 requires you to report a protected-class allegation immediately to HR or the agency Affirmative Action Officer."
+   "Check current DHS contacts and procedures for Human Resources, Equal Opportunity and Access, and accommodations. Employees are expected to report complaints promptly; supervisors must also follow Policy 1436 and DHS referral procedures."
   ],
   "agenda": [
    {
@@ -5976,7 +5976,7 @@
      "Ask the group the entrance check question and take two or three answers."
     ],
     "notes": [
-     "Keep this light. The entrance example works because nobody in it is a villain."
+     "Keep the discussion focused on the information available to each person. Ask what the checked address establishes and what the visitor’s account still leaves unresolved."
     ]
    },
    {
@@ -6000,7 +6000,7 @@
      "Have pairs practice one correction line out loud, naming a specific inference."
     ],
     "notes": [
-     "If a formal concern surfaces, pause; do not discuss it in the group. Under MMB Policy 1436, managers and supervisors report protected-class allegations or incidents immediately to HR or the agency Affirmative Action Officer and follow agency procedures. A facilitator who is a supervisor or manager makes that report right away, without waiting for proof or for the session to end."
+     "If a concern surfaces, move personal details out of the group discussion and explain the reporting responsibilities that apply. DHS expects employees to report discrimination, harassment or retaliation complaints promptly. Managers and supervisors report protected-class allegations immediately under Policy 1436 and follow DHS referral procedures without waiting for proof or for the session to end."
     ]
    },
    {
@@ -6038,29 +6038,29 @@
    {
     "moment": "Opening the session",
     "say": [
-     "You already know a lot about your work. This is about the moments when what you know meets what someone else is living.",
-     "Here is a small thing that happens all the time. A letter has the right address, and someone still cannot find the door. Who has seen something like that in their own work?"
+     "Your knowledge of the work helps you ask useful questions, but it may not explain how another person experiences the same process.",
+     "Consider a letter that gives the correct address while leaving a visitor unable to identify the public entrance. What additional information would help someone review that problem?"
     ]
    },
    {
     "moment": "Introducing the three commitments",
     "say": [
-     "The original idea has three parts. Keep looking at your own assumptions. Notice who has more influence in the room. And work in partnership, which means people get a real choice, not just a chance to agree.",
-     "None of that asks you to stop being an expert. It asks you to remember your expertise has edges."
+     "The readings connect cultural humility with examining your assumptions, attending to differences in influence, and developing partnerships that give people meaningful choices.",
+     "Professional expertise remains useful when you distinguish what it establishes from what you still need to learn through the person’s account."
     ]
    },
    {
     "moment": "Observation versus inference exercise",
     "say": [
-     "Try this. The form was not returned. That is what happened. The person is not interested. That is a story added on top. What else could be going on?",
-     "Notice how fast your mind fills in the reason. That is normal. The practice is catching it."
+     "The form was not returned is an observation; the person is not interested adds an explanation that the observation alone does not establish. What question could help examine that explanation?",
+     "When an explanation comes to mind quickly, pause to distinguish the evidence you have from the meaning you have added to it."
     ]
    },
    {
     "moment": "After the correction segment",
     "say": [
-     "When someone corrects you, the first ten seconds matter most. The urge is to explain what you meant. Try naming what you got wrong instead.",
-     "Something like: I assumed that was about the topic, and it was not. Thank you for telling me. Short and specific."
+     "When someone corrects an interpretation, consider naming the specific inference you got wrong before explaining what you intended. This keeps attention on the correction rather than asking the person to reassure you.",
+     "For example: “I assumed your concern was about the topic, but you were asking about the deadline. Thank you for clarifying that.”"
     ]
    },
    {
@@ -6074,15 +6074,15 @@
    {
     "moment": "Debriefing the simulation",
     "say": [
-     "The experienced teammate was not wrong about the address. The newer teammate was not wrong to write instead of talk. The visitor was not wrong about the doors. What made the difference was whether the team kept all of that in view.",
+     "The address was accurate, written input arrived before the deadline, and the visitor described a real difficulty finding the entrance. Which response used those facts, and which response treated one fact as if it answered every question?",
      "Which moment in the simulation felt most like your real job?"
     ]
    },
    {
     "moment": "Closing",
     "say": [
-     "You will not finish this. That is not a flaw in the practice. It is the practice.",
-     "Pick one thing to try this week. Just one. Then notice what happens."
+     "Cultural humility continues as you encounter new information, responsibilities and interpretations in your work; completing a course does not settle that practice.",
+     "Choose one action to try this week, then examine what happened and what remains uncertain before deciding on a further step."
     ]
    }
   ],
@@ -6096,8 +6096,8 @@
    "If someone feels blamed: “This is about the work, not anyone's worth. What does the process assume, and what did a person tell you it missed?”",
    "If someone says humility means giving people whatever they want: “It does not. You can understand a request, explain a real limit and still look for an option.”",
    "If a person is asked to speak for a group: “Nobody here speaks for a whole community. Speak from your own experience if you choose to.”",
-   "If a harassment or discrimination concern comes up, pause and thank the person. A supervisor or manager reports it immediately to HR or the agency Affirmative Action Officer (MMB Policy 1436).",
-   "Do not discuss the concern in the group, ask for proof or wait for the session to end. Follow agency procedures."
+   "Thank the person and move personal details out of the group. Explain employee reporting expectations and supervisors’ immediate duties under Policy 1436.",
+   "Follow the current DHS referral procedure without asking for proof or promising secrecy. A supervisor’s required report must not wait until the session ends."
   ],
   "follow_up": [
    "Two weeks later, ask the team which action plan item they tried and what they noticed.",

@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "cb75548786e3d780fa5ccbde5f930772a64c101e02a06919856d6e0febed300d",
+      "sourceSha256": "adc81adfcd63b0470e0857a8ba5c272684674348cddc81d9157457877b2c0708",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -73,19 +73,19 @@
         {
           "version": "data-research",
           "metrics": {
-            "words": 1220,
-            "sents": 87,
-            "asl": 14.022988505747126,
-            "fk": 6.776178631995478,
-            "fog": 8.100998680987376,
-            "smog": 8.468495678061007,
-            "poly": 6.229508196721311,
-            "long": 22.950819672131146,
-            "short": 21.839080459770116,
-            "ease": 71.4572404371585
+            "words": 1503,
+            "sents": 72,
+            "asl": 20.875,
+            "fk": 13.39556137724551,
+            "fog": 15.296107784431138,
+            "smog": 14.005844860021309,
+            "poly": 17.365269461077844,
+            "long": 38.19028609447771,
+            "short": 0.0,
+            "ease": 36.20376122754496
           },
           "repeatedSentences": [],
-          "namedWorkReferences": 0
+          "namedWorkReferences": 1
         },
         {
           "version": "eligibility-public",
@@ -255,7 +255,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "6c5a0c1327e09292b84023e6475143131912179f1ee36cc5a8429ee423f614a5",
+      "sourceSha256": "5b74e6291b5773ffdf41dce9799f4ecf0e5f6975fb409cd1deab1e30a697ca25",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -295,16 +295,16 @@
         {
           "version": "admin-support",
           "metrics": {
-            "words": 1022,
-            "sents": 91,
-            "asl": 11.23076923076923,
-            "fk": 5.312309197651661,
-            "fog": 8.05395152792413,
-            "smog": 8.841846274778883,
-            "poly": 8.904109589041095,
-            "long": 19.569471624266146,
-            "short": 47.252747252747255,
-            "ease": 76.97921345777512
+            "words": 1307,
+            "sents": 72,
+            "asl": 18.15277777777778,
+            "fk": 10.62057032644734,
+            "fog": 13.351394202159312,
+            "smog": 12.626510853315057,
+            "poly": 15.225707727620504,
+            "long": 32.67023718439174,
+            "short": 11.11111111111111,
+            "ease": 51.25048143543316
           },
           "repeatedSentences": [],
           "namedWorkReferences": 0

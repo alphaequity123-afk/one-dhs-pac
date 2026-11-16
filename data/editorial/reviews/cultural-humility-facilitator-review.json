@@ -1,0 +1,204 @@
+{
+  "date": "2026-11-16",
+  "training": "cultural-humility",
+  "status": "reviewed_facilitator_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read summary, objectives, action plan and entire facilitator guide. Correct unsupported claims, role distinctions and inconsistent instructions; preserve core narration bound to the recording plan.",
+  "changes": [
+    {
+      "path": [
+        "facilitator",
+        "purpose"
+      ],
+      "before": "Help colleagues practice cultural humility as the readings define it: ongoing self-examination, attention to unequal influence and partnership, connected to real responsibilities in DHS work. The session gives people room to think out loud, try the simulation together and leave with one concrete practice, without ranking anyone or asking for personal disclosure.",
+      "after": "Help colleagues practice ongoing self-examination, attention to unequal influence and partnership while considering the responsibilities that apply in their DHS roles. Use the simulation to examine interpretations, compare possible responses and identify one concrete practice that participants can apply in their work. Keep discussion focused on the fictional examples so no one needs to disclose personal experiences or represent a community.",
+      "reason": "Explain the learning purpose and practical reason for using fictional examples."
+    },
+    {
+      "path": [
+        "facilitator",
+        "preparation",
+        4
+      ],
+      "before": "Know who handles HR concerns and accommodation requests for your area. If you supervise or manage, MMB Policy 1436 requires you to report a protected-class allegation immediately to HR or the agency Affirmative Action Officer.",
+      "after": "Check current DHS contacts and procedures for Human Resources, Equal Opportunity and Access, and accommodations. Employees are expected to report complaints promptly; supervisors must also follow Policy 1436 and DHS referral procedures.",
+      "reason": "Include employee expectations as well as supervisor duties, consistent with the reviewed source reading."
+    },
+    {
+      "path": [
+        "facilitator",
+        "agenda",
+        0,
+        "notes",
+        0
+      ],
+      "before": "Keep this light. The entrance example works because nobody in it is a villain.",
+      "after": "Keep the discussion focused on the information available to each person. Ask what the checked address establishes and what the visitor’s account still leaves unresolved.",
+      "reason": "Replace judgments about character with a specific facilitation task."
+    },
+    {
+      "path": [
+        "facilitator",
+        "agenda",
+        2,
+        "notes",
+        0
+      ],
+      "before": "If a formal concern surfaces, pause; do not discuss it in the group. Under MMB Policy 1436, managers and supervisors report protected-class allegations or incidents immediately to HR or the agency Affirmative Action Officer and follow agency procedures. A facilitator who is a supervisor or manager makes that report right away, without waiting for proof or for the session to end.",
+      "after": "If a concern surfaces, move personal details out of the group discussion and explain the reporting responsibilities that apply. DHS expects employees to report discrimination, harassment or retaliation complaints promptly. Managers and supervisors report protected-class allegations immediately under Policy 1436 and follow DHS referral procedures without waiting for proof or for the session to end.",
+      "reason": "Align facilitator notes with the employee and supervisor distinctions in the source policy."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        0,
+        "say",
+        0
+      ],
+      "before": "You already know a lot about your work. This is about the moments when what you know meets what someone else is living.",
+      "after": "Your knowledge of the work helps you ask useful questions, but it may not explain how another person experiences the same process.",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        0,
+        "say",
+        1
+      ],
+      "before": "Here is a small thing that happens all the time. A letter has the right address, and someone still cannot find the door. Who has seen something like that in their own work?",
+      "after": "Consider a letter that gives the correct address while leaving a visitor unable to identify the public entrance. What additional information would help someone review that problem?",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        1,
+        "say",
+        0
+      ],
+      "before": "The original idea has three parts. Keep looking at your own assumptions. Notice who has more influence in the room. And work in partnership, which means people get a real choice, not just a chance to agree.",
+      "after": "The readings connect cultural humility with examining your assumptions, attending to differences in influence, and developing partnerships that give people meaningful choices.",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        1,
+        "say",
+        1
+      ],
+      "before": "None of that asks you to stop being an expert. It asks you to remember your expertise has edges.",
+      "after": "Professional expertise remains useful when you distinguish what it establishes from what you still need to learn through the person’s account.",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        2,
+        "say",
+        0
+      ],
+      "before": "Try this. The form was not returned. That is what happened. The person is not interested. That is a story added on top. What else could be going on?",
+      "after": "The form was not returned is an observation; the person is not interested adds an explanation that the observation alone does not establish. What question could help examine that explanation?",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        2,
+        "say",
+        1
+      ],
+      "before": "Notice how fast your mind fills in the reason. That is normal. The practice is catching it.",
+      "after": "When an explanation comes to mind quickly, pause to distinguish the evidence you have from the meaning you have added to it.",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        3,
+        "say",
+        0
+      ],
+      "before": "When someone corrects you, the first ten seconds matter most. The urge is to explain what you meant. Try naming what you got wrong instead.",
+      "after": "When someone corrects an interpretation, consider naming the specific inference you got wrong before explaining what you intended. This keeps attention on the correction rather than asking the person to reassure you.",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        3,
+        "say",
+        1
+      ],
+      "before": "Something like: I assumed that was about the topic, and it was not. Thank you for telling me. Short and specific.",
+      "after": "For example: “I assumed your concern was about the topic, but you were asking about the deadline. Thank you for clarifying that.”",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        5,
+        "say",
+        0
+      ],
+      "before": "The experienced teammate was not wrong about the address. The newer teammate was not wrong to write instead of talk. The visitor was not wrong about the doors. What made the difference was whether the team kept all of that in view.",
+      "after": "The address was accurate, written input arrived before the deadline, and the visitor described a real difficulty finding the entrance. Which response used those facts, and which response treated one fact as if it answered every question?",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        6,
+        "say",
+        0
+      ],
+      "before": "You will not finish this. That is not a flaw in the practice. It is the practice.",
+      "after": "Cultural humility continues as you encounter new information, responsibilities and interpretations in your work; completing a course does not settle that practice.",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        6,
+        "say",
+        1
+      ],
+      "before": "Pick one thing to try this week. Just one. Then notice what happens.",
+      "after": "Choose one action to try this week, then examine what happened and what remains uncertain before deciding on a further step.",
+      "reason": "Use connected colleague-to-colleague language and remove unsupported absolutes or timing claims."
+    },
+    {
+      "path": [
+        "facilitator",
+        "when_tense",
+        3
+      ],
+      "before": "If a harassment or discrimination concern comes up, pause and thank the person. A supervisor or manager reports it immediately to HR or the agency Affirmative Action Officer (MMB Policy 1436).",
+      "after": "Thank the person and move personal details out of the group. Explain employee reporting expectations and supervisors’ immediate duties under Policy 1436.",
+      "reason": "Preserve reporting responsibilities for all facilitator roles."
+    },
+    {
+      "path": [
+        "facilitator",
+        "when_tense",
+        4
+      ],
+      "before": "Do not discuss the concern in the group, ask for proof or wait for the session to end. Follow agency procedures.",
+      "after": "Follow the current DHS referral procedure without asking for proof or promising secrecy. A supervisor’s required report must not wait until the session ends.",
+      "reason": "Distinguish the required report from a later support conversation."
+    }
+  ]
+}
