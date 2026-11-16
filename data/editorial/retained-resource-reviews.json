@@ -4821,6 +4821,111 @@
           "Written multicultural-teams; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-a105003b882e913687392778",
+      "slug": "cq-afghan-minnesota",
+      "legacyHref": "/courses/cq-afghan-minnesota",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-afghan-minnesota.json",
+      "sourceRecordId": "cq-afghan-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "ecbf8c4040834e398db881502bd7671b91306388c1c74d01abd3b1ce34fb0815",
+      "readingSha256": "fa0334638f42808c5f3f015502913c740858d71897545a2bd602aae7d94e52dd",
+      "bodySha256": "40af1950f9c011958cd35840acd70c0404a1b0d993be4d9a283266a8777b5cd6",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-afghan-complete-review.json",
+        "receiptSha256": "40280bc4e8582feb1f5c71ce8c237e68da315d648bfc73031d13171bac8ca5f7",
+        "limitations": [
+          "Written afghan; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-c9ad5f7eed7a9999b68227a8",
+      "slug": "cq-afghan-minnesota--from-earlier-arrivals-to-the-evacuation-how-afghan",
+      "legacyHref": "/courses/cq-afghan-minnesota/cq-afghan-minnesota-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-afghan-minnesota.json",
+      "sourceRecordId": "cq-afghan-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "ecbf8c4040834e398db881502bd7671b91306388c1c74d01abd3b1ce34fb0815",
+      "readingSha256": "c4148270e080eb0b2863aadd9de99ed73c981c4ea91771868b89d2d7fb39ced5",
+      "bodySha256": "58deecb18dcde72fe271f9acad6347ad09e492979a1cdfb8f26b6b7803150529",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-afghan-complete-review.json",
+        "receiptSha256": "40280bc4e8582feb1f5c71ce8c237e68da315d648bfc73031d13171bac8ca5f7",
+        "limitations": [
+          "Written afghan; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ca63e7412c1b30994537cdf4",
+      "slug": "cq-afghan-minnesota--languages-and-peoples-dari-pashto-and-much-more",
+      "legacyHref": "/courses/cq-afghan-minnesota/cq-afghan-minnesota-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-afghan-minnesota.json",
+      "sourceRecordId": "cq-afghan-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "ecbf8c4040834e398db881502bd7671b91306388c1c74d01abd3b1ce34fb0815",
+      "readingSha256": "b6b9e707b7349e2491f40c3a7fcb443f0ec4af72897a3cb1ab877f7677363caa",
+      "bodySha256": "53c9dc7cbf2d3c456c8637be34c6b22c3a38936ad6640c64e2bf33228415a89c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-afghan-complete-review.json",
+        "receiptSha256": "40280bc4e8582feb1f5c71ce8c237e68da315d648bfc73031d13171bac8ca5f7",
+        "limitations": [
+          "Written afghan; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-923f26ee6e7c926e78b1942c",
+      "slug": "cq-afghan-minnesota--family-gender-and-communication-without-stereotype",
+      "legacyHref": "/courses/cq-afghan-minnesota/cq-afghan-minnesota-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-afghan-minnesota.json",
+      "sourceRecordId": "cq-afghan-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "ecbf8c4040834e398db881502bd7671b91306388c1c74d01abd3b1ce34fb0815",
+      "readingSha256": "119b82af844dbd2f39dfe11605c0fe06ae5f0c3f96452d968017661cece19295",
+      "bodySha256": "609d13776b7c5c08414e2aee3faee9152eccf7a0e74df26bc96209d841827985",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-afghan-complete-review.json",
+        "receiptSha256": "40280bc4e8582feb1f5c71ce8c237e68da315d648bfc73031d13171bac8ca5f7",
+        "limitations": [
+          "Written afghan; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-0fe927047f12ee502b6d9e02",
+      "slug": "cq-afghan-minnesota--service-barriers-and-respectful-practice",
+      "legacyHref": "/courses/cq-afghan-minnesota/cq-afghan-minnesota-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-afghan-minnesota.json",
+      "sourceRecordId": "cq-afghan-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "ecbf8c4040834e398db881502bd7671b91306388c1c74d01abd3b1ce34fb0815",
+      "readingSha256": "e911af0070e680e5a1659f7886d2fc6076aa3850b5dd82dc6d454c848a260588",
+      "bodySha256": "c5bee221b1f0564d1f575cc32a704ad947d5f10f885599bdfeac27d7597d0b03",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-afghan-complete-review.json",
+        "receiptSha256": "40280bc4e8582feb1f5c71ce8c237e68da315d648bfc73031d13171bac8ca5f7",
+        "limitations": [
+          "Written afghan; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
