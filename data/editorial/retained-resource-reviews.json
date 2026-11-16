@@ -1608,6 +1608,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-e9079e5bb46b757a79b57756",
+      "slug": "gc-sustaining-the-work",
+      "legacyHref": "/courses/gc-sustaining-the-work",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-sustaining-the-work.json",
+      "sourceRecordId": "gc-sustaining-the-work",
+      "sourcePath": [],
+      "sourceSha256": "dfbc9fe7c219adc543bbf4041841852e1058f17926d5a7ef7cc90c8c509042b6",
+      "readingSha256": "64885a196af65cdc171f41d4d8dd474e6aebb62975d8dd1ed8c556b5229cf26e",
+      "bodySha256": "584ef48f67da56f6b7545aa680b72f78848eb4c37ace83594ddab31eada82a3c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-sustaining-complete-review.json",
+        "receiptSha256": "2f4be9300d5fcc2d72733c7212ea930ae5306d365a49d50bdc23f9dfbee3eeec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-50421baa9467cf539ee5bf28",
+      "slug": "gc-sustaining-the-work--naming-the-strain-secondary-traumatic-stress-vicar",
+      "legacyHref": "/courses/gc-sustaining-the-work/gc-sustaining-the-work-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-sustaining-the-work.json",
+      "sourceRecordId": "gc-sustaining-the-work",
+      "sourcePath": [],
+      "sourceSha256": "dfbc9fe7c219adc543bbf4041841852e1058f17926d5a7ef7cc90c8c509042b6",
+      "readingSha256": "4884d33204daa49486ace504958027d2e2c6426f4c439ae3aee3b43234804514",
+      "bodySha256": "9d965448ca61d6b15069f1f7d037803e702c59b14e4f8185c30c529d82137d6f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-sustaining-complete-review.json",
+        "receiptSha256": "2f4be9300d5fcc2d72733c7212ea930ae5306d365a49d50bdc23f9dfbee3eeec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-b179a0e4bcb441a8ffdc612e",
+      "slug": "gc-sustaining-the-work--why-the-response-must-be-organizational",
+      "legacyHref": "/courses/gc-sustaining-the-work/gc-sustaining-the-work-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-sustaining-the-work.json",
+      "sourceRecordId": "gc-sustaining-the-work",
+      "sourcePath": [],
+      "sourceSha256": "dfbc9fe7c219adc543bbf4041841852e1058f17926d5a7ef7cc90c8c509042b6",
+      "readingSha256": "918099d7f97b471505914b33d5e0e7795ab0f8ce681ea24f5681bab7d875c6b2",
+      "bodySha256": "98d0f369dc7a2cbd761704c202f48bed9a0693f42825989fdfb3704f21c0ebb3",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-sustaining-complete-review.json",
+        "receiptSha256": "2f4be9300d5fcc2d72733c7212ea930ae5306d365a49d50bdc23f9dfbee3eeec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-20b3d4e6fcaee9c2f110f713",
+      "slug": "gc-sustaining-the-work--supervision-that-sustains-people",
+      "legacyHref": "/courses/gc-sustaining-the-work/gc-sustaining-the-work-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-sustaining-the-work.json",
+      "sourceRecordId": "gc-sustaining-the-work",
+      "sourcePath": [],
+      "sourceSha256": "dfbc9fe7c219adc543bbf4041841852e1058f17926d5a7ef7cc90c8c509042b6",
+      "readingSha256": "60198a3c6306da3287b261fe8b1d8fdf1b006326df6c08820078bf5900b18c17",
+      "bodySha256": "79e2000e1b51108ce0de06f66aafe27feba1c6c2a4bfd577d731c8c779fb38b9",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-sustaining-complete-review.json",
+        "receiptSha256": "2f4be9300d5fcc2d72733c7212ea930ae5306d365a49d50bdc23f9dfbee3eeec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-dc0026395824a67dbbbddeba",
+      "slug": "gc-sustaining-the-work--support-recovery-and-meaning",
+      "legacyHref": "/courses/gc-sustaining-the-work/gc-sustaining-the-work-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-sustaining-the-work.json",
+      "sourceRecordId": "gc-sustaining-the-work",
+      "sourcePath": [],
+      "sourceSha256": "dfbc9fe7c219adc543bbf4041841852e1058f17926d5a7ef7cc90c8c509042b6",
+      "readingSha256": "8af16accc8e0fd7aa94dcd87dd116ca6a5b081298cd3756b469fadb9e13926e4",
+      "bodySha256": "23814f76d7dcce1b036b35fd63285c571a12e49075378699d788543ee486e56d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-sustaining-complete-review.json",
+        "receiptSha256": "2f4be9300d5fcc2d72733c7212ea930ae5306d365a49d50bdc23f9dfbee3eeec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
