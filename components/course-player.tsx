@@ -6,7 +6,7 @@ import type { MediaPart } from "@/lib/media/manifest";
 export type PlayerPart = MediaPart & { title: string };
 
 /**
- * Video for one or more course parts, with chapters that seek the recording and a Listen only choice that plays the audio
+ * Video for one or more course parts, with chapters that seek the recording and a Listen choice that plays the audio
  * from the same recording. Plain text controls only. Nothing about what a person watches is stored or sent anywhere.
  */
 export function CoursePlayer({ parts }: { parts: PlayerPart[] }) {
@@ -61,7 +61,7 @@ function PartPlayer({ part }: { part: PlayerPart }) {
           </audio>}
       <div className="listen-choice" role="group" aria-label="Watch or listen">
         <button type="button" className="choice" aria-pressed={mode === "video"} onClick={() => switchTo("video")}>Watch</button>
-        <button type="button" className="choice" aria-pressed={mode === "audio"} onClick={() => switchTo("audio")}>Listen only</button>
+        <button type="button" className="choice" aria-pressed={mode === "audio"} onClick={() => switchTo("audio")}>Listen</button>
       </div>
     </div>
     <nav className="chapters" aria-label={`Chapters in part ${part.part}`}>
