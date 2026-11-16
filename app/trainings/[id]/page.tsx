@@ -46,7 +46,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
 
     {t.segments.map((seg, n) => <section key={seg.id} className="training-segment" aria-labelledby={`seg-${seg.id}`}>
       <h2 id={`seg-${seg.id}`}>{n + 1}. {seg.title}</h2>
-      <p className="meta">About {seg.minutes} minutes · <a href={`/trainings/${t.id}/captions/${seg.id}`}>Captions</a></p>
+      <p className="meta">About {seg.minutes} minutes</p>
       {seg.scenes.map(scene => <div key={scene.id} className="scene slide">
         <div className="slide-text">
           <p className="slide-label">People, Access and Culture</p>
