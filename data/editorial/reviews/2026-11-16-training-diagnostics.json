@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "8146f28fb872a5b73cb09341922e8674bd50da04cc71f477a30618e05622a533",
+      "sourceSha256": "7aa1edf6d3fe09348389ebd629181b984ba153b54d043da4bf0335df8f821d79",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -193,16 +193,16 @@
         {
           "version": "managers",
           "metrics": {
-            "words": 1393,
-            "sents": 113,
-            "asl": 12.327433628318584,
-            "fk": 6.769457909014097,
-            "fog": 8.778783932303744,
-            "smog": 9.350070089106483,
-            "poly": 9.619526202440776,
-            "long": 22.684852835606605,
-            "short": 32.743362831858406,
-            "ease": 68.48546893760843
+            "words": 1485,
+            "sents": 80,
+            "asl": 18.5625,
+            "fk": 12.16627735690236,
+            "fog": 14.509175084175084,
+            "smog": 13.487145550440488,
+            "poly": 17.71043771043771,
+            "long": 36.2962962962963,
+            "short": 11.25,
+            "ease": 40.89830492424244
           },
           "repeatedSentences": [],
           "namedWorkReferences": 0
@@ -245,7 +245,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "b713ee872b7cc51b78b1ddf2719c58e5de68be1019b7293bfd8d50a5d477c6bc",
+      "sourceSha256": "47a2ce63f2e772084bf5b61a3b2023879e0959c532660213671f7665cc844134",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -409,24 +409,19 @@
         {
           "version": "managers",
           "metrics": {
-            "words": 1267,
-            "sents": 92,
-            "asl": 13.771739130434783,
-            "fk": 6.805761212724338,
-            "fog": 9.328743008132873,
-            "smog": 9.680644681782404,
-            "poly": 9.550118389897396,
-            "long": 19.179163378058405,
-            "short": 27.17391304347826,
-            "ease": 70.79764768710754
+            "words": 1410,
+            "sents": 73,
+            "asl": 19.315068493150687,
+            "fk": 12.714224230059262,
+            "fog": 16.123190517827652,
+            "smog": 14.632583165176833,
+            "poly": 20.99290780141844,
+            "long": 35.60283687943262,
+            "short": 4.109589041095891,
+            "ease": 38.310205479452065
           },
-          "repeatedSentences": [
-            {
-              "text": "he asks to sit apart from his supervisor at this week\u2019s team meeting, and you arrange it.",
-              "count": 2
-            }
-          ],
-          "namedWorkReferences": 0
+          "repeatedSentences": [],
+          "namedWorkReferences": 3
         },
         {
           "version": "policy-program",
