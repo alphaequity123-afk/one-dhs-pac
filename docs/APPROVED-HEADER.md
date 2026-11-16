@@ -8,4 +8,6 @@ The original logo asset is reused without redrawing or recoloring. At narrow wid
 
 The landing hero image follows the navigation immediately, with the introduction beneath it, so visitors see the imagery and available sections as soon as they arrive.
 
-The shared header applies to Home, Learn, Ask, Library, Your work, and other agency pages. The connected DSD application retains its existing header.
+The shared One DHS banner and seven visible navigation links also apply to regular pages in the connected program, including Practice, Support, My work, communities and leadership resources. Division names remain part of the content where they describe the responsible program.
+
+Learning pathways retain their return context through related-page visits in the same browser tab. Only the validated pathway ID and optional job-family ID are stored in session storage, using the shared key `one-dhs-learning-trail-v1`; practice notes are not stored by this feature. Explicit pathway URLs take precedence. Opening the main Learn page starts a fresh selection and clears the remembered trail. A return link remains available in both application zones. Keep the two `use-learning-trail.ts` implementations and pathway registries aligned.

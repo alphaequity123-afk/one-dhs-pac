@@ -2,12 +2,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
+import { LearningReturn } from "./learning-return";
 
 const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Library", "/library"], ["Communities", "/library?collection=minnesota-communities"], ["Ask", "/ask"]];
 
 export function SiteHeader({ owner }: { owner?: string }) {
   const pathname = usePathname();
-  return <header className="site-header">
+  return <><header className="site-header">
     <a className="skip" href="#main">Skip to main content</a>
     <div className="shell brand-row">
       <Link href="/" className="brand" aria-label="One DHS People, Access and Culture home">
@@ -23,5 +25,5 @@ export function SiteHeader({ owner }: { owner?: string }) {
     <nav id="site-nav" aria-label="Program" className="nav">
       <ul className="shell">{SECTIONS.map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
     </nav>
-  </header>;
+  </header><Suspense fallback={null}><LearningReturn /></Suspense></>;
 }
