@@ -1,0 +1,272 @@
+{
+  "verifiedAt": "2026-11-16T13:45:24.211Z",
+  "deployment": "b58621ce-1255-438b-943b-a29919b826eb",
+  "releaseManifestSha256": "3d46d2f75a2b4f03803c8c67812817322e079d8bd19c5d10018b0dc4cd6cc0ea",
+  "method": "All 22 selected-version page responses contain their matching video, captions, poster and transcript URLs. Full public bytes and seeking were checked separately; browser controls are a separate workflow check.",
+  "results": [
+    {
+      "course": "cultural-humility",
+      "version": "all-staff",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=all-staff",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "admin-support",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=admin-support",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "data-research",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=data-research",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "eligibility-public",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=eligibility-public",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "enterprise-services",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=enterprise-services",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "executive",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=executive",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "finance-contracts",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=finance-contracts",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "licensing-integrity",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=licensing-integrity",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "managers",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=managers",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "policy-program",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=policy-program",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "cultural-humility",
+      "version": "supervisors",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=supervisors",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "all-staff",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=all-staff",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "admin-support",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=admin-support",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "data-research",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=data-research",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "eligibility-public",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=eligibility-public",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "enterprise-services",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=enterprise-services",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "executive",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=executive",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "finance-contracts",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=finance-contracts",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "licensing-integrity",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=licensing-integrity",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "managers",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=managers",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "policy-program",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=policy-program",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    },
+    {
+      "course": "psychological-safety",
+      "version": "supervisors",
+      "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety?version=supervisors",
+      "status": 200,
+      "checks": {
+        "video": true,
+        "captions": true,
+        "poster": true,
+        "transcript": true
+      }
+    }
+  ]
+}

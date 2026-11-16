@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-16",
+  "deployment": "b58621ce-1255-438b-943b-a29919b826eb",
+  "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility?version=admin-support",
+  "method": "Browser controls, rendered poster inspection and read-only DOM media properties.",
+  "checks": {
+    "listenPlayback": {"currentTime": 5.901323, "duration": 17.44, "paused": false, "readyState": 4, "error": null},
+    "keyboardSeek": {"before": 6.15132, "after": 6.32572, "paused": true},
+    "watchPlayback": {"currentTime": 6.89327, "duration": 17.458333, "paused": false, "width": 3840, "height": 2160, "error": null},
+    "chapterRestart": {"currentTime": 0.579023, "paused": false},
+    "finalState": {"currentTime": 17.458333, "paused": true, "error": null},
+    "posterAndRoleTitleVisible": true,
+    "captionTrackAttached": true
+  },
+  "limitations": "Playback behavior and visual presentation verified; this is not a human listening review. No learning progress or saved notes were changed."
+}
