@@ -1,0 +1,321 @@
+{
+  "verifiedAt": "2026-11-16T10:00:58.481Z",
+  "dsdDeployment": "182a1ee8-4d77-4497-bb36-0cf2750fb930",
+  "agencyContentDeployment": "9e608f7c-0be8-4e6c-b4d6-bfac93b2fe98",
+  "method": "Compared visible server-rendered text after removing scripts and styles; checked each complete teaching body, title, four objectives, key point and action across both origins. The agency embedded oversight lesson was also inspected in the browser.",
+  "completeWrittenReviewReceiptSha256": "ac5cf10ce3aae4c38d3597c6579efd4df4253735b707c5a5dfc427b737ea6525",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-using-community-briefs/gc-using-community-briefs-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    }
+  ]
+}
