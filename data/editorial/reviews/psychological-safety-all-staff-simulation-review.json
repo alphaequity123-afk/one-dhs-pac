@@ -1,0 +1,379 @@
+{
+  "date": "2026-11-16",
+  "training": "psychological-safety",
+  "version": "all-staff",
+  "status": "reviewed_simulation_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read the full all-staff scenario and every branch. Preserve choices, measures and the earlier reporting corrections. Remove deterministic claims about speaking up, distinguish a corrected guide from completed caller follow-up, and use authorized records and source-retirement processes.",
+  "changes": [
+    {
+      "path": [
+        "intro"
+      ],
+      "before": "Whatever your job at DHS, you have probably sat in a meeting where someone asked a question and the room moved on. In this scenario, I want you to sit at a small team table as a peer, not the lead. You do not supervise anyone, so your influence comes from what you notice, what you say, and how you handle your own mistakes. Watch for the moments when one short reply decides whether the next person speaks.",
+      "after": "Whatever your job at DHS, you may encounter a meeting where someone raises a work question and the discussion moves on. I want you to consider that moment as a peer whose influence comes from asking, responding and following through on the work. In this scenario, you examine a shared guide, address your own error and receive a colleague’s concern without supervising anyone involved. Notice what each response makes possible and what still requires action, without assuming that one exchange determines whether someone speaks again.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "background"
+      ],
+      "before": "This team's practice is a twenty-minute huddle every Monday to review changes to the guide. This week the agenda is full and the team lead is keeping an eye on the clock. Last week you updated the contacts section of the guide yourself. The call-line lead, who supervises the colleagues answering calls, is not in the huddle but relies on the guide every day. The team also holds a monthly learning review, where it looks at mistakes together.",
+      "after": "A small DHS team holds a twenty-minute Monday huddle to review changes to the quick-reference guide that call-line colleagues use. This week’s agenda is full, and the team lead is watching the time while you prepare to discuss the contacts section you updated. The call-line lead is not attending, although her staff rely on the guide when explaining where people should send documents or seek help. The team also holds a monthly learning review, creating a later opportunity to examine errors after their immediate effects have been addressed.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "setup"
+      ],
+      "before": "Halfway through the huddle, the newer team member asks, “The guide says to transfer these callers to the program line, but the new training sheet says to take a message and call back. Which one applies?” The experienced colleague answers before anyone else: “Everyone else understands it. You're overthinking it.” A couple of people laugh. The team lead glances at the clock and starts to say, “Okay, next item.” The newer team member looks down at his notes.",
+      "after": "Halfway through the huddle, the newer team member asks why the guide directs a transfer while the training sheet says to take a message. The experienced colleague replies, “Everyone else understands it. You’re overthinking it,” and a couple of people laugh before anyone compares the instructions. The team lead starts moving to the next item, while the newer colleague looks at his notes and the work question remains unanswered.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The team lead pauses. The experienced colleague says, a little stiffly, “It's covered.” Then she reads the two lines side by side and stops. “Actually, they don't match. The training sheet changed last month.” The team lead asks the newer team member which calls he had in mind and says he will check with the person responsible for the training sheet and bring the answer back by Friday. The newer team member writes that down and, for the first time in the huddle, looks up.",
+      "after": "The team lead pauses while the experienced colleague compares the instructions and acknowledges that the training sheet changed last month. After asking which calls the newer member meant, the lead agrees to obtain confirmation from the person responsible and report back by Friday. The newer member writes down that commitment, leaving the answer itself pending rather than treating the question as already resolved.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You brought the question back to the work and admitted your own uncertainty, which made it easier for others to look again. Build on it by checking on Friday that the answer actually reached the guide.",
+      "after": "You returned attention to the conflicting instructions and asked who could confirm the answer without deciding it yourself. Check that the promised response reaches the guide and the colleagues using it.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "From the newer team member's seat, a laugh and a quick “next item” can feel like a verdict on him. Hearing a peer say “I'm not sure either” changes what the question means in the room.",
+      "after": "The newer member can now refer to a specific review commitment. That visible response matters without proving how he felt about the laughter or whether he will ask another question.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The team lead moves to the next item. The newer team member stops taking notes. Nobody comes back to the two instructions. The experienced colleague's comment hangs in the room for a moment, and the next two agenda items go quickly, with no questions from anyone.",
+      "after": "The huddle continues to the next two items without another question, while the newer member stops writing in his notes. Nobody compares the instructions, so your intended private conversation has not yet supplied an answer or arranged a change to the guide.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Not wanting to put him further on the spot is a kind instinct, and huddles really are short. The catch is that his question is about the guide, so a private chat leaves the work exactly where it was.",
+      "after": "A private conversation may help, but an intended explanation does not resolve a conflict you have not yet checked. Arrange the review needed for the shared guide rather than assuming the two instructions fit.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The experienced colleague nods. The team lead says, “Great,” and moves on. The newer team member says a quiet “Thanks.” Nobody has said whether the two instructions actually fit together, and the guide still tells callers one thing while the training sheet says another.",
+      "after": "The team lead accepts your offer to send the notes and moves on, while the newer member thanks you for the link. Neither the notes nor the two instructions have been examined during the exchange, leaving the apparent conflict available to affect the next call.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The newer team member looks relieved. The experienced colleague folds her arms. “The training sheet could just as easily be the one that's wrong.” The team lead agrees that nobody has checked yet and says he will ask the person responsible for the training sheet which instruction applies before anything in the guide changes. The question is on the table now, though the huddle has gotten a little tense.",
+      "after": "The experienced colleague points out that the newer sheet could also contain an error, and the team lead says neither instruction has been confirmed. He agrees to contact the person responsible for the training sheet before approving a change, keeping your proposed revision dependent on that check. The question now has a review route, although your initial conclusion went beyond what the two documents established.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "To the experienced colleague, a quick verdict against the guide can feel like her years of work were dismissed in one sentence, which makes her less likely to examine it openly.",
+      "after": "The experienced colleague has identified another possible explanation: the training sheet could be incorrect. Examine that possibility without inferring her feelings from her posture or predicting her willingness to contribute.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "setup"
+      ],
+      "before": "A few minutes later, the team lead reaches the end of the agenda. “Anything else before we close?” Nobody speaks. The two instructions still have not been checked against each other, and call-line colleagues are using both. The newer team member is closing his laptop.",
+      "after": "Near the end of the agenda, the team lead asks whether anyone has another item before the huddle closes on time. The guide and training sheet have not been compared, while call-line colleagues continue using both documents to explain the next step. The newer member begins closing his laptop, but you still have an opportunity to ask how the unresolved question will be checked.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The room is quiet for a second. Then the team lead says, “Fair point,” and asks the newer team member which calls he meant. The experienced colleague reads both lines and admits they do not match. The team lead says he will check with the person responsible for the training sheet and bring the answer back by Friday. It took one more sentence to bring the question back.",
+      "after": "The team lead pauses and asks which calls prompted the question, while the experienced colleague reads both instructions and acknowledges the difference. He agrees to obtain confirmation and report back by Friday, giving the unresolved issue a named next step before the huddle ends.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the newer team member, hearing his question come back from someone else may matter more than any private reassurance would.",
+      "after": "The concern has returned to the team’s work with a commitment to seek an answer. A private check-in can offer additional support, but it serves a different purpose from resolving the instructions.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The newer team member replies, “Thanks.” The two instructions stay as they are. Call-line colleagues keep using both, and the question he raised is now a private conversation instead of a work question.",
+      "after": "The newer member thanks you for the message, but you have not checked the instructions or arranged for anyone else to resolve the difference. Both documents remain in use, and the practical question raised in the huddle remains separate from the reassurance you offered privately.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "setup"
+      ],
+      "before": "Tuesday morning, the call-line lead messages you directly. “A caller told us the number in the guide for the document help line is disconnected. Can you check?” You open the guide. Last week you updated that section, and you copied the number from an old contact list in the shared folder. You check the current program page: the number changed months ago. Call-line staff have been reading the old number to callers since Thursday.",
+      "after": "On Tuesday, the call-line lead reports that a caller found the guide’s document-help number disconnected and asks you to check it. You recognize the number you copied from an old shared contact list last week, then find a different number on the current program page. You confirm that the program number changed months ago, while call-line staff have been supplying the old number since Thursday. Your role allows this factual correction, but the people relying on the guide also need an account of what happened.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The call-line lead replies within minutes. “Thank you. That helps.” She asks her staff to note any callers who mention the old number so they can be called back. The team lead thanks you for flagging it quickly, takes the old contact list out of the shared folder, and asks you to bring one question to the next huddle: how did an old list end up as a source? Nobody makes it bigger than it is, and nobody pretends it did not happen.",
+      "after": "You correct the number, and the call-line lead asks staff to identify affected contacts through their authorized records and follow-up procedure. The team lead arranges to retire the outdated list from current use under the records procedure, preserving any required history. He also asks how the obsolete source was selected, giving the next huddle a specific preparation issue to examine. The guide now contains the verified number, while the extent of earlier effects and any needed caller follow-up still require checking.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the call-line lead, a quick, plain account is what lets her staff fix things for callers. It also tells her the guide's team will say so when something goes wrong.",
+      "after": "The call-line lead now knows the source and can assess the affected contacts through the established process. That supports current follow-up without guaranteeing the accuracy of the rest of the guide.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The call-line lead replies with a thumbs-up. The guide is right again within ten minutes, and the other numbers in the contacts section match the program page. The team lead does not know anything happened. Nobody has asked about callers who already have the old number, and the old contact list is still in the shared folder, where anyone updating another section could pull from it.",
+      "after": "Within ten minutes, the guide contains the verified number and the remaining contact entries have been checked against current program information. The team lead has not been told about the outdated source, which remains available for another worker to use. The call-line lead knows the entry was corrected but has not received the history needed to assess follow-up for callers given the earlier number.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The number is fixed. In the chat, two teammates reply quickly: “Don't be so hard on yourself!” The experienced colleague adds a heart. The call-line lead, who is not in the team chat, still does not know whether callers given the old number need a follow-up. The old contact list is still in the shared folder.",
+      "after": "Two teammates reply to your apology with reassurance, and the experienced colleague adds a heart reaction after you correct the number. The call-line lead is outside that chat and has not received an explanation of the source or the possible need for caller follow-up. The obsolete list remains available, so the promise to avoid all future mistakes has not changed the source-checking step.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "You add a line to the review agenda. The guide still shows the old number while you wait, and the call-line lead's message sits unanswered.",
+      "after": "You add the issue to next week’s learning agenda without correcting the guide or answering the call-line lead’s immediate question. The disconnected number remains available to staff assisting callers, while the planned review has not addressed the current information gap.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "setup"
+      ],
+      "before": "Twenty minutes later, the call-line lead writes again, this time copying the team lead. “Callers have had this number since Thursday. Some may still be waiting on help that isn't coming. Do you know where the number came from, and could it be anywhere else in the guide?”",
+      "after": "Twenty minutes later, the call-line lead writes again and copies the team lead, asking where the outdated number came from. She notes that some callers may still be trying it and asks whether the same source was used elsewhere in the guide. Your earlier response has not yet addressed the possible follow-up for callers or explained how the old contact list influenced the update.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The call-line lead writes back, “Thanks. That's what we needed.” The team lead replies that he will take the old contact list out of the shared folder and asks you to bring the question of how it got used to the next huddle. Within the hour, the guide is correct and the call-line staff are noting callers who need a follow-up.",
+      "after": "You explain the source and complete the checks, while the team lead arranges to retire the old list from current use under the records procedure. The call-line lead asks staff to identify affected callers through the authorized follow-up process rather than creating a separate informal contact list. Within the hour, the guide is corrected and the team has a specific source-checking question for the next huddle. Any remaining caller effects still need follow-through; identifying the problem does not establish that everyone who received the number has been reached.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the call-line lead, knowing where the number came from is what tells her whether the rest of the guide can be trusted.",
+      "after": "Knowing the source helps the call-line lead assess the scope of the problem, but other entries still need their own checks. One explanation cannot establish that the entire guide is reliable.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The call-line lead reads the reply and does not answer. A few minutes later, the team lead messages you privately to ask where the number came from. Callers who wrote down the old number still have it, and the old contact list is still in the shared folder.",
+      "after": "The call-line lead does not reply, and the team lead contacts you privately to ask again where the number came from. People who wrote down the old number still have it, and the obsolete list remains available to anyone updating the guide. Your assurance has not answered whether the problem appears elsewhere or supplied the information needed to assess affected contacts.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "setup"
+      ],
+      "before": "Late Tuesday afternoon, the newer team member asks if you have a minute and steps into a small meeting room with you. “Can I tell you something? Since I started, the colleague from another team keeps shortening my name. I've asked him to stop. He says my name is too hard to say. Yesterday after the huddle, he did it again in front of the call-line staff, and some of them laughed.” The newer team member pauses. “I don't know if it's a big deal. I don't want to make it a thing.”",
+      "after": "Later on Tuesday, the newer team member asks to speak in a small meeting room about a colleague from another team. He reports repeated use of an unwanted shortened name despite requests to stop, followed by a comment that his name is too difficult. He says the colleague repeated it after the huddle in front of call-line staff, some of whom laughed during the exchange. He is unsure how to raise the concern and worries about making it a larger issue between the teams.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "He looks alarmed. “Please don't. That'll make things worse with that team, and everyone will know I said something.” He says he will handle it himself, thanks you, and leaves. Neither of you has mentioned the other options he has.",
+      "after": "He asks you not to approach the colleague, explaining that he fears wider disclosure and further difficulty between the teams. He then says he will handle it himself and leaves before you explain the reporting process, its limits or available support. Your proposed confrontation has not addressed the responsibilities that apply to the concern he described.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "He nods and says, “Yeah, maybe.” He does not bring it up again. The following week it happens again in a meeting, and he says nothing. Neither does anyone around him.",
+      "after": "He nods and ends the conversation without discussing the reporting route or support, and you do not raise those points before he leaves. In the scenario’s next meeting, the colleague repeats the unwanted name and nobody responds during the exchange. That observed silence does not establish what participants thought, but the reported behavior and your reporting responsibility remain unaddressed.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        3,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Keeping things smooth between teams matters, but this keeps happening after he asked the colleague to stop. State policy lists deliberately mispronouncing a name among its examples, and Human Resources or the Equal Opportunity and Access Division decide how it is classified. A stronger response says it is not okay and shares the options.",
+      "after": "The reported behavior continued after he asked for it to stop, and reassurance about intent does not resolve that account. Explain the reporting responsibilities and support options without requiring him to prove a violation first.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        3,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "Reaching for good intent is a very common way to calm a hard moment. Intent does not erase the effect, and he came to you because the effect is real.",
+      "after": "An explanation based on presumed good intentions supplies a motive the colleague has not established. Respond to the reported behavior and its context while leaving any finding to the authorized process.",
+      "reason": "Keep observed evidence and actual follow-through distinct from inferred feelings, guarantees and unresolved work."
+    },
+    {
+      "path": [
+        "this_week",
+        1
+      ],
+      "before": "The next time you find a mistake of your own, tell the people who rely on the work what happened before you fix the cause.",
+      "after": "When you find an error, address the immediate work need and tell the people who rely on it what happened. Then examine the cause and any follow-up still required.",
+      "reason": "Avoid forcing notification ahead of an urgent correction."
+    }
+  ]
+}
