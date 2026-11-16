@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-16",
+  "status": "live_visual_check_passed",
+  "url": "https://web-production-50d04b26.up.railway.app/trainings/psychological-safety",
+  "scope": "Psychological Safety core Part 1 native English caption display",
+  "method": "Opened native video menu, selected Captions and English captions, and directly inspected the resulting screenshot.",
+  "observed": "At approximately 9:21 of Part 1, English captions appeared in two readable lines below the slide content without covering the presenter. The selected chapter was Why the risk is not the same for everyone.",
+  "limits": "This closes the previously unavailable native-caption visual check. It is not a full human listening review or a new media-file validation. Existing release checks remain authoritative for file identity, decoding and transcript alignment."
+}
