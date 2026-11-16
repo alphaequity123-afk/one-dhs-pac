@@ -2133,6 +2133,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-d817f53684e1580936ae3991",
+      "slug": "gc-age-inclusion",
+      "legacyHref": "/courses/gc-age-inclusion",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-age-inclusion.json",
+      "sourceRecordId": "gc-age-inclusion",
+      "sourcePath": [],
+      "sourceSha256": "7b467351eefb4b1f46186451fbc6daefe41864c01a21c36bc78efccd65996fb0",
+      "readingSha256": "90ec02ef5cad728b61fb824963d73cc77b28f3e0c383d8e6e7efe57183aec945",
+      "bodySha256": "cfd9682af67fe2650ea31378ad051652713d5633b6b5162a57e2980578e3d1ad",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-age-complete-review.json",
+        "receiptSha256": "beba32bf4b5a437303141e65e0e3cd0a44d7676a43bf01246bc28efb047094ec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-93fcfcbba3131e5b0e64a412",
+      "slug": "gc-age-inclusion--what-ageism-is-and-why-it-matters",
+      "legacyHref": "/courses/gc-age-inclusion/gc-age-inclusion-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-age-inclusion.json",
+      "sourceRecordId": "gc-age-inclusion",
+      "sourcePath": [],
+      "sourceSha256": "7b467351eefb4b1f46186451fbc6daefe41864c01a21c36bc78efccd65996fb0",
+      "readingSha256": "f069681833fd257bae865d62571faa81f4e50650f7aa8a49fe87c862fa1cbbaa",
+      "bodySha256": "aa00533c651c4e3882ba05585f306df539ce86c6a8c3787d86c27b4423b033c4",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-age-complete-review.json",
+        "receiptSha256": "beba32bf4b5a437303141e65e0e3cd0a44d7676a43bf01246bc28efb047094ec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-53df81ae7479a9dcf3f7bc43",
+      "slug": "gc-age-inclusion--age-protections-at-work-federal-and-minnesota-law",
+      "legacyHref": "/courses/gc-age-inclusion/gc-age-inclusion-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-age-inclusion.json",
+      "sourceRecordId": "gc-age-inclusion",
+      "sourcePath": [],
+      "sourceSha256": "7b467351eefb4b1f46186451fbc6daefe41864c01a21c36bc78efccd65996fb0",
+      "readingSha256": "aeb853fdbd4a76a5513adbfb71e5cd760777ab44001eb3b5b383156dc3dae565",
+      "bodySha256": "433cab72ddf11ac863c9da200cecf01873a1ce47425bc37e4b64168a3b9873fc",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-age-complete-review.json",
+        "receiptSha256": "beba32bf4b5a437303141e65e0e3cd0a44d7676a43bf01246bc28efb047094ec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-531b3d6e3423ede3d8495d5d",
+      "slug": "gc-age-inclusion--multigenerational-teams-without-generational-stere",
+      "legacyHref": "/courses/gc-age-inclusion/gc-age-inclusion-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-age-inclusion.json",
+      "sourceRecordId": "gc-age-inclusion",
+      "sourcePath": [],
+      "sourceSha256": "7b467351eefb4b1f46186451fbc6daefe41864c01a21c36bc78efccd65996fb0",
+      "readingSha256": "208ed0b54ed97f4f4305686708673d40dedeaed65576e46b27c099a0e4602b3f",
+      "bodySha256": "6aeaad74b8704c76dd2ada710abfbd63886581adb59f0aa3155f9216eb337326",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-age-complete-review.json",
+        "receiptSha256": "beba32bf4b5a437303141e65e0e3cd0a44d7676a43bf01246bc28efb047094ec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-99bfa76e00b2a04f30d66b86",
+      "slug": "gc-age-inclusion--age-in-service-delivery",
+      "legacyHref": "/courses/gc-age-inclusion/gc-age-inclusion-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-age-inclusion.json",
+      "sourceRecordId": "gc-age-inclusion",
+      "sourcePath": [],
+      "sourceSha256": "7b467351eefb4b1f46186451fbc6daefe41864c01a21c36bc78efccd65996fb0",
+      "readingSha256": "b6c0f198580e17b435d479b1e0232abfc8d309d86bc72125601e5a2097b1f928",
+      "bodySha256": "49b0a37f714c38051a60a08c2fdfef2a3cfef953686b20eb2b01feb7aa0c26c0",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-age-complete-review.json",
+        "receiptSha256": "beba32bf4b5a437303141e65e0e3cd0a44d7676a43bf01246bc28efb047094ec",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
