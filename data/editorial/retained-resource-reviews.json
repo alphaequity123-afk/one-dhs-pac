@@ -768,6 +768,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-f31ff3e12423f170bd283735",
+      "slug": "gc-knowledge-and-continuity",
+      "legacyHref": "/courses/gc-knowledge-and-continuity",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-knowledge-and-continuity.json",
+      "sourceRecordId": "gc-knowledge-and-continuity",
+      "sourcePath": [],
+      "sourceSha256": "3379970fc3d376e187d8707cc3b0350f13b7b0475a1a1b864df4805dce783df4",
+      "readingSha256": "e50506fb03dd7a4bedb2be454794e664cd38b126adff12e538ecc7c8f9a4c178",
+      "bodySha256": "e1076ca7101bde8b58ca279d3ccc0eaffbdd8fb40dbb853368204fc311584983",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-continuity-complete-review.json",
+        "receiptSha256": "df60d4a9ed34f612ec9dfa54ca2c2ade51e48722f8cade3efa9488cd0c2a2732",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-7e87c5f4ba4c4366c75c9cb8",
+      "slug": "gc-knowledge-and-continuity--continuity-is-about-functions-not-favorites",
+      "legacyHref": "/courses/gc-knowledge-and-continuity/gc-knowledge-and-continuity-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-knowledge-and-continuity.json",
+      "sourceRecordId": "gc-knowledge-and-continuity",
+      "sourcePath": [],
+      "sourceSha256": "3379970fc3d376e187d8707cc3b0350f13b7b0475a1a1b864df4805dce783df4",
+      "readingSha256": "595a6c310bfea863c4e59e4ff9f4707724c76c833a26e4f68224bffbdbc81695",
+      "bodySha256": "c07b56160e91137db431531f833dbb503f2568fcd8d9952a9e5acf2a5026af4b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-continuity-complete-review.json",
+        "receiptSha256": "df60d4a9ed34f612ec9dfa54ca2c2ade51e48722f8cade3efa9488cd0c2a2732",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-9d80d2890696f66b7ddc5baa",
+      "slug": "gc-knowledge-and-continuity--making-tacit-knowledge-shareable-for-everyone",
+      "legacyHref": "/courses/gc-knowledge-and-continuity/gc-knowledge-and-continuity-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-knowledge-and-continuity.json",
+      "sourceRecordId": "gc-knowledge-and-continuity",
+      "sourcePath": [],
+      "sourceSha256": "3379970fc3d376e187d8707cc3b0350f13b7b0475a1a1b864df4805dce783df4",
+      "readingSha256": "25fca485af148790157682a89e66a184c1d7102205285cacfa69f9cc48255def",
+      "bodySha256": "77506ca9433a82f00a758b612b6f52a7f74b34d1ab771a40eff80bb4e253113a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-continuity-complete-review.json",
+        "receiptSha256": "df60d4a9ed34f612ec9dfa54ca2c2ade51e48722f8cade3efa9488cd0c2a2732",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-179e4dc51840226b8fcc0da4",
+      "slug": "gc-knowledge-and-continuity--reverse-mentoring-that-is-safe-credited-and-useful",
+      "legacyHref": "/courses/gc-knowledge-and-continuity/gc-knowledge-and-continuity-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-knowledge-and-continuity.json",
+      "sourceRecordId": "gc-knowledge-and-continuity",
+      "sourcePath": [],
+      "sourceSha256": "3379970fc3d376e187d8707cc3b0350f13b7b0475a1a1b864df4805dce783df4",
+      "readingSha256": "e956db3721aaaebb4e5a3cbf42a6a1f57e3928eb1a2295ba14b5339996d6ee65",
+      "bodySha256": "4e24ea3012eb1c2ba4aefa2af14c49ac50299c31236fed0cb6806fd719b68351",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-continuity-complete-review.json",
+        "receiptSha256": "df60d4a9ed34f612ec9dfa54ca2c2ade51e48722f8cade3efa9488cd0c2a2732",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ec9c25a1e95455308ef5a630",
+      "slug": "gc-knowledge-and-continuity--learning-both-ways-across-generations-and-differen",
+      "legacyHref": "/courses/gc-knowledge-and-continuity/gc-knowledge-and-continuity-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-knowledge-and-continuity.json",
+      "sourceRecordId": "gc-knowledge-and-continuity",
+      "sourcePath": [],
+      "sourceSha256": "3379970fc3d376e187d8707cc3b0350f13b7b0475a1a1b864df4805dce783df4",
+      "readingSha256": "3beaa789fcc55a7462920fa5fbbfcf0845145a76699bb623e0ccacec2dc361c7",
+      "bodySha256": "cfec580c99bf4c1491a83dfdd19d0b73fb32e90643631a9af94eb3e96bc0036f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-continuity-complete-review.json",
+        "receiptSha256": "df60d4a9ed34f612ec9dfa54ca2c2ade51e48722f8cade3efa9488cd0c2a2732",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
