@@ -1,0 +1,390 @@
+{
+  "date": "2026-11-16",
+  "training": "psychological-safety",
+  "version": "executive",
+  "status": "reviewed_simulation_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read all paths. Preserve choices, measures and routes. Recognize limited evidence as evidence; distinguish proposal scope from enactment; preserve routes for unresolved issues after internal deadlines; require correction of unsupported anonymity and completion claims.",
+  "changes": [
+    {
+      "path": [
+        "intro"
+      ],
+      "before": "If you lead an administration, people read your first reaction more closely than anything you say about openness. I have watched one sentence from the head of the table decide whether a question lives or dies. Here you take a concern in a senior briefing, ask county directors for input on a proposal, and decide what the summary to the deputy commissioner says.",
+      "after": "If you lead an administration, your first response can affect how a concern is examined and whether others understand what remains open. I have learned that an invitation to speak needs a clear route into the decision and a report of what happened afterward. Here, you examine a staffing assumption, explain the scope of county input and give the deputy commissioner an accurate account of unresolved questions.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You say, “That question matters, and the estimate is still open. Which step did the county directors describe?” The program manager names it: intake interviews now done by state staff would move to county workers. The division director explains what the estimate assumed. Neither of them knows yet which picture is accurate. You ask the division director to check the assumption with two counties before the estimate locks, with the program manager’s help, and to bring the answer to next week’s briefing. Around the table, people start writing again.",
+      "after": "The program manager identifies intake interviews as the disputed workload, and the division director explains the capacity assumption used in the estimate. You assign a check with the two counties and a report to the next briefing before the internal estimate deadline. Their accounts can test that assumption, but further evidence may be needed before drawing a statewide staffing conclusion. You explain how material findings will enter the estimate and how unresolved questions will be escalated if the check is not complete in time.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the division director, a challenge to the estimate in front of peers could feel like a verdict on months of work. Asking for a check, rather than siding with either person, kept the director responsible for the estimate and free to look again.",
+      "after": "The division director remains responsible for the estimate while relevant county evidence is checked. That approach permits scrutiny without assuming how the director feels about a challenge in front of colleagues.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The program manager says she will have it to you by Friday. The division director moves to the next slide. Around the table, people look down at their papers. The memo will reach you after the briefing, but the room will not hear what happens to the question, and the estimate locks in ten days.",
+      "after": "The program manager agrees to send a memo by Friday, and the division director moves to the next slide. You have established a route to yourself, but have not said when the memo will be assessed or how any resulting check will reach the estimate before the deadline. The room therefore lacks an account of the next decision, even though a private written route could still support useful review.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "Compare this with asking, in the room, which step is in question and who will check it. That takes two minutes and shows everyone the question can still change the work.",
+      "after": "A written follow-up can work when it has a reviewer, decision date and return to the people who need the answer. Establish those steps rather than assume that a short exchange in the meeting resolves the question.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "feedback",
+        2,
+        "text"
+      ],
+      "before": "The others in the room were watching what happened to the first person who spoke. What they saw was a polite exit, not an answer.",
+      "after": "Colleagues heard that a memo will reach you, but not how it will enter the estimate. Give an appropriate update on the decision process instead of inferring what the room concluded.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The division director moves on. The program manager stops taking notes. Two other managers who had planned to ask about county staffing close their notebooks. The estimate still assumes counties can absorb the work, and the one person who checked with counties has just seen what happens when she says so.",
+      "after": "You move the meeting forward with the existing assumption intact and no assigned examination of the information from the two county directors. The program manager stops taking notes, which does not establish her motives or what she will raise later. The immediate gap is that a relevant challenge to the estimate has not been assessed before the internal deadline.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The program manager looks surprised. The division director goes quiet, then asks what figures the new estimate should use. No one knows yet; two county directors have spoken, not every county. The concern has gone from a question to a decision with no evidence in between, and the division director has been overruled in front of the people who built the estimate.",
+      "after": "The division director asks what figures should replace the current assumption, and no verified statewide staffing estimate is yet available. The two county accounts are relevant evidence, but do not by themselves establish the full cost you have directed the team to adopt. Your decision therefore needs a documented check of scope, workload and assumptions rather than treating an immediate reversal as completion of the analysis.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Taking the concern seriously does not mean adopting it before it is checked. Asking which step is in question and who can check it respects both the concern and the evidence.",
+      "after": "The two county accounts justify checking the assumption; they are evidence, not a complete statewide cost model. Define what more is needed before replacing one unsupported estimate with another.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the division director, this was a public reversal with no chance to explain what the estimate assumed. The next time the director has a doubt about a proposal, the lesson may be to protect it rather than test it.",
+      "after": "The division director needs an opportunity to explain the existing assumptions and test the proposed replacement. An immediate reversal does not establish how future concerns will be handled or how the director will respond.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You say, “I moved past that too fast. The estimate is still open. Which step did the county directors describe?” The program manager names the intake interviews. You ask the division director to check the assumption with two counties and bring the answer to next week’s briefing. You do not ask the program manager to tell you she is fine. Others at the table start writing again.",
+      "after": "You acknowledge that you moved past the question and ask the division director to examine the intake workload with the program manager and two counties. You set the next briefing as the review point before the internal estimate deadline and identify how an unresolved material issue would be escalated. The question now has a route into the work without requiring the program manager to reassure you about the earlier exchange. A reported answer and its effect on the estimate are still needed to complete that follow-through.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the program manager, hearing the most senior person say “I moved past that too fast” changes what speaking up cost her, without asking her to reassure anyone.",
+      "after": "You acknowledged your part and assigned examination of the concern without asking for reassurance. Follow through on the result rather than treating that acknowledgment as proof that speaking up now feels safe.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "She says she is comfortable and thanks you. You feel better. The county question still has no one checking it, and the estimate locks in ten days. Asking how she feels made her answer about your relationship, not about the work she raised.",
+      "after": "She says she is comfortable raising concerns and thanks you, while no one has been assigned to check the county workload assumption. Her stated view is worth hearing, but it does not answer the estimate question or establish how every colleague experienced the briefing. You still need a plan for reviewing the evidence before the internal deadline.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "You make a note to raise it privately. The briefing moves on. The program manager does not know about your plan. From where she sits, she spoke and nothing happened. The estimate keeps its assumption for now.",
+      "after": "You note a private follow-up for next week without telling the meeting when the concern will be checked or whether it can affect the estimate. The existing assumption remains in place for now, and the interval leaves less time before the internal deadline. A private discussion could still help, but it needs a defined decision route and an appropriate update to the people relying on the estimate.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "To the program manager and everyone watching, private follow-up is invisible. What they will remember is that the concern stopped in the room.",
+      "after": "The private follow-up has not been communicated to colleagues who need to understand the estimate’s status. Explain the relevant next step and its outcome without disclosing details that should remain private.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "setup"
+      ],
+      "before": "Two days later, you join the regular meeting with county human services directors. The workload estimate and the start date are both still open. The direction itself, moving intake to counties, has already been set with the commissioner. The county director who chairs the counties’ side says, “The last time the state asked for our comments, the proposal had already gone forward. Is this real, or is it notice?”",
+      "after": "Two days later, you attend the regular county directors’ meeting while the workload estimate and proposed start date remain open under the internal schedule. The commissioner has set the administration’s proposal direction of moving intake to counties; that position does not itself enact legislation or authorize implementation. The county chair asks whether comments can affect the proposal, recalling an earlier invitation that arrived after submission. Any unsupported estimate change or unresolved check from the briefing still needs attention within the proposal process.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You say, “The move to county intake is decided. The workload estimate and the start date are not. The program manager will receive your comments this week, before the estimate locks, and I will come back to this meeting with what changed, what did not, and why.” The county director says it is the first time anyone has drawn that line for them. Two directors offer intake numbers from their own counties. One asks whether the direction could still change. You say no, and explain who made that call.",
+      "after": "You explain the administration’s current proposal direction, the open workload and timing questions, and how the program manager will review comments before the internal deadline. Two directors offer intake data, and another asks whether the direction itself is open in this consultation; you explain that it is not within the current invitation. You distinguish that scope from the legislature’s authority and the process for escalating a material issue that may require leadership reconsideration. You commit to returning with what changed, what did not and why, without promising adoption of every suggestion.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You were honest about what was settled and specific about what was not. That is what made the invitation believable. Build on it by keeping the promise to come back, including on the suggestions you do not adopt.",
+      "after": "You described the current invitation accurately and assigned a route for useful evidence. Return with the outcome, including rejected suggestions and any issue referred for leadership reconsideration.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The directors are pleased. Several send long comments, including on whether intake should move to counties at all. That part is already decided, and the directors who wrote about it will find out when the proposal goes forward unchanged on that point. The workload comments, the ones that can still matter, are mixed in with the rest, and no one has been named to sort them before the estimate locks.",
+      "after": "Several directors send comments about both workload and whether intake should move, although you have not explained that the administration’s direction is outside the current invitation. You also have not assigned a reviewer to extract the workload evidence before the internal estimate deadline. The comments still need examination and an accurate response about scope, rather than assuming the broad promise established confidence or useful participation.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "Leaders often widen an invitation to show good faith. But an invitation is tested by what happens when someone responds. If the answer was already fixed, the wide invitation becomes the next story counties tell.",
+      "after": "An invitation should explain what comments can affect, who reviews them and when. Correct an overbroad assurance promptly rather than assume participants will infer its limits from the eventual proposal.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The county director says, “So it is notice.” The meeting ends on schedule. The program manager will be at the session to answer questions, but by then the workload estimate will have locked without county numbers in it. A session after that can explain the proposal, but it cannot change it.",
+      "after": "The county chair describes the proposed session as notice because it is scheduled after the current estimate and submission decisions. That session may explain the proposal and identify matters needing later escalation, but it cannot inform the earlier scheduled decision unless you change the process. You have not yet provided a route for county workload evidence to enter the open estimate window.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "A session after the decision closes can only explain, not inform. Inviting input while the estimate is still open, with a named reviewer, gives it a real path.",
+      "after": "A later session cannot supply input to an earlier decision without a change to the schedule or review process. Provide a route during the open window and explain how later material concerns would be escalated.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "To the county director, this answered the question exactly. It confirmed the pattern the counties had already named.",
+      "after": "The chair has explicitly described the session as notice. Respond to that concern by clarifying timing and influence rather than claiming to know what all county directors conclude.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "Comments arrive, some of them useful. No one has checked whether the form can keep the promise of anonymity, and no one is named to read the comments against the estimate before it locks. The county director’s question, whether input is real, has not been answered. It has been moved to a form.",
+      "after": "Comments arrive before anyone has verified the form’s technical settings, access controls and handling against your promise of untraceable responses. You also have not assigned a timely reviewer, so the form does not establish how comments will affect the estimate. You need to correct the unsupported assurance, handle information already received through the applicable privacy process and define the review route before soliciting more responses.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        3,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For a county worker, writing something critical on the promise it cannot be traced is a real risk. If the promise does not hold, the cost lands on them, not on you.",
+      "after": "An unsupported anonymity promise can affect what people disclose. Verify the limits before collecting more information and address existing responses through the appropriate privacy process.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The note is shorter on praise and longer on facts. It credits the county workload question raised in the briefing, says where that question stands now, and lists the late questions and who now holds them. The division director worries it looks weaker. The deputy commissioner asks one follow-up question, about the open item, and puts it on the next agenda. The program manager sees her question in the note.",
+      "after": "The revised note distinguishes verified changes, suggestions not adopted with reasons, and open questions with responsible staff and review dates. It states the actual status of the county workload check, including any gap left by an earlier decision, without inventing a completed analysis. The deputy commissioner requests discussion of an open item before approving the proposal, and the program manager can see how her question was represented. Contributors still need appropriate updates on the resulting decisions, beyond the note sent upward.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "To the deputy commissioner, an open item stated plainly is useful. A note that says everything was resolved leaves the next surprise to be found later, by someone else.",
+      "after": "An accurate open-item account lets the deputy commissioner assess uncertainty before approval. It does not guarantee a particular decision, but avoids presenting a gap as a completed review.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The proposal goes up with a clean summary. Inside the administration, the people who raised the open items read that every concern was resolved. Theirs was not. The note has told them something about what happens to a concern after it leaves the room.",
+      "after": "The proposal is submitted with a statement that every concern was resolved, although at least one material question remains open. The deputy commissioner receives neither that limitation nor a clear account of who will address it and when. The summary therefore misstates the decision record regardless of whether colleagues see it or how they react.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The table is easy to read. It cannot tell whether a low count means a clear process, few chances to speak, or people who have stopped trying. Division directors start asking how to raise their numbers. One suggests asking staff to log every question as a concern.",
+      "after": "The table compares concern counts without accounting for workload, opportunities to raise issues or differences in how staff record them. One director asks whether every question should now be entered as a concern, illustrating that the counting rule itself needs definition. The ranking does not establish which division has a safer environment, nor does it explain what happened to the unresolved proposal questions.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The overstated claim is gone, which matters. So is any written record of what changed because someone spoke up. The open items will reach the deputy commissioner next month, but only after the numbers are approved without knowing which parts of them are still open.",
+      "after": "You remove the unsupported claim but send the proposal without the open-item account needed to assess its current assumptions. The division director is assigned a later briefing, after the planned approval, so the deputy commissioner does not receive that context at the scheduled decision point. Later review or amendment may still be possible, but postponement leaves the present submission incomplete.",
+      "reason": "Distinguish evidence from inference, agency proposal scope from legislative authority, and scheduled input windows from unresolved issues."
+    }
+  ]
+}

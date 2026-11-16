@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "7aa1edf6d3fe09348389ebd629181b984ba153b54d043da4bf0335df8f821d79",
+      "sourceSha256": "6aa4d8dbaff4c544f8fd84c7e76241b726d1b2934aa51db4f424632c7569adfc",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -124,24 +124,19 @@
         {
           "version": "executive",
           "metrics": {
-            "words": 1478,
-            "sents": 127,
-            "asl": 11.637795275590552,
-            "fk": 6.041974257615635,
-            "fog": 8.904103225256518,
-            "smog": 9.480842764134287,
-            "poly": 10.622462787550745,
-            "long": 19.621109607577807,
-            "short": 37.79527559055118,
-            "ease": 72.47284077227157
+            "words": 1465,
+            "sents": 88,
+            "asl": 16.647727272727273,
+            "fk": 11.111623875271487,
+            "fog": 14.577179646292274,
+            "smog": 13.499669316799608,
+            "poly": 19.795221843003414,
+            "long": 31.67235494880546,
+            "short": 14.772727272727273,
+            "ease": 45.04922917313064
           },
-          "repeatedSentences": [
-            {
-              "text": "the hearing goes smoothly.",
-              "count": 2
-            }
-          ],
-          "namedWorkReferences": 2
+          "repeatedSentences": [],
+          "namedWorkReferences": 1
         },
         {
           "version": "finance-contracts",
@@ -245,7 +240,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "47a2ce63f2e772084bf5b61a3b2023879e0959c532660213671f7665cc844134",
+      "sourceSha256": "41dd9af54ccc80677646350351a29418e3797f591812747e96156052f8dbcc7c",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -353,23 +348,18 @@
         {
           "version": "executive",
           "metrics": {
-            "words": 1278,
-            "sents": 103,
-            "asl": 12.407766990291263,
-            "fk": 6.542769345305924,
-            "fog": 9.65794247686768,
-            "smog": 10.02311069734778,
-            "poly": 11.737089201877934,
-            "long": 23.004694835680752,
-            "short": 37.86407766990291,
-            "ease": 70.25379256119241
+            "words": 1452,
+            "sents": 81,
+            "asl": 17.925925925925927,
+            "fk": 11.360339761248852,
+            "fog": 15.049158249158252,
+            "smog": 13.86368954001468,
+            "poly": 19.696969696969695,
+            "long": 34.366391184573004,
+            "short": 12.345679012345679,
+            "ease": 45.5426645240282
           },
-          "repeatedSentences": [
-            {
-              "text": "which step did the county directors describe?",
-              "count": 2
-            }
-          ],
+          "repeatedSentences": [],
           "namedWorkReferences": 0
         },
         {
