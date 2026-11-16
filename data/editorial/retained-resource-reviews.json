@@ -3561,6 +3561,111 @@
           "Live publication and link behavior require separate verification."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-6a65bfb3849d95723e8564d9",
+      "slug": "ipe-capstone-intercultural-practice",
+      "legacyHref": "/courses/ipe-capstone-intercultural-practice",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/ipe-capstone-intercultural-practice.json",
+      "sourceRecordId": "ipe-capstone-intercultural-practice",
+      "sourcePath": [],
+      "sourceSha256": "5b381639201e75435f29aeac01d2d00b1baed3f3319eaf8df18dc55df87102c9",
+      "readingSha256": "6087ce7ce99bc64fa4d77fdd4e6d9b7f5f3b049415bd33df458e2a910b3592d5",
+      "bodySha256": "9ab0c3af6a1d0bd13ee691669c89066bcb225cfd7b70c72e6c43a3d8fb9b45a0",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-capstone-complete-review.json",
+        "receiptSha256": "3a9428e7fd9aaddc3721c824aa5261696e1b4c4f34076f074e73c8dafc0412aa",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8539eb99cdcdd33713f4ba81",
+      "slug": "ipe-capstone-intercultural-practice--choose-a-real-process-and-the-people-it-affects",
+      "legacyHref": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/ipe-capstone-intercultural-practice.json",
+      "sourceRecordId": "ipe-capstone-intercultural-practice",
+      "sourcePath": [],
+      "sourceSha256": "5b381639201e75435f29aeac01d2d00b1baed3f3319eaf8df18dc55df87102c9",
+      "readingSha256": "7102accc29edc4d3cc663213ce081a1f8f35b14d747089b137165ffb9768876b",
+      "bodySha256": "866e8f041fa3aac65fb000e623527977e99c6a5884c45d7105387c84789e9b48",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-capstone-complete-review.json",
+        "receiptSha256": "3a9428e7fd9aaddc3721c824aa5261696e1b4c4f34076f074e73c8dafc0412aa",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-bdc38b53cc012e8470db5127",
+      "slug": "ipe-capstone-intercultural-practice--map-assumptions-and-evidence-with-the-equity-analy",
+      "legacyHref": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/ipe-capstone-intercultural-practice.json",
+      "sourceRecordId": "ipe-capstone-intercultural-practice",
+      "sourcePath": [],
+      "sourceSha256": "5b381639201e75435f29aeac01d2d00b1baed3f3319eaf8df18dc55df87102c9",
+      "readingSha256": "e308a0a19128113b6cba070c6d9d502ca1d712c7d9c25fef8b1e4e11873cfa58",
+      "bodySha256": "5e5b8cfa2d61d03eb1e443ebb7e32cb64eb0e1be64a5d4363c86b913b96da688",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-capstone-complete-review.json",
+        "receiptSha256": "3a9428e7fd9aaddc3721c824aa5261696e1b4c4f34076f074e73c8dafc0412aa",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-41ed178fbcbc02adfef14d7c",
+      "slug": "ipe-capstone-intercultural-practice--design-the-change-with-the-people-affected",
+      "legacyHref": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/ipe-capstone-intercultural-practice.json",
+      "sourceRecordId": "ipe-capstone-intercultural-practice",
+      "sourcePath": [],
+      "sourceSha256": "5b381639201e75435f29aeac01d2d00b1baed3f3319eaf8df18dc55df87102c9",
+      "readingSha256": "71d23b74a99c217b7147dddb4359445b17fd4540ed1074588e04c92d0ab4d647",
+      "bodySha256": "58bc0e0cfba40b555cd3e9ec6d3875c6fee5410fbb83aac3120de8635ad7ab6a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-capstone-complete-review.json",
+        "receiptSha256": "3a9428e7fd9aaddc3721c824aa5261696e1b4c4f34076f074e73c8dafc0412aa",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-379b78da2b537d9d1dfd6697",
+      "slug": "ipe-capstone-intercultural-practice--write-the-plan-and-present-the-decision-request",
+      "legacyHref": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/ipe-capstone-intercultural-practice.json",
+      "sourceRecordId": "ipe-capstone-intercultural-practice",
+      "sourcePath": [],
+      "sourceSha256": "5b381639201e75435f29aeac01d2d00b1baed3f3319eaf8df18dc55df87102c9",
+      "readingSha256": "f056ab2e79f3f765728de3c7eb2dbfb255343a5298fb6f1d18716cb1f4acc9cb",
+      "bodySha256": "353ba059ea73d3a11631bf9db50de0db0e334b572a0f19d273cf63502653dcbc",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-capstone-complete-review.json",
+        "receiptSha256": "3a9428e7fd9aaddc3721c824aa5261696e1b4c4f34076f074e73c8dafc0412aa",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }

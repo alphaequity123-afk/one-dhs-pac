@@ -1,0 +1,2024 @@
+{
+  "sourceFingerprint": "33d24c4a4fea8cc0c0566ede6337ed05a2ed665ec1454cdfcbc2a142c4606cd8",
+  "review": {
+    "status": "accepted",
+    "date": "2026-11-16",
+    "method": "Source and voice verification, three ASR transcripts per selected take, explicit variance review, full canonical caption/transcript comparison, chapter and part-boundary checks, encoded-format verification and complete media decode.",
+    "humanListeningPerformed": false,
+    "limitations": [
+      "No human auditory or expressive-delivery review is claimed.",
+      "Automated recognition cannot establish pronunciation with certainty."
+    ],
+    "wordReview": {
+      "sourceFingerprint": "33d24c4a4fea8cc0c0566ede6337ed05a2ed665ec1454cdfcbc2a142c4606cd8",
+      "status": "editorial_word_review_complete_delivery_pending",
+      "humanListeningPerformed": false,
+      "method": "Review three ASR outputs for every selected take and preserve all disagreements. Review equivalence explicitly; do not rewrite source or raw audit records.",
+      "exactSelectedTranscriptions": 29,
+      "documentedVariances": 5,
+      "limitations": [
+        "No human auditory or expressive-delivery review is claimed.",
+        "Automated recognition cannot establish pronunciation with certainty.",
+        "Technical delivery, captions and live playback still require verification."
+      ],
+      "items": [
+        {
+          "index": 1,
+          "source": "original-small",
+          "takeIndex": 1,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0001.json",
+          "selectedAuditSha256": "5f1a95aab245c7c6a18f66fcb56ed08cf60129f6d5d81b8352d02c3f3fb71f57",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0001.json",
+              "sha256": "f8784b3bde1797eb1bee8501ac4e4a6ae42af316ad2eca80441412450bbcc68d",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0001.json",
+              "sha256": "5f1a95aab245c7c6a18f66fcb56ed08cf60129f6d5d81b8352d02c3f3fb71f57",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0001.json",
+              "sha256": "6af055bd9faba102a1925e9c7e6a1bb080f759d13947a0cc3812eb0ee961d626",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "correction",
+                  "heard": "",
+                  "expectedRange": [
+                    92,
+                    93
+                  ],
+                  "heardRange": [
+                    92,
+                    92
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "source": "original-medium",
+          "takeIndex": 2,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0002.json",
+          "selectedAuditSha256": "6df2c4d07b31f1b80dbc2b1137257b9da6e0adc48c29dc086c66369e9d398ec0",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0002.json",
+              "sha256": "286a23dd4ae51111aea13e2cb5d325d3daee5f58ca61265dd4ea3c7458688c0e",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "investment",
+                  "expectedRange": [
+                    83,
+                    83
+                  ],
+                  "heardRange": [
+                    83,
+                    84
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0002.json",
+              "sha256": "09c5e640150e589217b5f3e68b8d6c960ed64b2d79e396ef4a7f7a2eadfd605d",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0002.json",
+              "sha256": "6df2c4d07b31f1b80dbc2b1137257b9da6e0adc48c29dc086c66369e9d398ec0",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "source": "original-medium",
+          "takeIndex": 3,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0003.json",
+          "selectedAuditSha256": "c618f095e7396d9c3a017f84cd42b086fe64026df426047a6505fa4489181abe",
+          "judgment": "Proper-name phonetic transcription variant. Preserve the source spelling in captions and transcript; this is not a human pronunciation assessment.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0003.json",
+              "sha256": "611eec08c49ba35d330d082166ea21474528d162b06958e5acbf1829e35d8623",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "cirleen deblaere",
+                  "heard": "sirline de blair",
+                  "expectedRange": [
+                    7,
+                    9
+                  ],
+                  "heardRange": [
+                    7,
+                    10
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "and",
+                  "expectedRange": [
+                    76,
+                    76
+                  ],
+                  "heardRange": [
+                    77,
+                    78
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0003.json",
+              "sha256": "da09775b7341ede5cd39a9b7555d62f25756de3ad150acd7e8ededf16d231460",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "cirleen deblaere",
+                  "heard": "serline deblair",
+                  "expectedRange": [
+                    7,
+                    9
+                  ],
+                  "heardRange": [
+                    7,
+                    9
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "but",
+                  "expectedRange": [
+                    75,
+                    75
+                  ],
+                  "heardRange": [
+                    75,
+                    76
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0003.json",
+              "sha256": "c618f095e7396d9c3a017f84cd42b086fe64026df426047a6505fa4489181abe",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "cirleen deblaere",
+                  "heard": "serlene deblair",
+                  "expectedRange": [
+                    7,
+                    9
+                  ],
+                  "heardRange": [
+                    7,
+                    9
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "source": "original-small",
+          "takeIndex": 4,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0004.json",
+          "selectedAuditSha256": "6b89ee5ac54891cfea082606351a75a5ed6007cab3488651e2290a75cd47d12e",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0004.json",
+              "sha256": "ce32df713f24d758bd241becd9daf02008d5fd86fb8b1a8cd2f5d0e6ccd8feba",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0004.json",
+              "sha256": "6b89ee5ac54891cfea082606351a75a5ed6007cab3488651e2290a75cd47d12e",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0004.json",
+              "sha256": "bb77b6f2dd2159504731ad74fa38e4bbc5743c6d37a1242f1383a6b3f4f1e9ff",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "you",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "apply",
+                  "heard": "",
+                  "expectedRange": [
+                    78,
+                    79
+                  ],
+                  "heardRange": [
+                    79,
+                    79
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "source": "v1-medium",
+          "takeIndex": 1005,
+          "selectedAuditPath": "output/training-production/cultural-humility/retakes-v1-audit-medium/1005.json",
+          "selectedAuditSha256": "fd48e956264161048a8d330b0c4522897570c46f3df13757837fc17c05658d7a",
+          "judgment": "Proper-name phonetic transcription variant. Preserve the source spelling in captions and transcript; this is not a human pronunciation assessment.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/retakes-v1-audit-base/1005.json",
+              "sha256": "f24ce106497b0138115948564ce3b8076f1abcf305c0765d9ef0b7b7ef87abb3",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "tervalon",
+                  "heard": "travalan",
+                  "expectedRange": [
+                    0,
+                    1
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "someone",
+                  "heard": "someone's",
+                  "expectedRange": [
+                    60,
+                    61
+                  ],
+                  "heardRange": [
+                    60,
+                    61
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "provide a",
+                  "heard": "provided",
+                  "expectedRange": [
+                    127,
+                    129
+                  ],
+                  "heardRange": [
+                    127,
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v1-audit-small/1005.json",
+              "sha256": "b847ce6ba100172b62f1111af9b4d05184e23222747beab0a5744506b6912616",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "tervalon",
+                  "heard": "turvalin",
+                  "expectedRange": [
+                    0,
+                    1
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "provide a",
+                  "heard": "provided",
+                  "expectedRange": [
+                    127,
+                    129
+                  ],
+                  "heardRange": [
+                    127,
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v1-audit-medium/1005.json",
+              "sha256": "fd48e956264161048a8d330b0c4522897570c46f3df13757837fc17c05658d7a",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "tervalon",
+                  "heard": "turvalen",
+                  "expectedRange": [
+                    0,
+                    1
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "source": "original-medium",
+          "takeIndex": 6,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0006.json",
+          "selectedAuditSha256": "51637b7d43f2aa9b39afa639166a7e2deecfc2e8038dd3150beb1868456bd1a3",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0006.json",
+              "sha256": "889833722517e98826ecf97f87ed73f22794bc9d199972b872aaeffe93f513b6",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "and",
+                  "heard": "in",
+                  "expectedRange": [
+                    29,
+                    30
+                  ],
+                  "heardRange": [
+                    29,
+                    30
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "the",
+                  "expectedRange": [
+                    137,
+                    137
+                  ],
+                  "heardRange": [
+                    137,
+                    138
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0006.json",
+              "sha256": "f2b20430d567fff4fd06c9850b81df7048a2bb480cadeec30d973686f9f1a77d",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0006.json",
+              "sha256": "51637b7d43f2aa9b39afa639166a7e2deecfc2e8038dd3150beb1868456bd1a3",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "source": "original-medium",
+          "takeIndex": 7,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0007.json",
+          "selectedAuditSha256": "9d9ef5eb2489a9ce36dc38cdaaca6180c9a65ddf7acccf97affa94485ccf4a73",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0007.json",
+              "sha256": "b7453bb2b26ac4bd16c58a6e34ba6067b77ef4d2f63a55b81a6207abe3209688",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "an",
+                  "heard": "and",
+                  "expectedRange": [
+                    25,
+                    26
+                  ],
+                  "heardRange": [
+                    25,
+                    26
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0007.json",
+              "sha256": "1354e657dfd913e1bf80fd9a010f83a3edb6ae3d968b53ebc63c85c9c29cb9bd",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0007.json",
+              "sha256": "9d9ef5eb2489a9ce36dc38cdaaca6180c9a65ddf7acccf97affa94485ccf4a73",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "source": "v3-small",
+          "takeIndex": 4008,
+          "selectedAuditPath": "output/training-production/cultural-humility/retakes-v3-audit-small/4008.json",
+          "selectedAuditSha256": "f918968c3662f1aa721cd269cd67a8505a1860a72e27c49427a090d6ae940f24",
+          "judgment": "Proper-name phonetic transcription variant. Preserve the source spelling in captions and transcript; this is not a human pronunciation assessment.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/retakes-v3-audit-base/4008.json",
+              "sha256": "c82561d1766bd8e07579da0534a076426c64b2b527c6e5f3618c6f2ce4879fe5",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "tervalon",
+                  "heard": "tervalen",
+                  "expectedRange": [
+                    19,
+                    20
+                  ],
+                  "heardRange": [
+                    19,
+                    20
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "murray",
+                  "heard": "marie",
+                  "expectedRange": [
+                    21,
+                    22
+                  ],
+                  "heardRange": [
+                    21,
+                    22
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "we'll see you in the next one or later",
+                  "expectedRange": [
+                    146,
+                    146
+                  ],
+                  "heardRange": [
+                    146,
+                    155
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v3-audit-small/4008.json",
+              "sha256": "f918968c3662f1aa721cd269cd67a8505a1860a72e27c49427a090d6ae940f24",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "tervalon",
+                  "heard": "turvalin",
+                  "expectedRange": [
+                    19,
+                    20
+                  ],
+                  "heardRange": [
+                    19,
+                    20
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v3-audit-medium/4008.json",
+              "sha256": "fe7cb05303dbad4939dfb5ad718943fed9a4924c61d797f367f743931b124503",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "tervalon",
+                  "heard": "turvalin",
+                  "expectedRange": [
+                    19,
+                    20
+                  ],
+                  "heardRange": [
+                    19,
+                    20
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "the",
+                  "heard": "",
+                  "expectedRange": [
+                    76,
+                    77
+                  ],
+                  "heardRange": [
+                    76,
+                    76
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "source": "original-base",
+          "takeIndex": 9,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-v2/0009.json",
+          "selectedAuditSha256": "afa264b076d2583578fa378cb553ec16b21acdf155ce119da58db248e055f4b6",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0009.json",
+              "sha256": "afa264b076d2583578fa378cb553ec16b21acdf155ce119da58db248e055f4b6",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0009.json",
+              "sha256": "5f5d688ab44358c64e0d86951b850a023174d8db00a923c12e1b636ba4bc5447",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0009.json",
+              "sha256": "92d6c74b993517932e90457bd467b3d2abb1a6473b9fe0c3b26a76e380005e93",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "source": "v4-base",
+          "takeIndex": 6010,
+          "selectedAuditPath": "output/training-production/cultural-humility/retakes-v4-audit-base/6010.json",
+          "selectedAuditSha256": "730a06fcb162608af53c79958e15a20f099ecb89e2c7d50df7bc74f9eca1a4dc",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/retakes-v4-audit-base/6010.json",
+              "sha256": "730a06fcb162608af53c79958e15a20f099ecb89e2c7d50df7bc74f9eca1a4dc",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v4-audit-small/6010.json",
+              "sha256": "49b2ac8299b20e180c338ace399d1f9a78b2256bfc33a8da9cf50948de4ac26b",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "own",
+                  "expectedRange": [
+                    81,
+                    81
+                  ],
+                  "heardRange": [
+                    81,
+                    82
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "person",
+                  "heard": "",
+                  "expectedRange": [
+                    126,
+                    127
+                  ],
+                  "heardRange": [
+                    127,
+                    127
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v4-audit-medium/6010.json",
+              "sha256": "5ca7243f7910abadb21bac0fca7e6bbf7f0d55141057d3251bff897973c9e2f5",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "source": "v2-small",
+          "takeIndex": 2011,
+          "selectedAuditPath": "output/training-production/cultural-humility/retakes-v2-audit-small/2011.json",
+          "selectedAuditSha256": "2666a5f54731b96703578a1679f0752128aed24baf5ac0268e15f24087f71bd4",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/retakes-v2-audit-base/2011.json",
+              "sha256": "6517485ac8fd81686dc8c3e18ceca8a871576b965d5139c7fa7a456221742b1b",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "motive",
+                  "heard": "mode of",
+                  "expectedRange": [
+                    69,
+                    70
+                  ],
+                  "heardRange": [
+                    69,
+                    71
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v2-audit-small/2011.json",
+              "sha256": "2666a5f54731b96703578a1679f0752128aed24baf5ac0268e15f24087f71bd4",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v2-audit-medium/2011.json",
+              "sha256": "2b5eb89948ec9df0482160e7845aa886a4a79f3974e5ef5daf4c18cd0652fddf",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "source": "original-small",
+          "takeIndex": 12,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0012.json",
+          "selectedAuditSha256": "50138cc819effbfe868300a6205066a7c2e355184900008a8cf2f0e8a49b6ecf",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0012.json",
+              "sha256": "cb1cd01ec7d6b2cbfb99827bb2f55e7553d13a5ed2a64197e653cfb5b1f32a53",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "transition",
+                  "expectedRange": [
+                    148,
+                    148
+                  ],
+                  "heardRange": [
+                    148,
+                    149
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0012.json",
+              "sha256": "50138cc819effbfe868300a6205066a7c2e355184900008a8cf2f0e8a49b6ecf",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0012.json",
+              "sha256": "4405e5a445e8af7a21e1d7b0be805df6d250661bbeffee9bda16e004b8992be1",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "want to",
+                  "heard": "wanna",
+                  "expectedRange": [
+                    90,
+                    92
+                  ],
+                  "heardRange": [
+                    90,
+                    91
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "want to",
+                  "heard": "wanna",
+                  "expectedRange": [
+                    100,
+                    102
+                  ],
+                  "heardRange": [
+                    99,
+                    100
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "source": "original-medium",
+          "takeIndex": 13,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0013.json",
+          "selectedAuditSha256": "167a068f08dfdedaeeb8334fb8ba7212bb8b41c060427aa44ca7165acefeab33",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0013.json",
+              "sha256": "2afbce26607bd56f0b5cbcf5d0e326ae833ed17b4a5945f6761805c9059af8ff",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0013.json",
+              "sha256": "a33599996aca7462f8d7802c5b3fb4cae99509fc914f3ef4c44ecd89e52a8a08",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0013.json",
+              "sha256": "167a068f08dfdedaeeb8334fb8ba7212bb8b41c060427aa44ca7165acefeab33",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "source": "original-medium",
+          "takeIndex": 14,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0014.json",
+          "selectedAuditSha256": "9690decc308c0b48efcfe019ee9d9cb537a28d136d2fd5690a5f1ceb46ded47d",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0014.json",
+              "sha256": "d0bc3f6ed1e48fe0bd4f89967f596dcf83824b10f928a945cec224d4ae61826c",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0014.json",
+              "sha256": "1da5619b51ddf283bee5e1ac17e3035b450141bfb0d52468bbb9f4454b139fee",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0014.json",
+              "sha256": "9690decc308c0b48efcfe019ee9d9cb537a28d136d2fd5690a5f1ceb46ded47d",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "source": "original-medium",
+          "takeIndex": 15,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0015.json",
+          "selectedAuditSha256": "d3f658701771d945e04d1290a62c6eee290fe05376c613ca2edd617186538432",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0015.json",
+              "sha256": "3134da320a9e992071a2b1ae3b0bd10ce44aeb1943069450623540b2acbebafd",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0015.json",
+              "sha256": "d5517a738148a1f7cacb3dbdd1819d81b88123c51a7583a83218eac9611725b6",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0015.json",
+              "sha256": "d3f658701771d945e04d1290a62c6eee290fe05376c613ca2edd617186538432",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "source": "original-small",
+          "takeIndex": 16,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0016.json",
+          "selectedAuditSha256": "9573addcb527aabdf8559ca2e5b587dd3ec95bf53b9ead432eff2e572b007691",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0016.json",
+              "sha256": "1d732a374ce3c0c3c8b3b2f67cf1e87b73406c8c503ddc9deda720070b20556b",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "getting",
+                  "expectedRange": [
+                    81,
+                    81
+                  ],
+                  "heardRange": [
+                    81,
+                    82
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0016.json",
+              "sha256": "9573addcb527aabdf8559ca2e5b587dd3ec95bf53b9ead432eff2e572b007691",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0016.json",
+              "sha256": "8a5b8b1e041ee4c71338d50781190311e8095d4383ff944e6dc46dd4e23f274c",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "you",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "source": "v2-small",
+          "takeIndex": 2017,
+          "selectedAuditPath": "output/training-production/cultural-humility/retakes-v2-audit-small/2017.json",
+          "selectedAuditSha256": "3b680573cacfe5bdca5c293f2f332db525bab90303a530aabd71276be7a44a52",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/retakes-v2-audit-base/2017.json",
+              "sha256": "cd4f1fb8c3a890479f61be9c2bcd1947de78915d0d38fc023332c8c714bfdaaa",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "ask",
+                  "heard": "asks",
+                  "expectedRange": [
+                    7,
+                    8
+                  ],
+                  "heardRange": [
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "a",
+                  "heard": "",
+                  "expectedRange": [
+                    63,
+                    64
+                  ],
+                  "heardRange": [
+                    63,
+                    63
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "the",
+                  "expectedRange": [
+                    82,
+                    82
+                  ],
+                  "heardRange": [
+                    81,
+                    82
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v2-audit-small/2017.json",
+              "sha256": "3b680573cacfe5bdca5c293f2f332db525bab90303a530aabd71276be7a44a52",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v2-audit-medium/2017.json",
+              "sha256": "a4b609673c7431f39429a67e8420f6d46367f739bd92883efbec45a6dec3935d",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "ask",
+                  "heard": "asks",
+                  "expectedRange": [
+                    7,
+                    8
+                  ],
+                  "heardRange": [
+                    7,
+                    8
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "source": "original-medium",
+          "takeIndex": 18,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0018.json",
+          "selectedAuditSha256": "ff67d931038d3d98988cb2949282fd9f117d1b7250bfaae0be68c562f4bf7813",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0018.json",
+              "sha256": "2ea19211954dd2a9062a562bef2a22cdc5b8c6175ebed8a4c090b7436c806ed2",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "hmong",
+                  "heard": "mung",
+                  "expectedRange": [
+                    44,
+                    45
+                  ],
+                  "heardRange": [
+                    44,
+                    45
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "in",
+                  "heard": "and",
+                  "expectedRange": [
+                    63,
+                    64
+                  ],
+                  "heardRange": [
+                    63,
+                    64
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "use",
+                  "expectedRange": [
+                    79,
+                    79
+                  ],
+                  "heardRange": [
+                    79,
+                    80
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0018.json",
+              "sha256": "5ac3965dbc3d5690a157648be9fd8bd1e0a8d8bfef11d47132be0a4160ad72de",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "in",
+                  "heard": "and",
+                  "expectedRange": [
+                    63,
+                    64
+                  ],
+                  "heardRange": [
+                    64,
+                    65
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0018.json",
+              "sha256": "ff67d931038d3d98988cb2949282fd9f117d1b7250bfaae0be68c562f4bf7813",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "source": "original-small",
+          "takeIndex": 19,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0019.json",
+          "selectedAuditSha256": "283f863ab2795805d65adaba4ea498197ac7ed51f1c15a714876a80a41b28b58",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0019.json",
+              "sha256": "cc911d4d972b1b90986e7f351d0fae230fcb9dec52548584c4ec3ae6f547a965",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "the",
+                  "heard": "a",
+                  "expectedRange": [
+                    51,
+                    52
+                  ],
+                  "heardRange": [
+                    51,
+                    52
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0019.json",
+              "sha256": "283f863ab2795805d65adaba4ea498197ac7ed51f1c15a714876a80a41b28b58",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0019.json",
+              "sha256": "8e717817a94859eb958bed9b590cc3f646d5c04ae1bc0ce70732493cc290b0af",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "the",
+                  "heard": "a",
+                  "expectedRange": [
+                    51,
+                    52
+                  ],
+                  "heardRange": [
+                    51,
+                    52
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "source": "original-medium",
+          "takeIndex": 20,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0020.json",
+          "selectedAuditSha256": "fd56717ec23a6c293a89df03dac36944e52cdefbe3cd411bfa648ebf0c2c3fef",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0020.json",
+              "sha256": "4eacb89a78af17be707fcdd3fe90b139fea49792f2128d966a92f51c3cc9a584",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0020.json",
+              "sha256": "d408afe7ed977ec798b91e24f80bcf98f8676ef8e3028255e3145421dd97a65b",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0020.json",
+              "sha256": "fd56717ec23a6c293a89df03dac36944e52cdefbe3cd411bfa648ebf0c2c3fef",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "source": "original-small",
+          "takeIndex": 21,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0021.json",
+          "selectedAuditSha256": "09bbb73db744ecd50f41d40d44c9cc60ac5579aa6f25c79c192558864927f28a",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0021.json",
+              "sha256": "9e0edc52c37d36d0b04a2e9f1b14aafaa73da8e7d1553ba652975e45ccacf5a6",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "member's",
+                  "heard": "members",
+                  "expectedRange": [
+                    103,
+                    104
+                  ],
+                  "heardRange": [
+                    103,
+                    104
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0021.json",
+              "sha256": "09bbb73db744ecd50f41d40d44c9cc60ac5579aa6f25c79c192558864927f28a",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0021.json",
+              "sha256": "fa45710b346a5668225ec4751d2ac1f3d6bf6138319d3be58ef2f865c83d41aa",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "and",
+                  "heard": "",
+                  "expectedRange": [
+                    84,
+                    85
+                  ],
+                  "heardRange": [
+                    84,
+                    84
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "source": "original-medium",
+          "takeIndex": 22,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0022.json",
+          "selectedAuditSha256": "2e7d9f38bc60444ea00ca6f83174f78e741486a582be5e31af5406ed32bd7701",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0022.json",
+              "sha256": "57e45e0d099c3930336b6c3904ed0345e913581d587feeb2ac421f2c115a8ccb",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0022.json",
+              "sha256": "2b7d93481a2b49bbca777ab41dd0072cb6409ba023c4a5ce39ccead0b41f8218",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "the",
+                  "expectedRange": [
+                    85,
+                    85
+                  ],
+                  "heardRange": [
+                    85,
+                    86
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0022.json",
+              "sha256": "2e7d9f38bc60444ea00ca6f83174f78e741486a582be5e31af5406ed32bd7701",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "source": "original-small",
+          "takeIndex": 23,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0023.json",
+          "selectedAuditSha256": "cee4b6993d5da02631a5a4eec65fd12d0e6cccbed80143b8f52cfe9b6ffd5342",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0023.json",
+              "sha256": "94ccef3cf1e79c15d5420d2c333a061a835eb1e639340e10dfcde98c722651fb",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "friend",
+                  "heard": "friends",
+                  "expectedRange": [
+                    122,
+                    123
+                  ],
+                  "heardRange": [
+                    122,
+                    123
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0023.json",
+              "sha256": "cee4b6993d5da02631a5a4eec65fd12d0e6cccbed80143b8f52cfe9b6ffd5342",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0023.json",
+              "sha256": "b52c5c30b10f89cbd10691b35870fada8c6f3dcca2cba4246889f54d75e60d86",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "meant",
+                  "heard": "",
+                  "expectedRange": [
+                    86,
+                    87
+                  ],
+                  "heardRange": [
+                    86,
+                    86
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "source": "supplemental",
+          "takeIndex": 5024,
+          "selectedAuditPath": "output/training-production/supplemental-retakes/v2-audit-medium/5024.json",
+          "selectedAuditSha256": "505e90182a0de6dcc9a90c3805682afbe4b12416e1e40b6a27caab03e153023b",
+          "judgment": "Equivalent grammatical contraction; preserve canonical expanded caption wording.",
+          "audits": [
+            {
+              "path": "output/training-production/supplemental-retakes/v2-audit-base/5024.json",
+              "sha256": "a2975f1874c1e38d7eb8d1007a9337830b83f7106786ca5fcd5d7883c464de06",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "you are",
+                  "heard": "you're",
+                  "expectedRange": [
+                    48,
+                    50
+                  ],
+                  "heardRange": [
+                    48,
+                    49
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/supplemental-retakes/v2-audit-small/5024.json",
+              "sha256": "5608218b9142c8e94313522a91de252b04fa7c0b071f662d45aaa68d5b08e4ab",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "a",
+                  "heard": "or",
+                  "expectedRange": [
+                    4,
+                    5
+                  ],
+                  "heardRange": [
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "you are",
+                  "heard": "you're",
+                  "expectedRange": [
+                    48,
+                    50
+                  ],
+                  "heardRange": [
+                    48,
+                    49
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "a",
+                  "heard": "",
+                  "expectedRange": [
+                    90,
+                    91
+                  ],
+                  "heardRange": [
+                    89,
+                    89
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/supplemental-retakes/v2-audit-medium/5024.json",
+              "sha256": "505e90182a0de6dcc9a90c3805682afbe4b12416e1e40b6a27caab03e153023b",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "you are",
+                  "heard": "you're",
+                  "expectedRange": [
+                    48,
+                    50
+                  ],
+                  "heardRange": [
+                    48,
+                    49
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "source": "v3-medium",
+          "takeIndex": 4025,
+          "selectedAuditPath": "output/training-production/cultural-humility/retakes-v3-audit-medium/4025.json",
+          "selectedAuditSha256": "36ca9313e2fb60e89a02715ea17f4b0b2ed834994e1c1981c0a12c5d304a3751",
+          "judgment": "Equivalent expression and word-boundary ambiguity: mistaken interpretation and mistake in interpretation retain the same meaning. Preserve canonical wording; do not claim exact transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/retakes-v3-audit-base/4025.json",
+              "sha256": "6f3876dac3a7bd9769e5966a04af92af16154b41747498db70f689acd6f53ec9",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "mistaken",
+                  "heard": "mistake an",
+                  "expectedRange": [
+                    82,
+                    83
+                  ],
+                  "heardRange": [
+                    82,
+                    84
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "including",
+                  "expectedRange": [
+                    135,
+                    135
+                  ],
+                  "heardRange": [
+                    136,
+                    137
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v3-audit-small/4025.json",
+              "sha256": "bb4e4e0531c0c2c219310fe1c118d5fad2e0ea9ae0ceb5f446c76a1ec6472650",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "mistaken",
+                  "heard": "a mistake in",
+                  "expectedRange": [
+                    82,
+                    83
+                  ],
+                  "heardRange": [
+                    82,
+                    85
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v3-audit-medium/4025.json",
+              "sha256": "36ca9313e2fb60e89a02715ea17f4b0b2ed834994e1c1981c0a12c5d304a3751",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "mistaken",
+                  "heard": "mistake in",
+                  "expectedRange": [
+                    82,
+                    83
+                  ],
+                  "heardRange": [
+                    82,
+                    84
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "source": "v1-small",
+          "takeIndex": 1026,
+          "selectedAuditPath": "output/training-production/cultural-humility/retakes-v1-audit-small/1026.json",
+          "selectedAuditSha256": "b135f30b772b3b2f6c60be687c6ec8cc05748dd7f4461fb68074472fe5f2a6a6",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/retakes-v1-audit-base/1026.json",
+              "sha256": "412bd66039abefcc0e0961216859da3bea3577fdabbc9aa2b27f19877ffef8ab",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "of",
+                  "expectedRange": [
+                    67,
+                    67
+                  ],
+                  "heardRange": [
+                    67,
+                    68
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "the",
+                  "expectedRange": [
+                    144,
+                    144
+                  ],
+                  "heardRange": [
+                    145,
+                    146
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v1-audit-small/1026.json",
+              "sha256": "b135f30b772b3b2f6c60be687c6ec8cc05748dd7f4461fb68074472fe5f2a6a6",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/retakes-v1-audit-medium/1026.json",
+              "sha256": "66a6a993c57ed3f84a87b234c6af7f71ca41f2c4c285aa8c4b397b2136ab98b6",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "source": "original-medium",
+          "takeIndex": 27,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0027.json",
+          "selectedAuditSha256": "719f5457a8479a303360c8ff8736e2b4f91984a30c0cec215c2ee2f67e371efe",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0027.json",
+              "sha256": "d3cd7238f125fd0ee6b5874fbcaad4f4764bf7641dcf191d2380c1de8734679e",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "i hope you'll see you in a",
+                  "expectedRange": [
+                    141,
+                    141
+                  ],
+                  "heardRange": [
+                    141,
+                    148
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0027.json",
+              "sha256": "992193818b0be70d59b6451d0c08715670170e271b1a90de9258fac7edd795ca",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0027.json",
+              "sha256": "719f5457a8479a303360c8ff8736e2b4f91984a30c0cec215c2ee2f67e371efe",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 28,
+          "source": "original-medium",
+          "takeIndex": 28,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0028.json",
+          "selectedAuditSha256": "997e1c8b22e22ea51bd824d275eb4ad285d5487640d23f3fa509293976d813be",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0028.json",
+              "sha256": "909978afde6d0891790fff0e7dbbdb596e888e522ae529bdb6849c32bab22e1a",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "so thank you for your ability",
+                  "expectedRange": [
+                    150,
+                    150
+                  ],
+                  "heardRange": [
+                    150,
+                    156
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0028.json",
+              "sha256": "79edd65c3228a9516e435a997538bb0e823455e5ccf3a6a67da1bd37cf5abb2c",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0028.json",
+              "sha256": "997e1c8b22e22ea51bd824d275eb4ad285d5487640d23f3fa509293976d813be",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "source": "original-medium",
+          "takeIndex": 29,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0029.json",
+          "selectedAuditSha256": "78e072007851c2f8faaacb21842569038c38359e451a8b22f7345475b825a7d1",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0029.json",
+              "sha256": "bde3110d5aac22a4fc768da5ddb3e14b3b75919977de2a696f036579596a16d9",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "we",
+                  "expectedRange": [
+                    140,
+                    140
+                  ],
+                  "heardRange": [
+                    140,
+                    141
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0029.json",
+              "sha256": "f404a24837fcb787a3b44dc62f751ba7175f7d501f56b36076e4901e4a5fcc90",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0029.json",
+              "sha256": "78e072007851c2f8faaacb21842569038c38359e451a8b22f7345475b825a7d1",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 30,
+          "source": "original-medium",
+          "takeIndex": 30,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0030.json",
+          "selectedAuditSha256": "9c6d5da7009b7c0c7fe5b1b18aa32c0782ade49128c8b98c5d2a27fc605ff781",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0030.json",
+              "sha256": "af11655c2c7283fd8598c24d49d6c8f6163be1ae142f490d19a1e8d0719f0793",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0030.json",
+              "sha256": "fd6bbf10d17b427f4fa693a8262823aa1799e39a8b70211d89058bc2a0762601",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0030.json",
+              "sha256": "9c6d5da7009b7c0c7fe5b1b18aa32c0782ade49128c8b98c5d2a27fc605ff781",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 31,
+          "source": "original-medium",
+          "takeIndex": 31,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0031.json",
+          "selectedAuditSha256": "0a95e52c62e59fa710fef9c9ad9e3195530ed5bec064e528871a586907d38dad",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0031.json",
+              "sha256": "c521af52d36f168b464b5bbb5e05b09b1d72b8afbc90d9add9d1b049d0aba502",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "the",
+                  "expectedRange": [
+                    83,
+                    83
+                  ],
+                  "heardRange": [
+                    83,
+                    84
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0031.json",
+              "sha256": "5b878cfb12a59e5f300518882209c0f64abe39c4bb0ba9da1b14f38e1ab834d6",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0031.json",
+              "sha256": "0a95e52c62e59fa710fef9c9ad9e3195530ed5bec064e528871a586907d38dad",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 32,
+          "source": "original-medium",
+          "takeIndex": 32,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0032.json",
+          "selectedAuditSha256": "c45b15e0ab948a9dce16d92b1151050f5c2991e0905750826d9267318871fdaa",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0032.json",
+              "sha256": "655bea60581d21f9fe5a2fc6f59d22ef79d819a3350186b69bfd26fb1d255115",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "reflection",
+                  "heard": "reflections",
+                  "expectedRange": [
+                    138,
+                    139
+                  ],
+                  "heardRange": [
+                    138,
+                    139
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0032.json",
+              "sha256": "d5845662179f896fbfe215e3caf300e9ffd08c64b3ea3f99a06b0804c8c8ae58",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "reflection",
+                  "heard": "reflections",
+                  "expectedRange": [
+                    138,
+                    139
+                  ],
+                  "heardRange": [
+                    138,
+                    139
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0032.json",
+              "sha256": "c45b15e0ab948a9dce16d92b1151050f5c2991e0905750826d9267318871fdaa",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 33,
+          "source": "original-medium",
+          "takeIndex": 33,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-medium-v2/0033.json",
+          "selectedAuditSha256": "9dbca734037f5b4634d03418fc779d561fc510c1f4666b1b9b1178b3f948e370",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0033.json",
+              "sha256": "b71c4410eb6b3ba7332301716cc9a015182684c082ddec5b4db6d7adea08f6a3",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0033.json",
+              "sha256": "cb0e30c7d33b09a61cc774915f0ccf6617f6b894b0db1f8b20cdbd95eaa815f1",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0033.json",
+              "sha256": "9dbca734037f5b4634d03418fc779d561fc510c1f4666b1b9b1178b3f948e370",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 34,
+          "source": "original-small",
+          "takeIndex": 34,
+          "selectedAuditPath": "output/training-production/cultural-humility/word-audit-small-v2/0034.json",
+          "selectedAuditSha256": "4e9c8f0569e04624057fbf390f2dfe6f90d3982cff9bbe766c2ec4fab2de7924",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/cultural-humility/word-audit-v2/0034.json",
+              "sha256": "eaab318b65e3a9c0e8e773f97cb59f5e2a60ca276a90d333e778019b812370ae",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-small-v2/0034.json",
+              "sha256": "4e9c8f0569e04624057fbf390f2dfe6f90d3982cff9bbe766c2ec4fab2de7924",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/cultural-humility/word-audit-medium-v2/0034.json",
+              "sha256": "2d021d9f381dce6ce5e259c7ead7e543aedc5344e7e76c6f33d3ea0a31142953",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "and",
+                  "heard": "",
+                  "expectedRange": [
+                    76,
+                    77
+                  ],
+                  "heardRange": [
+                    76,
+                    76
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parts": [
+      {
+        "part": 1,
+        "masterStart": 0,
+        "masterEnd": 745.095,
+        "scenes": 15,
+        "captionCues": 220,
+        "files": [
+          {
+            "name": "captions.vtt",
+            "sha256": "901c246daf2097ca62ee85bd270e976d5b9bf52dcbb3ffea94a9c0ace3794216"
+          },
+          {
+            "name": "transcript.txt",
+            "sha256": "a65bf5c193b6eb20926fe800c1b8c29f4a995bc5aabbf88eb6c655a19d882fad"
+          },
+          {
+            "name": "chapters.json",
+            "sha256": "87ca0cf4aa9242d15987a4755c0fb54a02aff08e98be6d71f555887468e4a39f"
+          },
+          {
+            "name": "poster.png",
+            "sha256": "63cb26c80146bf02ff800e352b7e5a285b34b14c85233a1c3036e2d85878c75a"
+          },
+          {
+            "name": "video.mp4",
+            "sha256": "dd627a7c88b8ad24576b3a7239f96928376fe4883f308a1dbfa04089e07911b3"
+          },
+          {
+            "name": "audio.mp3",
+            "sha256": "9e4eeeae4fab52d818bb68d774717c1761714e687cfd3a6051c43b4dac4a2372"
+          }
+        ],
+        "mediaVersion": 3,
+        "formatVerificationSha256": "b0b76242fec87b4d07e75cbcea9a0f650ff34390976025a83f9f00f2349ab10a"
+      },
+      {
+        "part": 2,
+        "masterStart": 745.095,
+        "masterEnd": 1693.81,
+        "scenes": 19,
+        "captionCues": 269,
+        "files": [
+          {
+            "name": "captions.vtt",
+            "sha256": "f12ceaa77ab714c8fd961f82b5dfddb71da7ea4a7ece09ada3dca9e5a369099f"
+          },
+          {
+            "name": "transcript.txt",
+            "sha256": "ec0a95ffd51fc12dc72af282a093307c949c3487af384a21186d99dc85081fa5"
+          },
+          {
+            "name": "chapters.json",
+            "sha256": "ba65c16fded667e3871cdd662d7dea9d28ea971a54aeafd795aab2e0618ab065"
+          },
+          {
+            "name": "poster.png",
+            "sha256": "f18e6a03e74ec8c671fc0e16147caa83efe8b0bda2d0160c8680359fcd30761a"
+          },
+          {
+            "name": "video.mp4",
+            "sha256": "d69b8da259e23d5273d6d3a3d3f3c0d566b84d1855ac9a1bbd07f22d594f239e"
+          },
+          {
+            "name": "audio.mp3",
+            "sha256": "da63ca10776d1ada66e3f288a9f482cc3ddc9ccc5737d7748f61f2de694eb18c"
+          }
+        ],
+        "mediaVersion": 4,
+        "formatVerificationSha256": "221fd340c25001a77ea99165b7a0d45d57e9920d3215f1c437d57457121dfc32"
+      }
+    ],
+    "captionContentVerification": {
+      "method": "Full canonical text comparison for captions and transcripts; chapter titles and ordering; frozen source plan.",
+      "parts": [
+        {
+          "part": 1,
+          "scenes": 15,
+          "captionCues": 220,
+          "captionSha256": "901c246daf2097ca62ee85bd270e976d5b9bf52dcbb3ffea94a9c0ace3794216",
+          "transcriptSha256": "a65bf5c193b6eb20926fe800c1b8c29f4a995bc5aabbf88eb6c655a19d882fad",
+          "chaptersSha256": "87ca0cf4aa9242d15987a4755c0fb54a02aff08e98be6d71f555887468e4a39f",
+          "firstScene": "welcome-open",
+          "lastScene": "assume-rewrite"
+        },
+        {
+          "part": 2,
+          "scenes": 19,
+          "captionCues": 269,
+          "captionSha256": "f12ceaa77ab714c8fd961f82b5dfddb71da7ea4a7ece09ada3dca9e5a369099f",
+          "transcriptSha256": "ec0a95ffd51fc12dc72af282a093307c949c3487af384a21186d99dc85081fa5",
+          "chaptersSha256": "ba65c16fded667e3871cdd662d7dea9d28ea971a54aeafd795aab2e0618ab065",
+          "firstScene": "practice-purpose",
+          "lastScene": "closing"
+        }
+      ]
+    },
+    "visualInspection": {
+      "firstPartPoster": "Readable title, points and approved presenter; no clipping observed.",
+      "secondPartPoster": "Readable section-four title and two questions beside approved presenter; no clipping observed.",
+      "encodedSamples": [
+        {
+          "file": "boundary-before.png",
+          "sha256": "3fbe7123e49f405ab0549caf12903bc26e681b0b5f2fa3a463b715e2ee4a6f8f",
+          "part": 1,
+          "timeSeconds": 744,
+          "observation": "Section 3 assumptions examples; readable and unclipped."
+        },
+        {
+          "file": "boundary-after.png",
+          "sha256": "f453ab6e96dd78cb98bc93e02846b1f4e254743335770171d338e408ef813ee1",
+          "part": 2,
+          "timeSeconds": 1,
+          "observation": "Section 4 starts with first question; correct progression across the part boundary."
+        },
+        {
+          "file": "closing-sample.png",
+          "sha256": "b37b116e5f07c1802d98d443ae3f7298911f3b68c3c871eaa86c9b69b88ebd45",
+          "part": 2,
+          "timeSeconds": 940,
+          "observation": "Closing slide with all three points; readable and unclipped."
+        }
+      ],
+      "scope": "Visual inspection of posters and three encoded samples, not a frame-by-frame or human auditory review."
+    }
+  },
+  "files": [
+    {
+      "key": "cultural-humility/v3/captions.vtt",
+      "sha256": "901c246daf2097ca62ee85bd270e976d5b9bf52dcbb3ffea94a9c0ace3794216",
+      "bytes": 23020
+    },
+    {
+      "key": "cultural-humility/v3/transcript.txt",
+      "sha256": "a65bf5c193b6eb20926fe800c1b8c29f4a995bc5aabbf88eb6c655a19d882fad",
+      "bytes": 14543
+    },
+    {
+      "key": "cultural-humility/v3/chapters.json",
+      "sha256": "87ca0cf4aa9242d15987a4755c0fb54a02aff08e98be6d71f555887468e4a39f",
+      "bytes": 249
+    },
+    {
+      "key": "cultural-humility/v3/poster.png",
+      "sha256": "63cb26c80146bf02ff800e352b7e5a285b34b14c85233a1c3036e2d85878c75a",
+      "bytes": 1377553
+    },
+    {
+      "key": "cultural-humility/v3/video.mp4",
+      "sha256": "dd627a7c88b8ad24576b3a7239f96928376fe4883f308a1dbfa04089e07911b3",
+      "bytes": 35614403
+    },
+    {
+      "key": "cultural-humility/v3/audio.mp3",
+      "sha256": "9e4eeeae4fab52d818bb68d774717c1761714e687cfd3a6051c43b4dac4a2372",
+      "bytes": 17883819
+    },
+    {
+      "key": "cultural-humility/v4/captions.vtt",
+      "sha256": "f12ceaa77ab714c8fd961f82b5dfddb71da7ea4a7ece09ada3dca9e5a369099f",
+      "bytes": 28488
+    },
+    {
+      "key": "cultural-humility/v4/transcript.txt",
+      "sha256": "ec0a95ffd51fc12dc72af282a093307c949c3487af384a21186d99dc85081fa5",
+      "bytes": 18089
+    },
+    {
+      "key": "cultural-humility/v4/chapters.json",
+      "sha256": "ba65c16fded667e3871cdd662d7dea9d28ea971a54aeafd795aab2e0618ab065",
+      "bytes": 314
+    },
+    {
+      "key": "cultural-humility/v4/poster.png",
+      "sha256": "f18e6a03e74ec8c671fc0e16147caa83efe8b0bda2d0160c8680359fcd30761a",
+      "bytes": 1418434
+    },
+    {
+      "key": "cultural-humility/v4/video.mp4",
+      "sha256": "d69b8da259e23d5273d6d3a3d3f3c0d566b84d1855ac9a1bbd07f22d594f239e",
+      "bytes": 45841653
+    },
+    {
+      "key": "cultural-humility/v4/audio.mp3",
+      "sha256": "da63ca10776d1ada66e3f288a9f482cc3ddc9ccc5737d7748f61f2de694eb18c",
+      "bytes": 22770603
+    }
+  ]
+}

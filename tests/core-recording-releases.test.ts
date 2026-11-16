@@ -6,10 +6,15 @@ import { checkCoreReleases, coreContentHash, type CoreRelease } from "../scripts
 function fixture() {
   const trainings = structuredClone(TRAININGS);
   const manifests = structuredClone(MEDIA_MANIFESTS);
+  for (const manifest of manifests.filter(m => ["cultural-humility", "psychological-safety"].includes(m.course))) {
+    for (const part of manifest.parts) part.ready = false;
+  }
   const training = trainings.find(t => t.id === "cultural-humility")!;
   const part = manifests.find(m => m.course === training.id)!.parts[0];
   part.ready = true;
-  part.poster = "/media/cultural-humility/v1/poster.png";
+  const prefix = "/media/cultural-humility/v1/";
+  Object.assign(part, { video: prefix + "video.mp4", audio: prefix + "audio.mp3", captions: prefix + "captions.vtt",
+    transcript: prefix + "transcript.txt", poster: prefix + "poster.png" });
   part.chapters = training.segments.slice(0, 3).map((s, i) => ({ title: s.title, start: 11 + i * 100 }));
   const row: CoreRelease = {
     course: "cultural-humility", sourceContentSha256: coreContentHash(training, 1), sourceFingerprint: "a".repeat(64),
@@ -20,7 +25,7 @@ function fixture() {
   return { trainings, manifests, training, part, row };
 }
 describe("core recording publication", () => {
-  it("allows current unpublished manifests and a fully bound accepted fixture", () => {
+  it("allows current release manifests and an isolated fully bound accepted fixture", () => {
     expect(() => checkCoreReleases(TRAININGS)).not.toThrow();
     const f = fixture();
     expect(() => checkCoreReleases(f.trainings, f.manifests, [f.row])).not.toThrow();
