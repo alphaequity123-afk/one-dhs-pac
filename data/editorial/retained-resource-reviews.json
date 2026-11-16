@@ -4191,6 +4191,111 @@
           "Written acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-ac931cc9e9898b478c8da12c",
+      "slug": "idi-minimization",
+      "legacyHref": "/courses/idi-minimization",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-minimization.json",
+      "sourceRecordId": "idi-minimization",
+      "sourcePath": [],
+      "sourceSha256": "41008bee95500f4589063a536c6291e39d4eccded2810f527b7d09abc7ae13a4",
+      "readingSha256": "7a8184b3160eb691c681d5e333116ea67352f6530e0360f7ff2c18d65602dadd",
+      "bodySha256": "14ce1ee1b258995cf4d7842669d6c7b42b27a7ddc04af634f71ecf703ea8fb2c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-minimization-complete-review.json",
+        "receiptSha256": "7c9f6cb025b4c77b51f05087a26a7695c0441082b2c5eacd5f93c517c6d631cf",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ce26d998735f3cab519a249e",
+      "slug": "idi-minimization--naming-minimization-commonality-universalism-and-a",
+      "legacyHref": "/courses/idi-minimization/idi-minimization-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-minimization.json",
+      "sourceRecordId": "idi-minimization",
+      "sourcePath": [],
+      "sourceSha256": "41008bee95500f4589063a536c6291e39d4eccded2810f527b7d09abc7ae13a4",
+      "readingSha256": "76b667982e980481168ae1ac766ba1349101077209fa1846e3c2ce47aa6dc369",
+      "bodySha256": "f678466b8a93187797678969ef7917dfb1e63f46125e0b36f137a39c7779ba85",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-minimization-complete-review.json",
+        "receiptSha256": "7c9f6cb025b4c77b51f05087a26a7695c0441082b2c5eacd5f93c517c6d631cf",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-bf2e26cba81191c43a384a39",
+      "slug": "idi-minimization--noticing-minimization-in-a-team-s-default-practice",
+      "legacyHref": "/courses/idi-minimization/idi-minimization-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-minimization.json",
+      "sourceRecordId": "idi-minimization",
+      "sourcePath": [],
+      "sourceSha256": "41008bee95500f4589063a536c6291e39d4eccded2810f527b7d09abc7ae13a4",
+      "readingSha256": "1dd69197581188b311882316e226803743ae5aa7897c8cd774c0d7b657375230",
+      "bodySha256": "5ae8aa39e6caf541404a4f648122a317f9e4266aef5f0c29383603108ef839be",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-minimization-complete-review.json",
+        "receiptSha256": "7c9f6cb025b4c77b51f05087a26a7695c0441082b2c5eacd5f93c517c6d631cf",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-66c425c0c23a6d29b344441c",
+      "slug": "idi-minimization--finding-your-own-minimization-honestly",
+      "legacyHref": "/courses/idi-minimization/idi-minimization-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-minimization.json",
+      "sourceRecordId": "idi-minimization",
+      "sourcePath": [],
+      "sourceSha256": "41008bee95500f4589063a536c6291e39d4eccded2810f527b7d09abc7ae13a4",
+      "readingSha256": "18d37be5548bf94fabd5b19b93bff3c526f54309a8ea4e103e9891f67e8a5271",
+      "bodySha256": "76a5e3f032dff4bc9a5c242b45e988ad0be26f20f16fd411b3d5f5e775989c9f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-minimization-complete-review.json",
+        "receiptSha256": "7c9f6cb025b4c77b51f05087a26a7695c0441082b2c5eacd5f93c517c6d631cf",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-09b0affbabba3ea4ac9e9f2f",
+      "slug": "idi-minimization--what-actually-helps-people-and-teams-move-through",
+      "legacyHref": "/courses/idi-minimization/idi-minimization-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-minimization.json",
+      "sourceRecordId": "idi-minimization",
+      "sourcePath": [],
+      "sourceSha256": "41008bee95500f4589063a536c6291e39d4eccded2810f527b7d09abc7ae13a4",
+      "readingSha256": "a087c9308f23d0461070d78ece591112392fea89390c20f0a73b49c19f320246",
+      "bodySha256": "d7805969d1b909d161b0b31759b45e5401f97e01d5ddced53e1e38f2c89d8b44",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-minimization-complete-review.json",
+        "receiptSha256": "7c9f6cb025b4c77b51f05087a26a7695c0441082b2c5eacd5f93c517c6d631cf",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
