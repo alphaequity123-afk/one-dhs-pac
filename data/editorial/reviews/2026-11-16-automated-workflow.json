@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-16",
+  "courseId": "gc-automated-decisions",
+  "url": "https://web-production-50d04b26.up.railway.app/courses/gc-automated-decisions/gc-automated-decisions-4",
+  "dsdDeployment": "f465e44e-3527-4eee-ac89-10ce95b49935",
+  "method": "Live browser assessment interactions",
+  "checks": [
+    "Revised governance, disclosure and authorized pause guidance visible",
+    "Incorrect proprietary-data response displays statutory contractor responsibility",
+    "Retry clears selection and disables submission",
+    "Data Practices Act response displays explanation including missing-contract-notice qualification",
+    "Second retry restores unanswered state"
+  ],
+  "notesAndCompletionChanged": false,
+  "limitations": "No audio or visual-layout evaluation; full lesson HTTP content checks recorded separately."
+}

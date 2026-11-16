@@ -1,0 +1,1535 @@
+{
+  "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+  "review": {
+    "status": "accepted",
+    "date": "2026-11-16",
+    "method": "Editorial review of three independent ASR transcripts per take, source/voice verification, caption alignment, full encoded-file decode and format checks. Exact normalized selected transcription for 21 clips; one explicitly documented contraction accepted without changing the canonical transcript.",
+    "humanListeningPerformed": false,
+    "limitations": [
+      "No human auditory or expressive-delivery evaluation is claimed.",
+      "Automated recognition can miss speech defects; technical and transcript checks are not a listening review."
+    ],
+    "items": [
+      {
+        "index": 501,
+        "key": "cultural-humility-intro-all-staff",
+        "scriptSha256": "7bcee2ecc05c26afe01e8d8021f658535b7384ac75fa507e6315e0fcaea14325",
+        "selectedAuditSha256": "4a28e7bd9b0f154c911ad599b4a42139577311de1fdd6d7323ec5c96fb09f66c",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0501.json",
+            "sha256": "989e128c28a71751a5f19dadd83ae30f9f48c8582656d6b2c279383a5c25df4a",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "help",
+                "heard": "helps",
+                "expectedRange": [
+                  67,
+                  68
+                ],
+                "heardRange": [
+                  67,
+                  68
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0501.json",
+            "sha256": "57b3af176698b6cc263fb282c2cfb622eb5b3008bd1c185e6cef851bf9bda01a",
+            "mismatches": [
+              {
+                "operation": "insert",
+                "expected": "",
+                "heard": "you",
+                "expectedRange": [
+                  0,
+                  0
+                ],
+                "heardRange": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0501.json",
+            "sha256": "4a28e7bd9b0f154c911ad599b4a42139577311de1fdd6d7323ec5c96fb09f66c",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 502,
+        "key": "cultural-humility-intro-admin-support",
+        "scriptSha256": "75b70898b8055c9574b2144de1a0122f70debe98e8b9c6f19ea63cf2c20f10be",
+        "selectedAuditSha256": "c582c639ee340c7c3e5735b0a780abb75dd65f2e260b0d445962e60ba8862596",
+        "audits": [
+          {
+            "path": "output/training-production/supplemental-retakes/v2-audit-base/2502.json",
+            "sha256": "c582c639ee340c7c3e5735b0a780abb75dd65f2e260b0d445962e60ba8862596",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "you are",
+                "heard": "you're",
+                "expectedRange": [
+                  9,
+                  11
+                ],
+                "heardRange": [
+                  9,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/supplemental-retakes/v2-audit-small/2502.json",
+            "sha256": "2e651518ec29c2f9a8c8fec8f28ba23ded254a7c02a65a918b4a715f6eae45eb",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "you are",
+                "heard": "you're",
+                "expectedRange": [
+                  9,
+                  11
+                ],
+                "heardRange": [
+                  9,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/supplemental-retakes/v2-audit-medium/2502.json",
+            "sha256": "15da881e5c775d26cd16b65ff1ef5f8e3ffe7eb8984d23e79d2627422b609410",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "you are",
+                "heard": "you're",
+                "expectedRange": [
+                  9,
+                  11
+                ],
+                "heardRange": [
+                  9,
+                  10
+                ]
+              }
+            ]
+          }
+        ],
+        "variance": {
+          "classification": "grammatical_contraction",
+          "script": "you are",
+          "transcribed": "you're",
+          "decision": "Accepted as equivalent wording; captions retain the expanded canonical form. This is not an exact-word claim."
+        }
+      },
+      {
+        "index": 503,
+        "key": "cultural-humility-intro-data-research",
+        "scriptSha256": "e83279846f0047b511a1135d5a48b4034811b96b98307a788eb17939c1aef6b2",
+        "selectedAuditSha256": "3bd4bcd50db013e6ba625900e4179403a70b23de4e8d802978f1a3cf07d37c97",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0503.json",
+            "sha256": "3cf4780fe6ef65607ab6e3a5d8fb858d1ef9c3f4ed0fcd3b21dd655a789d5142",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0503.json",
+            "sha256": "ca0084b076e0890241d1ca36c9fe420cedb49f1b7d9c590b992ae9531e9e83ee",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0503.json",
+            "sha256": "3bd4bcd50db013e6ba625900e4179403a70b23de4e8d802978f1a3cf07d37c97",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 504,
+        "key": "cultural-humility-intro-eligibility-public",
+        "scriptSha256": "c88f0075fb58b3b2d6a966764f0a105e7828b569aa95f5be4155a9e3909fddcd",
+        "selectedAuditSha256": "5ca9c4794bb417bbf1300c633e389c24c18b262c0e5822f1d2cbdfad5d97dd04",
+        "audits": [
+          {
+            "path": "output/training-production/supplemental-retakes/audit-base/1504.json",
+            "sha256": "3cfa7b531aab8df7a1476480f0a2c322668d382752bb6649ebefe14df32b7177",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/supplemental-retakes/audit-small/1504.json",
+            "sha256": "5ca9c4794bb417bbf1300c633e389c24c18b262c0e5822f1d2cbdfad5d97dd04",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/supplemental-retakes/audit-medium/1504.json",
+            "sha256": "e77ed28579766c56f3237816f6973f1cfc5dc74156770ca3532112e64ecb828f",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 505,
+        "key": "cultural-humility-intro-enterprise-services",
+        "scriptSha256": "cf7619d129cde8d7a9c19ff26f35b43d9d217a304652cff8ef4888180c8f7758",
+        "selectedAuditSha256": "fe99c2e451e88121a0a23cf70a8f355cce67eab94c275e4bfa07218ae5a4afbf",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0505.json",
+            "sha256": "b2aec75db2c0f090ae2f973dcedca77f019052bf492bc38beddb712413ef06db",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0505.json",
+            "sha256": "55c8df394baa9b25c7c6ef49fecde6b4668e6c407ce56051d83f2ded4d5a9cd0",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0505.json",
+            "sha256": "fe99c2e451e88121a0a23cf70a8f355cce67eab94c275e4bfa07218ae5a4afbf",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 506,
+        "key": "cultural-humility-intro-executive",
+        "scriptSha256": "0bd558856a04ad8d3fe43bec735823c38eaa62159ea8fb35f5dc0c8c03de94cf",
+        "selectedAuditSha256": "dd78c271cbe160a8d40e94dd36ed9baf78c787e9477741cc7bdd88d880587879",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0506.json",
+            "sha256": "4b741c80beecd5e8bc108f7d02b4fe22ac636b10bbe9791b2b8dc20d50ebef19",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0506.json",
+            "sha256": "d21f0509dc0ad03c748f5caf822c59b1ec0408c183b6dfc55ed2c5aa5796eb34",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0506.json",
+            "sha256": "dd78c271cbe160a8d40e94dd36ed9baf78c787e9477741cc7bdd88d880587879",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 507,
+        "key": "cultural-humility-intro-finance-contracts",
+        "scriptSha256": "2aede3f0464144862c6f72a90d7435ca3baf1061904d2163ab321c6e2786d925",
+        "selectedAuditSha256": "e9da997e4ee9790f98d65df3e68f9114eb92f9ebefcbc5f37d2c5ed13f9c4f69",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0507.json",
+            "sha256": "c8aaf3a851163de61830cedf9a0029278688799279f90da344d997009d01a6a1",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0507.json",
+            "sha256": "9fe2ef1aa2464bf15007ae83f8e125e873ab68b2b78561096a1d5f47ae1cc17d",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0507.json",
+            "sha256": "e9da997e4ee9790f98d65df3e68f9114eb92f9ebefcbc5f37d2c5ed13f9c4f69",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 508,
+        "key": "cultural-humility-intro-licensing-integrity",
+        "scriptSha256": "f5e0558ffbc3bcb9b0b8c1d4d2fca9ab10ecb4043106b7be62ce6bc84f5b5c68",
+        "selectedAuditSha256": "edc135c619c777ebf0f24bb06fef95ceb6dccb79932c1f75c06ad10e9f3cefd9",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0508.json",
+            "sha256": "02ebe891ca2418bff680c5fc54ced37af1d28ad56295983877de1f577c237340",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0508.json",
+            "sha256": "ba24cbbaa9992d56048e284bbb9e0435f1cf8344b10a421a10c04f1bab4da764",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0508.json",
+            "sha256": "edc135c619c777ebf0f24bb06fef95ceb6dccb79932c1f75c06ad10e9f3cefd9",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 509,
+        "key": "cultural-humility-intro-managers",
+        "scriptSha256": "bb0f50e23b32dc839bf08bdda3b8d43f6fbe505825ab8391a9f1928f0b75e379",
+        "selectedAuditSha256": "94c28b15d0bc2c914c03beff08243c06ebcff1335e58b5dfecfbe055e9f7e389",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0509.json",
+            "sha256": "fae0a6be3d4dceb5cb3e6c3ddb92b9710e908ea29a6f92feaf9756d9430e9644",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "weigh",
+                "heard": "way",
+                "expectedRange": [
+                  46,
+                  47
+                ],
+                "heardRange": [
+                  46,
+                  47
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0509.json",
+            "sha256": "fabd6f0384e491c779fb2764f4bf5619f771aace2c680fc294caa74d700a94ce",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0509.json",
+            "sha256": "94c28b15d0bc2c914c03beff08243c06ebcff1335e58b5dfecfbe055e9f7e389",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 510,
+        "key": "cultural-humility-intro-policy-program",
+        "scriptSha256": "d3612aa7a84990208bd387430c85c75f2f297fedccf29c419c02bef22b931143",
+        "selectedAuditSha256": "fe63fe189ca746ef83aa4e7ca43cfbb9f9b69e74e9d3dac904ca0047154c8211",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0510.json",
+            "sha256": "e411dd0eb9468e478dbd2e09ff364344865aa50dd8149f829d6d2534d4ddda6c",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "workgroup",
+                "heard": "work group",
+                "expectedRange": [
+                  19,
+                  20
+                ],
+                "heardRange": [
+                  19,
+                  21
+                ]
+              },
+              {
+                "operation": "replace",
+                "expected": "workgroup",
+                "heard": "work group",
+                "expectedRange": [
+                  56,
+                  57
+                ],
+                "heardRange": [
+                  57,
+                  59
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0510.json",
+            "sha256": "fe63fe189ca746ef83aa4e7ca43cfbb9f9b69e74e9d3dac904ca0047154c8211",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0510.json",
+            "sha256": "e727dad6828746a360245decdc68c84ea71e76b5e6632dc6e06d94ad7e6e8719",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "workgroup",
+                "heard": "work group",
+                "expectedRange": [
+                  19,
+                  20
+                ],
+                "heardRange": [
+                  19,
+                  21
+                ]
+              },
+              {
+                "operation": "replace",
+                "expected": "workgroup",
+                "heard": "work group",
+                "expectedRange": [
+                  56,
+                  57
+                ],
+                "heardRange": [
+                  57,
+                  59
+                ]
+              }
+            ]
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 511,
+        "key": "cultural-humility-intro-supervisors",
+        "scriptSha256": "e855684c5ff28327f9d19f196dff1e5db3ec8b9816cbed5a505868862c5986da",
+        "selectedAuditSha256": "30e5766bdb453dddadff96220070c3817e173263f86f3598d3ebe03eca57be19",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0511.json",
+            "sha256": "a3ee7847f0afbe358691aa93027da027a713f7b394f5fc7c0f951098f2393129",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0511.json",
+            "sha256": "dc123535545fe9e22588e8919a99dacddc809bda6afdc74f33b52cd46dc19d62",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0511.json",
+            "sha256": "30e5766bdb453dddadff96220070c3817e173263f86f3598d3ebe03eca57be19",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 512,
+        "key": "psychological-safety-intro-all-staff",
+        "scriptSha256": "7d2dea2843c22ea7eac537680f9aaabdcc1f352b50d2086f63d642a251d714d8",
+        "selectedAuditSha256": "d12178abf3826e1518bb84951efbe6cde61a9964641690c52ac531f1ed0464b2",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0512.json",
+            "sha256": "297e7b2d8f97cd16d861271c4d4676f7263878d5c0f102077a802791e08e5e8f",
+            "mismatches": [
+              {
+                "operation": "insert",
+                "expected": "",
+                "heard": "assuming",
+                "expectedRange": [
+                  77,
+                  77
+                ],
+                "heardRange": [
+                  77,
+                  78
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0512.json",
+            "sha256": "1c644bb8d6c0dc4a43fa66474022f85e9c8974bd06c5fbc1001840c76ad86e4a",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0512.json",
+            "sha256": "d12178abf3826e1518bb84951efbe6cde61a9964641690c52ac531f1ed0464b2",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 513,
+        "key": "psychological-safety-intro-admin-support",
+        "scriptSha256": "f918ce967ded8050bf76fee326d6c27e58457a161f6394a86039b8171ecedffa",
+        "selectedAuditSha256": "1852924b2d7dd0213fae50f7b62b590fa7f627684ef760748d20717e069b7aea",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0513.json",
+            "sha256": "b9b6ad782f5677c763a1b1fb15b335f67a8dbb4170436972e0cf906229f9f9e6",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0513.json",
+            "sha256": "8667aebe6d8bfc05f0db4f3efd1401441f4d78510b868c499040ab01e9b77a0d",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "rushed huddle",
+                "heard": "rush tunnel",
+                "expectedRange": [
+                  57,
+                  59
+                ],
+                "heardRange": [
+                  57,
+                  59
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0513.json",
+            "sha256": "1852924b2d7dd0213fae50f7b62b590fa7f627684ef760748d20717e069b7aea",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 514,
+        "key": "psychological-safety-intro-data-research",
+        "scriptSha256": "f1551730b23aaff2516539fd821fb107ef3c346fb2f5bf9c5ac9bfd9273f0c8e",
+        "selectedAuditSha256": "1c7ca5d4aa3aa4cbd124eca997fbd9d6c5e553db103617526993741173db0677",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0514.json",
+            "sha256": "488d770ca40d00c189ddd7b8c27be516b12e4f6c8920d215730603f520844a44",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0514.json",
+            "sha256": "a3465e6b9cfd7f563341fc8b9559e6afda0cc45e5aa7bda5a71224712a2bae55",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0514.json",
+            "sha256": "1c7ca5d4aa3aa4cbd124eca997fbd9d6c5e553db103617526993741173db0677",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 515,
+        "key": "psychological-safety-intro-eligibility-public",
+        "scriptSha256": "376a898c666e05b4153f5907b95af13770ce74c6b88c6e249e2e6212b3967632",
+        "selectedAuditSha256": "4905efdcc94e6fe172495219427513034dfa6615cfe70f59776ddd63ad0acfff",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0515.json",
+            "sha256": "ec4efb4a42ca28fa77974a9d03524a21c97bfedf8c42d30bb279279fb4ca28c3",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "an",
+                "heard": "in",
+                "expectedRange": [
+                  3,
+                  4
+                ],
+                "heardRange": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "operation": "replace",
+                "expected": "desk aids",
+                "heard": "deskades",
+                "expectedRange": [
+                  16,
+                  18
+                ],
+                "heardRange": [
+                  16,
+                  17
+                ]
+              },
+              {
+                "operation": "replace",
+                "expected": "desk aid",
+                "heard": "deskade",
+                "expectedRange": [
+                  54,
+                  56
+                ],
+                "heardRange": [
+                  53,
+                  54
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0515.json",
+            "sha256": "63b1a234a70ed2a321d9fdfa8c5435dab3b4b33bcd459e3402a66d810d2269d6",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "an",
+                "heard": "in",
+                "expectedRange": [
+                  3,
+                  4
+                ],
+                "heardRange": [
+                  3,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0515.json",
+            "sha256": "4905efdcc94e6fe172495219427513034dfa6615cfe70f59776ddd63ad0acfff",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 516,
+        "key": "psychological-safety-intro-enterprise-services",
+        "scriptSha256": "8fefcde70c9743724adc3c94c3dc84cbd7c492667e4fd209ae99f0dfbd51abe0",
+        "selectedAuditSha256": "9c6d82842c3f4d1a219d5062feef83677123dadd5dc47c80239aa4af5d2edd0d",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0516.json",
+            "sha256": "cc8c0952da2f2971e2bc614e7540c69b0c16a04167f1191e27a4b1113e84791c",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0516.json",
+            "sha256": "950e11dd71bfc051882cb1ffcef4277cfef0279ce25a6acdad49cd3156816cbb",
+            "mismatches": [
+              {
+                "operation": "insert",
+                "expected": "",
+                "heard": "you",
+                "expectedRange": [
+                  0,
+                  0
+                ],
+                "heardRange": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0516.json",
+            "sha256": "9c6d82842c3f4d1a219d5062feef83677123dadd5dc47c80239aa4af5d2edd0d",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 517,
+        "key": "psychological-safety-intro-executive",
+        "scriptSha256": "32ee5f847e85b64c085debf4a62f7e5b4eee07c69739459d9f76b0efa7e98a40",
+        "selectedAuditSha256": "ea5a9dda8f606b7b37c471fcc53b83bad8966f077f0fe71c24dcdbc5e846e152",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0517.json",
+            "sha256": "6060e6d01ce9f01eff63e10f3b0f8ed81c32ccce9a78e0e731e0d07e3fc57794",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0517.json",
+            "sha256": "ea5a9dda8f606b7b37c471fcc53b83bad8966f077f0fe71c24dcdbc5e846e152",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0517.json",
+            "sha256": "719888c1b379d5211ab59165f0cb522640b8b6e4de5e598012fd02ebeaaf0b1b",
+            "mismatches": [
+              {
+                "operation": "insert",
+                "expected": "",
+                "heard": "you",
+                "expectedRange": [
+                  0,
+                  0
+                ],
+                "heardRange": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 518,
+        "key": "psychological-safety-intro-finance-contracts",
+        "scriptSha256": "80f9ba89dac8de6df6634c091f0b771f921869b70847e7898cad6d8388c0b163",
+        "selectedAuditSha256": "9978f339ddbab8b1bcbd16cfd1f819e51a0acb9f9bf25e240ef45f9afd070b0b",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0518.json",
+            "sha256": "04c7eb68db7e16d3069f0d75b69c58edb0aa5fe2eb573df6f4ce21a805035c1b",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0518.json",
+            "sha256": "db3c877e09125159ef1385530f71951375cd3575c885f78460759a46b0428244",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0518.json",
+            "sha256": "9978f339ddbab8b1bcbd16cfd1f819e51a0acb9f9bf25e240ef45f9afd070b0b",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 519,
+        "key": "psychological-safety-intro-licensing-integrity",
+        "scriptSha256": "99be208be53c8bb404eced604a230a47dfe54ecd142203be68338716c3d94b88",
+        "selectedAuditSha256": "e921f70a7f121d9e6fae850cba286c40524cfe6853425c5cc9811078e4aa85c7",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0519.json",
+            "sha256": "5808a48af89d7d155fc24583d33081c7d2409cebe9a1f70f0cd9dbc50818d782",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0519.json",
+            "sha256": "2b052666771f7e7fdc9d1d12a0079f3b0bc507ae30e4911c86b5ede9aa9df678",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0519.json",
+            "sha256": "e921f70a7f121d9e6fae850cba286c40524cfe6853425c5cc9811078e4aa85c7",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 520,
+        "key": "psychological-safety-intro-managers",
+        "scriptSha256": "df3ef324a9d5e328f21c3c9dc260a38d3fb51e257b1b8a8743e4fe60a99e6d06",
+        "selectedAuditSha256": "46bb8a5baa9fb9f696024e5cc8463f03416ba2b94e5f296f8dd17006e9063ee9",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0520.json",
+            "sha256": "7d578faed3a08be4b2da12a7e689468a21218de82afef565f4bda552491a5ccc",
+            "mismatches": [
+              {
+                "operation": "replace",
+                "expected": "require",
+                "heard": "required",
+                "expectedRange": [
+                  54,
+                  55
+                ],
+                "heardRange": [
+                  54,
+                  55
+                ]
+              }
+            ]
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0520.json",
+            "sha256": "bee535d6de9e4f45bc5c207ba7a8ccd166d74e9bebf6bbc323bc04b22b9dbd60",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0520.json",
+            "sha256": "46bb8a5baa9fb9f696024e5cc8463f03416ba2b94e5f296f8dd17006e9063ee9",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 521,
+        "key": "psychological-safety-intro-policy-program",
+        "scriptSha256": "d83d4e7c2339f2ae9ff11d2d4c4b441cf7a2d6dc3335cf5befcb3590a9ebddab",
+        "selectedAuditSha256": "3d1c7022a9f0596f3c9c44d431c370c13c9f1c0de9a956b94f4fad06fa5305d9",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0521.json",
+            "sha256": "7143ecf1f76be2ac22721cac8bc49b19b53b507b45baff66df9ecfd052686231",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0521.json",
+            "sha256": "35a04bc89e94900cc7322418b82bb654e9ee315e431ae6ad44671ab40759db25",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0521.json",
+            "sha256": "3d1c7022a9f0596f3c9c44d431c370c13c9f1c0de9a956b94f4fad06fa5305d9",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      },
+      {
+        "index": 522,
+        "key": "psychological-safety-intro-supervisors",
+        "scriptSha256": "bfe72e631164e5dd8ac312b2bda763bb97ce38c71fde0a813a68ef30d7200956",
+        "selectedAuditSha256": "05c1ed1e1336a215fe1d2dd8267c506505281050101b06e41131553e1660f4a1",
+        "audits": [
+          {
+            "path": "output/training-production/role-introductions/word-audit-base-v1/0522.json",
+            "sha256": "f3ff2f1cbc6551ccf17fdd0362adeaede0237e8505c04b304b4767fe5839f30f",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-small-v1/0522.json",
+            "sha256": "f125b64105f4328953813bef0fb9f93ee4232fe8805ec80a73d11bb5b67f58a2",
+            "mismatches": []
+          },
+          {
+            "path": "output/training-production/role-introductions/word-audit-medium-v1/0522.json",
+            "sha256": "05c1ed1e1336a215fe1d2dd8267c506505281050101b06e41131553e1660f4a1",
+            "mismatches": []
+          }
+        ],
+        "variance": {
+          "classification": "exact_normalized_selected_transcription",
+          "decision": "No word difference in selected transcription."
+        }
+      }
+    ]
+  },
+  "files": [
+    {
+      "key": "cultural-humility-intro-all-staff/v1/captions.vtt",
+      "sha256": "506f0110968672b84857756a027ce60ad5e6986eb08db36c663275037c978b48",
+      "bytes": 704
+    },
+    {
+      "key": "cultural-humility-intro-all-staff/v1/transcript.txt",
+      "sha256": "c94b6693c6ff07061664117d14445be0274877fc21aaeaad73cbe7e7d89dc850",
+      "bytes": 433
+    },
+    {
+      "key": "cultural-humility-intro-all-staff/v1/poster.png",
+      "sha256": "d8dc2b237e7f94b1b29c1015caabfded691fba92e99816b85c0bf0167ffede2f",
+      "bytes": 1324307
+    },
+    {
+      "key": "cultural-humility-intro-all-staff/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-all-staff/v1/audio.mp3",
+      "sha256": "1d789ff34526272a4072c592b8a54f737492f46dc2cca733fc793afecfb2e1f1",
+      "bytes": 519734
+    },
+    {
+      "key": "cultural-humility-intro-all-staff/v1/video.mp4",
+      "sha256": "94859070d9bbbc0a8b42c8254834a6efd8b7f7a290ab23978daa0a6ccc009a5f",
+      "bytes": 1029872
+    },
+    {
+      "key": "cultural-humility-intro-admin-support/v1/captions.vtt",
+      "sha256": "14449033d44644f9a1ab7d209997947791173f47ef7c3b21778949688386e12a",
+      "bytes": 581
+    },
+    {
+      "key": "cultural-humility-intro-admin-support/v1/transcript.txt",
+      "sha256": "24cdf3855fb18870edd06819f566af313b14860d645a38ae7b23c78e79e57a00",
+      "bytes": 348
+    },
+    {
+      "key": "cultural-humility-intro-admin-support/v1/poster.png",
+      "sha256": "7facec136f783d1f8ef312c42ebd217295181600be7701a706c5197f3c2d0ec0",
+      "bytes": 1387803
+    },
+    {
+      "key": "cultural-humility-intro-admin-support/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-admin-support/v1/audio.mp3",
+      "sha256": "db8b98930284254b60998224e0fdd9a8160733d574c2bd6bad068ea6edaf143b",
+      "bytes": 420086
+    },
+    {
+      "key": "cultural-humility-intro-admin-support/v1/video.mp4",
+      "sha256": "de9669aba082ddff6668eb62ed266665d7d82435aa8923e4fc1f2491ec631b50",
+      "bytes": 815468
+    },
+    {
+      "key": "cultural-humility-intro-data-research/v1/captions.vtt",
+      "sha256": "e61fa9c3db5846a28500db1112739d797a01a2ffffe294629c44abad5623da25",
+      "bytes": 555
+    },
+    {
+      "key": "cultural-humility-intro-data-research/v1/transcript.txt",
+      "sha256": "2236afb6c82c71b60306c6fb495b2265cb8a2ae29f8bf81ddc4b5750187a224d",
+      "bytes": 322
+    },
+    {
+      "key": "cultural-humility-intro-data-research/v1/poster.png",
+      "sha256": "bad31852e96434b41e2aa894db4fcf7a3c4cd0d09cc4ade861e2663d336d7126",
+      "bytes": 1384429
+    },
+    {
+      "key": "cultural-humility-intro-data-research/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-data-research/v1/audio.mp3",
+      "sha256": "39f6e51ca2e104c91d7cec028eefa3fdeb46bf5df067a8227c5359e3dc71d676",
+      "bytes": 375734
+    },
+    {
+      "key": "cultural-humility-intro-data-research/v1/video.mp4",
+      "sha256": "1a6c24c01ddc8e3d78a6d2cfe6c922e89bf2a9e94927a3df317a6ea2b9ecc372",
+      "bytes": 791137
+    },
+    {
+      "key": "cultural-humility-intro-eligibility-public/v1/captions.vtt",
+      "sha256": "24e4666cda041f3db1296ea5f585eb798a3fe0cd21a6e760f3251a9c8c415e8a",
+      "bytes": 622
+    },
+    {
+      "key": "cultural-humility-intro-eligibility-public/v1/transcript.txt",
+      "sha256": "607431e64e21898055eb4f3157b05b56f19fb383e719f7f0408b0c86b009da34",
+      "bytes": 388
+    },
+    {
+      "key": "cultural-humility-intro-eligibility-public/v1/poster.png",
+      "sha256": "33c79f9dacfd837a0861abf8148b1d1e6ad9df0d67244321367efbb5affc15d0",
+      "bytes": 1355560
+    },
+    {
+      "key": "cultural-humility-intro-eligibility-public/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-eligibility-public/v1/audio.mp3",
+      "sha256": "dba1ca6b67ff978337ed6244775618271a8b59202dfb0d111fd648ff707858de",
+      "bytes": 456374
+    },
+    {
+      "key": "cultural-humility-intro-eligibility-public/v1/video.mp4",
+      "sha256": "f3c60ebdb54f02dbaff62f4f5024cb119ce83da5a53a8e6842c8b8235dfd91b9",
+      "bytes": 910578
+    },
+    {
+      "key": "cultural-humility-intro-enterprise-services/v1/captions.vtt",
+      "sha256": "222963cedf694fcdafba15ebbe6e98c49d5de0cbb97fc6c02f67f6f303592e86",
+      "bytes": 734
+    },
+    {
+      "key": "cultural-humility-intro-enterprise-services/v1/transcript.txt",
+      "sha256": "6ac692f4128ae857adfaa681debdc003d74de0b43521168219da81a6883688a9",
+      "bytes": 462
+    },
+    {
+      "key": "cultural-humility-intro-enterprise-services/v1/poster.png",
+      "sha256": "9510c8918e41254d7b8d113d744c309bc6a6cfff9c8a81234f68295c37ce22fd",
+      "bytes": 1378334
+    },
+    {
+      "key": "cultural-humility-intro-enterprise-services/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-enterprise-services/v1/audio.mp3",
+      "sha256": "5c95d0dc138d1ffee8d172ee33c2beb15317fdefe2d9f205c5d57ce93030724e",
+      "bytes": 577334
+    },
+    {
+      "key": "cultural-humility-intro-enterprise-services/v1/video.mp4",
+      "sha256": "0c87f207fcd941e419983577da1a53cc3d0015a9ced92c7e5193349466cc6f65",
+      "bytes": 1217102
+    },
+    {
+      "key": "cultural-humility-intro-executive/v1/captions.vtt",
+      "sha256": "07e760b774df50e84bcd76be7e026755b491c5d6f50c3df6fad392a503ff25dd",
+      "bytes": 710
+    },
+    {
+      "key": "cultural-humility-intro-executive/v1/transcript.txt",
+      "sha256": "d41da17b4611fd5bf8d3d3107b14527d10f2b8e428fbfcd90daa0dbd4c010245",
+      "bytes": 403
+    },
+    {
+      "key": "cultural-humility-intro-executive/v1/poster.png",
+      "sha256": "caf17c91d81d2a505f92e35b8c89e17e927d074af82981e0a0fb0612d29db3fe",
+      "bytes": 1376185
+    },
+    {
+      "key": "cultural-humility-intro-executive/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-executive/v1/audio.mp3",
+      "sha256": "bca29424ea96fffe41f8f8c1e21d66d37c63731fc313ef7b8a5f0debc9f3190b",
+      "bytes": 508214
+    },
+    {
+      "key": "cultural-humility-intro-executive/v1/video.mp4",
+      "sha256": "66c0e594584cb2883b55089533513849c96dbc4b6f923e9271f76b65e4de3aca",
+      "bytes": 1120218
+    },
+    {
+      "key": "cultural-humility-intro-finance-contracts/v1/captions.vtt",
+      "sha256": "208131f256e29af8d259390f1c2afa5bed93f783a3842e5a3186c07a6493e7fd",
+      "bytes": 643
+    },
+    {
+      "key": "cultural-humility-intro-finance-contracts/v1/transcript.txt",
+      "sha256": "9c76252342ffcce1cdc7a1a96759e2f983b1a5bc85beb25190b3addd21e64320",
+      "bytes": 408
+    },
+    {
+      "key": "cultural-humility-intro-finance-contracts/v1/poster.png",
+      "sha256": "0d5d9602c8241134b0ee0beecc4eb77637d47bf4efb15d9ca1c9487168d5ab58",
+      "bytes": 1342348
+    },
+    {
+      "key": "cultural-humility-intro-finance-contracts/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-finance-contracts/v1/audio.mp3",
+      "sha256": "63d7f5917aa5c61d28e4ef8ab255f644b17cc9489019bb272c16cfd1e8e9a4ef",
+      "bytes": 525494
+    },
+    {
+      "key": "cultural-humility-intro-finance-contracts/v1/video.mp4",
+      "sha256": "5d7c99eb4d245bf0fe5f6ee6e6dec034586b83038ad8cb9a2dc3b643a9060bc0",
+      "bytes": 1076798
+    },
+    {
+      "key": "cultural-humility-intro-licensing-integrity/v1/captions.vtt",
+      "sha256": "460f58772d15ee4fa2b5fd21eb18fdcde5953db6b30550d26840d7dbaee7e62a",
+      "bytes": 614
+    },
+    {
+      "key": "cultural-humility-intro-licensing-integrity/v1/transcript.txt",
+      "sha256": "798b2dd40eeb08ef565e08aed785b87502b52687614004bef5c93764d49dddda",
+      "bytes": 380
+    },
+    {
+      "key": "cultural-humility-intro-licensing-integrity/v1/poster.png",
+      "sha256": "4c83e29cd0d6b0e58cfd22231d5c35cb24d300821417601e524c294f72a31f5b",
+      "bytes": 1400344
+    },
+    {
+      "key": "cultural-humility-intro-licensing-integrity/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-licensing-integrity/v1/audio.mp3",
+      "sha256": "3ac2d263502a2febdbecfe7774b858e8988258ff822b66a7aab5c31c9f59e475",
+      "bytes": 439094
+    },
+    {
+      "key": "cultural-humility-intro-licensing-integrity/v1/video.mp4",
+      "sha256": "2604da749cdf1efb5ed08dc8fceea8e7472ec7af56938055da5d3dfee7cb35aa",
+      "bytes": 901737
+    },
+    {
+      "key": "cultural-humility-intro-managers/v1/captions.vtt",
+      "sha256": "8ae0d33ba82779680060d8dccf9ee07609b43708cb2cb340929946ce3891f975",
+      "bytes": 599
+    },
+    {
+      "key": "cultural-humility-intro-managers/v1/transcript.txt",
+      "sha256": "5a1f0a2ec6b8883df066626c8b3e491d8e3900bb6a2ce55a3bd6cf89ad9c58fa",
+      "bytes": 366
+    },
+    {
+      "key": "cultural-humility-intro-managers/v1/poster.png",
+      "sha256": "d8d81dbed3183087a6a7de90e5fe530204866ad9c6247b139c6446e4389fc674",
+      "bytes": 1392992
+    },
+    {
+      "key": "cultural-humility-intro-managers/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-managers/v1/audio.mp3",
+      "sha256": "d717e4db89d85560fc3c8a5601cddd03256adbf2dcd7d2b4912a2907d1184421",
+      "bytes": 456374
+    },
+    {
+      "key": "cultural-humility-intro-managers/v1/video.mp4",
+      "sha256": "2d81213cd722acd2b64a7f109ff51bf9ef2af016499414709122635dfbf1b8c1",
+      "bytes": 869094
+    },
+    {
+      "key": "cultural-humility-intro-policy-program/v1/captions.vtt",
+      "sha256": "43754e816eb64e767f96664e7e5c1ed13589ec5e8c437cbbc812f15be02e19fa",
+      "bytes": 636
+    },
+    {
+      "key": "cultural-humility-intro-policy-program/v1/transcript.txt",
+      "sha256": "564e78cb531974712ec128b2fc5094b3c723c12c55e9072b5bf5d1949815f03f",
+      "bytes": 401
+    },
+    {
+      "key": "cultural-humility-intro-policy-program/v1/poster.png",
+      "sha256": "faa93fa14f5738be111e65dd207611208f1a69465ae141ba5f8b4f3e0d9b560a",
+      "bytes": 1379223
+    },
+    {
+      "key": "cultural-humility-intro-policy-program/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-policy-program/v1/audio.mp3",
+      "sha256": "e2fa35e6b85680cf51aaacc712e183e9d06346757ee3be5b82567ea76107f8b7",
+      "bytes": 535286
+    },
+    {
+      "key": "cultural-humility-intro-policy-program/v1/video.mp4",
+      "sha256": "b77733839dda9a9356b8548d9dda6a485c31e5a2d5cf8265e2d9cd674cd424ae",
+      "bytes": 1145092
+    },
+    {
+      "key": "cultural-humility-intro-supervisors/v1/captions.vtt",
+      "sha256": "1272a94e3dc645902e6f881f71e8cfab9c1852528405768d7b508355af19d517",
+      "bytes": 611
+    },
+    {
+      "key": "cultural-humility-intro-supervisors/v1/transcript.txt",
+      "sha256": "5d032edccf0206fbbad24cd3ec412dd8d33e58a62fbc2aceab91ef6637440a70",
+      "bytes": 378
+    },
+    {
+      "key": "cultural-humility-intro-supervisors/v1/poster.png",
+      "sha256": "e8324d4a3ae88344b297bba3037d1e00481681c88cf9715c0f6ef6d6278339f2",
+      "bytes": 1385184
+    },
+    {
+      "key": "cultural-humility-intro-supervisors/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "cultural-humility-intro-supervisors/v1/audio.mp3",
+      "sha256": "ce878e3bd54bb524cdf49ae15b8ea8961d02adaa7906a2729a6d9dd74d2d1473",
+      "bytes": 458678
+    },
+    {
+      "key": "cultural-humility-intro-supervisors/v1/video.mp4",
+      "sha256": "d8ad0cb4cbee1253d21a5be9239b050665775d33d837558666971f0e2317e313",
+      "bytes": 894270
+    },
+    {
+      "key": "psychological-safety-intro-all-staff/v1/captions.vtt",
+      "sha256": "56c334b3dcabd403e927c95138373871cf8a27765bd266671c286a671ece7347",
+      "bytes": 848
+    },
+    {
+      "key": "psychological-safety-intro-all-staff/v1/transcript.txt",
+      "sha256": "e10cf1f5aef98e8db5654ed9b4c0e36cfe0c7ff84e61ba9816f041f939ece937",
+      "bytes": 538
+    },
+    {
+      "key": "psychological-safety-intro-all-staff/v1/poster.png",
+      "sha256": "9ba6c650db6849265b28dd11fbc138f5325c1bcfcd7c560ce751e29622efe6a0",
+      "bytes": 1360088
+    },
+    {
+      "key": "psychological-safety-intro-all-staff/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-all-staff/v1/audio.mp3",
+      "sha256": "e3a364e26a7770d521541f5abec83401282a2e1ea95f4546e0d8dda7f6b531f0",
+      "bytes": 677558
+    },
+    {
+      "key": "psychological-safety-intro-all-staff/v1/video.mp4",
+      "sha256": "9d2c145107ef77c5e34df8192272829206c1044af26b6b27454323d54b99de0e",
+      "bytes": 1314585
+    },
+    {
+      "key": "psychological-safety-intro-admin-support/v1/captions.vtt",
+      "sha256": "9ec378a7a304d404a44ac317da9c9de3513389d005782eb221785f84f0225a64",
+      "bytes": 569
+    },
+    {
+      "key": "psychological-safety-intro-admin-support/v1/transcript.txt",
+      "sha256": "1adc0914d9ef35decce9ccde6d5530fb76580c3944b95537c992768c4d0bbe1a",
+      "bytes": 372
+    },
+    {
+      "key": "psychological-safety-intro-admin-support/v1/poster.png",
+      "sha256": "e6d82c5a7b72877e9dbfea07e19909904743a061b38700e8dfadae068a5178b0",
+      "bytes": 1392641
+    },
+    {
+      "key": "psychological-safety-intro-admin-support/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-admin-support/v1/audio.mp3",
+      "sha256": "5fbf26b2fac4bb6c7a400bca8e6ab4c3c3d4aef01cda23a00572d341da7149d0",
+      "bytes": 444854
+    },
+    {
+      "key": "psychological-safety-intro-admin-support/v1/video.mp4",
+      "sha256": "e039f1ed1b7008c57929344d1a3353db5273a1fea6fec91907543ddbbbc5800d",
+      "bytes": 884814
+    },
+    {
+      "key": "psychological-safety-intro-data-research/v1/captions.vtt",
+      "sha256": "374468f9a9e521751d499a95aa1abe313d430f937c7e6b328196e0c6918a3ffe",
+      "bytes": 612
+    },
+    {
+      "key": "psychological-safety-intro-data-research/v1/transcript.txt",
+      "sha256": "276314b89332e304a6c93242ca3b316ed1221717ceb9f128b296c5d2284a4f49",
+      "bytes": 379
+    },
+    {
+      "key": "psychological-safety-intro-data-research/v1/poster.png",
+      "sha256": "0a6ce01442f8615b0790c01fbdfbd78014b5bec037a676f8a2c00681acc7be8c",
+      "bytes": 1358123
+    },
+    {
+      "key": "psychological-safety-intro-data-research/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-data-research/v1/audio.mp3",
+      "sha256": "cff2f18cd8d39e2766a82d0bcafd9e0bccc53df616b0b09cf9b16242be0f7196",
+      "bytes": 475958
+    },
+    {
+      "key": "psychological-safety-intro-data-research/v1/video.mp4",
+      "sha256": "305d092729a6b2f7d39673fa1726e6e71d0b4c6a4fd292f1dd5923b101a036c3",
+      "bytes": 933326
+    },
+    {
+      "key": "psychological-safety-intro-eligibility-public/v1/captions.vtt",
+      "sha256": "f614bedd396ca834678dc32aa8c6856918e79f2ae40f7a8587aec86fe9190d35",
+      "bytes": 639
+    },
+    {
+      "key": "psychological-safety-intro-eligibility-public/v1/transcript.txt",
+      "sha256": "e64d8229b4b5fb3ed9cfbaaba553ff0d8875f4e48b3ad0a9fec6b13d0b0339d1",
+      "bytes": 405
+    },
+    {
+      "key": "psychological-safety-intro-eligibility-public/v1/poster.png",
+      "sha256": "df7d277524fc24de7a3f27af672301b6942ac9be1ed1ec2ca3cd864a862df48f",
+      "bytes": 1379147
+    },
+    {
+      "key": "psychological-safety-intro-eligibility-public/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-eligibility-public/v1/audio.mp3",
+      "sha256": "2ac1f375df9688d74c24b9d804d1197e279cea04658999a4a29dd747c67c1f2d",
+      "bytes": 522038
+    },
+    {
+      "key": "psychological-safety-intro-eligibility-public/v1/video.mp4",
+      "sha256": "c021fe98f6d22d083f8c2c0132114d488c6b15a17ea4d8e612fcc04cc18e5eba",
+      "bytes": 1141162
+    },
+    {
+      "key": "psychological-safety-intro-enterprise-services/v1/captions.vtt",
+      "sha256": "18963e0247bf0e507f2666a4a42c1252aef721b8998c3f3938dca507818efa54",
+      "bytes": 659
+    },
+    {
+      "key": "psychological-safety-intro-enterprise-services/v1/transcript.txt",
+      "sha256": "fd3f2048222b52b8bd58ab82d8cfeeaddce6d5067d57b8a53f2f33183f6491e6",
+      "bytes": 425
+    },
+    {
+      "key": "psychological-safety-intro-enterprise-services/v1/poster.png",
+      "sha256": "b815e34e776c19b2b36f3b93ca1e96b6bc646330a111ebf9739610315e3208ac",
+      "bytes": 1345669
+    },
+    {
+      "key": "psychological-safety-intro-enterprise-services/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-enterprise-services/v1/audio.mp3",
+      "sha256": "d6461da1d8d39546a2eb15933f5cf4ee94f309c3e22a8d571bb84d7190760db8",
+      "bytes": 523766
+    },
+    {
+      "key": "psychological-safety-intro-enterprise-services/v1/video.mp4",
+      "sha256": "2163403da2a9d59b959e2e7e3e7495a9a62df06fc74b971c52c3b04d379a0e38",
+      "bytes": 1074683
+    },
+    {
+      "key": "psychological-safety-intro-executive/v1/captions.vtt",
+      "sha256": "23956f5d0c4c23b3a8e9974c7afc1d4912796f4d44c6856ba39b59487189ab53",
+      "bytes": 647
+    },
+    {
+      "key": "psychological-safety-intro-executive/v1/transcript.txt",
+      "sha256": "f6188c60e2c696cb310c6b41ec557ee2fa3cee8c46ce269310fcb4c038301a26",
+      "bytes": 413
+    },
+    {
+      "key": "psychological-safety-intro-executive/v1/poster.png",
+      "sha256": "f0c18fd74c5b4b2706b5ee995d8db0e813cbcb5340adf2c605f019b87234da17",
+      "bytes": 1377278
+    },
+    {
+      "key": "psychological-safety-intro-executive/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-executive/v1/audio.mp3",
+      "sha256": "a93da310ab5525248ef5f12fa0a50f3d477778972b3f316d35ef36a1e73b4b9d",
+      "bytes": 512246
+    },
+    {
+      "key": "psychological-safety-intro-executive/v1/video.mp4",
+      "sha256": "be7926fb94abcde7a4f45ca651daa64410b06aa4edf21e8a6960d2852addf80b",
+      "bytes": 1105020
+    },
+    {
+      "key": "psychological-safety-intro-finance-contracts/v1/captions.vtt",
+      "sha256": "9d0c7644464d9c61b67c53734fe40034bfe29db705316758a8fa21254ea9585d",
+      "bytes": 648
+    },
+    {
+      "key": "psychological-safety-intro-finance-contracts/v1/transcript.txt",
+      "sha256": "dcb0b98fbbc6dd9c9c4709f3356fb864140a5de7da384114ce56f468f8faf54c",
+      "bytes": 413
+    },
+    {
+      "key": "psychological-safety-intro-finance-contracts/v1/poster.png",
+      "sha256": "2d53097c409406735ad31f6e55deec23f1b65bcf076add125da9ef14fbea87c6",
+      "bytes": 1374251
+    },
+    {
+      "key": "psychological-safety-intro-finance-contracts/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-finance-contracts/v1/audio.mp3",
+      "sha256": "b6a33979d88c58cda4f575a98d3e15ee50a7dc9e7973de988f38f2231fe0a729",
+      "bytes": 481718
+    },
+    {
+      "key": "psychological-safety-intro-finance-contracts/v1/video.mp4",
+      "sha256": "b459fcb196f22631d5b6a904fbd2d472321e94f88f3b7515845e28b029aa5b58",
+      "bytes": 913752
+    },
+    {
+      "key": "psychological-safety-intro-licensing-integrity/v1/captions.vtt",
+      "sha256": "91272a47f596d5185c14072171907dcec018f3862fda340cef6fc2d744216b5f",
+      "bytes": 646
+    },
+    {
+      "key": "psychological-safety-intro-licensing-integrity/v1/transcript.txt",
+      "sha256": "4174652bc49cf1e871ce93536f1b1700b5d0017edd01a609773f8b800568f04b",
+      "bytes": 411
+    },
+    {
+      "key": "psychological-safety-intro-licensing-integrity/v1/poster.png",
+      "sha256": "84edbcf1463f76aad63e6dbd4b9441db02cdfc4ec0b47abe01493d91d618da4b",
+      "bytes": 1401997
+    },
+    {
+      "key": "psychological-safety-intro-licensing-integrity/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-licensing-integrity/v1/audio.mp3",
+      "sha256": "7323c88873dd19810067a7f58d232fb58265ce6a808bbd658529aae421a4e998",
+      "bytes": 481718
+    },
+    {
+      "key": "psychological-safety-intro-licensing-integrity/v1/video.mp4",
+      "sha256": "7cdef4e4df00b1a8d04f4266cda98186d76983067dea150a12510a3092515924",
+      "bytes": 910141
+    },
+    {
+      "key": "psychological-safety-intro-managers/v1/captions.vtt",
+      "sha256": "a00d4622b56e3fe6fada41afcc925a718a1468e9a24db1fea11f64f1034dea73",
+      "bytes": 654
+    },
+    {
+      "key": "psychological-safety-intro-managers/v1/transcript.txt",
+      "sha256": "ff83690fd5f75d7a6c2e1c6680d8ea8d745430fb21418bd21746d5053ce14c62",
+      "bytes": 420
+    },
+    {
+      "key": "psychological-safety-intro-managers/v1/poster.png",
+      "sha256": "5ead1ac090221a591dfc5431418787ad0c3e03bb1cb58ae3be5e8ae7de067182",
+      "bytes": 1369907
+    },
+    {
+      "key": "psychological-safety-intro-managers/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-managers/v1/audio.mp3",
+      "sha256": "a3f254190615c7481fd94a837bb54571b47db4e32f3cb476ca1d28902e1ae5a1",
+      "bytes": 571574
+    },
+    {
+      "key": "psychological-safety-intro-managers/v1/video.mp4",
+      "sha256": "cddaec379d9da3738dd5895e663b7287e407fe0a30e6ff0dc5ec987e044d6da1",
+      "bytes": 1173205
+    },
+    {
+      "key": "psychological-safety-intro-policy-program/v1/captions.vtt",
+      "sha256": "68147b2991fad13b3ce1b7099da972a9946fccc7be215fc87c0a502409895970",
+      "bytes": 623
+    },
+    {
+      "key": "psychological-safety-intro-policy-program/v1/transcript.txt",
+      "sha256": "118584abc9e8e91713b32fadace287fea81f16ccf408336a3e89eb8f62882e31",
+      "bytes": 390
+    },
+    {
+      "key": "psychological-safety-intro-policy-program/v1/poster.png",
+      "sha256": "2ac7917b5c63348e9ce4d860c231277a9459135bea293926c349e6e18dda0ccf",
+      "bytes": 1347639
+    },
+    {
+      "key": "psychological-safety-intro-policy-program/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-policy-program/v1/audio.mp3",
+      "sha256": "7c3051bddbc6f989be50576a178121e9e84b1b22150ced49c2cc62192c29f73d",
+      "bytes": 456374
+    },
+    {
+      "key": "psychological-safety-intro-policy-program/v1/video.mp4",
+      "sha256": "5418dd4f31e3a8a17ac42f6764428565f32c5d2a51b294560fc924b4e8f373d3",
+      "bytes": 852158
+    },
+    {
+      "key": "psychological-safety-intro-supervisors/v1/captions.vtt",
+      "sha256": "cf28155c3770c101b6ae4c1da069e3eb708dd5be91a126914d8b534f96bcc2e1",
+      "bytes": 584
+    },
+    {
+      "key": "psychological-safety-intro-supervisors/v1/transcript.txt",
+      "sha256": "7feb6e14d3067f65c2fcbf68b54b9057a3e57af3412b1e77dbf1783ecf6798ae",
+      "bytes": 351
+    },
+    {
+      "key": "psychological-safety-intro-supervisors/v1/poster.png",
+      "sha256": "bd346e539755141ea1fa27e0db05ee6b2a1940a596351b155b733c2042120c51",
+      "bytes": 1370508
+    },
+    {
+      "key": "psychological-safety-intro-supervisors/v1/chapters.json",
+      "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+      "bytes": 68
+    },
+    {
+      "key": "psychological-safety-intro-supervisors/v1/audio.mp3",
+      "sha256": "486a2c4031a602dacbc24b0782f6669035d25497c1458f42308d2da788149d3d",
+      "bytes": 395318
+    },
+    {
+      "key": "psychological-safety-intro-supervisors/v1/video.mp4",
+      "sha256": "e55543c0151606fb46187bf0bfe9d4f25dda0e1e458b2a86dd6d630d36a84cfc",
+      "bytes": 796183
+    }
+  ]
+}

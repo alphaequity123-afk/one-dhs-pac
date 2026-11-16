@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-16",
+  "courseId": "gc-new-supervisor-inclusive-leadership",
+  "url": "https://web-production-50d04b26.up.railway.app/courses/gc-new-supervisor-inclusive-leadership/gc-new-supervisor-inclusive-leadership-4",
+  "dsdDeployment": "1ed052f7-990e-458c-8b35-531067f54bc0",
+  "method": "Live browser assessment interactions",
+  "checks": [
+    "Revised reporting, immediate safety, contract and classified-supervisor training guidance visible",
+    "Practice case navigation renders Fatuma and Eric scenario",
+    "Incorrect ordinary-preference response displays protected-activity qualifications",
+    "Retry clears selection and disables submission",
+    "Accommodation response displays protected-activity explanation with HR context",
+    "Second retry restores unanswered state"
+  ],
+  "notesAndCompletionChanged": false,
+  "limitations": "No audio or visual-layout evaluation; full lesson HTTP content checks recorded separately."
+}

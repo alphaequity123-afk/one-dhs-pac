@@ -1,3 +1,1412 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "course": "cultural-humility",
+      "version": "all-staff",
+      "figure": "C8",
+      "script": "Whatever your role at DHS, you may encounter information that seems accurate from inside the organization but is difficult for someone else to use. I want you to examine that gap as a peer whose influence comes from what you notice, ask and follow through on. In this scenario, a visitor’s account prompts you to review an appointment letter and distinguish a verified address from directions that help someone find the entrance.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-all-staff",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-all-staff/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-all-staff/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-all-staff/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-all-staff/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-all-staff/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "506f0110968672b84857756a027ce60ad5e6986eb08db36c663275037c978b48",
+          "bytes": 704,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "c94b6693c6ff07061664117d14445be0274877fc21aaeaad73cbe7e7d89dc850",
+          "bytes": 433,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "d8dc2b237e7f94b1b29c1015caabfded691fba92e99816b85c0bf0167ffede2f",
+          "bytes": 1324307,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "1d789ff34526272a4072c592b8a54f737492f46dc2cca733fc793afecfb2e1f1",
+          "bytes": 519734,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "94859070d9bbbc0a8b42c8254834a6efd8b7f7a290ab23978daa0a6ccc009a5f",
+          "bytes": 1029872,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "admin-support",
+      "figure": "C5",
+      "script": "If you work the front desk or the phones, you are often the first person someone meets at DHS. I know how easy it is to trust the email, the file or the usual routine over what the person in front of you is saying. In this version, you greet a visitor who could not find the door, set up his next visit and decide what to do about the directions.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-admin-support",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-admin-support/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-admin-support/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-admin-support/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-admin-support/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-admin-support/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "14449033d44644f9a1ab7d209997947791173f47ef7c3b21778949688386e12a",
+          "bytes": 581,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "24cdf3855fb18870edd06819f566af313b14860d645a38ae7b23c78e79e57a00",
+          "bytes": 348,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "7facec136f783d1f8ef312c42ebd217295181600be7701a706c5197f3c2d0ec0",
+          "bytes": 1387803,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "db8b98930284254b60998224e0fdd9a8160733d574c2bd6bad068ea6edaf143b",
+          "bytes": 420086,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "de9669aba082ddff6668eb62ed266665d7d82435aa8923e4fc1f2491ec631b50",
+          "bytes": 815468,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "data-research",
+      "figure": "C6",
+      "script": "If you choose categories, run the numbers or write findings, your words travel further than you do. I have seen one sentence in a report become the way a whole group is described for years. In this version, you write a finding, run a results session with community partners and decide what the report can honestly claim.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-data-research",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-data-research/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-data-research/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-data-research/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-data-research/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-data-research/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "e61fa9c3db5846a28500db1112739d797a01a2ffffe294629c44abad5623da25",
+          "bytes": 555,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "2236afb6c82c71b60306c6fb495b2265cb8a2ae29f8bf81ddc4b5750187a224d",
+          "bytes": 322,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "bad31852e96434b41e2aa894db4fcf7a3c4cd0d09cc4ade861e2663d336d7126",
+          "bytes": 1384429,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "39f6e51ca2e104c91d7cec028eefa3fdeb46bf5df067a8227c5359e3dc71d676",
+          "bytes": 375734,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "1a6c24c01ddc8e3d78a6d2cfe6c922e89bf2a9e94927a3df317a6ea2b9ecc372",
+          "bytes": 791137,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "eligibility-public",
+      "figure": "C4",
+      "script": "If you answer a call line or explain applications and notices, the information you provide can shape someone’s understanding of the next step. I have learned that a record and a person’s account can point to different explanations of the same event. In this version, you take a renewal call and decide what to ask, what the record establishes and what the next worker needs to know.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-eligibility-public",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-eligibility-public/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-eligibility-public/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-eligibility-public/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-eligibility-public/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-eligibility-public/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "24e4666cda041f3db1296ea5f585eb798a3fe0cd21a6e760f3251a9c8c415e8a",
+          "bytes": 622,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "607431e64e21898055eb4f3157b05b56f19fb383e719f7f0408b0c86b009da34",
+          "bytes": 388,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "33c79f9dacfd837a0861abf8148b1d1e6ad9df0d67244321367efbb5affc15d0",
+          "bytes": 1355560,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "dba1ca6b67ff978337ed6244775618271a8b59202dfb0d111fd648ff707858de",
+          "bytes": 456374,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "f3c60ebdb54f02dbaff62f4f5024cb119ce83da5a53a8e6842c8b8235dfd91b9",
+          "bytes": 910578,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "enterprise-services",
+      "figure": "C1",
+      "script": "If your work involves appeals, HR, legal services, communications or training, you may influence how another person’s account enters the record and is explained. I have seen a documented process leave someone unsure who was hearing their account or what would happen after the conversation. This version follows a DHS fair hearing, asking how you check communication, distinguish testimony from an interpretation and explain the reasons for a recommendation.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-enterprise-services",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-enterprise-services/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-enterprise-services/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-enterprise-services/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-enterprise-services/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-enterprise-services/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "222963cedf694fcdafba15ebbe6e98c49d5de0cbb97fc6c02f67f6f303592e86",
+          "bytes": 734,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "6ac692f4128ae857adfaa681debdc003d74de0b43521168219da81a6883688a9",
+          "bytes": 462,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "9510c8918e41254d7b8d113d744c309bc6a6cfff9c8a81234f68295c37ce22fd",
+          "bytes": 1378334,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "5c95d0dc138d1ffee8d172ee33c2beb15317fdefe2d9f205c5d57ce93030724e",
+          "bytes": 577334,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "0c87f207fcd941e419983577da1a53cc3d0015a9ced92c7e5193349466cc6f65",
+          "bytes": 1217102,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "executive",
+      "figure": "C2",
+      "script": "If you lead an administration, your view lands in the room before anyone else speaks. I have seen a quiet table taken for agreement, and a public line claim more than the evidence could hold. In this version you carry a change item from the leadership table to a hearing, and then to a letter from a Tribal Nation. Notice whose knowledge reaches the decision, and what your words commit the agency to.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-executive",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-executive/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-executive/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-executive/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-executive/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-executive/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "07e760b774df50e84bcd76be7e026755b491c5d6f50c3df6fad392a503ff25dd",
+          "bytes": 710,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "d41da17b4611fd5bf8d3d3107b14527d10f2b8e428fbfcd90daa0dbd4c010245",
+          "bytes": 403,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "caf17c91d81d2a505f92e35b8c89e17e927d074af82981e0a0fb0612d29db3fe",
+          "bytes": 1376185,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "bca29424ea96fffe41f8f8c1e21d66d37c63731fc313ef7b8a5f0debc9f3190b",
+          "bytes": 508214,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "66c0e594584cb2883b55089533513849c96dbc4b6f923e9271f76b65e4de3aca",
+          "bytes": 1120218,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "finance-contracts",
+      "figure": "C8",
+      "script": "If you manage grants or contracts, the requirements you inherit can affect which organizations are able to prepare an application. I have heard applicants describe the staff time and specialized help needed to complete a process designed for a larger organization. Here, you examine an applicant’s question, facilitate a review against published criteria and respond to a concern after an award decision.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-finance-contracts",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-finance-contracts/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-finance-contracts/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-finance-contracts/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-finance-contracts/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-finance-contracts/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "208131f256e29af8d259390f1c2afa5bed93f783a3842e5a3186c07a6493e7fd",
+          "bytes": 643,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "9c76252342ffcce1cdc7a1a96759e2f983b1a5bc85beb25190b3addd21e64320",
+          "bytes": 408,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "0d5d9602c8241134b0ee0beecc4eb77637d47bf4efb15d9ca1c9487168d5ab58",
+          "bytes": 1342348,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "63d7f5917aa5c61d28e4ef8ab255f644b17cc9489019bb272c16cfd1e8e9a4ef",
+          "bytes": 525494,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "5d7c99eb4d245bf0fe5f6ee6e6dec034586b83038ad8cb9a2dc3b643a9060bc0",
+          "bytes": 1076798,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "licensing-integrity",
+      "figure": "C1",
+      "script": "If you license, investigate or audit, your notes can shape how another reviewer understands a provider long after the visit. I have learned to separate the evidence for a finding from an interpretation of the person who supplied it. Here, you examine a communication request, document a verified record issue and correct your account without disregarding an applicable standard.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-licensing-integrity",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-licensing-integrity/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-licensing-integrity/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-licensing-integrity/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-licensing-integrity/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-licensing-integrity/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "460f58772d15ee4fa2b5fd21eb18fdcde5953db6b30550d26840d7dbaee7e62a",
+          "bytes": 614,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "798b2dd40eeb08ef565e08aed785b87502b52687614004bef5c93764d49dddda",
+          "bytes": 380,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "4c83e29cd0d6b0e58cfd22231d5c35cb24d300821417601e524c294f72a31f5b",
+          "bytes": 1400344,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "3ac2d263502a2febdbecfe7774b858e8988258ff822b66a7aab5c31c9f59e475",
+          "bytes": 439094,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "2604da749cdf1efb5ed08dc8fceea8e7472ec7af56938055da5d3dfee7cb35aa",
+          "bytes": 901737,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "managers",
+      "figure": "C5",
+      "script": "If you run a program, an implementation plan can describe an arrangement without showing whether people can use it. I have found that the distinction matters when a contract or completed checklist is offered as the evidence of access. Here, you examine a fictional notice requirement, weigh competing uses of a limited budget and report what is known after launch.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-managers",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-managers/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-managers/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-managers/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-managers/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-managers/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "8ae0d33ba82779680060d8dccf9ee07609b43708cb2cb340929946ce3891f975",
+          "bytes": 599,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "5a1f0a2ec6b8883df066626c8b3e491d8e3900bb6a2ce55a3bd6cf89ad9c58fa",
+          "bytes": 366,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "d8d81dbed3183087a6a7de90e5fe530204866ad9c6247b139c6446e4389fc674",
+          "bytes": 1392992,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "d717e4db89d85560fc3c8a5601cddd03256adbf2dcd7d2b4912a2907d1184421",
+          "bytes": 456374,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "2d81213cd722acd2b64a7f109ff51bf9ef2af016499414709122635dfbf1b8c1",
+          "bytes": 869094,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "policy-program",
+      "figure": "C3",
+      "script": "If you write policy or guidance, a general statement can become an instruction that shapes many conversations beyond your workgroup. I have learned to check whether background information helps staff ask a useful question or supplies an answer the person never gave. Here, you draft planning guidance, examine a documentation label and report accurately on how workgroup input affected the bulletin.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-policy-program",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-policy-program/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-policy-program/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-policy-program/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-policy-program/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-policy-program/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "43754e816eb64e767f96664e7e5c1ed13589ec5e8c437cbbc812f15be02e19fa",
+          "bytes": 636,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "564e78cb531974712ec128b2fc5094b3c723c12c55e9072b5bf5d1949815f03f",
+          "bytes": 401,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "faa93fa14f5738be111e65dd207611208f1a69465ae141ba5f8b4f3e0d9b560a",
+          "bytes": 1379223,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "e2fa35e6b85680cf51aaacc712e183e9d06346757ee3be5b82567ea76107f8b7",
+          "bytes": 535286,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "b77733839dda9a9356b8548d9dda6a485c31e5a2d5cf8265e2d9cd674cd424ae",
+          "bytes": 1145092,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "cultural-humility",
+      "version": "supervisors",
+      "figure": "C7",
+      "script": "If you supervise a team, your feedback and assignment decisions can affect whose contribution is recognized and who gains experience. I have seen a familiar way of participating become an expectation that no one had actually explained to a new colleague. Here, you review performance evidence, examine a service-plan assumption and respond to a request for accessible updates.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "cultural-humility-intro-supervisors",
+        "ready": true,
+        "video": "/media/cultural-humility-intro-supervisors/v1/video.mp4",
+        "audio": "/media/cultural-humility-intro-supervisors/v1/audio.mp3",
+        "captions": "/media/cultural-humility-intro-supervisors/v1/captions.vtt",
+        "transcript": "/media/cultural-humility-intro-supervisors/v1/transcript.txt",
+        "poster": "/media/cultural-humility-intro-supervisors/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "1272a94e3dc645902e6f881f71e8cfab9c1852528405768d7b508355af19d517",
+          "bytes": 611,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "5d032edccf0206fbbad24cd3ec412dd8d33e58a62fbc2aceab91ef6637440a70",
+          "bytes": 378,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "e8324d4a3ae88344b297bba3037d1e00481681c88cf9715c0f6ef6d6278339f2",
+          "bytes": 1385184,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "ce878e3bd54bb524cdf49ae15b8ea8961d02adaa7906a2729a6d9dd74d2d1473",
+          "bytes": 458678,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "d8ad0cb4cbee1253d21a5be9239b050665775d33d837558666971f0e2317e313",
+          "bytes": 894270,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "all-staff",
+      "figure": "C2",
+      "script": "Whatever your job at DHS, you may encounter a meeting where someone raises a work question and the discussion moves on. I want you to consider that moment as a peer whose influence comes from asking, responding and following through on the work. In this scenario, you examine a shared guide, address your own error and receive a colleague’s concern without supervising anyone involved. Notice what each response makes possible and what still requires action, without assuming that one exchange determines whether someone speaks again.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-all-staff",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-all-staff/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-all-staff/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-all-staff/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-all-staff/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-all-staff/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "56c334b3dcabd403e927c95138373871cf8a27765bd266671c286a671ece7347",
+          "bytes": 848,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "e10cf1f5aef98e8db5654ed9b4c0e36cfe0c7ff84e61ba9816f041f939ece937",
+          "bytes": 538,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "9ba6c650db6849265b28dd11fbc138f5325c1bcfcd7c560ce751e29622efe6a0",
+          "bytes": 1360088,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "e3a364e26a7770d521541f5abec83401282a2e1ea95f4546e0d8dda7f6b531f0",
+          "bytes": 677558,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "9d2c145107ef77c5e34df8192272829206c1044af26b6b27454323d54b99de0e",
+          "bytes": 1314585,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "admin-support",
+      "figure": "C7",
+      "script": "If you work a front desk, a phone line or a schedule, you may notice a process problem before it reaches the people responsible for changing it. I have found it easy to fix a problem quietly and move on. Here, you respond to a missing interpreter with a visitor waiting, raise a template problem in a rushed huddle, and decide how to address a comment about a colleague.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-admin-support",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-admin-support/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-admin-support/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-admin-support/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-admin-support/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-admin-support/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "9ec378a7a304d404a44ac317da9c9de3513389d005782eb221785f84f0225a64",
+          "bytes": 569,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "1adc0914d9ef35decce9ccde6d5530fb76580c3944b95537c992768c4d0bbe1a",
+          "bytes": 372,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "e6d82c5a7b72877e9dbfea07e19909904743a061b38700e8dfadae068a5178b0",
+          "bytes": 1392641,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "5fbf26b2fac4bb6c7a400bca8e6ab4c3c3d4aef01cda23a00572d341da7149d0",
+          "bytes": 444854,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "e039f1ed1b7008c57929344d1a3353db5273a1fea6fec91907543ddbbbc5800d",
+          "bytes": 884814,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "data-research",
+      "figure": "C4",
+      "script": "If you build tables, dashboards or evaluations, your work is trusted because people assume someone checked it. I know the feeling of finding my own error after a number has already left my desk. Here, you decide what to do with that error, how to help a team learn from it without blame or excuses, and what to say when someone asks you to put a number on how safe people feel.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-data-research",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-data-research/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-data-research/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-data-research/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-data-research/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-data-research/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "374468f9a9e521751d499a95aa1abe313d430f937c7e6b328196e0c6918a3ffe",
+          "bytes": 612,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "276314b89332e304a6c93242ca3b316ed1221717ceb9f128b296c5d2284a4f49",
+          "bytes": 379,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "0a6ce01442f8615b0790c01fbdfbd78014b5bec037a676f8a2c00681acc7be8c",
+          "bytes": 1358123,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "cff2f18cd8d39e2766a82d0bcafd9e0bccc53df616b0b09cf9b16242be0f7196",
+          "bytes": 475958,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "305d092729a6b2f7d39673fa1726e6e71d0b4c6a4fd292f1dd5923b101a036c3",
+          "bytes": 933326,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "eligibility-public",
+      "figure": "C1",
+      "script": "If you work an eligibility line or renewal queue, you rely on shared tools such as desk aids, templates and colleagues’ explanations. I have found that questioning a familiar tool can feel difficult when an experienced worker created it and others use it daily. Here, you notice a possible gap in a DHS renewal desk aid and decide how to raise it, support a newer colleague and examine your own cases.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-eligibility-public",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-eligibility-public/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-eligibility-public/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-eligibility-public/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-eligibility-public/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-eligibility-public/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "f614bedd396ca834678dc32aa8c6856918e79f2ae40f7a8587aec86fe9190d35",
+          "bytes": 639,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "e64d8229b4b5fb3ed9cfbaaba553ff0d8875f4e48b3ad0a9fec6b13d0b0339d1",
+          "bytes": 405,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "df7d277524fc24de7a3f27af672301b6942ac9be1ed1ec2ca3cd864a862df48f",
+          "bytes": 1379147,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "2ac1f375df9688d74c24b9d804d1197e279cea04658999a4a29dd747c67c1f2d",
+          "bytes": 522038,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "c021fe98f6d22d083f8c2c0132114d488c6b15a17ea4d8e612fcc04cc18e5eba",
+          "bytes": 1141162,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "enterprise-services",
+      "figure": "C8",
+      "script": "If you work in legal services, HR, communications, training or appeals, colleagues may rely on your expertise and the documents you prepare. I have noticed an urge to explain my intentions when someone questions a draft, before asking what prompted the concern. Here, you respond to a challenge about public guidance, receive a colleague’s separate conduct concern and explain what changed after the guidance was checked.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-enterprise-services",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-enterprise-services/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-enterprise-services/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-enterprise-services/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-enterprise-services/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-enterprise-services/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "18963e0247bf0e507f2666a4a42c1252aef721b8998c3f3938dca507818efa54",
+          "bytes": 659,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "fd3f2048222b52b8bd58ab82d8cfeeaddce6d5067d57b8a53f2f33183f6491e6",
+          "bytes": 425,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "b815e34e776c19b2b36f3b93ca1e96b6bc646330a111ebf9739610315e3208ac",
+          "bytes": 1345669,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "d6461da1d8d39546a2eb15933f5cf4ee94f309c3e22a8d571bb84d7190760db8",
+          "bytes": 523766,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "2163403da2a9d59b959e2e7e3e7495a9a62df06fc74b971c52c3b04d379a0e38",
+          "bytes": 1074683,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "executive",
+      "figure": "C7",
+      "script": "If you lead an administration, your first response can affect how a concern is examined and whether others understand what remains open. I have learned that an invitation to speak needs a clear route into the decision and a report of what happened afterward. Here, you examine a staffing assumption, explain the scope of county input and give the deputy commissioner an accurate account of unresolved questions.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-executive",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-executive/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-executive/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-executive/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-executive/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-executive/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "23956f5d0c4c23b3a8e9974c7afc1d4912796f4d44c6856ba39b59487189ab53",
+          "bytes": 647,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "f6188c60e2c696cb310c6b41ec557ee2fa3cee8c46ce269310fcb4c038301a26",
+          "bytes": 413,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "f0c18fd74c5b4b2706b5ee995d8db0e813cbcb5340adf2c605f019b87234da17",
+          "bytes": 1377278,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "a93da310ab5525248ef5f12fa0a50f3d477778972b3f316d35ef36a1e73b4b9d",
+          "bytes": 512246,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "be7926fb94abcde7a4f45ca651daa64410b06aa4edf21e8a6960d2852addf80b",
+          "bytes": 1105020,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "finance-contracts",
+      "figure": "C3",
+      "script": "If you work in grants or contracts, your contribution may reach a decision through a meeting, written question or review record. I have learned that a fast-moving panel can leave useful information outside the discussion even when someone prepared it in advance. Here, you bring a question into a DHS grant review, prepare an accurate summary and respond to an applicant who identifies conflicting instructions.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-finance-contracts",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-finance-contracts/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-finance-contracts/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-finance-contracts/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-finance-contracts/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-finance-contracts/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "9d0c7644464d9c61b67c53734fe40034bfe29db705316758a8fa21254ea9585d",
+          "bytes": 648,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "dcb0b98fbbc6dd9c9c4709f3356fb864140a5de7da384114ce56f468f8faf54c",
+          "bytes": 413,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "2d53097c409406735ad31f6e55deec23f1b65bcf076add125da9ef14fbea87c6",
+          "bytes": 1374251,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "b6a33979d88c58cda4f575a98d3e15ee50a7dc9e7973de988f38f2231fe0a729",
+          "bytes": 481718,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "b459fcb196f22631d5b6a904fbd2d472321e94f88f3b7515845e28b029aa5b58",
+          "bytes": 913752,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "licensing-integrity",
+      "figure": "C5",
+      "script": "If you license, investigate or review programs, people may have questions about how their information will be recorded and used. I have learned to explain those limits while distinguishing a person’s account from conclusions that still require verification. Here, you respond to a staff question, correct an interview summary and help a colleague’s observation reach the people reviewing a proposed order.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-licensing-integrity",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-licensing-integrity/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-licensing-integrity/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-licensing-integrity/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-licensing-integrity/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-licensing-integrity/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "91272a47f596d5185c14072171907dcec018f3862fda340cef6fc2d744216b5f",
+          "bytes": 646,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "4174652bc49cf1e871ce93536f1b1700b5d0017edd01a609773f8b800568f04b",
+          "bytes": 411,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "84edbcf1463f76aad63e6dbd4b9441db02cdfc4ec0b47abe01493d91d618da4b",
+          "bytes": 1401997,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "7323c88873dd19810067a7f58d232fb58265ce6a808bbd658529aae421a4e998",
+          "bytes": 481718,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "7cdef4e4df00b1a8d04f4266cda98186d76983067dea150a12510a3092515924",
+          "bytes": 910141,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "managers",
+      "figure": "C3",
+      "script": "If you manage a statewide program, your response to an error affects the guidance others use and the way concerns reach you. I have learned to distinguish correcting the current problem from examining responsibilities and improving the process that produced it. Here, an outdated bulletin, an ignored warning and a reported disability-related comment require different actions that must not substitute for one another.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-managers",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-managers/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-managers/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-managers/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-managers/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-managers/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "a00d4622b56e3fe6fada41afcc925a718a1468e9a24db1fea11f64f1034dea73",
+          "bytes": 654,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "ff83690fd5f75d7a6c2e1c6680d8ea8d745430fb21418bd21746d5053ce14c62",
+          "bytes": 420,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "5ead1ac090221a591dfc5431418787ad0c3e03bb1cb58ae3be5e8ae7de067182",
+          "bytes": 1369907,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "a3f254190615c7481fd94a837bb54571b47db4e32f3cb476ca1d28902e1ae5a1",
+          "bytes": 571574,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "cddaec379d9da3738dd5895e663b7287e407fe0a30e6ff0dc5ec987e044d6da1",
+          "bytes": 1173205,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "policy-program",
+      "figure": "C8",
+      "script": "If you write policy or guidance, a small discrepancy can raise a question that needs an answer before staff rely on the draft. I have learned to state what I observed and what remains uncertain without treating careful wording as a guarantee of another person’s response. Here, you review a colleague’s bulletin, respond to a county question and report what comments actually changed.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-policy-program",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-policy-program/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-policy-program/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-policy-program/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-policy-program/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-policy-program/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "68147b2991fad13b3ce1b7099da972a9946fccc7be215fc87c0a502409895970",
+          "bytes": 623,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "118584abc9e8e91713b32fadace287fea81f16ccf408336a3e89eb8f62882e31",
+          "bytes": 390,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "2ac7917b5c63348e9ce4d860c231277a9459135bea293926c349e6e18dda0ccf",
+          "bytes": 1347639,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "7c3051bddbc6f989be50576a178121e9e84b1b22150ced49c2cc62192c29f73d",
+          "bytes": 456374,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "5418dd4f31e3a8a17ac42f6764428565f32c5d2a51b294560fc924b4e8f373d3",
+          "bytes": 852158,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "version": "supervisors",
+      "figure": "C6",
+      "script": "If you supervise a team, your response to a question or mistake provides evidence of what happens when someone raises a concern. I have learned to examine the work itself while taking responsibility for how the discussion is handled. Here, you respond to conflicting templates, an incorrect reply and a challenge to your plan for reducing a backlog.",
+      "sourceFingerprint": "32ded6631cd86eeacdcbb19eb183354bd4bceca13ea5c8e72e38009801bbbb3c",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "title": "About this version",
+        "lesson_slug": "psychological-safety-intro-supervisors",
+        "ready": true,
+        "video": "/media/psychological-safety-intro-supervisors/v1/video.mp4",
+        "audio": "/media/psychological-safety-intro-supervisors/v1/audio.mp3",
+        "captions": "/media/psychological-safety-intro-supervisors/v1/captions.vtt",
+        "transcript": "/media/psychological-safety-intro-supervisors/v1/transcript.txt",
+        "poster": "/media/psychological-safety-intro-supervisors/v1/poster.png",
+        "chapters": [
+          {
+            "title": "About this version",
+            "start": 0
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "cf28155c3770c101b6ae4c1da069e3eb708dd5be91a126914d8b534f96bcc2e1",
+          "bytes": 584,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "7feb6e14d3067f65c2fcbf68b54b9057a3e57af3412b1e77dbf1783ecf6798ae",
+          "bytes": 351,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "bd346e539755141ea1fa27e0db05ee6b2a1940a596351b155b733c2042120c51",
+          "bytes": 1370508,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "48d5b6dc0617cae4fcea628df5b5fbccc39c61e6cc7daea0b7735d3114b2cdcf",
+          "bytes": 68,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "486a2c4031a602dacbc24b0782f6669035d25497c1458f42308d2da788149d3d",
+          "bytes": 395318,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "e55543c0151606fb46187bf0bfe9d4f25dda0e1e458b2a86dd6d630d36a84cfc",
+          "bytes": 796183,
+          "liveVerified": true
+        }
+      ]
+    }
+  ]
 }
