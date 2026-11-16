@@ -2448,6 +2448,216 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-f71170a06f04ab16f06f0aa1",
+      "slug": "gc-structural-racism",
+      "legacyHref": "/courses/gc-structural-racism",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-structural-racism.json",
+      "sourceRecordId": "gc-structural-racism",
+      "sourcePath": [],
+      "sourceSha256": "6c72bcadcf73ccbbda9ca93b07878daf13602d4ec833dfb3bc55b3bd28f8aa3c",
+      "readingSha256": "f99ab13e682a95d1c6ddd8c598cc01d202bdeb292dc83f58058d20c065172e99",
+      "bodySha256": "483099e76c773741af95999657cb604537579733e0635d80de917394a73ab210",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-structural-complete-review.json",
+        "receiptSha256": "1e2b1b817ddcd45fce1191f9af9973f6803e95d654fe5f4ed80ddba4858a5b7f",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ca656b51e61cfa3d2ebca409",
+      "slug": "gc-structural-racism--intent-and-effect-two-questions-about-the-same-rul",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-structural-racism.json",
+      "sourceRecordId": "gc-structural-racism",
+      "sourcePath": [],
+      "sourceSha256": "6c72bcadcf73ccbbda9ca93b07878daf13602d4ec833dfb3bc55b3bd28f8aa3c",
+      "readingSha256": "fb84849a18ea59cc7017cf57d2edaa70a710d5ba5ac6a5446aeb63201fb79ce3",
+      "bodySha256": "8b061c16d4cbeba0d09fb15ad43b3d6e04390f7aea8ea72bc16846168ee6e2c2",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-structural-complete-review.json",
+        "receiptSha256": "1e2b1b817ddcd45fce1191f9af9973f6803e95d654fe5f4ed80ddba4858a5b7f",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-bb10062e8971550b3bdd5fb8",
+      "slug": "gc-structural-racism--how-neutral-rules-land-on-unequal-histories",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-structural-racism.json",
+      "sourceRecordId": "gc-structural-racism",
+      "sourcePath": [],
+      "sourceSha256": "6c72bcadcf73ccbbda9ca93b07878daf13602d4ec833dfb3bc55b3bd28f8aa3c",
+      "readingSha256": "c3b4cec71dff4db5b2b08208f322005614d323335270d4bbe86241f1031cecd6",
+      "bodySha256": "20543637cb03029d70d1386916967c1cfef4cf08b3c290c082a4ea1113082a5d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-structural-complete-review.json",
+        "receiptSha256": "1e2b1b817ddcd45fce1191f9af9973f6803e95d654fe5f4ed80ddba4858a5b7f",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-681621f8b59e4f06f3734e19",
+      "slug": "gc-structural-racism--title-vi-disparate-impact-and-reading-data-respons",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-structural-racism.json",
+      "sourceRecordId": "gc-structural-racism",
+      "sourcePath": [],
+      "sourceSha256": "6c72bcadcf73ccbbda9ca93b07878daf13602d4ec833dfb3bc55b3bd28f8aa3c",
+      "readingSha256": "6bd734deca78ab381c64dfd7f8ff3701ac96b237b3225a1b7dd1a6df79a90f3b",
+      "bodySha256": "4c33cb06bc2b3fc66efc3c700e3386a29fd1c0f94896d78eaa7dbc5b2f30dc41",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-structural-complete-review.json",
+        "receiptSha256": "1e2b1b817ddcd45fce1191f9af9973f6803e95d654fe5f4ed80ddba4858a5b7f",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-a4b2f87fc442761c627106bd",
+      "slug": "gc-structural-racism--reviewing-a-policy-with-the-equity-analysis-toolki",
+      "legacyHref": "/courses/gc-structural-racism/gc-structural-racism-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-structural-racism.json",
+      "sourceRecordId": "gc-structural-racism",
+      "sourcePath": [],
+      "sourceSha256": "6c72bcadcf73ccbbda9ca93b07878daf13602d4ec833dfb3bc55b3bd28f8aa3c",
+      "readingSha256": "8e6b517a1eb8bf7ea1a2faee8e8eb68c755adc55400867b3777e8c695fd88f01",
+      "bodySha256": "fa2d241bda08f015713037b06e88c3b3a1dff48a4c607c5649b06ecb2a0189df",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-structural-complete-review.json",
+        "receiptSha256": "1e2b1b817ddcd45fce1191f9af9973f6803e95d654fe5f4ed80ddba4858a5b7f",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-program-bbb1c7db07dd809294c33e3d",
+      "slug": "gc-automated-decisions",
+      "legacyHref": "/courses/gc-automated-decisions",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-automated-decisions.json",
+      "sourceRecordId": "gc-automated-decisions",
+      "sourcePath": [],
+      "sourceSha256": "3cb055c839640942aeb2f02eca4866cc7e2bfe5e9b0ababa94c9faefa8a7e15f",
+      "readingSha256": "d283ef2bb088bea4a6d63cd4c5ed3790a7128fe83b97b14f9f13c9d9b34e158d",
+      "bodySha256": "807da1b275daf708ca64b50438ea902428b03c7c73331a0aab1d8c3f4e54f91a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-automated-complete-review.json",
+        "receiptSha256": "437881f68f5a249f8cda31bcca1d0d4eb9d18d67020c8e9c8cf4ade0881f4541",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-a081dc8ed1d2369e7a1388b1",
+      "slug": "gc-automated-decisions--where-automated-decision-tools-appear-and-what-is",
+      "legacyHref": "/courses/gc-automated-decisions/gc-automated-decisions-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-automated-decisions.json",
+      "sourceRecordId": "gc-automated-decisions",
+      "sourcePath": [],
+      "sourceSha256": "3cb055c839640942aeb2f02eca4866cc7e2bfe5e9b0ababa94c9faefa8a7e15f",
+      "readingSha256": "255db0b374c327ab24715eb1ab3defa3e963e160f6b9e91f4f9919b42337ecd8",
+      "bodySha256": "ff011949066e3e9d6cd5cc140a91e5adeaa217d4e6f500e0216303cba9b392b1",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-automated-complete-review.json",
+        "receiptSha256": "437881f68f5a249f8cda31bcca1d0d4eb9d18d67020c8e9c8cf4ade0881f4541",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-472434dce2c64d5f410f5edc",
+      "slug": "gc-automated-decisions--data-quality-disparate-impact-and-testing-for-bias",
+      "legacyHref": "/courses/gc-automated-decisions/gc-automated-decisions-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-automated-decisions.json",
+      "sourceRecordId": "gc-automated-decisions",
+      "sourcePath": [],
+      "sourceSha256": "3cb055c839640942aeb2f02eca4866cc7e2bfe5e9b0ababa94c9faefa8a7e15f",
+      "readingSha256": "86a6946d4ef2a7c1871fe1f53ed5bd896d938160357f0cb4bb78da858b93af1a",
+      "bodySha256": "8e7e4bc6cc79ad32fbcb49027e79cee92e657a341e5c490b38a576d0603688f3",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-automated-complete-review.json",
+        "receiptSha256": "437881f68f5a249f8cda31bcca1d0d4eb9d18d67020c8e9c8cf4ade0881f4541",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-6c4c9182cfb49938cca3f770",
+      "slug": "gc-automated-decisions--notice-explanation-appeal-and-meaningful-staff-rev",
+      "legacyHref": "/courses/gc-automated-decisions/gc-automated-decisions-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-automated-decisions.json",
+      "sourceRecordId": "gc-automated-decisions",
+      "sourcePath": [],
+      "sourceSha256": "3cb055c839640942aeb2f02eca4866cc7e2bfe5e9b0ababa94c9faefa8a7e15f",
+      "readingSha256": "1719f855b2574e7f9d6d6b2bbe762f1aea3dc8a884a86cae62ac81f409f8a3d1",
+      "bodySha256": "e0facf2f4d8d5175a7d7d0be2737735ebf46a7b572c4f479174701523a18f7b0",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-automated-complete-review.json",
+        "receiptSha256": "437881f68f5a249f8cda31bcca1d0d4eb9d18d67020c8e9c8cf4ade0881f4541",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-707479eb50a39686700090de",
+      "slug": "gc-automated-decisions--governing-tools-inventories-vendor-contracts-and-a",
+      "legacyHref": "/courses/gc-automated-decisions/gc-automated-decisions-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-automated-decisions.json",
+      "sourceRecordId": "gc-automated-decisions",
+      "sourcePath": [],
+      "sourceSha256": "3cb055c839640942aeb2f02eca4866cc7e2bfe5e9b0ababa94c9faefa8a7e15f",
+      "readingSha256": "1693dd25e927806868385bcc4c09c83d62044d6dd67f0bc7365423432477f6fb",
+      "bodySha256": "46b0cfc34c82dd9292e3469c811701ee022e8ad4d5288cb2770543f978d9d2bd",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-automated-complete-review.json",
+        "receiptSha256": "437881f68f5a249f8cda31bcca1d0d4eb9d18d67020c8e9c8cf4ade0881f4541",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
