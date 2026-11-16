@@ -1,0 +1,396 @@
+{
+  "verifiedAt": "2026-11-16T15:15:41.550Z",
+  "dsdDeployment": "b34e551c-df71-4200-844e-00e60b59928f",
+  "agencyContentDeployment": "3622c5c8-7758-42a9-a2b9-eba25cb0c5ab",
+  "method": "Applied the verified shared owner responsible-wording rule to expected text, then compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "7798328cfe3e5885771416b4cd0336672f7843e668d797ca84f36b1acd5d22c4",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-leading-system-change/dsd-leading-system-change-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "browserWorkflow": {
+    "verifiedAt": "2026-11-16T15:16:37.605Z",
+    "route": "/courses/dsd-leading-system-change/dsd-leading-system-change-2?section=lesson-topic-5",
+    "incorrectChoice": "Every current waiver participant signs a new consent form.",
+    "correctChoice": "CMS approves the new waiver plans.",
+    "retryClearedSelection": true,
+    "retryDisabledCheckUntilSelection": true,
+    "feedbackDistinguishesJulyConditionFromOctoberNo2027Launch": true,
+    "markedComplete": false,
+    "method": "Live browser accessibility state after actual selection, answer check, retry and correct selection."
+  }
+}

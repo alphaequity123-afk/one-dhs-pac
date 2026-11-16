@@ -4086,6 +4086,111 @@
           "Written acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-1803a525f97bbc08b424b355",
+      "slug": "dsd-housing-instability",
+      "legacyHref": "/courses/dsd-housing-instability",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-housing-instability.json",
+      "sourceRecordId": "dsd-housing-instability",
+      "sourcePath": [],
+      "sourceSha256": "aed8eaea6147de79c873d03e780163faccc750872d35e78261099c1085f7a0ea",
+      "readingSha256": "acf9906d263be9adffe05b786dacaa9bd0d1b255b11b9d87e354d504b6e2c7d9",
+      "bodySha256": "6109817dc33bc1bfe33f14d40a0a570fd07105abcdf81904ea57c295d127318a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-housing-complete-review.json",
+        "receiptSha256": "096d6dad99768de18c19d646836dc99f6fe248aedfedf56a9ada527f6a49c168",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-804ce75026fdf40e75d4303f",
+      "slug": "dsd-housing-instability--how-housing-instability-breaks-the-service-chain",
+      "legacyHref": "/courses/dsd-housing-instability/dsd-housing-instability-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-housing-instability.json",
+      "sourceRecordId": "dsd-housing-instability",
+      "sourcePath": [],
+      "sourceSha256": "aed8eaea6147de79c873d03e780163faccc750872d35e78261099c1085f7a0ea",
+      "readingSha256": "58bcfbeb58528f6377579c2374ccbdda37210a73b471605c98204c1c364b8a2e",
+      "bodySha256": "1a6178ec41c894c2371d1dd8ac150a2ce36221786f5e62231c6222abe13f7d2c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-housing-complete-review.json",
+        "receiptSha256": "096d6dad99768de18c19d646836dc99f6fe248aedfedf56a9ada527f6a49c168",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-33615af82b058db722a30242",
+      "slug": "dsd-housing-instability--minnesota-housing-supports-for-people-with-disabil",
+      "legacyHref": "/courses/dsd-housing-instability/dsd-housing-instability-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-housing-instability.json",
+      "sourceRecordId": "dsd-housing-instability",
+      "sourcePath": [],
+      "sourceSha256": "aed8eaea6147de79c873d03e780163faccc750872d35e78261099c1085f7a0ea",
+      "readingSha256": "5772e4acd03831a99a3599ac1360c8940014fc0f3203ae8340b9397c5fc1b6e2",
+      "bodySha256": "10731cd0c3c64208a3121c1016ff87d2469725bbeda1b5ae327c0d21da2e52b7",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-housing-complete-review.json",
+        "receiptSha256": "096d6dad99768de18c19d646836dc99f6fe248aedfedf56a9ada527f6a49c168",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-d1c2aeff50ca1e44edd7d1b6",
+      "slug": "dsd-housing-instability--person-centered-housing-choice-and-the-most-integr",
+      "legacyHref": "/courses/dsd-housing-instability/dsd-housing-instability-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-housing-instability.json",
+      "sourceRecordId": "dsd-housing-instability",
+      "sourcePath": [],
+      "sourceSha256": "aed8eaea6147de79c873d03e780163faccc750872d35e78261099c1085f7a0ea",
+      "readingSha256": "c21be1b2480b55ac138dfa1e5e1354716561984abccb59fd68b661548314a498",
+      "bodySha256": "2272548fda175524b782db30b3920e3fd0f8b2742bfdedb6d271ea3f8e4f6943",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-housing-complete-review.json",
+        "receiptSha256": "096d6dad99768de18c19d646836dc99f6fe248aedfedf56a9ada527f6a49c168",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-711de25fd0b4e2f1417dc4ee",
+      "slug": "dsd-housing-instability--designing-contact-and-notices-for-people-without-s",
+      "legacyHref": "/courses/dsd-housing-instability/dsd-housing-instability-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-housing-instability.json",
+      "sourceRecordId": "dsd-housing-instability",
+      "sourcePath": [],
+      "sourceSha256": "aed8eaea6147de79c873d03e780163faccc750872d35e78261099c1085f7a0ea",
+      "readingSha256": "0bbcf181ad07496e327fa20b8995151df6776b24f7c1800788e37c4f9ff30e3c",
+      "bodySha256": "e91b25309a26d7b740d0f02fc5a82aaa7a9bf1633138a37106062c4ed2e15e97",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-housing-complete-review.json",
+        "receiptSha256": "096d6dad99768de18c19d646836dc99f6fe248aedfedf56a9ada527f6a49c168",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
