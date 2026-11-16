@@ -209,3 +209,7 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .coach { border-left: 3px solid var(--line); padding: .2rem 0 .2rem .8rem; margin: .7rem 0; }
 .coach h4 { margin: 0 0 .2rem; font-size: .95rem; }
 .sim-step summary { cursor: pointer; }
+.versions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 1.2rem; max-width: 52rem; }
+.versions a { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .92rem; }
+.versions a[aria-current="page"] { background: #1f2f4a; color: #fff; border-color: #1f2f4a; }
+.sim-result h4 { font-weight: 700; margin: 1rem 0 .25rem; color: #1f2f4a; }
