@@ -2238,6 +2238,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-30b1eb0799a63096f187b23a",
+      "slug": "gc-deaf-minnesota",
+      "legacyHref": "/courses/gc-deaf-minnesota",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-deaf-minnesota.json",
+      "sourceRecordId": "gc-deaf-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "39d1034b2c127c939a724169a094cd59492005b7a42cd05b646fa7d7c16b4ae0",
+      "readingSha256": "52eb2b4c68ae9b6538476cbb04e415ed811df939ac25fd4d80ce6c4b5c4c8dd6",
+      "bodySha256": "c8bfeb50e9b6a3590fef29868e1449918586ed90157aac70fe100d70a4ed90db",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-deaf-complete-review.json",
+        "receiptSha256": "f57684bdcd3bf3d12e2008d7a3b3b365a81268a6d071b41de60dee57aca358ea",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-cb95ee867bfb2232b3539f64",
+      "slug": "gc-deaf-minnesota--deaf-as-a-culture-and-asl-as-a-language",
+      "legacyHref": "/courses/gc-deaf-minnesota/gc-deaf-minnesota-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-deaf-minnesota.json",
+      "sourceRecordId": "gc-deaf-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "39d1034b2c127c939a724169a094cd59492005b7a42cd05b646fa7d7c16b4ae0",
+      "readingSha256": "747b79b707c9af60efbf15bbf3df6fd8d8b03840a00af1079c2b64eaeff12be3",
+      "bodySha256": "ae83238b933cd40c620034d9260eff30270f3c5bec367a5e6a6ec78bb714bd55",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-deaf-complete-review.json",
+        "receiptSha256": "f57684bdcd3bf3d12e2008d7a3b3b365a81268a6d071b41de60dee57aca358ea",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-b6a663a1c37ebe428907f03d",
+      "slug": "gc-deaf-minnesota--deaf-deafblind-hard-of-hearing-and-late-deafened",
+      "legacyHref": "/courses/gc-deaf-minnesota/gc-deaf-minnesota-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-deaf-minnesota.json",
+      "sourceRecordId": "gc-deaf-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "39d1034b2c127c939a724169a094cd59492005b7a42cd05b646fa7d7c16b4ae0",
+      "readingSha256": "348b7628a8aa29d52cbed2dcc61ddff5f52239bd0f01b61060a2acdc60544d52",
+      "bodySha256": "1fa227dc2ba0726d1544b97af8d1851a8428d3eb64a0353b55f89806867c73d3",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-deaf-complete-review.json",
+        "receiptSha256": "f57684bdcd3bf3d12e2008d7a3b3b365a81268a6d071b41de60dee57aca358ea",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-26cb922da885f6693a432164",
+      "slug": "gc-deaf-minnesota--deaf-minnesota-history-and-institutions",
+      "legacyHref": "/courses/gc-deaf-minnesota/gc-deaf-minnesota-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-deaf-minnesota.json",
+      "sourceRecordId": "gc-deaf-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "39d1034b2c127c939a724169a094cd59492005b7a42cd05b646fa7d7c16b4ae0",
+      "readingSha256": "218042ef2e09c6c54aff1e9c0ccb5c10eff2419f6ef27122352fe8bab3a69805",
+      "bodySha256": "6a0c576f672544c060d7c3f1a7a3e81e145cd9610883fe5dced0588f06228dcd",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-deaf-complete-review.json",
+        "receiptSha256": "f57684bdcd3bf3d12e2008d7a3b3b365a81268a6d071b41de60dee57aca358ea",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-67b265918f1131a4f4c1a498",
+      "slug": "gc-deaf-minnesota--communication-access-in-practice-ada-duties-and-in",
+      "legacyHref": "/courses/gc-deaf-minnesota/gc-deaf-minnesota-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-deaf-minnesota.json",
+      "sourceRecordId": "gc-deaf-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "39d1034b2c127c939a724169a094cd59492005b7a42cd05b646fa7d7c16b4ae0",
+      "readingSha256": "ab6479ebbedec18c1bbb6cc4ed111f6f06d3bdf7ead4aa8b265c51bf5197ce46",
+      "bodySha256": "f85e2a5d2ac888cac4cb03efa758072bb5c8e03527c3db1077a3c56c92a25169",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-deaf-complete-review.json",
+        "receiptSha256": "f57684bdcd3bf3d12e2008d7a3b3b365a81268a6d071b41de60dee57aca358ea",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
