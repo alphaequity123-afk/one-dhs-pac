@@ -4611,6 +4611,111 @@
           "Written reentry; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-ec399cf5673601fc47ff0aa9",
+      "slug": "cq-cluster-frameworks-foundations",
+      "legacyHref": "/courses/cq-cluster-frameworks-foundations",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-cluster-frameworks-foundations.json",
+      "sourceRecordId": "cq-cluster-frameworks-foundations",
+      "sourcePath": [],
+      "sourceSha256": "92f954b9c243bc7a8917fecbc85fa75b8bef40b041288c3a9008308d4ffbd472",
+      "readingSha256": "40caf879f29faaf9901dee47d8eab52c6d5a9b9cecfd536e3393ebf15b333fbc",
+      "bodySha256": "567d32a29573a2dd4d641b5e007e16e3efca0862fb5a69fc58a7b08b28818288",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-cultural-frameworks-complete-review.json",
+        "receiptSha256": "6a5ee123372b83c4cb72da044a6076b5963aaa266099579dda43a760349c16e3",
+        "limitations": [
+          "Written cultural-frameworks; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-6afc1aee8eaea54be497987d",
+      "slug": "cq-cluster-frameworks-foundations--what-regional-frameworks-are-and-what-they-say-not",
+      "legacyHref": "/courses/cq-cluster-frameworks-foundations/cq-cluster-frameworks-foundations-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-cluster-frameworks-foundations.json",
+      "sourceRecordId": "cq-cluster-frameworks-foundations",
+      "sourcePath": [],
+      "sourceSha256": "92f954b9c243bc7a8917fecbc85fa75b8bef40b041288c3a9008308d4ffbd472",
+      "readingSha256": "bac3f1ae1608f876f98f3395c5cf1762374a253c1d63a7b89cf396eefe8b62f3",
+      "bodySha256": "d0b6aa15283297c289157b88261575b12d507c7b9b1d99f6a93508169c91df78",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-cultural-frameworks-complete-review.json",
+        "receiptSha256": "6a5ee123372b83c4cb72da044a6076b5963aaa266099579dda43a760349c16e3",
+        "limitations": [
+          "Written cultural-frameworks; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8f2bdc8adf348ca56593c936",
+      "slug": "cq-cluster-frameworks-foundations--cultural-intelligence-questions-for-context-power",
+      "legacyHref": "/courses/cq-cluster-frameworks-foundations/cq-cluster-frameworks-foundations-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-cluster-frameworks-foundations.json",
+      "sourceRecordId": "cq-cluster-frameworks-foundations",
+      "sourcePath": [],
+      "sourceSha256": "92f954b9c243bc7a8917fecbc85fa75b8bef40b041288c3a9008308d4ffbd472",
+      "readingSha256": "7a1c033b630d60672953f39d110e9b199ed87ca3fa9999377801e1c5e387de24",
+      "bodySha256": "c3749b2c3b6aca990a861b3a68a75815fcd542692e4100d53695b9e38ebe8709",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-cultural-frameworks-complete-review.json",
+        "receiptSha256": "6a5ee123372b83c4cb72da044a6076b5963aaa266099579dda43a760349c16e3",
+        "limitations": [
+          "Written cultural-frameworks; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f20613475f8c331d03496ef3",
+      "slug": "cq-cluster-frameworks-foundations--the-ecological-fallacy-group-averages-do-not-predi",
+      "legacyHref": "/courses/cq-cluster-frameworks-foundations/cq-cluster-frameworks-foundations-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-cluster-frameworks-foundations.json",
+      "sourceRecordId": "cq-cluster-frameworks-foundations",
+      "sourcePath": [],
+      "sourceSha256": "92f954b9c243bc7a8917fecbc85fa75b8bef40b041288c3a9008308d4ffbd472",
+      "readingSha256": "399aa957ba7d5935df534127136bd69efc59a1c6a5970185ba7708f04c3d201e",
+      "bodySha256": "7a346c2a89ce37636c12d0cb40ba1052c4721e80fa1ad85d29e715e72455d5eb",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-cultural-frameworks-complete-review.json",
+        "receiptSha256": "6a5ee123372b83c4cb72da044a6076b5963aaa266099579dda43a760349c16e3",
+        "limitations": [
+          "Written cultural-frameworks; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-2735dea4309e199ac74777e7",
+      "slug": "cq-cluster-frameworks-foundations--turning-a-cluster-pattern-into-questions-in-everyd",
+      "legacyHref": "/courses/cq-cluster-frameworks-foundations/cq-cluster-frameworks-foundations-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/cq-cluster-frameworks-foundations.json",
+      "sourceRecordId": "cq-cluster-frameworks-foundations",
+      "sourcePath": [],
+      "sourceSha256": "92f954b9c243bc7a8917fecbc85fa75b8bef40b041288c3a9008308d4ffbd472",
+      "readingSha256": "06f01973eb7413311a9de9e845a85f7c383bd723a13886066cde5b64bdecff74",
+      "bodySha256": "684f4b162bd90c3be3adcda683c7875f69a8a809ca45b2caa654566fdc1d321f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-cultural-frameworks-complete-review.json",
+        "receiptSha256": "6a5ee123372b83c4cb72da044a6076b5963aaa266099579dda43a760349c16e3",
+        "limitations": [
+          "Written cultural-frameworks; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
