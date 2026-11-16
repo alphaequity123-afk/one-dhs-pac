@@ -4,6 +4,8 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+ARG DHS_DSD_ZONE_ORIGIN
+ENV DHS_DSD_ZONE_ORIGIN=$DHS_DSD_ZONE_ORIGIN
 RUN npm run kb:build
 RUN npm run build
 
