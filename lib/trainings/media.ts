@@ -1,6 +1,6 @@
 /**
  * Captions, transcript and decision map, generated from a training file so they always match the script.
- * Caption timing is estimated from speaking pace until a recording exists; a recording replaces it with real cues.
+ * Estimated captions are production drafts only. Public players use the verified recording captions in media manifests.
  */
 import type { Simulation, Training } from "./schema.ts";
 
@@ -34,7 +34,7 @@ export function segmentNarration(t: Training, segmentId: string): Array<{ id: st
   return seg ? seg.scenes.map(s => ({ id: s.id, narration: s.narration })) : [];
 }
 
-/** WebVTT for a run of narrated scenes, with the narrator named on the first cue of each scene. */
+/** Production-draft WebVTT with estimated timing. Never serve these cues as captions for a recording. */
 export function toVtt(scenes: Array<{ id: string; narration: string }>, speaker = "Narrator"): string {
   let t = 0, n = 0;
   const cues: string[] = ["WEBVTT", ""];

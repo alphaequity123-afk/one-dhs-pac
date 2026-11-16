@@ -2307,7 +2307,7 @@
   },
   {
    "intro_by": "C4",
-   "intro": "If you answer a call line or work through applications and notices, each call puts a person’s coverage in your hands for a few minutes. I have learned that the note on the screen and the voice on the line can tell very different stories. In this version, you take a renewal call and decide what to ask, what to assume and what to write for the next worker.",
+   "intro": "If you answer a call line or explain applications and notices, the information you provide can shape someone’s understanding of the next step. I have learned that a record and a person’s account can point to different explanations of the same event. In this version, you take a renewal call and decide what to ask, what the record establishes and what the next worker needs to know.",
    "cast": [
     {
      "role": "caller",
@@ -2324,13 +2324,13 @@
    "level": "intermediate",
    "title": "The Renewal Call",
    "learner_role": "You answer a DHS health care eligibility call line. You explain notices, check what a case shows, tell people what they can do next and write the case note. Some outcomes are yours to explain but not yours to decide; those belong to the person or area responsible for the eligibility decision.",
-   "background": "A caller phones about a letter saying her health care coverage closed because her renewal was not returned. Her adult son is on the line with her. The note from an earlier contact reads: “Client unresponsive. Declined interpreter.” The caller speaks slowly and carefully, with a pause before each answer. The queue shows six people waiting. In the next fifteen minutes, what you ask, what you assume and what you write will shape what happens to the caller, and what the next worker reads about her.",
+   "background": "A caller contacts a DHS health care eligibility line about a notice stating that coverage closed because her renewal was not returned. Her adult son joins the call, while an earlier contact note on your screen reads, “Client unresponsive. Declined interpreter.” The caller pauses before answering and speaks carefully, without yet explaining which language or communication arrangements she prefers for this conversation. Six people are waiting in the queue, creating pressure to move quickly while you establish what help she is requesting. The notice, case status and available renewal steps described here belong to this fictional case; current program and privacy procedures govern actual calls.",
    "start": "d1-opening",
    "decisions": [
     {
      "id": "d1-opening",
      "recovery": false,
-     "setup": "The caller says, “I never understood this letter. My son helps me with these things.” Before you can answer, her son starts explaining the letter for her. The old note is on your screen: unresponsive, declined interpreter. You have not yet heard from the caller how she wants this call to go.",
+     "setup": "The caller says, “I never understood this letter. My son helps me with these things,” before he begins explaining the notice for her. The earlier note remains visible on your screen, but you have not asked the caller how she wants to communicate or participate. Before discussing case details with her son, you also need to establish the permission required under the applicable privacy procedure.",
      "prompt": "How do you open the conversation?",
      "choices": [
       {
@@ -2341,7 +2341,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "There is a long pause. The caller says, “I don’t speak that language.” Her son laughs, uncomfortable. You apologize and ask which language she uses, but the caller now answers in shorter sentences. The offer was meant to help. It still told her that you had decided something about her from how she sounds.",
+       "consequence": "The caller pauses and says, “I don’t speak that language,” after which her son laughs and she begins giving shorter answers. You apologize and ask which language she uses, recognizing that the offer was based on an assumption about her accent rather than her stated preference.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -2366,7 +2366,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The caller says she wants to try in English, with her son on the line. She gives permission for you to talk about her case with him on this call. You tell her she can ask for an interpreter at any point in the call, at no cost, so hard words never have to fall to her son. Then she adds something the note left out: on the earlier call, the interpreter offered was for a language she does not speak, so she said no. “Unresponsive” and “declined interpreter” now read very differently. Her son goes quiet and lets his mother answer.",
+       "consequence": "The caller chooses English with her son present, and you confirm the required permission before discussing her case with him on this call. You explain that a professional interpreter remains available at no cost if she wants one, including for unfamiliar terms. She then explains that the earlier interpreter offer concerned a language she does not speak, providing context absent from the previous note. Her son pauses while she answers the next question, allowing you to hear directly what she wants help understanding.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2374,7 +2374,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "From the caller’s side, this may be the first time on this case that someone asked how she wants to be helped, rather than deciding it for her. That small question shifted who shapes the call."
+         "text": "The caller’s stated preference now guides the conversation, and the permission check establishes the basis for involving her son. Her explanation also gives the next worker information that the earlier note did not contain."
         }
        ],
        "next": "d2-the-facts"
@@ -2387,11 +2387,11 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "Your explanation is accurate and complete. The caller says “yes” several times. When you finish, she asks, “So what do I send?” Her son says the letter is the problem, not the deadline. Ten minutes are gone and you still do not know which part she could not use.",
+       "consequence": "After the complete explanation, the caller asks, “So what do I send?” while her son identifies the notice wording as the unresolved problem. Ten minutes have passed without establishing which part of the letter she could not use, despite several affirmative responses during your explanation.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Your explanation was correct, like the right address on a letter. But a correct explanation and a usable one answer different questions. Asking “Which part of the letter was hard to use?” would have found the gap in one minute."
+         "text": "The explanation may be accurate while failing to address the caller’s specific difficulty. Asking which part was hard to use gives you a way to focus the response without assuming that a nod or yes establishes understanding."
         },
         {
          "style": "reflective-prompt",
@@ -2412,7 +2412,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "Her son answers your questions about income. He guesses at her work hours. The caller tries to cut in, but you have already moved to the next question. Finally she says, “He doesn’t know my hours. I work two jobs.” You have not checked whether the caller gave permission for you to discuss her case with her son.",
+       "consequence": "Her son answers questions about income but guesses at the work hours, while you move to another question before the caller can respond. She interrupts to explain, “He doesn’t know my hours. I work two jobs,” correcting information that could otherwise enter the record. You have also not established the permission required to discuss her case with him, leaving an additional problem to address.",
        "feedback": [
         {
          "style": "another-perspective",
@@ -2434,7 +2434,7 @@
     {
      "id": "d2-the-facts",
      "recovery": false,
-     "setup": "The case shows the renewal can still be processed if the form and proof of income arrive by the date in the notice. The caller says she got the form, but “there was a lot going on at home,” and she did not know which pay stubs to send. Her son starts to mention a family illness, then stops. You need current income information and a plan for the proof.",
+     "setup": "For this fictional case, the record shows that the renewal can still be processed if the form and income proof arrive by the notice date. The caller explains that she received the form but did not know which pay stubs to send because “there was a lot going on at home.” Her son begins mentioning a family illness, then stops, while the information needed for the renewal remains her current income and acceptable proof. Keep the applicable permission requirements in view as you decide what to ask and how to explain the available next steps.",
      "prompt": "What do you ask next?",
      "choices": [
       {
@@ -2445,7 +2445,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "You explain what is fixed, the proof and the date, and what she can choose: how to send it, whether to have the form sent again, and whether to go through it together now. The caller relaxes. She asks which pay stubs count, which was the real question all along. You walk through it. She chooses to upload the proof with her son’s help and asks you to stay on while she writes down the date. Nobody had to explain what was happening at home.",
+       "consequence": "You explain the required proof and date, then describe available choices about submission, another copy of the form and reviewing it together. The caller asks which pay stubs count, and you explain the requirements shown for this case without asking about the family situation. She chooses to upload the proof with her son’s help and asks you to remain on the line while she records the date.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2453,7 +2453,7 @@
         },
         {
          "style": "feed-forward",
-         "text": "One step further: ask her to tell you, in her own words, what she will send and by when. That checks understanding without testing her."
+         "text": "Ask the caller to explain the agreed next step in her own words, making clear that you are checking how well you explained it. Use any uncertainty to clarify the information rather than to judge her ability."
         }
        ],
        "next": "d3-the-note"
@@ -2466,7 +2466,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The caller says, “I’d rather just fix the form.” Her son says his mother does not want to talk about it. The call stalls. The question about pay stubs, the thing she actually needed, has not been answered.",
+       "consequence": "The caller responds, “I’d rather just fix the form,” and her son confirms that she does not want to discuss the family circumstances. The question about acceptable pay stubs remains unanswered, while the conversation has moved beyond the information needed for her stated request.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2491,7 +2491,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The caller thanks you and sounds relieved. Her son asks, “So we don’t need to send anything now?” You realize reopening depends on the form and proof, and that decision is not yours to make on this call. If she hangs up now, she may wait for a reopening that never comes.",
+       "consequence": "The caller thanks you, and her son asks, “So we don’t need to send anything now?” making the effect of the promise explicit. Reopening still depends on the required submission and eligibility review, neither of which you can replace with an assurance on this call. The misunderstanding needs correction before the caller relies on the promise and delays sending the form or proof.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -2499,7 +2499,7 @@
         },
         {
          "style": "feed-forward",
-         "text": "Try: “I can’t reopen it myself today. Here is exactly what the renewal needs, and here is what happens once it arrives.” Honest limits protect the relationship."
+         "text": "Correct the promise directly: “I cannot reopen coverage myself. The renewal requires these documents by this date, and the person or area responsible reviews them.” Use the current procedure for the actual case."
         }
        ],
        "next": "r2-redirect"
@@ -2512,7 +2512,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "Your list is clear and complete. The caller says she has no questions. Then, as you start to close, you hear her ask her son quietly which pay stubs to send. He is not sure either. The question she had, which ones count, has not come up.",
+       "consequence": "After hearing the submission options and date, the caller initially says she has no questions, but then asks her son which pay stubs count. He is also unsure, showing that the explanation covered delivery methods without resolving the specific information she needed to choose the documents.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2530,7 +2530,7 @@
     {
      "id": "d3-the-note",
      "recovery": false,
-     "setup": "Before you close the call, you write the case note. The next worker, and anyone reviewing a later closure, will read it. The old note still says “Client unresponsive. Declined interpreter.” The caller has told you two things: the earlier interpreter offer was for a language she does not speak, and the notice did not say which pay stubs to send.",
+     "setup": "Before writing the note, you ask the caller to confirm her current communication preference and what was difficult about the notice and the earlier interpreter offer. She explains that the offered interpreter used a language she does not speak and that she could not identify which pay stubs to send. The old note still describes her as unresponsive, and the next worker will rely on the updated record when reviewing further contact. Consider what she has actually confirmed, which arrangements remain unresolved, and where a notice wording concern should be directed.",
      "prompt": "What do you write, and what do you do with what the caller told you?",
      "choices": [
       {
@@ -2541,7 +2541,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Your note reads: “Caller asked which pay stubs count. Chose English with son on the line; offer a free interpreter at each contact and ask which language. Earlier interpreter offered in a language she does not use. Proof to be uploaded by the notice date.” The notices team adds her point to a list of wording questions; nobody yet knows how many callers hit the same gap. You tell the caller what happens next and how she will hear. She hangs up knowing what to send and when she will hear back.",
+       "consequence": "You record the caller’s question, confirmed communication preference and the submission plan actually agreed during the conversation, without adding a description of her motives. You also record her explanation of the earlier interpreter offer and correct that information through the unit’s established process. The notices team adds the pay-stub wording concern to its review list, without assuming that one account establishes how every caller experiences the letter. Before ending, you explain the next step and check the caller’s understanding, correcting any remaining misunderstanding about submission or eligibility review.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2549,7 +2549,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "Picture the next worker who opens this case. They will meet a person who asked a clear question, not an “unresponsive client.” That changes the first thing they say."
+         "text": "The next worker can see the question the caller asked and the preference she confirmed, instead of relying only on the earlier label. The record supports a better-informed conversation without guaranteeing how that worker will respond."
         },
         {
          "style": "feed-forward",
@@ -2566,7 +2566,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The note is short and looks helpful. Next month, a new worker reads “needs interpreter” and books one in the wrong language again. The caller declines it, and the cycle starts over. The pay stub question never reaches anyone who writes notices.",
+       "consequence": "A later worker reads the new description of confusion and an interpreter need without the caller’s actual language preference or question. In the scenario, an interpreter is again booked in a language she does not use, and she declines the offer. The specific pay-stub concern still has not reached the people responsible for reviewing notices.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2591,7 +2591,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The record now shows an unresponsive client who had the renewal explained. If the proof arrives late, a reviewer will read that history first. The caller’s question, and the reason she declined the earlier interpreter, are nowhere in the file.",
+       "consequence": "The record retains the description of an unresponsive client and adds that the renewal was explained, without identifying what the caller asked. A later reviewer would not find her explanation of the interpreter refusal or the unresolved notice wording in that account.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -2612,7 +2612,7 @@
         "trust": "high",
         "engagement": "low"
        },
-       "consequence": "Her case note is fair and clear, and the next worker will start in the right place. But the pay stub gap stays in the notice. The next caller with the same question meets the same letter.",
+       "consequence": "The updated note accurately records the caller’s question, communication preference and agreed submission plan for the next worker to consult. However, the notice concern does not reach the person or area responsible, leaving the same wording available to affect another caller.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2630,7 +2630,7 @@
     {
      "id": "r1-regain",
      "recovery": true,
-     "setup": "Something in the call tells you the start went wrong. The caller has gone quiet, or she has corrected you. You still have time to change how the rest of the call goes.",
+     "setup": "The caller has corrected an assumption or become quieter after your opening response, giving you reason to reconsider how the conversation is proceeding. There is still time to ask about her preferences and establish the permissions needed before continuing the discussion of case details.",
      "prompt": "What do you do now?",
      "choices": [
       {
@@ -2641,7 +2641,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The caller is quiet for a moment, then says she wants to answer herself, in English, with her son on the line. She gives permission for him to stay. You tell her an interpreter costs her nothing and she can ask for one at any point in the call. She mentions that the earlier interpreter was for a language she does not speak. The call starts again on her terms.",
+       "consequence": "The caller chooses to answer in English with her son present, and you confirm the permission required before discussing case details with him. You explain the continuing offer of a professional interpreter and ask what language she would prefer if she uses that service. She describes the earlier offer in a language she does not speak, allowing that detail to inform the rest of the conversation.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2649,7 +2649,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "A short, specific repair costs the caller nothing. A long apology would have asked her to comfort you on a call that is about her coverage."
+         "text": "A concise acknowledgment keeps attention on the caller’s request and gives her room to state a preference. Avoid asking her to reassure you about your intentions while she is seeking help with coverage."
         }
        ],
        "next": "d2-the-facts"
@@ -2662,7 +2662,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The tone softens and the caller answers a little more. But nobody asks how she wants the call to go, so her son keeps stepping in and you are still not sure who is deciding. The reason for the old “declined interpreter” note comes out only in passing, from her son.",
+       "consequence": "The caller begins answering more often, but nobody explicitly asks how she wants her son involved or confirms the required permission for discussing details. He continues stepping in and mentions the earlier interpreter mismatch in passing, leaving you to verify that account with the caller.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2683,7 +2683,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The caller says, “It’s fine, it’s fine.” Her son says they just need the coverage back. The apology has taken two minutes and turned the attention to how you feel. The question of how the caller wants the call to go is still unasked.",
+       "consequence": "The caller responds, “It’s fine, it’s fine,” while her son redirects the conversation to the coverage question they called to address. Two minutes have been spent discussing your intention without establishing her communication preferences or the permissions needed for his participation.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -2701,7 +2701,7 @@
     {
      "id": "r2-redirect",
      "recovery": true,
-     "setup": "The caller has either declined to say more, or the plan for the proof is still not clear to her. The renewal date has not changed. There is still time on the call.",
+     "setup": "The caller has declined to discuss personal circumstances, or the available next steps remain unclear despite the explanation you offered. The notice date has not changed, and any promise beyond your authority needs correction before the call ends. Consider how to return to her practical question while stating accurately what you can do and what requires a separate eligibility decision.",
      "prompt": "How do you bring the call back to what she needs?",
      "choices": [
       {
@@ -2712,7 +2712,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The caller asks which pay stubs count. You explain, and she picks the upload option with her son’s help. She repeats the date back to you without being asked.",
+       "consequence": "The caller asks which pay stubs count, and you explain the requirements and submission options for the fictional case. You clarify that sending the required material allows the renewal to be reviewed, correcting any earlier promise that you could reopen coverage yourself. She chooses the upload option with her son’s help and repeats the notice date before you continue to the case note.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2733,7 +2733,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The caller says she would rather not. Her son asks if there is someone else they can talk to. You return to the pay stubs, but the call feels strained.",
+       "consequence": "The caller again declines to describe what happened at home, and her son asks whether another worker can assist with the renewal. You return to the pay-stub question after repeating a request she had already declined, leaving less time to clarify the practical steps.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2741,7 +2741,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "From her son’s side, his mother wants the form fixed, and the question is about her private life. He is now protecting her from the call."
+         "text": "Her son has requested another worker after the caller declined the personal question twice. Respond to that request under the call-line procedure without assuming either person’s motives."
         }
        ],
        "next": "d3-the-note"
@@ -2754,7 +2754,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The form goes out again. The caller thanks you. The list says “pay stubs,” not which ones. The question about which pay stubs count is still unanswered, and the date in the notice is closer than she knows.",
+       "consequence": "You arrange another copy of the form and proof list, but the list still says pay stubs without identifying which ones are needed. The caller thanks you, while the specific document question and whether mailing allows enough time before the deadline remain unresolved.",
        "feedback": [
         {
          "style": "compare-coach",
