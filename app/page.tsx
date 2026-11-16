@@ -78,7 +78,7 @@ export default function HomePage() {
         <ul className="pilot-list">
           <li><Link href="/work"><strong>Your work</strong><span>What fits your job family first, and work from other job families.</span></Link></li>
           <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>
-          <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>A narrated training with a version for each job family.</span></Link></li>
+          <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
           <li><Link href="/work?family=executive"><strong>Leadership and the program</strong><span>Resources for decisions that span teams and administrations.</span></Link></li>
         </ul>
       </section>

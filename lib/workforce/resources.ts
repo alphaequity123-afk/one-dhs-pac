@@ -36,7 +36,7 @@ export async function crossFamilyResources(family: string, max = 8): Promise<Cro
       join resource_job_families mine on mine.resource_id = o.resource_id and mine.job_family_id = ${family} and mine.depth = 'practice'
       join resources r on r.id = o.resource_id and r.status = 'published' and r.parent_id is null
       where o.job_family_id <> ${family} and o.depth = 'deep'
-      order by o.job_family_id, (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
+      order by o.job_family_id, o.written_for desc, (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
     ) x order by family limit ${max}`;
 }
 

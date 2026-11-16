@@ -47,3 +47,17 @@ The integration is unfinished until all completion evidence is recorded. A passi
 - Editorial ledger now accounts for 9,475 records: 90 complete reviewed records and 9,385 pending full review. Existing partial corrections remain distinct. No additional full reviews are claimed by this integration work.
 
 Deployment remains pending. The companion division production build, service configuration, mobile checks, generated-answer checks, owner editing, media/download checks and complete editorial rollout remain open.
+
+## Staged production release, November 16 UTC
+
+PR 28 merged as `13acdbeef1c4d58dc426c623c26c2ad3a9a1afd6`; deployment `52e66b88-7362-4290-af63-9904d472ff90` succeeded. Production has 9,475 published resources and 72 retained drafts, 7,181 graph edges, and all 57,250 passages embedded. Workforce migrations 0004–0006 applied successfully; no owner-edited resource was overwritten (zero existed before or after the release).
+
+Live browser checks confirm the approved home layout, DSD division page, phone layout without horizontal overflow, working phone menu, and Executive leadership selection with its own training versions first. A live Ask question about responding to a concern produced a complete answer citing the executive psychological-safety training, exact supporting excerpts and graph-related readings. Screenshots are in `output/agency-home-live-mobile.jpg` and `output/agency-ask-live.jpg`.
+
+The cross-family list needed the same written-for preference as the main list. Its ordering now prioritizes material intended for each other family; a read-only production query confirms that each selected result carries that metadata. TypeScript and all 127 tests pass after this change. Docker also needs the nonsecret division origin passed as a build argument because Next compiles the rewrites during the build.
+
+The companion DSD integration is merged as `6ee69bcc65e741f7b366c521908dc0cfe8a7923f` and building in deployment `689253a2-1d50-40de-8775-40a62cf8a249`. Shared-origin routing remains disabled until that service is healthy. Full editorial completion remains open; the inventory reconciliation makes no additional review claims.
+
+The live training reading links to its matching executive interactive version, and the assessment displays the expected coaching feedback. However, the new Psychological Safety training has no media manifest and both Cultural Humility parts remain `ready: false`. Scripts, captions and interactive exercises are available; these new audio/video productions are unfinished. The home entry now describes interactive training without promising available narration. This is a remaining delivery item, distinct from preserving approved Assertive Communication and DSD recordings.
+
+Live media verification confirms that both existing Assertive Communication parts serve video, audio, captions, transcript and poster with the expected content types. The approved Part 2 captions, spoken transcript and chapter file match their release SHA-256 identities exactly. Reproduce with `node scripts/media/verify-live.mjs https://web-production-50d04b26.up.railway.app`.
