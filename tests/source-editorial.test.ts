@@ -24,4 +24,3 @@ describe("reviewed community source fields", () => {
     expect(() => applySourceRevisions([], entries)).toThrow("missing");
   });
 });
-
