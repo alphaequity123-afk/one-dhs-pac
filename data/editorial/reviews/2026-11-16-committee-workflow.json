@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-11-16T12:19:10.739Z",
+  "dsdDeployment": "d8a0a3d6-d702-4f79-964f-7288f1d45bc8",
+  "path": "/courses/gc-equity-committee-roles/gc-equity-committee-roles-4",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "checks": [
+    "Incorrect attendance response accepted and explanatory feedback displayed.",
+    "Retry cleared selection and feedback.",
+    "Correct response-rate answer accepted and explanatory feedback displayed.",
+    "Second retry restored empty state; completion and personal notes untouched."
+  ],
+  "finding": "Shared wording inserted an extra article after other; fixed separately with regression test."
+}
