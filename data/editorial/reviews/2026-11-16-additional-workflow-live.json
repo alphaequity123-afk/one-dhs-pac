@@ -1,0 +1,8 @@
+{
+ "date": "2026-11-16",
+ "status": "live_functional_checks_passed",
+ "origin": "https://one-people-access-culture.up.railway.app",
+ "scope": "Substance-use lesson 2 and justice-involvement reentry lessons 1, 2 and 4 knowledge checks; Acceptance lesson 3 practice situation",
+ "method": "On each knowledge check, submitted an incorrect response, saw feedback, selected Try again and confirmed the answer cleared and Check answer was disabled, then submitted the correct response and saw feedback. Selected the recommended Acceptance practice response and saw feedback.",
+ "limits": "Performed on the previously live deployment while the Eritrean deployment built. Did not mark lessons complete. Does not represent all application workflow checks."
+}
