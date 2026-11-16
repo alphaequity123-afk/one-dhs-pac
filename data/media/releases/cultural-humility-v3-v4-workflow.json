@@ -1,0 +1,59 @@
+{
+  "verifiedAt": "2026-11-16T14:39:28.448Z",
+  "deployment": "606760b2-cf00-41d3-b4a4-545a2dcd39c9",
+  "url": "https://web-production-50d04b26.up.railway.app/trainings/cultural-humility",
+  "method": "Observed browser interactions and read-only media state; no human auditory review claimed.",
+  "humanListeningPerformed": false,
+  "checks": [
+    {
+      "part": 1,
+      "mode": "Listen",
+      "duration": 745.095,
+      "playingAt": 0.644175,
+      "readyState": 4,
+      "chapter": "What cultural humility is and is not",
+      "chapterExpectedStart": 202.895,
+      "observedAfterChapter": 203.363234
+    },
+    {
+      "part": 1,
+      "mode": "Watch",
+      "width": 3840,
+      "height": 2160,
+      "retainedPosition": 207.061412,
+      "observedPlayingAt": 224.482193,
+      "readyState": 4,
+      "captions": "Enabled English captions through native menu and visually observed the caption text over the video."
+    },
+    {
+      "part": 2,
+      "mode": "Watch",
+      "duration": 948.715,
+      "width": 3840,
+      "height": 2160,
+      "initialReadyState": 4,
+      "chapter": "When it goes wrong and how to recover",
+      "chapterExpectedStart": 290.24,
+      "observedSeek": 290.24
+    },
+    {
+      "part": 2,
+      "mode": "Listen",
+      "retainedPosition": 294.705551,
+      "observedPlayingAt": 297.6897,
+      "readyState": 4
+    }
+  ],
+  "finalState": {
+    "part": 2,
+    "mode": "Listen",
+    "paused": true,
+    "time": 301.00224,
+    "readyState": 4
+  },
+  "observedMediaErrors": [],
+  "limits": [
+    "Sampled playback and transitions, not complete human listening.",
+    "Source fidelity, complete decode, public file hashes and byte-range transport have separate receipts."
+  ]
+}

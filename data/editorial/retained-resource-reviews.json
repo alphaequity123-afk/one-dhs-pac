@@ -3666,6 +3666,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-9ab6ce229180e18154723884",
+      "slug": "pi-equitable-oversight-design",
+      "legacyHref": "/courses/pi-equitable-oversight-design",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/pi-equitable-oversight-design.json",
+      "sourceRecordId": "pi-equitable-oversight-design",
+      "sourcePath": [],
+      "sourceSha256": "097231fb85db9aebbe92a9060a6e6d90c0f89e7390a68c8a3b4b514530a70e8b",
+      "readingSha256": "87053cd9e445c2652449c9861dfbee1dd6c28ce9e11325c35733ede95342855b",
+      "bodySha256": "b2d4895d530cda00b96510f3bb1d7ca28dc1104c7c61bf97fa236e6eb6156541",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-oversight-complete-review.json",
+        "receiptSha256": "66fb51a9adefd1c22c4cb02c2fff8f28cf55c3885f63b210dac8b4b495a67653",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-1801796b5c3c04513d10c01e",
+      "slug": "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+      "legacyHref": "/courses/pi-equitable-oversight-design/pi-equitable-oversight-design-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/pi-equitable-oversight-design.json",
+      "sourceRecordId": "pi-equitable-oversight-design",
+      "sourcePath": [],
+      "sourceSha256": "097231fb85db9aebbe92a9060a6e6d90c0f89e7390a68c8a3b4b514530a70e8b",
+      "readingSha256": "62b4d9dbc7f10b64028ea765c5a068be43cd83c3ef3dc02f0c69339c78cb6fa5",
+      "bodySha256": "f7107bfa2073d6cd4ff153fd7e0f12d260e2778c3629f6c4cf5af73c0aa4f201",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-oversight-complete-review.json",
+        "receiptSha256": "66fb51a9adefd1c22c4cb02c2fff8f28cf55c3885f63b210dac8b4b495a67653",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-eada00fa6127aab216da61f2",
+      "slug": "pi-equitable-oversight-design--proportionate-reviews-that-target-conduct-not-comm",
+      "legacyHref": "/courses/pi-equitable-oversight-design/pi-equitable-oversight-design-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/pi-equitable-oversight-design.json",
+      "sourceRecordId": "pi-equitable-oversight-design",
+      "sourcePath": [],
+      "sourceSha256": "097231fb85db9aebbe92a9060a6e6d90c0f89e7390a68c8a3b4b514530a70e8b",
+      "readingSha256": "13b8616cad104f8c0a4dc6b15406316a00652cb3fb6de6b2ba19997c0ea81e7c",
+      "bodySha256": "4db222bee2ed3e67674a69c5954b31c2bc2319b07e2eeb252a2b657c9818e7de",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-oversight-complete-review.json",
+        "receiptSha256": "66fb51a9adefd1c22c4cb02c2fff8f28cf55c3885f63b210dac8b4b495a67653",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f9533b51f07339dd68ed17a2",
+      "slug": "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+      "legacyHref": "/courses/pi-equitable-oversight-design/pi-equitable-oversight-design-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/pi-equitable-oversight-design.json",
+      "sourceRecordId": "pi-equitable-oversight-design",
+      "sourcePath": [],
+      "sourceSha256": "097231fb85db9aebbe92a9060a6e6d90c0f89e7390a68c8a3b4b514530a70e8b",
+      "readingSha256": "8d5b613a09b1d51183681587a79d5fe2405512c2d4f9cd5ed6250718b74ccedd",
+      "bodySha256": "76ef275734218170bd9a27ff63605c3a7525c9e5accf1950ab48cd7d51a82ca7",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-oversight-complete-review.json",
+        "receiptSha256": "66fb51a9adefd1c22c4cb02c2fff8f28cf55c3885f63b210dac8b4b495a67653",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-c4e2a35b02fa0a2e63201747",
+      "slug": "pi-equitable-oversight-design--using-data-responsibly-and-communicating-with-care",
+      "legacyHref": "/courses/pi-equitable-oversight-design/pi-equitable-oversight-design-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/pi-equitable-oversight-design.json",
+      "sourceRecordId": "pi-equitable-oversight-design",
+      "sourcePath": [],
+      "sourceSha256": "097231fb85db9aebbe92a9060a6e6d90c0f89e7390a68c8a3b4b514530a70e8b",
+      "readingSha256": "abbf8c8d04973529212b33a8a80c8cec17326f8d980ebe6490baded8109c2618",
+      "bodySha256": "74fb6917e4076955bf08397efc87724cfacd9938b7c595f1793f013a40a62464",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-oversight-complete-review.json",
+        "receiptSha256": "66fb51a9adefd1c22c4cb02c2fff8f28cf55c3885f63b210dac8b4b495a67653",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
