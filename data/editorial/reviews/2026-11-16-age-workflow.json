@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-16",
+  "courseId": "gc-age-inclusion",
+  "url": "https://web-production-50d04b26.up.railway.app/courses/gc-age-inclusion/gc-age-inclusion-4",
+  "dsdDeployment": "b59f3e7c-9b83-4059-a63f-493249351723",
+  "method": "Live browser assessment interactions",
+  "checks": [
+    "Revised age-in-service guidance visible",
+    "Incorrect age-forty response shows the distinction between the Age Discrimination Act and ADEA",
+    "Retry clears selection and disables submission",
+    "All-ages response displays the explanation",
+    "Second retry restores unanswered state"
+  ],
+  "notesAndCompletionChanged": false,
+  "limitations": "No audio or visual-layout evaluation; full lesson HTTP content checks recorded separately."
+}
