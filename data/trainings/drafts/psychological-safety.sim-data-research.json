@@ -22,13 +22,13 @@
   "level": "intermediate",
   "title": "The Number in the Briefing",
   "learner_role": "You are a Management Analyst on a research and evaluation team. You build tables and dashboards that program staff and leaders rely on. You own the accuracy of your own analysis. What a program does with a result, and any formal performance matter, belong to the person or area responsible.",
-  "background": "Last week you sent the director of a program area a table on how long applications took to process, broken out by region and by the language each applicant chose. He quoted one figure in a leadership briefing: the processing-time gap for applicants who chose a language other than English had closed. This morning, rerunning the query for the next quarter, you find a join that dropped every case with a blank language field. With those cases back in, the gap has narrowed but has not closed. The peer analyst reviewed your query before it went out. The code was yours.",
+  "background": "Last week, you sent a DHS program director a table of application processing times, with results grouped by region and recorded language preference. One comparison used the average for applicants selecting a language other than English against the average for all applications, including those with an unknown language preference. The director quoted that comparison in a leadership briefing as evidence that the processing-time gap had closed during the reporting period. While preparing the next quarterly analysis, you discover that a join excluded cases with blank language fields from the overall comparison group. Restoring those cases changes the overall average: the gap has narrowed, but it has not closed, and blank preferences remain classified as unknown. A peer reviewed the query before release, but you wrote the code and remain responsible for explaining the correction.",
   "start": "d1-the-error",
   "decisions": [
     {
       "id": "d1-the-error",
       "recovery": false,
-      "setup": "You show the peer analyst. He looks for a minute and says, “The briefing’s done. Fix it in next quarter’s table and add a footnote. Nobody reads footnotes, and nobody needs to know it was us.” Your research manager is at her desk across the room. The director has another leadership briefing in two weeks.",
+      "setup": "The peer analyst reviews the error and says, “The briefing’s done. Fix it in next quarter’s table and add a footnote. Nobody reads footnotes, and nobody needs to know it was us.” Your research manager is across the room, and the director has another leadership briefing in two weeks where the original figure could be repeated.",
       "prompt": "What do you do with the error?",
       "choices": [
         {
@@ -39,7 +39,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Your manager listens, asks two questions about the join, and says, “Thank you for bringing this today, not in two weeks.” She asks you to write a short note with both figures and what changed, and says she will call the director with you this afternoon. The peer analyst looks uneasy, then says he will help with the note.",
+          "consequence": "Your manager asks about the join and thanks you for raising the correction before the director’s next scheduled briefing. She requests a note showing both figures and agrees to call the director with you that afternoon, while the peer analyst offers to help prepare the explanation.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -60,7 +60,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "You start drafting the revised table. Halfway through the footnote, you notice it says “revised” but not what changed, or that a leadership briefing already used the old figure. The director would have to work out for himself that his briefing was off. You have not sent it yet.",
+          "consequence": "While drafting the revised table, you notice that the footnote labels it revised without identifying the changed figure or its use in the earlier briefing. The email has not been sent, so there is still time to make the correction and its practical implications explicit.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -81,11 +81,11 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "By the end of the day you have checked four tables and found nothing new. The director still has the old figure. Your manager stops by to ask how the quarterly rerun is going, and you hear yourself say, “Fine.”",
+          "consequence": "By late afternoon, you have checked four tables without identifying another error, while the director still holds the incorrect figure. When your manager asks how the quarterly rerun is progressing, you answer, “Fine,” without explaining the correction already confirmed.",
           "feedback": [
             {
               "style": "normalize-reframe",
-              "text": "Wanting the full picture before you speak is a careful analyst’s instinct. Here it also bought time to avoid an uncomfortable conversation. The two jobs are separate: address the present problem, then examine how far it reaches."
+              "text": "Checking the scope is useful, but it need not postpone disclosure of an error already confirmed in a figure being used. Explain what is known now and identify the additional checks still underway."
             },
             {
               "style": "reflective-prompt",
@@ -102,7 +102,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The peer analyst looks relieved. You add the footnote to next quarter’s draft. Then an email arrives: the director wants to reuse his briefing slide, with the old figure, at a meeting with county partners.",
+          "consequence": "You add a footnote to the next quarterly draft without alerting the director to the incorrect figure in the previous briefing. An email then arrives requesting reuse of the same slide at a county-partner meeting, making another possible use of the error explicit.",
           "feedback": [
             {
               "style": "another-perspective",
@@ -124,7 +124,7 @@
     {
       "id": "d2-the-review",
       "recovery": false,
-      "setup": "By the end of the week, the error has reached your research manager and the director, and the director has corrected his briefing note. Your manager holds a thirty-minute review with the analysts. She opens, “I want to learn from this, not hang it on anyone.” The peer analyst says, “Honestly, the template’s join is the problem. Nobody’s responsible; the system did it.” Another analyst says the code author should have caught it. People look at you.",
+      "setup": "By the end of the week, your manager and the director know about the error, and the director has corrected the briefing note. During a thirty-minute review, your manager says, “I want to learn from this, not hang it on anyone.” The peer analyst attributes the error entirely to the template’s join, while another analyst says the code author should have identified it. As colleagues look toward you, consider how the template, review process and your own choices contributed to the result.",
       "prompt": "What do you contribute to the review?",
       "choices": [
         {
@@ -135,7 +135,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The room loosens a little. The peer analyst adds that his review checklist never asked for row counts either. Your manager writes the change on the board, names who will own the check, and sets a look at whether it catches anything after the next two releases. Nobody calls the miss nothing. Nobody calls you careless.",
+          "consequence": "The peer analyst explains that his review checklist did not require a row-count comparison, adding another condition for the team to examine. Your manager records the proposed check, assigns responsibility, and schedules a review after the next two releases to assess its use and results. The discussion identifies a concrete responsibility and process change without dismissing the error or labeling you careless.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -143,7 +143,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "Your honesty about your own part made it easier for the peer analyst to name his. People rarely add their share to a story that is still looking for one person to blame."
+              "text": "The peer analyst added information about his checklist after you described your own missed check. That exchange provides evidence for the review without establishing how either person felt or guaranteeing future disclosure."
             }
           ],
           "next": "d3-the-score"
@@ -156,7 +156,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "Your manager thanks you for owning it, and the review ends early. The template keeps the same join. Your promise has an owner and a start date, but the owner is one person and the check is “everything,” and the next analyst who uses the template inherits the same trap.",
+          "consequence": "Your manager acknowledges your willingness to take responsibility and moves toward closing the review without changing the template or shared checking process. The promise to check everything depends on one person, while another analyst using the same template would still encounter its exclusion of blank-language cases.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -177,7 +177,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The review gets quieter and kinder. Nobody owns a change to the template, because the system did it. Your manager says, half to herself, that she still has to explain to the director how this will not happen again.",
+          "consequence": "The discussion moves away from individual blame without assigning responsibility for a change to the template or the review procedure. Your manager notes that she still needs to explain what action will address the problem before another release reaches the director.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -185,7 +185,7 @@
             },
             {
               "style": "compare-coach",
-              "text": "Compare “the system did it” with “the template drops blank fields, and the review did not check row counts.” The second still protects people from blame, and it gives the team something to fix."
+              "text": "Compare “the system did it” with “the template drops blank fields, and the review did not check row counts.” The second identifies conditions and responsibilities that the team can examine without assigning a character label."
             }
           ],
           "next": "r2-ten-minutes"
@@ -198,7 +198,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The review splits between “the template” and “the code author.” You are the code author, and you say nothing. The discussion ends with a reminder to be careful.",
+          "consequence": "Colleagues continue debating whether the template or the code author caused the error, without hearing your account of the checks you skipped. The discussion settles on a general reminder to be careful, leaving the specific join behavior and checking process unchanged.",
           "feedback": [
             {
               "style": "another-perspective",
@@ -216,7 +216,7 @@
     {
       "id": "d3-the-score",
       "recovery": false,
-      "setup": "A month later, your research manager forwards a request from the director. He wants a speaking-up score for each staff member in the division, built from how often each person talks in team meetings. He also wants a line in the next report saying the division is psychologically safe, since no complaints came in last quarter. Your manager asks, “Can you scope this by Friday?”",
+      "setup": "A month later, your manager forwards a director’s request for an individual speaking-up score based on how often each employee talks in team meetings. The director also wants the report to describe the division as psychologically safe because no complaints were received during the previous quarter. Your manager asks whether you can scope the work by Friday, giving you an opportunity to examine what the proposed measures could establish.",
       "prompt": "How do you respond to the request?",
       "choices": [
         {
@@ -227,7 +227,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You write a one-page note. It proposes following a few contributions from question to answer, says what that can and cannot show, and explains that fewer complaints could mean more safety, less opportunity or more reluctance. It suggests that if the division wants a climate survey, its design and privacy go to the person or area responsible for that work. Your manager takes it to the director. He drops the individual score. The report line becomes a short account of what happened to raised questions, with what remains unknown.",
+          "consequence": "Your note proposes tracing a small set of questions and errors through to the response, describing what those examples can and cannot establish. It explains that complaint counts can reflect several conditions, including reporting opportunities and willingness to report, rather than proving a particular climate. Any proposed climate survey is referred to the person or area responsible for its design, privacy and interpretation. The director drops the individual score, and the report instead describes the reviewed examples and the questions that remain unanswered.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -252,7 +252,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The averages go into the report. Teams that work mostly in writing and meet less score lowest. The safety line runs. Two analysts tell you privately that their team’s score has come up in their one-to-ones.",
+          "consequence": "The report uses team averages, with lower results for teams that communicate mainly in writing and hold fewer meetings. It also retains the unsupported statement about psychological safety, while two analysts later report that their team’s score was discussed in individual supervision meetings.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -273,11 +273,11 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Your manager says she cannot take “a bad idea” back to the director. The request goes to another analyst, who builds the score as asked. Your concerns are right about the measure and missing from the report.",
+          "consequence": "Your manager asks for an explanation she can take to the director, then assigns the request to another analyst who builds the proposed score. The report includes the measure without your concerns or a description of a more suitable way to examine the director’s question.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "Your instinct about the measure is sound. But a flat refusal gives your manager nothing to carry upward. The stronger choice says no to the ranking and yes to evidence that answers the director’s question."
+              "text": "The proposed speaking count does not establish psychological safety, but that does not mean the concept cannot be studied. Explain the measurement problem and propose an appropriate review of process evidence or a carefully designed team-level survey."
             },
             {
               "style": "another-perspective",
@@ -294,7 +294,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The score ships. Among the lowest scorers are the two analysts who write the most careful review notes. The report says the division is psychologically safe. Nobody can tell from it whether any question ever changed a decision.",
+          "consequence": "The published score places two analysts with detailed written review notes among the lowest-ranked employees because their contributions were not spoken in meetings. The report describes the division as psychologically safe without establishing how raised questions were received or whether they informed decisions.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -312,7 +312,7 @@
     {
       "id": "r1-same-day",
       "recovery": true,
-      "setup": "It is still the same day. The corrected figure exists on your screen and in the peer analyst’s memory. Your research manager does not know, and the director still has the old number.",
+      "setup": "It is still the day you discovered the error, and both you and the peer analyst have seen the corrected figure. Your manager has not been informed, while the director retains the original number for use in subsequent briefings and discussions.",
       "prompt": "What do you do now?",
       "choices": [
         {
@@ -323,11 +323,11 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Your manager listens, asks two questions about the join and thanks you for bringing it today. She asks for a short note with both figures and says she will call the director with you this afternoon.",
+          "consequence": "Your manager asks about the join, thanks you for raising the issue that day and requests a note showing the original and corrected figures. She agrees to call the director with you that afternoon so the correction can be explained alongside its implications for the briefing.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You changed course within the same day, which is when it still counted. A plain sentence and a direct question did more than a polished message could have. Build on it: next time, go to your manager first and finish the analysis second."
+              "text": "You raised the confirmed error while the director could still correct its use. Further scope checks can continue alongside that notification; neither a polished message nor a completed review of every table is required to explain the known problem."
             },
             {
               "style": "reflective-prompt",
@@ -344,11 +344,11 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "The director replies within the hour: thank you, but he needs to know whether to correct the leadership briefing, and an email thread cannot settle that. Your manager walks over and says she would rather have heard first, but she is glad it surfaced today.",
+          "consequence": "The director thanks you for the correction but asks how it should be reflected in the leadership briefing already delivered. Your manager says she would have preferred to discuss the correction first, while acknowledging that it was important to raise it that day.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "You were open and quick, which matters most. The gap is the route: a correction to a leadership briefing raises questions your manager is placed to help answer. A minute with her first would have prepared both of you."
+              "text": "The correction was explicit and timely, while consulting your manager first could have helped coordinate the briefing response in this scenario. Follow the reporting and correction procedures that apply to the work rather than treating one communication route as universal."
             },
             {
               "style": "another-perspective",
@@ -365,7 +365,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The log entry reads like a charge against the reviewer. The peer analyst sees it within the hour and stops answering your messages. The director still has the old figure. Your research manager reads the log that evening and calls you in first thing the next morning.",
+          "consequence": "The log identifies the missed peer review without explaining your coding decision, while the director continues to hold the incorrect figure. After reading the entry, the peer analyst stops responding to messages, and your manager asks to discuss it the following morning.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -373,7 +373,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "To the peer analyst, a log entry naming his miss, written while your own code stays unmentioned, feels like blame. Next time he may hesitate before reviewing anyone’s work."
+              "text": "The record names the reviewer’s omission without your own coding decision, leaving an incomplete account of how the result was produced. Include relevant actions and conditions without assuming how the reviewer will respond to future requests."
             }
           ],
           "next": "d2-the-review"
@@ -383,7 +383,7 @@
     {
       "id": "r2-ten-minutes",
       "recovery": true,
-      "setup": "The review has ten minutes left. The template’s join is unchanged, and nothing about how tables are checked has changed. Your manager asks, “Anything else before we close?”",
+      "setup": "Before closing the review, your manager asks whether anyone has anything else to add, leaving time to propose a specific next step. The template’s join and the process for checking tables remain unchanged, regardless of how responsibility has been described during the discussion.",
       "prompt": "What do you say?",
       "choices": [
         {
@@ -394,7 +394,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Your manager says yes and names the peer analyst as reviewer. He nods. The fix is small, testable and owned, and the review closes with something to check after the next release.",
+          "consequence": "Your manager accepts the proposal and names the peer analyst to review the check you will draft during the coming week. The review closes with responsibility assigned for a specific change and a plan to examine its use after the next release.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -402,7 +402,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "For your manager, a concrete proposal is a relief. She can close the review knowing what she will tell the director."
+              "text": "The manager can now describe an assigned action and its planned review to the director, instead of relying on a general assurance that everyone will be more careful."
             }
           ],
           "next": "d3-the-score"
@@ -415,7 +415,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Your manager adds it to the list. A refresher next month may help, but the template still drops blank fields tomorrow, and nobody has been asked to check row counts.",
+          "consequence": "Your manager records the proposed refresher, but no interim check or template revision is assigned before the next working day. Additional instruction may help analysts, while the existing join can continue excluding blank-language cases from the overall comparison.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -436,7 +436,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The review closes. The template is unchanged. The next table built from it will drop the same cases.",
+          "consequence": "The review ends without a specific change to the template or the checks required before a table is released. A subsequent analysis using the unchanged join would exclude the same category of records unless someone identifies and corrects it.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -462,7 +462,7 @@
   ],
   "this_week": [
     "Add one row-count or record-count check to a table or dashboard you send out, and note what it would have caught.",
-    "If you find an error in work already used by someone else, tell your manager the same day, with both figures written down.",
+    "If you confirm an error in a result already used, promptly alert the person or area responsible under your team’s correction procedure. Show the original and corrected figures.",
     "Read one report line that claims something about how staff feel, and ask what evidence it rests on and what it cannot show."
   ],
   "sources": [
