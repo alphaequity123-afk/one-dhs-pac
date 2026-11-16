@@ -5,7 +5,8 @@ import { databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
 import { AREAS } from "@/lib/workforce/areas";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
-import { areaResources } from "@/lib/workforce/resources";
+import { areaCollections, areaResources } from "@/lib/workforce/resources";
+import { AREA_DOORS } from "@/lib/workforce/area-doors";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,10 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
   const area = AREAS.find(a => a.id === id);
   if (!area) notFound();
   const family = parseFamily((await cookies()).get(FAMILY_COOKIE)?.value);
-  const resources = await areaResources(area.id, family);
+  const door = AREA_DOORS[area.id];
+  const [resources, collections] = await Promise.all([areaResources(area.id, family), areaCollections(area.id, door?.collections.map(([c]) => c) ?? [])]);
+  const line = (id: string) => door?.collections.find(([c]) => c === id)?.[1];
+  const ordered = door ? door.collections.map(([c]) => collections.find(x => x.id === c)).filter((x): x is NonNullable<typeof x> => Boolean(x)) : collections;
   const parent = AREAS.find(a => a.id === area.parent);
   const children = AREAS.filter(a => a.parent === area.id);
   return <div className="shell">
@@ -24,6 +28,14 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
     <h1>{area.title}</h1>
     <p className="reading">{area.about}</p>
     {children.length ? <p className="meta">Includes {children.map((c, i) => <span key={c.id}>{i ? ", " : ""}<Link href={`/areas/${c.id}`}>{c.title}</Link></span>)}</p> : null}
+    {ordered.length ? <><h2>Collections</h2>
+      <ul className="cards">{ordered.map(c => <li className="card" key={c.id}>
+        <h3><Link href={`/library?collection=${c.id}`}>{c.title}</Link></h3><p>{line(c.id) ?? `${c.count} resources`}</p>
+      </li>)}</ul></> : null}
+    {door?.tools.length ? <><h2>Tools</h2>
+      <ul className="cards">{door.tools.map(([label, href, text]) => <li className="card" key={href}>
+        <h3><a href={href}>{label}</a></h3><p>{text}</p>
+      </li>)}</ul></> : null}
     <h2>Specific to this area</h2>
     {resources.length ? <ul className="list">{resources.map(r => <li key={r.slug}>
       <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>

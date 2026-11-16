@@ -1,0 +1,393 @@
+{
+  "_review": {
+    "reviewer": "independent content review, simulations set B",
+    "date": "2026-11-15",
+    "method": "Each file read in full and run through scripts/trainings/check.ts --simulation (all five print ok). Cultural humility claims were checked against the 29 records in data/trainings/sources/cultural-humility.json by phrase search. Wording rules were checked by search for we/us/our, AI, tutor, office, DEI, voluntary, optional, correct, wrong and score (every hit is quoted dialogue or an in-scene fact, not program voice or grading). Path continuity was traced for every choice into its next decision.",
+    "cross_cutting": [
+      {
+        "category": "teaching",
+        "problem": "In all 25 decisions across the five files, the strong choice is the longest option, usually 2 to 3 times the length of the others (for example 59 words against 9, 19 and 20 in eligibility d3). A learner can find the strong choice by its length alone, which works against 'strong choice clear but not obvious'.",
+        "fix": "Cut each strong choice to about 20 to 28 words by keeping the core move and moving the detail into the consequence. Give the medium choice (the 'good but incomplete' option) one concrete detail so that it reads as a real professional option. Exact shorter text for every main-decision strong choice is given in each family's issues."
+      },
+      {
+        "category": "teaching",
+        "problem": "Several weaker choices have consequences that jump forward in time (a week later, the next visit, the hour ends, he leaves, applications close), but the recovery decision they lead to is set back in the original moment. The story then contradicts itself on that path. In one finance path the applicant never applies, but the debrief still discusses his scored proposal.",
+        "fix": "Keep each recovery-bound consequence inside the moment and point toward the later cost instead of narrating it. Exact rewrites are listed per family."
+      }
+    ]
+  },
+  "eligibility-public": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "d1-opening/ask-how.text and .consequence",
+        "category": "harm",
+        "text": "Ask Ines how she would like this call to go: whether she wants Teo to help, which language she wants to use, and whether an interpreter would be useful today. ... Ines says she wants to try in English and wants Teo to stay to help with hard words.",
+        "problem": "Language access practice: the strong choice does not say that an interpreter costs her nothing or that she can ask for one at any point, and it leaves a family member interpreting 'hard words' on an eligibility call without saying so. Staff could learn that a relative helping in place of an interpreter is the model outcome. The other half of the move, asking rather than guessing, is strong and stays.",
+        "fix": "Text: \"Ask Ines how she would like this call to go: which language she wants to use, whether she would like an interpreter at no cost, and whether she wants Teo to help. Say what you need before discussing her case with him.\" In the consequence, after \"...help with hard words.\", add: \"You tell her she can ask for an interpreter at any point in the call.\""
+      },
+      {
+        "where": "d2-the-facts/promise-reopen.consequence",
+        "category": "teaching",
+        "text": "A week later she gets another letter asking for proof. When she calls back, a different worker tells her nothing was promised.",
+        "problem": "Timeline break. The choice leads to r2-redirect, which says \"There is still time on the call.\" The learner has already been told what happens a week later.",
+        "fix": "\"Ines thanks you and sounds relieved. Teo asks, ‘So we don’t need to send anything now?’ You realize reopening depends on the form and proof, and that decision is not yours to make on this call. If she hangs up now, she may wait for a reopening that never comes.\""
+      },
+      {
+        "where": "d2-the-facts/list-options.consequence",
+        "category": "teaching",
+        "text": "She later uploads three pay stubs from the wrong month, because the question she had, which ones count, never came up.",
+        "problem": "Same timeline break into r2-redirect (\"There is still time on the call\").",
+        "fix": "\"Your list is clear and complete. Ines says she has no questions. Then, as you start to close, you hear her ask Teo quietly which pay stubs to send. He is not sure either. The question she had, which ones count, has not come up.\""
+      },
+      {
+        "where": "d3-the-note/renewal-explained, feedback normalize-reframe",
+        "category": "accuracy",
+        "text": "A private change of mind does not repair what the record keeps saying.",
+        "problem": "Slight overstatement. The source (cultural-humility-in-everyday-public-service) says: \"If the old account remains in a record or routine, a private change of mind may not repair its effects.\"",
+        "fix": "\"A private change of mind may not repair what the record keeps saying.\""
+      },
+      {
+        "where": "d1-opening/guess-language, feedback normalize-reframe",
+        "category": "accuracy",
+        "text": "The readings are plain on this. Do not infer meaning from identity, an accent or appearance.",
+        "problem": "This traces correctly (dc-s31: \"Do not infer one from identity, an accent, appearance or a presumed community rule\"). Listed only to confirm it. No change needed, but the fragment reads oddly aloud.",
+        "fix": "Optional for speaking: \"The readings are plain on this: do not infer meaning from identity, an accent or appearance.\""
+      },
+      {
+        "where": "d2-the-facts.setup",
+        "category": "realism",
+        "text": "The case shows the renewal can still be processed if the form and proof of income arrive by the date in the notice.",
+        "problem": "Low risk. It is framed as what this case shows and ties to 'the date in the notice' instead of stating a real reconsideration period, which is the right approach. Keep it. Do not add a specific number of days or months anywhere in narration.",
+        "fix": "No change. If a facilitator note is added, use: \"Reinstatement and renewal timelines vary by program; check the current procedure with the person or area responsible.\""
+      },
+      {
+        "where": "d1-opening/ask-how.text",
+        "category": "teaching",
+        "text": "(44 words, strong; others 18 to 26)",
+        "problem": "The strong choice is the longest by far (see cross-cutting).",
+        "fix": "Use the shortened language-access text above (about 38 words). If that is still too long, cut it to: \"Ask Ines which language she wants to use, whether she would like an interpreter at no cost, and whether she wants Teo to help.\""
+      },
+      {
+        "where": "d2-the-facts/task-only.text",
+        "category": "teaching",
+        "text": "(48 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Ask only what the renewal needs: her income and which proof she can get. Say what is fixed and what she can choose, like how to send it.\""
+      },
+      {
+        "where": "d3-the-note/her-words-forward.text",
+        "category": "teaching",
+        "text": "(59 words; new-label is 9)",
+        "problem": "Strong choice length tell. It is also too long to speak as one option.",
+        "fix": "\"Write what she asked and how she chose to communicate, correct the interpreter record through your unit’s process, and send the pay stub gap to the person or area responsible for notices.\" The consequence already shows the follow-through to Ines."
+      }
+    ],
+    "strengths": [
+      "This is the strongest set for the source rule. Every coaching claim traces to a reading, including the 'form not returned vs not interested' distinction, 'practical help must not depend on sharing a personal history', the note traveling downstream to 'fewer choices', and 'a promise beyond authority can undermine trust'.",
+      "The old note, 'Client unresponsive. Declined interpreter.', turns out to be an inference built on the wrong interpreter language. It is a realistic eligibility situation that teaches how records carry assumptions.",
+      "The weak choices are believable kindnesses or time-savers under queue pressure, not caricatures. The coaching normalizes the pressure before it reframes.",
+      "The strong note keeps the claim about the notice honest: 'one account names a gap worth checking. It does not prove every notice fails every person.'",
+      "Permission to discuss the case with Teo is handled lightly but correctly: 'check what the case rules need'.",
+      "The this_week actions are concrete and right-sized for call-line staff."
+    ]
+  },
+  "data-research": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "r1-rewrite.setup",
+        "category": "teaching",
+        "text": "Before the draft goes to the partners, you read it again with their question in mind",
+        "problem": "Timeline break. All three choices that lead here (keep-draft, add-brief, drop-results) have already shown a partner reading the advance copy or the review. 'Before the draft goes to the partners' contradicts that.",
+        "fix": "\"A partner’s comment on the advance copy is in front of you. The session is next week, and the draft can still change. You read the finding again: is it saying what the data shows, or something more?\""
+      },
+      {
+        "where": "d2-the-session/promise-rerun.consequence",
+        "category": "teaching",
+        "text": "Back at your desk, you find the survey did not collect detail at that level ... You have to write to the partners and take the promise back.",
+        "problem": "Timeline break. This leads to r2-whats-it-for, which is set in the room with twenty minutes left.",
+        "fix": "\"The room warms. Then you check the codebook on your laptop: the survey did not collect detail at that level, and your unit’s small-number rules would block most split tables anyway. You will have to take the promise back. Joaquin sees your face change.\""
+      },
+      {
+        "where": "d2-the-session/seek-signoff.consequence",
+        "category": "teaching",
+        "text": "The hour ends without sign-off, and the concerns go into a file for a survey that is two years away.",
+        "problem": "Timeline break into r2 (\"There are twenty minutes left\").",
+        "fix": "\"The partners listen politely. Dara says she cannot sign off on categories that erase her members. Joaquin asks what the meeting is for if nothing can change. Forty minutes are gone, and the concerns are headed for a file for a survey that is two years away.\""
+      },
+      {
+        "where": "d3-the-report/accurate-claims.consequence",
+        "category": "teaching",
+        "text": "Corinne pushes back, then agrees once you show that the letter went out in English only.",
+        "problem": "This is a new and important fact that appears only on the strong path, so the strong choice wins partly through information the other paths never get. This weakens the comparison for learners who replay.",
+        "fix": "Move the fact into the d3 setup: \"...and no complaints have come in since. The letter went out in English only.\" Then the consequence becomes: \"Corinne pushes back, then agrees when you point out that the letter reached people in one language.\""
+      },
+      {
+        "where": "d3-the-report/use-corinnes-line, feedback normalize-reframe",
+        "category": "accuracy",
+        "text": "The wording of an evidence claim, though, is part of your work, and accuracy is the thing you bring.",
+        "problem": "This is fine and in role. Flagged only to confirm it is consistent with learner_role ('The program’s decisions... belong to the person or area responsible'). No change.",
+        "fix": "No change."
+      },
+      {
+        "where": "d1-the-finding/observation-and-questions.text",
+        "category": "teaching",
+        "text": "(45 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Report what the data shows, fewer returns and a lower share who understand their plan, with counts and limits. Name the survey’s two languages. List possible reasons as open questions.\""
+      },
+      {
+        "where": "d2-the-session/explain-whats-open.text",
+        "category": "teaching",
+        "text": "(49 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Say what is fixed, the data and the date, and what is still open: wording, limits, how categories are shown and the next survey. Then ask what they see.\" Move 'nobody is there to speak for a whole community' into the consequence: \"You add that no one is there to speak for a whole community.\""
+      },
+      {
+        "where": "d3-the-report/accurate-claims.text",
+        "category": "teaching",
+        "text": "(47 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Report the letter as an action whose effect is not yet known, and state whose experience the survey missed. Send partners a short note on what their input changed and what did not.\""
+      },
+      {
+        "where": "d2-the-session (Wren)",
+        "category": "teaching",
+        "text": "Wren, from the third organization, has not spoken yet.",
+        "problem": "This is a good setup detail, but no choice or feedback models inviting a quiet participant without singling her out. The point lands by luck in the strong consequence.",
+        "fix": "Add a feed-forward to explain-whats-open: \"If someone has not spoken, offer a route that does not put them on the spot: ‘Anyone who would rather send thoughts after today can write to me by Friday.’\""
+      }
+    ],
+    "strengths": [
+      "The situation is real analyst work: low returns from people whose preferred language is not English, a methods checklist saying 'Language access: yes', a combined category, and a legislative deadline. Research staff will recognize the pressure.",
+      "It applies the source's 'observation vs added reason' distinction directly to a written finding ('less engaged'). It is the cleanest transfer of the corpus to data work in the set.",
+      "The add-brief choice teaches the corpus limit exactly: a brief can prepare a question but cannot answer for people in your data, and 'a source has a time, place and purpose' (dc-i27).",
+      "It keeps the unit's own small-number rules as the authority and does not invent a suppression threshold.",
+      "d3 separates action, effect and missing feedback ('no complaints is missing information, not proof'), which traces to dc-s31 ('Missing feedback cannot be labeled satisfaction') and dc-i26 ('Nothing useful happened because an outcome was not measured').",
+      "The partners are fully drawn (Dara, Joaquin, Wren) and each adds distinct knowledge. None is a spokesperson caricature, and ask-to-represent coaches against tokenizing.",
+      "The hand-them-draft recovery choice catches a subtle harm: giving staff work to unpaid partners (dc-i26: 'Hand over staff work')."
+    ]
+  },
+  "finance-contracts": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "d1-the-question/same-for-all.consequence",
+        "category": "teaching",
+        "text": "Nuno does not reply. His organization does not apply. When applications close, almost every proposal comes from organizations that have held state grants before.",
+        "problem": "Timeline break. This leads to r1-should-not-bother, where Nuno writes back and 'the question period still has ten days.'",
+        "fix": "\"Your answer is accurate to the document. Two days pass with no reply. If nothing changes, almost every proposal will come from organizations that have held state grants before.\""
+      },
+      {
+        "where": "r1-should-not-bother/resend-solicitation.consequence",
+        "category": "teaching",
+        "text": "Nuno does not answer. His organization does not apply.",
+        "problem": "Path contradiction. This leads to d2 and then to d3-the-debrief, which says 'Nuno’s organization scored well on approach but was not funded.' On this path he never applied.",
+        "fix": "\"Nuno replies with one line: they will try, but meeting the audit and the page count means pulling staff from families for weeks. His proposal arrives on the last day, thinner than it could have been.\""
+      },
+      {
+        "where": "d2-the-panel/adjust-later.consequence",
+        "category": "teaching",
+        "text": "Your adjustment is spotted in the score review. ... now the whole panel’s results for this proposal have to be checked again.",
+        "problem": "Timeline break. This leads to r2-the-scores, where 'The panel has not been dismissed.'",
+        "fix": "\"As you open the score sheet, Simone asks what you are changing. It is not your role to change a reviewer’s score. If you did, the whole panel’s results for this proposal would have to be checked again. Glen’s comment is still in the file.\""
+      },
+      {
+        "where": "d1-the-question/requirement-or-habit.consequence",
+        "category": "realism",
+        "text": "The check shows the financial requirement for a grant this size can be met with statements like Nuno’s.",
+        "problem": "This risks being taken as a real rule. Grants staff could take away that reviewed statements are acceptable below some award size. Real financial-review and audit requirements depend on grants policy and law that the course should not state. Keep the outcome fictional to this grant and drop the size-based framing.",
+        "fix": "\"The person responsible for grants policy confirms that, for this program, the financial review can use statements like Nuno’s; the audit requirement had been copied from the larger contracts.\" In check-and-date (r1), promise-waiver feed-forward and this_week, change \"for a grant this size\" to \"for this grant\"."
+      },
+      {
+        "where": "d2-the-panel.setup",
+        "category": "teaching",
+        "text": "On Proposal 14, Glen says...",
+        "problem": "The story implies but never says that Proposal 14 is Nuno's. d3's 'scored well on approach... capacity scores were lower' only connects if it is. Learners may miss the link that makes the debrief land.",
+        "fix": "Start the setup with: \"You facilitate the review panel. Proposal 14 is from Nuno’s organization.\""
+      },
+      {
+        "where": "d1-the-question/requirement-or-habit.text",
+        "category": "teaching",
+        "text": "(41 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Find out which requirements come from grants policy or law and which were carried over from the older solicitation. Ask the person or area responsible, and post the answer for all applicants.\""
+      },
+      {
+        "where": "d2-the-panel/back-to-criteria.text",
+        "category": "teaching",
+        "text": "(45 words; side-with-simone is 9)",
+        "problem": "Strong choice length tell. The weak options are very short.",
+        "fix": "Strong: \"Bring the panel back to the published criteria. Ask each reviewer what in the proposal supports their view, Glen’s and Simone’s alike.\" Make the weak option longer: side-with-simone: \"Agree with Simone. She knows the community, and her view balances Glen’s concern about the plan.\""
+      },
+      {
+        "where": "d3-the-debrief/acknowledge-and-carry.text",
+        "category": "teaching",
+        "text": "(49 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Acknowledge his point without defending the process. Walk through how the proposal scored on each criterion, then take his point to the team drafting the next solicitation and tell him when he will hear back.\""
+      },
+      {
+        "where": "d2-the-panel/back-to-criteria.consequence",
+        "category": "accuracy",
+        "text": "Simone finds the proposal’s own data on how families found them last year, which is stronger than her general view.",
+        "problem": "This is fine. It models the source's 'a claim about how a community is turns background into a stereotype' (cultural-humility-vs-checklist--when-a-fact-sheet-is-a-trap) for a favorable claim as well. Confirmed only. No change.",
+        "fix": "No change."
+      }
+    ],
+    "strengths": [
+      "The scenario is very recognizable to grants staff: a solicitation built from an older statewide one, audited statements, a 25-page narrative, portal-only upload, and small organizations that have never held a state grant.",
+      "'Requirement or habit' gives the corpus idea 'equal wording does not establish equal access' (cultural-humility-in-professional-judgment) a concrete grants form.",
+      "It models the right public-procurement move: answer through the person or area responsible and publish to every applicant. The promise-waiver consequence shows why a one-off answer is unfair.",
+      "The panel decision catches both the unfavorable shortcut (Glen's 'professional') and the favorable stereotype (Simone's 'They won't go to a formal clinic'). Reviewers rarely get this taught, and neither colleague is a caricature: Glen 'admits the plan is described clearly'.",
+      "adjust-later and average-and-move show realistic integrity stakes for public money.",
+      "The debrief keeps honest limits: Nuno is not funded, nothing is decided for the next round, 'and you say that too.'"
+    ]
+  },
+  "enterprise-services": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "d3-decision/accurate-and-plain, feedback affirm-extend",
+        "category": "accuracy",
+        "text": "That is what the readings mean by honest partnership in a decision you still own.",
+        "problem": "The readings' partnership idea (dc-i26 build-partnership) is about contributors informing a choice. A human services judge must stay impartial between the parties, and calling the appellant's testimony 'partnership' misapplies the source in an adjudication setting. The accurate point is accounting for how someone's account was weighed, including what did not change.",
+        "fix": "\"You accounted for how her testimony was weighed, including the part that did not change the result and why. The readings ask for that honesty about what changed and what did not. Naming the interpretation issue keeps a gap visible instead of burying it.\""
+      },
+      {
+        "where": "d3-decision/accurate-and-plain, feedback feed-forward",
+        "category": "realism",
+        "text": "Consider sending the interpretation issue to the person or area responsible for the assessment tool, as one hearing’s example...",
+        "problem": "A judge contacting a program area about an issue from a pending or decided case can raise impartiality and communication-outside-the-record concerns. Hearing staff may not have a direct route, and the course should not suggest one.",
+        "fix": "\"Ask how your division passes along issues a hearing brings to light, like an assessment term that does not interpret well, so it can reach the person or area responsible without stepping outside your role. Treat it as one hearing’s example, not proof that every assessment has the problem.\""
+      },
+      {
+        "where": "r2-she-was-answering.setup",
+        "category": "teaching",
+        "text": "Mireille speaks up: “She was answering. You just didn’t let her finish.”",
+        "problem": "This fits the yes-no and let-it-pass paths. On the cultural-explanation path, the judge did not cut Odile off; the judge explained her through a group. The setup then misreads what just happened.",
+        "fix": "\"Mireille speaks up: ‘She was answering. Let her finish what she was saying.’ Odile is quiet.\""
+      },
+      {
+        "where": "learner_role / background",
+        "category": "realism",
+        "text": "You are a human services judge in the DHS Appeals Division.",
+        "problem": "This family also covers legal, HR, equity, communications and training staff, and most of them will never run a hearing. The scenario is realistic for appeals but may read as someone else's job to the rest of the family. BRIEF.md lists 'an HR investigation or hiring panel, a public message, a training design' as equally valid settings.",
+        "fix": "Keep the hearing. Add one sentence to the end of background: \"If your work is HR, communications, legal or training, the same three moments come up in an interview, a public message or a course: who understands the process, how someone’s account is recorded, and what the final document says about them.\" Also add a facilitator version note that says the same."
+      },
+      {
+        "where": "d1-opening/check-and-explain.text",
+        "category": "teaching",
+        "text": "(53 words)",
+        "problem": "Strong choice length tell. It is also the hardest of the set to speak as one option.",
+        "fix": "\"Check that Odile can hear the interpreter clearly. Explain in plain words what you decide, what you do not, and the roles people can have. Ask what help she wants from her sister.\""
+      },
+      {
+        "where": "d2-testimony/plain-follow-up.text",
+        "category": "teaching",
+        "text": "(52 words)",
+        "problem": "Strong choice length tell. Its last sentence is guidance, not an action.",
+        "fix": "\"Note what she said, not how she said it. Ask a plain follow-up about what you need: how often bad days happen and what help she needs then.\" Move 'Weigh credibility on the evidence, not on the order her answers come in' into the affirm-extend feedback."
+      },
+      {
+        "where": "d3-decision/accurate-and-plain.text",
+        "category": "teaching",
+        "text": "(48 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Describe her testimony in her terms and how it was weighed, state the result and reasons, including what did not go her way, and name the interpretation issue. Write it plainly.\""
+      },
+      {
+        "where": "d3-decision/accurate-and-plain.text",
+        "category": "realism",
+        "text": "...and explain how to seek further review.",
+        "problem": "This is fine and correctly unspecific. Do not add a number of days for reconsideration or an appeal in any revision; the options and deadlines are set elsewhere. Confirmed only.",
+        "fix": "No change. If detail is wanted, use \"explain the further review options as your division’s procedure states them.\""
+      }
+    ],
+    "strengths": [
+      "This is credible hearing work: a phone hearing, a vendor interpreter with a bad line, a sister who 'sees it every day', a county representative calling the appellant evasive, a recommended decision, and back-to-back calendars.",
+      "It uses the corpus's interpreter-contract example directly ('A contract establishes an arrangement, not the experience of obtaining support', cultural-humility-vs-checklist--when-the-checklist-is-the-right-tool).",
+      "The cultural-explanation choice teaches that a sympathetic group explanation is still inference, and adds the stake specific to judges: impartiality. It traces to 'not fixed traits or national categories'.",
+      "Disability is handled in a person-centered way. Odile's own account of her hands and her bad days is what restores the bathing hours, and the sister's role is Odile's choice.",
+      "rule-for-her keeps the source limit that cultural humility 'does not require abandoning expertise or agreeing to every request'. Responsibilities stay intact.",
+      "Brent is not a villain: he 'has no objection', asks a fair follow-up and benefits from a clear record."
+    ]
+  },
+  "admin-support": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "d1-at-the-desk/late-rule.consequence and r1-the-door.setup",
+        "category": "teaching",
+        "text": "He takes the new appointment and leaves. ... [r1] Paulo says, “I know the address. I couldn’t find the door.” Jill looks at you.",
+        "problem": "Timeline break. Paulo has left, then speaks in the recovery. The r1 line also repeats point-to-address's consequence word for word, so on that path the learner hears it twice.",
+        "fix": "late-rule consequence: \"Paulo says he was here on time, outside. He picks up his coat. Hana, who might have had time to see him briefly, does not know he is here. Nothing about the doors has reached anyone.\" r1 setup: \"Paulo says, ‘I was here. I just couldn’t find the door.’ Jill looks at you.\""
+      },
+      {
+        "where": "d2-next-visit/book-from-file.consequence",
+        "category": "teaching",
+        "text": "At the next visit, the interpreter arrives and Paulo says he does not need one.",
+        "problem": "Timeline break. This leads to r2-the-booking ('The visit is still a week away').",
+        "fix": "\"You book it. As you read the confirmation back, Paulo frowns: ‘An interpreter? For me?’ He asks what else his file says about him. Nobody has asked who else might join.\""
+      },
+      {
+        "where": "d2-next-visit/skip-interpreter.consequence",
+        "category": "teaching",
+        "text": "At the meeting, Paulo asks whether his wife can join by phone with an interpreter. There is no time to arrange one.",
+        "problem": "Same timeline break into r2.",
+        "fix": "\"You book it without support. As he turns to go, Paulo asks whether his wife could join by phone, and whether she could have an interpreter. Nothing in the booking allows for that.\""
+      },
+      {
+        "where": "d3-the-routine/fix-the-route.consequence",
+        "category": "teaching",
+        "text": "“Use the glass doors facing the parking lot, marked Visitor Entrance”",
+        "problem": "Internal inconsistency. The background says the public entrance 'is not marked from the sidewalk', and r1 mentions only 'the small sign by the parking lot'. Template wording that points to a 'Visitor Entrance' marking that may not exist would repeat the problem.",
+        "fix": "\"The communications team adds ‘The public entrance is the glass doors facing the parking lot’ to the template, and a request for a clearer sign goes to facilities.\""
+      },
+      {
+        "where": "d1-at-the-desk/late-rule.text",
+        "category": "realism",
+        "text": "Explain that visitors more than fifteen minutes late have to reschedule, and offer the next opening.",
+        "problem": "Low risk. A specific fifteen-minute cutoff can be read as a real DHS rule. The feedback already calls it 'a lateness practice'.",
+        "fix": "\"Explain that late arrivals usually have to reschedule, and offer the next opening.\""
+      },
+      {
+        "where": "d2-next-visit/ask-paulo.consequence",
+        "category": "harm",
+        "text": "Paulo’s record now says English for him, interpreter by phone for his wife.",
+        "problem": "Minor. Recording a third person's language need in Paulo's visitor record should follow what the record is meant to hold. This is handled in d3, but no wording reminds staff of it.",
+        "fix": "In d3 fix-the-route consequence: \"Paulo’s record now says English for him, with an interpreter by phone for the person joining him, as he asked.\""
+      },
+      {
+        "where": "d1-at-the-desk/hear-and-help.text",
+        "category": "teaching",
+        "text": "(52 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Say you are sorry it was hard to find and ask which part of the directions did not help. Call Hana to see what time is left, and let Paulo choose.\""
+      },
+      {
+        "where": "d2-next-visit/ask-paulo.text",
+        "category": "teaching",
+        "text": "(52 words)",
+        "problem": "Strong choice length tell.",
+        "fix": "\"Ask Paulo how he wants to communicate and whether he wants an interpreter, in which language. Offer a seat near the entrance and a call when Hana is ready, without asking why.\""
+      },
+      {
+        "where": "d3-the-routine/fix-the-route.text",
+        "category": "teaching",
+        "text": "(58 words)",
+        "problem": "Strong choice length tell. It is the longest choice in the set.",
+        "fix": "\"Update Paulo’s record, send a clearer entrance line and his words to the person or area responsible for the template, and plan to ask the next visitors whether they found the door.\""
+      }
+    ],
+    "strengths": [
+      "This is the corpus's own 'correct address and unclear entrance' example, carried into real front-desk work. The source fit is exact (cultural-humility-in-professional-judgment; cultural-humility-in-everyday-public-service: 'Repeated dismissal favors insider knowledge').",
+      "The interpreter twist (the support was for his wife) teaches 'ask, do not read the file' without lecturing. The file and the way he speaks are both treated as guesses.",
+      "Disability is handled well: the seat and the call are offered without asking why, and ask-condition shows the public-desk cost of a health question in front of a coworker.",
+      "Jill is an ordinary coworker, not a foil. The feedback gives her perspective ('Paulo’s account shows her something about the building she cannot see from behind the desk').",
+      "d3 keeps claims honest: the fix is 'untested until then', and 'One still tried the side doors first. You pass that on too.'",
+      "Authority is accurate for AFSCME support roles: the learner proposes, communications owns the template, and edit-template shows why changes made around the process do not last."
+    ]
+  }
+}
