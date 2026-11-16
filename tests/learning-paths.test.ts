@@ -3,7 +3,7 @@ import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { JOB_FAMILY_IDS } from "../lib/workforce/matrix";
-import { LEARNING_PATHS, matchingFamilies, pathsForFamily, learningHref } from "../lib/learning/paths";
+import { LEARNING_PATHS, matchingFamilies, pathsForFamily, learningHref, practiceHref } from "../lib/learning/paths";
 import decisions from "../data/kb/decisions.json";
 import review from "../data/workforce/learning-level-review.json";
 
@@ -47,5 +47,21 @@ describe("learning navigation and source coverage", () => {
     expect(url.searchParams.get("q")).toBe("data & policy");
     expect(url.searchParams.get("family")).toBe("data-research");
     expect(url.searchParams.has("tier")).toBe(false);
+  });
+});
+
+ describe("practice handoff", () => {
+  it("preserves practice parameters and the role/pathway return context", () => {
+    for (const path of LEARNING_PATHS) {
+      const url = new URL(practiceHref(path, "data-research"), "https://example.test");
+      const original = new URL(path.practice.href, "https://example.test");
+      expect(url.pathname).toBe(original.pathname);
+      for (const [key, value] of original.searchParams) expect(url.searchParams.get(key)).toBe(value);
+      expect(url.searchParams.get("learningPath")).toBe(path.id);
+      expect(url.searchParams.get("learningFamily")).toBe("data-research");
+    }
+  });
+  it("does not carry an unrecognized role", () => {
+    expect(practiceHref(LEARNING_PATHS[0], "unknown")).not.toContain("learningFamily");
   });
 });

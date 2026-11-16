@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEARNING_PATHS, learningHref } from "@/lib/learning/paths";
+import { LEARNING_PATHS, learningHref, practiceHref } from "@/lib/learning/paths";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { pathwayCourses } from "@/lib/learning/catalog";
 
@@ -17,7 +17,7 @@ export async function LearningContext({ slug, pathId, familyId }: { slug: string
     <p>Course {index + 1} of {path.steps.length} · {path.steps[index].purpose}</p>
     <nav aria-label="Learning sequence steps">
       {previous && available.some(c => c.slug === previous.slug) ? <Link href={href(previous.slug)}>Previous course</Link> : null}
-      {next && available.some(c => c.slug === next.slug) ? <Link href={href(next.slug)}>Next: {available.find(c => c.slug === next.slug)?.title}</Link> : !next ? <a href={path.practice.href}>Apply: {path.practice.title}</a> : <Link href={learningHref({ task: path.id, family })}>Return to the pathway</Link>}
+      {next && available.some(c => c.slug === next.slug) ? <Link href={href(next.slug)}>Next: {available.find(c => c.slug === next.slug)?.title}</Link> : !next ? <a href={practiceHref(path, family)}>Apply: {path.practice.title}</a> : <Link href={learningHref({ task: path.id, family })}>Return to the pathway</Link>}
     </nav>
   </aside>;
 }

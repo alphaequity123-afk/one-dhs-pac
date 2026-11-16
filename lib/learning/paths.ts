@@ -81,3 +81,11 @@ export function learningHref(values: Record<string, string | undefined | null>) 
   for (const [key, value] of Object.entries(values)) if (value) query.set(key, value);
   return `/learn${query.size ? `?${query}` : ""}`;
 }
+
+/** Carry the learning context across the agency/division document boundary. */
+export function practiceHref(path: LearningPath, family?: string | null) {
+  const url = new URL(path.practice.href, "https://agency.invalid");
+  url.searchParams.set("learningPath", path.id);
+  if (JOB_FAMILIES.some(f => f.id === family)) url.searchParams.set("learningFamily", family!);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
