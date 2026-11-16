@@ -1188,6 +1188,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-58f946d7272cb71d0e811db4",
+      "slug": "gc-career-pathways-succession",
+      "legacyHref": "/courses/gc-career-pathways-succession",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-career-pathways-succession.json",
+      "sourceRecordId": "gc-career-pathways-succession",
+      "sourcePath": [],
+      "sourceSha256": "28b1e55e7560590edcf7c1d82686214d6c50db800d5a73c616c93293cb373bb9",
+      "readingSha256": "062d2cbfeddc2d288ff0939d451e6821164d93548ef5da2060e669a1d5a812b6",
+      "bodySha256": "dc8f7e8ed11cb8efd7c4e575dbd900a3099f288fa89a69d0dffaa6b118563f22",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-career-complete-review.json",
+        "receiptSha256": "56113677105b1f5b5ef120735704802a5ca56d01a256adea4fd2c2fda79c254c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-3d70c5dda3e462665bd470ca",
+      "slug": "gc-career-pathways-succession--making-pathways-visible",
+      "legacyHref": "/courses/gc-career-pathways-succession/gc-career-pathways-succession-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-career-pathways-succession.json",
+      "sourceRecordId": "gc-career-pathways-succession",
+      "sourcePath": [],
+      "sourceSha256": "28b1e55e7560590edcf7c1d82686214d6c50db800d5a73c616c93293cb373bb9",
+      "readingSha256": "ca62bee5d26cd37f4d3203a8cfcda64ef016d2a39617a871e8e913ec240bd645",
+      "bodySha256": "7478daac8de2ef7a10ec82bcd065eff7c5ab901a2f91db34c0f19ac6d3839e14",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-career-complete-review.json",
+        "receiptSha256": "56113677105b1f5b5ef120735704802a5ca56d01a256adea4fd2c2fda79c254c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ab464d5578b79ca51e056f2e",
+      "slug": "gc-career-pathways-succession--fair-development-assignments-conversations-and-spo",
+      "legacyHref": "/courses/gc-career-pathways-succession/gc-career-pathways-succession-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-career-pathways-succession.json",
+      "sourceRecordId": "gc-career-pathways-succession",
+      "sourcePath": [],
+      "sourceSha256": "28b1e55e7560590edcf7c1d82686214d6c50db800d5a73c616c93293cb373bb9",
+      "readingSha256": "3afc34543f17ba15e996b230a32918fbdcdc0f2f6253532f2b599399e5255f54",
+      "bodySha256": "836736d879639cd5e5e7cb1bde68693b65c2cecd254eb312edd7d4195fe5aa89",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-career-complete-review.json",
+        "receiptSha256": "56113677105b1f5b5ef120735704802a5ca56d01a256adea4fd2c2fda79c254c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ddd8941525eeaf6510f33e1f",
+      "slug": "gc-career-pathways-succession--succession-planning-without-fit-bias",
+      "legacyHref": "/courses/gc-career-pathways-succession/gc-career-pathways-succession-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-career-pathways-succession.json",
+      "sourceRecordId": "gc-career-pathways-succession",
+      "sourcePath": [],
+      "sourceSha256": "28b1e55e7560590edcf7c1d82686214d6c50db800d5a73c616c93293cb373bb9",
+      "readingSha256": "c62b3afb8dc538226c795c747f07cf81fb1ac80c416a1cc1dcb726fd56db0401",
+      "bodySha256": "051b559637eb10611098af0fc74c93231a5dc87c916a8a857bc90ff7ec4f5672",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-career-complete-review.json",
+        "receiptSha256": "56113677105b1f5b5ef120735704802a5ca56d01a256adea4fd2c2fda79c254c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-28d993ba17f49fe1a345b01c",
+      "slug": "gc-career-pathways-succession--acting-assignments-and-knowing-when-to-bring-in-hr",
+      "legacyHref": "/courses/gc-career-pathways-succession/gc-career-pathways-succession-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-career-pathways-succession.json",
+      "sourceRecordId": "gc-career-pathways-succession",
+      "sourcePath": [],
+      "sourceSha256": "28b1e55e7560590edcf7c1d82686214d6c50db800d5a73c616c93293cb373bb9",
+      "readingSha256": "e8404484ff41dae842994052b9de1319ce321ca60e58fb857cf25b6dac26b585",
+      "bodySha256": "cfe0b18fe6cba29770510ef48d34691ccff5713bcead843e34154697c8492536",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-career-complete-review.json",
+        "receiptSha256": "56113677105b1f5b5ef120735704802a5ca56d01a256adea4fd2c2fda79c254c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
