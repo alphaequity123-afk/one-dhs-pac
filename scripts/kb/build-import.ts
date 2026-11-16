@@ -232,7 +232,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const revisions: EditorialRevision[] = existsSync(editorialPath) ? JSON.parse(readFileSync(editorialPath, "utf8")).revisions : [];
   const partialPath = `${root}data/editorial/partial-course-resource-revisions.json`;
   const partialRevisions: EditorialRevision[] = existsSync(partialPath) ? JSON.parse(readFileSync(partialPath, "utf8")).revisions : [];
-  const revised = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, [...revisions, ...partialRevisions]);
+  const policyPath = `${root}data/editorial/policy-resource-revisions.json`;
+  const policyRevisions: EditorialRevision[] = existsSync(policyPath) ? JSON.parse(readFileSync(policyPath, "utf8")).revisions : [];
+  const revised = process.argv.includes("--without-editorial") ? built.resources : applyEditorialRevisions(built.resources, [...revisions, ...partialRevisions, ...policyRevisions]);
   const reviewedCourses = JSON.parse(readFileSync(`${root}data/editorial/course-field-revisions.json`, "utf8")).courses;
   const attributed = process.argv.includes("--without-editorial") ? revised : syncCourseSourceAttribution(revised, reviewedCourses).resources;
   const linkRepairs = JSON.parse(readFileSync(`${root}data/editorial/link-repairs.json`, "utf8")).repairs;

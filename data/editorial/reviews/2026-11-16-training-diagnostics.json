@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "9da60a2492f4907639a930f6b4e29276ea81b8b8ae9625a662de95a78554c0df",
+      "sourceSha256": "cb75548786e3d780fa5ccbde5f930772a64c101e02a06919856d6e0febed300d",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -26,16 +26,16 @@
         {
           "version": "all-staff",
           "metrics": {
-            "words": 2033,
-            "sents": 157,
-            "asl": 12.949044585987261,
-            "fk": 5.700363492814422,
-            "fog": 7.9341677606123175,
-            "smog": 8.52369850161535,
-            "poly": 6.886374815543531,
-            "long": 19.57697983275947,
-            "short": 33.75796178343949,
-            "ease": 77.25748462471138
+            "words": 2474,
+            "sents": 142,
+            "asl": 17.422535211267604,
+            "fk": 10.016106436517244,
+            "fog": 12.304503171006639,
+            "smog": 11.837888300445236,
+            "poly": 13.33872271624899,
+            "long": 31.366208569118836,
+            "short": 12.67605633802817,
+            "ease": 54.28354389880107
           },
           "repeatedSentences": [
             {
@@ -49,47 +49,23 @@
             {
               "text": "\u201ccan i tell you something?",
               "count": 2
-            },
-            {
-              "text": "they wait for your response.",
-              "count": 2
-            },
-            {
-              "text": "the newer teammate says, \u201ci know,\u201d and the conversation ends politely.",
-              "count": 2
-            },
-            {
-              "text": "you feel better.",
-              "count": 2
-            },
-            {
-              "text": "the bus-side point still has not made it into the draft.",
-              "count": 2
-            },
-            {
-              "text": "the newer teammate is friendly with you afterward but keeps comments short and verbal from then on.",
-              "count": 2
-            },
-            {
-              "text": "the newer teammate nods.",
-              "count": 2
             }
           ],
-          "namedWorkReferences": 1
+          "namedWorkReferences": 2
         },
         {
           "version": "admin-support",
           "metrics": {
-            "words": 1089,
-            "sents": 95,
-            "asl": 11.463157894736842,
-            "fk": 4.8306774926296505,
-            "fog": 7.340084094533856,
-            "smog": 8.20500826718156,
-            "poly": 6.887052341597796,
-            "long": 17.171717171717173,
-            "short": 37.89473684210526,
-            "ease": 80.84617572857765
+            "words": 1365,
+            "sents": 68,
+            "asl": 20.073529411764707,
+            "fk": 10.876625188536956,
+            "fog": 13.450657185951304,
+            "smog": 12.551821248943646,
+            "poly": 13.553113553113553,
+            "long": 29.01098901098901,
+            "short": 5.882352941176471,
+            "ease": 52.835752262443464
           },
           "repeatedSentences": [],
           "namedWorkReferences": 1
