@@ -1,9 +1,38 @@
 {
+  "intro_by": "C6",
+  "intro": "If you choose categories, run the numbers or write findings, your words travel further than you do. I have seen one sentence in a report become the way a whole group is described for years. In this version, you write a finding, run a results session with community partners and decide what the report can honestly claim.",
+  "cast": [
+    {
+      "role": "program-manager",
+      "label": "the program manager",
+      "portrait": "C8"
+    },
+    {
+      "role": "colleague",
+      "label": "a colleague",
+      "portrait": "C4"
+    },
+    {
+      "role": "first-partner",
+      "label": "the first partner",
+      "portrait": "C5"
+    },
+    {
+      "role": "second-partner",
+      "label": "the second partner",
+      "portrait": "C7"
+    },
+    {
+      "role": "third-partner",
+      "label": "the third partner",
+      "portrait": "C2"
+    }
+  ],
   "version": "data-research",
   "level": "intermediate",
   "title": "What the Numbers Can Say",
   "learner_role": "You are a research analyst in a DHS research and evaluation unit. You choose how results are grouped, write the findings and their limits, and present them to the program that asked for the study. The program’s decisions, and the data rules your unit follows, belong to the person or area responsible.",
-  "background": "A program that oversees in-home support services asked for an analysis of a statewide survey. The survey asked people whether they can reach their case manager and whether they understand their service plan. You are reporting results by race, ethnicity and preferred language. The survey was offered online and by phone in English and one other language, and on paper in English only. Far fewer surveys came back from people whose preferred language is not English. The program manager, Corinne, needs findings for a report to the Legislature in three weeks. Partners from three community organizations have agreed to a results session next week.",
+  "background": "A program that oversees in-home support services asked for an analysis of a statewide survey. The survey asked people whether they can reach their case manager and whether they understand their service plan. You are reporting results by race, ethnicity and preferred language. The survey was offered online and by phone in English and one other language, and on paper in English only. Far fewer surveys came back from people whose preferred language is not English. The program manager needs findings for a report to the Legislature in three weeks. Three partners, one from each of three community organizations, have agreed to a results session next week.",
   "start": "d1-the-finding",
   "decisions": [
     {
@@ -20,7 +49,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Corinne likes the clarity and plans to quote the sentence in a briefing. A community partner reads the advance copy and writes back: “Less engaged? The survey was never offered in the language most of our members read.” The finding now carries a reason no one in the data supplied.",
+          "consequence": "The program manager likes the clarity and plans to quote the sentence in a briefing. A community partner reads the advance copy and writes back: “Less engaged? The survey was never offered in the language most of our members read.” The finding now carries a reason no one in the data supplied.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -45,7 +74,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Your finding is longer but harder to misread. Corinne asks why the reasons are questions instead of answers. You explain that several reasons fit the data, including the survey’s own reach, and that the partner session can help sort them out. She agrees to bring the questions to the session.",
+          "consequence": "Your finding is longer but harder to misread. The program manager asks why the reasons are questions instead of answers. You explain that several reasons fit the data, including the survey’s own reach, and that the partner session can help sort them out. She agrees to bring the questions to the session.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -87,7 +116,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The report is cleaner. It now says nothing about the people the survey reached least. Corinne reads the totals and concludes there is no meaningful difference by language. Reading the advance copy, a partner asks where their members went.",
+          "consequence": "The report is cleaner. It now says nothing about the people the survey reached least. The program manager reads the totals and concludes there is no meaningful difference by language. Reading the advance copy, a partner asks where their members went.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -105,7 +134,7 @@
     {
       "id": "d2-the-session",
       "recovery": false,
-      "setup": "At the results session, Corinne asks you to “walk them through it and get their sign-off by the end of the hour.” Dara, from one organization, says the combined category in your tables groups together communities whose experiences of services are very different. Joaquin says many people he works with got the survey in a language they read poorly. Wren, from the third organization, has not spoken yet. The data is already collected; the report date is fixed.",
+      "setup": "At the results session, the program manager asks you to “walk them through it and get their sign-off by the end of the hour.” The first partner says the combined category in your tables groups together communities whose experiences of services are very different. The second partner says many people he works with got the survey in a language they read poorly. The third partner has not spoken yet. The data is already collected; the report date is fixed.",
       "prompt": "How do you run the session?",
       "choices": [
         {
@@ -116,11 +145,11 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You add that no one is there to speak for a whole community. The partners relax once they know what their input can shape. Dara suggests showing the combined category with a note on what it hides. Joaquin offers wording for the limits section. Wren says the questions about “understanding your plan” assume a written plan she has rarely seen people receive. That is a point no one on your team had raised.",
+          "consequence": "You add that no one is there to speak for a whole community. The partners relax once they know what their input can shape. The first partner suggests showing the combined category with a note on what it hides. The second partner offers wording for the limits section. The third partner says the questions about “understanding your plan” assume a written plan she has rarely seen people receive. That is a point no one on your team had raised.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You made the invitation honest. People can contribute well when they know what can change and what cannot. Wren’s point shows why: partnership can change the question itself, not just the wording of the answer."
+              "text": "You made the invitation honest. People can contribute well when they know what can change and what cannot. The third partner’s point shows why: partnership can change the question itself, not just the wording of the answer."
             },
             {
               "style": "another-perspective",
@@ -139,13 +168,13 @@
         },
         {
           "id": "seek-signoff",
-          "text": "Present the findings as written and ask for sign-off by the end of the hour, as Corinne asked. Log every concern the partners raise so it shapes the next survey.",
+          "text": "Present the findings as written and ask for sign-off by the end of the hour, as the program manager asked. Log every concern the partners raise so it shapes the next survey.",
           "measures": {
             "learning": "low",
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The partners listen politely. Dara says she cannot sign off on categories that erase her members. Joaquin asks what the meeting is for if nothing can change. Forty minutes are gone, and the concerns are headed for a file for a survey that is two years away.",
+          "consequence": "The partners listen politely. The first partner says she cannot sign off on categories that erase her members. The second partner asks what the meeting is for if nothing can change. Forty minutes are gone, and the concerns are headed for a file for a survey that is two years away.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -166,7 +195,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "The room warms. Then you check the codebook on your laptop: the survey did not collect detail at that level, and your unit’s small-number rules would block most split tables anyway. You will have to take the promise back. Joaquin sees your face change.",
+          "consequence": "The room warms. Then you check the codebook on your laptop: the survey did not collect detail at that level, and your unit’s small-number rules would block most split tables anyway. You will have to take the promise back. The second partner sees your face change.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -181,21 +210,21 @@
         },
         {
           "id": "ask-to-represent",
-          "text": "Ask Dara to explain how people in her community feel about their case managers, so the report can include a community view alongside the numbers.",
+          "text": "Ask the first partner to explain how people in her community feel about their case managers, so the report can include a community view alongside the numbers.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Dara pauses, then says she can share what members have told her, but she cannot speak for everyone, and people in her community do not all feel the same way. Wren still has not spoken. The session has turned into a request for a community’s opinion through one person.",
+          "consequence": "The first partner pauses, then says she can share what members have told her, but she cannot speak for everyone, and people in her community do not all feel the same way. The third partner still has not spoken. The session has turned into a request for a community’s opinion through one person.",
           "feedback": [
             {
               "style": "another-perspective",
-              "text": "From Dara’s side, she came to help interpret data and was asked to stand in for a whole community. One person’s account can inform the analysis; it cannot represent everyone."
+              "text": "From the first partner’s side, she came to help interpret data and was asked to stand in for a whole community. One person’s account can inform the analysis; it cannot represent everyone."
             },
             {
               "style": "reflective-prompt",
-              "text": "What question could you ask Dara about the data that uses what she knows without making her a spokesperson?"
+              "text": "What question could you ask the first partner about the data that uses what she knows without making her a spokesperson?"
             }
           ],
           "next": "r2-whats-it-for"
@@ -205,7 +234,7 @@
     {
       "id": "d3-the-report",
       "recovery": false,
-      "setup": "Two weeks later, Corinne points out that the program sent a new outreach letter halfway through the survey period, and no complaints have come in since. The letter went out in English only. She wants the report to say: “Outreach improved understanding of service plans for all groups.” You also owe the partners an account of what happened to their input.",
+      "setup": "Two weeks later, the program manager points out that the program sent a new outreach letter halfway through the survey period, and no complaints have come in since. The letter went out in English only. She wants the report to say: “Outreach improved understanding of service plans for all groups.” You also owe the partners an account of what happened to their input.",
       "prompt": "What does the report say, and what do you tell the partners?",
       "choices": [
         {
@@ -216,7 +245,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Corinne pushes back, then agrees when you point out that the letter reached people in one language, and that no complaints is missing information, not proof. The report now names the outreach, its unknown effect and the survey’s limits. Your note to partners lists each point they raised, what it changed, and the tables that could not be split, with the reason. Joaquin replies that this is the first time a study told them what happened afterward.",
+          "consequence": "The program manager pushes back, then agrees when you point out that the letter reached people in one language, and that no complaints is missing information, not proof. The report now names the outreach, its unknown effect and the survey’s limits. Your note to partners lists each point they raised, what it changed, and the tables that could not be split, with the reason. The second partner replies that this is the first time a study told them what happened afterward.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -230,8 +259,8 @@
           "next": "end"
         },
         {
-          "id": "use-corinnes-line",
-          "text": "Use Corinne’s sentence. It is her program’s report, the outreach letter probably helped, and with the Legislature deadline close, a clear message is what she needs.",
+          "id": "use-managers-line",
+          "text": "Use the program manager’s sentence. It is her program’s report, the outreach letter probably helped, and with the Legislature deadline close, a clear message is what she needs.",
           "measures": {
             "learning": "low",
             "trust": "low",
@@ -249,7 +278,7 @@
             },
             {
               "style": "feed-forward",
-              "text": "Try offering Corinne a sentence she can live with: “The program sent an outreach letter during the survey period; the survey cannot yet show its effect.”"
+              "text": "Try offering the program manager a sentence she can live with: “The program sent an outreach letter during the survey period; the survey cannot yet show its effect.”"
             }
           ],
           "next": "end"
@@ -262,7 +291,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The report is cautious to the point of saying little. The partners’ work on the limits section, and the finding about understanding service plans, both disappear into a general warning. Corinne has nothing to act on.",
+          "consequence": "The report is cautious to the point of saying little. The partners’ work on the limits section, and the finding about understanding service plans, both disappear into a general warning. The program manager has nothing to act on.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -277,13 +306,13 @@
         },
         {
           "id": "accurate-no-followup",
-          "text": "Write the report accurately, naming the letter as an action with an unknown effect, and leave it to Corinne, who owns the partner relationships, to decide whether and when to contact them.",
+          "text": "Write the report accurately, naming the letter as an action with an unknown effect, and leave it to the program manager, who owns the partner relationships, to decide whether and when to contact them.",
           "measures": {
             "learning": "medium",
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The report is careful and fair. Corinne is busy, and no note goes to the partners. Months later, Dara’s organization declines an invitation to the next study, saying they never heard what came of the last one.",
+          "consequence": "The report is careful and fair. The program manager is busy, and no note goes to the partners. Months later, the first partner’s organization declines an invitation to the next study, saying they never heard what came of the last one.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -291,7 +320,7 @@
             },
             {
               "style": "feed-forward",
-              "text": "Draft the partner note yourself and offer it to Corinne: what was heard, what changed, what did not and why, who to contact next."
+              "text": "Draft the partner note yourself and offer it to the program manager: what was heard, what changed, what did not and why, who to contact next."
             }
           ],
           "next": "end"
@@ -312,7 +341,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The new draft keeps every group in view within your unit’s rules, says fewer surveys returned, names the two languages and lists three possible reasons as questions. Corinne agrees to bring them to the partners.",
+          "consequence": "The new draft keeps every group in view within your unit’s rules, says fewer surveys returned, names the two languages and lists three possible reasons as questions. The program manager agrees to bring them to the partners.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -372,7 +401,7 @@
     {
       "id": "r2-whats-it-for",
       "recovery": true,
-      "setup": "Joaquin asks, “So what are we here for?” Corinne looks at you. There are twenty minutes left.",
+      "setup": "The second partner asks, “So what are we here for?” The program manager looks at you. There are twenty minutes left.",
       "prompt": "How do you answer?",
       "choices": [
         {
@@ -383,7 +412,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The tone changes. Dara proposes a note under the combined category. Wren raises her question about written service plans. You leave with three concrete changes and one item to check.",
+          "consequence": "The tone changes. The first partner proposes a note under the combined category. The third partner raises her question about written service plans. You leave with three concrete changes and one item to check.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -391,7 +420,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "Joaquin’s question was not hostility. It was a request to know whether his knowledge could matter."
+              "text": "The second partner’s question was not hostility. It was a request to know whether his knowledge could matter."
             }
           ],
           "next": "d3-the-report"

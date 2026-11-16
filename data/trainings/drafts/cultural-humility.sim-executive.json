@@ -1,4 +1,16 @@
 {
+  "intro_by": "C2",
+  "intro": "If you lead an administration, your view lands in the room before anyone else speaks. I have seen a quiet table taken for agreement, and a public line claim more than the evidence could hold. In this version you carry a change item from the leadership table to a hearing, and then to a letter from a Tribal Nation. Notice whose knowledge reaches the decision, and what your words commit the agency to.",
+  "cast": [
+    {"role": "county-partnerships-director", "label": "the county partnerships director", "portrait": "C3"},
+    {"role": "operations-director", "label": "the operations director", "portrait": "C7"},
+    {"role": "communications-lead", "label": "the communications lead", "portrait": "C8"},
+    {"role": "legislator", "label": "the legislator", "portrait": "C5"},
+    {"role": "advocate", "label": "the advocate", "portrait": "C4"},
+    {"role": "tribal-health-director", "label": "the health director", "portrait": "C6"},
+    {"role": "tribal-consultation-lead", "label": "the person responsible for Tribal consultation", "portrait": "C2"},
+    {"role": "budget-analyst", "label": "the budget analyst", "portrait": "C1"}
+  ],
   "version": "executive",
   "level": "intermediate",
   "title": "The change item on the commissioner’s table",
@@ -9,7 +21,7 @@
     {
       "id": "d1-the-quiet-room",
       "recovery": false,
-      "setup": "The leadership review opens. You start by saying, “I think online-first is the right call. Thoughts?” Around the table, five directors nod. No one raises a concern. Marisol, who leads county partnerships, looks down at her notes and stays quiet. There are twenty minutes left.",
+      "setup": "The leadership review opens. You start by saying, “I think online-first is the right call. Thoughts?” Around the table, five directors nod. No one raises a concern. The county partnerships director looks down at her notes and stays quiet. There are twenty minutes left.",
       "prompt": "Your view is already on the table, and the room is quiet. What do you do with the next twenty minutes?",
       "choices": [
         {
@@ -20,7 +32,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The meeting ends early. The item moves to the commissioner’s list with your support. That afternoon, Marisol writes to you privately. County staff have raised an access problem with online-first renewal, she says, and the meeting did not feel like the moment to bring it up. The concern was real. It just never reached the table where the decision was made.",
+          "consequence": "The meeting ends early. The item moves to the commissioner’s list with your support. That afternoon, the county partnerships director writes to you privately. County staff have raised an access problem with online-first renewal, she says, and the meeting did not feel like the moment to bring it up. The concern was real. It just never reached the table where the decision was made.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -45,7 +57,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You say, “I put my view out first. That may have made it harder to disagree. The direction is open until this team decides. What have your teams heard that I have not?” There is a pause. Then Marisol speaks. County staff tell her that many people renew with help from a worker at a library or a county lobby. They do not have reliable internet at home, or they do not know the portal. Owen adds that the listening session notes mention the same thing more than once. Nobody had wanted to be the one to slow down your item. Now the concern is in the room, with time left to ask what evidence is still needed.",
+          "consequence": "You say, “I put my view out first. That may have made it harder to disagree. The direction is open until this team decides. What have your teams heard that I have not?” There is a pause. Then the county partnerships director speaks. County staff tell her that many people renew with help from a worker at a library or a county lobby. They do not have reliable internet at home, or they do not know the portal. The operations director adds that the listening session notes mention the same thing more than once. Nobody had wanted to be the one to slow down your item. Now the concern is in the room, with time left to ask what evidence is still needed.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -53,7 +65,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "To a director, an assistant commissioner’s lean can sound like the answer. Marisol had the access concern all along. Your question gave her a reason to believe it could matter, not just be heard."
+              "text": "To a director, an assistant commissioner’s lean can sound like the answer. The county partnerships director had the access concern all along. Your question gave her a reason to believe it could matter, not just be heard."
             },
             {
               "style": "reflective-prompt",
@@ -70,7 +82,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "You ask, and the room stays still. Owen says, “No, it makes sense.” The question was sincere. But it asked people to stand against your stated view in front of their peers, with no sign that a concern could change anything. The item moves forward. Marisol says nothing, and later sends you a private note about an access concern from county staff.",
+          "consequence": "You ask, and the room stays still. The operations director says, “No, it makes sense.” The question was sincere. But it asked people to stand against your stated view in front of their peers, with no sign that a concern could change anything. The item moves forward. The county partnerships director says nothing, and later sends you a private note about an access concern from county staff.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -91,7 +103,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The directors are surprised. Owen asks what endorsement would look like and who would give it. No one knows. The item misses the internal deadline. Staff who spent months on the analysis feel the work was dropped, not examined. And the access concern Marisol had in mind is never named, because the meeting ends on the withdrawal instead of on what people have heard.",
+          "consequence": "The directors are surprised. The operations director asks what endorsement would look like and who would give it. No one knows. The item misses the internal deadline. Staff who spent months on the analysis feel the work was dropped, not examined. And the access concern the county partnerships director had in mind is never named, because the meeting ends on the withdrawal instead of on what people have heard.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -113,7 +125,7 @@
     {
       "id": "d2-the-public-record",
       "recovery": false,
-      "setup": "The item is going forward. After the listening sessions, staff added phone and in-person help to the plan. They are still working out how people who renew with help will be reached. Next week you testify at a legislative hearing. Bea, from communications, sends a draft opening line: “This proposal was developed in partnership with the communities it serves, and no one will lose access.”",
+      "setup": "The item is going forward. After the listening sessions, staff added phone and in-person help to the plan. They are still working out how people who renew with help will be reached. Next week you testify at a legislative hearing. The communications lead sends a draft opening line: “This proposal was developed in partnership with the communities it serves, and no one will lose access.”",
       "prompt": "What do you want the public record to say about how this proposal was developed and what it will do?",
       "choices": [
         {
@@ -143,13 +155,13 @@
         },
         {
           "id": "keep-the-draft-line",
-          "text": "Keep Bea’s line. It is the message leadership has approved, legislators expect a clear position, and a hearing is not the place to raise doubts about your own proposal.",
+          "text": "Keep the communications lead’s line. It is the message leadership has approved, legislators expect a clear position, and a hearing is not the place to raise doubts about your own proposal.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The hearing goes smoothly. Two weeks later, an advocate who attended a listening session testifies at another hearing. She says she told the agency online-first renewal would shut people out, and now hears it described as partnership. A reporter quotes her. “No one will lose access” is now the agency’s position to defend, without evidence behind it.",
+          "consequence": "The hearing goes smoothly. Two weeks later, an advocate who attended a listening session testifies at another hearing. He says he told the agency online-first renewal would shut people out, and now hears it described as partnership. A reporter quotes him. “No one will lose access” is now the agency’s position to defend, without evidence behind it.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -191,7 +203,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Your opening says the proposal was developed in partnership, and that phone and in-person help will remain. The hearing goes smoothly. A week later, a woman who spoke at a listening session writes to the committee. She says she was asked for her view once and never heard what it changed. Calling that partnership, she writes, claims more than happened. Adding a detail about help did not change what the word claimed.",
+          "consequence": "Your opening says the proposal was developed in partnership, and that phone and in-person help will remain. The hearing goes smoothly. A week later, an advocate who spoke at a listening session writes to the committee. He says he was asked for his view once and never heard what it changed. Calling that partnership, he writes, claims more than happened. Adding a detail about help did not change what the word claimed.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -199,7 +211,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "To someone who spoke at a listening session, “partnership” is a claim about her part in it. She knows whether anyone told her what her input could change."
+              "text": "To someone who spoke at a listening session, “partnership” is a claim about his part in it. He knows whether anyone told him what his input could change."
             },
             {
               "style": "reflective-prompt",
@@ -213,39 +225,39 @@
     {
       "id": "r1-the-late-concern",
       "recovery": true,
-      "setup": "Marisol’s note is in your inbox. County staff in several regions say many people renew with help from a worker at a library or county lobby, because they lack reliable internet or do not know the portal. She adds, “I did not want to be the one to slow this down.” The item has not yet gone to the commissioner.",
+      "setup": "The county partnerships director’s note is in your inbox. County staff in several regions say many people renew with help from a worker at a library or county lobby, because they lack reliable internet or do not know the portal. She adds, “I did not want to be the one to slow this down.” The item has not yet gone to the commissioner.",
       "prompt": "The concern reached you after the meeting where it could have shaped the choice. What do you do with it now?",
       "choices": [
         {
           "id": "reopen-and-say-why",
-          "text": "Thank Marisol for the specific concern. Put the item back on the next leadership agenda, say why, and ask staff to add what people who renew with help have said.",
+          "text": "Thank the county partnerships director for the concern. Put the item back on the next leadership agenda, say why, and ask staff to add what people who renew with help have said.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "medium"
           },
-          "consequence": "At the next meeting you say, “I moved too fast. Marisol raised a concern I should have heard in the room. The item is open again until the access question is examined.” Staff pull the listening session notes. The same concern appears in four sessions. It had been summed up as “some technology questions.” Now it is a named question with evidence behind it, and your directors have seen a late concern change your plan.",
+          "consequence": "At the next meeting you say, “I moved too fast. A concern reached me after the meeting that I should have heard in the room. The item is open again until the access question is examined.” Staff pull the listening session notes. The same concern appears in four sessions. It had been summed up as “some technology questions.” Now it is a named question with evidence behind it, and your directors have seen a late concern change your plan.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You treated a late concern as information, not as a problem with Marisol’s timing. Saying in front of the team why the item reopened shows directors that speaking up can change things. Next, ask Marisol what made it hard to say in the room."
+              "text": "You treated a late concern as information, not as a problem with her timing. Saying in front of the team why the item reopened shows directors that speaking up can change things. Next, ask her what made it hard to say in the room."
             },
             {
               "style": "another-perspective",
-              "text": "For Marisol, a public reopening without blame answers the question, “Is it safe to raise this?” Others on the team are watching for the same answer."
+              "text": "For the county partnerships director, a public reopening without blame answers the question, “Is it safe to raise this?” Others on the team are watching for the same answer."
             }
           ],
           "next": "d2-the-public-record"
         },
         {
           "id": "appendix-after-decision",
-          "text": "Thank Marisol and reply that the point is helpful. Ask staff to address it in an appendix after the item goes to the commissioner, so the timeline holds and the concern is still on record.",
+          "text": "Thank the county partnerships director and say the point helps. Have staff add it as an appendix after the item goes to the commissioner, so the timeline holds and it is on record.",
           "measures": {
             "learning": "medium",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Staff add a short line: “Some participants raised technology access.” The proposal does not change. Marisol reads the line and sees her concern turned into a footnote. She tells her deputy that next time she will not bother.",
+          "consequence": "Staff add a short line: “Some participants raised technology access.” The proposal does not change. The county partnerships director reads the line and sees her concern turned into a footnote. She tells her deputy that next time she will not bother.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -260,7 +272,7 @@
         },
         {
           "id": "ask-counties-for-a-plan",
-          "text": "Ask Marisol to have the county staff who raised the concern present it to the leadership team themselves, with a full alternative plan, so the team hears it from the source.",
+          "text": "Ask the county partnerships director to have county staff present the concern to the leadership team themselves, with a full alternative plan, so the team hears it from the source.",
           "measures": {
             "learning": "medium",
             "trust": "low",
@@ -284,7 +296,7 @@
     {
       "id": "d3-the-tribal-nation-letter",
       "recovery": false,
-      "setup": "Three days after the hearing, a health director for a Tribal Nation writes to the commissioner. The letter says the renewal change will affect many of the Nation’s members, and the Nation was not consulted. Owen points out that a Tribal member attended one listening session. He suggests replying that Tribal input was gathered. The commissioner asks you to handle the response.",
+      "setup": "Three days after the hearing, a health director for a Tribal Nation writes to the commissioner. The letter says the renewal change will affect many of the Nation’s members, and the Nation was not consulted. The operations director points out that a Tribal member attended one listening session. She suggests replying that Tribal input was gathered. The response is yours to handle.",
       "prompt": "The letter names a gap in how the agency worked with a Tribal Nation. How do you respond?",
       "choices": [
         {
@@ -314,13 +326,13 @@
         },
         {
           "id": "count-the-listening-session",
-          "text": "Use Owen’s suggestion. Reply that a Tribal member took part in the listening sessions, that this input was considered, and that the agency welcomes further comment from the Nation.",
+          "text": "Use the operations director’s suggestion. Reply that a Tribal member took part in the listening sessions, that this input was considered, and that the agency welcomes further comment from the Nation.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The reply goes out. The health director writes back within a day. One person attending an open session does not speak for the Nation, she says, and the agency knows the difference. The commissioner is copied. What began as a gap in consultation is now a question of whether DHS takes its responsibilities to Tribal Nations seriously.",
+          "consequence": "The reply goes out. The health director writes back within a day. One person attending an open session does not speak for the Nation, he says, and the agency knows the difference. The commissioner is copied. What began as a gap in consultation is now a question of whether DHS takes its responsibilities to Tribal Nations seriously.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -356,21 +368,21 @@
         },
         {
           "id": "ask-a-staff-member",
-          "text": "Ask Daniel, a Native staff member in your administration, what he thinks the Tribes want, and draft the reply from his view before it goes to the commissioner.",
+          "text": "Ask the budget analyst, a Native staff member in your administration, what he thinks the Tribes want, and draft the reply from his view before it goes to the commissioner.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Daniel is caught off guard. He works on budget forecasting, not Tribal relations. He says he can share his own view, but he cannot speak for any Nation, let alone all of them. He leaves feeling he was asked because of who he is, not what he does. The letter still has no answer, and the required process has not started.",
+          "consequence": "The budget analyst is caught off guard. He works on budget forecasting, not Tribal relations. He says he can share his own view, but he cannot speak for any Nation, let alone all of them. He leaves feeling he was asked because of who he is, not what he does. The letter still has no answer, and the required process has not started.",
           "feedback": [
             {
               "style": "another-perspective",
-              "text": "To Daniel, this request turns his identity into an assignment. No one should be asked to represent an entire community, and a staff member is not a Tribal government."
+              "text": "To the budget analyst, this request turns his identity into an assignment. No one should be asked to represent an entire community, and a staff member is not a Tribal government."
             },
             {
               "style": "compare-coach",
-              "text": "The stronger path goes to the person responsible for Tribal consultation, who says what the process requires and drafts the reply with you. That respects both Daniel and the Nation."
+              "text": "The stronger path goes to the person responsible for Tribal consultation, who says what the process requires and drafts the reply with you. That respects both the budget analyst and the Nation."
             },
             {
               "style": "reflective-prompt",

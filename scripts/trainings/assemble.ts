@@ -39,7 +39,7 @@ writeFileSync(fileURLToPath(new URL("../../lib/trainings/catalog.generated.ts", 
   "// Written by scripts/trainings/assemble.ts. Do not edit.",
   'import type { Training } from "./schema.ts";',
   ...built.map((f, i) => `import t${i} from "../../data/trainings/built/${f}" with { type: "json" };`),
-  `export const TRAININGS: Training[] = [${built.map((_, i) => `t${i} as Training`).join(", ")}];`, "",
+  `export const TRAININGS: Training[] = [${built.map((_, i) => `t${i} as unknown as Training`).join(", ")}];`, "",
 ].join("\n"));
 const narrationWords = core.segments.flatMap(s => s.scenes).reduce((n, s) => n + s.narration.split(/\s+/).length, 0);
 console.log(JSON.stringify({ id, versions: core.simulations.map(s => s.version), skipped, narration_words: narrationWords, segments: core.segments.length }, null, 1));

@@ -1,26 +1,35 @@
 {
+  "intro_by": "C7",
+  "intro": "If you supervise a team, what you write and what you notice decides who gets the next chance. In this version you draft mid-year feedback, run a case review, and hear a request in a one-to-one. Each moment asks you to check your own reading before it becomes part of someone’s record.",
+  "cast": [
+    {"role": "newer-team-member", "label": "the newer team member", "portrait": "C2"},
+    {"role": "longtime-team-member", "label": "the longtime team member", "portrait": "C1"},
+    {"role": "presenting-reviewer", "label": "the presenting reviewer", "portrait": "C4"},
+    {"role": "second-reviewer", "label": "the second reviewer", "portrait": "C5"},
+    {"role": "team-member-asking-for-updates", "label": "the team member who asked for written updates", "portrait": "C3"}
+  ],
   "version": "supervisors",
   "level": "intermediate",
   "title": "Feedback, a case review, and a request in a one-to-one",
   "learner_role": "You are a Human Services Supervisor with nine staff. You hold one-to-ones, run team meetings and case reviews, give feedback, and assign work. What you write in feedback and what you notice in meetings shapes who gets the next opportunity.",
-  "background": "Your team reviews service plans that county and lead-agency case managers send to DHS. Sana joined four months ago from a county job and knows the program well. In meetings she rarely speaks. Afterward she sends careful written comments. Brett, who has been on the team for years, said in passing that “people who care speak up in the room.” Mid-year feedback is due Friday. You also run a weekly case review where staff bring hard plans to talk through, and you have one-to-ones on Thursday.",
+  "background": "Your team reviews service plans that county and lead-agency case managers send to DHS. A newer team member joined four months ago from a county job and knows the program well. In meetings she rarely speaks. Afterward she sends careful written comments. A longtime team member said in passing that “people who care speak up in the room.” Mid-year feedback is due Friday. You also run a weekly case review where staff bring hard plans to talk through, and you have one-to-ones on Thursday.",
   "start": "d1-the-feedback-draft",
   "decisions": [
     {
       "id": "d1-the-feedback-draft",
       "recovery": false,
-      "setup": "You are drafting Sana’s mid-year feedback. Her written comments caught two errors that changed a plan review. In meetings she has said almost nothing. Brett’s comment is in your head. A sentence sits on your screen: “Sana should show more engagement by contributing in team discussions.” A stretch assignment, leading reviews of a new plan type, opens next month.",
-      "prompt": "What do you write about Sana’s participation, and how do you decide?",
+      "setup": "You are drafting the newer team member’s mid-year feedback. Her written comments caught two errors that changed a plan review. In meetings she has said almost nothing. The longtime team member’s comment is in your head. A sentence sits on your screen: “She should show more engagement by contributing in team discussions.” A stretch assignment, leading reviews of a new plan type, opens next month.",
+      "prompt": "What do you write about her participation, and how do you decide?",
       "choices": [
         {
           "id": "check-the-work-and-ask",
-          "text": "Check the work need and her actual contributions first. In your one-to-one, ask Sana how she prefers to contribute and what she was told, then write what you observed.",
+          "text": "Check the work need and her actual contributions first. In your one-to-one, ask her how she prefers to contribute and what she was told, then write what you observed.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "In the one-to-one you say, “Your written comments caught two errors. I want to understand how you like to contribute.” Sana says that in her county job, raising an unfinished question in a group felt like challenging the lead before understanding the purpose. She would rather think first. No one told her this team expects ideas in the room. You realize the team needs her input before decisions close, and her written comments arrive in time. Your feedback names her catches and adds a clear expectation about timing. She is considered for the stretch assignment on the strength of her work.",
+          "consequence": "In the one-to-one you say, “Your written comments caught two errors. I want to understand how you like to contribute.” She says that in her county job, raising an unfinished question in a group felt like challenging the lead before understanding the purpose. She would rather think first. No one told her this team expects ideas in the room. You realize the team needs her input before decisions close, and her written comments arrive in time. Your feedback names her catches and adds a clear expectation about timing. She is considered for the stretch assignment on the strength of her work.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -28,7 +37,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "To Sana, the draft sentence would have said her best work did not count. Being asked how she contributes told her that her way of working is visible to you."
+              "text": "To the newer team member, the draft sentence would have said her best work did not count. Being asked how she contributes told her that her way of working is visible to you."
             },
             {
               "style": "reflective-prompt",
@@ -39,13 +48,13 @@
         },
         {
           "id": "keep-the-sentence",
-          "text": "Keep the sentence. Speaking up in meetings is part of the job here, the team decides things out loud, and Sana will not grow if no one tells her plainly.",
+          "text": "Keep the sentence. Speaking up in meetings is part of the job here, the team decides things out loud, and she will not grow if no one tells her plainly.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "You share the draft with Sana before Thursday. Brett is named lead on the new plan type. Sana reads the draft and asks for a few extra minutes in her one-to-one. If the sentence is finalized, the next supervisor will read it first.",
+          "consequence": "You share the draft with her before Thursday. The longtime team member is named lead on the new plan type. She reads the draft and asks for a few extra minutes in her one-to-one. If the sentence is finalized, the next supervisor will read it first.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -57,20 +66,20 @@
             },
             {
               "style": "another-perspective",
-              "text": "An early judgment can shape assignments and the experience someone gets to build. From Sana’s side, this sentence may follow her well past this review."
+              "text": "An early judgment can shape assignments and the experience someone gets to build. From her side, this sentence may follow her well past this review."
             }
           ],
-          "next": "r1-sana-corrects-you"
+          "next": "r1-the-correction"
         },
         {
-          "id": "say-nothing-give-it-to-brett",
-          "text": "Leave participation out of the feedback so you do not risk being unfair, and give the stretch assignment to Brett, who is more visible and already leads discussion well in team meetings.",
+          "id": "say-nothing-give-it-away",
+          "text": "Leave participation out of the feedback so you do not risk being unfair, and give the stretch assignment to the longtime team member, who already leads discussion well.",
           "measures": {
             "learning": "low",
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The feedback is kind and vague. Sana does not learn that her written catches mattered, or that the team needs her input before decisions close. Brett gets the assignment. Sana asks for time in Thursday’s one-to-one. Nothing in writing is unfair, yet the visible style still decided who got the chance to grow.",
+          "consequence": "The feedback is kind and vague. She does not learn that her written catches mattered, or that the team needs her input before decisions close. The longtime team member gets the assignment. She asks for time in Thursday’s one-to-one. Nothing in writing is unfair, yet the visible style still decided who got the chance to grow.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -81,17 +90,17 @@
               "text": "Who on your team gets stretch work because they are visible? What would it look like to check the work behind the visibility?"
             }
           ],
-          "next": "r1-sana-corrects-you"
+          "next": "r1-the-correction"
         },
         {
           "id": "explain-it-by-background",
-          "text": "Write, kindly, that Sana’s quietness likely reflects her cultural background, and that the team should be patient with her while she adjusts to a new way of working.",
+          "text": "Write, kindly, that her quietness likely reflects her cultural background, and that the team should be patient with her while she adjusts to a new way of working.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Sana reads the draft line and asks to talk on Thursday. She is upset that a guess about her identity could go into her file. The kind intention does not change what the sentence does: it explains her through a label instead of through her work.",
+          "consequence": "She reads the draft line and asks to talk on Thursday. She is upset that a guess about her identity could go into her file. The kind intention does not change what the sentence does: it explains her through a label instead of through her work.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -99,22 +108,22 @@
             },
             {
               "style": "compare-coach",
-              "text": "A stronger move asks Sana directly and writes what you observed. That takes one conversation and keeps her file about her work."
+              "text": "A stronger move asks her directly and writes what you observed. That takes one conversation and keeps her file about her work."
             },
             {
               "style": "another-perspective",
-              "text": "To Sana, a guess about her background in her file would be worse than no comment. It would tell future readers something about her that may not be true."
+              "text": "To the newer team member, a guess about her background in her file would be worse than no comment. It would tell future readers something about her that may not be true."
             }
           ],
-          "next": "r1-sana-corrects-you"
+          "next": "r1-the-correction"
         }
       ]
     },
     {
-      "id": "r1-sana-corrects-you",
+      "id": "r1-the-correction",
       "recovery": true,
-      "setup": "On Thursday, Sana says, “I want to be clear. I write after meetings because I want to give a full answer. That is not what the draft says about me. And no one told me how this team expects input.” The feedback has not yet been finalized.",
-      "prompt": "Sana has corrected your account. How do you respond?",
+      "setup": "On Thursday, the newer team member says, “I want to be clear. I write after meetings because I want to give a full answer. That is not what the draft says about me. And no one told me how this team expects input.” The feedback has not yet been finalized.",
+      "prompt": "The newer team member has corrected your account. How do you respond?",
       "choices": [
         {
           "id": "name-it-and-fix-the-record",
@@ -124,7 +133,7 @@
             "trust": "high",
             "engagement": "medium"
           },
-          "consequence": "You say, “I put my own reading on your quiet in meetings. That was mine, not what you meant. I will change the feedback.” You do not ask her to tell you it is fine. You agree she will send comments within a day of a meeting, and you will say in meetings when written input is welcome. The revised feedback names her catches, and you tell her what you changed. You also think about Brett’s comment, and decide to tell the whole team how and when input is needed.",
+          "consequence": "You say, “I put my own reading on your quiet in meetings. That was mine, not what you meant. I will change the feedback.” You do not ask her to tell you it is fine. You agree she will send comments within a day of a meeting, and you will say in meetings when written input is welcome. The revised feedback names her catches, and you tell her what you changed. You also think about the longtime team member’s comment, and decide to tell the whole team how and when input is needed.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -132,7 +141,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "For Sana, correcting her supervisor was a risk. A plain acknowledgment, without asking her to reassure you, makes it easier to raise the next thing."
+              "text": "For the newer team member, correcting her supervisor was a risk. A plain acknowledgment, without asking her to reassure you, makes it easier to raise the next thing."
             }
           ],
           "next": "d2-the-case-review"
@@ -145,11 +154,11 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Sana listens. She says she understands you meant well. The draft stays as written. The conversation was about your intention, not her correction. She leaves knowing that what the draft says about her has not changed.",
+          "consequence": "She listens. She says she understands you meant well. The draft stays as written. The conversation was about your intention, not her correction. She leaves knowing that what the draft says about her has not changed.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "Your intention was probably good. Defending it asks Sana to manage your feelings instead of letting her correction change your account. Naming the specific inference does more."
+              "text": "Your intention was probably good. Defending it asks her to manage your feelings instead of letting her correction change your account. Naming the specific inference does more."
             },
             {
               "style": "feed-forward",
@@ -166,7 +175,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "Sana thanks you. But the draft still reads as it did, and no one has said how the team wants input. A sincere apology happened. Its effect on her file, once the feedback is final, and on the next meeting, is still unknown.",
+          "consequence": "She thanks you. But the draft still reads as it did, and no one has said how the team wants input. A sincere apology happened. Its effect on her file, once the feedback is final, and on the next meeting, is still unknown.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -184,18 +193,18 @@
     {
       "id": "d2-the-case-review",
       "recovery": false,
-      "setup": "At the weekly case review, Mateo brings a plan from a county case manager. The person receiving services declined an in-home support worker. The case manager’s note says, “Family from this community prefers to handle care themselves; declined services.” Mateo says, “That makes sense. I read that families from that community keep things in the family.” Two others nod. Identity has just come into the work.",
-      "prompt": "Mateo has used a general statement about a community to explain one person’s choice. How do you respond in the case review?",
+      "setup": "At the weekly case review, one reviewer presents a plan from a county case manager. The person receiving services declined an in-home support worker. The case manager’s note says, “Family from this community prefers to handle care themselves; declined services.” The presenting reviewer says, “That makes sense. I read that families from that community keep things in the family.” Two others nod. Identity has just come into the work.",
+      "prompt": "The presenting reviewer has used a general statement about a community to explain one person’s choice. How do you respond in the case review?",
       "choices": [
         {
           "id": "separate-said-from-added",
-          "text": "Thank Mateo for raising it, then ask what the person actually said and what the note added. Suggest the review ask the case manager what the person wants.",
+          "text": "Thank the presenting reviewer for raising it, then ask what the person actually said and what the note added. Suggest the review ask the case manager what the person wants.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You say, “Thanks for raising it, Mateo. Let me separate two things. What did the person say? What did the note add?” The team looks again. The person declined in-home help. The note added the reason. Mateo says, “I guess we don’t know why.” Ines points out that declining could mean many things: privacy, timing, who the worker would be, or something else. The review sends one question back to the case manager: what did the person say they want, and whom do they want involved? Afterward, Mateo says he will use that question in his own reviews.",
+          "consequence": "You say, “Thanks for raising it. Let me separate two things. What did the person say? What did the note add?” The team looks again. The person declined in-home help. The note added the reason. The presenting reviewer says, “I guess we don’t know why.” The second reviewer points out that declining could mean many things: privacy, timing, who the worker would be, or something else. The review sends one question back to the case manager: what did the person say they want, and whom do they want involved? Afterward, the presenting reviewer says he will use that question in his own reviews.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -203,7 +212,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "For Mateo, being corrected in front of peers could have felt like being called biased. Thanking him for raising it let him look again without defending himself."
+              "text": "For the presenting reviewer, being corrected in front of peers could have felt like being called biased. Thanking him for raising it let him look again without defending himself."
             },
             {
               "style": "reflective-prompt",
@@ -214,7 +223,7 @@
         },
         {
           "id": "let-it-pass",
-          "text": "Let it pass. Mateo is drawing on real knowledge of the community, the case manager knows the family, and the plan otherwise looks complete and ready to approve.",
+          "text": "Let it pass. The presenting reviewer is drawing on real knowledge of the community, the case manager knows the family, and the plan otherwise looks complete and ready to approve.",
           "measures": {
             "learning": "low",
             "trust": "medium",
@@ -224,7 +233,7 @@
           "feedback": [
             {
               "style": "normalize-reframe",
-              "text": "Community knowledge can be useful, and Mateo meant it that way. But a general statement can prepare a question. It cannot answer for one person."
+              "text": "Community knowledge can be useful, and the presenting reviewer meant it that way. But a general statement can prepare a question. It cannot answer for one person."
             },
             {
               "style": "compare-coach",
@@ -235,13 +244,13 @@
         },
         {
           "id": "call-it-out-and-move-on",
-          "text": "Tell Mateo plainly, in front of the team, that his comment is a stereotype about a community, so everyone hears that it is not acceptable, and move to the next case.",
+          "text": "Tell the presenting reviewer plainly, in front of the team, that his comment is a stereotype about a community, so everyone hears that it is not acceptable, and move to the next case.",
           "measures": {
             "learning": "medium",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Mateo goes red and stops talking. So does everyone else. The plan goes back to the case manager with a note to remove the cultural comment, but no question about what the person wants. The next time identity comes up in a review, nobody mentions it.",
+          "consequence": "The presenting reviewer goes red and stops talking. So does everyone else. The plan goes back to the case manager with a note to remove the cultural comment, but no question about what the person wants. The next time identity comes up in a review, nobody mentions it.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -259,18 +268,18 @@
           "next": "d3-the-one-to-one-request"
         },
         {
-          "id": "ask-ines-to-confirm",
-          "text": "Ask Ines, who shares a background with the family, whether Mateo is right, so the team hears from someone with direct knowledge before the plan is approved.",
+          "id": "ask-a-colleague-to-confirm",
+          "text": "Ask the second reviewer, who shares a background with the family, whether the presenting reviewer is right, so the team hears from someone with direct knowledge before the plan is approved.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Ines pauses. She says she can speak for herself, not for a community, and families she knows make all kinds of choices. The room is uncomfortable. Ines was put on the spot because of who she is, and the person in the plan is still unasked.",
+          "consequence": "The second reviewer pauses. She says she can speak for herself, not for a community, and families she knows make all kinds of choices. The room is uncomfortable. She was put on the spot because of who she is, and the person in the plan is still unasked.",
           "feedback": [
             {
               "style": "another-perspective",
-              "text": "To Ines, this turns her identity into a team resource. No one should be asked to represent an entire community, least of all in front of peers."
+              "text": "To the second reviewer, this turns her identity into a team resource. No one should be asked to represent an entire community, least of all in front of peers."
             },
             {
               "style": "compare-coach",
@@ -288,26 +297,26 @@
     {
       "id": "d3-the-one-to-one-request",
       "recovery": false,
-      "setup": "In a Thursday one-to-one, Grace says the morning huddle is hard for her. The room is loud, and with her hearing loss she misses parts of the spoken updates. She asks whether she could get the updates in writing. She has not used the word accommodation. Brett runs the huddle and likes it short and spoken.",
-      "prompt": "Grace has asked for written updates and connected it to her hearing. What do you do?",
+      "setup": "In a Thursday one-to-one, a team member says the morning huddle is hard for her. The room is loud, and with her hearing loss she misses parts of the spoken updates. She asks whether she could get the updates in writing. She has not used the word accommodation. The longtime team member runs the huddle and likes it short and spoken.",
+      "prompt": "She has asked for written updates and connected it to her hearing. What do you do?",
       "choices": [
         {
           "id": "forward-and-change-what-you-can",
-          "text": "Treat it as a request tied to her hearing. Forward it today, tell Grace who decides, do not ask about her diagnosis, and start written huddle notes for everyone.",
+          "text": "Treat it as a request tied to her hearing. Forward it today, tell her who decides, do not ask about her diagnosis, and start written huddle notes for everyone.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You say, “Thank you for telling me. I need to send this to the person who decides these requests. I will do it today, and here is who that is.” You do not ask about her hearing. That afternoon you forward the request and tell Grace who will follow up. You also ask Brett to post huddle notes in the team channel each morning, a team routine you can change now. Two other staff say the notes help them too. The formal request moves on through its own process.",
+          "consequence": "You say, “Thank you for telling me. I need to send this to the person who decides these requests. I will do it today, and here is who that is.” You do not ask about her hearing. That afternoon you forward the request and tell her who will follow up. You also ask the longtime team member to post huddle notes in the team channel each morning, a team routine you can change now. Two other staff say the notes help them too. The formal request moves on through its own process.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You recognized the request without needing special words, and you kept the formal process apart from what you could change today. Not asking about her diagnosis kept help from depending on disclosure. Build on it by checking with Grace whether the notes work."
+              "text": "You recognized the request without needing special words, and you kept the formal process apart from what you could change today. Not asking about her diagnosis kept help from depending on disclosure. Build on it by checking with her whether the notes work."
             },
             {
               "style": "another-perspective",
-              "text": "For Grace, medical questions from her supervisor would have made help depend on sharing something private. Being told right away who decides gives her control of what happens next."
+              "text": "For the team member who asked for written updates, medical questions from her supervisor would have made help depend on sharing something private. Being told right away who decides gives her control of what happens next."
             },
             {
               "style": "reflective-prompt",
@@ -318,21 +327,21 @@
         },
         {
           "id": "ask-for-documentation",
-          "text": "Ask Grace about her diagnosis and whether she has documentation from a doctor, so you can make a fair decision and treat her request the same way as anyone else’s.",
+          "text": "Ask her about her diagnosis and whether she has documentation from a doctor, so you can make a fair decision and treat her request the same way as anyone else’s.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Grace goes quiet and says she will think about it. She does not bring the request back. She keeps missing parts of the huddle, and she is now less sure she can raise things with you.",
+          "consequence": "She goes quiet and says she will think about it. She does not bring the request back. She keeps missing parts of the huddle, and she is now less sure she can raise things with you.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "Wanting to be fair is reasonable. The readings are plain on this point: supervisors and managers do not request medical information or documentation from the person seeking an accommodation, and appropriate requests belong to the agency ADA Coordinator. A stronger move forwards the request promptly and tells Grace who decides."
+              "text": "Wanting to be fair is reasonable. The readings are plain on this point: supervisors and managers do not request medical information or documentation from the person seeking an accommodation, and appropriate requests belong to the agency ADA Coordinator. A stronger move forwards the request promptly and tells her who decides."
             },
             {
               "style": "another-perspective",
-              "text": "To Grace, a question about her diagnosis made help feel conditional on disclosure. Practical help should not depend on sharing a personal history."
+              "text": "To the team member who asked for written updates, a question about her diagnosis made help feel conditional on disclosure. Practical help should not depend on sharing a personal history."
             }
           ],
           "next": "end"
@@ -345,7 +354,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Grace did not ask you to share her request. When you mention trouble hearing, people glance at her. Brett argues for keeping it spoken. The team votes to keep the current format. Grace’s request has become a group decision about her, and the formal process has not started.",
+          "consequence": "She did not ask you to share her request. When you mention trouble hearing, people glance at her. The longtime team member argues for keeping it spoken. The team votes to keep the current format. Her request has become a group decision about her, and the formal process has not started.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -353,7 +362,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "To Grace, this turned something private into a public debate about her needs."
+              "text": "To the team member who asked for written updates, this turned something private into a public debate about her needs."
             },
             {
               "style": "feed-forward",
@@ -364,13 +373,13 @@
         },
         {
           "id": "fix-it-yourself",
-          "text": "Tell Grace you will ask Brett to speak louder and slow down in huddles, and see if that helps over the next few weeks before you forward anything.",
+          "text": "Tell her you will ask the longtime team member to speak louder and slow down in huddles, and see if that helps over the next few weeks before you forward anything.",
           "measures": {
             "learning": "medium",
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "You mean well, and the huddle is louder for a week. Then it drifts back. The request was never forwarded, so no one who can decide on it knows it exists. Grace asked once. She is unlikely to ask again.",
+          "consequence": "You mean well, and the huddle is louder for a week. Then it drifts back. The request was never forwarded, so no one who can decide on it knows it exists. She asked once. She is unlikely to ask again.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -378,7 +387,7 @@
             },
             {
               "style": "compare-coach",
-              "text": "Compare this with forwarding the request today and also changing what you control. Grace gets both the quick help and the formal route."
+              "text": "Compare this with forwarding the request today and also changing what you control. She gets both the quick help and the formal route."
             }
           ],
           "next": "end"

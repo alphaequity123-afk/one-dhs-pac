@@ -19,9 +19,18 @@ const text = z.string().min(1).max(4000);
 export const FEEDBACK_STYLES = ["affirm-extend", "compare-coach", "normalize-reframe", "reflective-prompt", "feed-forward", "another-perspective"] as const;
 export const FeedbackSchema = z.object({ style: z.enum(FEEDBACK_STYLES), text }).strict();
 
-/** One screen: what is shown, what is said, and any words on screen. */
+/**
+ * The recurring cast: eight people who appear as standalone figures on white slides (public/images/learning-guides).
+ * They play everyone in a course: the hosts, the coaching voice and the people in the scenarios. Nobody has a name;
+ * people are described by role. Casting rotates so no trait or job level is tied to one look.
+ */
+export const PORTRAITS = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"] as const;
+export const portrait = z.enum(PORTRAITS);
+
+/** One screen: who stands on it, what is shown, what is said, and any words on screen. */
 export const SceneSchema = z.object({
   id,
+  figure: portrait,
   visual: text,
   on_screen: z.array(z.string().min(1).max(300)).max(8).default([]),
   narration: text,
@@ -67,7 +76,15 @@ export const DecisionSchema = z.object({
   choices: z.array(ChoiceSchema).min(2).max(4),
 }).strict();
 
+/** A person in a scenario: described by role, played by a cast member. */
+export const CastRoleSchema = z.object({ role: id, label: z.string().min(1).max(80), portrait }).strict();
+
 export const SimulationSchema = z.object({
+  /** The cast member who introduces this version ("in your work as ..."). */
+  intro_by: portrait,
+  intro: text,
+  /** Everyone in the scenario, by role. Text refers to them by their label, never by a name. */
+  cast: z.array(CastRoleSchema).min(1).max(8),
   /** "all-staff" or a job family id. */
   version: z.union([z.literal("all-staff"), z.enum(JOB_FAMILY_IDS as [string, ...string[]])]),
   level: z.enum(["foundational", "intermediate", "advanced"]),
@@ -104,6 +121,8 @@ export const TrainingSchema = z.object({
   competencies: z.array(z.string()).min(1).max(3),
   objectives: z.array(z.string().min(1).max(300)).min(3).max(6),
   narrator: z.object({ role: z.string().min(1).max(120), voice_notes: z.string().max(400).default("") }).strict(),
+  /** The two cast members who host the course. */
+  hosts: z.tuple([portrait, portrait]),
   segments: z.array(SegmentSchema).min(3),
   simulations: z.array(SimulationSchema).min(1),
   action_plan: z.array(z.string().min(1).max(300)).min(3).max(6),

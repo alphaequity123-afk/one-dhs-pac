@@ -1,15 +1,29 @@
 {
+  "intro_by": "C4",
+  "intro": "If you answer a call line or work through applications and notices, each call puts a person’s coverage in your hands for a few minutes. I have learned that the note on the screen and the voice on the line can tell very different stories. In this version, you take a renewal call and decide what to ask, what to assume and what to write for the next worker.",
+  "cast": [
+    {
+      "role": "caller",
+      "label": "the caller",
+      "portrait": "C3"
+    },
+    {
+      "role": "son",
+      "label": "her son",
+      "portrait": "C1"
+    }
+  ],
   "version": "eligibility-public",
   "level": "intermediate",
   "title": "The Renewal Call",
   "learner_role": "You answer a DHS health care eligibility call line. You explain notices, check what a case shows, tell people what they can do next and write the case note. Some outcomes are yours to explain but not yours to decide; those belong to the person or area responsible for the eligibility decision.",
-  "background": "A caller, Ines, phones about a letter saying her health care coverage closed because her renewal was not returned. Her adult son, Teo, is on the line with her. The note from an earlier contact reads: “Client unresponsive. Declined interpreter.” Ines speaks slowly and carefully, with a pause before each answer. The queue shows six people waiting. In the next fifteen minutes, what you ask, what you assume and what you write will shape what happens to Ines, and what the next worker reads about her.",
+  "background": "A caller phones about a letter saying her health care coverage closed because her renewal was not returned. Her adult son is on the line with her. The note from an earlier contact reads: “Client unresponsive. Declined interpreter.” The caller speaks slowly and carefully, with a pause before each answer. The queue shows six people waiting. In the next fifteen minutes, what you ask, what you assume and what you write will shape what happens to the caller, and what the next worker reads about her.",
   "start": "d1-opening",
   "decisions": [
     {
       "id": "d1-opening",
       "recovery": false,
-      "setup": "Ines says, “I never understood this letter. My son helps me with these things.” Before you can answer, Teo starts explaining the letter for her. The old note is on your screen: unresponsive, declined interpreter. You have not yet heard from Ines how she wants this call to go.",
+      "setup": "The caller says, “I never understood this letter. My son helps me with these things.” Before you can answer, her son starts explaining the letter for her. The old note is on your screen: unresponsive, declined interpreter. You have not yet heard from the caller how she wants this call to go.",
       "prompt": "How do you open the conversation?",
       "choices": [
         {
@@ -20,7 +34,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "There is a long pause. Ines says, “I don’t speak that language.” Teo laughs, uncomfortable. You apologize and ask which language she uses, but Ines now answers in shorter sentences. The offer was meant to help. It still told her that you had decided something about her from how she sounds.",
+          "consequence": "There is a long pause. The caller says, “I don’t speak that language.” Her son laughs, uncomfortable. You apologize and ask which language she uses, but the caller now answers in shorter sentences. The offer was meant to help. It still told her that you had decided something about her from how she sounds.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -28,32 +42,32 @@
             },
             {
               "style": "compare-coach",
-              "text": "Compare this with simply asking: “Which language would you like to use today? I can bring in an interpreter if that helps.” Same care, but Ines makes the choice."
+              "text": "Compare this with simply asking: “Which language would you like to use today? I can bring in an interpreter if that helps.” Same care, but the caller makes the choice."
             },
             {
               "style": "another-perspective",
-              "text": "Think about how this lands for Ines. She has already been told by a letter that she missed something. Now a guess about who she is arrives before any question about what she needs."
+              "text": "Think about how this lands for the caller. She has already been told by a letter that she missed something. Now a guess about who she is arrives before any question about what she needs."
             }
           ],
           "next": "r1-regain"
         },
         {
           "id": "ask-how",
-          "text": "Ask Ines which language she wants, whether she would like an interpreter at no cost, and whether she wants Teo to help. Check permission before discussing her case with him.",
+          "text": "Ask the caller which language she wants, whether she wants a free interpreter, and whether her son should help. Check permission before discussing her case with him.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Ines says she wants to try in English, with Teo on the line. She gives permission for you to talk about her case with him on this call. You tell her she can ask for an interpreter at any point in the call, at no cost, so hard words never have to fall to Teo. Then she adds something the note left out: on the earlier call, the interpreter offered was for a language she does not speak, so she said no. “Unresponsive” and “declined interpreter” now read very differently. Teo goes quiet and lets his mother answer.",
+          "consequence": "The caller says she wants to try in English, with her son on the line. She gives permission for you to talk about her case with him on this call. You tell her she can ask for an interpreter at any point in the call, at no cost, so hard words never have to fall to her son. Then she adds something the note left out: on the earlier call, the interpreter offered was for a language she does not speak, so she said no. “Unresponsive” and “declined interpreter” now read very differently. Her son goes quiet and lets his mother answer.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You asked before you assumed. The note, the pause and Teo’s quick answer all pointed toward a story, and you let Ines tell her own instead. You also kept a free interpreter open to her for the whole call, so a family member does not have to carry the hard words. Build on it: when a note gives a reason, treat it as one possible reading until the person confirms it."
+              "text": "You asked before you assumed. The note, the pause and her son’s quick answer all pointed toward a story, and you let the caller tell her own instead. You also kept a free interpreter open to her for the whole call, so a family member does not have to carry the hard words. Build on it: when a note gives a reason, treat it as one possible reading until the person confirms it."
             },
             {
               "style": "another-perspective",
-              "text": "From Ines’s side, this may be the first time on this case that someone asked how she wants to be helped, rather than deciding it for her. That small question shifted who shapes the call."
+              "text": "From the caller’s side, this may be the first time on this case that someone asked how she wants to be helped, rather than deciding it for her. That small question shifted who shapes the call."
             }
           ],
           "next": "d2-the-facts"
@@ -66,7 +80,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Your explanation is accurate and complete. Ines says “yes” several times. When you finish, she asks, “So what do I send?” Teo says the letter is the problem, not the deadline. Ten minutes are gone and you still do not know which part she could not use.",
+          "consequence": "Your explanation is accurate and complete. The caller says “yes” several times. When you finish, she asks, “So what do I send?” Her son says the letter is the problem, not the deadline. Ten minutes are gone and you still do not know which part she could not use.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -85,17 +99,17 @@
         },
         {
           "id": "talk-to-son",
-          "text": "Teo answers quickly and speaks easily, so direct your questions to him to save time for the six callers waiting. Ines can add anything he misses.",
+          "text": "Her son answers quickly and speaks easily, so direct your questions to him to save time for the six callers waiting. The caller can add anything he misses.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Teo answers your questions about income. He guesses at her work hours. Ines tries to cut in, but you have already moved to the next question. Finally she says, “He doesn’t know my hours. I work two jobs.” You have not checked whether Ines gave permission for you to discuss her case with Teo.",
+          "consequence": "Her son answers your questions about income. He guesses at her work hours. The caller tries to cut in, but you have already moved to the next question. Finally she says, “He doesn’t know my hours. I work two jobs.” You have not checked whether the caller gave permission for you to discuss her case with her son.",
           "feedback": [
             {
               "style": "another-perspective",
-              "text": "From where Ines sits, the call is now about her but no longer with her. You controlled who got to speak. That is role influence, even when the goal is speed."
+              "text": "From where the caller sits, the call is now about her but no longer with her. You controlled who got to speak. That is role influence, even when the goal is speed."
             },
             {
               "style": "normalize-reframe",
@@ -103,7 +117,7 @@
             },
             {
               "style": "feed-forward",
-              "text": "Try: “Teo, thank you. Ines, would you like Teo to help, or would you like to answer yourself? Either is fine.” Then check what the case rules need before you discuss details with him."
+              "text": "Thank her son, then turn to the caller: “Would you like your son to help, or would you like to answer yourself? Either is fine.” Then check what the case rules need before you discuss details with him."
             }
           ],
           "next": "r1-regain"
@@ -113,7 +127,7 @@
     {
       "id": "d2-the-facts",
       "recovery": false,
-      "setup": "The case shows the renewal can still be processed if the form and proof of income arrive by the date in the notice. Ines says she got the form, but “there was a lot going on at home,” and she did not know which pay stubs to send. Teo starts to mention a family illness, then stops. You need current income information and a plan for the proof.",
+      "setup": "The case shows the renewal can still be processed if the form and proof of income arrive by the date in the notice. The caller says she got the form, but “there was a lot going on at home,” and she did not know which pay stubs to send. Her son starts to mention a family illness, then stops. You need current income information and a plan for the proof.",
       "prompt": "What do you ask next?",
       "choices": [
         {
@@ -124,7 +138,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You explain what is fixed, the proof and the date, and what she can choose: how to send it, whether to have the form sent again, and whether to go through it together now. Ines relaxes. She asks which pay stubs count, which was the real question all along. You walk through it. She chooses to upload the proof with Teo’s help and asks you to stay on while she writes down the date. Nobody had to explain what was happening at home.",
+          "consequence": "You explain what is fixed, the proof and the date, and what she can choose: how to send it, whether to have the form sent again, and whether to go through it together now. The caller relaxes. She asks which pay stubs count, which was the real question all along. You walk through it. She chooses to upload the proof with her son’s help and asks you to stay on while she writes down the date. Nobody had to explain what was happening at home.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -139,13 +153,13 @@
         },
         {
           "id": "ask-about-home",
-          "text": "Ask Ines to tell you more about what was going on at home, so you can note the reason and show the full picture.",
+          "text": "Ask the caller to tell you more about what was going on at home, so you can note the reason and show the full picture.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Ines says, “I’d rather just fix the form.” Teo says his mother does not want to talk about it. The call stalls. The question about pay stubs, the thing she actually needed, has not been answered.",
+          "consequence": "The caller says, “I’d rather just fix the form.” Her son says his mother does not want to talk about it. The call stalls. The question about pay stubs, the thing she actually needed, has not been answered.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -153,7 +167,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "To Ines, sharing a hard time with a stranger may feel like the price of getting her coverage back. Her redirect tells you what she wants addressed now. It is not a refusal of help."
+              "text": "To the caller, sharing a hard time with a stranger may feel like the price of getting her coverage back. Her redirect tells you what she wants addressed now. It is not a refusal of help."
             },
             {
               "style": "reflective-prompt",
@@ -164,13 +178,13 @@
         },
         {
           "id": "promise-reopen",
-          "text": "Tell Ines you will get the case reopened today, so she does not have to worry about the proof while things are hard at home.",
+          "text": "Tell the caller you will get the case reopened today, so she does not have to worry about the proof while things are hard at home.",
           "measures": {
             "learning": "low",
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Ines thanks you and sounds relieved. Teo asks, “So we don’t need to send anything now?” You realize reopening depends on the form and proof, and that decision is not yours to make on this call. If she hangs up now, she may wait for a reopening that never comes.",
+          "consequence": "The caller thanks you and sounds relieved. Her son asks, “So we don’t need to send anything now?” You realize reopening depends on the form and proof, and that decision is not yours to make on this call. If she hangs up now, she may wait for a reopening that never comes.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -191,7 +205,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Your list is clear and complete. Ines says she has no questions. Then, as you start to close, you hear her ask Teo quietly which pay stubs to send. He is not sure either. The question she had, which ones count, has not come up.",
+          "consequence": "Your list is clear and complete. The caller says she has no questions. Then, as you start to close, you hear her ask her son quietly which pay stubs to send. He is not sure either. The question she had, which ones count, has not come up.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -209,8 +223,8 @@
     {
       "id": "d3-the-note",
       "recovery": false,
-      "setup": "Before you close the call, you write the case note. The next worker, and anyone reviewing a later closure, will read it. The old note still says “Client unresponsive. Declined interpreter.” Ines has told you two things: the earlier interpreter offer was for a language she does not speak, and the notice did not say which pay stubs to send.",
-      "prompt": "What do you write, and what do you do with what Ines told you?",
+      "setup": "Before you close the call, you write the case note. The next worker, and anyone reviewing a later closure, will read it. The old note still says “Client unresponsive. Declined interpreter.” The caller has told you two things: the earlier interpreter offer was for a language she does not speak, and the notice did not say which pay stubs to send.",
+      "prompt": "What do you write, and what do you do with what the caller told you?",
       "choices": [
         {
           "id": "her-words-forward",
@@ -220,7 +234,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Your note reads: “Caller asked which pay stubs count. Chose English with son on the line; offer a free interpreter at each contact and ask which language. Earlier interpreter offered in a language she does not use. Proof to be uploaded by the notice date.” The notices team adds her point to a list of wording questions; nobody yet knows how many callers hit the same gap. You tell Ines what happens next and how she will hear. She hangs up knowing what to send and when she will hear back.",
+          "consequence": "Your note reads: “Caller asked which pay stubs count. Chose English with son on the line; offer a free interpreter at each contact and ask which language. Earlier interpreter offered in a language she does not use. Proof to be uploaded by the notice date.” The notices team adds her point to a list of wording questions; nobody yet knows how many callers hit the same gap. You tell the caller what happens next and how she will hear. She hangs up knowing what to send and when she will hear back.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -245,7 +259,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The note is short and looks helpful. Next month, a new worker reads “needs interpreter” and books one in the wrong language again. Ines declines it, and the cycle starts over. The pay stub question never reaches anyone who writes notices.",
+          "consequence": "The note is short and looks helpful. Next month, a new worker reads “needs interpreter” and books one in the wrong language again. The caller declines it, and the cycle starts over. The pay stub question never reaches anyone who writes notices.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -270,7 +284,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The record now shows an unresponsive client who had the renewal explained. If the proof arrives late, a reviewer will read that history first. Ines’s question, and the reason she declined the earlier interpreter, are nowhere in the file.",
+          "consequence": "The record now shows an unresponsive client who had the renewal explained. If the proof arrives late, a reviewer will read that history first. The caller’s question, and the reason she declined the earlier interpreter, are nowhere in the file.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -295,7 +309,7 @@
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "Your note did right by Ines. The stronger choice also passes her specific point to the person or area responsible, so her knowledge can affect a decision you do not own."
+              "text": "Your note did right by the caller. The stronger choice also passes her specific point to the person or area responsible, so her knowledge can affect a decision you do not own."
             },
             {
               "style": "reflective-prompt",
@@ -309,7 +323,7 @@
     {
       "id": "r1-regain",
       "recovery": true,
-      "setup": "Something in the call tells you the start went wrong. Ines has gone quiet, or she has corrected you. You still have time to change how the rest of the call goes.",
+      "setup": "Something in the call tells you the start went wrong. The caller has gone quiet, or she has corrected you. You still have time to change how the rest of the call goes.",
       "prompt": "What do you do now?",
       "choices": [
         {
@@ -320,7 +334,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Ines is quiet for a moment, then says she wants to answer herself, in English, with Teo on the line. She gives permission for him to stay. You tell her an interpreter costs her nothing and she can ask for one at any point in the call. She mentions that the earlier interpreter was for a language she does not speak. The call starts again on her terms.",
+          "consequence": "The caller is quiet for a moment, then says she wants to answer herself, in English, with her son on the line. She gives permission for him to stay. You tell her an interpreter costs her nothing and she can ask for one at any point in the call. She mentions that the earlier interpreter was for a language she does not speak. The call starts again on her terms.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -328,20 +342,20 @@
             },
             {
               "style": "another-perspective",
-              "text": "A short, specific repair costs Ines nothing. A long apology would have asked her to comfort you on a call that is about her coverage."
+              "text": "A short, specific repair costs the caller nothing. A long apology would have asked her to comfort you on a call that is about her coverage."
             }
           ],
           "next": "d2-the-facts"
         },
         {
           "id": "slow-down",
-          "text": "Say nothing about the misstep, but slow down, speak more gently and leave longer pauses for Ines to answer for the rest of the call, so she has more room.",
+          "text": "Say nothing about the misstep, but slow down, speak more gently and leave longer pauses for the caller to answer for the rest of the call, so she has more room.",
           "measures": {
             "learning": "medium",
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "The tone softens and Ines answers a little more. But nobody asks how she wants the call to go, so Teo keeps stepping in and you are still not sure who is deciding. The reason for the old “declined interpreter” note comes out only in passing, from Teo.",
+          "consequence": "The tone softens and the caller answers a little more. But nobody asks how she wants the call to go, so her son keeps stepping in and you are still not sure who is deciding. The reason for the old “declined interpreter” note comes out only in passing, from her son.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -356,13 +370,13 @@
         },
         {
           "id": "long-apology",
-          "text": "Apologize at length, explain that you only meant well and that the queue has you rushing, and ask Ines whether she is okay with you now.",
+          "text": "Apologize at length, explain that you only meant well and that the queue has you rushing, and ask the caller whether she is okay with you now.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Ines says, “It’s fine, it’s fine.” Teo says they just need the coverage back. The apology has taken two minutes and turned the attention to how you feel. The question of how Ines wants the call to go is still unasked.",
+          "consequence": "The caller says, “It’s fine, it’s fine.” Her son says they just need the coverage back. The apology has taken two minutes and turned the attention to how you feel. The question of how the caller wants the call to go is still unasked.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -380,7 +394,7 @@
     {
       "id": "r2-redirect",
       "recovery": true,
-      "setup": "Ines has either declined to say more, or the plan for the proof is still not clear to her. The renewal date has not changed. There is still time on the call.",
+      "setup": "The caller has either declined to say more, or the plan for the proof is still not clear to her. The renewal date has not changed. There is still time on the call.",
       "prompt": "How do you bring the call back to what she needs?",
       "choices": [
         {
@@ -391,7 +405,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Ines asks which pay stubs count. You explain, and she picks the upload option with Teo’s help. She repeats the date back to you without being asked.",
+          "consequence": "The caller asks which pay stubs count. You explain, and she picks the upload option with her son’s help. She repeats the date back to you without being asked.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -412,7 +426,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Ines says she would rather not. Teo asks if there is someone else they can talk to. You return to the pay stubs, but the call feels strained.",
+          "consequence": "The caller says she would rather not. Her son asks if there is someone else they can talk to. You return to the pay stubs, but the call feels strained.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -420,7 +434,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "From Teo’s side, his mother wants the form fixed, and the question is about her private life. He is now protecting her from the call."
+              "text": "From her son’s side, his mother wants the form fixed, and the question is about her private life. He is now protecting her from the call."
             }
           ],
           "next": "d3-the-note"
@@ -433,7 +447,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The form goes out again. Ines thanks you. The list says “pay stubs,” not which ones. The question about which pay stubs count is still unanswered, and the date in the notice is closer than she knows.",
+          "consequence": "The form goes out again. The caller thanks you. The list says “pay stubs,” not which ones. The question about which pay stubs count is still unanswered, and the date in the notice is closer than she knows.",
           "feedback": [
             {
               "style": "compare-coach",

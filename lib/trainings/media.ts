@@ -64,7 +64,7 @@ export function transcript(t: Training, version: string): string {
     if (seg.reflection.length) out.push("");
   }
   const sim = t.simulations.find(s => s.version === version) ?? t.simulations.find(s => s.version === "all-staff")!;
-  out.push(sim.title, "", `Your role: ${sim.learner_role}`, "", sim.background, "");
+  out.push(sim.title, "", sim.intro, "", `Your role: ${sim.learner_role}`, "", `In this scenario: ${sim.cast.map(c => c.label).join("; ")}`, "", sim.background, "");
   for (const d of sim.decisions) {
     out.push(d.recovery ? "A second chance" : "Decision", d.setup, "", d.prompt);
     for (const c of d.choices) {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { BranchingSimulation } from "@/components/branching-simulation";
@@ -40,14 +41,25 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     {t.segments.map((seg, n) => <section key={seg.id} className="training-segment" aria-labelledby={`seg-${seg.id}`}>
       <h2 id={`seg-${seg.id}`}>{n + 1}. {seg.title}</h2>
       <p className="meta">About {seg.minutes} minutes · <a href={`/trainings/${t.id}/captions/${seg.id}`}>Captions</a></p>
-      {seg.scenes.map(scene => <div key={scene.id} className="scene">
-        {scene.on_screen.length ? <ul className="on-screen">{scene.on_screen.map(line => <li key={line}>{line}</li>)}</ul> : null}
-        <p>{scene.narration}</p>
+      {seg.scenes.map(scene => <div key={scene.id} className="scene slide">
+        <div className="slide-text">
+          <p className="slide-label">People, Access and Culture</p>
+          {scene.on_screen.length ? <ul className="on-screen">{scene.on_screen.map(line => <li key={line}>{line}</li>)}</ul> : null}
+          <p>{scene.narration}</p>
+        </div>
+        <Image className="slide-figure" src={`/images/learning-guides/${scene.figure}.png`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
       </div>)}
       {seg.check ? <TrainingCheck prompt={seg.check.prompt} options={seg.check.options} /> : null}
       {seg.reflection.length ? <div className="reflect"><h3>Reflect</h3><ul>{seg.reflection.map(r => <li key={r}>{r}</li>)}</ul></div> : null}
     </section>)}
 
+    <section className="scene slide version-intro" aria-label="About this version">
+      <div className="slide-text"><p className="slide-label">{versionTitle(sim.version)}</p><p>{sim.intro}</p></div>
+      <Image className="slide-figure" src={`/images/learning-guides/${sim.intro_by}.png`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
+    </section>
+    <ul className="cast-strip" aria-label="People in this scenario">{sim.cast.map(c => <li key={c.role}>
+      <Image src={`/images/learning-guides/${c.portrait}.png`} alt="" width={941} height={1672} sizes="64px" /><span>{c.label}</span>
+    </li>)}</ul>
     <BranchingSimulation sim={sim} />
 
     <section className="reading">
