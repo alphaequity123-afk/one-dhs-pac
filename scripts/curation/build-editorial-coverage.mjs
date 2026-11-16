@@ -20,6 +20,7 @@ for(const receipt of trainingReviews){
 for(const receipt of retained){
  const row=rows.find(r=>r.slug===receipt.slug);
  if(!row || accepted.has(row.slug) || createHash('sha256').update(JSON.stringify([row.title,row.summary,row.body])).digest('hex')!==receipt.readingSha256) throw new Error(`Retained editorial review is stale or overlaps a revision: ${receipt.slug}`);
+  if(receipt.review.status !== 'accepted_retained' || (receipt.review.receipt && createHash('sha256').update(readFileSync(new URL(receipt.review.receipt,root))).digest('hex') !== receipt.review.receiptSha256)) throw new Error(`Retained editorial acceptance receipt changed: ${receipt.slug}`);
 }
 const partial=JSON.parse(readFileSync(new URL('data/editorial/source-field-revisions.json',root),'utf8')).entries;
 const partialById=new Map(partial.map(r=>[r.legacyId,r]));
