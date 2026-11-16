@@ -1,0 +1,385 @@
+{
+  "verifiedAt": "2026-11-16T15:40:39.770Z",
+  "dsdDeployment": "374712ce-40e2-4d9f-b03c-6020ec7b7ed5",
+  "agencyContentDeployment": "276c78f7-bf62-41ee-ab7b-d010dc5ae3f5",
+  "method": "Applied the verified shared owner responsible-wording rule to expected text, then compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "a35a9ec9666e8e726b87ff81630287c3628a90ab49513107218e251492449e6a",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": true,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/dsd-mental-health-psychiatric-disability/dsd-mental-health-psychiatric-disability-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

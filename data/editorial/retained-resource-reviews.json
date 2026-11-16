@@ -4506,6 +4506,111 @@
           "Written substance-use; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-016fd87eebdd48cffc6f1631",
+      "slug": "dsd-justice-involvement-reentry",
+      "legacyHref": "/courses/dsd-justice-involvement-reentry",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-justice-involvement-reentry.json",
+      "sourceRecordId": "dsd-justice-involvement-reentry",
+      "sourcePath": [],
+      "sourceSha256": "b656bb2fc1180e26fe05eaca855343b9381d814b8280fb2e7bb71b7dad573223",
+      "readingSha256": "95673c21e2e36c83e438a50e231b571d5a72b81a02d91373c3600d785c9899f1",
+      "bodySha256": "fc3a3d25f47e526c1022cf9278f69131c1300e085beb6caf004a0a9ccd5ee696",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-reentry-complete-review.json",
+        "receiptSha256": "5b1996be31ee05abc454a09431e0fe089f150a7a1ab74ee3a1c5efa1237e4ff3",
+        "limitations": [
+          "Written reentry; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-e5cecb17e1cb4382a1f3f164",
+      "slug": "dsd-justice-involvement-reentry--disability-race-and-the-justice-system",
+      "legacyHref": "/courses/dsd-justice-involvement-reentry/dsd-justice-involvement-reentry-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-justice-involvement-reentry.json",
+      "sourceRecordId": "dsd-justice-involvement-reentry",
+      "sourcePath": [],
+      "sourceSha256": "b656bb2fc1180e26fe05eaca855343b9381d814b8280fb2e7bb71b7dad573223",
+      "readingSha256": "9d9f1f81e1b8be95f0a841201a94d3670af27aab6f43c8034dbccda1970f1c48",
+      "bodySha256": "134bb33b4981d67c1bba0e599ffae1d9eb56b2a233e8198d96d7603fab81b095",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-reentry-complete-review.json",
+        "receiptSha256": "5b1996be31ee05abc454a09431e0fe089f150a7a1ab74ee3a1c5efa1237e4ff3",
+        "limitations": [
+          "Written reentry; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-9a230f4a0fe1eced34fe63f4",
+      "slug": "dsd-justice-involvement-reentry--protecting-benefits-during-incarceration",
+      "legacyHref": "/courses/dsd-justice-involvement-reentry/dsd-justice-involvement-reentry-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-justice-involvement-reentry.json",
+      "sourceRecordId": "dsd-justice-involvement-reentry",
+      "sourcePath": [],
+      "sourceSha256": "b656bb2fc1180e26fe05eaca855343b9381d814b8280fb2e7bb71b7dad573223",
+      "readingSha256": "a1e30fa17397d3528715335712a7cc3142f213d6526cdafe5daa68c44fc5ff4e",
+      "bodySha256": "de9ed0352f770a2d500c3931ce9c77d3e2f0e9b56eaa749cf0e768e80d13830c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-reentry-complete-review.json",
+        "receiptSha256": "5b1996be31ee05abc454a09431e0fe089f150a7a1ab74ee3a1c5efa1237e4ff3",
+        "limitations": [
+          "Written reentry; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-c613dd0be7c426c84b10048a",
+      "slug": "dsd-justice-involvement-reentry--reentry-planning-that-starts-before-release",
+      "legacyHref": "/courses/dsd-justice-involvement-reentry/dsd-justice-involvement-reentry-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-justice-involvement-reentry.json",
+      "sourceRecordId": "dsd-justice-involvement-reentry",
+      "sourcePath": [],
+      "sourceSha256": "b656bb2fc1180e26fe05eaca855343b9381d814b8280fb2e7bb71b7dad573223",
+      "readingSha256": "3c44fa1297c2aef9ba1172dd0bce09a0dc5ab3a7d3d106acd48620d525743458",
+      "bodySha256": "6838a9767f81a5852377596c6838f83b91f06c97da8c799dd623e3db357c245f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-reentry-complete-review.json",
+        "receiptSha256": "5b1996be31ee05abc454a09431e0fe089f150a7a1ab74ee3a1c5efa1237e4ff3",
+        "limitations": [
+          "Written reentry; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-24e26c8a07cb4cadde260ece",
+      "slug": "dsd-justice-involvement-reentry--background-studies-employment-and-inclusive-servic",
+      "legacyHref": "/courses/dsd-justice-involvement-reentry/dsd-justice-involvement-reentry-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-justice-involvement-reentry.json",
+      "sourceRecordId": "dsd-justice-involvement-reentry",
+      "sourcePath": [],
+      "sourceSha256": "b656bb2fc1180e26fe05eaca855343b9381d814b8280fb2e7bb71b7dad573223",
+      "readingSha256": "2b4e0bd1c4cff0d2c02f38217f7e7d8bd3f1ee6ade825da87597c9a5f62b0789",
+      "bodySha256": "59c59e80b998720692441526feee0f832e2c1fd23f4a38fc6c257419c95ba308",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-reentry-complete-review.json",
+        "receiptSha256": "5b1996be31ee05abc454a09431e0fe089f150a7a1ab74ee3a1c5efa1237e4ff3",
+        "limitations": [
+          "Written reentry; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
