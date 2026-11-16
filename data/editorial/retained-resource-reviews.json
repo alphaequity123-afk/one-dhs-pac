@@ -1293,6 +1293,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-b6370351dc8eaa93a04ecb50",
+      "slug": "gc-systems-thinking",
+      "legacyHref": "/courses/gc-systems-thinking",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-systems-thinking.json",
+      "sourceRecordId": "gc-systems-thinking",
+      "sourcePath": [],
+      "sourceSha256": "b673c0163996c992e1baaac8bc2f4c12551c97f74bc91f643803a973eead5a6c",
+      "readingSha256": "cb79e32ae7d6d2881c33b7dc9e42bceed5cce02d4d7b706b458551eebfa115c2",
+      "bodySha256": "3820ddebbf2ae3b1274d3f3a6b299ffa89563bfd88ab42e7c0cd391e7deaba8a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-systems-complete-review.json",
+        "receiptSha256": "eeadfb38c5a10a62427555e7419a68b93147cd414cca201f8f22917cb67646cb",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-c4cabc403af8d63568c6bf65",
+      "slug": "gc-systems-thinking--why-problems-keep-coming-back",
+      "legacyHref": "/courses/gc-systems-thinking/gc-systems-thinking-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-systems-thinking.json",
+      "sourceRecordId": "gc-systems-thinking",
+      "sourcePath": [],
+      "sourceSha256": "b673c0163996c992e1baaac8bc2f4c12551c97f74bc91f643803a973eead5a6c",
+      "readingSha256": "9aa65a607213512b613e2e0f8826a8e5b50d1b449725d37eb93be30cac015b5e",
+      "bodySha256": "13606451cbc992bff03e4b062208ea7ef99274896d19f22cef36b02aab3ccf16",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-systems-complete-review.json",
+        "receiptSha256": "eeadfb38c5a10a62427555e7419a68b93147cd414cca201f8f22917cb67646cb",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-32975478b7763f3b8186b3b0",
+      "slug": "gc-systems-thinking--mapping-a-service-path-from-the-person-s-side",
+      "legacyHref": "/courses/gc-systems-thinking/gc-systems-thinking-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-systems-thinking.json",
+      "sourceRecordId": "gc-systems-thinking",
+      "sourcePath": [],
+      "sourceSha256": "b673c0163996c992e1baaac8bc2f4c12551c97f74bc91f643803a973eead5a6c",
+      "readingSha256": "04f48d005393528fec02545412cc540f1a7d4fb49bf9d136e257473c8080fe4d",
+      "bodySha256": "bd8fd6f97e15a6899955dcf7d360805823c44658a606940fa0e27c54098ba07a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-systems-complete-review.json",
+        "receiptSha256": "eeadfb38c5a10a62427555e7419a68b93147cd414cca201f8f22917cb67646cb",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-5b7d55cb2276afc6056f8ec6",
+      "slug": "gc-systems-thinking--finding-root-causes-without-blaming-people",
+      "legacyHref": "/courses/gc-systems-thinking/gc-systems-thinking-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-systems-thinking.json",
+      "sourceRecordId": "gc-systems-thinking",
+      "sourcePath": [],
+      "sourceSha256": "b673c0163996c992e1baaac8bc2f4c12551c97f74bc91f643803a973eead5a6c",
+      "readingSha256": "25a3aca0b0c7ea40cfca2601bf8e6e9097527f775d3859434e3c303a1cd9f94d",
+      "bodySha256": "44d338b6d2e1e0e77b6577eda18d584b3507b0e81cdede274f22876ab37c090b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-systems-complete-review.json",
+        "receiptSha256": "eeadfb38c5a10a62427555e7419a68b93147cd414cca201f8f22917cb67646cb",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-9996892a13b0c77076e1d25f",
+      "slug": "gc-systems-thinking--choosing-where-to-act-and-learning-from-what-happe",
+      "legacyHref": "/courses/gc-systems-thinking/gc-systems-thinking-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-systems-thinking.json",
+      "sourceRecordId": "gc-systems-thinking",
+      "sourcePath": [],
+      "sourceSha256": "b673c0163996c992e1baaac8bc2f4c12551c97f74bc91f643803a973eead5a6c",
+      "readingSha256": "c4f585bab4f669a87b88acd8ae3fb21bb6b73ce17a3e0009928809a2904421e4",
+      "bodySha256": "6d59b2d9b3bff8b10e45e173a88bc920265d0f99d0dff4f221179a4488004db6",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-systems-complete-review.json",
+        "receiptSha256": "eeadfb38c5a10a62427555e7419a68b93147cd414cca201f8f22917cb67646cb",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
