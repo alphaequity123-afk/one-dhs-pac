@@ -453,6 +453,111 @@
           "Written-course acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-595ca88b11f61dc312abf032",
+      "slug": "gc-coaching-conversations",
+      "legacyHref": "/courses/gc-coaching-conversations",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-coaching-conversations.json",
+      "sourceRecordId": "gc-coaching-conversations",
+      "sourcePath": [],
+      "sourceSha256": "e04578c9f31a89d2a5e968b7ae45361bd7ef77bc9457ea75c980d8013660f5e7",
+      "readingSha256": "4e8bb363505971545817bb327a1c16a4672b0acc7729baf591b771371caf396f",
+      "bodySha256": "dbaa08968f76808580eb548d68d95b93479bb5c91ce3d550a2f1a3746624d04c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-coaching-complete-review.json",
+        "receiptSha256": "86bc4483f9e93eda6e4894aa7025abbedcd9ad5f69ebae2e9b8794294e7e6560",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-56a1f6b76e0bd4fba1882398",
+      "slug": "gc-coaching-conversations--what-coaching-is-and-what-it-is-not",
+      "legacyHref": "/courses/gc-coaching-conversations/gc-coaching-conversations-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-coaching-conversations.json",
+      "sourceRecordId": "gc-coaching-conversations",
+      "sourcePath": [],
+      "sourceSha256": "e04578c9f31a89d2a5e968b7ae45361bd7ef77bc9457ea75c980d8013660f5e7",
+      "readingSha256": "a3140b2405ec8c0cb3513da80d7be90853446e7d451951cb3c9e1c35427ff026",
+      "bodySha256": "2d772c19159fd7a5510f3cc04f20a8d9f7883de228dc52cc8caa350d810eb12d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-coaching-complete-review.json",
+        "receiptSha256": "86bc4483f9e93eda6e4894aa7025abbedcd9ad5f69ebae2e9b8794294e7e6560",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-d3bb956a00f59761d0755408",
+      "slug": "gc-coaching-conversations--a-five-step-coaching-conversation",
+      "legacyHref": "/courses/gc-coaching-conversations/gc-coaching-conversations-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-coaching-conversations.json",
+      "sourceRecordId": "gc-coaching-conversations",
+      "sourcePath": [],
+      "sourceSha256": "e04578c9f31a89d2a5e968b7ae45361bd7ef77bc9457ea75c980d8013660f5e7",
+      "readingSha256": "48a63ad06d56f7d3c7d5e8a337e6a16b760ff8ee1b2516a9aa471f8ba2e69e6a",
+      "bodySha256": "3118169f09c89c975aae6906917b18e46b605f4fe27c63de3b0c63a307e1e866",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-coaching-complete-review.json",
+        "receiptSha256": "86bc4483f9e93eda6e4894aa7025abbedcd9ad5f69ebae2e9b8794294e7e6560",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f53d263aea331b84abebf335",
+      "slug": "gc-coaching-conversations--listening-and-questions-that-help-someone-think",
+      "legacyHref": "/courses/gc-coaching-conversations/gc-coaching-conversations-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-coaching-conversations.json",
+      "sourceRecordId": "gc-coaching-conversations",
+      "sourcePath": [],
+      "sourceSha256": "e04578c9f31a89d2a5e968b7ae45361bd7ef77bc9457ea75c980d8013660f5e7",
+      "readingSha256": "5fd29c5fa423d1b3c91169929f17322a8dd2a14c08dbe4b6bec1d1bae696fe00",
+      "bodySha256": "2005d1cba8d883200fdb66f564b0a353e9e9cc7af2aad6fb293fea9da6baa541",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-coaching-complete-review.json",
+        "receiptSha256": "86bc4483f9e93eda6e4894aa7025abbedcd9ad5f69ebae2e9b8794294e7e6560",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-eecd9c7a8bf7a87a98e35a94",
+      "slug": "gc-coaching-conversations--coaching-fairly-and-knowing-when-to-hand-off",
+      "legacyHref": "/courses/gc-coaching-conversations/gc-coaching-conversations-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-coaching-conversations.json",
+      "sourceRecordId": "gc-coaching-conversations",
+      "sourcePath": [],
+      "sourceSha256": "e04578c9f31a89d2a5e968b7ae45361bd7ef77bc9457ea75c980d8013660f5e7",
+      "readingSha256": "1a40bff4801b41e0dd1e6e67e86b2b8bf0f986ffb6bfe50bc9fb89dc88c750b3",
+      "bodySha256": "7f5c09591bbe310811bc0700faabf434fb2dd26efd0ebd82d42ab816b631b5be",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-coaching-complete-review.json",
+        "receiptSha256": "86bc4483f9e93eda6e4894aa7025abbedcd9ad5f69ebae2e9b8794294e7e6560",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
