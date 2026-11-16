@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-11-16T15:59:06.756Z",
+  "dsdDeployment": "e6a06858-55c5-4861-861d-a55bab8c8af1",
+  "origin": "https://one-people-access-culture.up.railway.app",
+  "route": "/courses/dsd-housing-instability/dsd-housing-instability-4",
+  "checks": [
+    "Opened hydrated knowledge check.",
+    "Submitted incorrect public-data answer and observed Tennessen-warning feedback.",
+    "Try again cleared feedback and disabled submission.",
+    "Submitted revised purpose, use, requirement, consequences and recipients answer; feedback appeared."
+  ],
+  "limitations": [
+    "Functional browser check; no screenshot or visual-layout verification.",
+    "Did not mark learner completion."
+  ]
+}
