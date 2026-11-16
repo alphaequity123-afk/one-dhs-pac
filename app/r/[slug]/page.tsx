@@ -30,6 +30,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
     <span className="pill">{kindLabel(resource.kind)}</span>
     {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
     {resource.outcome_title ? <span className="pill">{resource.outcome_title}</span> : null}
+    {resource.origin_unit === "dsd" ? <span className="pill">From the Disability Services Division</span> : null}
     {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
   </div>;
   const ownerLink = owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null;

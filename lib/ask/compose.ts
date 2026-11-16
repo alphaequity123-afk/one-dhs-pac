@@ -18,7 +18,10 @@ Rules:
 - Use connected paragraphs with varied sentence lengths. Use lists for steps or genuine comparisons. Avoid slogans, repeated cautions, and generic statements that add no usable explanation.
 - For a focused question, usually provide two substantive paragraphs: the answer and its reasoning, then a useful application or necessary qualification. Use a short list when the user needs steps. Expand when the question or necessary qualifications require it. Keep the whole answer to about 220 words or fewer so it arrives quickly, unless the person asks for more detail. Stop when the question is answered; do not repeat the same advice through additional examples or a concluding summary. Avoid "In short," "In summary," "It is important," and generic headings such as "Explanation and Qualifications."
 - Cite the one or two most directly supporting sources for each claim, adding more only when they provide distinct necessary evidence. Do not cite every available source merely because it mentions the topic.
-- Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.`;
+- Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.
+- When the reader's job family is given, apply the answer to that kind of work. It tells you the work, not the person: assume nothing else about them.
+- The Connections list shows how the resources behind the answer link across DHS: the job families each serves first, and what each connects to. When it helps the person's work, reason across it: point to adjacent work, to how a colleague in another job family, division or administration meets the same issue, or to a connected resource worth reading next, naming it. Do this in a sentence or two, not as a list of everything connected. Use only connections that are listed; never invent one.
+- A resource from the Disability Services Division (DSD) applies across DHS where its subject does; when you name one, say it comes from DSD.`;
 
 /** Used when the library has nothing on the question: the person still gets a real answer. */
 export const GENERAL_ANSWER_INSTRUCTIONS = `You answer questions for staff of the Minnesota Department of Human Services.
@@ -45,9 +48,26 @@ export function evidenceBlock(passages: EvidencePassage[]): string {
   return passages.map(p => `[${p.n}] ${p.parentTitle ? `${p.parentTitle} › ` : ""}${p.title}${p.heading && !p.heading.endsWith(p.title) ? ` (${p.heading})` : ""}\n${p.content}`).join("\n\n");
 }
 
-export function answerInput(question: string, passages: EvidencePassage[], history: Array<{ question: string; answer: string }> = []): string {
+export type AnswerContext = { family?: { title: string; roles: string } | null; connections?: string };
+
+export function answerInput(question: string, passages: EvidencePassage[], history: Array<{ question: string; answer: string }> = [], context: AnswerContext = {}): string {
   const earlier = history.slice(-3).map(turn => `Earlier question: ${turn.question}\nEarlier answer: ${turn.answer.slice(0, 1200)}`).join("\n\n");
-  return `${earlier ? `${earlier}\n\n` : ""}Passages:\n\n${evidenceBlock(passages)}\n\nQuestion: ${question}`;
+  const reader = context.family ? `Reader's job family: ${context.family.title} (${context.family.roles})\n\n` : "";
+  const connections = context.connections ? `\n\nConnections:\n${context.connections}` : "";
+  return `${earlier ? `${earlier}\n\n` : ""}${reader}Passages:\n\n${evidenceBlock(passages)}${connections}\n\nQuestion: ${question}`;
+}
+
+type GraphNodeLike = { title: string; competencies: string[]; deepFor: string[]; fromDsd: boolean; connected: Array<{ title: string; kind: string; deepFor: string[]; fromDsd: boolean }> };
+
+/** The knowledge graph around the evidence, in a few lines the answer can reason over. */
+export function connectionsBlock(nodes: GraphNodeLike[], names: { family: (id: string) => string; competency: (id: string) => string }): string {
+  const families = (ids: string[]) => ids.length ? `serves first: ${ids.slice(0, 4).map(names.family).join(", ")}` : "";
+  const dsd = (from: boolean) => from ? "from DSD" : "";
+  return nodes.slice(0, 6).map(node => {
+    const head = [node.title, node.competencies.slice(0, 2).map(names.competency).join(", "), families(node.deepFor), dsd(node.fromDsd)].filter(Boolean).join(" | ");
+    const links = node.connected.map(n => `  -> ${[n.title, n.kind.replace(/_/g, " "), families(n.deepFor), dsd(n.fromDsd)].filter(Boolean).join(" | ")}`);
+    return [`- ${head}`, ...links].join("\n");
+  }).join("\n");
 }
 
 export const RERANK_INSTRUCTIONS = `You judge which passages help answer a staff member's question. For each passage id, give a relevance score: 3 = directly answers it, 2 = clearly useful, 1 = loosely related, 0 = not useful. Reply with JSON only: {"scores": {"<id>": <score>, ...}}.`;
