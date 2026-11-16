@@ -2784,6 +2784,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-110e5029206fb12ae2777b39",
+      "slug": "gc-new-supervisor-inclusive-leadership",
+      "legacyHref": "/courses/gc-new-supervisor-inclusive-leadership",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-new-supervisor-inclusive-leadership.json",
+      "sourceRecordId": "gc-new-supervisor-inclusive-leadership",
+      "sourcePath": [],
+      "sourceSha256": "8dd530f5c15d9c13858a15616a81a2ecb4b183591db2a8893cb57738df52af0f",
+      "readingSha256": "e768ba9f1a4e77412816bcdc81bec74db613ccec52d0459331ed2593bf74a5fa",
+      "bodySha256": "7c104d5717de0832f60643904121aa5d81b6683709314a97c8dd0ac43664cac9",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-new-supervisor-complete-review.json",
+        "receiptSha256": "747540def37dc5113ab03cdce3fba7b173712395450e2e45287a3e02d6bbf20c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-4c25def023b7e5f80905e0ac",
+      "slug": "gc-new-supervisor-inclusive-leadership--fair-assignments-recognition-and-one-to-ones",
+      "legacyHref": "/courses/gc-new-supervisor-inclusive-leadership/gc-new-supervisor-inclusive-leadership-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-new-supervisor-inclusive-leadership.json",
+      "sourceRecordId": "gc-new-supervisor-inclusive-leadership",
+      "sourcePath": [],
+      "sourceSha256": "8dd530f5c15d9c13858a15616a81a2ecb4b183591db2a8893cb57738df52af0f",
+      "readingSha256": "bd2024c83adf828b7620c222754f77d8b1f1d06e3db6ebde31db709e4c5d35d0",
+      "bodySha256": "2052865717f04fc032e9a3830545df8234b765a265309b656a6514f0138b04d7",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-new-supervisor-complete-review.json",
+        "receiptSha256": "747540def37dc5113ab03cdce3fba7b173712395450e2e45287a3e02d6bbf20c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f680391ed84cfaad78eceaa9",
+      "slug": "gc-new-supervisor-inclusive-leadership--accommodation-requests-recognize-respond-and-route",
+      "legacyHref": "/courses/gc-new-supervisor-inclusive-leadership/gc-new-supervisor-inclusive-leadership-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-new-supervisor-inclusive-leadership.json",
+      "sourceRecordId": "gc-new-supervisor-inclusive-leadership",
+      "sourcePath": [],
+      "sourceSha256": "8dd530f5c15d9c13858a15616a81a2ecb4b183591db2a8893cb57738df52af0f",
+      "readingSha256": "b1d3aad9c3b7fd6e7fc09a9a5a409a2b608fc530e9884083f5e429beb49fc90a",
+      "bodySha256": "ade3d765704d4cf01dfe856418c94459708f2a9219f37b0f5f30449f74e71487",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-new-supervisor-complete-review.json",
+        "receiptSha256": "747540def37dc5113ab03cdce3fba7b173712395450e2e45287a3e02d6bbf20c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-c6174cd34c7c89665ddf3baa",
+      "slug": "gc-new-supervisor-inclusive-leadership--feedback-without-bias-and-meetings-that-include-ev",
+      "legacyHref": "/courses/gc-new-supervisor-inclusive-leadership/gc-new-supervisor-inclusive-leadership-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-new-supervisor-inclusive-leadership.json",
+      "sourceRecordId": "gc-new-supervisor-inclusive-leadership",
+      "sourcePath": [],
+      "sourceSha256": "8dd530f5c15d9c13858a15616a81a2ecb4b183591db2a8893cb57738df52af0f",
+      "readingSha256": "775d77d604e7ce778118caf2548467132a6af98684176c1be2fb84d84584ea30",
+      "bodySha256": "968471e1ff58ee563ed36296fedac2cd90040b211dedfb7af3b5c6676fc393d6",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-new-supervisor-complete-review.json",
+        "receiptSha256": "747540def37dc5113ab03cdce3fba7b173712395450e2e45287a3e02d6bbf20c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-9d25528d0f56ea741eed0f4e",
+      "slug": "gc-new-supervisor-inclusive-leadership--handling-concerns-formal-routes-and-labor-agreemen",
+      "legacyHref": "/courses/gc-new-supervisor-inclusive-leadership/gc-new-supervisor-inclusive-leadership-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-new-supervisor-inclusive-leadership.json",
+      "sourceRecordId": "gc-new-supervisor-inclusive-leadership",
+      "sourcePath": [],
+      "sourceSha256": "8dd530f5c15d9c13858a15616a81a2ecb4b183591db2a8893cb57738df52af0f",
+      "readingSha256": "ed7e8bc142fdc934df9d0443ee8b47e08571cc7ec21e01c94df57e22051191a3",
+      "bodySha256": "689573e265b03f31d7d934696709d8682b2a2385b272afae5b95d1e30298027b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-new-supervisor-complete-review.json",
+        "receiptSha256": "747540def37dc5113ab03cdce3fba7b173712395450e2e45287a3e02d6bbf20c",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
