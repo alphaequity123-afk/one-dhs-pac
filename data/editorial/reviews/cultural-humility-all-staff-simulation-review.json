@@ -1,0 +1,376 @@
+{
+  "date": "2026-11-16",
+  "training": "cultural-humility",
+  "version": "all-staff",
+  "status": "reviewed_simulation_revision",
+  "countsAsCompleteCourseReview": false,
+  "scope": "Read the complete original all-staff simulation, all choices, consequences, coaching, recovery paths and action suggestions. Revise narrative prose and two overclaims. Retain direct dialogue, choices, hidden measures, source references and progression.",
+  "changes": [
+    {
+      "path": [
+        "simulations",
+        0,
+        "background"
+      ],
+      "before": "On Monday the team inbox gets an email from a visitor, a member of the public. She writes: “Your letter gave me the address, and I found the building. Then I walked around it twice. There were four doors and none of them said which one was for visitors. I almost went home and missed my appointment.” The team lead puts it on the agenda for Tuesday's team meeting. The letter has not changed in three years, and the experienced teammate checked the address against the official listing last spring. You have about twenty minutes of meeting time, a shared draft of the letter, and a team tracker where items are opened and closed.",
+      "after": "On Monday, a visitor emails the DHS team responsible for the appointment letter after struggling to identify the public entrance. She writes: “Your letter gave me the address, and I found the building. Then I walked around it twice. There were four doors and none of them said which one was for visitors. I almost went home and missed my appointment.” The team lead adds the concern to Tuesday's meeting agenda, where about twenty minutes are available to discuss the issue. The letter has been unchanged for three years, although the experienced teammate checked its address against the official listing last spring. You have a shared draft and a team tracker for recording decisions, responsibilities and the work that remains open.",
+      "reason": "Preserve the visitor's quotation and scenario facts while connecting the administrative context to the decision."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        0,
+        "setup"
+      ],
+      "before": "The team lead reads the visitor's email aloud. The experienced teammate speaks first: “The address is correct. I checked it myself. The directions are complete. People just need to read the letter.” The newer teammate is taking notes and says nothing. The team lead looks around the table and asks, “Thoughts?” Everyone turns toward you.",
+      "after": "The team lead reads the visitor's email aloud before inviting colleagues to consider what the team should do about it. The experienced teammate speaks first: “The address is correct. I checked it myself. The directions are complete. People just need to read the letter.” The newer teammate continues taking notes without offering a view, leaving their interpretation of the email unknown to the group. The team lead looks around the table and asks, “Thoughts?” As colleagues turn toward you, consider which part of the visitor's account the checked address actually resolves.",
+      "reason": "Preserve the decision trigger and quotation while connecting the relevant work conditions and maintaining branch timing."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        0,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The experienced teammate agrees right away and offers to send the reply. The team lead hesitates, then says that sounds fine. The newer teammate starts to say something, then looks back down at the notes. The item is marked done in the tracker in under two minutes. Later that afternoon, the experienced teammate shares a draft reply in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” It has not been sent yet.",
+      "after": "The experienced teammate agrees and offers to reply, while the team lead accepts the suggestion after a brief hesitation. The newer teammate starts to speak, then returns to the notes as the tracker item is marked complete within two minutes. Later that afternoon, the experienced teammate shares a proposed response in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” The response has not been sent, leaving an opportunity to reconsider whether it addresses the entrance problem the visitor actually described.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        0,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The experienced teammate pauses, then nods slowly. “Fair. The address and the door are two different things.” The team lead offers to reply to the visitor and ask which part of the route was unclear. The newer teammate looks up and adds quietly that the letter says to use the north entrance, but nothing outside says north. The experienced teammate had never noticed. The team lead writes two items on the whiteboard: ask the visitor, walk the route. The meeting moves on with the question still open instead of closed.",
+      "after": "The experienced teammate pauses before acknowledging the distinction: “Fair. The address and the door are two different things.” The team lead offers to ask the visitor which part of the route was unclear, keeping her account relevant to the review. The newer teammate then explains that the letter specifies the north entrance even though no outside sign identifies north. That detail is new to the experienced teammate, whose earlier check focused on the accuracy of the building address. The team lead records two next steps, asking the visitor and walking the route, so the meeting continues with a defined question still open.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        0,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The team lead likes the energy but looks uncertain. The experienced teammate crosses his arms. “One email and the whole letter is broken?” The discussion turns into a debate about workload and who has time to rewrite everything. Nobody asks the visitor anything. The newer teammate stays quiet. The team lead ends by asking everyone to send comments on the current letter by Friday, when she will decide how much to change. The door question is still there, now buried under a bigger argument.",
+      "after": "The team lead welcomes the willingness to act but hesitates over the scale of the proposed work and its deadline. The experienced teammate crosses his arms and asks, “One email and the whole letter is broken?” Discussion shifts toward workload and responsibility for rewriting, while the visitor's account receives no further examination and the newer teammate remains quiet. The team lead asks everyone to comment on the current letter by Friday, when she will decide the scope of any revision. The entrance question remains unresolved beneath a broader disagreement about work that the team has not yet established is necessary.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        0,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "There is a short silence. The experienced teammate says, “Could be. Most people find it fine.” The team lead says the email does not say anything about that. The newer teammate frowns slightly but does not speak. The conversation drifts toward guessing about the visitor instead of looking at the doors. The item ends with the experienced teammate offering to send a polite reply confirming the address. The visitor's actual point, that four doors look the same, never gets discussed.",
+      "after": "After a brief silence, the experienced teammate says, “Could be. Most people find it fine.” The team lead notes that the email provides no information about the visitor's background, while the newer teammate frowns without joining the discussion. Even so, the conversation continues to focus on possible explanations about the person rather than the four doors she described. The experienced teammate offers to send a polite confirmation of the address, and the item ends without examining the entrance problem. The team's proposed response now depends on an assumption that the visitor neither offered nor needed to explain her concern.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        1,
+        "setup"
+      ],
+      "before": "Wednesday morning, the newer teammate sends the team written comments on the draft letter. They are careful and specific, and they go further than anything said in the meeting: no sign outside says north even though the letter tells visitors to use the north entrance; visitors arriving by bus come from the opposite side; and the web page photo shows a door that was replaced last year. Twenty minutes later the experienced teammate replies to everyone: “Good points, but this is the kind of thing to raise in the meeting. People who care about this speak up in the room.” The team lead has not responded. The letter decision is not due until Friday.",
+      "after": "On Wednesday morning, the newer teammate sends written comments that identify details the meeting did not resolve about the visitor's route. The letter names the north entrance without an outside sign identifying north; bus passengers approach from the opposite side; and the web photograph shows a door replaced last year. Twenty minutes later, the experienced teammate replies to everyone: “Good points, but this is the kind of thing to raise in the meeting. People who care about this speak up in the room.” The team lead has not responded, and the decision about the letter remains open until Friday. You need to consider both the useful information in the comments and the expectation expressed in the reply.",
+      "reason": "Preserve the decision trigger and quotation while connecting the relevant work conditions and maintaining branch timing."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The newer teammate thanks you and seems relieved. On the thread, though, nobody answers the experienced teammate, and his message stands as the team's last word. The team lead finally replies that she will look at the comments. By Thursday, only the photo fix has made it into the draft. The bus-side point is still sitting in an email, and the newer teammate does not send written comments on the next item.",
+      "after": "The newer teammate thanks you for the private message, but the experienced teammate's expectation remains unanswered in the thread the whole team received. The team lead eventually says she will review the comments, without addressing whether written input meets the needs of this decision. By Thursday, the draft includes the updated photograph while the point about arriving from the bus stop remains in the email. The newer teammate does not submit written comments on the next item, although the team has not examined what changed in their participation.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        1,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The team lead replies within the hour: “Agreed. Friday is the deadline, and written comments work.” The experienced teammate answers more slowly, then adds a thumbs-up and a question about the bus stop. When you check in privately, the newer teammate says the meeting moved too fast to check the building map, and writing it up was the best way to get it right. They ask whether the agenda could go out earlier next time. The bus-side detail goes into the draft.",
+      "after": "Within an hour, the team lead replies, “Agreed. Friday is the deadline, and written comments work.” The experienced teammate responds later with a thumbs-up and a question about the bus stop, returning attention to the route information. During your private check-in, the newer teammate explains that the meeting moved too quickly to verify the map and writing allowed a careful check. They ask whether future agendas could arrive earlier, giving people more time to prepare useful comments before the discussion. The draft now includes the bus-side detail, connecting acceptance of the contribution with a concrete improvement in the letter.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        1,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The experienced teammate reacts with a thumbs-up. The team lead says nothing. The newer teammate replies with a short “Okay, will do” and does not add anything else to the thread. The north-sign and bus-side points sit in the thread without anyone acting on them. That afternoon, you pass the newer teammate in the hallway, and they stop you.",
+      "after": "The experienced teammate acknowledges your reply with a thumbs-up, while the team lead leaves the expectation about meeting participation unaddressed. The newer teammate responds, “Okay, will do,” and contributes nothing further to the thread about the revised letter. Nobody acts on the points about the north sign or the bus approach, even though both arrived before Friday's decision. Later that afternoon, the newer teammate stops you in the hallway, creating an opportunity to hear an explanation that the thread did not provide.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        1,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The experienced teammate writes back, “Oh, I didn't realize. I'll keep that in mind,” and softens his tone in the next message. The thread moves on. But now he has an explanation for the newer teammate's comments that the newer teammate never gave. A few days later, he mentions to the team lead that the newer teammate may not be comfortable presenting, so maybe someone else should take the next presentation. The newer teammate hears about it secondhand and comes to find you near the elevators.",
+      "after": "The experienced teammate replies, “Oh, I didn't realize. I'll keep that in mind,” and softens the tone of his next message. The immediate tension eases, but he now holds an explanation for the written comments that the newer teammate never supplied. Before Friday's decision, he suggests to the team lead that someone else present next time because the newer colleague may be uncomfortable presenting. After hearing about that suggestion secondhand, the newer teammate approaches you near the elevators to discuss the explanation and its effect. Your attempt to help has now influenced an opportunity beyond the original exchange about comments on the letter.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        2,
+        "setup"
+      ],
+      "before": "That afternoon, the experienced teammate's draft reply to the visitor appears in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” The team lead reacts with a thumbs-up. Before it goes out, you reread the visitor's email. She never said the address was wrong. She said four doors looked the same. You still have a moment before the reply is sent.",
+      "after": "That afternoon, the experienced teammate shares a draft response in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” The team lead reacts with a thumbs-up, but the response has not yet been sent to the visitor. Rereading her email, you notice that she described difficulty choosing among four doors rather than uncertainty about the building's address. There is still time to raise that distinction before the draft becomes the team's answer to her concern.",
+      "reason": "Preserve the decision trigger and quotation while connecting the relevant work conditions and maintaining branch timing."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        2,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The experienced teammate replies after a few minutes: “Huh, you're right. I read it fast.” He rewrites the reply to thank the visitor and ask which door she tried first and what sign or detail would have helped. The team lead reopens the item in the tracker, shares the letter as a draft, and asks for comments by Friday. The newer teammate reacts to your message with a check mark and sends you a private note: “Glad you said that. The north entrance thing always confused me too.”",
+      "after": "After a few minutes, the experienced teammate replies, “Huh, you're right. I read it fast.” He revises the response to ask which door the visitor tried first and what sign or detail would have helped. The team lead reopens the tracker item and shares the appointment letter for comments before a decision on Friday. The newer teammate acknowledges your message and privately adds, “Glad you said that. The north entrance thing always confused me too.” Returning to the visitor's words has reopened the practical question and created room for another colleague's relevant knowledge.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        2,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The experienced teammate sends the reply. The next morning, the visitor writes back: “I know the address is right. I said I couldn't find the door.” The team lead reopens the item, shares the letter as a draft, and asks for comments by Friday. The visitor is now a little less sure anyone is listening.",
+      "after": "The experienced teammate sends the response without revising its explanation of the address or asking about the entrance problem. The following morning, the visitor replies, “I know the address is right. I said I couldn't find the door.” The team lead reopens the item, circulates the appointment letter as a draft and requests comments before Friday's decision. The review can now proceed, but the visitor has had to repeat information already present in her original account.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        3,
+        "setup"
+      ],
+      "before": "The newer teammate stops you in the hallway. “Can I tell you something? I wrote my comments instead of talking because I needed to check the building map and the bus routes first. I didn't want to say something wrong about the entrances in front of everyone. And now it feels like people have decided something about me.” They wait for your response.",
+      "after": "The newer teammate stops you in the hallway to explain why they sent written comments after the meeting. “Can I tell you something? I wrote my comments instead of talking because I needed to check the building map and the bus routes first. I didn't want to say something wrong about the entrances in front of everyone. And now it feels like people have decided something about me.” They wait for your response, giving you an opportunity to reconsider the expectation you supported in the team thread.",
+      "reason": "Preserve the decision trigger and quotation while connecting the relevant work conditions and maintaining branch timing."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        3,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The newer teammate says, “I know,” and the conversation ends politely. You feel better. But nothing in the thread changes, and the speak-in-the-room expectation stands as the team's last word. The bus-side point still has not made it into the draft. The newer teammate is friendly with you afterward but keeps comments short and verbal from then on.",
+      "after": "The newer teammate replies, “I know,” and the conversation closes politely without an agreement about what should change in the thread. Your concern about your own intentions feels settled, while the expectation that commitment requires speaking in the meeting remains uncorrected. The bus-side detail is still absent from the draft, so the information supplied in writing has not yet improved that part of the letter. In later exchanges, the newer teammate remains friendly but limits comments to short verbal contributions rather than offering the same kind of written review.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        3,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The newer teammate nods. “Yes. Just that written comments are a real way to contribute.” You post a short note in the thread: you were wrong to say “just jump in,” the north-sign and bus-side points are solid, and written comments are a real way to contribute to a Friday decision. The team lead adds that she will send agendas a day ahead from now on. The experienced teammate replies with a question about the bus stop. The draft picks up the bus-side detail.",
+      "after": "The newer teammate agrees to a correction and explains the point they want made: “Yes. Just that written comments are a real way to contribute.” You return to the thread to acknowledge that “just jump in” was the wrong response to useful comments received before Friday's decision. Your note identifies the north-sign and bus-side findings without sharing the colleague's private explanation for how they prepared the comments. The team lead commits to sending agendas a day ahead, while the experienced teammate asks a follow-up question about the bus stop. The draft then incorporates the bus-side detail, making the contribution visible in the work as well as in the discussion.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "setup"
+      ],
+      "before": "The newer teammate stops you near the elevators. “Can I tell you something? I heard you told him I come from a background where people don't speak up. That isn't why I wrote my comments instead of talking. I needed to check the building map and the bus routes first. Now someone else is doing the next presentation, and it feels like people have decided something about me.” They wait for your response.",
+      "after": "Near the elevators, the newer teammate approaches you about the explanation you offered to the experienced colleague without checking it first. “Can I tell you something? I heard you told him I come from a background where people don't speak up. That isn't why I wrote my comments instead of talking. I needed to check the building map and the bus routes first. Now someone else is doing the next presentation, and it feels like people have decided something about me.” They wait for your response, while the explanation you passed along has already reached a decision about presenting.",
+      "reason": "Preserve the decision trigger and quotation while connecting the relevant work conditions and maintaining branch timing."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The newer teammate says, “I know,” and the conversation ends politely. You feel better. But the experienced teammate still believes the reason you gave him, and the next presentation stays with someone else. The bus-side point still has not made it into the draft. The newer teammate is friendly with you afterward but keeps comments short and verbal from then on.",
+      "after": "The newer teammate says, “I know,” and the exchange ends politely without correcting the explanation you gave to the experienced colleague. That colleague still believes the account you supplied, and the presentation remains assigned to someone else while the bus-side detail remains outside the draft. Your apology may explain your intention, but it has not reached the people whose understanding or decisions were shaped by the unsupported explanation. The newer teammate continues to be friendly while keeping subsequent contributions short and verbal, rather than repeating the earlier approach to written comments.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The newer teammate nods. “Tell him. And I'd like a fair shot at presenting.” You tell the experienced teammate directly that the reason you gave him was your guess, not something your teammate said, and that it was wrong. You leave your teammate's own reasons for them to share. He says he will tell the team lead that the newer teammate wants to present. He also replies in the thread with a question about the bus stop, and the draft picks up the bus-side detail.",
+      "after": "The newer teammate agrees and adds, “Tell him. And I'd like a fair shot at presenting.” You tell the experienced teammate directly that the reason you supplied was your own incorrect guess, not an explanation the newer colleague had given. You leave the colleague's actual reasons for them to share, rather than replacing one unauthorized account with another. The experienced teammate says he will tell the team lead about the colleague's interest in presenting, without promising a particular assignment. He also asks about the bus stop in the thread, and the revised draft incorporates that part of the route.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        5,
+        "setup"
+      ],
+      "before": "By Friday the revised letter is ready. It names the visitor door by what you see, the one with the blue awning facing the parking lot, and has an updated photo. The team also learned that no sign outside the building says Visitors; signs are handled by the building's facilities staff, not your team. The experienced teammate suggests marking the visitor's item closed in the tracker as feedback addressed, and sending her a thank-you. The team lead asks what you think before she decides.",
+      "after": "By Friday, the revised letter identifies the visitor door through a visible feature: the blue awning facing the parking lot. An updated photograph accompanies the wording, but the team has also learned that no outside sign identifies a visitor entrance. Responsibility for building signs rests with facilities staff, so the letter team cannot approve a new sign on its own. The experienced teammate suggests closing the tracker item as feedback addressed and sending the visitor a note of thanks. Before deciding, the team lead asks how you would describe what has changed and what still needs attention.",
+      "reason": "Preserve the decision trigger and quotation while connecting the relevant work conditions and maintaining branch timing."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        5,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The item turns green in the tracker. The visitor gets a thank-you that lists the letter changes, and it reads well. But nobody owns the sign request, so it never gets sent, and nobody asks the visitor whether the new wording would have worked. Two months later, the front desk mentions that visitors still ask which door is the public one. No one on the team connects it to the closed item.",
+      "after": "The tracker item is marked complete, and the visitor receives a clear note listing the improvements made to the appointment letter. However, no one is assigned to send the sign request or ask whether the new wording would have resolved the visitor's difficulty. Two months later, front-desk staff mention that visitors continue asking which entrance to use, but the team does not connect this information with the closed item. The record accurately reflects a completed revision while leaving the effectiveness of that revision and the separate signage responsibility unexamined.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        5,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The team lead likes it and asks the experienced teammate to send the sign request to facilities. The reply to the visitor thanks her, explains the new wording, says the sign question has gone to the people responsible for building signs, and asks whether the revision would have gotten her to the right door. A week later the visitor answers: the blue awning detail would have helped, though from the sidewalk the awning is hidden behind a tree until you are almost at the door. The team has a next step, and a member of the public who knows she was heard.",
+      "after": "The team lead asks the experienced teammate to send the sign request to facilities and explain that referral in the response to the visitor. The reply describes the letter revision and asks whether the new wording would have helped her identify the correct entrance. A week later, she explains that the blue-awning detail would help, but a tree hides the awning from the sidewalk until someone approaches the door. That account provides another practical condition to examine, without establishing that every visitor experiences the route in the same way. The team now has a specific follow-up question and a record that distinguishes its completed action from the effect still being checked.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        5,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The visitor replies warmly and thanks the team. Then the experienced teammate contacts facilities, who explain that exterior signs go through a review and may take months, if they are approved at all. The team lead has to decide whether to write to the visitor again and walk the promise back. The revised letter is a real improvement, but the team now has a commitment it does not control.",
+      "after": "The visitor thanks the team for promising a sign, before facilities staff have assessed or approved the proposed change. When the experienced teammate contacts them, facilities explains that exterior signs require review and may take months if they are approved. The team lead must now decide how to correct the promise and explain what the team actually has authority to deliver. Although the revised letter remains a useful action, the unsupported commitment has created an additional issue in the team's relationship with the visitor.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        5,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The visitor replies that she is glad the letter changed, but she does not have time to review letters for other buildings and only knows this one. The team's other letters stay as they are, waiting on her. The question of whether the revised letter actually works for visitors never gets asked, because attention moved to the bigger request.",
+      "after": "The visitor welcomes the revision but explains that she has neither the time nor the knowledge of other buildings to review their letters. The team leaves those reviews waiting on her, transferring responsibility beyond the specific experience she originally offered to help explain. Meanwhile, nobody asks whether the revised wording would have addressed the difficulty she encountered at this building's entrance. Attention has moved to a larger request without resolving the narrower question for which the visitor already has relevant firsthand knowledge.",
+      "reason": "Preserve the branch outcome and next decision, use connected prose, and avoid claiming an unobserved feeling or guaranteed result."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "A stronger response does both: it speaks to the content and the real deadline in the thread, then checks in privately. That way the useful input actually changes the letter.",
+      "after": "A stronger response addresses the content and the actual deadline in the thread, then checks in privately. This gives the responsible person a clear opportunity to use the information in the letter.",
+      "reason": "Avoid guaranteeing that a particular response changes the letter."
+    },
+    {
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        5,
+        "choices",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the visitor, hearing what changed and what did not, and being asked again, shows her contribution did something. That makes it more likely she, and others, will speak up next time.",
+      "after": "For the visitor, an account of what changed and a further question make the team's response visible. Whether she feels heard or chooses to contribute again remains hers to say.",
+      "reason": "Do not infer trust or future participation from the team's action."
+    }
+  ]
+}

@@ -1,9 +1,41 @@
 import postgres from 'postgres';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 let input = ''; for await (const chunk of process.stdin) input += chunk;
 const vars = JSON.parse(input); input = '';
 const db = postgres({ host: vars.RAILWAY_TCP_PROXY_DOMAIN, port: Number(vars.RAILWAY_TCP_PROXY_PORT), database: vars.PGDATABASE, username: vars.PGUSER, password: vars.PGPASSWORD, max: 1, prepare: false, connect_timeout: 15, onnotice: () => {} });
 try {
   await db.begin('read only', async tx => {
+    if (process.argv.includes('--match-import')) {
+      const expected = readFileSync('data/kb/resources.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line));
+      const rows = await tx`select r.slug, r.title, r.summary, r.status, md5(r.body) as hash,
+        exists(select 1 from resource_events e where e.resource_id=r.id and e.action='edited') as owner_edited from resources r`;
+      const actual = new Map(rows.map(row => [row.slug, row]));
+      let preservedOwnerEdits = 0;
+      const verified = [];
+      for (const item of expected) {
+        const row = actual.get(item.slug);
+        assert.ok(row, `Missing resource: ${item.slug}`);
+        if (row.owner_edited) { preservedOwnerEdits++; continue; }
+        assert.equal(row.hash, createHash('md5').update(item.body).digest('hex'), `Published import differs: ${item.slug}`);
+        assert.equal(row.title,item.title,`Title differs: ${item.slug}`);
+        assert.equal(row.summary,item.summary,`Summary differs: ${item.slug}`);
+        if (row.status === 'published') verified.push({slug:item.slug,readingSha256:createHash('sha256').update(JSON.stringify([item.title,item.summary,item.body])).digest('hex')});
+      }
+      console.log(JSON.stringify({ importedReadingsMatched: expected.length - preservedOwnerEdits, preservedOwnerEdits, readOnly: true }));
+      if (process.argv.includes('--write-receipt')) {
+        const deployment = process.argv[process.argv.indexOf('--deployment')+1];
+        assert.match(deployment??'',/^[0-9a-f-]{36}$/,'Supply the verified live deployment ID.');
+        writeFileSync('data/editorial/live-publication-verification.json.gz',gzipSync(JSON.stringify({
+          schemaVersion:1,verifiedAt:new Date().toISOString(),origin:'https://web-production-50d04b26.up.railway.app',deployment,
+          method:'Read-only production comparison of title, summary, body hash and published status against the prepared import. Editorial acceptance is tracked separately.',
+          entries:verified,
+        }),{level:9}));
+        console.log(JSON.stringify({publicationReceiptWritten:true,resources:verified.length}));
+      }
+    }
     console.log(JSON.stringify({ migrations: await tx`select name from app_migrations order by name`,
       resources: await tx`select status, count(*)::int as count from resources group by status`,
       ownerEdits: await tx`select count(distinct resource_id)::int as count from resource_events where action = 'edited'`,

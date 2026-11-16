@@ -28,7 +28,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     <h1>{t.title}</h1>
     <p className="lede-text">{t.subtitle}</p>
     {/* Media sits right under the title. Before the video is ready, the topic's hero image stands in its place. */}
-    {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.part === 1 ? "What it is and your own assumptions" : "Practice, repair and your work" }))} />
+    {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.title ?? p.chapters[0]?.title ?? t.title }))} />
       : <Image className="training-hero" src={t.hero.src} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
 
