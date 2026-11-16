@@ -1,0 +1,321 @@
+{
+  "verifiedAt": "2026-11-16T10:57:19.492Z",
+  "dsdDeployment": "856c275d-b313-46dc-ad88-39ec916ce520",
+  "agencyContentDeployment": "f02ea52d-6811-440d-9bb8-c30595c63e2d",
+  "method": "Compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "2042d81f65cf7c6c3c27ce0f2874d20aec0512222b558a7561e7ec4f44a624f6",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    }
+  ]
+}
