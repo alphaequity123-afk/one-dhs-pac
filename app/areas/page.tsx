@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { databaseConfigured } from "@/lib/db";
+import { Unavailable } from "@/components/unavailable";
+import { AREAS } from "@/lib/workforce/areas";
+import { areaCounts } from "@/lib/workforce/resources";
+
+export const metadata = { title: "Across DHS" };
+export const dynamic = "force-dynamic";
+
+/** The administrations, offices and divisions, each with what concerns its work. */
+export default async function AreasPage() {
+  if (!databaseConfigured()) return <Unavailable what="Across DHS" />;
+  const counts = await areaCounts();
+  const groups: Array<[string, typeof AREAS[number][]]> = [
+    ["Administrations", AREAS.filter(a => a.kind === "administration")],
+    ["Agency offices", AREAS.filter(a => a.kind === "office")],
+  ];
+  return <div className="shell">
+    <h1>Across DHS</h1>
+    <p className="reading">Most resources apply across the agency. Each area below holds what concerns its own programs and work.</p>
+    {groups.map(([title, areas]) => <section key={title}>
+      <h2>{title}</h2>
+      <ul className="cards">{areas.map(a => <li className="card" key={a.id}>
+        <h3><Link href={`/areas/${a.id}`}>{a.title}</Link></h3>
+        <p>{a.about}</p>
+        {AREAS.filter(c => c.parent === a.id).map(c => <p key={c.id} className="meta"><Link href={`/areas/${c.id}`}>{c.title}</Link></p>)}
+        <p className="meta">{counts.get(a.id) ?? 0} resources</p>
+      </li>)}</ul>
+    </section>)}
+  </div>;
+}

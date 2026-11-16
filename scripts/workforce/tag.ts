@@ -33,12 +33,21 @@ const items = blocks.flatMap(b => b.items.map(item => ({ item, block: b.name }))
 const clip = (text: string, n: number) => text.replace(/\s+/g, " ").trim().slice(0, n);
 function describe({ item, block }: { item: Item; block: string }): string {
   const row = (item.legacy_id && byLegacy.get(item.legacy_id)) || bySlug.get(item.id);
-  const text = row ? clip(row.summary || row.body, 520) : "";
-  return [`id: ${item.id}`, `title: ${item.title}`, `kind: ${item.kind}; collection: ${block}`, item.skill ? `skills: ${item.skill}` : "",
-    item.competency ? `earlier label: ${item.competency}` : "", text ? `text: ${text}` : ""].filter(Boolean).join("\n");
+  // The summary alone can be boilerplate or a one-line question, so the body follows it, up to a fixed length.
+  const summary = row ? clip(row.summary ?? "", 400) : "";
+  // The imported body usually opens with the title and the summary again: drop the repeat before cutting.
+  let body = row ? clip(row.body ?? "", 2000) : "";
+  if (body.startsWith(item.title)) body = body.slice(item.title.length).trim();
+  if (summary && body.startsWith(summary.slice(0, 120))) body = body.slice(summary.length).trim();
+  const text = clip(`${summary} ${body}`, 1000);
+  // The block's earlier competency and skills labels are left out: they were set per collection and pulled
+  // every item in a collection to the same tag.
+  return [`id: ${item.id}`, `title: ${item.title}`, `kind: ${item.kind}; collection: ${block}`, text ? `text: ${text}` : ""].filter(Boolean).join("\n");
 }
 const shaOf = (entry: { item: Item; block: string }) => createHash("sha256").update(describe(entry)).digest("hex").slice(0, 16);
 
+/** A language other than English, or a language service, named in the text. */
+const NAMED_LANGUAGE = /\b(?:Spanish|Somali|Hmong|Karen|Oromo|Afaan Oromoo|Amharic|Tigrinya|Vietnamese|Lao|Khmer|Chinese|Mandarin|Cantonese|Korean|Japanese|Russian|Ukrainian|Arabic|Bosnian|Swahili|French|Haitian Creole|Portuguese|Nepali|Burmese|Ojibwe|Ojibwemowin|Dakota|Hindi|Urdu|Punjabi|Tagalog|Polish|German|Italian|Greek|Turkish|Farsi|Persian|Dari|Pashto|ASL|American Sign Language|interpret(?:er|ers|ing|ation)|translat(?:e|ed|ion|ions|or|ors)|bilingual|multilingual|in-language)\b/i;
 const done = new Map<string, Tag>();
 if (existsSync(outPath)) for (const line of readFileSync(outPath, "utf8").split("\n")) if (line.trim()) { const t = JSON.parse(line) as Tag; done.set(`${t.id}:${t.sha}`, t); }
 
@@ -51,8 +60,21 @@ if (args.includes("--pack")) {
       // Untagged: fall back to the earlier label so nothing is left without a competency, and record it.
       missing.push(entry.item.id);
       tags[entry.item.id] = { competencies: [LEGACY_COMPETENCY_HINT[entry.item.competency ?? ""] ?? "getting-work-done"], written_for: [] };
-    } else tags[entry.item.id] = { competencies: t.competencies, written_for: t.written_for };
+    } else tags[entry.item.id] = { competencies: [...t.competencies], written_for: [...t.written_for] };
+    // Directory and calendar entries keep language access only when their text names a language or a language
+    // service; "English-language" alone does not count. Decided in code: the model guessed it from ethnicity.
+    const tag = tags[entry.item.id];
+    if (entry.item.kind === "reference") {
+      const text = describe(entry).replace(/English[- ]language/gi, "");
+      const named = NAMED_LANGUAGE.test(text);
+      if (!named && tag.competencies.length > 1) tag.competencies = tag.competencies.filter(c => c !== "language-access") as CompetencyId[];
+      if (named && !tag.competencies.includes("language-access")) { if (tag.competencies.length === 3) tag.competencies.pop(); tag.competencies.push("language-access"); }
+    }
   }
+  // Corrections an independent reviewer confirmed, applied over the model's tags.
+  const overrides = existsSync(`${root}data/workforce/overrides.json`) ? JSON.parse(readFileSync(`${root}data/workforce/overrides.json`, "utf8")) as { competencies?: Record<string, CompetencyId[]>; written_for?: Record<string, JobFamilyId[]> } : {};
+  for (const [id, value] of Object.entries(overrides.competencies ?? {})) if (tags[id]) tags[id].competencies = value;
+  for (const [id, value] of Object.entries(overrides.written_for ?? {})) if (tags[id]) tags[id].written_for = value;
   writeFileSync(`${root}data/workforce/tags.json`, JSON.stringify({ source: "DHS workforce and job competencies (2026-11-13), section 6", items: tags }, null, 0) + "\n");
   const counts: Record<string, Record<string, number>> = Object.fromEntries(JOB_FAMILY_IDS.map(f => [f, { deep: 0, practice: 0, awareness: 0 }]));
   for (const { item } of items) { const t = tags[item.id]; for (const [f, d] of Object.entries(familyDepths(t.competencies, t.written_for, { lookup: item.kind === "reference" && (item as { level?: string }).level === "reference" }))) counts[f][d]++; }
@@ -75,13 +97,13 @@ const RULES = `You tag learning resources for the Minnesota Department of Human 
 1. "competencies": one to three ids from the list below, the main one first. Choose by what the resource teaches the reader to do, not by words it mentions or words in a skill list. Add a second or third competency only if the resource spends real time on it; one or two well-supported competencies are better than three.
 ${COMPETENCIES.map(c => `- ${c.id}: ${c.title}. ${c.definition} (${c.skills.join(", ")})`).join("\n")}
 
-2. "written_for": choose a family only when the title or stated audience names it, or the resource is a tool for that family's own tasks (for example a course for supervisors, a guide for eligibility workers, a tool for contract managers, a briefing for executives). A text that mentions a role (for example "the commissioner applies for waivers") is not written for that role. Job aids for anyone who runs meetings, plans engagement or works on a team are for staff in general: leave it empty. "For all staff; useful for supervisors" means supervisors at most. Never add a family just because it is loosely related. Never more than three.
+2. "written_for": choose a family only when the title or stated audience names it, or the resource is a tool for that family's own tasks (for example a course for supervisors, a guide for eligibility workers, a tool for contract managers, a briefing for executives). A text that mentions a role (for example "the commissioner applies for waivers") is not written for that role. Job aids for anyone who runs meetings, plans engagement or works on a team are for staff in general: leave it empty. "For all staff; useful for supervisors" means supervisors at most. Never add a family just because it is loosely related. A program manual page or policy summary written for lead agencies or providers is not written for a DHS family; leave it empty. Never more than three.
 ${JOB_FAMILIES.map(f => `- ${f.id}: ${f.title} (${f.typical_roles})`).join("\n")}
 
 Guidance:
 - Tag by the work a resource fits anywhere in DHS, not by where it was written. Many resources come from the Disability Services Division (DSD); a DSD course on, for example, writing policy, running community engagement or supervising a team fits the same job families across the agency. Do not choose written_for because a resource names DSD.
 - The platform is voluntary: people come to learn and apply equity in their work. Tag what a resource helps a person do, not what anyone is required to complete.
-- Community briefs, culture profiles, cultural calendars, community organization directory entries, community and ethnic media outlets, cultural centers, community-serving nonprofits, histories of a country or people, and courses on working with a named community: tribes-community first. Add inclusion-humility for culture learning, and language-access when the group or outlet works in a language other than English.
+- Community briefs, culture profiles, cultural calendars, community organization directory entries, community and ethnic media outlets, cultural centers, community-serving nonprofits, histories of a country or people, and courses on working with a named community: tribes-community first. Add inclusion-humility for culture learning, and language-access when the text says the group, its services or the outlet use a language other than English, even if that is mentioned only in passing.
 - Community engagement planning, listening sessions and engagement guides: tribes-community first; leading-outside may be second.
 - leading-outside only for formal work with outside institutions: coalitions, legislators, counties and lead agencies, federal partners, providers as contract partners, negotiation and political savvy. Never use it just because a resource mentions a community, a culture or something outside DHS.
 - Intercultural communication between people (conversations, misunderstandings, assertive communication, feedback across cultures): leading-others first, inclusion-humility second.
@@ -89,12 +111,26 @@ Guidance:
 - leading-self only when the main activity is reflecting on your own identity, values, emotions or growth.
 - Material on interpreters, translation, plain language or CLAS: language-access.
 - Material on person-centered practice, disability services, Olmstead, ableism or informed choice: disability-inclusion.
-- digital-access only for accessibility: accessible documents, meetings, captions, screen readers, WCAG, Section 508. Technology, algorithms or IT systems and their effect on groups of people: equity-analysis, with inclusion-humility.
+- Summaries of disability services programs, waivers, waiting lists, Community-Based Services Manual pages and disability-related statutes: disability-inclusion first, getting-work-done second when they set out procedure. Never leading-organization for a statute or program rule.
+- digital-access only for accessibility: accessible documents, meetings, captions, screen readers, WCAG, Section 508, including the ADA Title II web rule and accessible web content (add disability-inclusion second only if the resource also covers disability practice). Technology, algorithms or IT systems and their effect on groups of people: equity-analysis, with inclusion-humility.
 - The Equity Analysis Toolkit, equity data, or reviewing a budget, hire, contract or policy for impact: equity-analysis.
 - Hiring and retention: leading-others (talent development), or equity-analysis when the resource reviews hiring for impact. The HR family is enterprise-services.
 - Bias, belonging, allyship, cultural awareness or humility in the workplace: inclusion-humility.
 - Coaching, feedback, conflict and team trust: leading-others. Strategy and organizational change: leading-organization.
-- Tag all entries of one kind in a collection the same way unless the content clearly differs (for example every cultural calendar entry).
+- When disability is the subject (disability justice, person-first or identity-first language, disability history, referral routes for disability services), disability-inclusion comes first, even when the framing is inclusion or language.
+- Tribal Nations in any role (as governments, lead agencies, partners or communities): tribes-community first.
+- leading-self does not cover decision methods (an ethical decision method is equity-analysis or getting-work-done) or essays explaining a culture (inclusion-humility). leading-organization does not cover one leader's conduct toward their staff (leading-others) or planned actions that use the Equity Analysis Toolkit (equity-analysis).
+- enterprise-services is written_for only when the resource is for HR, legal, communications or training staff's own work; a hiring job aid for hiring managers is for managers and supervisors.
+- Directory entries (community organizations, advocacy groups, media, councils) never take leading-outside; advocacy by a community group is still tribes-community.
+- language-access only when the text names a language, interpreting, translation or a language service; never from a group's ethnicity alone.
+- Deaf communities and communication access (ASL, captioning, interpreters for Deaf people): language-access first, disability-inclusion second.
+- Essays and lessons on racism, white supremacy culture or racial history: inclusion-humility first.
+- Courses for leaders on community engagement follow the engagement rule: tribes-community first.
+- Decide by the passage's own content, never by its title, track name or curriculum name.
+- When rules meet: disability as the subject wins over the hiring rule and over the named-community rule; language and communication access wins over the named-community rule for Deaf and language material.
+- written_for stays empty when supervisors or managers appear among several staff groups in the audience.
+- getting-work-done is never a fallback. Use it only when the resource teaches a procedure, a project method or a job aid that completes a task. If nothing else fits clearly, choose the competency closest to the subject (a history of a people: tribes-community; team practices: leading-others).
+- Each lesson, essay or transcript is tagged by what it teaches, even when the lessons around it in the same course teach something else. Only short lookup entries of one kind (calendar dates, directory listings, community briefs) are tagged alike unless their content clearly differs.
 
 Reply in JSON: {"tags": [{"id": "...", "competencies": ["..."], "written_for": ["..."]}]}`;
 
@@ -133,6 +169,11 @@ async function worker() {
         const t = got.get(entry.item.id);
         const competencies = (Array.isArray(t?.competencies) ? t!.competencies : []).map(String).filter(c => validCompetency.has(c)).slice(0, 3) as CompetencyId[];
         if (!competencies.length) { failed++; continue; }
+        // A directory entry whose text names another language gets language access, whatever the model chose.
+        if (entry.item.kind === "reference" && NAMED_LANGUAGE.test(describe(entry).replace(/English[- ]language/gi, "")) && !competencies.includes("language-access")) {
+          if (competencies.length === 3) competencies.pop();
+          competencies.push("language-access");
+        }
         const written_for = Array.from(new Set((Array.isArray(t?.written_for) ? t!.written_for : []).map(String).filter(f => validFamily.has(f)))).slice(0, 3) as JobFamilyId[];
         appendFileSync(outPath, JSON.stringify({ id: entry.item.id, sha: shaOf(entry), competencies, written_for } satisfies Tag) + "\n");
         written++;

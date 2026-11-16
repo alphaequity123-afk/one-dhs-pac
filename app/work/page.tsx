@@ -2,7 +2,8 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
-import { FamilyPicker } from "@/components/family-picker";
+import { AreaPicker, FamilyPicker } from "@/components/family-picker";
+import { AREAS, AREA_COOKIE, parseArea } from "@/lib/workforce/areas";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
 import { crossFamilyResources, familyResources } from "@/lib/workforce/resources";
@@ -16,6 +17,8 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   const [{ family: asked }, jar] = await Promise.all([searchParams, cookies()]);
   const family = parseFamily(asked) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
   const info = JOB_FAMILIES.find(f => f.id === family);
+  const area = parseArea(jar.get(AREA_COOKIE)?.value);
+  const areaInfo = AREAS.find(a => a.id === area);
   const [resources, across] = family ? await Promise.all([familyResources(family), crossFamilyResources(family)]) : [[], []];
   const byCompetency = COMPETENCIES.map(c => ({ ...c, items: resources.filter(r => r.competency_id === c.id) })).filter(c => c.items.length)
     // A competency with deep resources for this family comes first.
@@ -24,6 +27,8 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   return <div className="shell">
     <h1>Your work</h1>
     <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
+    <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} />
+    {areaInfo ? <p className="meta">Material specific to your area: <a href={`/areas/${areaInfo.id}`}>{areaInfo.title}</a></p> : null}
     {!info ? <p className="reading">Choose your job family to see what fits your work first.</p> : <>
       <p className="meta">{info.typical_roles}</p>
       {byCompetency.map(c => <section key={c.id} aria-labelledby={`c-${c.id}`}>

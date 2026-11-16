@@ -13,7 +13,7 @@ export const COMPETENCIES = [
   { id: "leading-organization", title: "Leading the Organization", definition: "Setting vision and guiding large teams with accountability.", skills: ["strategic planning", "fiscal management", "innovation", "influence", "allyship", "advocacy"] },
   { id: "leading-outside", title: "Leading Outside the Organization", definition: "Working accountably with partners outside the agency.", skills: ["coalitions", "partnership", "political savvy", "negotiation", "inclusion", "engagement", "anti-racism"] },
   { id: "getting-work-done", title: "Getting Work Done", definition: "Completing work and following procedure efficiently.", skills: ["results", "project management", "transparency", "financial stewardship", "continuous improvement", "anti-racism"] },
-  { id: "inclusion-humility", title: "Inclusion and cultural humility", definition: "Creating a culture of inclusion; cultural awareness, competence and humility.", skills: ["cultural awareness", "cultural humility", "allyship", "belonging", "bias"] },
+  { id: "inclusion-humility", title: "Inclusion and cultural humility", definition: "Examining personal bias and practicing cultural humility and belonging in the work and the workplace (DHS Equity Policy).", skills: ["cultural humility", "personal bias", "belonging", "respect across differences"] },
   { id: "equity-analysis", title: "Equity analysis", definition: "Using the Equity Analysis Toolkit and equity data on decisions with lasting impact.", skills: ["Equity Analysis Toolkit", "disaggregated data", "impact on communities", "budgets, hiring and contracting"] },
   { id: "digital-access", title: "Digital access", definition: "Accessible documents, meetings and systems under the state standard (WCAG 2.1 AA, Section 508).", skills: ["accessible documents", "accessible meetings", "accessible systems"] },
   { id: "disability-inclusion", title: "Disability inclusion", definition: "Person-centered practice, anti-ableism and the Olmstead Plan.", skills: ["person-centered practice", "anti-ableism", "Olmstead", "informed choice"] },
@@ -49,7 +49,9 @@ const GRID: Record<JobFamilyId, string> = {
   "data-research":       "PAAAD PDDPAP",
   "finance-contracts":   "PAPPD PDPAAP",
   "enterprise-services": "PPPPD DDDPDP",
-  "admin-support":       "PAAAD PAPAPA",
+  // Owner decision 2026-11-15: language access is deep for administrative and technical support (front desk,
+  // phones, scheduling interpreters), in addition to the brief's getting work done.
+  "admin-support":       "PAAAD PAPADA",
 };
 const LETTER: Record<string, FamilyDepth> = { D: "deep", P: "practice", A: "awareness" };
 
@@ -85,7 +87,11 @@ export function familyDepths(competencies: CompetencyId[], writtenFor: JobFamily
 /** Search weight for a passage by the depth its resource has for the reader's family. */
 export const DEPTH_BOOST: Record<FamilyDepth, number> = { deep: 1.25, practice: 1.1, awareness: 1.0 };
 
-/** The old seven-competency labels mapped to the nearest of the eleven, used only as a hint for tagging. */
+/**
+ * The old seven-competency labels mapped to the nearest of the eleven; used only when tagging fails for an item.
+ * The old "leading-with-deai" label follows MMB's Leading with DEAI, which the owner is reviewing before anything
+ * from it is used (2026-11-15): it is never shown and is cleared from resources by the loader.
+ */
 export const LEGACY_COMPETENCY_HINT: Record<string, CompetencyId> = {
   "leading-self": "leading-self", "leading-others": "leading-others", "leading-organization": "leading-organization",
   "leading-outside": "leading-outside", "getting-work-done": "getting-work-done", "leading-with-deai": "inclusion-humility", "job-knowledge": "getting-work-done",

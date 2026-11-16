@@ -3,6 +3,7 @@ import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
+import { areaTitle } from "@/lib/workforce/areas";
 import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
@@ -26,10 +27,11 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.max(200, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 420) || 420);
 
-export type AskOptions = { family?: string | null };
+export type AskOptions = { family?: string | null; area?: string | null };
 
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
   const family = options.family ?? null;
+  const area = options.area ?? null;
   const timings: Record<string, number> = {};
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
@@ -37,7 +39,7 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
-  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family }).then(found => found.passages, error => { console.error("search failed; answering without the library", error); return []; });
+  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => found.passages, error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length) {
@@ -73,7 +75,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   const familyInfo = JOB_FAMILIES.find(f => f.id === family);
   const context = {
     family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
-    connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id }),
+    area: area ? areaTitle(area) : null,
+    connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
   };
   const evidence: EvidencePassage[] = chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl }));
   t = Date.now();
