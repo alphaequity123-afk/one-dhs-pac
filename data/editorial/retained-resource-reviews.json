@@ -1923,6 +1923,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-0ac760217f97f320352fbc8e",
+      "slug": "gc-remote-hybrid-equity",
+      "legacyHref": "/courses/gc-remote-hybrid-equity",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-remote-hybrid-equity.json",
+      "sourceRecordId": "gc-remote-hybrid-equity",
+      "sourcePath": [],
+      "sourceSha256": "6069bac29764c21b131569d42b74677e6f2439910c6615fe03ada8118bc8f91a",
+      "readingSha256": "65d8dee8ce381b74abf309693f7a032d30598e5a737de4ca21d5b586b32d5381",
+      "bodySha256": "74277018fab16e710b37a28155ac819c621c2c5a9becbf562d06b4df4372d736",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-hybrid-complete-review.json",
+        "receiptSha256": "cb73509a191994f7e4204f769953f52209f228f7e42bfebffbd4c5ce63be3125",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-b1b2a7161a20efcb54209f18",
+      "slug": "gc-remote-hybrid-equity--proximity-bias-and-fair-visibility",
+      "legacyHref": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-remote-hybrid-equity.json",
+      "sourceRecordId": "gc-remote-hybrid-equity",
+      "sourcePath": [],
+      "sourceSha256": "6069bac29764c21b131569d42b74677e6f2439910c6615fe03ada8118bc8f91a",
+      "readingSha256": "eb9da357ae8f027832be17097c7a89d81bf1d1495a6824d3cbddd40b0c7e036d",
+      "bodySha256": "746bb1f1aa2813102ee6bfa404f899f3418289c5cb4baab82ce6546858280815",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-hybrid-complete-review.json",
+        "receiptSha256": "cb73509a191994f7e4204f769953f52209f228f7e42bfebffbd4c5ce63be3125",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8401b6b3affc1072fe24b32b",
+      "slug": "gc-remote-hybrid-equity--meeting-equity-in-hybrid-work",
+      "legacyHref": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-remote-hybrid-equity.json",
+      "sourceRecordId": "gc-remote-hybrid-equity",
+      "sourcePath": [],
+      "sourceSha256": "6069bac29764c21b131569d42b74677e6f2439910c6615fe03ada8118bc8f91a",
+      "readingSha256": "1fe71878d2235575e9cc8b214b5fcb09e9dfe5f860b9003a0a779d1e83e87474",
+      "bodySha256": "a9f264f027d24bd3e648b71492f2bfe212f41d8c4381acd6792a4079da6e1548",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-hybrid-complete-review.json",
+        "receiptSha256": "cb73509a191994f7e4204f769953f52209f228f7e42bfebffbd4c5ce63be3125",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-76844f6facd995c227ea6c73",
+      "slug": "gc-remote-hybrid-equity--accessible-tools-and-digital-accessibility",
+      "legacyHref": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-remote-hybrid-equity.json",
+      "sourceRecordId": "gc-remote-hybrid-equity",
+      "sourcePath": [],
+      "sourceSha256": "6069bac29764c21b131569d42b74677e6f2439910c6615fe03ada8118bc8f91a",
+      "readingSha256": "c8b0c3f290a233d8972dd90e2a2e2ec83b9db5c6ae2f603cd45bb164325e28b4",
+      "bodySha256": "779ebdb57699ca175e028bf3e2023a0d1e7df1288cd85380c80fb183c569d3cf",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-hybrid-complete-review.json",
+        "receiptSha256": "cb73509a191994f7e4204f769953f52209f228f7e42bfebffbd4c5ce63be3125",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ed8f4e10d82f8a190be40b37",
+      "slug": "gc-remote-hybrid-equity--telework-as-policy-and-telework-as-accommodation",
+      "legacyHref": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-remote-hybrid-equity.json",
+      "sourceRecordId": "gc-remote-hybrid-equity",
+      "sourcePath": [],
+      "sourceSha256": "6069bac29764c21b131569d42b74677e6f2439910c6615fe03ada8118bc8f91a",
+      "readingSha256": "0932a3d0c7a69eb8b89eff16c277c1e2d5a6082c3a2616a877d661e17724a307",
+      "bodySha256": "4073290f35bf470bc2bb72f075bbd53577989a58536cdffb344679ebb937b222",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-hybrid-complete-review.json",
+        "receiptSha256": "cb73509a191994f7e4204f769953f52209f228f7e42bfebffbd4c5ce63be3125",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
