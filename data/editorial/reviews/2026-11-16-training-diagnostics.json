@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "172bb5b9f70bd0f0f1bcb216d44327174785288c0173cecbeeb201f23dce4486",
+      "sourceSha256": "dd28cabbbf12406a23a76c0ca96ef9946cc4f249125944722376563e9f1f6a37",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -158,31 +158,18 @@
         {
           "version": "licensing-integrity",
           "metrics": {
-            "words": 1422,
-            "sents": 126,
-            "asl": 11.285714285714286,
-            "fk": 5.731400442033355,
-            "fog": 8.986859553948163,
-            "smog": 9.546486929272692,
-            "poly": 11.181434599156118,
-            "long": 19.831223628691983,
-            "short": 42.06349206349206,
-            "ease": 74.07240506329114
+            "words": 1435,
+            "sents": 75,
+            "asl": 19.133333333333333,
+            "fk": 12.848864111498258,
+            "fog": 16.2665737514518,
+            "smog": 14.724708496323078,
+            "poly": 21.533101045296167,
+            "long": 37.8397212543554,
+            "short": 8.0,
+            "ease": 37.02121718931477
           },
-          "repeatedSentences": [
-            {
-              "text": "the order is accurate.",
-              "count": 2
-            },
-            {
-              "text": "the provider is relieved.",
-              "count": 2
-            },
-            {
-              "text": "she brought the notebook as soon as you asked.",
-              "count": 2
-            }
-          ],
+          "repeatedSentences": [],
           "namedWorkReferences": 0
         },
         {
@@ -240,7 +227,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "7fbb505dfd47e4cf48f5cbd5ab14405cb65fbe68fb204bb5b4494ede0831cb10",
+      "sourceSha256": "0c859f1f71e186858185f11d408ee0ef34cfe29fb84f2e4e4faec4491434ed95",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -382,16 +369,16 @@
         {
           "version": "licensing-integrity",
           "metrics": {
-            "words": 1158,
-            "sents": 87,
-            "asl": 13.310344827586206,
-            "fk": 5.344557798820798,
-            "fog": 8.294776963849682,
-            "smog": 8.808919509031288,
-            "poly": 7.426597582037997,
-            "long": 15.630397236614852,
-            "short": 28.735632183908045,
-            "ease": 80.45194300518138
+            "words": 1381,
+            "sents": 74,
+            "asl": 18.66216216216216,
+            "fk": 11.426114351136075,
+            "fog": 14.705994481084998,
+            "smog": 13.629336483823408,
+            "poly": 18.102824040550328,
+            "long": 33.1643736422882,
+            "short": 5.405405405405405,
+            "ease": 46.382405767461904
           },
           "repeatedSentences": [],
           "namedWorkReferences": 0
