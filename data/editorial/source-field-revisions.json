@@ -1200,7 +1200,7 @@
         {
           "field": "text",
           "before": "Center lived experience: people affected by a decision should help shape it, with their role, authority, and compensation made clear.",
-          "after": "Center lived experience: people affected by a decision should help shape it. Explain their role, what they can influence, who holds decision-making authority, and what compensation is available so they can decide whether and how to participate.",
+          "after": "Center lived experience: invite people affected by a decision to help shape it. Explain what they can influence, who has decision authority and whether payment is available. Confirm the approved payment process before promising compensation so people can make an informed participation choice.",
           "sourceFile": "lib/content/professional-language-revisions.json",
           "sourcePath": [
             "resource.pn-partnership-spine",
@@ -1224,6 +1224,20 @@
           "sourceRecordId": "resource.pn-partnership-spine",
           "sourceManifest": "professional-language-revisions.json",
           "reason": "Full original read; independent acceptance of these exact explanatory fields on 2026-11-15. Retains direction to revisit missing commitments before proceeding. Unchanged legal and authority claims are not represented as newly verified."
+        },
+        {
+          "field": "text",
+          "before": "Follow the evidence: look at who receives services, who is denied or delayed, and who may be missing. Review patterns by community, language, disability, and place. Be clear about what the information shows and what it does not show.",
+          "after": "Follow the evidence: examine who receives services, who is denied or delayed and whose experience may be missing. Use authorized data, protect small groups from identification and explain gaps or uncertainty. A disparity is a reason to investigate contributing conditions; it does not by itself establish their cause.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.pn-partnership-spine",
+            "body",
+            3
+          ],
+          "sourceRecordId": "resource.pn-partnership-spine",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
         }
       ]
     },
@@ -1259,6 +1273,34 @@
           "sourceRecordId": "resource.pn-embed-early",
           "sourceManifest": "professional-language-revisions.json",
           "reason": "Full original read; independent acceptance of these exact explanatory fields on 2026-11-15. Retains direction to revisit missing commitments before proceeding. Unchanged legal and authority claims are not represented as newly verified."
+        },
+        {
+          "field": "text",
+          "before": "Involve the right partners before the design is fixed: an Equity Director, accessibility and language access leads, and community partners with purpose, authority, and compensation agreed.",
+          "after": "Involve the Equity Director, accessibility and language-access leads, and relevant community partners before the design is fixed. Agree on the purpose, influence and follow-up, and confirm any authorized compensation before inviting participation.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.pn-embed-early",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.pn-embed-early",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
+        },
+        {
+          "field": "text",
+          "before": "If the work touches a Tribal Nation, Native children, Tribal data, services, or land, government-to-government consultation comes first. Do not place a Nation in a generic stakeholder list.",
+          "after": "When proposed work may have Tribal implications, contact the agency Tribal liaison early to identify and carry out the required government-to-government consultation before the decision. Individual service preferences, public engagement and consultation with a community organization do not replace consultation with the relevant Tribal governments.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.pn-embed-early",
+            "body",
+            5
+          ],
+          "sourceRecordId": "resource.pn-embed-early",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
         }
       ]
     },
@@ -1279,6 +1321,90 @@
           "sourceRecordId": "resource.ja-launch-embed-checklist",
           "sourceManifest": "professional-language-revisions.json",
           "reason": "Full original read; independent acceptance of these exact explanatory fields on 2026-11-15. Retains direction to revisit missing commitments before proceeding. Unchanged legal and authority claims are not represented as newly verified."
+        },
+        {
+          "field": "text",
+          "before": "Access: screen reader, keyboard, magnification tested; equally effective phone, in-person, or paper path; documents meet the accessible-document standard.",
+          "after": "Access: test with a keyboard, screen reader and magnification under the current state standard. Plan usable help and alternate formats. A phone or paper option does not automatically excuse an inaccessible digital service; ask the accessibility team how to resolve remaining barriers.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-launch-embed-checklist",
+            "body",
+            1
+          ],
+          "sourceRecordId": "resource.ja-launch-embed-checklist",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
+        },
+        {
+          "field": "text",
+          "before": "Partners: Equity Director informed; accessibility and language access leads involved; community partners with purpose, authority, compensation, and report-back; Tribal consultation first where applicable.",
+          "after": "Partners: involve the Equity Director and staff responsible for access and language support. Tell community participants what they can influence, whether approved payment is available and how you will follow up. Contact the Tribal liaison early about possible Tribal implications and required consultation.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-launch-embed-checklist",
+            "body",
+            5
+          ],
+          "sourceRecordId": "resource.ja-launch-embed-checklist",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
+        },
+        {
+          "field": "text",
+          "before": "People and purpose: who it is for; who may be missing; what result would show that a disparity was reduced rather than shifted elsewhere.",
+          "after": "People and purpose: who will use this service, and who is missing from the plan? How will you check whether a change reduces a barrier instead of moving it elsewhere?",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-launch-embed-checklist",
+            "body",
+            0
+          ],
+          "sourceRecordId": "resource.ja-launch-embed-checklist",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review; direct, practical checklist questions with authority and privacy safeguards."
+        },
+        {
+          "field": "text",
+          "before": "Evidence: current use and denial patterns by community, language, disability, and place; missing community knowledge named with a respectful way to get it.",
+          "after": "Evidence: review who uses the service and who is denied or delayed. Use authorized data, protect privacy and explain missing information. Ask affected people what the records may leave out.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-launch-embed-checklist",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.ja-launch-embed-checklist",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review; direct, practical checklist questions with authority and privacy safeguards."
+        },
+        {
+          "field": "text",
+          "before": "Decision responsibility: who decides; which rights, rules, and obligations set the limits; what can still change if a rule must remain.",
+          "after": "Decisions: who may approve a change? Which rights and rules must be protected? What can still improve when a rule must stay?",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-launch-embed-checklist",
+            "body",
+            6
+          ],
+          "sourceRecordId": "resource.ja-launch-embed-checklist",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review; direct, practical checklist questions with authority and privacy safeguards."
+        },
+        {
+          "field": "text",
+          "before": "Review: who is responsible for each follow-up; the next review date; what would lead you to pause, redesign, or seek further guidance.",
+          "after": "Review: name the person responsible for each next step and set a review date. Decide what evidence would prompt a pause, a change or further advice.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-launch-embed-checklist",
+            "body",
+            7
+          ],
+          "sourceRecordId": "resource.ja-launch-embed-checklist",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review; direct, practical checklist questions with authority and privacy safeguards."
         }
       ]
     },
@@ -1333,6 +1459,48 @@
           "sourceRecordId": "resource.ja-plain-language",
           "sourceManifest": "professional-language-revisions.json",
           "reason": "Full original read; independent acceptance of these exact explanatory fields on 2026-11-15. Retains direction to revisit missing commitments before proceeding. Unchanged legal and authority claims are not represented as newly verified."
+        },
+        {
+          "field": "text",
+          "before": "Sentences: aim for 15 to 20 words; one idea each; no double negatives.",
+          "after": "Sentences: use direct sentences with a natural mix of lengths. Keep each sentence focused and remove double negatives; do not add words merely to reach a numerical target.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-plain-language",
+            "body",
+            2
+          ],
+          "sourceRecordId": "resource.ja-plain-language",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
+        },
+        {
+          "field": "text",
+          "before": "Images: describe the important meaning in alternative text. Do not place essential information only inside an image, and do not use color as the only way to communicate meaning.",
+          "after": "Images: describe meaningful content with useful alternative text and mark purely decorative images as decorative. Keep essential information available as accessible text, and do not rely on color alone to communicate meaning.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-plain-language",
+            "body",
+            4
+          ],
+          "sourceRecordId": "resource.ja-plain-language",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
+        },
+        {
+          "field": "text",
+          "before": "Review: use the built-in accessibility checker, then ask someone outside the team to read the document without added explanation and describe what it means to them.",
+          "after": "Review: run the accessibility checker, then manually check heading order, reading order, links, tables and keyboard use as applicable. Follow the current state standard and test with assistive technology where needed. Ask a reader outside the team to explain the document's meaning; a passing automated check alone does not establish accessibility.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-plain-language",
+            "body",
+            7
+          ],
+          "sourceRecordId": "resource.ja-plain-language",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
         }
       ]
     },
@@ -1388,6 +1556,20 @@
           "sourceRecordId": "resource.ja-equity-impact-questions",
           "sourceManifest": "professional-language-revisions.json",
           "reason": "Full source independently read by root and exact changes accepted on 2026-11-15. Source/authority limits and URLs preserved. Relevant current UI behavior checked. Not blanket factual revalidation."
+        },
+        {
+          "field": "text",
+          "before": "Procurement: Do the selection criteria give real weight to accessibility, language access, and community knowledge? Do the requirements create unnecessary barriers for small providers or community organizations?",
+          "after": "Procurement: do the planned criteria address accessibility, language access and relevant community knowledge? Do requirements create avoidable barriers for small providers? Work with procurement staff before publishing or changing criteria, preserve fair competition and follow the authorized contract process.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-equity-impact-questions",
+            "body",
+            3
+          ],
+          "sourceRecordId": "resource.ja-equity-impact-questions",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
         }
       ]
     },
@@ -4676,6 +4858,27 @@
           "sourceRecordId": "resource.ja-sm-why-this-is-supervisor-work",
           "sourceManifest": "supervisor-last-three-accepted.json",
           "reason": "Independently accepted exact authored field in supervisor-last-three-accepted.json"
+        }
+      ]
+    },
+    {
+      "legacyId": "ja-process-burden",
+      "href": "/library/ja-process-burden",
+      "sourceSha256": "0e473ae8105144c484617f55b4566a935e42a14397e9f0a653094fd0dd47446d",
+      "changes": [
+        {
+          "field": "text",
+          "before": "Removal: which steps could be removed, combined, or done by the agency instead of the person?",
+          "after": "Removal: which unnecessary steps could be removed, combined or completed by the agency? Identify who may authorize the change, preserve required safeguards and appeal rights, and check whether the change improves access without shifting the burden elsewhere.",
+          "sourceFile": "lib/content/professional-language-revisions.json",
+          "sourcePath": [
+            "resource.ja-process-burden",
+            "body",
+            7
+          ],
+          "sourceRecordId": "resource.ja-process-burden",
+          "sourceManifest": "professional-language-revisions.json",
+          "reason": "Complete reference review with primary guidance and authority/privacy boundaries."
         }
       ]
     }

@@ -2889,6 +2889,132 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "pn-partnership-spine",
+      "slug": "six-commitments-for-working-in-partnership",
+      "legacyHref": "/library/pn-partnership-spine",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-partnership-spine",
+      "sourcePath": [],
+      "sourceSha256": "982c4de2cc1257d5f1d7bf55741f532866be6ce904211cca0bb80b4d43bfa1b5",
+      "readingSha256": "af054f560f9edd2436791247d580418907e0cb53f0246c89ccdb4334d2c66943",
+      "bodySha256": "218cca854468313d2b96b098ff4f71db28bba52e5ab89d1ef5d364b574706900",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-reference-foundations-complete-review.json",
+        "receiptSha256": "8a89b5eb1d1a6de561eed88feed40dafa20dbf5befb79eb6f9ad674cb01453f9",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "pn-embed-early",
+      "slug": "building-equity-into-an-idea-while-it-takes-shape",
+      "legacyHref": "/library/pn-embed-early",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-embed-early",
+      "sourcePath": [],
+      "sourceSha256": "4de411550da652480a494db35d00969d1865b5a60b4a3e5db9aaf7c7ff4326aa",
+      "readingSha256": "c732071404daf7c2ffb1eb6294bdb0749bcad02cc3ba7278a4a3713796c3aeb7",
+      "bodySha256": "b674ea3a50e2727ea9b4637131edb1a75040ffaa2b59a1643441d5340402d5c8",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-reference-foundations-complete-review.json",
+        "receiptSha256": "8a89b5eb1d1a6de561eed88feed40dafa20dbf5befb79eb6f9ad674cb01453f9",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-launch-embed-checklist",
+      "slug": "equity-and-access-checklist-for-new-work",
+      "legacyHref": "/library/ja-launch-embed-checklist",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-launch-embed-checklist",
+      "sourcePath": [],
+      "sourceSha256": "ddfeae2f0b8fc8cdfec8c08bc51b2ba0cf4848ca7c779f3e17acc5426a76aefc",
+      "readingSha256": "df69830ac80c1cda4e96edf9064636080e4de94fde0151cea015c44c25be02a3",
+      "bodySha256": "2256549fdde56770e3222b2ddeccc691b6c8cdd8d7e542202144d6e22311839f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-reference-foundations-complete-review.json",
+        "receiptSha256": "8a89b5eb1d1a6de561eed88feed40dafa20dbf5befb79eb6f9ad674cb01453f9",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-plain-language",
+      "slug": "plain-language-and-accessible-documents-checklist",
+      "legacyHref": "/library/ja-plain-language",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-plain-language",
+      "sourcePath": [],
+      "sourceSha256": "06229a374b7553d84f1f2421f9f140c703d9b9d22d506a37b7d41c65d8c40c99",
+      "readingSha256": "7f7201ac10e76c794eac3a7bfba2cdb8921f7b24818f5dd924ca1079a689f8e3",
+      "bodySha256": "b97ead848b8cea7079b87d2b829e9bc572d233d4157184447aaf21d9dd977134",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-reference-foundations-complete-review.json",
+        "receiptSha256": "8a89b5eb1d1a6de561eed88feed40dafa20dbf5befb79eb6f9ad674cb01453f9",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-process-burden",
+      "slug": "questions-about-the-steps-time-and-effort-a-process-requires",
+      "legacyHref": "/library/ja-process-burden",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-process-burden",
+      "sourcePath": [],
+      "sourceSha256": "457d6c44b6c342fec9e6f04cb507d2a417bfbe5c6cd96240ecfa7a716012285e",
+      "readingSha256": "e34c07b33752e4c5c445c5d4e774cb525b73b9730d5441ed7bb10330c67eb112",
+      "bodySha256": "bf3884c08252a2a472205890d374b7d579bea16a631bfdb88af38ca4d0d4d21c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-reference-foundations-complete-review.json",
+        "receiptSha256": "8a89b5eb1d1a6de561eed88feed40dafa20dbf5befb79eb6f9ad674cb01453f9",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-equity-impact-questions",
+      "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+      "legacyHref": "/library/ja-equity-impact-questions",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-equity-impact-questions",
+      "sourcePath": [],
+      "sourceSha256": "ac113784b6248e527f0eda2fbe07f6804890075b2c2d8177609a688b39b49cc1",
+      "readingSha256": "348b108c3ff46cdc63c2bca9b3efa27951d5a963c0f7dea24f6c32f8b1cced3b",
+      "bodySha256": "8c8b5f8a47c94abfb021c62b69b50e34e851201a201d5aece2c0ffde66f537e9",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-reference-foundations-complete-review.json",
+        "receiptSha256": "8a89b5eb1d1a6de561eed88feed40dafa20dbf5befb79eb6f9ad674cb01453f9",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
     }
   ]
 }
