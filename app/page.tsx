@@ -10,8 +10,8 @@ import { upcomingObservances, observanceDate } from "@/lib/calendar";
 export const dynamic = "force-dynamic";
 
 /**
- * The landing page as originally approved (the One DSD home: full-width hero with its short motion loop, the title,
- * then three ways in). Owner rule 2026-11-15: the landing page stays as designed; only inner pages get calmer.
+ * Preserve the approved landing imagery. Owner clarification 2026-11-16:
+ * show the navigation beneath the agency banner, then the hero image immediately.
  */
 const pathways = [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
@@ -24,12 +24,12 @@ export default function HomePage() {
   const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
   return <div className="dsd-home od">
     <section className="home-hero" aria-labelledby="home-title">
+      <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
         <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
-      <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
     </section>
 
     <div className="pilot-wrap">
