@@ -1,0 +1,432 @@
+{
+  "executive": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "If you lead an administration, people read your first reaction more closely than anything you say about openness. In this version you take a concern in a senior briefing, ask county directors for input on a proposal, and decide what the summary to the deputy commissioner says. Each moment tests whether a question can still change the work.",
+        "problem": "Low. BRIEF.md asks for the intro in the first person singular from the cast member; this one has no “I”. “In this version” is course-structure language the learner does not need (same in all ten files).",
+        "fix": "If you lead an administration, people read your first reaction more closely than anything you say about openness. I have watched one sentence from the head of the table decide whether a question lives or dies. Here you take a concern in a senior briefing, ask county directors for input on a proposal, and decide what the summary to the deputy commissioner says."
+      },
+      {
+        "where": "d1, r1, d2 / strong options",
+        "category": "teaching",
+        "text": "Ask which step the county directors described, who can check it before the estimate locks, and when the room will hear back. / ...name who checks it before the estimate locks, and when the room hears back. / Name what is still open, who reviews county input and by when, and how you will report back.",
+        "problem": "Medium. Three of four strong options in this file use the same “who checks it and when you hear back” formula, and no weaker option uses it. After the first decision the formula gives the answer away (BRIEF-psychological-safety lesson 1: no catch-phrases in the strong option). See cross_file for the pattern in all ten files.",
+        "fix": "Give one near-miss a named person and a date that still fails. For d1 take-it-offline: “Thank the program manager warmly, ask her for a short memo by Friday, and say you will decide after reading it whether the estimate needs a check.” Then change its consequence to end: “The memo will reach you after the briefing, but the room will not hear what happens to the question, and the estimate locks in ten days.”"
+      },
+      {
+        "where": "d3-the-cover-note / say-what-changed / consequence",
+        "category": "branch continuity",
+        "text": "It credits the county workload question raised in the briefing, says what the check found or that it is still pending, and lists the late questions and who now holds them.",
+        "problem": "Low. On the paths back-the-director → let-it-ride and back-the-director → check-in-afterward, no check was ever named, so “what the check found or that it is still pending” refers to something that happened only on other paths.",
+        "fix": "It credits the county workload question raised in the briefing, says where that question stands now, and lists the late questions and who now holds them."
+      }
+    ],
+    "strengths": [
+      "Strongest file of the ten for leader-level teaching: authority and timing (the first response from the senior chair) are the subject, exactly as dc-t13 notice-what-your-response-makes-possible frames it.",
+      "d2 models honest scope: what is decided, what is open, who reviews, and a return, with the county director’s skepticism treated as a legitimate concern, not a difficult person.",
+      "d3 rank-divisions and leave-it-out are excellent near-misses; the file keeps the readings’ point that counts and no-complaints cannot certify safety.",
+      "Recovery r1 stays in the same moment and models the more powerful person leading the repair without asking the program manager to reassure anyone.",
+      "Scenario facts are labeled as the proposal’s own timeline; no invented DHS rules."
+    ]
+  },
+  "managers": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "d3-the-fix / proportionate-change / consequence and feedback another-perspective",
+        "category": "harm (privacy) and branch continuity",
+        "text": "When you tell the division about the change, you say it grew out of an early warning that did not reach the draft, without saying who gave it. You had asked the project staff member first, and that was what he preferred.",
+        "problem": "Medium. (1) The consequence narrates an action the learner never chose (“You had asked the project staff member first”); the choice text says nothing about asking. (2) The early warning is bound up with the open human resources matter: he raised it with his supervisor, was told it was not his place, and was then mocked. Telling the division that “an early warning did not reach the draft” points the team to who warned whom while that matter is open. The readings say to keep a referred matter to people who need to know.",
+        "fix": "Consequence: “The change is small enough to use. On the next bulletin, the policy analyst lists two open source questions; the person checking sources answers one and sends the other to the person responsible for the requirement. When you tell the division about the change, you describe the gap in the source check and do not say who raised what. Your division director asks you to report back after the second bulletin.” Feedback another-perspective: “For the project staff member, his warning shaped the fix without his name attached, while the human resources matter is still open. Keeping the warning out of the announcement protects him and the process.” Practiced item 6: “Keeping a private concern out of a team announcement while a formal matter is open.”"
+      },
+      {
+        "where": "d2-the-warning / report-and-separate / consequence; r2 / explain-the-duty-now / consequence",
+        "category": "accuracy",
+        "text": "Because I manage this area, I have to report the comment about your disability to human resources right away. ... Someone from human resources will contact you.",
+        "problem": "Low. Accurate to MMB Policy 1436 (HR or the agency Affirmative Action Officer), but the DHS-specific route in the readings is referral to the Equal Opportunity and Access Division. Naming it once keeps the DHS route visible.",
+        "fix": "Because I manage this area, I have to report the comment about your disability to human resources or the Equal Opportunity and Access Division right away. ... The people who receive it will contact you."
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "If you manage a statewide program, your choices reach every county and every team under you. In this version a guidance error reaches counties, ...",
+        "problem": "Low. No first person singular; “In this version” is course-structure language.",
+        "fix": "If you manage a statewide program, your choices reach every county and every team under you. I have seen how the first response to an error decides whether the next one surfaces early. Here a guidance error reaches counties, a project staff member brings you an early warning and a harder concern, and you decide what changes in the work."
+      }
+    ],
+    "strengths": [
+      "The reporting duty is exactly right for a manager: immediate report under Policy 1436, no investigating, no confidentiality promise, repair is never a gate, retaliation named and watched for.",
+      "The near-misses in d2 and r2 are well chosen and teach the line the readings draw: let-him-decide is right for a coworker who witnessed it and wrong for a manager with a duty.",
+      "The protected-class concern is kept separate from the work warning, which still gets an answer.",
+      "d1 puts the same-day correction to counties before the learning review and keeps the review from becoming either blame or “nobody is responsible”.",
+      "The strong choice in d2 asks the person what he needs (sitting apart at the meeting) rather than deciding for him."
+    ]
+  },
+  "supervisors": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "cast / newer-team-member (C3) and your-manager (C4)",
+        "category": "harm (casting)",
+        "text": "newer-team-member = the newer team member [C3]",
+        "problem": "Medium. Across the ten files C3 (woman, white blouse, curly hair) plays the newer staff member whose question is laughed off or brushed past three times (supervisors newer team member, eligibility newer worker, enterprise training specialist) and never holds authority. That ties “new, dismissed” to one look and breaks the brief’s rule to spread authority across all eight.",
+        "fix": "Recast newer-team-member to C7 and change her/she to his/he for that role in d1 setup, back-to-the-templates consequence, pair-her-up text and consequence (rename the id to pair-him-up), correct-in-public consequence, r1 setup, all three r1 choices and their feedback. Recast your-manager from C4 to C3 (no pronouns to change)."
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "If you supervise a team, the small moments in a huddle or a one-to-one teach people whether a question is worth the risk. In this version a newer team member’s question gets brushed off, ...",
+        "problem": "Low. No first person singular; “In this version”.",
+        "fix": "If you supervise a team, the small moments in a huddle or a one-to-one teach people whether a question is worth the risk. I have learned that my first reply says more than any open-door promise. Here a newer team member’s question gets brushed off, a team member brings you her own mistake, and someone pushes back on your plan."
+      }
+    ],
+    "strengths": [
+      "Sets the work in a real supervisor setting: a shared inbox for county and lead-agency case managers, a daily huddle, one-to-ones and a backlog target.",
+      "d2 is the clearest teaching in the set that safety is not a lower standard: reassure-her feedback says “Safety is not a lower standard; it is making the standard safe to meet,” and the families get the correction first.",
+      "teach-the-team respects privacy: her error is not the supervisor’s to spend without asking.",
+      "d3 keep-it-as-is is a strong near-miss: giving way at once looks open but skips the evidence.",
+      "Recovery r1 stays in the huddle and reopens the work question without putting the newer team member back on the spot."
+    ]
+  },
+  "policy-program": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "r2-asked-again / point-to-the-faq / consequence (feeds d3 setup)",
+        "category": "branch continuity",
+        "text": "She says, “Okay,” and mutes. You know the FAQ does not answer her question. Pointing back to it repeats the first rebuke in a politer form. The workgroup has now seen the same question turned away twice.",
+        "problem": "Medium. d3 setup says “The ID field question is with the person responsible for the form requirements.” On the great-question → point-to-the-faq path nobody routed it, so d3 states something that never happened on that path.",
+        "fix": "She says, “Okay,” and mutes. You know the FAQ does not answer her question. Pointing back to it repeats the first rebuke in a politer form. The workgroup has now seen the same question turned away twice. Her email arrives that afternoon, and the program manager forwards it to the person responsible for the form requirements."
+      },
+      {
+        "where": "d2-the-workgroup / great-question (near-miss)",
+        "category": "teaching",
+        "text": "Jump in warmly: tell the county representative it is a great question, that the team will look into it, and move to the next agenda item so the rest of the workgroup’s time is respected.",
+        "problem": "Medium. All three strong options in this file say who checks and when partners hear back; no weaker option does, so the formula gives the answer away (see cross_file). This is the easiest option to turn into a near-miss that has a person and a date but the wrong timing.",
+        "fix": "Text: “Jump in warmly: tell the county representative it is a great question, that you will check who owns the ID field and report back after approval, and move to the next item.” Consequence: “The tone recovers. The county representative says thank you. The point about the website stands uncorrected, and the answer you promised will arrive after the bulletin is approved, when it can no longer change anything.” Feedback compare-coach: “Warmth repaired the tone, which matters. A report back after approval tells partners what happened but cannot change the bulletin. Bringing the answer back before the bulletin closes makes the thanks real.”"
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "If you write policy or guidance, the questions that change your work often arrive as small doubts. In this version you raise a gap ...",
+        "problem": "Low. No first person singular; “In this version”.",
+        "fix": "If you write policy or guidance, the questions that change your work often arrive as small doubts. I have found that how I phrase a doubt decides whether it gets checked or defended. Here you raise a gap in a senior colleague’s draft, co-lead a workgroup where a county question gets brushed off, and report back on what the comments changed."
+      }
+    ],
+    "strengths": [
+      "d1 teaches the precise-question shape from dc-t12 raise-a-precise-question (observation, consequence for a reader, honest uncertainty) with two believable near-misses: over-softening and adding a motive.",
+      "ask-the-advocate is a model harm check: asking one disability advocate to speak for a community is shown as the weak move, and she answers only for the people she has worked with.",
+      "promise-to-drop-it shows the cost of promising a change the learner cannot authorize.",
+      "d3 keeps the readings’ follow-through standard: what changed, what did not and why, what is still open, including a declined suggestion with a reason.",
+      "The learner’s authority is stated plainly (does not approve bulletins), and decisions are routed to the person responsible."
+    ]
+  },
+  "licensing-integrity": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "If you license, investigate or review programs, people often weigh what it will cost them to tell you something. In this version a provider’s staff member hesitates ...",
+        "problem": "Low. No first person singular; “In this version”.",
+        "fix": "If you license, investigate or review programs, people often weigh what it will cost them to tell you something. I have learned that the minute after someone hesitates matters more than anything I planned to say. Here a provider’s staff member hesitates during a licensing visit, a parent corrects your account of what she said, and a newer licensor brings you a doubt about a draft correction order."
+      },
+      {
+        "where": "r2-on-the-line / fix-it-now / consequence",
+        "category": "branch continuity",
+        "text": "She describes the afternoon again: one staff member, four people in the room.",
+        "problem": "Low. “Again” implies she already described it on this path; on keep-both-versions and only-internal she has not given the detail yet. The count is also stated differently from ask-and-revise (“one staff member and three other people”).",
+        "fix": "She describes the afternoon: her son and three other people in a room with one staff member."
+      }
+    ],
+    "strengths": [
+      "Set in real licensing work: a 245D-style day program visit, a family call and a correction order, with the team’s own practice labeled as such and the licensor classified as a Human Services Program Representative, which the workforce file supports.",
+      "Every strong choice is honest about what the licensor cannot promise; none offers confidentiality the role cannot give.",
+      "Noting “staff are unsure about the log, not which staff member asked” models recording a pattern without exposing a person.",
+      "d3 is a clean privacy test: the strong choice keeps the newer licensor’s hesitation private, and explain-his-nerves shows sharing a private reason without asking as the weak move.",
+      "whatever-she-prefers is a strong near-miss that separates feeling heard from being accurately recorded."
+    ]
+  },
+  "eligibility-public": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "r1-still-open / setup",
+        "category": "branch continuity",
+        "text": "The huddle has not ended. The income-proof question is out, but thinly: asked by the newer worker on her own, or stated by you as more certain than you are. The lead worker has not answered yet. You have about a minute.",
+        "problem": "Medium. The setup describes what happened on other paths (“or stated by you…”), which the continuity rule forbids and which sounds like a menu when narrated.",
+        "fix": "The huddle has not ended. The income-proof question is in front of the team, but nothing anyone can check is attached to it: no manual page and no caller’s question. The lead worker has not answered yet. You have about a minute."
+      },
+      {
+        "where": "feedback in d1 call-it-wrong, d1 say-nothing, d2 great-question, d3 wait-for-answer, d3 confess-at-huddle, r1 let-it-ride",
+        "category": "wording",
+        "text": "The readings point out… / The readings name that cost directly. / The readings note… / The readings put it plainly… / But the readings separate the two jobs… / The readings frame the choice differently…",
+        "problem": "Medium. Coaching cites “the readings”, which the learner of a narrated course never sees; it reads as program voice. Exact replacements for every instance are in cross_file.",
+        "fix": "Use the sentence replacements listed in cross_file under “the readings”."
+      },
+      {
+        "where": "d3-your-cases / resend-quietly / consequence",
+        "category": "accuracy (internal)",
+        "text": "Five new requests go out that afternoon.",
+        "problem": "Low. The setup has six cases.",
+        "fix": "Six new requests go out that afternoon."
+      },
+      {
+        "where": "d3-your-cases / wait-for-answer / consequence",
+        "category": "branch continuity",
+        "text": "When the income-proof line is finally checked and the manual page applies, those two are asked again.",
+        "problem": "Low. resend-quietly says the manual page applies “only to some renewals”. The policy answer should not change with the learner’s choice.",
+        "fix": "When the income-proof line is finally checked and the manual page applies to their renewals, those two are asked again."
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "In this version, you notice a gap in a desk aid the whole team uses, ...",
+        "problem": "Low. Course-structure language.",
+        "fix": "Here, you notice a gap in a desk aid the whole team uses, and you decide how to raise it, how to back up a newer colleague, and what to do about your own cases."
+      }
+    ],
+    "strengths": [
+      "Realistic eligibility setting (renewals, a call line, a desk aid that drifted from the manual), with policy interpretation routed to the person or area responsible every time.",
+      "Models raising a question with honest uncertainty (“I may be missing a condition”) and shows both overstatement and silence as weaker.",
+      "message-her and great-question are good near-misses: comfort and praise without examination leave the issue untouched.",
+      "d3 keeps a present correction ahead of a public lesson (confess-at-huddle) and keeps the fix decision with the person responsible.",
+      "The newer worker is supported by helping her question get heard, not by speaking for her."
+    ]
+  },
+  "data-research": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "feedback in d1 check-everything-first, d1 go-with-peer, d2 both-parts, d2 all-mine, d2 system-did-it, d3 flat-no, r2 close-it",
+        "category": "wording",
+        "text": "The readings separate the two… / That is what the readings mean by learning with accountability. / Your instinct about the measure lines up with the readings. …",
+        "problem": "Medium. Seven coaching lines cite “the readings”. Replacements in cross_file.",
+        "fix": "Use the sentence replacements listed in cross_file under “the readings”."
+      },
+      {
+        "where": "d2-the-review / setup",
+        "category": "branch continuity",
+        "text": "By the end of the week, one way or another, the error has reached your research manager and the director, and the director has corrected his briefing note.",
+        "problem": "Low. On go-with-peer → log-the-reviewer the learner told no one, and nothing on that path explains how the error surfaced. “One way or another” covers it, but loosely.",
+        "fix": "By the end of the week, the error has reached your research manager and the director, and the director has corrected his briefing note."
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "In this version, you decide what to do with that error, ...",
+        "problem": "Low. Course-structure language.",
+        "fix": "Here, you decide what to do with that error, how to help a team learn from it without blame or excuses, and what to say when someone asks you to put a number on how safe people feel."
+      }
+    ],
+    "strengths": [
+      "d3 applies dc-l74 review-speaking-up-practices closely: no individual speaking scores, no “no complaints means safe”, process evidence reported with its limits, and survey design and privacy routed to the person responsible.",
+      "d2 holds both the template condition and the learner’s own choice, and shows “the system did it” and “it was all mine” as the two tempting ways to miss.",
+      "The disaggregated-data subject (processing time by language chosen) is handled without any inference about people who chose a language other than English.",
+      "Recoveries stay in the same day and the same meeting, and log-the-reviewer shows shifting blame as a weak repair.",
+      "team-averages is a strong near-miss: removing names is real protection but still measures the wrong thing."
+    ]
+  },
+  "finance-contracts": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "r1-before-the-list / setup",
+        "category": "branch continuity",
+        "text": "The funded list has not started yet. The second-tab question still has no answer: it was not raised, or it was raised in a way that shrank it, or you settled it alone in the record. You have about a minute.",
+        "problem": "Medium. Lists what happened on three different paths.",
+        "fix": "The funded list has not started yet. The second-tab question has not had a clear hearing, and once the list starts, the item is closed for good. You have about a minute."
+      },
+      {
+        "where": "r1-before-the-list / let-it-pass and note-in-summary / consequences",
+        "category": "branch continuity",
+        "text": "The funded list loads. The proposal stays out, and the second-tab question stays in your inbox. / The question will reach someone, but after the panel has already treated the proposal as out.",
+        "problem": "Medium. On the fix-the-record path the learner moved the proposal back into the scored list, so “the proposal stays out” and “treated the proposal as out” contradict what that path did.",
+        "fix": "let-it-pass: “The funded list loads. Nobody on the panel has ruled on the second tab, and the question stays in your inbox.” note-in-summary: “You make a note to include it. The funded list loads. The question will reach someone, but only after the panel has made its decision.”"
+      },
+      {
+        "where": "d2-the-summary / setup",
+        "category": "branch continuity",
+        "text": "The second-tab question has come up on this call, or it sits unanswered in your inbox.",
+        "problem": "Low. Path menu in narration.",
+        "fix": "The second-tab question still has no ruling."
+      },
+      {
+        "where": "r2-before-it-goes / setup",
+        "category": "branch continuity",
+        "text": "The summary says “unanimous,” or is about to, and nobody has a way to add anything after the call ends.",
+        "problem": "Low. Path menu in narration.",
+        "fix": "The chair’s wording, “Unanimous consensus. No concerns raised,” is still the plan for the summary, and nobody has a way to add anything after the call ends."
+      },
+      {
+        "where": "feedback in d1 forward-after, d2 write-as-told, d3 back-the-chair, d3 promise-a-fix, r1 let-it-pass",
+        "category": "wording",
+        "text": "The readings point to timing… / The readings are plain that… / The readings note… / The readings caution… / The readings name it…",
+        "problem": "Medium. Five coaching lines cite “the readings”. Replacements in cross_file.",
+        "fix": "Use the sentence replacements listed in cross_file under “the readings”."
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "In this version, you support a review panel and decide ...",
+        "problem": "Low. Course-structure language.",
+        "fix": "Here, you support a review panel and decide how a careful written question reaches the decision, what the panel summary can honestly say, and how to answer an applicant who asks why the instructions did not add up."
+      }
+    ],
+    "strengths": [
+      "Real grants work: a consensus call, a scoring record, a panel summary and an applicant debrief, with the panel’s own practice labeled and every rule question routed to the person responsible for the solicitation.",
+      "Teaches dc-t12 understand-different-meanings-of-speaking-up well: a written question is a real contribution, and call-on-him shows that forcing live speech is not inclusion.",
+      "d2 refuses to turn silence into “unanimous” and offers a route that does not depend on disagreeing live; round-robin is an excellent near-miss.",
+      "d3 keeps one applicant’s account at its scope (“It does not tell you how every applicant read them”), a good guard against generalizing.",
+      "fix-the-record is a believable near-miss: checking evidence is right, deciding a rule you do not own is not."
+    ]
+  },
+  "enterprise-services": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "d2-at-your-desk / listen-and-routes / consequence",
+        "category": "accuracy",
+        "text": "You name her options: her supervisor, HR, that division, her union representative, the Employee Assistance Program. You say that since you are not her supervisor, this stays with you unless she decides otherwise, and you offer to go with her if she reports.",
+        "problem": "Medium. Correct that a colleague who is not a supervisor has no duty to report and should not act without her consent. But the readings also say employee reporting is strongly encouraged, and the report-it-for-her feedback says “ask her first and encourage”; the strong choice never encourages.",
+        "fix": "Insert after the list of options: “You tell her that reporting is encouraged and that any of these routes is hers to use.”"
+      },
+      {
+        "where": "r1-still-in-review / leave-it / consequence (feeds d3)",
+        "category": "branch continuity",
+        "text": "The review ends. The sentence and the script still disagree, and the question now sits with nobody in particular.",
+        "problem": "Medium. d3 opens with “the policy answer is in”. On this path nobody sent the question, so the answer has no way to arrive.",
+        "fix": "The review ends with the sentence and the script still disagreeing. That evening the communications lead, checking the approval list, sends the question to the person or area responsible for the policy himself."
+      },
+      {
+        "where": "ten feedback lines across d1, d2 and d3",
+        "category": "wording",
+        "text": "Thanking her was a good start, and the readings say so. / The readings say to ask the targeted person… / …is what the readings describe for a colleague who is not a supervisor.",
+        "problem": "Medium. The heaviest use of “the readings” in the set (10). Replacements in cross_file.",
+        "fix": "Use the sentence replacements listed in cross_file under “the readings”."
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "In this version, you receive a challenge to your own draft, ...",
+        "problem": "Low. Course-structure language.",
+        "fix": "Here, you receive a challenge to your own draft, a colleague’s private concern, and the chance to tell the team what changed."
+      }
+    ],
+    "strengths": [
+      "Reporting routes match the readings exactly for a colleague who is not a supervisor: HR and EOAD classify, she does not have to label it first, routes listed (supervisor, HR, EOAD, union, EAP), no investigating, no going to the colleague.",
+      "The privacy handling is strong: notes are written only with her consent, and d3 credits the work question with her agreement while keeping the private concern out entirely.",
+      "report-it-for-her teaches the duty boundary precisely: the immediate duty belongs to managers and supervisors.",
+      "d1 is grounded in dc-t12 respond-when-someone-questions-your-work: tenure is not evidence, and both defending and agreeing at once are shown as weaker.",
+      "The targeted colleague is cast as C3, which the brief allows for a person with an accent."
+    ]
+  },
+  "admin-support": {
+    "verdict": "publish after fixes",
+    "issues": [
+      {
+        "where": "d1-the-desk / visitor-then-record / text",
+        "category": "DHS realism and harm (language access)",
+        "text": "Ask the visitor first whether a phone interpreter now works for him or he would rather rebook. Then show your teammate the record: the request field cleared when the date moved.",
+        "problem": "Medium. The visitor requested an interpreter. The strong choice has staff ask him about his options before an interpreter is on the line, which assumes he can do that in English. The consequence already says “With a phone interpreter on the line”, so the text and consequence do not match.",
+        "fix": "Get a phone interpreter on the line and ask the visitor whether to go ahead now or rebook. Then show your teammate how the request field cleared when the date moved."
+      },
+      {
+        "where": "r1-at-the-counter / ask-him / text",
+        "category": "DHS realism and harm (language access)",
+        "text": "Ask the visitor: phone interpreter now, or a new appointment with an interpreter there in person? Then show your teammate the record and how the field cleared.",
+        "problem": "Medium. Same issue as d1.",
+        "fix": "With a phone interpreter on the line, ask the visitor whether to go ahead now or rebook. Then show your teammate how the field cleared."
+      },
+      {
+        "where": "d3-the-break-room / the-record-says / consequence",
+        "category": "branch continuity",
+        "text": "Someone asks whether it is fixed yet, and the conversation turns to the template.",
+        "problem": "Low. On the not-today → wait-for-calm path nobody has raised the template, so no one would know a fix was needed.",
+        "fix": "Someone asks what happens with the template now, and the conversation turns to it."
+      },
+      {
+        "where": "feedback in d2 email-instead, d3 call-her-out, d3 let-it-pass, r2 wait-for-calm",
+        "category": "wording",
+        "text": "The readings note that constant urgency silences people. …",
+        "problem": "Medium. Four coaching lines cite “the readings”. Replacements in cross_file.",
+        "fix": "Use the sentence replacements listed in cross_file under “the readings”."
+      },
+      {
+        "where": "intro",
+        "category": "wording",
+        "text": "In this version, you handle a teammate’s mistake with a visitor waiting, ...",
+        "problem": "Low. Course-structure language.",
+        "fix": "Here, you handle a teammate’s mistake with a visitor waiting, raise a template problem in a rushed huddle, and decide what to say when a break-room comment turns a process gap into a label."
+      }
+    ],
+    "strengths": [
+      "Puts the member of the public first and offers him a choice, using the office’s own practice (labeled as such) rather than an invented rule.",
+      "Separates a process gap (the template clears the field) from a person’s error across all three decisions, and the break-room decision answers a personal label with a fact instead of a rebuke.",
+      "Uses the bystander options from the readings well: joke-and-move-on is distract done halfway; call-her-out shows how a public rebuke escalates.",
+      "The visitor who needs an interpreter is cast as C1, consistent with the brief.",
+      "r2’s supervisor line (“Next time, say it in the huddle. That’s what it’s for.”) closes the loop on the huddle as a place for questions."
+    ]
+  },
+  "cross_file": [
+    {
+      "where": "all ten files, all 44 decisions",
+      "category": "teaching (option balance)",
+      "text": "The strong choice is choices[0] in every decision and recovery; components/branching-simulation.tsx renders decision.choices in file order with no shuffle.",
+      "problem": "High. The best answer is always the first option on screen. A learner sees this after one or two decisions, and the whole simulation stops teaching. This is the most serious issue in the set and blocks publishing every file.",
+      "fix": "Either reorder choices in every decision so the strong option sits in different positions (in each file use at least three different positions across its decisions), or add a stable shuffle in the player keyed on the decision id (the same order every time, so the transcript and facilitator material can follow it). Add a checker rule that fails a file whose strong option is in the same position in every decision."
+    },
+    {
+      "where": "all ten files",
+      "category": "teaching (option balance)",
+      "text": "Strong option is the shortest, or tied for shortest, in 35 of 44 decisions (executive 4/4, managers 4/4, supervisors 4/4, licensing 4/4).",
+      "problem": "High. The checker only stops the strong option from being the longest; being almost always the shortest is just as much of a tell.",
+      "fix": "In about half of each file’s decisions, add three to five words of concrete detail to the strong option, or trim a weak one, so the strong option falls in the middle. Add a checker rule: the strong option is not the shortest in more than half of a file’s decisions."
+    },
+    {
+      "where": "18 strong options (executive d1, r1, d2; managers d3; policy-program d2, r2, d3; eligibility d1, d2, d3, r1; finance d1, r1; enterprise d1, r1; data d2; admin d2, r2)",
+      "category": "teaching (catch-phrase)",
+      "text": "“who can check it … and when the room will hear back” / “ask who confirms which one applies” / “who rules on it”",
+      "problem": "Medium. The “who checks it and by when” formula is in 18 strong options and in no weak option. It becomes the giveaway the brief warns about.",
+      "fix": "In each file, give at least one near-miss a named person or a date that still fails in some other way: the wrong owner, a report back after the decision closes, or a person named with no return. A worked example is under policy-program d2 great-question."
+    },
+    {
+      "where": "admin-support, data-research, eligibility-public, enterprise-services, finance-contracts: coaching feedback",
+      "category": "wording (the readings)",
+      "text": "32 sentences that start with or cite “the readings”.",
+      "problem": "Medium. The learner hears a narrated course and never sees “the readings”, so the attribution sounds like program voice. Executive, managers, supervisors, policy-program and licensing make the same points without it.",
+      "fix": "Replace each sentence exactly. admin d2/email-instead: “Constant urgency silences people.” admin d3/call-her-out: “Naming behavior directly works best when it is likely to help rather than escalate.” admin d3/let-it-pass: “A label that sticks can narrow how a colleague is seen, while the real cause goes unfixed.” admin r2/wait-for-calm: “Constant urgency silences people, and there may not be a calmer day.” data d1/check-everything-first: “The two jobs are separate: address the present problem, then examine how far it reaches.” data d1/go-with-peer: “Shame can hide useful information, and quiet fixes can leave the actual problem in place.” data d2/both-parts: “That is learning with accountability.” data d2/all-mine: “A promise never to make a mistake again changes nothing specific; a changed task is more useful than a vow.” data d2/system-did-it: “The line is clear: a template gap matters, but it does not mean nobody had a responsibility.” data d3/flat-no: “Your instinct about the measure is sound.” data r2/close-it: “Avoiding an error because the discussion feels uncomfortable leaves the problem and its conditions unchanged.” eligibility d1/call-it-wrong: “Neither overstating your certainty nor dismissing yourself makes the evidence stronger.” eligibility d1/say-nothing: “That cost is real.” eligibility d2/great-question: “A polite thank-you followed by no examination can look welcoming while leaving the issue untouched.” eligibility d3/wait-for-answer: “A mistake needs a present response, not only a future lesson.” eligibility d3/confess-at-huddle: “But these are two jobs: address the present task first, then use reflection to change how the work is done.” eligibility r1/let-it-ride: “Another way to see the choice: you can amplify a dismissal or help the work question be heard, even when you are not the decision-maker.” enterprise d1/great-catch: “Thanking her was a good start.” enterprise d1/explain-history: “Tenure does not determine a sentence’s meaning or accuracy.” enterprise d1/change-it-now: “Welcoming a question does not decide its answer; the sentence still needed its source.” enterprise d2/listen-and-routes: “Being honest about what you could keep private, and offering company rather than taking over, is what a colleague who is not a supervisor can do.” enterprise d2/talk-to-him: “Ask the targeted person what they want before acting.” enterprise d2/report-it-for-her: “As a colleague, your part is to ask her first and encourage her to use a route, not to decide for her.” enterprise d2/probably-nothing: “Deliberately mispronouncing a name and mocking an accent are examples the state policies name, and it is not your job to judge whether a concern is serious enough.” enterprise d3/praise-her-courage: “But praising her as brave makes her the topic instead of the sentence. Thanks land better when they name the specific contribution.” enterprise d3/just-the-fixes: “Saying what changed because someone spoke up is how a team learns that asking works.” enterprise d3/blame-the-timing: “Removing every responsibility from the account can leave the next task without an owner, and here it also rewrote what happened.” finance d1/forward-after: “Timing matters: a question invited after the choice closes makes correction harder, even when it is handled with care.” finance d2/write-as-told: “Silence does not prove a team agrees or that concerns were absent.” finance d3/back-the-chair: “Repeated rebukes can suppress the very knowledge needed to improve a process.” finance d3/promise-a-fix: “Promising that every part of a process can change rarely holds; an honest scope and a specific route keep trust longer than a promise you cannot keep.” finance r1/let-it-pass: “Constant urgency silences people.”"
+    },
+    {
+      "where": "cast across files",
+      "category": "harm (casting)",
+      "text": "C3: newer worker (eligibility), newer team member (supervisors), training specialist six weeks in (enterprise), co-facilitator, program manager; never a decision-maker.",
+      "problem": "Medium. Ties “newer, brushed off” to one look in three files and leaves C3 as the only figure with no authority role. Other casting is well spread: the colleague who errs is played by C8, C6, C5, C3, C7, C7, C1, C4 and C8; members of the public and partners by C1, C2, C4, C5, C7 and C8; authority by seven of the eight; the visitor who needs an interpreter is C1 and the person whose accent is mocked is C3, both allowed by the brief; no angry or defensive role goes to C1 or C2.",
+      "fix": "Apply the supervisors recast (newer team member to C7, your manager to C3). That leaves C3 newer in two files and gives C3 one authority role."
+    },
+    {
+      "where": "intro in all ten files",
+      "category": "wording",
+      "text": "“In this version …” (10 files); no first person singular in executive, managers, supervisors, policy-program, licensing-integrity.",
+      "problem": "Low. “Version” is course-structure language. BRIEF.md asks for the intro in the first person singular.",
+      "fix": "Replace “In this version” with “Here”. Use the first-person intro rewrites given per family. Titles are also in two styles (five short, like “The Desk Aid”, and five long descriptive ones); pick one."
+    },
+    {
+      "where": "all ten files: reporting duties",
+      "category": "accuracy (confirmed)",
+      "text": "managers d2/r2; enterprise-services d2/r2",
+      "problem": "None blocking. Only managers (a manager with a duty under MMB Policy 1436: immediate report, no investigating, no confidentiality promise, repair not a gate, retaliation watched) and enterprise-services (a colleague who is not a supervisor: consent-based, routes named, HR and EOAD classify) involve a formal concern, and both match the readings. No file has a learner investigating, classifying, or promising confidentiality the role cannot give. Supervisors has no formal-concern decision; that is acceptable because managers and the all-staff version carry it.",
+      "fix": "Add the two small refinements given under managers (name EOAD) and enterprise-services (encourage reporting)."
+    },
+    {
+      "where": "all ten files: psychological safety vs comfort",
+      "category": "accuracy (confirmed)",
+      "text": "supervisors reassure-her and keep-it-as-is; managers no-one-to-blame; data-research system-did-it and all-mine; executive check-in-afterward; eligibility confess-at-huddle",
+      "problem": "None. Every file keeps the readings’ distinction: safety is not reassurance, lower standards, “nobody is responsible”, or giving way to a challenge without examining it.",
+      "fix": "No change."
+    }
+  ]
+}

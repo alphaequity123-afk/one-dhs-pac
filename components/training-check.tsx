@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { stableShuffle } from "@/lib/trainings/order";
 
 type Option = { id: string; text: string; strong: boolean; feedback: Array<{ style: string; text: string }> };
 
@@ -8,7 +9,7 @@ export function TrainingCheck({ prompt, options }: { prompt: string; options: Op
   const [picked, setPicked] = useState<Option | null>(null);
   return <div className="training-check">
     <h3>{prompt}</h3>
-    <ul className="sim-choices">{options.map(o => <li key={o.id}>
+    <ul className="sim-choices">{stableShuffle(options, prompt).map(o => <li key={o.id}>
       <button type="button" className="sim-choice" aria-pressed={picked?.id === o.id} onClick={() => setPicked(o)}>{o.text}</button>
     </li>)}</ul>
     {picked ? <div aria-live="polite">{picked.feedback.map((f, i) => <p key={i} className="coach">{f.text}</p>)}</div> : null}

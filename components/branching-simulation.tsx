@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { stableShuffle } from "@/lib/trainings/order";
 
 type Feedback = { style: string; text: string };
 type Choice = { id: string; text: string; consequence: string; feedback: Feedback[]; next: string };
@@ -43,7 +44,7 @@ export function BranchingSimulation({ sim }: { sim: Sim }) {
       {decision.recovery ? <p className="meta">A second chance</p> : null}
       <p className="reading">{decision.setup}</p>
       <h3>{decision.prompt}</h3>
-      {!picked ? <ul className="sim-choices">{decision.choices.map(c => <li key={c.id}>
+      {!picked ? <ul className="sim-choices">{stableShuffle(decision.choices, decision.id).map(c => <li key={c.id}>
         <button type="button" className="sim-choice" onClick={() => choose(c)}>{c.text}</button>
       </li>)}</ul> : <div className="sim-result">
         <p className="sim-chosen"><strong>You chose:</strong> {picked.text}</p>

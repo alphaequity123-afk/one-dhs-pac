@@ -161,6 +161,13 @@ export function trainingProblems(t: Training): string[] {
     const main = sim.decisions.filter(d => !d.recovery);
     if (main.length < 3) problems.push(`${sim.version}: needs three main decisions`);
     for (const d of main) if (!d.choices.some(c => c.measures.learning === "high" && c.feedback.some(f => f.style === "affirm-extend"))) problems.push(`${sim.version}/${d.id}: no strong choice with Affirm and Extend feedback`);
+    // Lessons from review: options of similar length (20 to 35 words), and the strong option never the longest.
+    const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+    for (const d of sim.decisions) {
+      for (const c of d.choices) if (words(c.text) < 20 || words(c.text) > 35) problems.push(`${sim.version}/${d.id}/${c.id}: option is ${words(c.text)} words (use 20 to 35)`);
+      const longest = Math.max(...d.choices.map(c => words(c.text)));
+      for (const c of d.choices) if (c.measures.learning === "high" && words(c.text) === longest && d.choices.filter(x => words(x.text) === longest).length === 1) problems.push(`${sim.version}/${d.id}: the strong option is the longest`);
+    }
   }
   if (!versions.has("all-staff")) problems.push("there is no all-staff version");
   return problems;
