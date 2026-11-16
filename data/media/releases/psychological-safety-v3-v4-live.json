@@ -1,0 +1,80 @@
+{
+  "verifiedAt": "2026-11-16T14:49:26.783Z",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "sourceFingerprint": "f592eb43f4edd7ff5631e2a19ae895b88bc321ce1b91a2afef68b8ac55c36e0e",
+  "releaseSha256": "c9b3cf19c11493bcee95f6ea8563614ca529238bd33a21e9589fb0b16406b333",
+  "files": [
+    {
+      "key": "psychological-safety/v3/captions.vtt",
+      "sha256": "c34ed4c80deddec825c04364169de3fa932b555fd5a81443dc81c56662448c36",
+      "bytes": 25632,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v3/transcript.txt",
+      "sha256": "2d1c1effce454b4ae22da17862702fb78164430b015a77fdcf77e737c2aba299",
+      "bytes": 16223,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v3/chapters.json",
+      "sha256": "9b04a8e38634ac7ffce49c9f107394519058fcf906ed3683cd98c7ce6bdfd189",
+      "bytes": 273,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v3/poster.png",
+      "sha256": "16aa04a683378c5241a2f0217fbd88e53c726276546f299afeb3760ab81416c2",
+      "bytes": 1423630,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v3/video.mp4",
+      "sha256": "d536129446693b4026f9ed350b5e5e75c8f1419b00c2a3384bf218f269673a05",
+      "bytes": 41163046,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v3/audio.mp3",
+      "sha256": "c5ca75ebbb9f763888758c0bd903fda7c8bac04001b68967de5eee8fc3dbf408",
+      "bytes": 20189550,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v4/captions.vtt",
+      "sha256": "1e6edf3397669846de4507a851758fa98507a6a9e75720dd73fb7e8d40d570f4",
+      "bytes": 30189,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v4/transcript.txt",
+      "sha256": "80a549a13dd1fa6080aaf1e99713e1c1ef0f9b74d18b11cc600597073262a158",
+      "bytes": 19059,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v4/chapters.json",
+      "sha256": "ba5330328b0b7e5e25d1eb96f2a7879dbbb5ee59d47a12a8d81af4d40a27e9bf",
+      "bytes": 289,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v4/poster.png",
+      "sha256": "0826f649262256a09c7c0e5d9f38ef9989aee25cfebdaff8a4782228ed07a67a",
+      "bytes": 1442872,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v4/video.mp4",
+      "sha256": "e0fca3473555e79685c933ce2facb9e4c3cd1464bf81ce3681f9da5a94efbac9",
+      "bytes": 47889334,
+      "liveVerified": true
+    },
+    {
+      "key": "psychological-safety/v4/audio.mp3",
+      "sha256": "a7af83df0a4c0b772235e9c10c89facae0799e514c9a83b5c293b22f8e3ead4c",
+      "bytes": 23599470,
+      "liveVerified": true
+    }
+  ]
+}

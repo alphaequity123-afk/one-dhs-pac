@@ -1,7 +1,57 @@
 {
- "course": "psychological-safety",
- "parts": [
-  {"part": 1, "title": "Speaking up and the risks people weigh", "lesson_slug": "psychological-safety--part-1", "ready": false, "video": "/media/psychological-safety/v1/video.mp4", "audio": "/media/psychological-safety/v1/audio.mp3", "captions": "/media/psychological-safety/v1/captions.vtt", "transcript": "/media/psychological-safety/v1/transcript.txt", "poster": "/images/trainings/psychological-safety.png", "chapters": []},
-  {"part": 2, "title": "Questions, repair and formal routes", "lesson_slug": "psychological-safety--part-2", "ready": false, "video": "/media/psychological-safety/v2/video.mp4", "audio": "/media/psychological-safety/v2/audio.mp3", "captions": "/media/psychological-safety/v2/captions.vtt", "transcript": "/media/psychological-safety/v2/transcript.txt", "poster": "/images/trainings/psychological-safety.png", "chapters": []}
- ]
+  "course": "psychological-safety",
+  "parts": [
+    {
+      "part": 1,
+      "lesson_slug": "psychological-safety--part-1",
+      "ready": true,
+      "video": "/media/psychological-safety/v3/video.mp4",
+      "audio": "/media/psychological-safety/v3/audio.mp3",
+      "captions": "/media/psychological-safety/v3/captions.vtt",
+      "transcript": "/media/psychological-safety/v3/transcript.txt",
+      "poster": "/media/psychological-safety/v3/poster.png",
+      "chapters": [
+        {
+          "title": "Why an ordinary question carries risk",
+          "start": 0.255
+        },
+        {
+          "title": "What psychological safety is and is not",
+          "start": 244.135
+        },
+        {
+          "title": "Why the risk is not the same for everyone",
+          "start": 536.375
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "lesson_slug": "psychological-safety--part-2",
+      "ready": true,
+      "video": "/media/psychological-safety/v4/video.mp4",
+      "audio": "/media/psychological-safety/v4/audio.mp3",
+      "captions": "/media/psychological-safety/v4/captions.vtt",
+      "transcript": "/media/psychological-safety/v4/transcript.txt",
+      "poster": "/media/psychological-safety/v4/poster.png",
+      "chapters": [
+        {
+          "title": "Raising a question and receiving one",
+          "start": 0
+        },
+        {
+          "title": "Mistakes and repair",
+          "start": 285.2
+        },
+        {
+          "title": "Team habits and formal routes",
+          "start": 575.76
+        },
+        {
+          "title": "Closing",
+          "start": 920.2
+        }
+      ]
+    }
+  ]
 }

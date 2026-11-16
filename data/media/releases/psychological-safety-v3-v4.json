@@ -1,0 +1,2228 @@
+{
+  "sourceFingerprint": "f592eb43f4edd7ff5631e2a19ae895b88bc321ce1b91a2afef68b8ac55c36e0e",
+  "review": {
+    "status": "accepted",
+    "date": "2026-11-16",
+    "method": "Source and voice verification, three ASR transcripts per selected take, explicit variance review, full canonical caption/transcript comparison, chapter and part-boundary checks, encoded-format verification and complete media decode.",
+    "humanListeningPerformed": false,
+    "limitations": [
+      "No human auditory or expressive-delivery review is claimed.",
+      "Automated recognition cannot establish pronunciation with certainty."
+    ],
+    "wordReview": {
+      "sourceFingerprint": "f592eb43f4edd7ff5631e2a19ae895b88bc321ce1b91a2afef68b8ac55c36e0e",
+      "status": "editorial_word_review_complete_delivery_pending",
+      "humanListeningPerformed": false,
+      "method": "Three ASR outputs retained per selected take; exact selected transcription or explicit numeric, contraction and spelling equivalence reviewed against unchanged canonical script.",
+      "exactSelectedTranscriptions": 33,
+      "documentedVariances": 4,
+      "limitations": [
+        "No human auditory or expressive-delivery review is claimed.",
+        "Automated recognition cannot establish pronunciation with certainty.",
+        "Technical delivery, captions and live playback still require verification."
+      ],
+      "items": [
+        {
+          "index": 1,
+          "source": "original-medium",
+          "takeIndex": 1,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0001.json",
+          "selectedAuditSha256": "9a758fae1f67875c13d352c1c19f7a872798e4111a1b44ac70af634975b76f8e",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0001.json",
+              "sha256": "6da4bea80add02eed235c295be49d3e4ccf01e205a7e395a2b75eef0724de955",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "will",
+                  "expectedRange": [
+                    87,
+                    87
+                  ],
+                  "heardRange": [
+                    87,
+                    88
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0001.json",
+              "sha256": "90f3c0b9ed93a62d28c53fbd6ff352372dbec4172d830de48fe9be003cf3c1fb",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0001.json",
+              "sha256": "9a758fae1f67875c13d352c1c19f7a872798e4111a1b44ac70af634975b76f8e",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "source": "v1-medium",
+          "takeIndex": 1002,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-medium/1002.json",
+          "selectedAuditSha256": "b3d0b32d6b4e5b1c90971b6fe013c98b27083b7771cd9e78b563fa80382e2780",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1002.json",
+              "sha256": "0b4a7d4d2fc631924afe1939996370f6016919947a963f01bdbbbeda47f0d976",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "place",
+                  "expectedRange": [
+                    140,
+                    140
+                  ],
+                  "heardRange": [
+                    140,
+                    141
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1002.json",
+              "sha256": "724932e4fe1cab903251b16571eb236f508795f4395cba34dc79f1fe6909c58b",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1002.json",
+              "sha256": "b3d0b32d6b4e5b1c90971b6fe013c98b27083b7771cd9e78b563fa80382e2780",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "source": "v2-small",
+          "takeIndex": 2003,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v2-audit-small/2003.json",
+          "selectedAuditSha256": "252b98e9593bbc809ee1635515b3964151607e5261690cfc26cf56ce7e7d6593",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-base/2003.json",
+              "sha256": "d8c7b6b5046c44a7f1809a84eab0579fe20342e6102a39593ba4de63d7fac844",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-small/2003.json",
+              "sha256": "252b98e9593bbc809ee1635515b3964151607e5261690cfc26cf56ce7e7d6593",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-medium/2003.json",
+              "sha256": "f1022b2039698bfeafac157dce120fda3edf08faedb553d0a07253e977c6c129",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "appeared",
+                  "heard": "appear",
+                  "expectedRange": [
+                    26,
+                    27
+                  ],
+                  "heardRange": [
+                    26,
+                    27
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "examination",
+                  "heard": "",
+                  "expectedRange": [
+                    78,
+                    79
+                  ],
+                  "heardRange": [
+                    78,
+                    78
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "source": "original-medium",
+          "takeIndex": 4,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0004.json",
+          "selectedAuditSha256": "43b7192a4b0561544b663560dcd9c5aeea73ed4fda434552b9831586540714eb",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0004.json",
+              "sha256": "50c394219d8a526c0e3579a5ef04becf4dbf3430ca2e1dce39e7bcbdfb324064",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "establish",
+                  "heard": "established",
+                  "expectedRange": [
+                    39,
+                    40
+                  ],
+                  "heardRange": [
+                    39,
+                    40
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "agreement",
+                  "expectedRange": [
+                    76,
+                    76
+                  ],
+                  "heardRange": [
+                    76,
+                    77
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "it",
+                  "expectedRange": [
+                    136,
+                    136
+                  ],
+                  "heardRange": [
+                    137,
+                    138
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0004.json",
+              "sha256": "7d80f8473745db22d00b13be7dc1d45af7f7c083795a3a7a4b1285b3e43a301a",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0004.json",
+              "sha256": "43b7192a4b0561544b663560dcd9c5aeea73ed4fda434552b9831586540714eb",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "source": "original-medium",
+          "takeIndex": 5,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0005.json",
+          "selectedAuditSha256": "09bb58a50250d31df46101f7742d18ff4118340b2e3b5406ba08f28ac7b08b3c",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0005.json",
+              "sha256": "480a248f275c078c359d476d71826e2c4ed5de36943801b24c46d4cd04002198",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0005.json",
+              "sha256": "3dfa01d6b9ae71b8f1fea667d27e97e8f9d581e4fed7471c50ee2371d0740aba",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0005.json",
+              "sha256": "09bb58a50250d31df46101f7742d18ff4118340b2e3b5406ba08f28ac7b08b3c",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "source": "original-medium",
+          "takeIndex": 6,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0006.json",
+          "selectedAuditSha256": "7e1e550e62e60587ffff061718de48e35cf11de27150bb9c29bf4073c7b969e0",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0006.json",
+              "sha256": "490449bafd0432b06a4dc5f7d963162cc603ce4ce475775e7c436be6784e6308",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "missile",
+                  "expectedRange": [
+                    80,
+                    80
+                  ],
+                  "heardRange": [
+                    80,
+                    81
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "courage",
+                  "heard": "encourage",
+                  "expectedRange": [
+                    133,
+                    134
+                  ],
+                  "heardRange": [
+                    134,
+                    135
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0006.json",
+              "sha256": "2fa313c4aa74e721b063dd87e3997f0c5319537133701f97fc2836175bc5606e",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0006.json",
+              "sha256": "7e1e550e62e60587ffff061718de48e35cf11de27150bb9c29bf4073c7b969e0",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "source": "original-medium",
+          "takeIndex": 7,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0007.json",
+          "selectedAuditSha256": "8cb486fd197340aee5630d527ec78e1a5363337fe9a0dd3a446be4d6f522ff5e",
+          "judgment": "Equivalent numeric spelling: fifty-one and 51.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0007.json",
+              "sha256": "1261e728489a64ca2a4d01680907ba1cf3b085c55ea66acdcaaa3fede82463a7",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "fifty one",
+                  "heard": "51",
+                  "expectedRange": [
+                    4,
+                    6
+                  ],
+                  "heardRange": [
+                    4,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0007.json",
+              "sha256": "080ad4f4736e515e1eae7b414475723cc5d4fbb2f1e66883621a994a30986133",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "fifty one",
+                  "heard": "51",
+                  "expectedRange": [
+                    4,
+                    6
+                  ],
+                  "heardRange": [
+                    4,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0007.json",
+              "sha256": "8cb486fd197340aee5630d527ec78e1a5363337fe9a0dd3a446be4d6f522ff5e",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "fifty one",
+                  "heard": "51",
+                  "expectedRange": [
+                    4,
+                    6
+                  ],
+                  "heardRange": [
+                    4,
+                    5
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "source": "original-medium",
+          "takeIndex": 8,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0008.json",
+          "selectedAuditSha256": "213e08787cf68d2958c164c9522e8534c40dfae42bf4087b96b05b2a14518701",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0008.json",
+              "sha256": "29525dfdfbc3f8041dd1525b2623f26d4122d0b7937638b765b6cc394da0406a",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "to",
+                  "heard": "into",
+                  "expectedRange": [
+                    84,
+                    85
+                  ],
+                  "heardRange": [
+                    85,
+                    86
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "instead",
+                  "expectedRange": [
+                    142,
+                    142
+                  ],
+                  "heardRange": [
+                    143,
+                    144
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0008.json",
+              "sha256": "a42202626faaff640323c26530511c61d60049bc7d3396d87cbf98ca22bc368d",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0008.json",
+              "sha256": "213e08787cf68d2958c164c9522e8534c40dfae42bf4087b96b05b2a14518701",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "source": "original-medium",
+          "takeIndex": 9,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0009.json",
+          "selectedAuditSha256": "7b1b3fb0234e47a525fb3c9f6bb3e62084ac4a1617a2ed76b37dffe07ba931f7",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0009.json",
+              "sha256": "59a8d759764c3a0d0352eeaaddfb56586b0d6266de8494676f7c68e1425b0242",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0009.json",
+              "sha256": "30d2bd697f156fafd36f3a35cf0d6f10a8945b5cac0d86d402edba737474f69f",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0009.json",
+              "sha256": "7b1b3fb0234e47a525fb3c9f6bb3e62084ac4a1617a2ed76b37dffe07ba931f7",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "source": "original-medium",
+          "takeIndex": 10,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0010.json",
+          "selectedAuditSha256": "3b073093708f6f3159b19b479fddd89df421d363450703ea05c568c39f92e34c",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0010.json",
+              "sha256": "7347524dfd193f0596fa04993b6a873894f39a1a5d4ec8609573c5480e673a6a",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "bullying",
+                  "expectedRange": [
+                    78,
+                    78
+                  ],
+                  "heardRange": [
+                    78,
+                    79
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "we'll see you in a few minutes bye bye bye",
+                  "expectedRange": [
+                    149,
+                    149
+                  ],
+                  "heardRange": [
+                    150,
+                    160
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0010.json",
+              "sha256": "1a851a86b56d9cac25d5df120d8aa891f618ebd9ab33ccb91cce7813f106e41f",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0010.json",
+              "sha256": "3b073093708f6f3159b19b479fddd89df421d363450703ea05c568c39f92e34c",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "source": "v1-small",
+          "takeIndex": 1011,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-small/1011.json",
+          "selectedAuditSha256": "09d4c6a2ecf4f2756d7f50d5ab63ed1bfd9b4fa052ce98157df65deb1f5cab99",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1011.json",
+              "sha256": "5072db1d1ec2745739d59dce29aafaa47e87aedb56306789bf4100ff291c7425",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1011.json",
+              "sha256": "09d4c6a2ecf4f2756d7f50d5ab63ed1bfd9b4fa052ce98157df65deb1f5cab99",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1011.json",
+              "sha256": "d8ce9cf69c61a71d604dd6fe3d89b728d25a0bb286dd32c72d12767a58abaa22",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "private",
+                  "heard": "",
+                  "expectedRange": [
+                    83,
+                    84
+                  ],
+                  "heardRange": [
+                    83,
+                    83
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "source": "original-medium",
+          "takeIndex": 12,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0012.json",
+          "selectedAuditSha256": "f51e0c16b3e2b098619e4728e2a1d641a22ee60c05c1fc810211a4e8cd6ef0c5",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0012.json",
+              "sha256": "a2a8e001a15d05233e44ed06af83b3620122146501e039022177dc7aa9ef726e",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0012.json",
+              "sha256": "0d824e194e3bd80f41c3a723152f6a444e4ad9bf1e281eac67a23d10c82ed757",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0012.json",
+              "sha256": "f51e0c16b3e2b098619e4728e2a1d641a22ee60c05c1fc810211a4e8cd6ef0c5",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "source": "original-medium",
+          "takeIndex": 13,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0013.json",
+          "selectedAuditSha256": "15897d9c499961c22d2fd6eeefdff4ea00a5734e3e74f96f0db073ebd1480a02",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0013.json",
+              "sha256": "921df40f4ecfec319a77fdf4f37fd0d1b46a48d9937d6120f9d13c84a619c4f9",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "lead's",
+                  "heard": "leads",
+                  "expectedRange": [
+                    61,
+                    62
+                  ],
+                  "heardRange": [
+                    61,
+                    62
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "friends",
+                  "expectedRange": [
+                    145,
+                    145
+                  ],
+                  "heardRange": [
+                    145,
+                    146
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0013.json",
+              "sha256": "f47d97e64bc3c8ded5c3de760a3f396ce4ae27e3674074bb23ed9330962f4c15",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "lead's",
+                  "heard": "leads",
+                  "expectedRange": [
+                    61,
+                    62
+                  ],
+                  "heardRange": [
+                    61,
+                    62
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0013.json",
+              "sha256": "15897d9c499961c22d2fd6eeefdff4ea00a5734e3e74f96f0db073ebd1480a02",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "source": "original-medium",
+          "takeIndex": 14,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0014.json",
+          "selectedAuditSha256": "7292eed7898289d0fe010de7517819e397eff80d8912f942625eb3e93146a489",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0014.json",
+              "sha256": "d34d4dce5293f62157c1b10d430d5277b0b66fd3eb4bbf1f9069ad2fe15ee83c",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0014.json",
+              "sha256": "dd5605241d34dac27b1784b88a972088f07dd8e03853e997a0c3ae9c1bcb44ad",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "feels",
+                  "heard": "feel",
+                  "expectedRange": [
+                    144,
+                    145
+                  ],
+                  "heardRange": [
+                    144,
+                    145
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0014.json",
+              "sha256": "7292eed7898289d0fe010de7517819e397eff80d8912f942625eb3e93146a489",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "source": "v1-small",
+          "takeIndex": 1015,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-small/1015.json",
+          "selectedAuditSha256": "2ae35f8b8dc14a40136d550b38c9ee68d3f0a13689e4598d9e92ab73410ae379",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1015.json",
+              "sha256": "bc31855cc753f5fb81105e18bc4d52138b87447c73f59c7611316cb30d9aa75a",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1015.json",
+              "sha256": "2ae35f8b8dc14a40136d550b38c9ee68d3f0a13689e4598d9e92ab73410ae379",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1015.json",
+              "sha256": "69ab72c1c4a75f928ac25179d37d14d5ce835efda621616820adeaa1c3b48e3b",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "a",
+                  "heard": "",
+                  "expectedRange": [
+                    141,
+                    142
+                  ],
+                  "heardRange": [
+                    141,
+                    141
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "source": "original-medium",
+          "takeIndex": 16,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0016.json",
+          "selectedAuditSha256": "e711f1341724c6a0654092bed1cfa01888caa9cca478fd1bcab0cf8e61b3e4c7",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0016.json",
+              "sha256": "96828200158feca2a3009d9ea2aa0997ee6f08d3061a8ec92f5da067f5fabe73",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "examines",
+                  "heard": "examens",
+                  "expectedRange": [
+                    53,
+                    54
+                  ],
+                  "heardRange": [
+                    53,
+                    54
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "meeting requires a clear",
+                  "heard": "",
+                  "expectedRange": [
+                    93,
+                    97
+                  ],
+                  "heardRange": [
+                    93,
+                    93
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0016.json",
+              "sha256": "debe1a8ce9be7d5fe99a3b113ea40e7a6189cedaf332778cf7e5e7e865e90a73",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0016.json",
+              "sha256": "e711f1341724c6a0654092bed1cfa01888caa9cca478fd1bcab0cf8e61b3e4c7",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "source": "original-medium",
+          "takeIndex": 17,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0017.json",
+          "selectedAuditSha256": "8ae8063734789e16aed5789a9ea45fa7634ce0099227afdc537735f9582f8c5e",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0017.json",
+              "sha256": "310e395f4e7f666e8560fbad5d1d0661667b88fbaf4f715b6f9ebbf16076711a",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "someone",
+                  "expectedRange": [
+                    88,
+                    88
+                  ],
+                  "heardRange": [
+                    88,
+                    89
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "care",
+                  "expectedRange": [
+                    147,
+                    147
+                  ],
+                  "heardRange": [
+                    148,
+                    149
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0017.json",
+              "sha256": "e491a08227236f0e356b83b4d671412124b5781430fac2388fcd264611ef1506",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0017.json",
+              "sha256": "8ae8063734789e16aed5789a9ea45fa7634ce0099227afdc537735f9582f8c5e",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "source": "original-small",
+          "takeIndex": 18,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-small-v2/0018.json",
+          "selectedAuditSha256": "d646737dcf2b850e75ff89d990341e017421751d8a0e4d3e4e31c86ba9656ddb",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0018.json",
+              "sha256": "ea90d9df531195c4c60e2c8d77aff52f3ef76084b066a2edadca383098f920f4",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0018.json",
+              "sha256": "d646737dcf2b850e75ff89d990341e017421751d8a0e4d3e4e31c86ba9656ddb",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0018.json",
+              "sha256": "552f1254e2a914cc36a4ea30a7d409fef7ea8e1661185d6e0285a775ccfb7d6e",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "available",
+                  "heard": "",
+                  "expectedRange": [
+                    79,
+                    80
+                  ],
+                  "heardRange": [
+                    79,
+                    79
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "source": "original-medium",
+          "takeIndex": 19,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0019.json",
+          "selectedAuditSha256": "f6ac119783829437eda3c334975b3db42da7e2b85921f94fd74d097a00c836b8",
+          "judgment": "Equivalent grammatical contraction; canonical captions retain expanded wording.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0019.json",
+              "sha256": "ee304575aedaefa86642b300f350736197a3019ea58636ce7e4f2a6d8d360217",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "you are",
+                  "heard": "you're",
+                  "expectedRange": [
+                    35,
+                    37
+                  ],
+                  "heardRange": [
+                    35,
+                    36
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "hear",
+                  "heard": "here",
+                  "expectedRange": [
+                    128,
+                    129
+                  ],
+                  "heardRange": [
+                    127,
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0019.json",
+              "sha256": "1c112b7833ce2ffad8c0e5f12fed1247b920a2217a642700a3a21837f4115a28",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "you",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "you are",
+                  "heard": "you're",
+                  "expectedRange": [
+                    35,
+                    37
+                  ],
+                  "heardRange": [
+                    36,
+                    37
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0019.json",
+              "sha256": "f6ac119783829437eda3c334975b3db42da7e2b85921f94fd74d097a00c836b8",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "you are",
+                  "heard": "you're",
+                  "expectedRange": [
+                    35,
+                    37
+                  ],
+                  "heardRange": [
+                    35,
+                    36
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "source": "original-medium",
+          "takeIndex": 20,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0020.json",
+          "selectedAuditSha256": "cdb6b5d95e48c8578854f8944adce4cd6d7161b74a74e1f801e398c2921193c9",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0020.json",
+              "sha256": "2d32fda35192d0bc6c5cf08559ed47efb99f3d5c7fafe240e0f3b8b4ee10040c",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0020.json",
+              "sha256": "f7efed6fa7d6175a33f6e29824a6a32dd872933ff1a89dffa763819a2f023b43",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0020.json",
+              "sha256": "cdb6b5d95e48c8578854f8944adce4cd6d7161b74a74e1f801e398c2921193c9",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "source": "original-small",
+          "takeIndex": 21,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-small-v2/0021.json",
+          "selectedAuditSha256": "f648a7fbbd9cc499bb53b85e6cb50e37e7339662842d75504553dcbf3f5adece",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0021.json",
+              "sha256": "ea3ef77a021a4595f6ee5ef68502830bb5492425b3b7d430b9d408f8edb82965",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "newcomer's",
+                  "heard": "newcomers",
+                  "expectedRange": [
+                    66,
+                    67
+                  ],
+                  "heardRange": [
+                    66,
+                    67
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "sentence communicates the intended instruction accurately",
+                  "heard": "",
+                  "expectedRange": [
+                    83,
+                    89
+                  ],
+                  "heardRange": [
+                    83,
+                    83
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0021.json",
+              "sha256": "f648a7fbbd9cc499bb53b85e6cb50e37e7339662842d75504553dcbf3f5adece",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0021.json",
+              "sha256": "99a746775614f6421ba5315cb355276230f9819fd4225ea5d3e91fdffd968429",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "newcomer's",
+                  "heard": "newcomers",
+                  "expectedRange": [
+                    66,
+                    67
+                  ],
+                  "heardRange": [
+                    66,
+                    67
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "source": "v1-medium",
+          "takeIndex": 1022,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-medium/1022.json",
+          "selectedAuditSha256": "bb575186a5cd8b087ce92a79a2d5ffea4e570b0b59b66057312e0fe6c641a34f",
+          "judgment": "Equivalent orthographic variants of acknowledgment; no spoken word change.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1022.json",
+              "sha256": "3ec8c0decc3bec3ad7cfedf0f75a2d05012df396c53eccb1a63a1123c46a6311",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "exchange",
+                  "expectedRange": [
+                    83,
+                    83
+                  ],
+                  "heardRange": [
+                    83,
+                    84
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1022.json",
+              "sha256": "025e80e27d56e9188e992b3115f53b18684d30ca81cd5bf284940bd76ed92cf4",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "you",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    70,
+                    71
+                  ],
+                  "heardRange": [
+                    71,
+                    72
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    112,
+                    113
+                  ],
+                  "heardRange": [
+                    113,
+                    114
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1022.json",
+              "sha256": "bb575186a5cd8b087ce92a79a2d5ffea4e570b0b59b66057312e0fe6c641a34f",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    70,
+                    71
+                  ],
+                  "heardRange": [
+                    70,
+                    71
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    112,
+                    113
+                  ],
+                  "heardRange": [
+                    112,
+                    113
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "source": "original-medium",
+          "takeIndex": 23,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0023.json",
+          "selectedAuditSha256": "48cd8ff3d6353099e062a6788ac788d12878a3014f94520568a6523dfcdc274c",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0023.json",
+              "sha256": "40c4baff29c109bcb680881ddf2b9d29d1e70cb8c0710939840ca14222fbced4",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "notice",
+                  "expectedRange": [
+                    80,
+                    80
+                  ],
+                  "heardRange": [
+                    80,
+                    81
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0023.json",
+              "sha256": "090aa452cd07a6d4bece2bcd7b7e474d27aa0074c328d2e2db55b95447b0bb5a",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0023.json",
+              "sha256": "48cd8ff3d6353099e062a6788ac788d12878a3014f94520568a6523dfcdc274c",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "source": "original-medium",
+          "takeIndex": 24,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0024.json",
+          "selectedAuditSha256": "06c009c4567abfa52fa48bad57efece245067b333e0b2c79730cc0026357975f",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0024.json",
+              "sha256": "3f2b3b8264beadf14005790e69d14b433fdf58632a72571d28f5a09795cc905c",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0024.json",
+              "sha256": "19e82a900f7831dd511c951caa49e19c7df116b61f8a2efd62df65b48f970851",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0024.json",
+              "sha256": "06c009c4567abfa52fa48bad57efece245067b333e0b2c79730cc0026357975f",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "source": "original-medium",
+          "takeIndex": 25,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0025.json",
+          "selectedAuditSha256": "4a68f0c5114d408289741cb4e8da163ebdc0d67dcb4e0bca64f8836cb4729c21",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0025.json",
+              "sha256": "4bb5d4af4127f9056e4533d07a7e0935d8a750cf9933458e5db129bfd5206bd7",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "has",
+                  "expectedRange": [
+                    144,
+                    144
+                  ],
+                  "heardRange": [
+                    144,
+                    145
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0025.json",
+              "sha256": "79d493beca857b8ba597d6efb6f07c77e920f518c1b681873f85176bda617895",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0025.json",
+              "sha256": "4a68f0c5114d408289741cb4e8da163ebdc0d67dcb4e0bca64f8836cb4729c21",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "source": "v1-medium",
+          "takeIndex": 1026,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-medium/1026.json",
+          "selectedAuditSha256": "5ee72c0fdfa3f5f620a4220e2ed8b0fc2b3869cf6bbce526ee1e292609900363",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1026.json",
+              "sha256": "50d3a98061d897b9d301f6d6ac93ae0f1cf0ff4ee49e0e4200193adb8a83dd0f",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "matter",
+                  "heard": "matters",
+                  "expectedRange": [
+                    124,
+                    125
+                  ],
+                  "heardRange": [
+                    124,
+                    125
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1026.json",
+              "sha256": "194ea14479571fde71cf6f12dfead8c66e10e281f2352702b988f55b0c508e9b",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "team's",
+                  "heard": "",
+                  "expectedRange": [
+                    81,
+                    82
+                  ],
+                  "heardRange": [
+                    81,
+                    81
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "matter",
+                  "heard": "matters",
+                  "expectedRange": [
+                    124,
+                    125
+                  ],
+                  "heardRange": [
+                    123,
+                    124
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1026.json",
+              "sha256": "5ee72c0fdfa3f5f620a4220e2ed8b0fc2b3869cf6bbce526ee1e292609900363",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "source": "original-medium",
+          "takeIndex": 27,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0027.json",
+          "selectedAuditSha256": "e9345c9285a5457fd591c291490e3c4c9491044847e113ae6f6e2ef8d5314fe5",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0027.json",
+              "sha256": "d5f81774db083c77cd57c52bf74c3196d61aefc2cc1fcd540463449fa75a508a",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0027.json",
+              "sha256": "d67b47072b7109f92d0880a8586db2090b50ef76086583283fe367c39a7d772a",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0027.json",
+              "sha256": "e9345c9285a5457fd591c291490e3c4c9491044847e113ae6f6e2ef8d5314fe5",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 28,
+          "source": "v1-medium",
+          "takeIndex": 1028,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-medium/1028.json",
+          "selectedAuditSha256": "88a62403729b8365e0ef89c1d177571a79c460688373a10905720c6e3f159d5b",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1028.json",
+              "sha256": "b4917ad37f7df00927a5c87e1d500e83782b214f7691279b0ffc447778751deb",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "in",
+                  "heard": "and",
+                  "expectedRange": [
+                    2,
+                    3
+                  ],
+                  "heardRange": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "that",
+                  "expectedRange": [
+                    79,
+                    79
+                  ],
+                  "heardRange": [
+                    79,
+                    80
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ask",
+                  "heard": "asked",
+                  "expectedRange": [
+                    137,
+                    138
+                  ],
+                  "heardRange": [
+                    138,
+                    139
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "pleasure",
+                  "expectedRange": [
+                    152,
+                    152
+                  ],
+                  "heardRange": [
+                    153,
+                    154
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1028.json",
+              "sha256": "626791c91794683b96ead3c73f2d32dadf6cd44205e3fbcf22d862850565a94c",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "reading's",
+                  "heard": "reading",
+                  "expectedRange": [
+                    67,
+                    68
+                  ],
+                  "heardRange": [
+                    67,
+                    68
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "but",
+                  "expectedRange": [
+                    79,
+                    79
+                  ],
+                  "heardRange": [
+                    79,
+                    80
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1028.json",
+              "sha256": "88a62403729b8365e0ef89c1d177571a79c460688373a10905720c6e3f159d5b",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "source": "v1-small",
+          "takeIndex": 1029,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-small/1029.json",
+          "selectedAuditSha256": "8b258a84825290904f591b12248dd7b7e07191dd92814ea99a6583afae99f377",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1029.json",
+              "sha256": "c5df455ddc9da562803c119a73e435bd42deb05fa453cca03d26aae7cc968799",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1029.json",
+              "sha256": "8b258a84825290904f591b12248dd7b7e07191dd92814ea99a6583afae99f377",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1029.json",
+              "sha256": "dcaa1f9e3f45366df7196e2c45159a1c263f2b23542cd2aafb50329d5edf1df6",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "note",
+                  "heard": "",
+                  "expectedRange": [
+                    88,
+                    89
+                  ],
+                  "heardRange": [
+                    88,
+                    88
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 30,
+          "source": "v2-medium",
+          "takeIndex": 2030,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v2-audit-medium/2030.json",
+          "selectedAuditSha256": "9e5156c0ca6c108144d119c33c8cdd61b15e81b7b6fc8e1acb348abe40ba279b",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-base/2030.json",
+              "sha256": "590b98cf92836bab0534a341773795874830ab10ece47a08666daf8493ebfae2",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "concerns",
+                  "heard": "concerned",
+                  "expectedRange": [
+                    4,
+                    5
+                  ],
+                  "heardRange": [
+                    4,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-small/2030.json",
+              "sha256": "0d2732d3668d709d312a295954058eeea8b81e190e0dc80f4fae27a9cc82f1fc",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "concerns",
+                  "heard": "concern",
+                  "expectedRange": [
+                    4,
+                    5
+                  ],
+                  "heardRange": [
+                    5,
+                    6
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-medium/2030.json",
+              "sha256": "9e5156c0ca6c108144d119c33c8cdd61b15e81b7b6fc8e1acb348abe40ba279b",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 31,
+          "source": "v3-medium",
+          "takeIndex": 3031,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v3-audit-medium/3031.json",
+          "selectedAuditSha256": "144f6578ad3dab5ebd03d7c31f6a70bb8876cd281cd7787f0d9e2c004f7bb252",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v3-audit-base/3031.json",
+              "sha256": "7cba1f1397b4c4273875d474fd11012fc44bfed7c89da88fa6f7f8992ff634e6",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "right",
+                  "heard": "",
+                  "expectedRange": [
+                    0,
+                    1
+                  ],
+                  "heardRange": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "describes",
+                  "heard": "described",
+                  "expectedRange": [
+                    3,
+                    4
+                  ],
+                  "heardRange": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "operation": "delete",
+                  "expected": "unlikely to make the situation worse these choices can help a person in",
+                  "heard": "",
+                  "expectedRange": [
+                    75,
+                    88
+                  ],
+                  "heardRange": [
+                    74,
+                    74
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "override",
+                  "expectedRange": [
+                    139,
+                    139
+                  ],
+                  "heardRange": [
+                    125,
+                    126
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v3-audit-small/3031.json",
+              "sha256": "1f61198487ee2e88c16bd285c769868df546c82188bb93f94e1b6fb584872dfa",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "right",
+                  "heard": "",
+                  "expectedRange": [
+                    0,
+                    1
+                  ],
+                  "heardRange": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "describes",
+                  "heard": "described",
+                  "expectedRange": [
+                    3,
+                    4
+                  ],
+                  "heardRange": [
+                    2,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v3-audit-medium/3031.json",
+              "sha256": "144f6578ad3dab5ebd03d7c31f6a70bb8876cd281cd7787f0d9e2c004f7bb252",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 32,
+          "source": "v1-medium",
+          "takeIndex": 1032,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v1-audit-medium/1032.json",
+          "selectedAuditSha256": "9a433909d7b1a7f1d4ed24f29168d0f58ffef3ad7ae18e6b8ef89a6285b751e7",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-base/1032.json",
+              "sha256": "9b26c2483d305845f95664a3e29e8ad3f2b8cf8317f324118d34be1c2be93ebd",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-small/1032.json",
+              "sha256": "64fdcb6e378f20ea7f8a9683820eb40508f59eadb3383b06325ce61714499d79",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "and",
+                  "heard": "in",
+                  "expectedRange": [
+                    46,
+                    47
+                  ],
+                  "heardRange": [
+                    46,
+                    47
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v1-audit-medium/1032.json",
+              "sha256": "9a433909d7b1a7f1d4ed24f29168d0f58ffef3ad7ae18e6b8ef89a6285b751e7",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 33,
+          "source": "v2-medium",
+          "takeIndex": 2033,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v2-audit-medium/2033.json",
+          "selectedAuditSha256": "cf1cc2f740c00c91347746f4fbeb4b5c582c8f48761616a0b4e2a9625bf5357f",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-base/2033.json",
+              "sha256": "d1416fa614a34f0108a4520b54191379a021d1365c8a7cf73df683d22d5244c7",
+              "mismatches": [
+                {
+                  "operation": "delete",
+                  "expected": "settle the",
+                  "heard": "",
+                  "expectedRange": [
+                    81,
+                    83
+                  ],
+                  "heardRange": [
+                    81,
+                    81
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-small/2033.json",
+              "sha256": "83f850064f5d393f727481c6cb850efc5a504c72092caff94350b721175ee58f",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-medium/2033.json",
+              "sha256": "cf1cc2f740c00c91347746f4fbeb4b5c582c8f48761616a0b4e2a9625bf5357f",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 34,
+          "source": "original-medium",
+          "takeIndex": 34,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0034.json",
+          "selectedAuditSha256": "f52cf93b7df89bd1e91d63a928abf48e6ab57e4f470b3323643b42051259d2c9",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0034.json",
+              "sha256": "be4a9de627da4fa29527a2d1f2c66ddd445f0ea38a5540947a9f2e1bff795f56",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "you",
+                  "expectedRange": [
+                    81,
+                    81
+                  ],
+                  "heardRange": [
+                    81,
+                    82
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0034.json",
+              "sha256": "8b115ff4558be0d67e4febefb8f2e22522e8902f0a3a25f0e85c563f5fdfd295",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "edmondson's",
+                  "heard": "edmundson's",
+                  "expectedRange": [
+                    0,
+                    1
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0034.json",
+              "sha256": "f52cf93b7df89bd1e91d63a928abf48e6ab57e4f470b3323643b42051259d2c9",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 35,
+          "source": "v2-small",
+          "takeIndex": 2035,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v2-audit-small/2035.json",
+          "selectedAuditSha256": "f98f1249006449a93a0bda9a243a2d235c0b43101fb1a76279c8c05e314a2467",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-base/2035.json",
+              "sha256": "b13705d5d00b98e1d9c4ec94c1c5bdffea644a685d544fd7891ae908640a8878",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-small/2035.json",
+              "sha256": "f98f1249006449a93a0bda9a243a2d235c0b43101fb1a76279c8c05e314a2467",
+              "mismatches": []
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v2-audit-medium/2035.json",
+              "sha256": "cf3cefcf50c77a3538fad3a1358e30206ca6296ac78176e610d9dff66dce241d",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "you",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    73,
+                    74
+                  ],
+                  "heardRange": [
+                    74,
+                    75
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "and",
+                  "heard": "in",
+                  "expectedRange": [
+                    96,
+                    97
+                  ],
+                  "heardRange": [
+                    97,
+                    98
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 36,
+          "source": "v4-medium",
+          "takeIndex": 4036,
+          "selectedAuditPath": "output/training-production/psychological-safety/retakes-v4-audit-medium/4036.json",
+          "selectedAuditSha256": "5e257f6b4d85ec30cf1f33780b8354b0a007baf3d53402cd3312d1442a0827a2",
+          "judgment": "Exact normalized selected transcription.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/retakes-v4-audit-base/4036.json",
+              "sha256": "19bf01351eb974408a2443cd819f2dd0277f3266f953488f2180ce30a62b7bb0",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "a",
+                  "heard": "or",
+                  "expectedRange": [
+                    10,
+                    11
+                  ],
+                  "heardRange": [
+                    10,
+                    11
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "describe",
+                  "expectedRange": [
+                    81,
+                    81
+                  ],
+                  "heardRange": [
+                    81,
+                    82
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "received",
+                  "heard": "receive",
+                  "expectedRange": [
+                    83,
+                    84
+                  ],
+                  "heardRange": [
+                    84,
+                    85
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v4-audit-small/4036.json",
+              "sha256": "73f0bf1be4e97655e570833a4040f649b33d9cf1c292a4668c13bc8d9bb7646e",
+              "mismatches": [
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "to",
+                  "expectedRange": [
+                    0,
+                    0
+                  ],
+                  "heardRange": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "operation": "replace",
+                  "expected": "received",
+                  "heard": "receive",
+                  "expectedRange": [
+                    83,
+                    84
+                  ],
+                  "heardRange": [
+                    84,
+                    85
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/retakes-v4-audit-medium/4036.json",
+              "sha256": "5e257f6b4d85ec30cf1f33780b8354b0a007baf3d53402cd3312d1442a0827a2",
+              "mismatches": []
+            }
+          ]
+        },
+        {
+          "index": 37,
+          "source": "original-medium",
+          "takeIndex": 37,
+          "selectedAuditPath": "output/training-production/psychological-safety/word-audit-medium-v2/0037.json",
+          "selectedAuditSha256": "784e8fb8fcf29edf4bc92384e7953f4067fe5d39a6e59dfeb87e307a4ee3105d",
+          "judgment": "Equivalent orthographic variants of acknowledgment; no spoken word change.",
+          "audits": [
+            {
+              "path": "output/training-production/psychological-safety/word-audit-v2/0037.json",
+              "sha256": "c930870592daa776fb9ccbcbb247173f8a7f528e2c5861fdbad74f72d1da898e",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    43,
+                    44
+                  ],
+                  "heardRange": [
+                    43,
+                    44
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-small-v2/0037.json",
+              "sha256": "7ab577cb150290b167920534383470068b02751ac83086cf52bdf0d2bfd5593b",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    43,
+                    44
+                  ],
+                  "heardRange": [
+                    43,
+                    44
+                  ]
+                },
+                {
+                  "operation": "insert",
+                  "expected": "",
+                  "heard": "return",
+                  "expectedRange": [
+                    76,
+                    76
+                  ],
+                  "heardRange": [
+                    76,
+                    77
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "output/training-production/psychological-safety/word-audit-medium-v2/0037.json",
+              "sha256": "784e8fb8fcf29edf4bc92384e7953f4067fe5d39a6e59dfeb87e307a4ee3105d",
+              "mismatches": [
+                {
+                  "operation": "replace",
+                  "expected": "acknowledgment",
+                  "heard": "acknowledgement",
+                  "expectedRange": [
+                    43,
+                    44
+                  ],
+                  "heardRange": [
+                    43,
+                    44
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parts": [
+      {
+        "part": 1,
+        "masterStart": 0,
+        "masterEnd": 841.175,
+        "scenes": 17,
+        "captionCues": 244,
+        "files": [
+          {
+            "name": "captions.vtt",
+            "sha256": "c34ed4c80deddec825c04364169de3fa932b555fd5a81443dc81c56662448c36"
+          },
+          {
+            "name": "transcript.txt",
+            "sha256": "2d1c1effce454b4ae22da17862702fb78164430b015a77fdcf77e737c2aba299"
+          },
+          {
+            "name": "chapters.json",
+            "sha256": "9b04a8e38634ac7ffce49c9f107394519058fcf906ed3683cd98c7ce6bdfd189"
+          },
+          {
+            "name": "poster.png",
+            "sha256": "16aa04a683378c5241a2f0217fbd88e53c726276546f299afeb3760ab81416c2"
+          },
+          {
+            "name": "video.mp4",
+            "sha256": "d536129446693b4026f9ed350b5e5e75c8f1419b00c2a3384bf218f269673a05"
+          },
+          {
+            "name": "audio.mp3",
+            "sha256": "c5ca75ebbb9f763888758c0bd903fda7c8bac04001b68967de5eee8fc3dbf408"
+          }
+        ],
+        "mediaVersion": 3,
+        "formatVerificationSha256": "a7080d37c7052af66c70d7a28d31900156fcd42608d3ecfe11445d85bc8bb3be"
+      },
+      {
+        "part": 2,
+        "masterStart": 841.175,
+        "masterEnd": 1824.41,
+        "scenes": 20,
+        "captionCues": 287,
+        "files": [
+          {
+            "name": "captions.vtt",
+            "sha256": "1e6edf3397669846de4507a851758fa98507a6a9e75720dd73fb7e8d40d570f4"
+          },
+          {
+            "name": "transcript.txt",
+            "sha256": "80a549a13dd1fa6080aaf1e99713e1c1ef0f9b74d18b11cc600597073262a158"
+          },
+          {
+            "name": "chapters.json",
+            "sha256": "ba5330328b0b7e5e25d1eb96f2a7879dbbb5ee59d47a12a8d81af4d40a27e9bf"
+          },
+          {
+            "name": "poster.png",
+            "sha256": "0826f649262256a09c7c0e5d9f38ef9989aee25cfebdaff8a4782228ed07a67a"
+          },
+          {
+            "name": "video.mp4",
+            "sha256": "e0fca3473555e79685c933ce2facb9e4c3cd1464bf81ce3681f9da5a94efbac9"
+          },
+          {
+            "name": "audio.mp3",
+            "sha256": "a7af83df0a4c0b772235e9c10c89facae0799e514c9a83b5c293b22f8e3ead4c"
+          }
+        ],
+        "mediaVersion": 4,
+        "formatVerificationSha256": "77db405e3c614f69f7794bc58885913d3f72b8bcd9e8c2564d65219418781f3e"
+      }
+    ],
+    "captionContentVerification": {
+      "method": "Full canonical text comparison for captions and transcripts; chapter titles and ordering; frozen source plan.",
+      "parts": [
+        {
+          "part": 1,
+          "scenes": 17,
+          "captionCues": 244,
+          "captionSha256": "c34ed4c80deddec825c04364169de3fa932b555fd5a81443dc81c56662448c36",
+          "transcriptSha256": "2d1c1effce454b4ae22da17862702fb78164430b015a77fdcf77e737c2aba299",
+          "chaptersSha256": "9b04a8e38634ac7ffce49c9f107394519058fcf906ed3683cd98c7ce6bdfd189",
+          "firstScene": "welcome-open",
+          "lastScene": "differs-no-disclosure"
+        },
+        {
+          "part": 2,
+          "scenes": 20,
+          "captionCues": 287,
+          "captionSha256": "1e6edf3397669846de4507a851758fa98507a6a9e75720dd73fb7e8d40d570f4",
+          "transcriptSha256": "80a549a13dd1fa6080aaf1e99713e1c1ef0f9b74d18b11cc600597073262a158",
+          "chaptersSha256": "ba5330328b0b7e5e25d1eb96f2a7879dbbb5ee59d47a12a8d81af4d40a27e9bf",
+          "firstScene": "raise-precise",
+          "lastScene": "closing"
+        }
+      ]
+    },
+    "visualInspection": {
+      "firstPartPoster": "Readable title, points and approved presenter; no clipping observed.",
+      "secondPartPoster": "Readable section-four title and three points beside approved presenter; no clipping observed.",
+      "encodedSamples": [
+        {
+          "file": "boundary-before.png",
+          "sha256": "6b5a60af234a9071ddba0f82ab9d95e61831406377447a5e202f6f7a1a3a472a",
+          "part": 1,
+          "timeSeconds": 840,
+          "observation": "Section 3 contribution without disclosure; readable and unclipped."
+        },
+        {
+          "file": "boundary-after.png",
+          "sha256": "70292c9759d82bf40f8b3e94b720464f936256c0bb54785f6315b9d1471b0fda",
+          "part": 2,
+          "timeSeconds": 1,
+          "observation": "Section 4 starts with first point; correct progression across the part boundary."
+        },
+        {
+          "file": "closing-sample.png",
+          "sha256": "2ddb0c510bba811d7fd2d26eaf9d8f7eb9c6c5db5af4acba98dc7b9bac14741d",
+          "part": 2,
+          "timeSeconds": 980,
+          "observation": "Closing slide with all three points; readable and unclipped."
+        }
+      ],
+      "scope": "Visual inspection of posters and three encoded samples, not a frame-by-frame or human auditory review."
+    }
+  },
+  "files": [
+    {
+      "key": "psychological-safety/v3/captions.vtt",
+      "sha256": "c34ed4c80deddec825c04364169de3fa932b555fd5a81443dc81c56662448c36",
+      "bytes": 25632
+    },
+    {
+      "key": "psychological-safety/v3/transcript.txt",
+      "sha256": "2d1c1effce454b4ae22da17862702fb78164430b015a77fdcf77e737c2aba299",
+      "bytes": 16223
+    },
+    {
+      "key": "psychological-safety/v3/chapters.json",
+      "sha256": "9b04a8e38634ac7ffce49c9f107394519058fcf906ed3683cd98c7ce6bdfd189",
+      "bytes": 273
+    },
+    {
+      "key": "psychological-safety/v3/poster.png",
+      "sha256": "16aa04a683378c5241a2f0217fbd88e53c726276546f299afeb3760ab81416c2",
+      "bytes": 1423630
+    },
+    {
+      "key": "psychological-safety/v3/video.mp4",
+      "sha256": "d536129446693b4026f9ed350b5e5e75c8f1419b00c2a3384bf218f269673a05",
+      "bytes": 41163046
+    },
+    {
+      "key": "psychological-safety/v3/audio.mp3",
+      "sha256": "c5ca75ebbb9f763888758c0bd903fda7c8bac04001b68967de5eee8fc3dbf408",
+      "bytes": 20189550
+    },
+    {
+      "key": "psychological-safety/v4/captions.vtt",
+      "sha256": "1e6edf3397669846de4507a851758fa98507a6a9e75720dd73fb7e8d40d570f4",
+      "bytes": 30189
+    },
+    {
+      "key": "psychological-safety/v4/transcript.txt",
+      "sha256": "80a549a13dd1fa6080aaf1e99713e1c1ef0f9b74d18b11cc600597073262a158",
+      "bytes": 19059
+    },
+    {
+      "key": "psychological-safety/v4/chapters.json",
+      "sha256": "ba5330328b0b7e5e25d1eb96f2a7879dbbb5ee59d47a12a8d81af4d40a27e9bf",
+      "bytes": 289
+    },
+    {
+      "key": "psychological-safety/v4/poster.png",
+      "sha256": "0826f649262256a09c7c0e5d9f38ef9989aee25cfebdaff8a4782228ed07a67a",
+      "bytes": 1442872
+    },
+    {
+      "key": "psychological-safety/v4/video.mp4",
+      "sha256": "e0fca3473555e79685c933ce2facb9e4c3cd1464bf81ce3681f9da5a94efbac9",
+      "bytes": 47889334
+    },
+    {
+      "key": "psychological-safety/v4/audio.mp3",
+      "sha256": "a7af83df0a4c0b772235e9c10c89facae0799e514c9a83b5c293b22f8e3ead4c",
+      "bytes": 23599470
+    }
+  ]
+}

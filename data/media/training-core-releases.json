@@ -141,6 +141,148 @@
           "liveVerified": true
         }
       ]
+    },
+    {
+      "course": "psychological-safety",
+      "sourceContentSha256": "2f5cc91bba5f9dce89f215dc0028aff1f73adcba5fbc494c3e7ce39a34d548b3",
+      "sourceFingerprint": "f592eb43f4edd7ff5631e2a19ae895b88bc321ce1b91a2afef68b8ac55c36e0e",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 1,
+        "lesson_slug": "psychological-safety--part-1",
+        "ready": true,
+        "video": "/media/psychological-safety/v3/video.mp4",
+        "audio": "/media/psychological-safety/v3/audio.mp3",
+        "captions": "/media/psychological-safety/v3/captions.vtt",
+        "transcript": "/media/psychological-safety/v3/transcript.txt",
+        "poster": "/media/psychological-safety/v3/poster.png",
+        "chapters": [
+          {
+            "title": "Why an ordinary question carries risk",
+            "start": 0.255
+          },
+          {
+            "title": "What psychological safety is and is not",
+            "start": 244.135
+          },
+          {
+            "title": "Why the risk is not the same for everyone",
+            "start": 536.375
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "c34ed4c80deddec825c04364169de3fa932b555fd5a81443dc81c56662448c36",
+          "bytes": 25632,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "2d1c1effce454b4ae22da17862702fb78164430b015a77fdcf77e737c2aba299",
+          "bytes": 16223,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "9b04a8e38634ac7ffce49c9f107394519058fcf906ed3683cd98c7ce6bdfd189",
+          "bytes": 273,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "16aa04a683378c5241a2f0217fbd88e53c726276546f299afeb3760ab81416c2",
+          "bytes": 1423630,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "d536129446693b4026f9ed350b5e5e75c8f1419b00c2a3384bf218f269673a05",
+          "bytes": 41163046,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "c5ca75ebbb9f763888758c0bd903fda7c8bac04001b68967de5eee8fc3dbf408",
+          "bytes": 20189550,
+          "liveVerified": true
+        }
+      ]
+    },
+    {
+      "course": "psychological-safety",
+      "sourceContentSha256": "56c3b55a4ce123db42b644b1677c21f086bb2da6278a0055e88b02b68c54d1a3",
+      "sourceFingerprint": "f592eb43f4edd7ff5631e2a19ae895b88bc321ce1b91a2afef68b8ac55c36e0e",
+      "profileId": "one-dsd-selected-preview-podcast-voices-v1",
+      "wordReview": "accepted",
+      "part": {
+        "part": 2,
+        "lesson_slug": "psychological-safety--part-2",
+        "ready": true,
+        "video": "/media/psychological-safety/v4/video.mp4",
+        "audio": "/media/psychological-safety/v4/audio.mp3",
+        "captions": "/media/psychological-safety/v4/captions.vtt",
+        "transcript": "/media/psychological-safety/v4/transcript.txt",
+        "poster": "/media/psychological-safety/v4/poster.png",
+        "chapters": [
+          {
+            "title": "Raising a question and receiving one",
+            "start": 0
+          },
+          {
+            "title": "Mistakes and repair",
+            "start": 285.2
+          },
+          {
+            "title": "Team habits and formal routes",
+            "start": 575.76
+          },
+          {
+            "title": "Closing",
+            "start": 920.2
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "captions.vtt",
+          "sha256": "1e6edf3397669846de4507a851758fa98507a6a9e75720dd73fb7e8d40d570f4",
+          "bytes": 30189,
+          "liveVerified": true
+        },
+        {
+          "name": "transcript.txt",
+          "sha256": "80a549a13dd1fa6080aaf1e99713e1c1ef0f9b74d18b11cc600597073262a158",
+          "bytes": 19059,
+          "liveVerified": true
+        },
+        {
+          "name": "chapters.json",
+          "sha256": "ba5330328b0b7e5e25d1eb96f2a7879dbbb5ee59d47a12a8d81af4d40a27e9bf",
+          "bytes": 289,
+          "liveVerified": true
+        },
+        {
+          "name": "poster.png",
+          "sha256": "0826f649262256a09c7c0e5d9f38ef9989aee25cfebdaff8a4782228ed07a67a",
+          "bytes": 1442872,
+          "liveVerified": true
+        },
+        {
+          "name": "video.mp4",
+          "sha256": "e0fca3473555e79685c933ce2facb9e4c3cd1464bf81ce3681f9da5a94efbac9",
+          "bytes": 47889334,
+          "liveVerified": true
+        },
+        {
+          "name": "audio.mp3",
+          "sha256": "a7af83df0a4c0b772235e9c10c89facae0799e514c9a83b5c293b22f8e3ead4c",
+          "bytes": 23599470,
+          "liveVerified": true
+        }
+      ]
     }
   ]
 }

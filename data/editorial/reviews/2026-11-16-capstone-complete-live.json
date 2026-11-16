@@ -1,0 +1,398 @@
+{
+  "verifiedAt": "2026-11-16T14:46:21.269Z",
+  "dsdDeployment": "e32df27a-1786-404f-bd30-332df5ccfaa8",
+  "agencyContentDeployment": "606760b2-cf00-41d3-b4a4-545a2dcd39c9",
+  "method": "Applied the verified shared owner responsible-wording rule to expected text, then compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "3a9428e7fd9aaddc3721c824aa5261696e1b4c4f34076f074e73c8dafc0412aa",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "browserWorkflow": {
+    "verifiedAt": "2026-11-16T14:48:19.122Z",
+    "route": "/courses/ipe-capstone-intercultural-practice/ipe-capstone-intercultural-practice-1",
+    "observations": [
+      "Agency, administration and DSD breadcrumbs displayed above the embedded course.",
+      "In this lesson opened all eight topic buttons.",
+      "Check your understanding navigated to topic six.",
+      "Selecting the public-comment distractor enabled Check answer and displayed the consultation explanation.",
+      "Try again cleared the choice and feedback and disabled Check answer.",
+      "Selecting the government-to-government answer enabled Check answer and displayed the reviewed explanation."
+    ],
+    "lessonMarkedComplete": false
+  }
+}
