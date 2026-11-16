@@ -36,12 +36,12 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
       <ul className="cards">{door.tools.map(([label, href, text]) => <li className="card" key={href}>
         <h3><a href={href}>{label}</a></h3><p>{text}</p>
       </li>)}</ul></> : null}
-    <h2>Specific to this area</h2>
+    <h2>Resources connected to this work</h2>
     {resources.length ? <ul className="list">{resources.map(r => <li key={r.slug}>
       <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
       {r.origin_unit === "dsd" ? <div className="meta">From the Disability Services Division</div> : null}
       {r.summary ? <p>{r.summary}</p> : null}
-    </li>)}</ul> : <p className="reading">Nothing here is specific to this area yet. Everything across DHS applies: see <Link href="/work">Your work</Link>.</p>}
-    <p className="reading">For what applies across DHS, see <Link href="/work">Your work</Link> and <Link href="/learn">Learn</Link>.</p>
+    </li>)}</ul> : <p className="reading">There aren’t resources collected specifically for this area yet. <Link href="/work">Explore resources for your role</Link> to find another starting point.</p>}
+    <p className="reading">Keep exploring through <Link href="/work">your work</Link>, or <Link href="/learn">find something you’d like to learn</Link>.</p>
   </div>;
 }

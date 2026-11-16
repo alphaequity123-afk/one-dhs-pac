@@ -17,7 +17,7 @@ export default async function AreasPage() {
   ];
   return <div className="shell">
     <h1>Across DHS</h1>
-    <p className="reading">Most resources apply across the agency. Each area below holds what concerns its own programs and work.</p>
+    <p className="reading">Explore the work happening across DHS and find resources connected to your area. You can also look beyond your own team for ideas, tools and learning that may help with a shared responsibility.</p>
     {groups.map(([title, areas]) => <section key={title}>
       <h2>{title}</h2>
       <ul className="cards">{areas.map(a => <li className="card" key={a.id}>

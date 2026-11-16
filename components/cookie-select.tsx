@@ -11,7 +11,12 @@ export function CookieSelect({ id, label, empty, options, current, cookie }: { i
     <select id={id} value={current ?? ""} onChange={event => {
       const value = event.target.value;
       document.cookie = value ? `${cookie}=${value}; path=/; max-age=31536000; samesite=lax` : `${cookie}=; path=/; max-age=0; samesite=lax`;
-      router.refresh();
+      // A linked role must not override the reader's new selection on refresh.
+      const url = new URL(window.location.href);
+      if (cookie === "job-family" && url.searchParams.has("family")) {
+        if (value) url.searchParams.set("family", value); else url.searchParams.delete("family");
+        router.replace(`${url.pathname}${url.search}${url.hash}`);
+      } else router.refresh();
     }}>
       <option value="">{empty}</option>
       {options.map(o => <option key={o.id} value={o.id}>{o.title}</option>)}

@@ -23,7 +23,7 @@
     "workforce:tag": "node --env-file-if-exists=.env.local scripts/workforce/tag.ts"
   },
   "dependencies": {
-    "next": "16.4.3",
+    "next": "16.4.6",
     "postgres": "3.4.9",
     "react": "19.2.8",
     "react-dom": "19.2.8",
