@@ -42,7 +42,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       </section>)}
       {across.length ? <section aria-labelledby="across">
         <h2 id="across">From other job families</h2>
-        <ul className="list">{across.map(r => <li key={r.slug}>
+        <ul className="list">{across.map(r => <li key={`${r.family}:${r.slug}`}>
           <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
           <div className="meta">{[JOB_FAMILIES.find(f => f.id === r.family)?.title, r.origin_unit === "dsd" ? "From the Disability Services Division" : ""].filter(Boolean).join(" · ")}</div>
         </li>)}</ul>

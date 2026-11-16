@@ -28,16 +28,16 @@ export type CrossFamilyResource = { slug: string; title: string; family: string;
  * Work from other job families that is still useful here: resources written deep for another family and at least
  * practice for this one. It invites people across the lines between families and areas.
  */
-export async function crossFamilyResources(family: string, max = 8): Promise<CrossFamilyResource[]> {
+export async function crossFamilyResources(family: string): Promise<CrossFamilyResource[]> {
   return sql()<CrossFamilyResource[]>`
     select slug, title, family, origin_unit from (
       select distinct on (o.job_family_id) r.slug, r.title, o.job_family_id as family, r.origin_unit, r.priority, r.sequence
       from resource_job_families o
-      join resource_job_families mine on mine.resource_id = o.resource_id and mine.job_family_id = ${family} and mine.depth = 'practice'
+      join resource_job_families mine on mine.resource_id = o.resource_id and mine.job_family_id = ${family} and mine.depth in ('practice', 'deep')
       join resources r on r.id = o.resource_id and r.status = 'published' and r.parent_id is null
       where o.job_family_id <> ${family} and o.depth = 'deep'
       order by o.job_family_id, o.written_for desc, (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
-    ) x order by family limit ${max}`;
+    ) x order by family`;
 }
 
 export type AreaResource = { slug: string; title: string; summary: string; origin_unit: string | null; area_id: string };

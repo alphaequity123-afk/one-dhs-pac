@@ -255,7 +255,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "5b74e6291b5773ffdf41dce9799f4ecf0e5f6975fb409cd1deab1e30a697ca25",
+      "sourceSha256": "242dfa17470f5cfffe6b5e70535e5329bdca547c086268f0358f04c87d890e39",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -312,24 +312,19 @@
         {
           "version": "data-research",
           "metrics": {
-            "words": 1195,
-            "sents": 92,
-            "asl": 12.98913043478261,
-            "fk": 6.074756685464802,
-            "fog": 9.245861378933965,
-            "smog": 9.680644681782404,
-            "poly": 10.125523012552302,
-            "long": 19.748953974895397,
-            "short": 31.52173913043478,
-            "ease": 74.64467277605969
+            "words": 1324,
+            "sents": 63,
+            "asl": 21.015873015873016,
+            "fk": 12.445163285858154,
+            "fog": 15.929007816621112,
+            "smog": 14.486380044095064,
+            "poly": 18.80664652567976,
+            "long": 33.987915407854985,
+            "short": 0.0,
+            "ease": 43.26854145686474
           },
-          "repeatedSentences": [
-            {
-              "text": "the director still has the old figure.",
-              "count": 2
-            }
-          ],
-          "namedWorkReferences": 0
+          "repeatedSentences": [],
+          "namedWorkReferences": 1
         },
         {
           "version": "eligibility-public",
