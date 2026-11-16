@@ -4401,6 +4401,111 @@
           "Written acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-a2e5ab627e147406d6165e96",
+      "slug": "dsd-co-occurring-substance-use",
+      "legacyHref": "/courses/dsd-co-occurring-substance-use",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-co-occurring-substance-use.json",
+      "sourceRecordId": "dsd-co-occurring-substance-use",
+      "sourcePath": [],
+      "sourceSha256": "e8dab55595d1441e2f9dc45871ad913f2f4618d7f3bad8da94ed3524ce17d626",
+      "readingSha256": "8c7007fdc57b23278382b39eefe536006271084acfa050c137369f792400beac",
+      "bodySha256": "c7cc903577215a2b2c245c35e9aa310eca8b3c812a7d328534aad9019b06370c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-substance-use-complete-review.json",
+        "receiptSha256": "f0fcc2b7bc2a9200e91b77756134de5e7dec71e1c8697b5492475ba403ec952c",
+        "limitations": [
+          "Written substance-use; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-a81dc901dc1ea0daae758d7e",
+      "slug": "dsd-co-occurring-substance-use--why-co-occurring-substance-use-deserves-attention",
+      "legacyHref": "/courses/dsd-co-occurring-substance-use/dsd-co-occurring-substance-use-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-co-occurring-substance-use.json",
+      "sourceRecordId": "dsd-co-occurring-substance-use",
+      "sourcePath": [],
+      "sourceSha256": "e8dab55595d1441e2f9dc45871ad913f2f4618d7f3bad8da94ed3524ce17d626",
+      "readingSha256": "82bcd6a4180bf15c8270104cf567f435af364a81d135a91ae557ae616ab198b8",
+      "bodySha256": "cc689ac02b5f7697dac19697c37fcf4add1461893432b8aa66e45b2ec5b38c43",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-substance-use-complete-review.json",
+        "receiptSha256": "f0fcc2b7bc2a9200e91b77756134de5e7dec71e1c8697b5492475ba403ec952c",
+        "limitations": [
+          "Written substance-use; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-3e25429662303091a7a9818a",
+      "slug": "dsd-co-occurring-substance-use--accessible-treatment-and-minnesota-s-substance-use",
+      "legacyHref": "/courses/dsd-co-occurring-substance-use/dsd-co-occurring-substance-use-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-co-occurring-substance-use.json",
+      "sourceRecordId": "dsd-co-occurring-substance-use",
+      "sourcePath": [],
+      "sourceSha256": "e8dab55595d1441e2f9dc45871ad913f2f4618d7f3bad8da94ed3524ce17d626",
+      "readingSha256": "d04986a65b0c06876b1864734746c478ea6329c08320ccafeb861efdda8042f5",
+      "bodySha256": "8ae51e28613e054f7a801d03f451649ddfbe767b2f065b4b6fc9d9795b1f5eca",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-substance-use-complete-review.json",
+        "receiptSha256": "f0fcc2b7bc2a9200e91b77756134de5e7dec71e1c8697b5492475ba403ec952c",
+        "limitations": [
+          "Written substance-use; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ef120164e5725f47661d56ee",
+      "slug": "dsd-co-occurring-substance-use--brain-injury-cognitive-disability-and-substance-us",
+      "legacyHref": "/courses/dsd-co-occurring-substance-use/dsd-co-occurring-substance-use-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-co-occurring-substance-use.json",
+      "sourceRecordId": "dsd-co-occurring-substance-use",
+      "sourcePath": [],
+      "sourceSha256": "e8dab55595d1441e2f9dc45871ad913f2f4618d7f3bad8da94ed3524ce17d626",
+      "readingSha256": "ec280d920f4c26553771bb3ffb36c288eb12397a8b01383ebccc96bfa202f927",
+      "bodySha256": "2cbbd6474ce24197b3a66132a74889e0db2ca3651064652f4669dbc42e10221b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-substance-use-complete-review.json",
+        "receiptSha256": "f0fcc2b7bc2a9200e91b77756134de5e7dec71e1c8697b5492475ba403ec952c",
+        "limitations": [
+          "Written substance-use; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-6cc44b5215c67f432c44a98b",
+      "slug": "dsd-co-occurring-substance-use--harm-reduction-naloxone-and-stigma-free-language",
+      "legacyHref": "/courses/dsd-co-occurring-substance-use/dsd-co-occurring-substance-use-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-co-occurring-substance-use.json",
+      "sourceRecordId": "dsd-co-occurring-substance-use",
+      "sourcePath": [],
+      "sourceSha256": "e8dab55595d1441e2f9dc45871ad913f2f4618d7f3bad8da94ed3524ce17d626",
+      "readingSha256": "a42341d63d332cf9ed920c3736c47525835f4aea91416d68e1148dc38a3b36ab",
+      "bodySha256": "0b55f617e9a36b6285ff49d8514bfa710e086cf1d552d3c48e60a2a9b48beb31",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-substance-use-complete-review.json",
+        "receiptSha256": "f0fcc2b7bc2a9200e91b77756134de5e7dec71e1c8697b5492475ba403ec952c",
+        "limitations": [
+          "Written substance-use; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
