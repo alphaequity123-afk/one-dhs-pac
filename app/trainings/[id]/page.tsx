@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { BranchingSimulation } from "@/components/branching-simulation";
 import { CoursePlayer } from "@/components/course-player";
 import { mediaFor, readyParts } from "@/lib/media/manifest";
+import { introductionFor } from "@/lib/media/training-introductions";
 import { TrainingCheck } from "@/components/training-check";
 import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
@@ -22,6 +23,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
   if (!t) notFound();
   const sim = versionFor(t, parseFamily(jar.get(FAMILY_COOKIE)?.value), asked);
   const media = readyParts(mediaFor(t.id));
+  const introduction = introductionFor(t.id, sim.version, sim.intro, sim.intro_by);
 
   return <div className="shell training">
     <p className="crumbs"><Link href="/learn">Learn</Link></p>
@@ -59,10 +61,14 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       {seg.reflection.length ? <div className="reflect"><h3>Reflect</h3><ul>{seg.reflection.map(r => <li key={r}>{r}</li>)}</ul></div> : null}
     </section>)}
 
-    <section className="scene slide version-intro" aria-label="About this version">
+    {introduction ? <section className="training-segment" aria-label="About this version">
+      <h2>{versionTitle(sim.version)}</h2>
+      <CoursePlayer key={`${t.id}-${sim.version}`} parts={[{ ...introduction.part, title: "About this version" }]} />
+      <p>{sim.intro}</p>
+    </section> : <section className="scene slide version-intro" aria-label="About this version">
       <div className="slide-text"><p className="slide-label">{versionTitle(sim.version)}</p><p>{sim.intro}</p></div>
       <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${sim.intro_by}.png`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
-    </section>
+    </section>}
     <ul className="cast-strip" aria-label="People in this scenario">{sim.cast.map(c => <li key={c.role}>
       <Image src={`/images/learning-guides/${c.portrait}.png`} loading="eager" alt="" width={941} height={1672} sizes="64px" /><span>{c.label}</span>
     </li>)}</ul>
