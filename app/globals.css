@@ -195,3 +195,4 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .cast-strip { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0; max-width: 52rem; }
 .cast-strip li { display: flex; align-items: center; gap: .4rem; font-size: .92rem; }
 .cast-strip img { width: 48px; height: auto; }
+.training-hero { display: block; width: 100%; max-width: 65rem; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 14px; margin: .8rem 0 1rem; }

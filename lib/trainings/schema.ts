@@ -121,6 +121,8 @@ export const TrainingSchema = z.object({
   competencies: z.array(z.string()).min(1).max(3),
   objectives: z.array(z.string().min(1).max(300)).min(3).max(6),
   narrator: z.object({ role: z.string().min(1).max(120), voice_notes: z.string().max(400).default("") }).strict(),
+  /** The topic's photorealistic hero image (owner rule 2026-11-15: every training has one, 4K). */
+  hero: z.object({ src: z.string().regex(/^\/images\//), width: z.number().int().positive(), height: z.number().int().positive(), alt: z.string().min(1).max(300) }).strict(),
   /** The two cast members who host the course. */
   hosts: z.tuple([portrait, portrait]),
   segments: z.array(SegmentSchema).min(3),
