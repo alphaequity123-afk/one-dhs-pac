@@ -13,7 +13,7 @@ export default async function FacilitatorPage({ params }: { params: Promise<{ id
     <p className="crumbs"><Link href={`/trainings/${t.id}`}>{t.title}</Link></p>
     <h1>Facilitator guide</h1>
     <p>{f.purpose}</p>
-    <h2>Ways to run it</h2><ul>{f.delivery.map(d => <li key={d}>{d}</li>)}</ul>
+    <h2>Ways to facilitate the training</h2><ul>{f.delivery.map(d => <li key={d}>{d}</li>)}</ul>
     <h2>Before the session</h2><ul>{f.preparation.map(d => <li key={d}>{d}</li>)}</ul>
     <h2>Session plan</h2>
     {f.agenda.map(a => <section key={a.title}><h3>{a.title} <span className="meta">({a.minutes} minutes)</span></h3>
@@ -24,8 +24,8 @@ export default async function FacilitatorPage({ params }: { params: Promise<{ id
     {f.talking_points.map(p => <section key={p.moment}><h3>{p.moment}</h3>{p.say.map(s => <p key={s}>&ldquo;{s}&rdquo;</p>)}</section>)}
     <h2>When discussion stalls</h2><ul>{f.when_stalls.map(s => <li key={s}>{s}</li>)}</ul>
     <h2>When tension rises</h2><ul>{f.when_tense.map(s => <li key={s}>{s}</li>)}</ul>
-    <h2>Afterward</h2><ul>{f.follow_up.map(s => <li key={s}>{s}</li>)}</ul>
-    {Object.keys(f.version_notes).length ? <><h2>Running a job-family version</h2>
+    <h2>After the session</h2><ul>{f.follow_up.map(s => <li key={s}>{s}</li>)}</ul>
+    {Object.keys(f.version_notes).length ? <><h2>Facilitating a version for a job family</h2>
       {Object.entries(f.version_notes).map(([v, note]) => <section key={v}><h3>{JOB_FAMILIES.find(j => j.id === v)?.title ?? v}</h3><p>{note}</p></section>)}</> : null}
   </div>;
 }

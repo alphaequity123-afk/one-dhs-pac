@@ -10,7 +10,7 @@ const tasks = [
   ["community engagement", "Plan community engagement"],
   ["review a change", "Review a change"],
   ["learning", "Build my understanding"],
-  ["responsibilities", "Find who decides"],
+  ["responsibilities", "Understand decision-making responsibilities"],
   ["equity director", "Lead equity work across DHS"],
 ] as const;
 

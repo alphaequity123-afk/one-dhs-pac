@@ -34,7 +34,7 @@ export async function POST(request: Request) {
           send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
-          send({ type: "error", error: "Ask could not answer just now. Please try again." });
+          send({ type: "error", error: "An answer could not be completed. Please try again." });
         } finally { open = false; try { controller.close(); } catch { /* already closed */ } }
       },
     });
@@ -46,6 +46,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);
-    return NextResponse.json({ error: "Ask could not answer just now. Please try again." }, { status: 502 });
+    return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });
   }
 }

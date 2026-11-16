@@ -41,7 +41,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
         body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "Ask could not answer just now.");
+        throw new Error(data.error || "An answer could not be completed. Please try again.");
       }
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -52,7 +52,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
         if (event.type === "text") { written += event.delta; show(written); }
         else if (event.type === "restart") { written = ""; }
         else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? []); }
-        else if (event.type === "error") throw new Error(event.error || "Ask could not answer just now.");
+        else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
         const { done, value } = await reader.read();
@@ -62,9 +62,9 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
         while ((at = pending.indexOf("\n")) >= 0) { handle(pending.slice(0, at)); pending = pending.slice(at + 1); }
       }
       if (pending.trim()) handle(pending);
-      if (!finished) throw new Error("Ask could not answer just now.");
+      if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
-    } catch (e) { setTurns(earlier); setError(e instanceof Error ? e.message : "Ask could not answer just now."); }
+    } catch (e) { setTurns(earlier); setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally { setBusy(false); }
   }
 
@@ -87,7 +87,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
           onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
         <button className="button" type="submit" disabled={busy}>{busy ? "Working…" : "Ask"}</button>
       </div>
-      <p className="meta" role="status" aria-live="polite">{busy ? "Finding relevant resources and preparing an answer…" : "Include the work context, but leave out names, case details, and other private information."}</p>
+      <p className="meta" role="status" aria-live="polite">{busy ? "Finding relevant resources and preparing an answer…" : "Describe the work or decision you need help with. To protect privacy, leave out names, case details and other private information."}</p>
       {error ? <p className="error" role="alert">{error}</p> : null}
     </form>
   </div>;

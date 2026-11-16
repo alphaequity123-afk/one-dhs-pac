@@ -25,14 +25,14 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   return <div className="shell">
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     <h1>{selected ? selected.title : "Library"}</h1>
-    <p className="reading">Search by topic, program, or task, or open a collection to browse related resources. Read the source and its qualifications before applying guidance to a particular decision.</p>
+    <p className="reading">Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</p>
     <form action="/library" role="search" style={{ maxWidth: "40rem" }}>
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} /><button className="button" type="submit">Search</button></div>
     </form>
     {query ? <>
-      <h2>{results.length ? `Results for “${query}”` : `Nothing found for “${query}”`}</h2>
+      <h2>{results.length ? `Results for “${query}”` : `No results for “${query}”`}</h2>
       {!results.length ? <p className="reading">Try a program name or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
       <ul className="list">{results.map(hit => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>

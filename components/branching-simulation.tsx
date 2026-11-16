@@ -41,7 +41,7 @@ export function BranchingSimulation({ sim }: { sim: Sim }) {
     </details>)}
 
     {decision ? <div className="sim-decision" aria-live="polite">
-      {decision.recovery ? <p className="meta">A second chance</p> : null}
+      {decision.recovery ? <p className="meta">An opportunity to adjust your approach</p> : null}
       <p className="reading">{decision.setup}</p>
       <h3>{decision.prompt}</h3>
       {!picked ? <ul className="sim-choices">{stableShuffle(decision.choices, decision.id).map(c => <li key={c.id}>
@@ -56,7 +56,7 @@ export function BranchingSimulation({ sim }: { sim: Sim }) {
     </div> : <div className="sim-end">
       <h3>What you practiced</h3>
       <ul>{sim.practiced.map(p => <li key={p}>{p}</li>)}</ul>
-      <h3>Try this week</h3>
+      <h3>Apply this in your work</h3>
       <ul>{sim.this_week.map(p => <li key={p}>{p}</li>)}</ul>
       <button type="button" className="button secondary" onClick={restart}>See another path</button>
     </div>}

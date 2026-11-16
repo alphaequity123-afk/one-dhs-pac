@@ -34,6 +34,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       : <Image className="training-hero" src={t.hero.src} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
 
+    <p className="reading">Choose a version connected to your responsibilities, or explore how the same ideas apply in another role. The all-staff version provides a shared starting point.</p>
     <nav className="versions" aria-label="Versions of this training">
       {t.simulations.map(s => <Link key={s.version} href={`/trainings/${t.id}?version=${s.version}`} aria-current={s.version === sim.version ? "page" : undefined}>{versionTitle(s.version)}</Link>)}
     </nav>

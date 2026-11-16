@@ -13,7 +13,7 @@ export async function familyResources(family: string, perCompetency = 6): Promis
     select slug, title, summary, depth, competency_id, origin_unit from (
       select r.slug, r.title, left(coalesce(r.summary, ''), 240) as summary, j.depth, c.competency_id, r.origin_unit,
         row_number() over (partition by c.competency_id order by
-          family_depth_rank(r.id, ${family}),
+          j.written_for desc, family_depth_rank(r.id, ${family}),
           (r.priority = 'starting_point') desc, r.sequence nulls last, r.title) as n
       from resource_job_families j
       join resources r on r.id = j.resource_id and r.status = 'published' and r.parent_id is null

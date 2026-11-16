@@ -12,10 +12,10 @@ export const dynamic = "force-dynamic";
 
 const DONE: Record<string, string> = {
   edit: "Saved. Published resources use the updated wording in search and Ask.",
-  "edit-pending": "Saved. Search uses the updated wording. Ask can find it by matching words; matching by meaning is awaiting an index retry.",
+  "edit-pending": "Your changes are saved and available in search. Ask can find the revised text by its wording; searches for related ideas may not reflect the update yet.",
   publish: "Published. It is now in search and Ask.",
-  unpublish: "Unpublished. It has left search and Ask.",
-  archive: "Archived. It has left search and Ask and can be restored.",
+  unpublish: "Unpublished. This resource is no longer available in search or Ask.",
+  archive: "Archived. This resource is no longer available in search or Ask. You can restore it when needed.",
   restore: "Restored as unpublished. Publish it when it is ready.",
 };
 
@@ -67,6 +67,6 @@ export default async function ManageResourcePage({ params, searchParams }: { par
     </form>
 
     <h2>History</h2>
-    {events.length ? <ul className="list">{events.map((e, i) => <li key={i}>{e.created_at.toISOString().slice(0, 16).replace("T", " ")} · {e.action}{e.actor ? ` by ${e.actor}` : ""}{e.note ? `: ${e.note}` : ""}</li>)}</ul> : <p className="meta">No changes recorded since import.</p>}
+    {events.length ? <ul className="list">{events.map((e, i) => <li key={i}>{e.created_at.toISOString().slice(0, 16).replace("T", " ")} · {e.action}{e.actor ? ` by ${e.actor}` : ""}{e.note ? `: ${e.note}` : ""}</li>)}</ul> : <p className="meta">No edits have been recorded since this resource was added.</p>}
   </div>;
 }

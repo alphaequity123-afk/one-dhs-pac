@@ -8,7 +8,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   return <div className="shell">
     <p className="crumbs">Ask</p>
     <h1>Ask</h1>
-    <p className="reading">Ask about a workplace or service-delivery question, and include the program or task when it matters. The response draws on this collection and links to supporting material. Examine those sources when the decision depends on a policy requirement, an exception, or the limits of the evidence.</p>
+    <p className="reading">Use Ask to work through a question, consider your options or identify a practical next step. Share the context that would help, such as the task or decision you are considering. Responses provide guidance and supporting sources where available, with room for follow-up questions. Check the sources for requirements that apply to your situation; general guidance is not a substitute for an official decision.</p>
     <AskForm initialQuestion={q ?? ""} />
     {q ? <AutoAsk /> : null}
   </div>;

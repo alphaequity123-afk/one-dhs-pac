@@ -12,17 +12,17 @@ export const AREA_DOORS: Record<string, AreaDoor> = {
   dsd: {
     collections: [
       ["disability-services-policies", "Policies that shape disability services."],
-      ["equity-data", "Who uses which services, by group and year."],
-      ["equity-director-toolkit", "Templates and guides for equity work."],
-      ["community-outreach", "Counties, providers and where to reach people."],
+      ["equity-data", "Explore service use across groups and years to inform questions about access."],
+      ["equity-director-toolkit", "Find templates and guidance to plan, carry out and review equity work."],
+      ["community-outreach", "Find connections with counties, providers and community organizations."],
       ["program-foundation", "The program's purpose, model and plan."],
       ["curricula-water-we-swim-in-self-directed", "The Water We Swim In and self-directed courses."],
     ],
     tools: [
       ["Complete One DSD program", `${DSD_SITE}/one-dsd`, "Explore the division's program, leadership resources, planning tools and working examples."],
-      ["Analyze a document", `${DSD_SITE}/equity-review/analyze`, "Check a draft against equity questions."],
-      ["Equity Analysis Toolkit", `${DSD_SITE}/learn/equity-toolkit`, "Work through an analysis step by step."],
-      ["Practice planners", `${DSD_SITE}/practice`, "Plan a meeting, engagement or notice."],
+      ["Analyze a document", `${DSD_SITE}/equity-review/analyze`, "Review a draft for barriers to access and implications for the people affected."],
+      ["Equity Analysis Toolkit", `${DSD_SITE}/learn/equity-toolkit`, "Examine a decision through evidence, community perspectives and possible alternatives."],
+      ["Practice planners", `${DSD_SITE}/practice`, "Develop a plan for a meeting, community engagement or public communication."],
       ["My Work", `${DSD_SITE}/my-work`, "Your plans, reflections and saved resources."],
     ],
   },

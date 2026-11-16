@@ -43,7 +43,7 @@ export async function saveEdit(formData: FormData) {
   const text = (name: string) => String(formData.get(name) ?? "").trim();
   let message = "";
   try {
-    if (!text("title")) throw new Error("A title is required.");
+    if (!text("title")) throw new Error("Enter a title before saving your changes.");
     const result = await editResource(id, {
       title: text("title").slice(0, 300), summary: text("summary").slice(0, 2000), body: text("body"),
       tier: text("tier") || null, outcome_area_id: text("outcome") || null, source_url: text("source_url") || null,

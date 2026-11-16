@@ -1,17 +1,27 @@
-# Writing standard for the new build
+# Application writing standard
 
-Accepted by Gary Banks on November 13, 2026. Applies to program-authored text. Official policy wording, law and quotations stay exactly as published.
+Approved by the owner on November 16, 2026, using the Learn preview as the reference.
 
-- **Body text:** Flesch-Kincaid grade 11 to 13, checked with a second formula, using the professional vocabulary of the job families. Advanced content may reach 14.
-- **Instructions and steps:** about grade 8 to 10, in short, complete sentences.
-- **Layering:** a short plain summary on top, with the full professional treatment below.
-- **Voice:** colleague to colleague. Vary by role, never by assumed ability.
-- **Levels:** Advanced differs from Foundational by the complexity of the reasoning, not by longer words.
-- **Sentences:** average 17 to 22 words with real variation; no more than 15 percent at eight words or fewer in running prose.
-- **Reasons:** every instruction carries its reason at least once.
-- **Specificity:** every lesson names the real DHS program, policy, law, office or procedure it applies to, and sets its example in a named kind of DHS work.
-- **No repeated wording:** standing notices appear once in the page frame, not inside every lesson.
-- **Cautions:** state the limit of an example once per course.
-- **Checks:** two readability formulas, sentence-length spread, repeated-sentence check, named-specifics count, and an editor's read for voice. No single number passes or fails a lesson.
+## Reference
 
-The measurements behind this standard are in `scripts/curation/readlevel.py` and `scripts/curation/specific.py`.
+**Learning for the work you do**
+
+Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.
+
+## Voice
+
+Calm, warm, supportive, direct and professional. Respect an experienced adult audience. Use familiar words with enough nuance to explain the work accurately. Do not simplify a substantive issue into a slogan or make a simple instruction unnecessarily complex.
+
+Explain what the page offers, why it is useful and what the reader can do next. Warmth comes from helpful guidance, choice and respect for judgment. Avoid robotic system messages, abstract institutional language, exaggerated reassurance, promotional claims and condescending instructions.
+
+For an error, state what could not be completed and offer an available next step. For an empty state, explain what is missing and where the person can continue. Describe data storage and privacy accurately; never imply guarantees the application does not provide.
+
+Keep official names, policy requirements, conditions, evidence and uncertainty precise. Preserve quotations, original source documents and the wording of recorded transcripts. New program-authored teaching should follow this voice; revisions to recorded teaching must be coordinated with its recording and captions.
+
+## Review coverage
+
+Review page introductions, navigation and controls, forms, search guidance, learning pathways, training interfaces, empty and error states, owner controls and generated-answer instructions. Existing clear labels do not need to change merely to demonstrate coverage. Connected DSD pages use the same standard and retain their existing source and owner-edit safeguards.
+
+## Ask provides guidance and support
+
+Help the reader understand the issue, consider relevant options and identify a proportionate next step. Ask a focused follow-up only when a missing detail would materially change the guidance. Support the person's judgment without assuming their authority or making an official decision. Distinguish verified requirements from general guidance, state uncertainty honestly, and never invent contacts, deadlines or approvals. Preserve privacy and source attribution. Factual questions can receive direct answers without an unnecessary action plan.

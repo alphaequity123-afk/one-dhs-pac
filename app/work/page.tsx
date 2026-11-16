@@ -4,7 +4,8 @@ import { databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
 import { AreaPicker, FamilyPicker } from "@/components/family-picker";
 import { AREAS, AREA_COOKIE, parseArea } from "@/lib/workforce/areas";
-import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
+import { COMPETENCIES, JOB_FAMILIES, MATRIX } from "@/lib/workforce/matrix";
+import { LearningPathways } from "@/components/learning-pathways";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
 import { crossFamilyResources, familyResources } from "@/lib/workforce/resources";
 
@@ -22,15 +23,22 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   const [resources, across] = family ? await Promise.all([familyResources(family), crossFamilyResources(family)]) : [[], []];
   const byCompetency = COMPETENCIES.map(c => ({ ...c, items: resources.filter(r => r.competency_id === c.id) })).filter(c => c.items.length)
     // A competency with deep resources for this family comes first.
-    .sort((a, b) => Number(b.items.some(i => i.depth === "deep")) - Number(a.items.some(i => i.depth === "deep")));
+    .sort((a, b) => {
+      const rank = { deep: 0, practice: 1, awareness: 2 };
+      return family ? rank[MATRIX[family][a.id]] - rank[MATRIX[family][b.id]] : 0;
+    });
 
   return <div className="shell">
     <h1>Your work</h1>
+    <p className="reading">Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.</p>
     <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
     <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} />
-    {areaInfo ? <p className="meta">Material specific to your area: <a href={`/areas/${areaInfo.id}`}>{areaInfo.title}</a></p> : null}
-    {!info ? <p className="reading">Choose your job family to see what fits your work first.</p> : <>
+    {areaInfo ? <p className="meta">Resources for your area: <a href={`/areas/${areaInfo.id}`}>{areaInfo.title}</a></p> : null}
+    {!info ? <><p className="reading">Choose your job family to see what fits your work first.</p><p><Link href="/learn#roles">Find a family by job title or work</Link></p></> : <>
       <p className="meta">{info.typical_roles}</p>
+      <LearningPathways family={family} />
+      <p><Link href={`/learn?family=${family}&browse=all`}>Browse courses for this work</Link></p>
+      <details className="learning-library"><summary>Browse resources by competency</summary>
       {byCompetency.map(c => <section key={c.id} aria-labelledby={`c-${c.id}`}>
         <h2 id={`c-${c.id}`}>{c.title}</h2>
         <p className="meta">{c.definition}</p>
@@ -47,6 +55,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
           <div className="meta">{[JOB_FAMILIES.find(f => f.id === r.family)?.title, r.origin_unit === "dsd" ? "From the Disability Services Division" : ""].filter(Boolean).join(" · ")}</div>
         </li>)}</ul>
       </section> : null}
+      </details>
     </>}
   </div>;
 }
