@@ -978,6 +978,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-c8b95590f0e6fd76f10be6a9",
+      "slug": "gc-setting-direction",
+      "legacyHref": "/courses/gc-setting-direction",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-setting-direction.json",
+      "sourceRecordId": "gc-setting-direction",
+      "sourcePath": [],
+      "sourceSha256": "de4f0e73bc59f824648c807f38ab2893bdf16834dc51fb1e3915043396227ec3",
+      "readingSha256": "c8ee721de74416998b472b196a2d4fabb54f90da499c7deb33d0d0b66770e9bc",
+      "bodySha256": "ad69eeb855104c0d2029a485d68287caefb0079fc9a2887aafc8c7251d6ccb9a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-direction-complete-review.json",
+        "receiptSha256": "0b43b5888838ae1ab489e57d110a0c14f4f8d9f75359320c8c5cf03ca2f3858e",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-513c9540aecc2a734b5e3185",
+      "slug": "gc-setting-direction--naming-a-direction-as-a-result-for-people",
+      "legacyHref": "/courses/gc-setting-direction/gc-setting-direction-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-setting-direction.json",
+      "sourceRecordId": "gc-setting-direction",
+      "sourcePath": [],
+      "sourceSha256": "de4f0e73bc59f824648c807f38ab2893bdf16834dc51fb1e3915043396227ec3",
+      "readingSha256": "f1b01bcc0d7584f8671bee855828465e0f36b8284397d482137d58d303ed6cf8",
+      "bodySha256": "f146f2016d54495f3acfc304a331bd72c4b832999b90a91de6afc1c41f37092c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-direction-complete-review.json",
+        "receiptSha256": "0b43b5888838ae1ab489e57d110a0c14f4f8d9f75359320c8c5cf03ca2f3858e",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-6c9c9141c59eed650ef686c7",
+      "slug": "gc-setting-direction--choosing-what-comes-first-and-who-waits",
+      "legacyHref": "/courses/gc-setting-direction/gc-setting-direction-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-setting-direction.json",
+      "sourceRecordId": "gc-setting-direction",
+      "sourcePath": [],
+      "sourceSha256": "de4f0e73bc59f824648c807f38ab2893bdf16834dc51fb1e3915043396227ec3",
+      "readingSha256": "44e8b6e5fe1bfeb1765dfcc5ae6d59525bb15f6fd7819b315f0c00db964a896b",
+      "bodySha256": "1f6cf5c476ccbd499d183f213825811e7ee36abf9b5f9606148e13bd41b1c55b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-direction-complete-review.json",
+        "receiptSha256": "0b43b5888838ae1ab489e57d110a0c14f4f8d9f75359320c8c5cf03ca2f3858e",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-3a3417da98a5ba06cb64ae24",
+      "slug": "gc-setting-direction--connecting-teams-to-the-direction-and-inviting-cha",
+      "legacyHref": "/courses/gc-setting-direction/gc-setting-direction-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-setting-direction.json",
+      "sourceRecordId": "gc-setting-direction",
+      "sourcePath": [],
+      "sourceSha256": "de4f0e73bc59f824648c807f38ab2893bdf16834dc51fb1e3915043396227ec3",
+      "readingSha256": "694aca47349a3218ee6f3cd277e5a1402a9fe600ecf82ae4301349add34091c5",
+      "bodySha256": "2faaf1e384943c365415fed774c08c69a977285bc882de3fed5ba2fe98ccf6db",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-direction-complete-review.json",
+        "receiptSha256": "0b43b5888838ae1ab489e57d110a0c14f4f8d9f75359320c8c5cf03ca2f3858e",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-6e95127fe40af2b7002c398b",
+      "slug": "gc-setting-direction--checking-who-is-better-off-and-changing-course-ope",
+      "legacyHref": "/courses/gc-setting-direction/gc-setting-direction-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-setting-direction.json",
+      "sourceRecordId": "gc-setting-direction",
+      "sourcePath": [],
+      "sourceSha256": "de4f0e73bc59f824648c807f38ab2893bdf16834dc51fb1e3915043396227ec3",
+      "readingSha256": "9fcacea7e0fadd22dbc5cb6ef087392d9f0f203982adaf113f15431c9b56e562",
+      "bodySha256": "d476a7660eb5ae82d4ef982f1d8c7b61a24fa198d26e1dbe9cbd09a06efd411b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-direction-complete-review.json",
+        "receiptSha256": "0b43b5888838ae1ab489e57d110a0c14f4f8d9f75359320c8c5cf03ca2f3858e",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
