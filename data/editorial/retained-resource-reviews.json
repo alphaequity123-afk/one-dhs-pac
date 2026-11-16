@@ -1083,6 +1083,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-98c24a559447577f58340200",
+      "slug": "gc-leading-with-purpose",
+      "legacyHref": "/courses/gc-leading-with-purpose",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-with-purpose.json",
+      "sourceRecordId": "gc-leading-with-purpose",
+      "sourcePath": [],
+      "sourceSha256": "42ad5a29359a6e8bf62aba63704a7cc9d80b9904bd3d3274cc1b4d0ab23d40e4",
+      "readingSha256": "6dffb6dd9ab5327bae807d06da49d630e92c0a21d5e02b73899ba967841c01d1",
+      "bodySha256": "a676ce3b123835071b4317b4b6801c5b7f9671a0348a1286e82e117406691e43",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-purpose-complete-review.json",
+        "receiptSha256": "2e41a105217dbfb6c2ec3d1a886e2217fbe3fa700d354432cc1c180c12efb1f3",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-b5851a650e95061676c95fcf",
+      "slug": "gc-leading-with-purpose--what-a-leadership-purpose-is-and-who-it-serves",
+      "legacyHref": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-with-purpose.json",
+      "sourceRecordId": "gc-leading-with-purpose",
+      "sourcePath": [],
+      "sourceSha256": "42ad5a29359a6e8bf62aba63704a7cc9d80b9904bd3d3274cc1b4d0ab23d40e4",
+      "readingSha256": "d693f9ee245dcffab6bad00920522b41261d64491b572d6824d432adf7699022",
+      "bodySha256": "bf80ae4018f8e327977afe137177fd0f1a873f57cae5823ac5b98f68e9c6dc79",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-purpose-complete-review.json",
+        "receiptSha256": "2e41a105217dbfb6c2ec3d1a886e2217fbe3fa700d354432cc1c180c12efb1f3",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-80b756627d48ceb7f5f75d9f",
+      "slug": "gc-leading-with-purpose--your-default-picture-of-a-good-leader",
+      "legacyHref": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-with-purpose.json",
+      "sourceRecordId": "gc-leading-with-purpose",
+      "sourcePath": [],
+      "sourceSha256": "42ad5a29359a6e8bf62aba63704a7cc9d80b9904bd3d3274cc1b4d0ab23d40e4",
+      "readingSha256": "40c342e51f54c1ba286c07aa93ff56d55a000a958062bd1e478955cb956e97ee",
+      "bodySha256": "8a91bcee8ee6aa46abd11fa3ee714e87f91a4306df4dc28bee0a4d7a0f4e15f7",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-purpose-complete-review.json",
+        "receiptSha256": "2e41a105217dbfb6c2ec3d1a886e2217fbe3fa700d354432cc1c180c12efb1f3",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-398dbde49bb9f1ef94556f7f",
+      "slug": "gc-leading-with-purpose--values-under-pressure-and-observable-commitments",
+      "legacyHref": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-with-purpose.json",
+      "sourceRecordId": "gc-leading-with-purpose",
+      "sourcePath": [],
+      "sourceSha256": "42ad5a29359a6e8bf62aba63704a7cc9d80b9904bd3d3274cc1b4d0ab23d40e4",
+      "readingSha256": "c7795989b3aa8ea0e269c6ca40f2652a88a1b4611ef1b8342962a4e11068d639",
+      "bodySha256": "7c5bea0aa7e71b1c21da5cd9501cd9a79dd8a595411bc5392da18410b3e25b63",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-purpose-complete-review.json",
+        "receiptSha256": "2e41a105217dbfb6c2ec3d1a886e2217fbe3fa700d354432cc1c180c12efb1f3",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-4ce9fcf9410e82564b49532f",
+      "slug": "gc-leading-with-purpose--writing-testing-and-revisiting-your-purpose",
+      "legacyHref": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-with-purpose.json",
+      "sourceRecordId": "gc-leading-with-purpose",
+      "sourcePath": [],
+      "sourceSha256": "42ad5a29359a6e8bf62aba63704a7cc9d80b9904bd3d3274cc1b4d0ab23d40e4",
+      "readingSha256": "14bbcd3003649e9e2c17ba70c5768f3c71a58d0d06776c5a443b47d1e206c531",
+      "bodySha256": "7f18249c078a814729ec6ade522856989486527efc29af8e70c641d7bc5269a5",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-purpose-complete-review.json",
+        "receiptSha256": "2e41a105217dbfb6c2ec3d1a886e2217fbe3fa700d354432cc1c180c12efb1f3",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
