@@ -12,7 +12,7 @@
     "start": "node .next/standalone/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "kb:build": "node scripts/kb/build-import.ts",
+    "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/kb/build-import.ts",
     "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",
     "kb:blocks": "node --env-file-if-exists=.env.local scripts/kb/load-blocks.ts && node --env-file-if-exists=.env.local scripts/workforce/load.ts",
     "kb:embed": "node --env-file-if-exists=.env.local scripts/kb/embed-missing.ts",

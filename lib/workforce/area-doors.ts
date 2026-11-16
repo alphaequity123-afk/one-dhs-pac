@@ -5,8 +5,8 @@
  */
 export type AreaDoor = { collections: Array<[string, string]>; tools: Array<[string, string, string]> };
 
-/** Division tools that still run on the One DSD site until they are moved into this app. */
-export const DSD_SITE = "https://one-people-access-culture.up.railway.app";
+/** When the division zone is configured, its complete program shares the agency origin. */
+export const DSD_SITE = process.env.DHS_DSD_ZONE_ORIGIN ? "" : "https://one-people-access-culture.up.railway.app";
 
 export const AREA_DOORS: Record<string, AreaDoor> = {
   dsd: {
@@ -19,6 +19,7 @@ export const AREA_DOORS: Record<string, AreaDoor> = {
       ["curricula-water-we-swim-in-self-directed", "The Water We Swim In and self-directed courses."],
     ],
     tools: [
+      ["Complete One DSD program", `${DSD_SITE}/one-dsd`, "Explore the division's program, leadership resources, planning tools and working examples."],
       ["Analyze a document", `${DSD_SITE}/equity-review/analyze`, "Check a draft against equity questions."],
       ["Equity Analysis Toolkit", `${DSD_SITE}/learn/equity-toolkit`, "Work through an analysis step by step."],
       ["Practice planners", `${DSD_SITE}/practice`, "Plan a meeting, engagement or notice."],

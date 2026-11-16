@@ -36,7 +36,7 @@ const byLegacy = new Map(rows.filter(r => r.legacy_id).map(r => [r.legacy_id!, r
 /** A directory listing or calendar entry: reference material with no learning level. */
 const isLookup = (item: { kind: string; level: string }) => item.kind === "reference" && item.level === "reference";
 const compRows: Array<[string, string, number]> = [];
-const famRows: Array<[string, string, string]> = [];
+const famRows: Array<[string, string, string, boolean]> = [];
 const primary: Array<[string, string]> = [];
 let unmatched = 0, untagged = 0;
 for (const item of items) {
@@ -46,9 +46,10 @@ for (const item of items) {
   if (!tag?.competencies?.length) { untagged++; continue; }
   tag.competencies.forEach((c, i) => compRows.push([id, c, i + 1]));
   primary.push([id, tag.competencies[0]]);
-  for (const [family, depth] of Object.entries(familyDepths(tag.competencies, tag.written_for, { lookup: isLookup(item) }))) famRows.push([id, family, depth]);
+  for (const [family, depth] of Object.entries(familyDepths(tag.competencies, tag.written_for, { lookup: isLookup(item) }))) famRows.push([id, family, depth, tag.written_for.includes(family as JobFamilyId)]);
 }
 
+if (unmatched || untagged) throw new Error(`Workforce import incomplete: ${unmatched} resources missing from the database, ${untagged} resources without tags. Load the complete knowledge base before applying mappings.`);
 const ids = primary.map(p => p[0]);
 await db.begin(async tx => {
   await tx`delete from resource_competencies where resource_id = any(${ids}::uuid[])`;
@@ -60,8 +61,8 @@ await db.begin(async tx => {
   }
   for (let i = 0; i < famRows.length; i += 3000) {
     const part = famRows.slice(i, i + 3000);
-    await tx`insert into resource_job_families (resource_id, job_family_id, depth)
-      select * from unnest(${part.map(r => r[0])}::uuid[], ${part.map(r => r[1])}::text[], ${part.map(r => r[2])}::text[])`;
+    await tx`insert into resource_job_families (resource_id, job_family_id, depth, written_for)
+      select * from unnest(${part.map(r => r[0])}::uuid[], ${part.map(r => r[1])}::text[], ${part.map(r => r[2])}::text[], ${tx.array(part.map(r => r[3]), 16)}::boolean[])`;
   }
   // Every tagged resource now has an explicit depth for every family, so "all families" no longer applies.
   await tx`update resources r set competency_id = p.competency, all_job_families = false

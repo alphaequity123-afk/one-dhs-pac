@@ -1,0 +1,585 @@
+{
+  "id": "interactive-training",
+  "name": "Interactive workplace training",
+  "kind": "courses",
+  "version": 1,
+  "owner": null,
+  "review_date": null,
+  "sort": 76,
+  "items": [
+    {
+      "id": "training-cultural-humility-all-staff",
+      "legacy_id": "training:cultural-humility:all-staff",
+      "kind": "course",
+      "title": "Cultural Humility: all-staff",
+      "level": "foundational",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "training-cultural-humility-admin-support",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-data-research",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-eligibility-public",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-enterprise-services",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-executive",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-finance-contracts",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-licensing-integrity",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-managers",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-policy-program",
+          "kind": "related"
+        },
+        {
+          "to": "training-cultural-humility-supervisors",
+          "kind": "related"
+        }
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "training-cultural-humility-admin-support",
+      "legacy_id": "training:cultural-humility:admin-support",
+      "kind": "course",
+      "title": "Cultural Humility: admin-support",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "admin-support"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 2
+    },
+    {
+      "id": "training-cultural-humility-data-research",
+      "legacy_id": "training:cultural-humility:data-research",
+      "kind": "course",
+      "title": "Cultural Humility: data-research",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "data-research"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 3
+    },
+    {
+      "id": "training-cultural-humility-eligibility-public",
+      "legacy_id": "training:cultural-humility:eligibility-public",
+      "kind": "course",
+      "title": "Cultural Humility: eligibility-public",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "eligibility-public"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 4
+    },
+    {
+      "id": "training-cultural-humility-enterprise-services",
+      "legacy_id": "training:cultural-humility:enterprise-services",
+      "kind": "course",
+      "title": "Cultural Humility: enterprise-services",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "enterprise-services"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 5
+    },
+    {
+      "id": "training-cultural-humility-executive",
+      "legacy_id": "training:cultural-humility:executive",
+      "kind": "course",
+      "title": "Cultural Humility: executive",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "executive"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 6
+    },
+    {
+      "id": "training-cultural-humility-finance-contracts",
+      "legacy_id": "training:cultural-humility:finance-contracts",
+      "kind": "course",
+      "title": "Cultural Humility: finance-contracts",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "finance-contracts"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 7
+    },
+    {
+      "id": "training-cultural-humility-licensing-integrity",
+      "legacy_id": "training:cultural-humility:licensing-integrity",
+      "kind": "course",
+      "title": "Cultural Humility: licensing-integrity",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "licensing-integrity"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 8
+    },
+    {
+      "id": "training-cultural-humility-managers",
+      "legacy_id": "training:cultural-humility:managers",
+      "kind": "course",
+      "title": "Cultural Humility: managers",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "managers"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 9
+    },
+    {
+      "id": "training-cultural-humility-policy-program",
+      "legacy_id": "training:cultural-humility:policy-program",
+      "kind": "course",
+      "title": "Cultural Humility: policy-program",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "policy-program"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 10
+    },
+    {
+      "id": "training-cultural-humility-supervisors",
+      "legacy_id": "training:cultural-humility:supervisors",
+      "kind": "course",
+      "title": "Cultural Humility: supervisors",
+      "level": "intermediate",
+      "topic": "cultural-humility-and-curiosity",
+      "competency": "leading-self",
+      "skill": "cultural humility",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "supervisors"
+      ],
+      "links": [
+        {
+          "to": "training-cultural-humility-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 11
+    },
+    {
+      "id": "training-psychological-safety-all-staff",
+      "legacy_id": "training:psychological-safety:all-staff",
+      "kind": "course",
+      "title": "Psychological Safety: all-staff",
+      "level": "foundational",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "training-psychological-safety-admin-support",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-data-research",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-eligibility-public",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-enterprise-services",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-executive",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-finance-contracts",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-licensing-integrity",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-managers",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-policy-program",
+          "kind": "related"
+        },
+        {
+          "to": "training-psychological-safety-supervisors",
+          "kind": "related"
+        }
+      ],
+      "sequence": 12
+    },
+    {
+      "id": "training-psychological-safety-admin-support",
+      "legacy_id": "training:psychological-safety:admin-support",
+      "kind": "course",
+      "title": "Psychological Safety: admin-support",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "admin-support"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 13
+    },
+    {
+      "id": "training-psychological-safety-data-research",
+      "legacy_id": "training:psychological-safety:data-research",
+      "kind": "course",
+      "title": "Psychological Safety: data-research",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "data-research"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 14
+    },
+    {
+      "id": "training-psychological-safety-eligibility-public",
+      "legacy_id": "training:psychological-safety:eligibility-public",
+      "kind": "course",
+      "title": "Psychological Safety: eligibility-public",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "eligibility-public"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 15
+    },
+    {
+      "id": "training-psychological-safety-enterprise-services",
+      "legacy_id": "training:psychological-safety:enterprise-services",
+      "kind": "course",
+      "title": "Psychological Safety: enterprise-services",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "enterprise-services"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 16
+    },
+    {
+      "id": "training-psychological-safety-executive",
+      "legacy_id": "training:psychological-safety:executive",
+      "kind": "course",
+      "title": "Psychological Safety: executive",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "executive"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 17
+    },
+    {
+      "id": "training-psychological-safety-finance-contracts",
+      "legacy_id": "training:psychological-safety:finance-contracts",
+      "kind": "course",
+      "title": "Psychological Safety: finance-contracts",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "finance-contracts"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 18
+    },
+    {
+      "id": "training-psychological-safety-licensing-integrity",
+      "legacy_id": "training:psychological-safety:licensing-integrity",
+      "kind": "course",
+      "title": "Psychological Safety: licensing-integrity",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "licensing-integrity"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 19
+    },
+    {
+      "id": "training-psychological-safety-managers",
+      "legacy_id": "training:psychological-safety:managers",
+      "kind": "course",
+      "title": "Psychological Safety: managers",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "managers"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 20
+    },
+    {
+      "id": "training-psychological-safety-policy-program",
+      "legacy_id": "training:psychological-safety:policy-program",
+      "kind": "course",
+      "title": "Psychological Safety: policy-program",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "policy-program"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 21
+    },
+    {
+      "id": "training-psychological-safety-supervisors",
+      "legacy_id": "training:psychological-safety:supervisors",
+      "kind": "course",
+      "title": "Psychological Safety: supervisors",
+      "level": "intermediate",
+      "topic": "trust-and-psychological-safety",
+      "competency": "leading-others",
+      "skill": "trust",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "supervisors"
+      ],
+      "links": [
+        {
+          "to": "training-psychological-safety-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 22
+    }
+  ]
+}

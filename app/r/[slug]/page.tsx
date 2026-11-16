@@ -11,6 +11,8 @@ import { ResourceReading } from "@/components/resource-reading";
 import { publishedSourceLinks } from "@/lib/kb/source-links";
 import Image from "next/image";
 import { resourceImage } from "@/lib/kb/resource-images";
+import { trainingResourceHref } from "@/lib/kb/training-resources";
+import { trainings } from "@/lib/trainings/catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +37,8 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
     {resource.origin_unit === "dsd" ? <span className="pill">From the Disability Services Division</span> : null}
     {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
   </div>;
-  const ownerLink = owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null;
+  const trainingHref = trainingResourceHref(resource.legacy_id, trainings());
+  const ownerLink = <>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
   const added = findAddedCourse(resource.slug);
   if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{pills}{ownerLink}</>} />;
