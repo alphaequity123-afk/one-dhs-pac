@@ -31,11 +31,13 @@ queue.entries = rows.map(row => {
   if (entry.editorialReviewAccepted && !accepted) throw Error(`Previous acceptance requires reconciliation: ${row.slug}`);
   return { ...entry, bodySha256: digest, editorialReviewAccepted: accepted,
     ...(receipt.reviewedWrittenTraining && accepted ? { queue: 'accepted_written_training_revision' } : {}),
+    ...(receipt.retainedEditorialReview && accepted ? { queue: 'retained_after_complete_editorial_read' } : {}),
     ...(entry.bodySha256 && entry.bodySha256 !== digest ? { previousBodySha256: entry.bodySha256, bodyChangedSinceQueueSnapshot: true } : {}) };
 });
 const count = key => Object.fromEntries([...new Set(queue.entries.map(entry => entry[key]))].map(value => [value, queue.entries.filter(entry => entry[key] === value).length]));
 queue.summary = { ...queue.summary, inventory: rows.length, queueCounts: count('queue'), mappingCounts: count('sourceMapping'),
   acceptedWrittenTrainingVersions: queue.entries.filter(entry => entry.queue === 'accepted_written_training_revision').length,
+  retainedEditorialResources: queue.entries.filter(entry => entry.editorialReviewAccepted && entry.queue === 'retained_after_complete_editorial_read').length,
   totalEditoriallyReviewed: queue.entries.filter(entry => entry.editorialReviewAccepted).length,
   authoredOrMixedPagesStillRequiringReview: queue.entries.filter(entry => !entry.editorialReviewAccepted && entry.queue !== 'recorded_transcript_fidelity_not_prose_rewrite').length };
 writeFileSync(new URL('data/editorial/review-work-queues.json.gz', root), gzipSync(JSON.stringify(queue), { level: 9 }));

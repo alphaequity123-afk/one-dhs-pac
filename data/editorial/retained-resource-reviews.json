@@ -138,6 +138,111 @@
           "No source quotation or recording changed."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-56270dac090c2e7f3ab858bc",
+      "slug": "gc-using-community-briefs",
+      "legacyHref": "/courses/gc-using-community-briefs",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-using-community-briefs.json",
+      "sourceRecordId": "gc-using-community-briefs",
+      "sourcePath": [],
+      "sourceSha256": "4e9caa819bace702c8fe7f6306b8343cd8ff4ad1064c477805ecb198c110ecad",
+      "readingSha256": "648d16d63997dcd986eea84a7c1dc74e99a61c1f8fc453b9b95176fad9edc6b5",
+      "bodySha256": "b86db5ce2cb6aa60da2514e79a9f728227dcde5d04146221f9c02ce6276cf4c4",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and the separately recorded guidance revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-community-complete-review.json",
+        "receiptSha256": "ac5cf10ce3aae4c38d3597c6579efd4df4253735b707c5a5dfc427b737ea6525",
+        "limitations": [
+          "Written-course acceptance; new recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-2f17d373f815a20c286e608a",
+      "slug": "gc-using-community-briefs--what-a-community-brief-is-for-questions-not-predic",
+      "legacyHref": "/courses/gc-using-community-briefs/gc-using-community-briefs-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-using-community-briefs.json",
+      "sourceRecordId": "gc-using-community-briefs",
+      "sourcePath": [],
+      "sourceSha256": "4e9caa819bace702c8fe7f6306b8343cd8ff4ad1064c477805ecb198c110ecad",
+      "readingSha256": "70569f1b9677a6a1d0d0081cf90fd864ab4998a33bdc2c96972e02537f85fccc",
+      "bodySha256": "79c189c929da55d0ab39c7f7d9762c10503e575dfd6825064c04e4c8b9216978",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and the separately recorded guidance revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-community-complete-review.json",
+        "receiptSha256": "ac5cf10ce3aae4c38d3597c6579efd4df4253735b707c5a5dfc427b737ea6525",
+        "limitations": [
+          "Written-course acceptance; new recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-2ac3333e5bf41383b778c529",
+      "slug": "gc-using-community-briefs--intake-and-case-work-ask-the-person-collect-only-w",
+      "legacyHref": "/courses/gc-using-community-briefs/gc-using-community-briefs-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-using-community-briefs.json",
+      "sourceRecordId": "gc-using-community-briefs",
+      "sourcePath": [],
+      "sourceSha256": "4e9caa819bace702c8fe7f6306b8343cd8ff4ad1064c477805ecb198c110ecad",
+      "readingSha256": "c1dd806795afa8e74ccde91e6c4a057c6ccbd6ce1fec03247fb93c9ab177b526",
+      "bodySha256": "88d5cb1fb15d373376a7a4d503fdc32f9bd339c2ec29f732930ea2634659da53",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and the separately recorded guidance revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-community-complete-review.json",
+        "receiptSha256": "ac5cf10ce3aae4c38d3597c6579efd4df4253735b707c5a5dfc427b737ea6525",
+        "limitations": [
+          "Written-course acceptance; new recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-3ce14261a74e8fcfb3c958d5",
+      "slug": "gc-using-community-briefs--program-integrity-and-communications-avoiding-prof",
+      "legacyHref": "/courses/gc-using-community-briefs/gc-using-community-briefs-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-using-community-briefs.json",
+      "sourceRecordId": "gc-using-community-briefs",
+      "sourcePath": [],
+      "sourceSha256": "4e9caa819bace702c8fe7f6306b8343cd8ff4ad1064c477805ecb198c110ecad",
+      "readingSha256": "34310d5fd65bb6e3630aef007923b8fb94de9dd3cd50ea3bce1feee61f2f6e5b",
+      "bodySha256": "71b81c77f86a0eb0fe2a0f1140b3a4725af4c20a951d683c2ee54eabfa7f8d4e",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and the separately recorded guidance revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-community-complete-review.json",
+        "receiptSha256": "ac5cf10ce3aae4c38d3597c6579efd4df4253735b707c5a5dfc427b737ea6525",
+        "limitations": [
+          "Written-course acceptance; new recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-0ee58f8eabde3ae613474f4e",
+      "slug": "gc-using-community-briefs--working-with-community-partners-and-cultural-broke",
+      "legacyHref": "/courses/gc-using-community-briefs/gc-using-community-briefs-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-using-community-briefs.json",
+      "sourceRecordId": "gc-using-community-briefs",
+      "sourcePath": [],
+      "sourceSha256": "4e9caa819bace702c8fe7f6306b8343cd8ff4ad1064c477805ecb198c110ecad",
+      "readingSha256": "4052321c4201961ce64a36af7ca366d8204112ac6f8cd73369603a63228f4bb7",
+      "bodySha256": "a7a0cf58822de331b561e17060b89733ec9df45adcba97ffffb6cb13cf16d2fe",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and the separately recorded guidance revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-community-complete-review.json",
+        "receiptSha256": "ac5cf10ce3aae4c38d3597c6579efd4df4253735b707c5a5dfc427b737ea6525",
+        "limitations": [
+          "Written-course acceptance; new recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
