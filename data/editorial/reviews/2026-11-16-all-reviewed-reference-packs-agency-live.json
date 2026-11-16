@@ -1,0 +1,263 @@
+{
+  "verifiedAt": "2026-11-16T14:18:38.852Z",
+  "deployment": "f02e8834-124e-4548-ac84-b0c65744f244",
+  "method": "Complete visible title, summary and body field comparisons. Browser behavior and destination links require separate checks.",
+  "results": [
+    {
+      "id": "pn-partnership-spine",
+      "url": "https://web-production-50d04b26.up.railway.app/r/six-commitments-for-working-in-partnership",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/six-commitments-for-working-in-partnership",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "982c4de2cc1257d5f1d7bf55741f532866be6ce904211cca0bb80b4d43bfa1b5"
+    },
+    {
+      "id": "pn-embed-early",
+      "url": "https://web-production-50d04b26.up.railway.app/r/building-equity-into-an-idea-while-it-takes-shape",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/building-equity-into-an-idea-while-it-takes-shape",
+      "status": 200,
+      "checkedFields": 9,
+      "sourceRecordSha256": "4de411550da652480a494db35d00969d1865b5a60b4a3e5db9aaf7c7ff4326aa"
+    },
+    {
+      "id": "ja-launch-embed-checklist",
+      "url": "https://web-production-50d04b26.up.railway.app/r/equity-and-access-checklist-for-new-work",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/equity-and-access-checklist-for-new-work",
+      "status": 200,
+      "checkedFields": 10,
+      "sourceRecordSha256": "ddfeae2f0b8fc8cdfec8c08bc51b2ba0cf4848ca7c779f3e17acc5426a76aefc"
+    },
+    {
+      "id": "ja-plain-language",
+      "url": "https://web-production-50d04b26.up.railway.app/r/plain-language-and-accessible-documents-checklist",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/plain-language-and-accessible-documents-checklist",
+      "status": 200,
+      "checkedFields": 10,
+      "sourceRecordSha256": "06229a374b7553d84f1f2421f9f140c703d9b9d22d506a37b7d41c65d8c40c99"
+    },
+    {
+      "id": "ja-process-burden",
+      "url": "https://web-production-50d04b26.up.railway.app/r/questions-about-the-steps-time-and-effort-a-process-requires",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/questions-about-the-steps-time-and-effort-a-process-requires",
+      "status": 200,
+      "checkedFields": 10,
+      "sourceRecordSha256": "457d6c44b6c342fec9e6f04cb507d2a417bfbe5c6cd96240ecfa7a716012285e"
+    },
+    {
+      "id": "ja-equity-impact-questions",
+      "url": "https://web-production-50d04b26.up.railway.app/r/equity-impact-questions-for-policy-budget-technology-and-procurement",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/equity-impact-questions-for-policy-budget-technology-and-procurement",
+      "status": 200,
+      "checkedFields": 6,
+      "sourceRecordSha256": "ac113784b6248e527f0eda2fbe07f6804890075b2c2d8177609a688b39b49cc1"
+    },
+    {
+      "id": "ja-language-access-checklist",
+      "url": "https://web-production-50d04b26.up.railway.app/r/language-access-checklist",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/language-access-checklist",
+      "status": 200,
+      "checkedFields": 9,
+      "sourceRecordSha256": "1e2d1165464a34510f27c9467a2ad741afe2423ab694fb22385100c609462458"
+    },
+    {
+      "id": "ja-access-checks",
+      "url": "https://web-production-50d04b26.up.railway.app/r/access-checks-before-a-meeting-outreach-or-session",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/access-checks-before-a-meeting-outreach-or-session",
+      "status": 200,
+      "checkedFields": 9,
+      "sourceRecordSha256": "a005176c9753a2faf73326ad9765073c697c912f1170789c4d4c349dbcf54014"
+    },
+    {
+      "id": "ja-stakeholder-map",
+      "url": "https://web-production-50d04b26.up.railway.app/r/planning-with-partners-who-to-involve",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/planning-with-partners-who-to-involve",
+      "status": 200,
+      "checkedFields": 6,
+      "sourceRecordSha256": "5b36b1f8feafb4dfbca255e49057945704106eb4801fa2b0a8f3d7fb28ebbe28"
+    },
+    {
+      "id": "ja-form-notice-change",
+      "url": "https://web-production-50d04b26.up.railway.app/r/checklist-for-changing-a-form-notice-or-letter",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/checklist-for-changing-a-form-notice-or-letter",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "a1bc7c392d5d0991aa052a1e06bfeb945d8f15c9f961972afe69c5cbb42c9814"
+    },
+    {
+      "id": "lm-interpreter",
+      "url": "https://web-production-50d04b26.up.railway.app/r/working-with-a-spoken-language-interpreter",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/working-with-a-spoken-language-interpreter",
+      "status": 200,
+      "checkedFields": 6,
+      "sourceRecordSha256": "9637984dd55cd1ca98b1e784d32857f3c869bc895463ec17f405d05954ea8df4"
+    },
+    {
+      "id": "pn-when-to-escalate",
+      "url": "https://web-production-50d04b26.up.railway.app/r/when-to-seek-additional-guidance-and-where-to-begin",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/when-to-seek-additional-guidance-and-where-to-begin",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "2a05ad5c93eb0998b735aba935e650fd95f540d5cd0cce4203c2c41df9463bc3"
+    },
+    {
+      "id": "pn-intercultural-method",
+      "url": "https://web-production-50d04b26.up.railway.app/r/using-community-context-without-profiling",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/using-community-context-without-profiling",
+      "status": 200,
+      "checkedFields": 7,
+      "sourceRecordSha256": "3087342951cd91b9af06dc165604e104c79e96e9c539ec68e36b850885833d5a"
+    },
+    {
+      "id": "ja-engagement-influence-ladder",
+      "url": "https://web-production-50d04b26.up.railway.app/r/engagement-that-shares-influence-inform-consult-involve-collaborate-design-toget",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/engagement-that-shares-influence-inform-consult-involve-collaborate-design-toget",
+      "status": 200,
+      "checkedFields": 9,
+      "sourceRecordSha256": "f87ca1a7ca21347eb033bc9c1e68b9b278ed036404fdff1b9c11dff12c05f5c4"
+    },
+    {
+      "id": "ja-report-back",
+      "url": "https://web-production-50d04b26.up.railway.app/r/reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "aee152f85c95cb05a85d1f5f0a4fd21bfef9264d40f015e1ef8b21999c980e3a"
+    },
+    {
+      "id": "pn-cultural-humility-briefs-as-questions",
+      "url": "https://web-production-50d04b26.up.railway.app/r/using-community-material-as-questions-not-descriptions",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/using-community-material-as-questions-not-descriptions",
+      "status": 200,
+      "checkedFields": 7,
+      "sourceRecordSha256": "5e2aacc06977da92e3e709da144802fd62f2a60a51ce910c7b8504e54626d0c1"
+    },
+    {
+      "id": "lm-plain-language-carries-complexity",
+      "url": "https://web-production-50d04b26.up.railway.app/r/plain-language-carries-complexity-it-does-not-remove-it",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/plain-language-carries-complexity-it-does-not-remove-it",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "3c3a9ae234b111cdee43b395095f814b9c150ac599553520d6b588b2447809ef"
+    },
+    {
+      "id": "ja-sm-first-week",
+      "url": "https://web-production-50d04b26.up.railway.app/r/first-week-card-moments-you-do-not-handle-alone",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/first-week-card-moments-you-do-not-handle-alone",
+      "status": 200,
+      "checkedFields": 9,
+      "sourceRecordSha256": "885659e02c8e0a30fb55808e70c8aa599903b55a4d254d5eb2504b844a08b274"
+    },
+    {
+      "id": "ja-sm-fair-assignments",
+      "url": "https://web-production-50d04b26.up.railway.app/r/the-swap-test",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/the-swap-test",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "4f7bb468a0f845d5891a706307c7152c70a22901bdff611a54b345d5a71ba645"
+    },
+    {
+      "id": "ja-sm-rating-and-what-follows",
+      "url": "https://web-production-50d04b26.up.railway.app/r/from-rating-to-what-follows",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/from-rating-to-what-follows",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "0720a3cd68f771594620a64c9fa67e2ea1fb37de452d29bdcc3a6e2424f78c03"
+    },
+    {
+      "id": "ja-sm-your-own-load",
+      "url": "https://web-production-50d04b26.up.railway.app/r/your-own-load-a-one-page-check",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/your-own-load-a-one-page-check",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "b099c631f28697c2729b9dfb7034b6adfb6dd50b734cfb1dc008303383aa6581"
+    },
+    {
+      "id": "ja-sm-who-carries-equity-work",
+      "url": "https://web-production-50d04b26.up.railway.app/r/who-carries-the-equity-work-a-supervisor-s-check",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/who-carries-the-equity-work-a-supervisor-s-check",
+      "status": 200,
+      "checkedFields": 9,
+      "sourceRecordSha256": "0cab9fdeaca499040707cd17b5072dc88195a92a71814b20fef88e19438eb423"
+    },
+    {
+      "id": "ja-sm-backing-your-supervisors",
+      "url": "https://web-production-50d04b26.up.railway.app/r/thirteen-conversations-before-the-decision",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/thirteen-conversations-before-the-decision",
+      "status": 200,
+      "checkedFields": 7,
+      "sourceRecordSha256": "111ea3fc48dbd9c198ec3b953d3ad9b4aaaa4d120340ef0e8260945f40468943"
+    },
+    {
+      "id": "pn-equity-in-practice",
+      "url": "https://web-production-50d04b26.up.railway.app/r/equity-in-practice-six-perspectives-and-seven-questions",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/equity-in-practice-six-perspectives-and-seven-questions",
+      "status": 200,
+      "checkedFields": 9,
+      "sourceRecordSha256": "fb367ecd43f921364ced691503d8c5ae713889eb593110af4f6665bccb134d10"
+    },
+    {
+      "id": "lm-workplace-climate",
+      "url": "https://web-production-50d04b26.up.railway.app/r/team-climate-basics-participation-honest-conversation-and-fair-opportunities",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/team-climate-basics-participation-honest-conversation-and-fair-opportunities",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "b5ce2b657887059f794222af1d1e3abc4728d2402f59875fb8f30f55345488eb"
+    },
+    {
+      "id": "ja-climate-action-plan",
+      "url": "https://web-production-50d04b26.up.railway.app/r/team-climate-action-plan-template",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/team-climate-action-plan-template",
+      "status": 200,
+      "checkedFields": 7,
+      "sourceRecordSha256": "fe59ae6cb74cd132be52585a758230dd71010357de1acbc95a4640ca3f5255c3"
+    },
+    {
+      "id": "ja-facilitation-session-plan",
+      "url": "https://web-production-50d04b26.up.railway.app/r/session-plan-purpose-activity-practical-use-and-access",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/session-plan-purpose-activity-practical-use-and-access",
+      "status": 200,
+      "checkedFields": 7,
+      "sourceRecordSha256": "80464516ec6396aa20e453f714100092cf9fab0b22fb8dff8153e21ae099c36c"
+    },
+    {
+      "id": "lm-facilitation-application",
+      "url": "https://web-production-50d04b26.up.railway.app/r/facilitation-that-participants-can-use-in-their-work",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/facilitation-that-participants-can-use-in-their-work",
+      "status": 200,
+      "checkedFields": 7,
+      "sourceRecordSha256": "2d45cd62645c3ac20bed136a8450903eda3a5fe058845df22d4203b80a7f22ee"
+    },
+    {
+      "id": "pn-self-check",
+      "url": "https://web-production-50d04b26.up.railway.app/r/a-final-review-for-your-working-plan",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/a-final-review-for-your-working-plan",
+      "status": 200,
+      "checkedFields": 8,
+      "sourceRecordSha256": "a717f4f68c2c44bae04053494cb39a07226094c759e61302433296a636cb769b"
+    },
+    {
+      "id": "lm-how-this-program-works",
+      "url": "https://web-production-50d04b26.up.railway.app/r/how-to-use-this-program",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/how-to-use-this-program",
+      "status": 200,
+      "checkedFields": 7,
+      "sourceRecordSha256": "b75df6785d61a146f65cd52dd150bd8f9634af56e507dc38b26977a0daf342d6"
+    },
+    {
+      "id": "pn-role-aware-entry",
+      "url": "https://web-production-50d04b26.up.railway.app/r/start-from-the-work-you-are-doing-role-aware-entry-points",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/start-from-the-work-you-are-doing-role-aware-entry-points",
+      "status": 200,
+      "checkedFields": 11,
+      "sourceRecordSha256": "adbfa09fbf2999013e6f957de960e134449cab677dcb993fdd247b88e60f0146"
+    },
+    {
+      "id": "pn-measurement-without-surveillance",
+      "url": "https://web-production-50d04b26.up.railway.app/r/measuring-whether-equity-work-is-working-without-scoring-people",
+      "finalUrl": "https://web-production-50d04b26.up.railway.app/r/measuring-whether-equity-work-is-working-without-scoring-people",
+      "status": 200,
+      "checkedFields": 10,
+      "sourceRecordSha256": "786147a802feed1d15e363550e563a3eafa5a61ff2168c7a50e1ba65b36aeb21"
+    }
+  ]
+}

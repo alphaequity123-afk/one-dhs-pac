@@ -1,0 +1,80 @@
+{
+  "verifiedAt": "2026-11-16T14:30:54.213Z",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "sourceFingerprint": "33d24c4a4fea8cc0c0566ede6337ed05a2ed665ec1454cdfcbc2a142c4606cd8",
+  "releaseSha256": "8b3c9e5af2d1fb86ffe6f2462e1fd96c642be7f2d3f3f4166e35e54a04ef45e1",
+  "files": [
+    {
+      "key": "cultural-humility/v3/captions.vtt",
+      "sha256": "901c246daf2097ca62ee85bd270e976d5b9bf52dcbb3ffea94a9c0ace3794216",
+      "bytes": 23020,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v3/transcript.txt",
+      "sha256": "a65bf5c193b6eb20926fe800c1b8c29f4a995bc5aabbf88eb6c655a19d882fad",
+      "bytes": 14543,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v3/chapters.json",
+      "sha256": "87ca0cf4aa9242d15987a4755c0fb54a02aff08e98be6d71f555887468e4a39f",
+      "bytes": 249,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v3/poster.png",
+      "sha256": "63cb26c80146bf02ff800e352b7e5a285b34b14c85233a1c3036e2d85878c75a",
+      "bytes": 1377553,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v3/video.mp4",
+      "sha256": "dd627a7c88b8ad24576b3a7239f96928376fe4883f308a1dbfa04089e07911b3",
+      "bytes": 35614403,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v3/audio.mp3",
+      "sha256": "9e4eeeae4fab52d818bb68d774717c1761714e687cfd3a6051c43b4dac4a2372",
+      "bytes": 17883819,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v4/captions.vtt",
+      "sha256": "f12ceaa77ab714c8fd961f82b5dfddb71da7ea4a7ece09ada3dca9e5a369099f",
+      "bytes": 28488,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v4/transcript.txt",
+      "sha256": "ec0a95ffd51fc12dc72af282a093307c949c3487af384a21186d99dc85081fa5",
+      "bytes": 18089,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v4/chapters.json",
+      "sha256": "ba65c16fded667e3871cdd662d7dea9d28ea971a54aeafd795aab2e0618ab065",
+      "bytes": 314,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v4/poster.png",
+      "sha256": "f18e6a03e74ec8c671fc0e16147caa83efe8b0bda2d0160c8680359fcd30761a",
+      "bytes": 1418434,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v4/video.mp4",
+      "sha256": "d69b8da259e23d5273d6d3a3d3f3c0d566b84d1855ac9a1bbd07f22d594f239e",
+      "bytes": 45841653,
+      "liveVerified": true
+    },
+    {
+      "key": "cultural-humility/v4/audio.mp3",
+      "sha256": "da63ca10776d1ada66e3f288a9f482cc3ddc9ccc5737d7748f61f2de694eb18c",
+      "bytes": 22770603,
+      "liveVerified": true
+    }
+  ]
+}
