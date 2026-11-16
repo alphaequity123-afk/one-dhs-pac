@@ -33,11 +33,11 @@ h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 .35rem; }
 .learning-page { padding-bottom: 2rem; }
 .learning-lede { font-size: 1.2rem; }
 .learning-doors { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1.5rem 0; }
-.learning-search { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; background: var(--panel); padding: 1.2rem; border-radius: 10px; margin: 1.5rem 0; }
+.learning-search { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; background: #f3f5f8; border: 1px solid #cdd7e2; border-top: 4px solid var(--blue); padding: 1.2rem; border-radius: 10px; margin: 1.5rem 0; }
 .learning-search > div { flex: 1 1 180px; min-width: 0; }
 .learning-search label { margin-top: 0; }
 .learning-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.learning-cards .card { min-width: 0; overflow-wrap: anywhere; }
+.learning-cards .card { min-width: 0; overflow-wrap: anywhere; border-color: #cdd7e2; border-top: 4px solid var(--blue); }
 .learning-cards h3 a { display: inline-block; padding-block: .25rem; }
 .learning-steps { list-style: none; padding: 0; display: grid; gap: 1rem; max-width: 48rem; }
 .learning-steps > li { border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 8px; padding: 1.25rem; }
@@ -45,7 +45,7 @@ h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 .35rem; }
 .learning-pagination { display: flex; justify-content: space-between; gap: 1rem; margin-block: 1.5rem; }
 .learning-library, .learning-levels { border: 1px solid var(--line); padding: 1rem; border-radius: 8px; margin-block: 1rem; }
 .learning-library > summary, .learning-levels > summary { cursor: pointer; color: var(--blue); font-weight: 600; }
-.learning-context { background: var(--panel); border-left: 4px solid var(--blue); padding: 1rem; margin-block: 1rem; }
+.learning-context { background: #f3f5f8; border-left: 4px solid var(--blue); padding: 1rem; margin-block: 1rem; }
 .learning-context p { margin: .35rem 0; }
 .learning-context nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 #roles, #tasks { scroll-margin-top: 1rem; }
