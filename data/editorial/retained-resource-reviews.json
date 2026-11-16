@@ -243,6 +243,111 @@
           "Written-course acceptance; new recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-530124a374007f02176e7a2d",
+      "slug": "gc-respectful-workplace",
+      "legacyHref": "/courses/gc-respectful-workplace",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-respectful-workplace.json",
+      "sourceRecordId": "gc-respectful-workplace",
+      "sourcePath": [],
+      "sourceSha256": "e2a2292c067716558dd34c36a1e4234a427dc703e9d761c9a9e202b4d7ce5540",
+      "readingSha256": "fae29e52e716f74cc6da349cf24a3484be0140dcc07b830dbf4164fbe7d99959",
+      "bodySha256": "9f87cf9a3606dcadcddf04c2f58d21de3e08481341a734f2c789fbef977e2044",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
+        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-a844d3a797b8cb951728f1d7",
+      "slug": "gc-respectful-workplace--what-harassment-and-a-respectful-workplace-mean",
+      "legacyHref": "/courses/gc-respectful-workplace/gc-respectful-workplace-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-respectful-workplace.json",
+      "sourceRecordId": "gc-respectful-workplace",
+      "sourcePath": [],
+      "sourceSha256": "e2a2292c067716558dd34c36a1e4234a427dc703e9d761c9a9e202b4d7ce5540",
+      "readingSha256": "cdd7387739d56cbf12fccc0986673e5edce0969d3aa89529dfed3605e730456b",
+      "bodySha256": "105b39ab7d158933bd88f4adced304d830d79274956c3ab1b43fe1b6332c8efb",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
+        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f09c2506826b891e8f8b65db",
+      "slug": "gc-respectful-workplace--bystander-action-the-five-ds-at-work",
+      "legacyHref": "/courses/gc-respectful-workplace/gc-respectful-workplace-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-respectful-workplace.json",
+      "sourceRecordId": "gc-respectful-workplace",
+      "sourcePath": [],
+      "sourceSha256": "e2a2292c067716558dd34c36a1e4234a427dc703e9d761c9a9e202b4d7ce5540",
+      "readingSha256": "6aabd7338c406235a84ed7b5b9c047c970ec4f8c27590d8efd3809096ac8a63b",
+      "bodySha256": "a9890f1358ed8c401f5d4f622c84cf28d946d32af8f84d86d3c2a4baf97f3a90",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
+        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-cc37e83b3d72c32d8bfe4f65",
+      "slug": "gc-respectful-workplace--psychological-safety-as-team-practices",
+      "legacyHref": "/courses/gc-respectful-workplace/gc-respectful-workplace-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-respectful-workplace.json",
+      "sourceRecordId": "gc-respectful-workplace",
+      "sourcePath": [],
+      "sourceSha256": "e2a2292c067716558dd34c36a1e4234a427dc703e9d761c9a9e202b4d7ce5540",
+      "readingSha256": "dd35ad684b578de3a687b38b39e495e43b42d765acefefbf76d2457c3a20da48",
+      "bodySha256": "cb5515cf8b444233596cee55298bc29c91ce1359f8e61906a3cd48e93da4316c",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
+        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-35543919864ba10b5c6740bf",
+      "slug": "gc-respectful-workplace--reporting-routes-route-do-not-investigate",
+      "legacyHref": "/courses/gc-respectful-workplace/gc-respectful-workplace-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-respectful-workplace.json",
+      "sourceRecordId": "gc-respectful-workplace",
+      "sourcePath": [],
+      "sourceSha256": "e2a2292c067716558dd34c36a1e4234a427dc703e9d761c9a9e202b4d7ce5540",
+      "readingSha256": "4b20caa9179210d07adc9f29fe26b7c162b53158710c542e4ed36c45c809e96e",
+      "bodySha256": "7c49df9aca9f1bd9dcb55d2cc2b24a63cc50ac721216711f32f0789f127ba6cd",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-workplace-complete-review.json",
+        "receiptSha256": "f0af9b019387db52916a77bb273e5ed2dcf05d32f82ddcc57cfb293486482fa5",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
