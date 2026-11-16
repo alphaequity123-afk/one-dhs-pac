@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { checkIntroductionReleases } from "../../lib/media/training-introductions.ts";
 import { TRAININGS } from "../../lib/trainings/catalog.generated.ts";
+import { checkCoreReleases } from "./check-core-releases.ts";
 
 const read = (path: string) => readFileSync(new URL(`../../data/media/${path}`, import.meta.url), "utf8");
 const json = (path: string) => JSON.parse(read(path));
@@ -36,5 +37,6 @@ export function checkReleases(manifest = json("assertive-communication.json")) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   checkReleases();
   checkIntroductionReleases(TRAININGS);
+  checkCoreReleases(TRAININGS);
   console.log("Approved media, chapter timings, and spoken transcript match.");
 }
