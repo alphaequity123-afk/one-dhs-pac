@@ -7,9 +7,9 @@ import bundle from "../data/editorial/source-field-revisions.json";
 const docs = gunzipSync(readFileSync("data/kb/source/one-dsd-export.jsonl.gz")).toString("utf8").split("\n").filter(Boolean).map(line => JSON.parse(line));
 const entries = bundle.entries as SourceRevision[];
 describe("reviewed community source fields", () => {
-  it("maps accepted edits to 138 exact source records without changing attribution", () => {
+  it("maps accepted edits to 141 exact source records without changing attribution", () => {
     const revised = applySourceRevisions(docs, entries);
-    expect(entries).toHaveLength(138);
+    expect(entries).toHaveLength(141);
     for (const entry of entries) {
       const before = docs.find(d => d.id === entry.legacyId);
       const after = revised.find(d => d.id === entry.legacyId);
@@ -24,3 +24,4 @@ describe("reviewed community source fields", () => {
     expect(() => applySourceRevisions([], entries)).toThrow("missing");
   });
 });
+

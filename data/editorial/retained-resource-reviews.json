@@ -3015,6 +3015,111 @@
           "Live publication and link behavior require separate verification."
         ]
       }
+    },
+    {
+      "legacyId": "ja-language-access-checklist",
+      "slug": "language-access-checklist",
+      "legacyHref": "/library/ja-language-access-checklist",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-language-access-checklist",
+      "sourcePath": [],
+      "sourceSha256": "1e2d1165464a34510f27c9467a2ad741afe2423ab694fb22385100c609462458",
+      "readingSha256": "6cbf25ee97db88b24c4dc4ccb1d7dc26444e4b881db203ba39cdb0af9d75390e",
+      "bodySha256": "94ae1b17facb0d3548c42c29f051c3415d64275a9a8c03cc07a31c5a3d00f989",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-access-reference-complete-review.json",
+        "receiptSha256": "6e7b79f743ba89afee2990e17d512558170db8a0278a0762df9a1c0c59c728df",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-access-checks",
+      "slug": "access-checks-before-a-meeting-outreach-or-session",
+      "legacyHref": "/library/ja-access-checks",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-access-checks",
+      "sourcePath": [],
+      "sourceSha256": "a005176c9753a2faf73326ad9765073c697c912f1170789c4d4c349dbcf54014",
+      "readingSha256": "3cbd4affe583266cde2a7dfd871453a21d8a6c55fa2e0451bf41d2160799b3ae",
+      "bodySha256": "853e3bef1885c3ad1003ffbf8e77d0259b9233995c562c1584c60afc5b2e8b8d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-access-reference-complete-review.json",
+        "receiptSha256": "6e7b79f743ba89afee2990e17d512558170db8a0278a0762df9a1c0c59c728df",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-stakeholder-map",
+      "slug": "planning-with-partners-who-to-involve",
+      "legacyHref": "/library/ja-stakeholder-map",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-stakeholder-map",
+      "sourcePath": [],
+      "sourceSha256": "5b36b1f8feafb4dfbca255e49057945704106eb4801fa2b0a8f3d7fb28ebbe28",
+      "readingSha256": "4e725925f84a00558eb28682ca78e6bff43b1c7a51628fd23db44c7c6d4ee563",
+      "bodySha256": "238ef6b3965ac4b85c446344fdb03dd811081a9b5bc48310c2c2d2026cc6c279",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-access-reference-complete-review.json",
+        "receiptSha256": "6e7b79f743ba89afee2990e17d512558170db8a0278a0762df9a1c0c59c728df",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-form-notice-change",
+      "slug": "checklist-for-changing-a-form-notice-or-letter",
+      "legacyHref": "/library/ja-form-notice-change",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-form-notice-change",
+      "sourcePath": [],
+      "sourceSha256": "a1bc7c392d5d0991aa052a1e06bfeb945d8f15c9f961972afe69c5cbb42c9814",
+      "readingSha256": "28fac6b89ce7ffa20916d3ab75eddc71bfaee78b315b2730de2fd330045a246c",
+      "bodySha256": "5ab6a6b7dd02cc5fff0cbb657d890c0f6d1a9e220260d096d85c1930c9ed0942",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-access-reference-complete-review.json",
+        "receiptSha256": "6e7b79f743ba89afee2990e17d512558170db8a0278a0762df9a1c0c59c728df",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "lm-interpreter",
+      "slug": "working-with-a-spoken-language-interpreter",
+      "legacyHref": "/library/lm-interpreter",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.lm-interpreter",
+      "sourcePath": [],
+      "sourceSha256": "9637984dd55cd1ca98b1e784d32857f3c869bc895463ec17f405d05954ea8df4",
+      "readingSha256": "81ac2974a520ad72b3c2f8f4990d46310584a4eb0e35d7a32371e53d202edf8e",
+      "bodySha256": "3512c56b4aef1508609ed0e45c3b2cbd95fbab78508c973ab32a3fa7c989a292",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-access-reference-complete-review.json",
+        "receiptSha256": "6e7b79f743ba89afee2990e17d512558170db8a0278a0762df9a1c0c59c728df",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
     }
   ]
 }
