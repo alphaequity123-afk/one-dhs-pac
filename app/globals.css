@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Tokens carried over from One DSD People, Access and Culture (DHS navy and green). */
+/* Landing-page navy and neutral palette; legacy green names are compatibility aliases. */
 :root {
   --blue: #003865;
   --blue-dark: #002244;
   --blue-mid: #004f90;
-  --green: #78be21;
-  --green-strong: #2e6b12;
+  --green: #005793;
+  --green-strong: #003865;
   --panel: #f5f5f3;
   --line: #ddddd9;
   --ink: #101010;
@@ -61,7 +61,7 @@ main { min-height: 60vh; padding-bottom: 3rem; }
 .card p { margin: .3rem 0 .6rem; color: #353532; }
 .card a.more { font-weight: 600; }
 .pill { display: inline-block; font-size: .8rem; border-radius: 999px; padding: .1rem .6rem; margin-right: .35rem; background: var(--panel); color: #353532; border: 1px solid var(--line); }
-.pill.foundational { background: #eef7e4; border-color: #b9dc8f; color: var(--green-strong); }
+.pill.foundational { background: #f4f7f9; border-color: #cdd7e2; color: var(--green-strong); }
 .pill.intermediate { background: #e8f0f8; border-color: #a9c3dc; color: var(--blue-mid); }
 .pill.advanced { background: #fff; border-color: #8b9ca9; color: var(--blue); }
 .pill.reference { background: var(--panel); }
@@ -87,7 +87,7 @@ input[type=text], input[type=search], input[type=password], textarea, select { f
 textarea { min-height: 7rem; }
 label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .button { font: inherit; border: 0; border-radius: 6px; padding: .6rem 1.1rem; background: var(--green-strong); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
-.button:hover { background: #245610; }
+.button:hover { background: #003865; }
 .button.secondary { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
 .button.danger { background: var(--red-strong); }
 .button[disabled] { opacity: .6; cursor: progress; }
