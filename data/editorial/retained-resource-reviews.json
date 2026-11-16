@@ -873,6 +873,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-f5bd54f26a15ca50c0a8039b",
+      "slug": "gc-leading-without-authority",
+      "legacyHref": "/courses/gc-leading-without-authority",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-without-authority.json",
+      "sourceRecordId": "gc-leading-without-authority",
+      "sourcePath": [],
+      "sourceSha256": "fcd62603edc0c644cf97c9a469c40c6c30aff770d68a6d1219eb5faf654ddb14",
+      "readingSha256": "b64eab3834291f83f78177495cc2e2f1cccc84297ad3f3b1231b8a8d3e229300",
+      "bodySha256": "bdfab94b0058304ae19150bd146fb98dab0e2ef08fa2681949a0a9cb2c4540b3",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-influence-complete-review.json",
+        "receiptSha256": "48c9271dc1df3568c7101d858807b53b6d8606691679f0fe32fe010b18e2bd83",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ed5297ed25d2e7f3a35def0f",
+      "slug": "gc-leading-without-authority--knowing-who-decides-and-who-is-affected",
+      "legacyHref": "/courses/gc-leading-without-authority/gc-leading-without-authority-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-without-authority.json",
+      "sourceRecordId": "gc-leading-without-authority",
+      "sourcePath": [],
+      "sourceSha256": "fcd62603edc0c644cf97c9a469c40c6c30aff770d68a6d1219eb5faf654ddb14",
+      "readingSha256": "9664bb082d56931ac8817b4a4408f3d041cac6e4ade9afad53832998d212861a",
+      "bodySha256": "76c33d037a2924d2e0de81dca5da2cfe95f4ecad8e63aaf5e0d414dcf3cf831f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-influence-complete-review.json",
+        "receiptSha256": "48c9271dc1df3568c7101d858807b53b6d8606691679f0fe32fe010b18e2bd83",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-fc7bf805b9f7e3fdebde2a14",
+      "slug": "gc-leading-without-authority--building-trust-and-sharing-credit-across-teams",
+      "legacyHref": "/courses/gc-leading-without-authority/gc-leading-without-authority-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-without-authority.json",
+      "sourceRecordId": "gc-leading-without-authority",
+      "sourcePath": [],
+      "sourceSha256": "fcd62603edc0c644cf97c9a469c40c6c30aff770d68a6d1219eb5faf654ddb14",
+      "readingSha256": "e9686a81e31222798ca38ede2dd1069d1caafc447aaeff46a6c6c0e9338a64db",
+      "bodySha256": "2cf7c445fdb1d621410ac0bbd3e85c1a066b617b8d5483fb2ddcf91ec78c07da",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-influence-complete-review.json",
+        "receiptSha256": "48c9271dc1df3568c7101d858807b53b6d8606691679f0fe32fe010b18e2bd83",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-a9676c69c8e3f9f7e0497efb",
+      "slug": "gc-leading-without-authority--making-a-case-that-people-can-act-on",
+      "legacyHref": "/courses/gc-leading-without-authority/gc-leading-without-authority-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-without-authority.json",
+      "sourceRecordId": "gc-leading-without-authority",
+      "sourcePath": [],
+      "sourceSha256": "fcd62603edc0c644cf97c9a469c40c6c30aff770d68a6d1219eb5faf654ddb14",
+      "readingSha256": "85260250572b28fd3187449d87f21754acbf54247c57bb77a2252a9ed4d857e5",
+      "bodySha256": "67f3292969128e8bd27f3610906f9a59ec371f94bf327a14a34700439c4f35b2",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-influence-complete-review.json",
+        "receiptSha256": "48c9271dc1df3568c7101d858807b53b6d8606691679f0fe32fe010b18e2bd83",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-b56d1434c136a2efefb0f61f",
+      "slug": "gc-leading-without-authority--when-agreement-does-not-come",
+      "legacyHref": "/courses/gc-leading-without-authority/gc-leading-without-authority-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-without-authority.json",
+      "sourceRecordId": "gc-leading-without-authority",
+      "sourcePath": [],
+      "sourceSha256": "fcd62603edc0c644cf97c9a469c40c6c30aff770d68a6d1219eb5faf654ddb14",
+      "readingSha256": "7e3c075ed128975cbe0e3d9fc5d2293042bbc03c4fb9ff2ed35a8b02a7a613fb",
+      "bodySha256": "f18cf7f60e8afa3ff85fff722522da49a270539294e74e271919705401822998",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-influence-complete-review.json",
+        "receiptSha256": "48c9271dc1df3568c7101d858807b53b6d8606691679f0fe32fe010b18e2bd83",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
