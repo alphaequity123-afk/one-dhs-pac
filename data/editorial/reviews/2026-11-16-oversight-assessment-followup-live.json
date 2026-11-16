@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-16",
+  "deployment": "db001280-7752-4787-9b9e-2b107267879a",
+  "agencyContentDeployment": "3622c5c8-7758-42a9-a2b9-eba25cb0c5ab",
+  "sourceReceipt": "data/editorial/reviews/2026-11-16-oversight-assessment-followup.json",
+  "sourceReceiptSha256": "5cd88b21ae8904bebe3a2d8042231075d26a0141378be7721b661e982a7ad6c2",
+  "route": "https://one-people-access-culture.up.railway.app/courses/pi-equitable-oversight-design/pi-equitable-oversight-design-4?section=lesson-topic-5",
+  "method": "Live browser accessibility-state observation and native input after deployment SUCCESS.",
+  "checks": {
+    "revisedCorrectAnswerVisible": "To identify patterns that warrant closer examination of selection, follow-up and data quality.",
+    "wrongAnswerSelected": "To prove that fraud is more common in some communities.",
+    "wrongSubmissionFeedbackVisible": true,
+    "retryClearedSelectionAndFeedback": true,
+    "checkDisabledAfterRetry": true,
+    "revisedCorrectAnswerSelectedAndSubmitted": true,
+    "feedbackExplainsLimits": true,
+    "markedComplete": false
+  },
+  "note": "Initial navigation during DEPLOYING returned a gateway error; after SUCCESS, reload and full assessment interaction passed. Screenshot capture unavailable in this browser session; this receipt records functional observation only."
+}
