@@ -3246,6 +3246,132 @@
           "Live publication and link behavior require separate verification."
         ]
       }
+    },
+    {
+      "legacyId": "ja-sm-first-week",
+      "slug": "first-week-card-moments-you-do-not-handle-alone",
+      "legacyHref": "/library/ja-sm-first-week",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-sm-first-week",
+      "sourcePath": [],
+      "sourceSha256": "885659e02c8e0a30fb55808e70c8aa599903b55a4d254d5eb2504b844a08b274",
+      "readingSha256": "9bca8d6fbcc000bf53942e55400b7cb88fa128d083387cdce956f7b24f7ba051",
+      "bodySha256": "b7423ee8c283d0ae61fae0beac3333afb21f4168fda86132029b587b6fe8db90",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-supervisor-tools-complete-review.json",
+        "receiptSha256": "d72a472146684194270aa2bd12ed6b4357978e482d5fbfce66bb1a914337b061",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-sm-fair-assignments",
+      "slug": "the-swap-test",
+      "legacyHref": "/library/ja-sm-fair-assignments",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-sm-fair-assignments",
+      "sourcePath": [],
+      "sourceSha256": "4f7bb468a0f845d5891a706307c7152c70a22901bdff611a54b345d5a71ba645",
+      "readingSha256": "12ef2c037467492a4e3d30884be5635393ab1f1115ab3cf75baea8f49c0b2bc7",
+      "bodySha256": "436f000c94de79e925e2f1ce33fc4f7426e21bc4456376bd1481c0c57fcb3d62",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-supervisor-tools-complete-review.json",
+        "receiptSha256": "d72a472146684194270aa2bd12ed6b4357978e482d5fbfce66bb1a914337b061",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-sm-rating-and-what-follows",
+      "slug": "from-rating-to-what-follows",
+      "legacyHref": "/library/ja-sm-rating-and-what-follows",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-sm-rating-and-what-follows",
+      "sourcePath": [],
+      "sourceSha256": "0720a3cd68f771594620a64c9fa67e2ea1fb37de452d29bdcc3a6e2424f78c03",
+      "readingSha256": "d4ad3e06735baa7b65fbf0658a9298da895215ac47f45381190799b7d1185139",
+      "bodySha256": "fcec2cfa0c84bb250c26fba523fb93d5701600670cf459223325b7e19ea65fd4",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-supervisor-tools-complete-review.json",
+        "receiptSha256": "d72a472146684194270aa2bd12ed6b4357978e482d5fbfce66bb1a914337b061",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-sm-your-own-load",
+      "slug": "your-own-load-a-one-page-check",
+      "legacyHref": "/library/ja-sm-your-own-load",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-sm-your-own-load",
+      "sourcePath": [],
+      "sourceSha256": "b099c631f28697c2729b9dfb7034b6adfb6dd50b734cfb1dc008303383aa6581",
+      "readingSha256": "07dc17da23f23d2a7a4285bda7820c2b549343345f89e100e465a03e01596aea",
+      "bodySha256": "0b456ec185364f9c2d46f6f0eb395a3f83fee15ad204ff781e106cce48a3ad66",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-supervisor-tools-complete-review.json",
+        "receiptSha256": "d72a472146684194270aa2bd12ed6b4357978e482d5fbfce66bb1a914337b061",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-sm-who-carries-equity-work",
+      "slug": "who-carries-the-equity-work-a-supervisor-s-check",
+      "legacyHref": "/library/ja-sm-who-carries-equity-work",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-sm-who-carries-equity-work",
+      "sourcePath": [],
+      "sourceSha256": "0cab9fdeaca499040707cd17b5072dc88195a92a71814b20fef88e19438eb423",
+      "readingSha256": "ea1c32878c2a22050872a1d7536cd5c18395bf42caa211278f2294bac6079401",
+      "bodySha256": "5eeaf6a2e661783c63e7847ad5df98394edf9890acecdbdf2980b906b929cef8",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-supervisor-tools-complete-review.json",
+        "receiptSha256": "d72a472146684194270aa2bd12ed6b4357978e482d5fbfce66bb1a914337b061",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-sm-backing-your-supervisors",
+      "slug": "thirteen-conversations-before-the-decision",
+      "legacyHref": "/library/ja-sm-backing-your-supervisors",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-sm-backing-your-supervisors",
+      "sourcePath": [],
+      "sourceSha256": "111ea3fc48dbd9c198ec3b953d3ad9b4aaaa4d120340ef0e8260945f40468943",
+      "readingSha256": "d7222fb62220b21b8bf758bb2f47985c59096ff9774a8c2fadb316a20a7473e2",
+      "bodySha256": "51327791b5e39ebfc08b36d393817dbc1ee1a8991a3a863ca740047d60fcdbb6",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-supervisor-tools-complete-review.json",
+        "receiptSha256": "d72a472146684194270aa2bd12ed6b4357978e482d5fbfce66bb1a914337b061",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
     }
   ]
 }
