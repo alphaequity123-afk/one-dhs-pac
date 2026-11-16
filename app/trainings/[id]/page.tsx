@@ -25,7 +25,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     <p className="lede-text">{t.subtitle}</p>
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
 
-    <nav className="depth-switch" aria-label="Versions of this training">
+    <nav className="versions" aria-label="Versions of this training">
       {t.simulations.map(s => <Link key={s.version} href={`/trainings/${t.id}?version=${s.version}`} aria-current={s.version === sim.version ? "page" : undefined}>{versionTitle(s.version)}</Link>)}
     </nav>
 
