@@ -605,7 +605,7 @@
       "feedback": [
        {
         "style": "affirm-extend",
-        "text": "You named the inference, checked your new understanding and followed it to where it traveled. That last step is the one people most often skip. Keep doing it."
+        "text": "You named the inference, checked your new understanding and corrected the account where it had been shared. Continue by checking whether another record or recipient also needs the correction."
        },
        {
         "style": "feed-forward",
@@ -624,7 +624,7 @@
        },
        {
         "style": "another-perspective",
-        "text": "Your colleague may now be wondering what the rest of the team believes about them. That question matters more to them than your intent."
+        "text": "Your colleague has identified an inaccurate explanation shared with the team. Address that account and ask about any remaining concern rather than assuming which part matters most to them."
        }
       ]
      },
@@ -766,7 +766,7 @@
       "feedback": [
        {
         "style": "normalize-reframe",
-        "text": "Frustration with box-checking is common and often fair. The checklist still surfaced a useful question. The fix is evidence and follow-up, not dropping the tool."
+        "text": "The checklist has identified an unanswered access question. Keep a clear record of the evidence needed, responsible staff and follow-up, whether the team retains this tool or adopts a better way to track the work."
        },
        {
         "style": "reflective-prompt",
@@ -794,7 +794,7 @@
  "simulations": [
   {
    "intro_by": "C8",
-   "intro": "Whatever your role at DHS, you have probably written or answered something that made perfect sense from the inside. In this scenario, you sit at a small team table where a letter is accurate and still not working for someone. You are a peer on the team, not its lead, so your influence comes from what you notice and what you say. Watch for the moment a correct answer starts standing in for a usable one.",
+   "intro": "Whatever your role at DHS, you may encounter information that seems accurate from inside the organization but is difficult for someone else to use. I want you to examine that gap as a peer whose influence comes from what you notice, ask and follow through on. In this scenario, a visitor’s account prompts you to review an appointment letter and distinguish a verified address from directions that help someone find the entrance.",
    "cast": [
     {
      "role": "visitor",

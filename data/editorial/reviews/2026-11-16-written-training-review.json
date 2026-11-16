@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-16",
+  "status": "reviewed_written_training_revision",
+  "scope": "Written components of the two narrated courses, including all 22 role simulations, shared narration, checks, reflections, action plans and facilitator material. This is not acceptance of linked corpus readings or recorded media.",
+  "countsAsCompleteCorpusReview": false,
+  "mediaStatus": "pending_word_review_and_release_verification",
+  "reports": [
+    {
+      "training": "cultural-humility",
+      "builtSha256": "943365c392d025701511fbbc9722570892cd776093b5deeb7c53925a9ffa7167",
+      "versions": 11,
+      "narrationUnchangedSinceRecordingFreeze": true,
+      "reviewReceipts": [
+        {
+          "path": "data/editorial/reviews/cultural-humility-narration-review.json",
+          "sha256": "432b5e49556b7997d15edaea18a4bce17858b07b51897dca4874121e3a4d134f",
+          "status": "accepted_narration_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-facilitator-review.json",
+          "sha256": "8d9366571f0c7636fefe42b23bd3736c4cdcb9f80f58953eac5d18033551b969",
+          "status": "reviewed_facilitator_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-supporting-material-review.json",
+          "sha256": "89beed3114e5a33d6fdf7e695c3cff1e133ebf9165cf5c92278315ecb1d94afb",
+          "status": "reviewed_supporting_material_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-all-staff-simulation-review.json",
+          "sha256": "f9f1846ee8b5882fb2cb4a154e7bd7f8529bdab8283c66b5ef034ac2d94ea7fe",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-admin-support-simulation-review.json",
+          "sha256": "5541c4ea83b0a25b201276df3ce90576c1f3611246f00c0a00c28b2b5edf826c",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-data-research-simulation-review.json",
+          "sha256": "940d89ba6d66b4331524c104fef6ef04939ff7b48f39435fb34de97fb0ca44f6",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-eligibility-public-simulation-review.json",
+          "sha256": "88d6b41abc52f24cf30d0a0442bef005bbd5a451c68f8ec34de576fa51dd3b2c",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-enterprise-services-simulation-review.json",
+          "sha256": "88208c89a7b41a1422defdf7cdcb1d18a03c448dd213caa99de9582b93d86952",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-executive-simulation-review.json",
+          "sha256": "46fe4428e13408342e78b0551bb3bf6a744f061629ce2d4db63e2fe37216d5df",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-finance-contracts-simulation-review.json",
+          "sha256": "6ef4b0d28877704b2877165d2b16187e9ababc6bf4ffcbe52c4fcb7bbafd1f4f",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-licensing-integrity-simulation-review.json",
+          "sha256": "2fada9dccacb0c83c3c635be1f03bde7506abd36e2c693290286964df71ffea8",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-managers-simulation-review.json",
+          "sha256": "512da87df8cce525bb2ecd634c7064a9c02e274615952349e4bb77d6de6f1b54",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-policy-program-simulation-review.json",
+          "sha256": "b26055bda15abd442aaa7f879c466c553817d5a58d1b690b173a560aaa15be70",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/cultural-humility-supervisors-simulation-review.json",
+          "sha256": "8dbee524bd2a3a985e3117d99359e9ba701d16c610933f96b95fd353903c6efe",
+          "status": "reviewed_simulation_revision"
+        }
+      ]
+    },
+    {
+      "training": "psychological-safety",
+      "builtSha256": "77d309e579786442df07e3c5757ab94065930a6a81139248d0345376c457139f",
+      "versions": 11,
+      "narrationUnchangedSinceRecordingFreeze": true,
+      "reviewReceipts": [
+        {
+          "path": "data/editorial/reviews/psychological-safety-narration-review.json",
+          "sha256": "6e93eed68baff82bd3185daa355b3bfc50892eba6f571b5a769fb12bc454388f",
+          "status": "accepted_narration_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-facilitator-review.json",
+          "sha256": "ff3f7eb6afffeee73d2363a71c65ffcb075e217a161222c43764d7760a20c790",
+          "status": "reviewed_facilitator_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-supporting-material-review.json",
+          "sha256": "eee2781628daead2c407982370af1640b6e4d1841e1fdcf9abf8b853a58f1e20",
+          "status": "reviewed_supporting_material_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-all-staff-simulation-review.json",
+          "sha256": "88ccd8fb2e202ab90fa85370479418867b1c6aa12fcbadfdb8e0241e956e85d4",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-admin-support-simulation-review.json",
+          "sha256": "3eca3f0a7260fe82998fa19c21fee778579d6156e6f51fe5851ab3f776875578",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-data-research-simulation-review.json",
+          "sha256": "090cb0c10129e7b4efe256c5ccf7a0758924dfb11f76722b2050ae51d4af4bc1",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-eligibility-public-simulation-review.json",
+          "sha256": "bfb74dd3040242a22f74ea8073739f44aa8f4b87b449b8fc98aae8be8a9e7316",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-enterprise-services-simulation-review.json",
+          "sha256": "d640a8ce841f995f8a4f64823c456e5d33d5354d5b9fec401b6bba6a54b115b7",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-executive-simulation-review.json",
+          "sha256": "8e0e388a8eac4246d59eb31e1334da1e74ee5dbd12f561b34e1efaca2003a4be",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-finance-contracts-simulation-review.json",
+          "sha256": "17cb473c33bfdf0c2304aa5fb170652c4abb674de9027dd8eb833c5eb34b8a20",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-licensing-integrity-simulation-review.json",
+          "sha256": "23d8b1f4322a29829675c613b4e1a7b994e369e665a815cf99a1d59a57f7283a",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-managers-simulation-review.json",
+          "sha256": "796ec432494298f7a22070c5e47ecd7b03a00c29329bc1ec1caa9d58733abe83",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-policy-program-simulation-review.json",
+          "sha256": "1e3d387da8075cce45149461b1d87e0b564d23a89affbf4aba641153713ed9e8",
+          "status": "reviewed_simulation_revision"
+        },
+        {
+          "path": "data/editorial/reviews/psychological-safety-supervisors-simulation-review.json",
+          "sha256": "64ebbef6d483d7f251e5371f3542baf2991c2d1a15eb499ccbb3aa11fc191cdf",
+          "status": "reviewed_simulation_revision"
+        }
+      ]
+    }
+  ]
+}

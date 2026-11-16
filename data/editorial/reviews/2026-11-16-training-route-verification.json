@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-16",
+  "status": "passed",
+  "scope": "All authored graph routes; not browser interaction or editorial/media approval.",
+  "reports": [
+    {
+      "training": "cultural-humility",
+      "sourceSha256": "943365c392d025701511fbbc9722570892cd776093b5deeb7c53925a9ffa7167",
+      "versions": [
+        {
+          "version": "all-staff",
+          "completeRoutes": 144,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "admin-support",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "data-research",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "eligibility-public",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "enterprise-services",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "executive",
+          "completeRoutes": 160,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "finance-contracts",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "licensing-integrity",
+          "completeRoutes": 160,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "managers",
+          "completeRoutes": 160,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "policy-program",
+          "completeRoutes": 160,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "supervisors",
+          "completeRoutes": 160,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        }
+      ]
+    },
+    {
+      "training": "psychological-safety",
+      "sourceSha256": "77d309e579786442df07e3c5757ab94065930a6a81139248d0345376c457139f",
+      "versions": [
+        {
+          "version": "all-staff",
+          "completeRoutes": 168,
+          "reachableChoices": 16,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "admin-support",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "data-research",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "eligibility-public",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "enterprise-services",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "executive",
+          "completeRoutes": 128,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "finance-contracts",
+          "completeRoutes": 400,
+          "reachableChoices": 18,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 5
+        },
+        {
+          "version": "licensing-integrity",
+          "completeRoutes": 128,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "managers",
+          "completeRoutes": 160,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "policy-program",
+          "completeRoutes": 128,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        },
+        {
+          "version": "supervisors",
+          "completeRoutes": 160,
+          "reachableChoices": 15,
+          "everyRouteReachesEnd": true,
+          "mainDecisionsPerRoute": 3,
+          "maximumDecisions": 4
+        }
+      ]
+    }
+  ]
+}
