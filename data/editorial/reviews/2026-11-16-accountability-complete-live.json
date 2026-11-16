@@ -1,0 +1,321 @@
+{
+  "verifiedAt": "2026-11-16T10:33:32.145Z",
+  "dsdDeployment": "dbd9f0c9-db1f-4e2e-8ab6-adbcc61fcb6b",
+  "agencyContentDeployment": "3a28de60-1a1f-4513-83bf-7f77af34bff9",
+  "method": "Compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "7d773dc45d408abcf879a098ae4f4cb5b709d2000b13450f93a7ec2cdcf3a5fa",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-accountability-public-service/gc-accountability-public-service-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

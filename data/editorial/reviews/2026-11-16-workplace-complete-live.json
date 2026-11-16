@@ -1,0 +1,321 @@
+{
+  "verifiedAt": "2026-11-16T10:33:30.788Z",
+  "dsdDeployment": "dbd9f0c9-db1f-4e2e-8ab6-adbcc61fcb6b",
+  "agencyContentDeployment": "3a28de60-1a1f-4513-83bf-7f77af34bff9",
+  "method": "Compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "4274669e0597aad9615dd59dc5d273d9d7f073923f9166d03f47834afdb6a81a",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-respectful-workplace/gc-respectful-workplace-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

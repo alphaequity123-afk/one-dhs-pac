@@ -663,6 +663,111 @@
           "Written-course acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-b13e036faaf3ba7e551abd48",
+      "slug": "gc-delegation-and-development",
+      "legacyHref": "/courses/gc-delegation-and-development",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-delegation-and-development.json",
+      "sourceRecordId": "gc-delegation-and-development",
+      "sourcePath": [],
+      "sourceSha256": "c4ec7301a8c8e9190361edbb051b27678a097d1be840fb711a2dbeabdc1f9d28",
+      "readingSha256": "8f6aa9b60a4e09c7fd63f4f7b32496718e52ccfd229fe789c7f71a8ba8a3c409",
+      "bodySha256": "d451ee7205bc3c94d09ded862ac8939689beae747e5d26ba4c833cb35d12622b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-delegation-complete-review.json",
+        "receiptSha256": "113eadc0d5c9ee7826f2648d6a590c255fb2d99b4056aec5d4d900c9341e70fc",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-345fe01dc71825a5bc636005",
+      "slug": "gc-delegation-and-development--delegation-as-a-leadership-duty-not-a-favor",
+      "legacyHref": "/courses/gc-delegation-and-development/gc-delegation-and-development-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-delegation-and-development.json",
+      "sourceRecordId": "gc-delegation-and-development",
+      "sourcePath": [],
+      "sourceSha256": "c4ec7301a8c8e9190361edbb051b27678a097d1be840fb711a2dbeabdc1f9d28",
+      "readingSha256": "2fcee23404b142384ee7f09a32f1b343758be36848a78941967fc5b2d803188e",
+      "bodySha256": "26b1921c9990dc9084b95e506da2b2ba03a172b42dc8d4e15bb04c1b7b08983f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-delegation-complete-review.json",
+        "receiptSha256": "113eadc0d5c9ee7826f2648d6a590c255fb2d99b4056aec5d4d900c9341e70fc",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8f31738e17d5b1a662b1e8f1",
+      "slug": "gc-delegation-and-development--matching-the-task-the-person-and-the-authority",
+      "legacyHref": "/courses/gc-delegation-and-development/gc-delegation-and-development-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-delegation-and-development.json",
+      "sourceRecordId": "gc-delegation-and-development",
+      "sourcePath": [],
+      "sourceSha256": "c4ec7301a8c8e9190361edbb051b27678a097d1be840fb711a2dbeabdc1f9d28",
+      "readingSha256": "b41009577a3d875a8031896030c9c78be68e1fe5811e9a547f8ae1031b8fd6d9",
+      "bodySha256": "35cd7a86b794c9dfb863502733724b277c565f0f017002fe3f53ffd0f1de6e21",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-delegation-complete-review.json",
+        "receiptSha256": "113eadc0d5c9ee7826f2648d6a590c255fb2d99b4056aec5d4d900c9341e70fc",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8d8e63a0f39d6f6f1b94abba",
+      "slug": "gc-delegation-and-development--delegation-as-development-offering-stretch-work",
+      "legacyHref": "/courses/gc-delegation-and-development/gc-delegation-and-development-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-delegation-and-development.json",
+      "sourceRecordId": "gc-delegation-and-development",
+      "sourcePath": [],
+      "sourceSha256": "c4ec7301a8c8e9190361edbb051b27678a097d1be840fb711a2dbeabdc1f9d28",
+      "readingSha256": "5affac71e51799ed8a02ac577908f9cf471152d4f8c0495fe2af90d8e8c4fed2",
+      "bodySha256": "14df7a62aaba059eba794d32cc06437e74d52a68509876a1b34f4dcdfd4bccff",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-delegation-complete-review.json",
+        "receiptSha256": "113eadc0d5c9ee7826f2648d6a590c255fb2d99b4056aec5d4d900c9341e70fc",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-45130d8020985f380b60906e",
+      "slug": "gc-delegation-and-development--supporting-and-following-up-without-taking-it-back",
+      "legacyHref": "/courses/gc-delegation-and-development/gc-delegation-and-development-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-delegation-and-development.json",
+      "sourceRecordId": "gc-delegation-and-development",
+      "sourcePath": [],
+      "sourceSha256": "c4ec7301a8c8e9190361edbb051b27678a097d1be840fb711a2dbeabdc1f9d28",
+      "readingSha256": "3ca1b18c800bbe23f2fbaeb8d1c72677fb6a86fea043a7e4b08c769e3b546995",
+      "bodySha256": "efcba4a5f92d7e2ca4ab61eb91bcf0f38eda102dc19c2e85043ed5cfc8f66671",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-delegation-complete-review.json",
+        "receiptSha256": "113eadc0d5c9ee7826f2648d6a590c255fb2d99b4056aec5d4d900c9341e70fc",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
