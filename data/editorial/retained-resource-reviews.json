@@ -3372,6 +3372,132 @@
           "Live publication and link behavior require separate verification."
         ]
       }
+    },
+    {
+      "legacyId": "pn-equity-in-practice",
+      "slug": "equity-in-practice-six-perspectives-and-seven-questions",
+      "legacyHref": "/library/pn-equity-in-practice",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-equity-in-practice",
+      "sourcePath": [],
+      "sourceSha256": "fb367ecd43f921364ced691503d8c5ae713889eb593110af4f6665bccb134d10",
+      "readingSha256": "491af59f0e6b992dd4d15b65aaf7ec889a3b32d37e9691810769b5ba1fd289be",
+      "bodySha256": "0fa7d3e64485760d4d17686a80911a65162ad56344654171343b6ec236827089",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-facilitation-complete-review.json",
+        "receiptSha256": "e44ecd7358e8282c823e9f38085dff6a056b1dd9bb8ddcb3863f88f6a6221540",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "lm-workplace-climate",
+      "slug": "team-climate-basics-participation-honest-conversation-and-fair-opportunities",
+      "legacyHref": "/library/lm-workplace-climate",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.lm-workplace-climate",
+      "sourcePath": [],
+      "sourceSha256": "b5ce2b657887059f794222af1d1e3abc4728d2402f59875fb8f30f55345488eb",
+      "readingSha256": "c55e9bb29eabd449f30b48d61309a0af2eb46c6251ad7adf2fc65b3d666c5ecf",
+      "bodySha256": "326a1054a0d65616d5337628af4a500425e8efb4b9c53d7f51d1cc35e5288fec",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-facilitation-complete-review.json",
+        "receiptSha256": "e44ecd7358e8282c823e9f38085dff6a056b1dd9bb8ddcb3863f88f6a6221540",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-climate-action-plan",
+      "slug": "team-climate-action-plan-template",
+      "legacyHref": "/library/ja-climate-action-plan",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-climate-action-plan",
+      "sourcePath": [],
+      "sourceSha256": "fe59ae6cb74cd132be52585a758230dd71010357de1acbc95a4640ca3f5255c3",
+      "readingSha256": "6f267c490c050418156c25e4348061bd2e071dbb42c22c171d4d05f761d5112f",
+      "bodySha256": "dd0ae3f5baa64b4082aeece4e6c9dfc774144ca558198cd3e628717cd4707a75",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-facilitation-complete-review.json",
+        "receiptSha256": "e44ecd7358e8282c823e9f38085dff6a056b1dd9bb8ddcb3863f88f6a6221540",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "ja-facilitation-session-plan",
+      "slug": "session-plan-purpose-activity-practical-use-and-access",
+      "legacyHref": "/library/ja-facilitation-session-plan",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.ja-facilitation-session-plan",
+      "sourcePath": [],
+      "sourceSha256": "80464516ec6396aa20e453f714100092cf9fab0b22fb8dff8153e21ae099c36c",
+      "readingSha256": "bea267d424cdfa1e52f8520750d6a5569fce324d577d44f922bd8210794d9286",
+      "bodySha256": "cd998d0b39668c952f2edbd5a678fa6cf9454006f1ebac4ab001db151f0ef844",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-facilitation-complete-review.json",
+        "receiptSha256": "e44ecd7358e8282c823e9f38085dff6a056b1dd9bb8ddcb3863f88f6a6221540",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "lm-facilitation-application",
+      "slug": "facilitation-that-participants-can-use-in-their-work",
+      "legacyHref": "/library/lm-facilitation-application",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.lm-facilitation-application",
+      "sourcePath": [],
+      "sourceSha256": "2d45cd62645c3ac20bed136a8450903eda3a5fe058845df22d4203b80a7f22ee",
+      "readingSha256": "08287f4f6da3693a573539c84c90e70eed30ccde51bd77beb58b9a57feafb5be",
+      "bodySha256": "aa03d78382bae411d9481f892a32447ed073cdbaac4356d6805da6de4ca7d8ca",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-facilitation-complete-review.json",
+        "receiptSha256": "e44ecd7358e8282c823e9f38085dff6a056b1dd9bb8ddcb3863f88f6a6221540",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "pn-self-check",
+      "slug": "a-final-review-for-your-working-plan",
+      "legacyHref": "/library/pn-self-check",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-self-check",
+      "sourcePath": [],
+      "sourceSha256": "a717f4f68c2c44bae04053494cb39a07226094c759e61302433296a636cb769b",
+      "readingSha256": "ad5ff0b2957fb5ecb07bbbb0440ff035268a9b0543dcd80058956351f8cfc7d3",
+      "bodySha256": "8e50bb05be9c1f13ae39d54724e5c5b14933a5b9a664cb2342e059a1fb4f1663",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-facilitation-complete-review.json",
+        "receiptSha256": "e44ecd7358e8282c823e9f38085dff6a056b1dd9bb8ddcb3863f88f6a6221540",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
     }
   ]
 }
