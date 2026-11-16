@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-16",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "route": "/trainings/cultural-humility?version=licensing-integrity",
+  "method": "Operated the deployed page in the in-app browser and observed the accessibility state after each action.",
+  "checks": [
+    {"check": "Revised role introduction and fictional licensing scope are visible", "result": "passed"},
+    {"check": "Select the incorrect address-only knowledge-check answer", "result": "passed", "observed": "Explanatory feedback distinguishes a correct address from a usable entrance."},
+    {"check": "Select the daughter-as-interpreter response", "result": "passed", "observed": "Feedback distinguishes a family offer from verified qualification, suitability and the provider's preference."},
+    {"check": "Continue to the factual-record decision and select the observation-based response", "result": "passed", "observed": "Feedback separates verified missing details from the unresolved notebook-format question."},
+    {"check": "Continue to the final decision and select correction while retaining the supported finding", "result": "passed", "observed": "Feedback addresses any unmet interpreter request before the substantive explanation and preserves actual review routes and deadlines."},
+    {"check": "Complete the simulation", "result": "passed", "observed": "What you practiced and Try this week appear without numerical assessment scores."},
+    {"check": "Select See another path", "result": "passed", "observed": "The scenario returns to the initial role, background and four first-decision choices."}
+  ],
+  "limits": ["This is one observed browser path, separate from the exhaustive authored-graph route audit.", "Recorded media was not available on this page and was not tested by this check."]
+}
