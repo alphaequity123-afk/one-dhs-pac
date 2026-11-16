@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "6aa4d8dbaff4c544f8fd84c7e76241b726d1b2934aa51db4f424632c7569adfc",
+      "sourceSha256": "172bb5b9f70bd0f0f1bcb216d44327174785288c0173cecbeeb201f23dce4486",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -205,16 +205,16 @@
         {
           "version": "policy-program",
           "metrics": {
-            "words": 1337,
-            "sents": 106,
-            "asl": 12.61320754716981,
-            "fk": 6.2215967175173965,
-            "fog": 8.784998800468523,
-            "smog": 9.332746029280182,
-            "poly": 9.349289454001497,
-            "long": 19.82049364248317,
-            "short": 36.79245283018868,
-            "ease": 72.92234751838107
+            "words": 1438,
+            "sents": 79,
+            "asl": 18.20253164556962,
+            "fk": 11.260447703385505,
+            "fog": 13.623154521927432,
+            "smog": 12.83417316115088,
+            "poly": 15.855354659248956,
+            "long": 32.5452016689847,
+            "short": 10.126582278481013,
+            "ease": 46.75150270241724
           },
           "repeatedSentences": [],
           "namedWorkReferences": 0
@@ -240,7 +240,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "41dd9af54ccc80677646350351a29418e3797f591812747e96156052f8dbcc7c",
+      "sourceSha256": "7fbb505dfd47e4cf48f5cbd5ab14405cb65fbe68fb204bb5b4494ede0831cb10",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -416,16 +416,16 @@
         {
           "version": "policy-program",
           "metrics": {
-            "words": 1200,
-            "sents": 90,
-            "asl": 13.333333333333334,
-            "fk": 6.828166666666668,
-            "fog": 8.833333333333334,
-            "smog": 9.2995712137729,
-            "poly": 8.75,
-            "long": 22.75,
-            "short": 31.11111111111111,
-            "ease": 69.8561666666667
+            "words": 1395,
+            "sents": 75,
+            "asl": 18.6,
+            "fk": 11.694394265232976,
+            "fog": 14.14967741935484,
+            "smog": 13.219821797770464,
+            "poly": 16.774193548387096,
+            "long": 33.90681003584229,
+            "short": 12.0,
+            "ease": 44.34825806451616
           },
           "repeatedSentences": [],
           "namedWorkReferences": 0

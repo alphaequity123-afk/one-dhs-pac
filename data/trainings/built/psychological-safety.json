@@ -5091,7 +5091,7 @@
   },
   {
    "intro_by": "C8",
-   "intro": "If you write policy or guidance, the questions that change your work often arrive as small doubts. I have found that how I phrase a doubt decides whether it gets checked or defended. Here you raise a gap in a senior colleague’s draft, co-lead a workgroup where a county question gets brushed off, and report back on what the comments changed.",
+   "intro": "If you write policy or guidance, a small discrepancy can raise a question that needs an answer before staff rely on the draft. I have learned to state what I observed and what remains uncertain without treating careful wording as a guarantee of another person’s response. Here, you review a colleague’s bulletin, respond to a county question and report what comments actually changed.",
    "cast": [
     {
      "role": "lead-author",
@@ -5123,13 +5123,13 @@
    "level": "intermediate",
    "title": "The Draft Bulletin",
    "learner_role": "You are a Human Services Program Consultant. You draft and review bulletins and guidance for counties and lead agencies, co-lead stakeholder workgroups, and carry questions to the people who decide policy. You do not approve bulletins yourself.",
-   "background": "Your program is changing how people request a review of their services. A senior consultant is lead author on the bulletin to counties and lead agencies, and the program manager approves it. You co-lead a workgroup of county representatives, lead-agency staff and a disability advocate, with a program specialist as your co-facilitator. On this project’s own plan, the bulletin goes to the program manager for approval in three weeks.",
+   "background": "In this fictional program, a bulletin will explain a changed process for requesting a service review, with approval scheduled in three weeks. A senior consultant leads the draft, the program manager approves it, and you co-facilitate a workgroup with county staff, lead-agency staff and a disability advocate. The phone and identification conditions used in the exercise are illustrative, so actual guidance must be checked against the current requirements for the relevant program. Your role includes proposing edits and raising questions, while final approval remains with the program manager.",
    "start": "d1-the-draft",
    "decisions": [
     {
      "id": "d1-the-draft",
      "recovery": false,
-     "setup": "Reviewing the draft, you notice the paragraph on how to request a review names only the web form. The current program source you are checking against also lists a phone line. You are not sure whether the phone option applies to this request type. The lead author has written guidance for this program for years and is protective of the drafts. Draft comments are due tomorrow.",
+     "setup": "The draft names only a web form, while the current source you are checking also lists a phone route with a condition you have not yet verified. The lead author has extensive program experience, and draft comments are due tomorrow. You have identified a possible omission, but do not yet know whether the phone route applies to this type of request.",
      "prompt": "You have found a possible gap in a senior colleague’s draft. How do you raise it?",
      "choices": [
       {
@@ -5140,15 +5140,15 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The lead author replies that afternoon. The phone line does apply, but only for people who cannot use the web form; the source puts that in a footnote. The lead author adds a sentence to the paragraph and thanks you for the specific pointer. You did not have to prove why the gap was there, and no one had to defend their care for access.",
+       "consequence": "The lead author checks the source and confirms that the fictional phone route applies when a person cannot use the web form. The draft is revised to explain that condition, with the program manager’s approval still required before publication. The author thanks you for identifying the source, but the useful result is the verified clarification rather than a guarantee that this phrasing always avoids defensiveness.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You named what you saw, why it might matter to a reader, and what you did not know. That gave the lead author something to check instead of something to defend. Build on it by using the same shape when someone raises a doubt about your own draft."
+         "text": "You supplied an observation and source for verification while acknowledging what you had not determined. That made the question specific; the author remained responsible for examining it regardless of tone."
         },
         {
          "style": "another-perspective",
-         "text": "For a senior author who is protective of the drafts, a specific line and a source is easy to receive. A broader charge would have called for a defense of character."
+         "text": "Experience can help interpret a source, but does not make the draft immune from review. A precise question supports that review without predicting whether the author will find it easy to receive."
         },
         {
          "style": "reflective-prompt",
@@ -5165,7 +5165,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The lead author reads “probably nothing” and resolves the comment without checking. The paragraph stays as it was. Your humility was real; it also told the reader the question could be set aside, and it was.",
+       "consequence": "The lead author marks the comment resolved without checking the source or changing the paragraph, so the possible omission remains unexamined. Your tentative wording did not cause an obligation to ignore it; the author still needed to assess the substantive question. You can follow up with the source location and ask for verification before the draft proceeds.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -5186,7 +5186,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The lead author spends the next ten minutes explaining that nothing was hidden. Which option applies to this request type gets lost in the defense, though a footnote in the source would have settled it. Others at the review are careful what they say for the rest of the meeting.",
+       "consequence": "The lead author disputes the implication that information was deliberately hidden, and the meeting ends without checking the source condition. The access question remains legitimate even though your phrasing added a possible motive that the paragraph does not establish. Returning to the exact wording and source would focus the review without guaranteeing a particular reaction from the author.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5194,7 +5194,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the lead author, being told in front of peers that the draft hides something is hard to hear as a question. The room learned that raising access issues sounds like an accusation."
+         "text": "The author disputed the implied motive, while the applicability question remained unanswered. Address that distinction without assuming what everyone else learned or felt during the exchange."
         }
        ],
        "next": "d2-the-workgroup"
@@ -5207,15 +5207,15 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The phone line now appears with no condition, though the source limits it to people who cannot use the web form. The lead author notices the edit the next day and is unsure who made it or why. The question of which option applies was never asked; you answered it yourself, without the authority or the footnote.",
+       "consequence": "You add the phone route without its source condition, leaving the shared draft with a broader instruction than the fictional program source supports. The lead author asks for the basis of the change when reviewing it the next day, and the applicability question remains unresolved. Proposing an edit is within your drafting role, but an unverified change should be identified for review rather than treated as settled guidance.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Initiative is useful. It does not make you the approver of the bulletin, and a silent edit skips the person who knows the conditions. A clear question gets the answer from the person who holds it."
+         "text": "A proposed edit can be appropriate in a shared draft. Verify its basis, flag uncertainty and follow the review process; making an edit does not grant final approval authority."
         },
         {
          "style": "another-perspective",
-         "text": "For the lead author, an unexplained change in the draft makes the shared document feel less safe to work in."
+         "text": "The author asked for the basis of the revision. Provide the source and clarify the unverified condition rather than assuming how the change affected confidence in the shared document."
         }
        ],
        "next": "d2-the-workgroup"
@@ -5236,7 +5236,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "You say, “I’ve read the FAQ, and it doesn’t say what happens without an ID. That’s a real gap. I’ll take it to the person responsible for the form requirements and report back at the next meeting, before the bulletin goes for approval.” The county representative adds that two people in her county have no state ID right now. The disability advocate says the same question has come up elsewhere. Your co-facilitator adds the item to the notes. After the meeting, you mention to your co-facilitator, privately, that the reply about the website cut off a useful question.",
+       "consequence": "You acknowledge that the FAQ does not answer the question and refer it to the person responsible for the form, with a status update before bulletin approval. The county representative and advocate describe examples without sharing unnecessary personal details, and your co-facilitator records the unresolved issue. You also discuss the dismissive reply with your co-facilitator through the appropriate working relationship rather than treating referral alone as repair. If the answer is delayed, the program manager must assess its effect on approval instead of relying on an unsupported form instruction.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -5244,7 +5244,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the county representative, questioning the state in front of peers carries a risk. Hearing the state co-lead say “that’s a real gap” changes what the next question costs."
+         "text": "The county representative supplied additional evidence after the gap was acknowledged. Follow through on that evidence without claiming the exchange determines what future questions will cost her."
         },
         {
          "style": "reflective-prompt",
@@ -5261,15 +5261,15 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The tone recovers. The county representative says thank you. The point about the website stands uncorrected, and the answer you promised will arrive after the bulletin is approved, when it can no longer change anything.",
+       "consequence": "The county representative thanks you, but you have offered only a check after approval and have not corrected the claim that the FAQ answers her question. The issue may require a later correction or amendment, but it has no defined route into the current approval decision. A warmer response does not establish that the concern has been resolved or that the earlier exchange no longer matters.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Warmth repaired the tone, which matters. A report back after approval tells partners what happened but cannot change the bulletin. Bringing the answer back before the bulletin closes makes the thanks real."
+         "text": "The response acknowledged the question but left its timing outside the current approval process. Bring the issue to the program manager before approval and keep partners informed of any delay."
         },
         {
          "style": "normalize-reframe",
-         "text": "Smoothing over a tense moment with partners is a common reflex. The tension came from a gap in the answer, and only an answer closes it."
+         "text": "A supportive tone can help a discussion, but does not itself resolve a substantive gap or a dismissive response. Address both through appropriate follow-through."
         }
        ],
        "next": "r2-asked-again"
@@ -5282,7 +5282,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The disability advocate pauses, then says she can speak about the people she has worked with, not for everyone, and that it varies. The county representative’s question about what happens without an ID is still unanswered. Someone has been asked to stand in for a whole group, and the form requirement has not been examined.",
+       "consequence": "The advocate describes variation among people she has worked with and explains the limits of that experience. That information may help identify barriers, but it does not determine what the form requires or how a person without identification can proceed. The county question still needs an answer from the responsible program area, without making the advocate’s account stand for everyone.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5290,7 +5290,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the disability advocate, being asked to represent everyone she works with, on the spot, is a burden. She answered carefully because the question asked too much of her."
+         "text": "Her account is useful within its stated limits. Do not turn a contribution based on experience into responsibility for establishing a program requirement or representing a whole group."
         }
        ],
        "next": "r2-asked-again"
@@ -5303,7 +5303,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The workgroup is pleased. After the meeting, the program manager tells you the form requirements are not the program’s to change on the spot. The question goes to the person responsible for the requirement, and you will have to tell the partners that your promise was ahead of the facts.",
+       "consequence": "After the meeting, the program manager explains that you cannot authorize removal of the identification requirement and refers the question for verification. You now need to correct your promise promptly, explaining what is being checked and when partners will receive a status update. Their response to that correction is not established, and the form requirement remains unresolved.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5311,7 +5311,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the county representative, a promise taken back is worse than an honest “I don’t know yet. Here is who will check.”"
+         "text": "Correct the promise before partners rely on it and explain the verification route. You cannot determine in advance whether they prefer that response or how it affects their confidence."
         }
        ],
        "next": "d3-the-report-back"
@@ -5332,7 +5332,7 @@
         "trust": "high",
         "engagement": "medium"
        },
-       "consequence": "You say, “Thank you for asking again. The FAQ doesn’t answer it. I’ll take it to the person responsible for the form requirements and bring the answer to the next meeting.” The county representative says that helps. The disability advocate says she would like to see the answer too. It took a second ask; the next person may not make one.",
+       "consequence": "You acknowledge that the FAQ does not answer the question, refer it for verification and commit to updating the next meeting before approval. The county representative says that helps, and the advocate asks to receive the answer as well. You identify how to escalate a delayed or material answer to the program manager, without promising that the field will change. The second request has exposed a gap in your earlier response that still needs reliable follow-through.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -5340,7 +5340,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the county representative, coming back to a question after a rebuke took effort. Being thanked for it makes it easier for others in the workgroup to do the same."
+         "text": "The county representative has had to repeat an unanswered question. Give an accurate status and reliable return rather than assuming that thanks alone makes future participation easier."
         }
        ],
        "next": "d3-the-report-back"
@@ -5353,7 +5353,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "She agrees. After the meeting you talk, promise to find out, and send her question to the person responsible for the form requirements. The rest of the workgroup, including the advocate who has heard the same question elsewhere, never hears the answer. A question about everyone without an ID has become one county’s private issue.",
+       "consequence": "The county representative agrees to speak afterward, and you refer the question following that conversation. No plan has been made to return the general answer to the workgroup, although others have identified the same issue. The private discussion can be useful for details, but the shared requirement still needs a suitable update before the bulletin’s approval.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5374,7 +5374,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "She says, “Okay,” and mutes. You know the FAQ does not answer her question. Pointing back to it repeats the first rebuke in a politer form. The workgroup has now seen the same question turned away twice. Her email arrives that afternoon, and the program manager forwards it to the person responsible for the form requirements.",
+       "consequence": "She acknowledges the link, then emails the unanswered question that afternoon, and the program manager refers it to the person responsible for the form. The referral has now occurred, but your response in the meeting did not identify the FAQ’s gap or establish a return date. You still need to correct the account of what the FAQ answers and report the verified result to the workgroup.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5382,7 +5382,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the county representative, the link says the problem is her reading, not the form."
+         "text": "The repeated link did not answer the question she asked. Acknowledge that limitation without interpreting her brief response as acceptance or assigning feelings to her."
         }
        ],
        "next": "d3-the-report-back"
@@ -5392,7 +5392,7 @@
     {
      "id": "d3-the-report-back",
      "recovery": false,
-     "setup": "The workgroup’s written comments are in, and the program manager has made decisions on them. Two suggestions changed the bulletin’s wording. One, to shorten the response timeline, was not adopted because the timeline is set outside the program. The ID field question is with the person responsible for the form requirements and has no answer yet. Your co-facilitator drafts the update to the workgroup: “Thank you for your 14 comments. All concerns have been addressed.”",
+     "setup": "The program manager has approved two wording suggestions and declined a shorter timeline because its governing requirement is outside this program’s authority to alter. Those decisions do not establish that any phone-route problem left earlier has been resolved; it still requires verification if unaddressed. The identification question has been referred to the person responsible for the form and remains unanswered, including after any promise you made to remove the field. Your co-facilitator drafts a thank-you for fourteen comments claiming that all concerns have been addressed, while the bulletin is still awaiting final approval.",
      "prompt": "What do you send the workgroup?",
      "choices": [
       {
@@ -5403,7 +5403,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The update is longer than a thank-you and much more useful. A lead-agency member writes back that it is the first time she has seen which comments changed a bulletin. The county representative asks to hear when the ID answer arrives, and you add her to the list. The member who asked to shorten the timeline replies that she disagrees with the outcome, and understands it.",
+       "consequence": "You identify the two approved wording changes, explain the governing limit on the timeline and distinguish each unresolved question from completed review. You correct any unsupported promise about the identification field and give the responsible contact and next status date, including what happens if the answer is delayed. The program manager receives the unresolved issues before deciding whether the bulletin can proceed, while partners receive the same substantive account without unnecessary personal information. Some may disagree with the decisions; an accurate update does not require or establish their endorsement.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -5411,7 +5411,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For partners who spent time writing comments, seeing their own suggestion named, adopted or not, is the evidence that the invitation was real."
+         "text": "A specific account lets partners check how their comments were understood and used. It can support scrutiny even when they disagree with a decision or identify another unresolved issue."
         }
        ],
        "next": "end"
@@ -5424,7 +5424,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "Members feel thanked. None of them can tell whether their own comment mattered. The member whose timeline suggestion was not adopted will find out by reading the bulletin. The ID question drops out of view.",
+       "consequence": "The message thanks members but does not identify the adopted changes, reasons for declining the timeline suggestion or the unresolved identification question. Members would have to compare the final bulletin with their comments to infer what happened, and that comparison would not explain the pending requirement. The update has omitted relevant status information regardless of whether recipients appreciate the thanks.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -5453,7 +5453,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For the workgroup, a claim that all concerns were addressed, followed by a public correction, makes the next update harder to believe."
+         "text": "The county representative has challenged a completion claim with a specific unresolved question. Correct the status and follow through without claiming to know how every member views the next update."
         }
        ],
        "next": "end"
@@ -5466,11 +5466,11 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "Weeks pass with no word to the workgroup. Decisions already made sit unreported. When the account finally arrives, the bulletin is approved and nothing in it can change. Partners who wondered whether their comments mattered have had a long time to decide they did not.",
+       "consequence": "You delay the update while decisions already made remain unreported and the identification question is still pending. The workgroup does not receive a chance to identify misunderstandings before the scheduled approval, unless the process is changed. Later correction remains possible, but it does not replace giving the program manager and contributors an accurate account of current uncertainty.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Wanting a complete account is careful. A mixed account now, with the open item named, is more useful than a complete one after nothing can change."
+         "text": "Report settled decisions and open questions now, with the next review date and the implications for approval. A later final account cannot substitute for information needed at the current decision point."
         },
         {
          "style": "reflective-prompt",
