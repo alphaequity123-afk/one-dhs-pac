@@ -107,3 +107,28 @@ def validate_composite(master, profile, plan):
     for name in ('wav', 'mp3'):
         assert sha(master[name]) == master[name + 'Sha256']
     return checkpoint
+
+
+def validate_master(spec, profile):
+    """Accept an original render or a verified assembly with the same canonical plan."""
+    master = read(spec['manifest'])
+    if master.get('provenanceKind') != 'selected-voice-composite-v1':
+        return validate_source(spec, profile)
+    plan, verification = read(spec['dialogue']), read(spec['verification'])
+    checkpoint = validate_composite(master, profile, plan)
+    assert master['profileId'] == verification['profileId'] == profile['profileId']
+    assert master['profileVersion'] == profile['version'] and master['profileLocked']
+    assert verification['status'] == 'passed'
+    assert verification['provenanceKind'] == master['provenanceKind']
+    assert verification['fingerprint'] == master['fingerprint']
+    assert verification['passesSourceAndIdentityVerification'] and verification['passesFormat']
+    # Source renders passed their engine checks; composite word review remains separate.
+    assert verification['passesLoudness']
+    for name in ('wav', 'mp3'):
+        assert verification[name + 'Sha256'] == master[name + 'Sha256']
+    assert -18 <= verification['loudness']['integratedLufs'] <= -14
+    assert verification['loudness']['truePeakDbtp'] <= -1
+    assert master['identitySimilarityMinimum'] >= .93
+    assert [t['index'] for t in master['turnTimings']] == [t['index'] for t in plan['turns']]
+    return {'spec': spec, 'plan': plan, 'master': master, 'checkpoint': checkpoint,
+            'fingerprint': master['fingerprint']}

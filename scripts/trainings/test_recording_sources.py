@@ -3,8 +3,9 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
-from recording_sources import selected_rows, sha
+from recording_sources import selected_rows, sha, validate_master
 
 
 class TakeSelectionTests(unittest.TestCase):
@@ -56,6 +57,41 @@ class TakeSelectionTests(unittest.TestCase):
                 self.audit_path.write_text(json.dumps(audit), encoding='utf8')
                 with self.assertRaises(AssertionError):
                     selected_rows(self.plan, self.selection, self.sources)
+
+
+class CompositeVerificationTests(unittest.TestCase):
+    """Test the final verification gate after source provenance has been validated."""
+    def test_rejects_other_master_receipt_and_failed_loudness(self):
+        profile = {'profileId': 'selected-profile', 'version': 1}
+        master = {'provenanceKind': 'selected-voice-composite-v1', 'profileId': 'selected-profile',
+                  'profileVersion': 1, 'profileLocked': True, 'fingerprint': 'assembly-a',
+                  'wavSha256': 'wav-a', 'mp3Sha256': 'mp3-a', 'identitySimilarityMinimum': .99,
+                  'turnTimings': [{'index': 501}]}
+        verification = {'status': 'passed', 'provenanceKind': master['provenanceKind'],
+                        'profileId': profile['profileId'], 'fingerprint': 'assembly-a',
+                        'wavSha256': 'wav-a', 'mp3Sha256': 'mp3-a',
+                        'passesSourceAndIdentityVerification': True, 'passesFormat': True,
+                        'passesLoudness': True, 'loudness': {'integratedLufs': -16, 'truePeakDbtp': -4}}
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            spec = {key: root / (key + '.json') for key in ['dialogue', 'manifest', 'verification']}
+            spec['dialogue'].write_text(json.dumps({'turns': [{'index': 501}]}))
+            spec['manifest'].write_text(json.dumps(master))
+            for key, value in [(None, None), ('fingerprint', 'other'), ('wavSha256', 'other'),
+                               ('mp3Sha256', 'other'), ('passesLoudness', False),
+                               ('loudness', {'integratedLufs': -16, 'truePeakDbtp': 0})]:
+                with self.subTest(key=key):
+                    changed = copy.deepcopy(verification)
+                    if key:
+                        changed[key] = value
+                    spec['verification'].write_text(json.dumps(changed))
+                    with patch('recording_sources.validate_composite', return_value={'turns': []}) as provenance:
+                        if key:
+                            with self.assertRaises(AssertionError):
+                                validate_master(spec, profile)
+                        else:
+                            self.assertEqual(validate_master(spec, profile)['fingerprint'], 'assembly-a')
+                        provenance.assert_called_once()
 
 
 if __name__ == '__main__':
