@@ -1,47 +1,61 @@
+import Image from "next/image";
 import Link from "next/link";
 import { AskForm } from "@/components/ask-form";
-import { AreaPicker, FamilyPicker } from "@/components/family-picker";
-import { AREAS, AREA_COOKIE, parseArea } from "@/lib/workforce/areas";
-import { JOB_FAMILIES } from "@/lib/workforce/matrix";
-import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
-import { cookies } from "next/headers";
+import { HeroMotion } from "@/components/hero-motion";
+import { DSD_SITE } from "@/lib/workforce/area-doors";
+import "./home.css";
 
-/** What colleagues most often come to do. Each opens Ask with the question already asked. */
-const TASKS: Array<[string, string]> = [
-  ["Plan an accessible meeting", "How do I plan a meeting so everyone can take part?"],
-  ["Work with an interpreter", "How do I arrange and work well with an interpreter?"],
-  ["Handle an accommodation request", "What do I do when an employee asks for a reasonable accommodation?"],
-  ["Respond to a discrimination concern", "What do I do when someone raises a discrimination or harassment concern?"],
-  ["Prepare for community engagement", "How do I prepare to engage a community about a service change?"],
-  ["Analyze a decision for equity", "How do I carry out an equity analysis on a proposed decision?"],
-  ["Write in plain language", "How do I rewrite a notice in plain language?"],
-  ["Give difficult feedback", "How do I give a colleague difficult feedback respectfully?"],
-];
+/**
+ * The landing page as originally approved (the One DSD home: full-width hero with its short motion loop, the title,
+ * then three ways in). Owner rule 2026-11-15: the landing page stays as designed; only inner pages get calmer.
+ */
+const pathways = [
+  { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Courses, trainings and readings to build your understanding.", href: "/learn", action: "Open Learn" },
+  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Work through a real decision, meeting, process or review.", href: `${DSD_SITE}/practice`, action: "Open Practice" },
+  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Minnesota communities, their history and how to connect well.", href: "/library?collection=minnesota-communities", action: "Open Communities" },
+] as const;
 
-export default async function HomePage() {
-  const jar = await cookies();
-  const family = parseFamily(jar.get(FAMILY_COOKIE)?.value);
-  const area = parseArea(jar.get(AREA_COOKIE)?.value);
-  const familyTitle = JOB_FAMILIES.find(f => f.id === family)?.title;
-  return <>
-    <section className="hero"><div className="shell">
-      <h1>People, Access and Culture</h1>
-      <p className="lede">Ask a question about your work, or start from a task.</p>
-      <div className="pickers"><FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
-      <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} /></div>
-      <AskForm compact />
-      <ul className="tasks" aria-label="Common tasks">{TASKS.map(([label, question]) => <li key={label}><Link href={`/ask?q=${encodeURIComponent(question)}`}>{label}</Link></li>)}</ul>
-    </div></section>
-    <div className="shell">
-      <h2>Browse</h2>
-      <ul className="cards">
-        <li className="card"><h3><Link href="/work">Your work</Link></h3><p>{familyTitle ? `What fits ${familyTitle.toLowerCase()} first, and work from other job families.` : "What fits your job family first."}</p></li>
-        <li className="card"><h3><Link href="/areas">Across DHS</Link></h3><p>Each administration, office and division, and what concerns its work.</p></li>
-        <li className="card"><h3><Link href="/learn">Learn</Link></h3><p>Courses by outcome and level.</p></li>
-        <li className="card"><h3><Link href="/library">Library</Link></h3><p>Policies, tools and readings.</p></li>
-        <li className="card"><h3><Link href="/library?collection=minnesota-communities">Minnesota communities</Link></h3><p>Histories, perspectives and organizations.</p></li>
-        <li className="card"><h3><Link href="/dsd">Disability Services Division</Link></h3><p>Division policies, data and tools.</p></li>
-      </ul>
+export default function HomePage() {
+  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
+  return <div className="dsd-home od">
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="pilot-wrap home-title">
+        <h1 id="home-title">People, Access and Culture</h1>
+        <p>Learning, guidance and tools for equity in the work and workplace of the Minnesota Department of Human Services.</p>
+      </div>
+      <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
+    </section>
+
+    <div className="pilot-wrap">
+      <section className="pilot-section pilot-task" aria-label="Ask">
+        <AskForm compact />
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-explore">
+        <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
+        <p>People, programs and partnerships across the Department of Human Services.</p>
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-pathways">
+        <h2 id="pilot-pathways">Three ways in</h2>
+        <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
+          <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 760px) 33vw, 100vw" />
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <Link className="pilot-secondary" href={item.href}>{item.action}</Link>
+          </div>
+        </li>)}</ul>
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-more">
+        <h2 id="pilot-more">For your work</h2>
+        <ul className="pilot-list">
+          <li><Link href="/work"><strong>Your work</strong><span>What fits your job family first, and work from other job families.</span></Link></li>
+          <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>A narrated training with a version for each job family.</span></Link></li>
+          <li><Link href="/library?collection=cultural-calendar"><strong>Cultural calendar</strong><span>Observances across Minnesota communities.</span></Link></li>
+        </ul>
+      </section>
     </div>
-  </>;
+  </div>;
 }
