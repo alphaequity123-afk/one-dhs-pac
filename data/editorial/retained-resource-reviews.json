@@ -558,6 +558,111 @@
           "Written-course acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-099af27c26b3fe66886c8d7e",
+      "slug": "gc-advising-decision-makers",
+      "legacyHref": "/courses/gc-advising-decision-makers",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-advising-decision-makers.json",
+      "sourceRecordId": "gc-advising-decision-makers",
+      "sourcePath": [],
+      "sourceSha256": "cfc694c66b54f156d084852ddc87ee76b69e572cbdca029695c69707e90c7a16",
+      "readingSha256": "580044c33ca33df1ba8a90a240730618b570c0d2468ccb957e53f6d21dcc641d",
+      "bodySha256": "6fda87f7811cc67b7a9b3c31b178d6295f72c100b4d68c913f0b9af398af1152",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-advising-complete-review.json",
+        "receiptSha256": "2042d81f65cf7c6c3c27ce0f2874d20aec0512222b558a7561e7ec4f44a624f6",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-2cd53541f789cae5d4f6f17a",
+      "slug": "gc-advising-decision-makers--the-adviser-s-role-advising-is-not-deciding",
+      "legacyHref": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-advising-decision-makers.json",
+      "sourceRecordId": "gc-advising-decision-makers",
+      "sourcePath": [],
+      "sourceSha256": "cfc694c66b54f156d084852ddc87ee76b69e572cbdca029695c69707e90c7a16",
+      "readingSha256": "7f014c37768222c6025f316d21afbf2b493bdf5cb951654ed78169f7aa63a22c",
+      "bodySha256": "7cea70e6394ed6fb887139ead9acabe740851af750635e4f9b06888d48d9a308",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-advising-complete-review.json",
+        "receiptSha256": "2042d81f65cf7c6c3c27ce0f2874d20aec0512222b558a7561e7ec4f44a624f6",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-36b117329e7ccb9aec4c4d10",
+      "slug": "gc-advising-decision-makers--preparing-an-options-brief-that-shows-the-tradeoff",
+      "legacyHref": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-advising-decision-makers.json",
+      "sourceRecordId": "gc-advising-decision-makers",
+      "sourcePath": [],
+      "sourceSha256": "cfc694c66b54f156d084852ddc87ee76b69e572cbdca029695c69707e90c7a16",
+      "readingSha256": "0325732b9a96baa65c5fabd501dc585323f78a556c384798b39b7445f019e5a9",
+      "bodySha256": "735e148d00e35d1fd62daff4bba5514ada03e3e8c03ef80dea434369361289b0",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-advising-complete-review.json",
+        "receiptSha256": "2042d81f65cf7c6c3c27ce0f2874d20aec0512222b558a7561e7ec4f44a624f6",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-5564c2452d97c6c1f63554ee",
+      "slug": "gc-advising-decision-makers--saying-the-uncomfortable-part-across-a-power-diffe",
+      "legacyHref": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-advising-decision-makers.json",
+      "sourceRecordId": "gc-advising-decision-makers",
+      "sourcePath": [],
+      "sourceSha256": "cfc694c66b54f156d084852ddc87ee76b69e572cbdca029695c69707e90c7a16",
+      "readingSha256": "08feda453824e9fe93ee70fcb7bda4ab3b28995a1bfb00ec26d6e0161693afba",
+      "bodySha256": "48e01d980b445202599981f14ea14918389966d93a61ed7c2819bbbec31d8e93",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-advising-complete-review.json",
+        "receiptSha256": "2042d81f65cf7c6c3c27ce0f2874d20aec0512222b558a7561e7ec4f44a624f6",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-77d90287413ddf56e36fda12",
+      "slug": "gc-advising-decision-makers--after-the-decision-explaining-it-and-learning-from",
+      "legacyHref": "/courses/gc-advising-decision-makers/gc-advising-decision-makers-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-advising-decision-makers.json",
+      "sourceRecordId": "gc-advising-decision-makers",
+      "sourcePath": [],
+      "sourceSha256": "cfc694c66b54f156d084852ddc87ee76b69e572cbdca029695c69707e90c7a16",
+      "readingSha256": "e46500c070639050c2ba0a0eafbd6508d2a17929e0c01663a218000a24778b4b",
+      "bodySha256": "cccf67ca98d366f15ff59ebb987c9325d781a485bb9ad084bd2654f2596941a5",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final current reading after complete written-course review and recorded guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-advising-complete-review.json",
+        "receiptSha256": "2042d81f65cf7c6c3c27ce0f2874d20aec0512222b558a7561e7ec4f44a624f6",
+        "limitations": [
+          "Written-course acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
