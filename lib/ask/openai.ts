@@ -38,7 +38,7 @@ export async function embed(texts: string[]): Promise<number[][]> {
   return result.data.sort((a, b) => a.index - b.index).map(row => row.embedding);
 }
 
-type ResponsesReply = { output?: Array<{ type: string; content?: Array<{ type: string; text?: string }> }>; output_text?: string };
+type ResponsesReply = { status?: string; output?: Array<{ type: string; content?: Array<{ type: string; text?: string }> }>; output_text?: string };
 
 function replyText(reply: ResponsesReply): string {
   if (typeof reply.output_text === "string") return reply.output_text;
@@ -53,6 +53,7 @@ export async function respond(options: { model: string; instructions: string; in
     ...(options.maxOutputTokens ? { max_output_tokens: options.maxOutputTokens } : {}),
     ...(options.json ? { text: { format: { type: "json_object" } } } : {}),
   }, options.timeoutMs ?? 90_000);
+  if (reply.status && reply.status !== "completed") throw new Error(`OpenAI response was not completed: ${reply.status}`);
   return replyText(reply);
 }
 
@@ -77,7 +78,11 @@ export async function respondStream(options: { model: string; instructions: stri
     let event: { type?: string; delta?: string; response?: { status?: string; error?: { message?: string } | null } };
     try { event = JSON.parse(payload); } catch { return; }
     if (event.type === "response.output_text.delta" && typeof event.delta === "string") { text += event.delta; options.onDelta(event.delta); }
-    else if (event.type === "response.completed") finished = true;
+    else if (event.type === "response.completed") {
+      if (event.response?.status && event.response.status !== "completed") throw new Error("OpenAI response was not completed");
+      finished = true;
+    }
+    else if (event.type === "response.incomplete") throw new Error("OpenAI response exceeded its output budget");
     else if (event.type === "response.failed" || event.type === "error") throw new Error(`OpenAI stream failed: ${event.response?.error?.message ?? "unknown"}`);
   };
   for await (const chunk of response.body as unknown as AsyncIterable<Uint8Array>) {
@@ -86,6 +91,6 @@ export async function respondStream(options: { model: string; instructions: stri
     while ((at = pending.indexOf("\n")) >= 0) { handle(pending.slice(0, at).replace(/\r$/, "")); pending = pending.slice(at + 1); }
   }
   if (pending.trim()) handle(pending.trim());
-  if (!finished && !text.trim()) throw new Error("OpenAI stream ended without an answer");
+  if (!finished) throw new Error("OpenAI stream ended before completion");
   return text;
 }

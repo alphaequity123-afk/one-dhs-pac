@@ -50,7 +50,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
         if (!line.trim()) return;
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(written); }
-        else if (event.type === "restart") { written = ""; }
+        else if (event.type === "restart") { written = ""; show(""); }
         else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? []); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };

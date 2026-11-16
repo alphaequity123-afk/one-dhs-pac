@@ -25,7 +25,7 @@ export type AskProgress = { type: "text"; delta: string } | { type: "restart" };
 /** Time allowed for re-ordering the passages before writing begins. Zero skips it, which keeps the answer fast. */
 const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS ?? 0) || 0);
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
-const answerTokens = () => Math.max(200, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 420) || 420);
+const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
 export type AskOptions = { family?: string | null; area?: string | null };
 
