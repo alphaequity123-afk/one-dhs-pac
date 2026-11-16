@@ -1,0 +1,735 @@
+{
+  "date": "2026-11-16",
+  "status": "partial_review",
+  "countsAsCompleteCourseReview": false,
+  "reason": "Correct confidentiality and reporting across the shared check, all-staff and enterprise-services decisions, recovery branches and facilitator guidance. Reviewed each affected assessment as a unit; preserve branch IDs and progression. Weaker reporting options concern overpromising or lack of explanation, not reporting itself.",
+  "sources": [
+    "https://mn.gov/mmb-stat/policies/1432-respectful-workplace-policy.pdf",
+    "https://mn.gov/mmb-stat/policies/1436-harassmentdiscriminationprohibited.pdf",
+    "https://mn.gov/dhs/assets/discrimination-harassment-retaliation_tcm1053-646912.pdf"
+  ],
+  "changes": [
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "segments",
+        0,
+        "scenes",
+        2,
+        "on_screen",
+        1
+      ],
+      "before": "Better teams reported more errors",
+      "after": "Reported errors need context"
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "segments",
+        5,
+        "check",
+        "options",
+        0,
+        "text"
+      ],
+      "before": "Thank them, say the jokes are not okay, describe routes such as their supervisor, Human Resources or the Equal Opportunity and Access Division, and ask what they want next.",
+      "after": "Thank them, explain the limits of confidentiality and the DHS reporting expectation, and discuss the appropriate route and support they would like."
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "segments",
+        5,
+        "check",
+        "options",
+        0,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "affirm-extend",
+          "text": "You took it seriously, kept the decision with the person, and made the routes concrete. Build on it by offering to go with them if they choose to report. If you supervise or manage, the answer changes: you report it right away, and you tell them that honestly."
+        },
+        {
+          "style": "feed-forward",
+          "text": "If they choose to tell their supervisor, it helps to mention honestly that a supervisor has to report a concern like this right away."
+        }
+      ],
+      "after": [
+        {
+          "style": "affirm-extend",
+          "text": "You took the concern seriously and explained your responsibilities without promising secrecy. DHS expects employees to promptly report these complaints to a supervisor or Equal Opportunity and Access. Support the person while following that route."
+        },
+        {
+          "style": "feed-forward",
+          "text": "Managers and supervisors have an immediate reporting duty under Policy 1436. Explain that distinction without implying that a peer can promise to leave a complaint unreported."
+        }
+      ]
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "segments",
+        5,
+        "check",
+        "options",
+        1,
+        "text"
+      ],
+      "before": "Write down what they told you and send it to Human Resources yourself today, so the concern reaches people who can act on it before anything like it happens again.",
+      "after": "Forward the account today without explaining your reporting responsibilities or discussing what support the colleague needs, assuming the formal process will address everything."
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "segments",
+        5,
+        "check",
+        "options",
+        1,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "normalize-reframe",
+          "text": "Wanting it to reach someone who can act is a caring instinct. As a colleague without a supervisor's duty, though, sending it without asking takes the choice away from the person it happened to."
+        },
+        {
+          "style": "compare-coach",
+          "text": "A stronger response shares the routes and asks what they want. Your note can support them, if and when they decide to use it."
+        }
+      ],
+      "after": [
+        {
+          "style": "normalize-reframe",
+          "text": "Reporting through the proper route is appropriate. The gap is leaving the colleague uninformed about your responsibilities and assuming that a report answers their immediate need for support."
+        },
+        {
+          "style": "compare-coach",
+          "text": "Explain the next step before making promises. Ask about support and provide a factual account through the appropriate route without conducting your own investigation."
+        }
+      ]
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "segments",
+        5,
+        "check",
+        "options",
+        2,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "compare-coach",
+          "text": "Finding out what happened is investigating, and it belongs to the people responsible for that process. It can also expose the colleague who confided in you."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "Whose decision is it whether the teammate hears about this, and when?"
+        }
+      ],
+      "after": [
+        {
+          "style": "compare-coach",
+          "text": "Trying to establish intent before reporting can delay the proper process and expose the colleague. Receive the account, explain your role and leave investigation to the authorized process."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "What information belongs in a factual report, and what questions should the authorized investigator examine?"
+        }
+      ]
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "segments",
+        5,
+        "check",
+        "options",
+        3,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "normalize-reframe",
+          "text": "Honoring their request is respectful, and as a peer you can keep it private. What it leaves out is the routes, which are what make their choice a real one."
+        },
+        {
+          "style": "compare-coach",
+          "text": "A stronger response keeps it private and still names the routes, so the decision stays with them and is an informed one."
+        }
+      ],
+      "after": [
+        {
+          "style": "normalize-reframe",
+          "text": "Respect for privacy matters, but an unconditional promise can conflict with reporting responsibilities. Being a peer does not remove the DHS expectation to promptly report these complaints."
+        },
+        {
+          "style": "compare-coach",
+          "text": "Explain what you can keep private, what needs to enter the appropriate process and which support options the person can choose."
+        }
+      ]
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        0,
+        "text"
+      ],
+      "before": "“Thanks for telling me. That's not okay, and you don't have to judge how serious it is. Would it help to go over who you could take this to? Your call.”",
+      "after": "“Thank you for telling me. That needs attention. Before I promise privacy, let me explain our reporting responsibilities and the support you can choose. What would help right now?”"
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "He nods slowly. You tell him this stays with you unless he decides otherwise. You go over the options together: the team lead, Human Resources, the Equal Opportunity and Access Division, a union representative and the Employee Assistance Program. You mention, honestly, that the team lead supervises the team, so if he tells the team lead, the team lead has to report a concern like this right away to Human Resources or the agency Affirmative Action Officer, and Human Resources or the Equal Opportunity and Access Division decide how it is classified. He says he wants to think overnight and may contact Human Resources first. You offer to go with him if he would like company. He says he will let you know, and his shoulders drop a little.",
+      "after": "He says he is worried about what happens next. You explain that DHS expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. The appropriate agency staff determine how the concern is classified; he does not need to prove a violation first. You also explain that the team lead has an immediate reporting duty as a supervisor. You discuss the appropriate route together and offer company while following the reporting expectation. He asks about support from his union representative, and you help him locate the contact. You do not promise an outcome or confront the other colleague."
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        0,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "affirm-extend",
+          "text": "You named it as not okay, lifted the burden of judging it, and left the choice with him. Build on it by checking in later in the week, without pushing him toward a decision."
+        },
+        {
+          "style": "another-perspective",
+          "text": "From his side, “I don't want to make it a thing” may be a worry about what happens next. Knowing the options and who decides can make that worry smaller."
+        },
+        {
+          "style": "feed-forward",
+          "text": "If you are ever there when it happens, a short interruption or a work question can redirect the moment, and a check-in afterward keeps him in control."
+        }
+      ],
+      "after": [
+        {
+          "style": "affirm-extend",
+          "text": "You took the concern seriously, explained your responsibilities and preserved choices about support without promising secrecy. Follow through on the reporting route and check what support would help next."
+        },
+        {
+          "style": "another-perspective",
+          "text": "His concern about what happens next deserves a clear explanation. Knowing the limits at the start is more dependable than learning later that a promise could not be kept."
+        },
+        {
+          "style": "feed-forward",
+          "text": "If you witness the behavior, a safe interruption and a later check-in can support him. Those actions accompany reporting duties rather than replace them."
+        }
+      ]
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        1,
+        "text"
+      ],
+      "before": "“That's not okay. Supervisors have to act on this kind of thing, so I'll let the team lead know today. That way it gets handled properly and you don't carry it alone.”",
+      "after": "“I will tell the team lead today. Once I send it, there is nothing else we need to discuss; he will handle everything.”"
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "His face changes. “Wait. I didn't say I wanted that.” You realize that once the team lead knows, he has to report a concern like this right away, before the newer team member has decided anything, and Human Resources or the Equal Opportunity and Access Division will decide how it is classified. The newer team member says he needs to think, and leaves the room more worried than when he came in.",
+      "after": "He asks what the team lead will do and whether the other colleague will know. You have not explained the reporting process or its limits, and you cannot promise how it will unfold. Telling the appropriate person is a valid step, but your assurance that everything will be handled leaves his questions and immediate need for support unanswered."
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        1,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "normalize-reframe",
+          "text": "Wanting it handled by someone with authority is a caring, common reaction. As a peer, though, you do not have a supervisor's duty to report, so going to the team lead first takes the decision away from him."
+        },
+        {
+          "style": "compare-coach",
+          "text": "A stronger move lays out the options, including the team lead, and is honest that telling a supervisor starts a report. Then he chooses."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "Whose next step is this, and what would help him take it?"
+        }
+      ],
+      "after": [
+        {
+          "style": "normalize-reframe",
+          "text": "The problem is not reporting through an appropriate route. It is promising a result and closing the conversation before explaining your responsibilities or hearing what support he needs."
+        },
+        {
+          "style": "compare-coach",
+          "text": "Explain the reporting expectation, distinguish what you know from what the agency process will determine, and ask about support without delaying the required next step."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "Which parts of the next step can you explain accurately, and which outcomes are outside your control?"
+        }
+      ]
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "decisions",
+        4,
+        "choices",
+        2,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "compare-coach",
+          "text": "Standing up for him is a generous impulse. Going to the colleague from another team on his behalf, without asking, means finding out what happened yourself and acting before he has chosen anything."
+        },
+        {
+          "style": "another-perspective",
+          "text": "From his side, a peer confronting the other colleague could make him visible in exactly the way he was trying to avoid."
+        },
+        {
+          "style": "feed-forward",
+          "text": "Try asking first: “Do you want to do anything about it? Here are the people you could go to, and I can come with you.”"
+        }
+      ],
+      "after": [
+        {
+          "style": "compare-coach",
+          "text": "Confronting the colleague yourself can expose the person who spoke to you and interfere with the proper process. Explain your reporting role rather than investigating or promising an informal resolution."
+        },
+        {
+          "style": "another-perspective",
+          "text": "A peer confronting the other colleague may create the exposure he fears without giving him an accurate account of the agency process."
+        },
+        {
+          "style": "feed-forward",
+          "text": "A useful opening is: “Here is what I need to report and where it goes. What support would help you while that happens?”"
+        }
+      ]
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "simulations",
+        0,
+        "practiced",
+        4
+      ],
+      "before": "Keeping a colleague's concern in their hands while making the options concrete",
+      "after": "Explaining reporting responsibilities while respecting a colleague's privacy and choices about support"
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "facilitator",
+        "preparation",
+        6
+      ],
+      "before": "DHS policy also directs supervisors to refer these complaints to the Equal Opportunity and Access Division and not to investigate them.",
+      "after": "DHS policy directs supervisors to promptly refer these complaints to Equal Opportunity and Access and consult that division about the appropriate action. Do not conduct an independent inquiry before referral."
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "facilitator",
+        "agenda",
+        3,
+        "notes",
+        0
+      ],
+      "before": "If a protected-class harassment or discrimination concern surfaces, thank the person, do not discuss it in the group, and offer to talk privately right after. A facilitator who supervises or manages reports it immediately to Human Resources or the agency Affirmative Action Officer under Policy 1436 and follows agency procedures, without waiting for the session to end. A facilitator who does not supervise shares the routes privately, asks what the person wants, and does not investigate or ask for proof.",
+      "after": "If a concern surfaces, thank the person and move discussion of personal details out of the group. Explain applicable reporting responsibilities and support routes. Managers and supervisors report protected-class allegations or incidents immediately under Policy 1436 and follow agency procedures without waiting for the session to end. DHS also expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. Do not promise secrecy or investigate the account yourself."
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "facilitator",
+        "talking_points",
+        5,
+        "say",
+        2
+      ],
+      "before": "The colleague's concern: whose decision is the next step, and what options does he have?",
+      "after": "The colleague's concern: what are your reporting responsibilities, and what choices about support can you explain?"
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "facilitator",
+        "talking_points",
+        6,
+        "say",
+        1
+      ],
+      "before": "As a peer, the strongest move kept the choice with the newer team member and was honest about what each route would set in motion.",
+      "after": "As a peer, explain the DHS employee reporting expectation and the support available. Avoid promising secrecy or treating support options as substitutes for reporting."
+    },
+    {
+      "file": "data\\trainings\\psychological-safety.json",
+      "path": [
+        "facilitator",
+        "when_tense",
+        5
+      ],
+      "before": "If you do not supervise, share the routes privately and ask what the person wants. Do not investigate or ask for proof.",
+      "after": "If you do not supervise, explain the DHS employee reporting expectation and share support routes privately. Do not promise secrecy, investigate or require proof before raising the concern."
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "text"
+      ],
+      "before": "Thank her for telling you and say it was not okay. Ask what she wants, name the routes she could use, and be honest about what you can keep private.",
+      "after": "Thank her, explain the DHS reporting expectation and limits of confidentiality, and ask what support would help while the concern follows the appropriate route."
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "She says she does not know yet; she did not want to make it a big thing. You tell her she does not have to decide whether it counts as harassment before raising it; sorting that out belongs to HR and the Equal Opportunity and Access Division. You name her options: her supervisor, HR, that division, her union representative, the Employee Assistance Program. You tell her that reporting is encouraged and that any of these routes is hers to use. You say that since you are not her supervisor, this stays with you unless she decides otherwise, and you offer to go with her if she reports. You ask whether she wants you to write down what she told you; she says yes, just for her. You do not go to the colleague.",
+      "after": "She says she had hoped the conversation could stay private. You acknowledge that wish and explain that DHS expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. You describe the appropriate route without deciding whether the account proves a violation. You also distinguish support from a union representative or the Employee Assistance Program from an agency report. She asks you to go with her while the concern is raised, and you agree. You keep the account factual, avoid circulating it among colleagues and do not confront the person she described."
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "affirm-extend",
+          "text": "You listened without judging how serious it was, and you kept the choice with her. Being honest about what you could keep private, and offering company rather than taking over, is what a colleague who is not a supervisor can do. Build on it: check in with her in a few days, without pressing for a decision."
+        },
+        {
+          "style": "another-perspective",
+          "text": "She came to you, not her supervisor. That may be because a supervisor has a duty to report, and she wanted time to think. Respecting that is part of why she trusted you."
+        },
+        {
+          "style": "feed-forward",
+          "text": "Know the routes before you need them. Find the current contacts for your HR business partner, the Equal Opportunity and Access Division and the Employee Assistance Program, and keep them where you can find them."
+        }
+      ],
+      "after": [
+        {
+          "style": "affirm-extend",
+          "text": "You explained your responsibilities before promising privacy and kept choices about support open. Follow the appropriate reporting route without investigating or requiring proof."
+        },
+        {
+          "style": "another-perspective",
+          "text": "She may need time to understand the process even though reporting responsibilities still apply. A clear explanation is more reliable than a promise that later has to be withdrawn."
+        },
+        {
+          "style": "feed-forward",
+          "text": "Know where to find current reporting contacts and support options. Explain the difference so that seeking support is not mistaken for making an agency report."
+        }
+      ]
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "normalize-reframe",
+          "text": "Wanting to fix it fast, and spare her the stress of a process, comes from care. But a quiet word is a decision about her situation, made for her. Ask the targeted person what they want before acting."
+        },
+        {
+          "style": "compare-coach",
+          "text": "Compare “I’ll talk to him” with “What would you like to happen? Here are the routes you could use.” The second keeps her in control."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "When you want to protect someone, how do you check that the help you have in mind is the help they want?"
+        }
+      ],
+      "after": [
+        {
+          "style": "normalize-reframe",
+          "text": "Wanting to stop the behavior quickly is understandable. An independent confrontation can expose her and interfere with the proper process; explain your reporting role instead."
+        },
+        {
+          "style": "compare-coach",
+          "text": "Compare a promise to settle it yourself with an explanation of where the concern goes and what support you can offer. The second is honest about your authority."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "What would help her understand the next step without promising control over an agency process?"
+        }
+      ]
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "text"
+      ],
+      "before": "Tell her you are going to forward this to HR today, because conduct like this has to be reported and she should not have to carry the weight of it alone.",
+      "after": "Say you will send the account to the agency and that the conversation is now finished, without explaining the process or asking what support she needs."
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "measures"
+      ],
+      "before": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "medium"
+      },
+      "after": {
+        "learning": "medium",
+        "trust": "low",
+        "engagement": "medium"
+      }
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "Her face changes. She asks you not to, and says she came to you because you are not her supervisor. You realize you were about to take her decision away from her.",
+      "after": "She asks whether the colleague will learn that she spoke to you and what happens after the report. You have not explained your responsibilities or the limits of what you can promise. Reporting through the appropriate route is valid, but ending the conversation leaves her questions about the process and support unanswered."
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "compare-coach",
+          "text": "You took the conduct seriously, which matters. But the duty to report immediately belongs to managers and supervisors. As a colleague, your part is to ask her first and encourage her to use a route, not to decide for her."
+        },
+        {
+          "style": "another-perspective",
+          "text": "From her side, telling one trusted colleague turned, in one sentence, into a report she did not choose. That can make her less likely to tell anyone next time."
+        }
+      ],
+      "after": [
+        {
+          "style": "compare-coach",
+          "text": "The gap is not the decision to use an appropriate reporting route. It is closing the conversation without explaining your responsibilities, the limits of confidentiality or available support."
+        },
+        {
+          "style": "another-perspective",
+          "text": "A colleague can need a clear explanation and support while reporting proceeds. Those needs do not disappear when the account reaches someone with formal responsibility."
+        }
+      ]
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        4,
+        "setup"
+      ],
+      "before": "She is still at your desk, about to leave. She has not decided anything, and she has not heard what routes she has.",
+      "after": "She is still at your desk, about to leave. You have not yet explained the reporting expectation, the process or the support she can choose."
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "text"
+      ],
+      "before": "Say, “That’s your decision, not mine. What would help right now?” Then name the routes she could use, and ask whether she wants a note of what she said.",
+      "after": "Say, “I need to be clear about my responsibilities and what I can promise. Let us go over the reporting route and the support that would help you.”"
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "She sits back down. She says she wants to think about it, and asks for the list of routes. She asks you to write a short note of what she said, dated, and keep it unless she asks for it. You say you will, and that you will not share it without her say-so.",
+      "after": "She sits down again and asks you to explain. You describe the DHS employee reporting expectation and the appropriate route, without claiming that you can decide the outcome or keep the account unreported. She asks about union support and whether you can accompany her. You help find the contact and agree to accompany her while following the reporting expectation. You do not circulate the account or investigate it yourself."
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "affirm-extend",
+          "text": "You handed the decision back to her in one sentence, without a long apology, and gave her what she needed to choose. Build on it: check in once in the next few days, and let her decide whether to talk."
+        },
+        {
+          "style": "another-perspective",
+          "text": "From her side, hearing “that’s your decision” after a misstep can restore more trust than any explanation of why you meant well."
+        }
+      ],
+      "after": [
+        {
+          "style": "affirm-extend",
+          "text": "You corrected the earlier response by explaining your responsibilities and offering specific support. Follow through without promising a result you cannot control."
+        },
+        {
+          "style": "another-perspective",
+          "text": "An honest limit gives her information she can use, even if it is not what she hoped to hear. Support and respect for privacy still matter as the report proceeds."
+        }
+      ]
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        1,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "compare-coach",
+          "text": "A link is something, and the kind note matters. But a policy page is not the same as naming the routes with her and asking what she wants."
+        },
+        {
+          "style": "feed-forward",
+          "text": "If you send something afterward, add the specific routes and one line: “Any of these is yours to choose, or none.”"
+        }
+      ],
+      "after": [
+        {
+          "style": "compare-coach",
+          "text": "A policy link can help, but it does not replace explaining the applicable reporting expectation and what the available support options do."
+        },
+        {
+          "style": "feed-forward",
+          "text": "Include current reporting contacts, distinguish them from support resources and state what you will do next within your role."
+        }
+      ]
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        2,
+        "feedback"
+      ],
+      "before": [
+        {
+          "style": "normalize-reframe",
+          "text": "Respecting a request for privacy is right. But privacy and information are not opposites. You can keep her confidence and still make sure she knows her options."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "What is the difference between pressure and making sure someone knows their choices?"
+        }
+      ],
+      "after": [
+        {
+          "style": "normalize-reframe",
+          "text": "Respecting privacy means handling the account carefully, not promising to ignore reporting responsibilities. Explain those responsibilities and the support available."
+        },
+        {
+          "style": "reflective-prompt",
+          "text": "How can you avoid unnecessary disclosure while still following the appropriate reporting process?"
+        }
+      ]
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "practiced",
+        3
+      ],
+      "before": "Receiving a colleague’s private concern without judging it, and keeping the choice with her",
+      "after": "Receiving a colleague's concern seriously and explaining reporting responsibilities before promising privacy"
+    },
+    {
+      "file": "data/trainings/drafts/psychological-safety.sim-enterprise-services.json",
+      "path": [
+        "practiced",
+        4
+      ],
+      "before": "Naming the routes and being honest about what a colleague who is not a supervisor can keep private",
+      "after": "Distinguishing agency reporting routes from support options and being honest about the limits of confidentiality"
+    }
+  ]
+}

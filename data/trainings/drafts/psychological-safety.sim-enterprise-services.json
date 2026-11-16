@@ -124,25 +124,25 @@
       "choices": [
         {
           "id": "listen-and-routes",
-          "text": "Thank her for telling you and say it was not okay. Ask what she wants, name the routes she could use, and be honest about what you can keep private.",
+          "text": "Thank her, explain the DHS reporting expectation and limits of confidentiality, and ask what support would help while the concern follows the appropriate route.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "She says she does not know yet; she did not want to make it a big thing. You tell her she does not have to decide whether it counts as harassment before raising it; sorting that out belongs to HR and the Equal Opportunity and Access Division. You name her options: her supervisor, HR, that division, her union representative, the Employee Assistance Program. You tell her that reporting is encouraged and that any of these routes is hers to use. You say that since you are not her supervisor, this stays with you unless she decides otherwise, and you offer to go with her if she reports. You ask whether she wants you to write down what she told you; she says yes, just for her. You do not go to the colleague.",
+          "consequence": "She says she had hoped the conversation could stay private. You acknowledge that wish and explain that DHS expects employees to promptly report discrimination, harassment or retaliation complaints to a supervisor or Equal Opportunity and Access. You describe the appropriate route without deciding whether the account proves a violation. You also distinguish support from a union representative or the Employee Assistance Program from an agency report. She asks you to go with her while the concern is raised, and you agree. You keep the account factual, avoid circulating it among colleagues and do not confront the person she described.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You listened without judging how serious it was, and you kept the choice with her. Being honest about what you could keep private, and offering company rather than taking over, is what a colleague who is not a supervisor can do. Build on it: check in with her in a few days, without pressing for a decision."
+              "text": "You explained your responsibilities before promising privacy and kept choices about support open. Follow the appropriate reporting route without investigating or requiring proof."
             },
             {
               "style": "another-perspective",
-              "text": "She came to you, not her supervisor. That may be because a supervisor has a duty to report, and she wanted time to think. Respecting that is part of why she trusted you."
+              "text": "She may need time to understand the process even though reporting responsibilities still apply. A clear explanation is more reliable than a promise that later has to be withdrawn."
             },
             {
               "style": "feed-forward",
-              "text": "Know the routes before you need them. Find the current contacts for your HR business partner, the Equal Opportunity and Access Division and the Employee Assistance Program, and keep them where you can find them."
+              "text": "Know where to find current reporting contacts and support options. Explain the difference so that seeking support is not mistaken for making an agency report."
             }
           ],
           "next": "d3-the-team-meeting"
@@ -159,36 +159,36 @@
           "feedback": [
             {
               "style": "normalize-reframe",
-              "text": "Wanting to fix it fast, and spare her the stress of a process, comes from care. But a quiet word is a decision about her situation, made for her. Ask the targeted person what they want before acting."
+              "text": "Wanting to stop the behavior quickly is understandable. An independent confrontation can expose her and interfere with the proper process; explain your reporting role instead."
             },
             {
               "style": "compare-coach",
-              "text": "Compare “I’ll talk to him” with “What would you like to happen? Here are the routes you could use.” The second keeps her in control."
+              "text": "Compare a promise to settle it yourself with an explanation of where the concern goes and what support you can offer. The second is honest about your authority."
             },
             {
               "style": "reflective-prompt",
-              "text": "When you want to protect someone, how do you check that the help you have in mind is the help they want?"
+              "text": "What would help her understand the next step without promising control over an agency process?"
             }
           ],
           "next": "r2-her-choice"
         },
         {
           "id": "report-it-for-her",
-          "text": "Tell her you are going to forward this to HR today, because conduct like this has to be reported and she should not have to carry the weight of it alone.",
+          "text": "Say you will send the account to the agency and that the conversation is now finished, without explaining the process or asking what support she needs.",
           "measures": {
-            "learning": "low",
+            "learning": "medium",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Her face changes. She asks you not to, and says she came to you because you are not her supervisor. You realize you were about to take her decision away from her.",
+          "consequence": "She asks whether the colleague will learn that she spoke to you and what happens after the report. You have not explained your responsibilities or the limits of what you can promise. Reporting through the appropriate route is valid, but ending the conversation leaves her questions about the process and support unanswered.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "You took the conduct seriously, which matters. But the duty to report immediately belongs to managers and supervisors. As a colleague, your part is to ask her first and encourage her to use a route, not to decide for her."
+              "text": "The gap is not the decision to use an appropriate reporting route. It is closing the conversation without explaining your responsibilities, the limits of confidentiality or available support."
             },
             {
               "style": "another-perspective",
-              "text": "From her side, telling one trusted colleague turned, in one sentence, into a report she did not choose. That can make her less likely to tell anyone next time."
+              "text": "A colleague can need a clear explanation and support while reporting proceeds. Those needs do not disappear when the account reaches someone with formal responsibility."
             }
           ],
           "next": "r2-her-choice"
@@ -390,26 +390,26 @@
     {
       "id": "r2-her-choice",
       "recovery": true,
-      "setup": "She is still at your desk, about to leave. She has not decided anything, and she has not heard what routes she has.",
+      "setup": "She is still at your desk, about to leave. You have not yet explained the reporting expectation, the process or the support she can choose.",
       "prompt": "What do you say before she goes?",
       "choices": [
         {
           "id": "her-call",
-          "text": "Say, “That’s your decision, not mine. What would help right now?” Then name the routes she could use, and ask whether she wants a note of what she said.",
+          "text": "Say, “I need to be clear about my responsibilities and what I can promise. Let us go over the reporting route and the support that would help you.”",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "She sits back down. She says she wants to think about it, and asks for the list of routes. She asks you to write a short note of what she said, dated, and keep it unless she asks for it. You say you will, and that you will not share it without her say-so.",
+          "consequence": "She sits down again and asks you to explain. You describe the DHS employee reporting expectation and the appropriate route, without claiming that you can decide the outcome or keep the account unreported. She asks about union support and whether you can accompany her. You help find the contact and agree to accompany her while following the reporting expectation. You do not circulate the account or investigate it yourself.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You handed the decision back to her in one sentence, without a long apology, and gave her what she needed to choose. Build on it: check in once in the next few days, and let her decide whether to talk."
+              "text": "You corrected the earlier response by explaining your responsibilities and offering specific support. Follow through without promising a result you cannot control."
             },
             {
               "style": "another-perspective",
-              "text": "From her side, hearing “that’s your decision” after a misstep can restore more trust than any explanation of why you meant well."
+              "text": "An honest limit gives her information she can use, even if it is not what she hoped to hear. Support and respect for privacy still matter as the report proceeds."
             }
           ],
           "next": "d3-the-team-meeting"
@@ -426,11 +426,11 @@
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "A link is something, and the kind note matters. But a policy page is not the same as naming the routes with her and asking what she wants."
+              "text": "A policy link can help, but it does not replace explaining the applicable reporting expectation and what the available support options do."
             },
             {
               "style": "feed-forward",
-              "text": "If you send something afterward, add the specific routes and one line: “Any of these is yours to choose, or none.”"
+              "text": "Include current reporting contacts, distinguish them from support resources and state what you will do next within your role."
             }
           ],
           "next": "d3-the-team-meeting"
@@ -447,11 +447,11 @@
           "feedback": [
             {
               "style": "normalize-reframe",
-              "text": "Respecting a request for privacy is right. But privacy and information are not opposites. You can keep her confidence and still make sure she knows her options."
+              "text": "Respecting privacy means handling the account carefully, not promising to ignore reporting responsibilities. Explain those responsibilities and the support available."
             },
             {
               "style": "reflective-prompt",
-              "text": "What is the difference between pressure and making sure someone knows their choices?"
+              "text": "How can you avoid unnecessary disclosure while still following the appropriate reporting process?"
             }
           ],
           "next": "d3-the-team-meeting"
@@ -463,8 +463,8 @@
     "Asking one clarifying question before defending your own draft",
     "Examining a challenge against the source instead of agreeing or citing tenure",
     "Repairing your own brush-off briefly, in the room where it happened",
-    "Receiving a colleague’s private concern without judging it, and keeping the choice with her",
-    "Naming the routes and being honest about what a colleague who is not a supervisor can keep private",
+    "Receiving a colleague's concern seriously and explaining reporting responsibilities before promising privacy",
+    "Distinguishing agency reporting routes from support options and being honest about the limits of confidentiality",
     "Crediting a question with the person’s agreement, without exposing anything private"
   ],
   "this_week": [

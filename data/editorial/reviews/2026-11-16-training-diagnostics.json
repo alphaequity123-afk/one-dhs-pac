@@ -1,0 +1,521 @@
+{
+  "date": "2026-11-16",
+  "reports": [
+    {
+      "id": "cultural-humility",
+      "sourceSha256": "9da60a2492f4907639a930f6b4e29276ea81b8b8ae9625a662de95a78554c0df",
+      "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
+      "editorialAcceptanceInferred": false,
+      "narration": {
+        "metrics": {
+          "words": 4705,
+          "sents": 236,
+          "asl": 19.9364406779661,
+          "fk": 13.19949454240891,
+          "fog": 16.51867829031503,
+          "smog": 14.917964206515446,
+          "poly": 21.360255047821468,
+          "long": 37.98087141339001,
+          "short": 0.423728813559322,
+          "ease": 35.93779113906953
+        },
+        "repeatedSentences": [],
+        "namedWorkReferences": 14
+      },
+      "simulations": [
+        {
+          "version": "all-staff",
+          "metrics": {
+            "words": 2033,
+            "sents": 157,
+            "asl": 12.949044585987261,
+            "fk": 5.700363492814422,
+            "fog": 7.9341677606123175,
+            "smog": 8.52369850161535,
+            "poly": 6.886374815543531,
+            "long": 19.57697983275947,
+            "short": 33.75796178343949,
+            "ease": 77.25748462471138
+          },
+          "repeatedSentences": [
+            {
+              "text": "we have confirmed the address in our letter is correct.",
+              "count": 2
+            },
+            {
+              "text": "if you need help finding us, please call.",
+              "count": 2
+            },
+            {
+              "text": "\u201ccan i tell you something?",
+              "count": 2
+            },
+            {
+              "text": "they wait for your response.",
+              "count": 2
+            },
+            {
+              "text": "the newer teammate says, \u201ci know,\u201d and the conversation ends politely.",
+              "count": 2
+            },
+            {
+              "text": "you feel better.",
+              "count": 2
+            },
+            {
+              "text": "the bus-side point still has not made it into the draft.",
+              "count": 2
+            },
+            {
+              "text": "the newer teammate is friendly with you afterward but keeps comments short and verbal from then on.",
+              "count": 2
+            },
+            {
+              "text": "the newer teammate nods.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 1
+        },
+        {
+          "version": "admin-support",
+          "metrics": {
+            "words": 1089,
+            "sents": 95,
+            "asl": 11.463157894736842,
+            "fk": 4.8306774926296505,
+            "fog": 7.340084094533856,
+            "smog": 8.20500826718156,
+            "poly": 6.887052341597796,
+            "long": 17.171717171717173,
+            "short": 37.89473684210526,
+            "ease": 80.84617572857765
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 1
+        },
+        {
+          "version": "data-research",
+          "metrics": {
+            "words": 1220,
+            "sents": 87,
+            "asl": 14.022988505747126,
+            "fk": 6.776178631995478,
+            "fog": 8.100998680987376,
+            "smog": 8.468495678061007,
+            "poly": 6.229508196721311,
+            "long": 22.950819672131146,
+            "short": 21.839080459770116,
+            "ease": 71.4572404371585
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "eligibility-public",
+          "metrics": {
+            "words": 1362,
+            "sents": 111,
+            "asl": 12.27027027027027,
+            "fk": 4.296286462674129,
+            "fog": 6.846434099297536,
+            "smog": 7.534196372845214,
+            "poly": 4.845814977973569,
+            "long": 12.995594713656388,
+            "short": 32.432432432432435,
+            "ease": 86.11503690915588
+          },
+          "repeatedSentences": [
+            {
+              "text": "declined interpreter.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "enterprise-services",
+          "metrics": {
+            "words": 1165,
+            "sents": 93,
+            "asl": 12.526881720430108,
+            "fk": 6.990419493285341,
+            "fog": 9.783284877013244,
+            "smog": 10.113206634629153,
+            "poly": 11.931330472103005,
+            "long": 22.660944206008583,
+            "short": 35.483870967741936,
+            "ease": 67.256524066639
+          },
+          "repeatedSentences": [
+            {
+              "text": "the hearing moves on.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "executive",
+          "metrics": {
+            "words": 1478,
+            "sents": 127,
+            "asl": 11.637795275590552,
+            "fk": 6.041974257615635,
+            "fog": 8.904103225256518,
+            "smog": 9.480842764134287,
+            "poly": 10.622462787550745,
+            "long": 19.621109607577807,
+            "short": 37.79527559055118,
+            "ease": 72.47284077227157
+          },
+          "repeatedSentences": [
+            {
+              "text": "the hearing goes smoothly.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 2
+        },
+        {
+          "version": "finance-contracts",
+          "metrics": {
+            "words": 1127,
+            "sents": 89,
+            "asl": 12.662921348314606,
+            "fk": 7.692461242435424,
+            "fog": 10.85043916931697,
+            "smog": 10.860243504530262,
+            "poly": 14.463176574977817,
+            "long": 24.134871339840284,
+            "short": 30.337078651685392,
+            "ease": 62.465542107414564
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "licensing-integrity",
+          "metrics": {
+            "words": 1422,
+            "sents": 126,
+            "asl": 11.285714285714286,
+            "fk": 5.731400442033355,
+            "fog": 8.986859553948163,
+            "smog": 9.546486929272692,
+            "poly": 11.181434599156118,
+            "long": 19.831223628691983,
+            "short": 42.06349206349206,
+            "ease": 74.07240506329114
+          },
+          "repeatedSentences": [
+            {
+              "text": "the order is accurate.",
+              "count": 2
+            },
+            {
+              "text": "the provider is relieved.",
+              "count": 2
+            },
+            {
+              "text": "she brought the notebook as soon as you asked.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "managers",
+          "metrics": {
+            "words": 1393,
+            "sents": 113,
+            "asl": 12.327433628318584,
+            "fk": 6.769457909014097,
+            "fog": 8.778783932303744,
+            "smog": 9.350070089106483,
+            "poly": 9.619526202440776,
+            "long": 22.684852835606605,
+            "short": 32.743362831858406,
+            "ease": 68.48546893760843
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "policy-program",
+          "metrics": {
+            "words": 1337,
+            "sents": 106,
+            "asl": 12.61320754716981,
+            "fk": 6.2215967175173965,
+            "fog": 8.784998800468523,
+            "smog": 9.332746029280182,
+            "poly": 9.349289454001497,
+            "long": 19.82049364248317,
+            "short": 36.79245283018868,
+            "ease": 72.92234751838107
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "supervisors",
+          "metrics": {
+            "words": 1276,
+            "sents": 114,
+            "asl": 11.192982456140351,
+            "fk": 4.893915195512292,
+            "fog": 7.173117747346423,
+            "smog": 8.090928345107859,
+            "poly": 6.739811912225705,
+            "long": 18.96551724137931,
+            "short": 35.96491228070175,
+            "ease": 79.91158362206458
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 1
+        }
+      ]
+    },
+    {
+      "id": "psychological-safety",
+      "sourceSha256": "6c5a0c1327e09292b84023e6475143131912179f1ee36cc5a8429ee423f614a5",
+      "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
+      "editorialAcceptanceInferred": false,
+      "narration": {
+        "metrics": {
+          "words": 5189,
+          "sents": 253,
+          "asl": 20.509881422924902,
+          "fk": 13.027585687875767,
+          "fog": 16.074447847643654,
+          "smog": 14.605285148956188,
+          "poly": 19.676238196184237,
+          "long": 35.99922913856234,
+          "short": 0.7905138339920948,
+          "ease": 38.191646497569735
+        },
+        "repeatedSentences": [],
+        "namedWorkReferences": 15
+      },
+      "simulations": [
+        {
+          "version": "all-staff",
+          "metrics": {
+            "words": 1412,
+            "sents": 112,
+            "asl": 12.607142857142858,
+            "fk": 5.555964184540674,
+            "fog": 8.074018615944963,
+            "smog": 8.712873757504864,
+            "poly": 7.577903682719547,
+            "long": 17.988668555240793,
+            "short": 39.285714285714285,
+            "ease": 77.68379249291787
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 2
+        },
+        {
+          "version": "admin-support",
+          "metrics": {
+            "words": 1022,
+            "sents": 91,
+            "asl": 11.23076923076923,
+            "fk": 5.312309197651661,
+            "fog": 8.05395152792413,
+            "smog": 8.841846274778883,
+            "poly": 8.904109589041095,
+            "long": 19.569471624266146,
+            "short": 47.252747252747255,
+            "ease": 76.97921345777512
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "data-research",
+          "metrics": {
+            "words": 1195,
+            "sents": 92,
+            "asl": 12.98913043478261,
+            "fk": 6.074756685464802,
+            "fog": 9.245861378933965,
+            "smog": 9.680644681782404,
+            "poly": 10.125523012552302,
+            "long": 19.748953974895397,
+            "short": 31.52173913043478,
+            "ease": 74.64467277605969
+          },
+          "repeatedSentences": [
+            {
+              "text": "the director still has the old figure.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "eligibility-public",
+          "metrics": {
+            "words": 1298,
+            "sents": 103,
+            "asl": 12.601941747572816,
+            "fk": 5.388393645189765,
+            "fog": 7.845091028767185,
+            "smog": 8.498762868410674,
+            "poly": 7.010785824345146,
+            "long": 13.405238828967642,
+            "short": 35.922330097087375,
+            "ease": 78.87592434963427
+          },
+          "repeatedSentences": [
+            {
+              "text": "the lead worker clears his throat to answer.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "enterprise-services",
+          "metrics": {
+            "words": 1187,
+            "sents": 91,
+            "asl": 13.043956043956044,
+            "fk": 5.9197207846913,
+            "fog": 8.418930353555458,
+            "smog": 8.966050929538996,
+            "poly": 8.003369839932603,
+            "long": 18.955349620893006,
+            "short": 26.373626373626372,
+            "ease": 75.8538513382153
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 2
+        },
+        {
+          "version": "executive",
+          "metrics": {
+            "words": 1278,
+            "sents": 103,
+            "asl": 12.407766990291263,
+            "fk": 6.542769345305924,
+            "fog": 9.65794247686768,
+            "smog": 10.02311069734778,
+            "poly": 11.737089201877934,
+            "long": 23.004694835680752,
+            "short": 37.86407766990291,
+            "ease": 70.25379256119241
+          },
+          "repeatedSentences": [
+            {
+              "text": "which step did the county directors describe?",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "finance-contracts",
+          "metrics": {
+            "words": 1139,
+            "sents": 97,
+            "asl": 11.742268041237113,
+            "fk": 6.062706660753239,
+            "fog": 9.402789569436022,
+            "smog": 9.843565826870087,
+            "poly": 11.764705882352942,
+            "long": 19.402985074626866,
+            "short": 47.422680412371136,
+            "ease": 72.5102766036404
+          },
+          "repeatedSentences": [
+            {
+              "text": "no concerns raised.",
+              "count": 2
+            },
+            {
+              "text": "the funded list loads.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "licensing-integrity",
+          "metrics": {
+            "words": 1158,
+            "sents": 87,
+            "asl": 13.310344827586206,
+            "fk": 5.344557798820798,
+            "fog": 8.294776963849682,
+            "smog": 8.808919509031288,
+            "poly": 7.426597582037997,
+            "long": 15.630397236614852,
+            "short": 28.735632183908045,
+            "ease": 80.45194300518138
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "managers",
+          "metrics": {
+            "words": 1267,
+            "sents": 92,
+            "asl": 13.771739130434783,
+            "fk": 6.805761212724338,
+            "fog": 9.328743008132873,
+            "smog": 9.680644681782404,
+            "poly": 9.550118389897396,
+            "long": 19.179163378058405,
+            "short": 27.17391304347826,
+            "ease": 70.79764768710754
+          },
+          "repeatedSentences": [
+            {
+              "text": "he asks to sit apart from his supervisor at this week\u2019s team meeting, and you arrange it.",
+              "count": 2
+            }
+          ],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "policy-program",
+          "metrics": {
+            "words": 1200,
+            "sents": 90,
+            "asl": 13.333333333333334,
+            "fk": 6.828166666666668,
+            "fog": 8.833333333333334,
+            "smog": 9.2995712137729,
+            "poly": 8.75,
+            "long": 22.75,
+            "short": 31.11111111111111,
+            "ease": 69.8561666666667
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        },
+        {
+          "version": "supervisors",
+          "metrics": {
+            "words": 1195,
+            "sents": 94,
+            "asl": 12.712765957446809,
+            "fk": 4.989401317546516,
+            "fog": 7.227365797204666,
+            "smog": 7.842898305834171,
+            "poly": 5.355648535564853,
+            "long": 15.230125523012552,
+            "short": 29.78723404255319,
+            "ease": 81.93388564942582
+          },
+          "repeatedSentences": [],
+          "namedWorkReferences": 0
+        }
+      ]
+    }
+  ]
+}
