@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-16",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "dsdDeployment": "856c275d-b313-46dc-ad88-39ec916ce520",
+  "method": "Observed live browser controls and resulting feedback after the deployed text matched the reviewed source.",
+  "checks": [
+    {"course": "gc-advising-decision-makers", "lesson": 4, "workflow": "Finish this lesson: brief administrative update response, feedback, retry, accurate explanation and effects response, recommended feedback, clear response", "passed": true},
+    {"course": "gc-delegation-and-development", "lesson": 4, "workflow": "Knowledge check: leave colleague alone response, qualified feedback, retry, ask what was tried response, feedback, clear response", "passed": true},
+    {"course": "gc-knowledge-and-continuity", "lesson": 3, "workflow": "Finish this lesson: private informal arrangement response, feedback, retry, voluntary agreement response, confidentiality/reporting qualification, clear response", "passed": true}
+  ],
+  "browserErrors": [],
+  "completionCheckboxesChanged": false,
+  "personalNotesChanged": false,
+  "testResponsesCleared": true,
+  "limits": "Targeted interactive checks; complete lesson text at both origins is verified in the separate course live receipts. This is not acceptance of recordings or the remaining editorial inventory."
+}
