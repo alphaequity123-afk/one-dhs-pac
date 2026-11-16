@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-11-16T15:59:06.771Z",
+  "dsdDeployment": "e6a06858-55c5-4861-861d-a55bab8c8af1",
+  "origin": "https://one-people-access-culture.up.railway.app",
+  "route": "/courses/idi-acceptance/idi-acceptance-4",
+  "checks": [
+    "Opened Finish this lesson and Try a situation.",
+    "Selected revised communications-review and modification response.",
+    "Submission displayed expected access, review and unresolved-limits feedback."
+  ],
+  "limitations": [
+    "Functional browser check; no screenshot or visual-layout verification.",
+    "Did not mark learner completion."
+  ]
+}

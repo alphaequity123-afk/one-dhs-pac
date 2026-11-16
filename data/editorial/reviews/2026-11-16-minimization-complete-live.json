@@ -1,0 +1,385 @@
+{
+  "verifiedAt": "2026-11-16T15:53:45.800Z",
+  "dsdDeployment": "e6a06858-55c5-4861-861d-a55bab8c8af1",
+  "agencyContentDeployment": "1113b9fa-e857-42dc-aab8-5a177a596899",
+  "method": "Applied the verified shared owner responsible-wording rule to expected text, then compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "7c9f6cb025b4c77b51f05087a26a7695c0441082b2c5eacd5f93c517c6d631cf",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/idi-minimization/idi-minimization-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    }
+  ]
+}
