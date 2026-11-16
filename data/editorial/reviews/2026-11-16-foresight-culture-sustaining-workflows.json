@@ -1,0 +1,38 @@
+{
+  "verifiedAt": "2026-11-16T12:06:00.597Z",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "dsdContentDeployment": "c2a96d54-882b-43cf-95ea-39be3621a6f3",
+  "method": "Browser interaction with visible state after each action",
+  "checks": [
+    {
+      "course": "gc-foresight-and-stewardship",
+      "lesson": 4,
+      "control": "knowledge check",
+      "alternative": "Record of terms/history/contacts",
+      "recommended": "Assumptions/signals/review dates",
+      "result": "Both choices saved and showed the explanation; retries cleared the choices and feedback."
+    },
+    {
+      "course": "gc-leading-culture-at-scale",
+      "lesson": 3,
+      "control": "practice scenario",
+      "alternative": "Wait for next survey",
+      "recommended": "Share authorized themes and arrange listening/report back",
+      "result": "Different matching feedback displayed, including privacy limits, continuing reporting duties and no delay for urgent action."
+    },
+    {
+      "course": "gc-sustaining-the-work",
+      "lesson": 4,
+      "control": "knowledge check",
+      "alternative": "Supervisor notified",
+      "recommended": "No workplace disclosure without permission except legal safety reports",
+      "result": "Both choices saved and displayed the explanation distinguishing EAP from workplace-change processes."
+    }
+  ],
+  "finalState": "All test responses cleared through retry; completion and reflection controls untouched.",
+  "browserErrors": [],
+  "limitations": [
+    "No audio audition in this check.",
+    "Knowledge-check explanations are shared across choices; this receipt does not assert a separate displayed score."
+  ]
+}
