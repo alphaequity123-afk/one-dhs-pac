@@ -1,0 +1,530 @@
+{
+  "date": "2026-11-16",
+  "training": "psychological-safety",
+  "version": "finance-contracts",
+  "status": "reviewed_simulation_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read all choices and branches. Preserve measures and transitions. Correct the claim that explicit agreement is not agreement, distinguish meeting closure from authorized review routes, retain unauthorized record changes across recovery paths and avoid asserting that a future-only referral settles an award concern.",
+  "changes": [
+    {
+      "path": [
+        "intro"
+      ],
+      "before": "If you work in grants or contracts, much of your influence happens in meetings where someone else sets the pace. I have learned that a scoring call can move fast enough to leave a good question behind. Here, you support a review panel and decide how a careful written question reaches the decision, what the panel summary can honestly say, and how to answer an applicant who asks why the instructions did not add up.",
+      "after": "If you work in grants or contracts, your contribution may reach a decision through a meeting, written question or review record. I have learned that a fast-moving panel can leave useful information outside the discussion even when someone prepared it in advance. Here, you bring a question into a DHS grant review, prepare an accurate summary and respond to an applicant who identifies conflicting instructions.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "background"
+      ],
+      "before": "A grant solicitation for community outreach drew twenty-three proposals, many from small organizations. Three reviewers scored them separately. Today’s video call is the consensus meeting, and the chair, a senior contract manager, wants it done in ninety minutes. Last night the panelist, a grants specialist on his first panel, emailed you a carefully written question: one small organization’s proposal was marked incomplete for a missing budget narrative, but the narrative seems to sit inside its budget workbook, on a second tab. He did not copy the chair.",
+      "after": "A fictional DHS community-outreach solicitation has received twenty-three proposals, and three reviewers are meeting to discuss their assessments and recommendations. The chair, a senior contract manager, plans to finish within ninety minutes, while you maintain the panel record without scoring applications or deciding awards. Last night, a first-time panelist emailed a question about a proposal marked incomplete because its budget narrative appeared to be missing. He found that narrative on a second workbook tab but did not copy the chair, leaving the issue outside the meeting materials.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "setup"
+      ],
+      "before": "Forty minutes in, the chair says, “Incompletes are out. Moving to the funded list unless anyone objects.” This panel’s practice is that an item is closed once the chair moves on. The panelist’s camera is on; he has not spoken. You have his email open in another window.",
+      "after": "Forty minutes into the call, the chair proposes setting incomplete applications aside and moving to the recommended funding list unless someone objects. The panel usually moves on once the chair closes an agenda item, making a later correction harder to arrange during this meeting. The panelist has not spoken, while you have his email and the workbook available to bring the question into the review.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The chair sighs but says, “One minute.” You share the workbook. The narrative is there, on tab two. The panelist unmutes and says the question was his, and that he was not sure it mattered. The chair says whether a narrative in the workbook counts is not the panel’s call; it goes to the person responsible for the solicitation. The item is marked pending, and the call moves on.",
+      "after": "The chair allows a brief pause, and your screen share shows the narrative on the workbook’s second tab without deciding whether it meets the requirement. The panelist identifies the email as his and says he was uncertain whether the location mattered to the review. The chair directs the interpretation question to the person responsible for the solicitation and records it as pending before continuing. The record distinguishes finding the narrative from deciding whether the submission satisfies the published instructions.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the panelist, a careful email that reached the decision tells him something about this panel: preparing a question is a real way in, not a way of being left out.",
+      "after": "The written question now reaches the review as evidence that can be examined. That gives the panelist a visible response without proving how he will judge a future opportunity to contribute.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The chair says, “Closed.” As the funded list starts to load, you realize that once this item is closed, the panelist’s question can only ask to reopen a decision, not inform one. His camera is still on. The next screen has not come up yet.",
+      "after": "The chair closes the agenda item before the panel has considered the workbook evidence or obtained an interpretation of the requirement. You still intend to forward the email, but the question will now need a later review step unless the chair pauses the transition.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "Every camera turns. After a pause, the panelist says it was probably nothing. The chair says, “Okay. Moving on.” The question is now smaller than it was in the email, and the panelist has said, in front of the chair, that it does not matter.",
+      "after": "After a pause, the panelist says the issue was probably nothing, and the chair prepares to move to the funding recommendations. The specific workbook evidence has not reached the discussion, and his brief response does not resolve the written question he sent earlier.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "You find the narrative. As you change the record, you realize you have just decided a solicitation question nobody asked you to decide, in a record three reviewers rely on. The chair is about to move to the funded list.",
+      "after": "You find the narrative and change the status without an authorized decision about whether that tab satisfies the solicitation requirement. The record now presents your interpretation as a panel result, so the alteration needs correction and disclosure through the established process.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "setup"
+      ],
+      "before": "At minute eighty-five, the chair says, “I take it silence means everyone’s on board,” and asks you to write in the summary: “Unanimous consensus. No concerns raised.” Two of the reviewers have said almost nothing for an hour. The second-tab question still has no ruling.",
+      "after": "At minute eighty-five, the chair treats the lack of objections as agreement and asks for a summary stating unanimous consensus with no concerns raised. Two reviewers have said little for an hour, and the question about the second workbook tab still has no authorized answer. Some paths may have left that question only in your inbox, so the summary must account for what was actually raised and remains unresolved.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The chair pauses, then says, “Fine. End of day.” That evening one reviewer writes that the chair’s early comments set the tone and she scored two proposals lower than she meant to; she asks whether that can be noted. The other sends nothing. Your summary lists the decisions, the second-tab question and where it stands, and one reviewer’s written comment, and says the other did not send one. It does not say “unanimous.”",
+      "after": "The chair agrees to receive written comments through the end of the day before the summary is finalized and sent forward. One reviewer reports that the chair’s early remarks influenced her scoring and asks for that concern to be recorded; the other sends no comment. You document the panel’s recommendations, the pending workbook question and the received comment without treating nonresponse as evidence that no concern exists. The scoring concern also goes through the applicable review route, because recording it alone does not determine whether a score should change.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You declined to turn silence into agreement, and you gave people a real way in that reached the decision before it closed. Your summary describes what happened instead of how the meeting felt. Build on it: say at the start of the next panel how written comments will be received and when.",
+      "after": "You distinguished the meeting record from an inference about agreement and arranged a written route before finalizing the summary. Follow through on unresolved issues instead of treating their inclusion as a completed review.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the reviewer who wrote that evening, the call was not the place she could say it. The route you offered is where her knowledge entered the record.",
+      "after": "The reviewer used the written route to add information absent from the call. Her message establishes what she reported, without proving that every quiet reviewer had a similar concern.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "Each reviewer says yes in turn, the panelist last. Agreement given one at a time, on camera, to a senior contract manager they will work with again, is still not the same as a chance to disagree. The chair says, “There you go. Unanimous.”",
+      "after": "Each reviewer expressly agrees with the proposed list when asked, providing a record of those responses rather than an inference from silence. That agreement does not resolve the workbook question or establish that no concerns were raised, despite the chair calling the result unanimous. You can accurately record the stated agreement and its scope without guessing whether any reviewer felt pressure or held something back.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Asking each person directly is better than reading silence as agreement. But a yes-or-no question asked in front of the chair invites a yes. The stronger choice offered a route that did not depend on disagreeing live.",
+      "after": "Explicit answers are evidence of stated agreement and should be recorded accurately. They do not justify a separate claim that no concerns exist, especially while a known interpretation question remains unresolved.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "You type “Unanimous consensus. No concerns raised.” The second-tab question is in your inbox and not in the summary. The chair thanks everyone and begins to say goodbye.",
+      "after": "You enter the requested wording while the unresolved workbook question remains in your inbox and absent from the summary. The chair thanks participants and begins closing, leaving a document that does not account for the concern you received.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "You start typing “unanimous” in the summary and a separate note in another window. Two versions of the same meeting now exist, and the person who receives both will not know which to trust. The chair is saying goodbye.",
+      "after": "You draft a summary claiming unanimity and a separate message questioning that account, without explaining the discrepancy in the official record. An appropriate escalation route may be needed, but the two drafts currently give different accounts of what has been established.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        3,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You noticed the summary was not accurate, which matters. But a back channel leaves the official record unchanged and puts you in a quiet dispute with the chair. Saying it on the call fixes the record where it lives.",
+      "after": "An authorized escalation channel can be appropriate when a concern cannot be resolved on the call. The official summary still needs an accurate account; a separate message does not make unsupported wording acceptable.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "setup"
+      ],
+      "before": "Six weeks later, awards are out. You join a debrief call for a small organization that was not funded; the chair joins too. The organization’s director asks why the budget instructions said one thing on page four of the solicitation and another in the workbook. Before you answer, the chair says, “It was all in the solicitation. Applicants are expected to read it.” The director goes quiet.",
+      "after": "Six weeks later, you and the chair join a debrief with the director of a small organization that was not funded. The director asks why page four of the solicitation and a workbook tab appeared to give different instructions for the budget narrative. The chair replies that applicants were expected to read the solicitation, after which the director stops speaking and waits for a response. Any current challenge or unresolved review issue follows the applicable process; you cannot decide an award change or dismiss that route yourself.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The director shares his screen. Page four asks for the narrative as a separate file; the workbook has a tab labeled “Narrative.” The chair looks and says, more slowly, “That is confusing.” You say you cannot change this round’s award, and you mean it. You can take the two instructions, in the director’s words, to the person responsible for the next solicitation, and you tell him when he will hear what happened to them. He says it is the first debrief where someone looked at the page with him.",
+      "after": "The director shows the separate-file instruction on page four alongside a workbook tab labeled for the narrative, and the chair acknowledges the ambiguity. You explain that you cannot change an award yourself and refer any current review question through the applicable solicitation procedure. You also send the conflicting instructions to the team responsible for future materials and give a realistic date for an update. The director says this is the first debrief where someone examined the page with him, describing his experience without establishing every applicant’s interpretation.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "From the director’s side, questioning the agency that just declined his proposal carried a real risk. Seeing staff look at the page with him changed what that risk felt like.",
+      "after": "The director reports that examining the actual page was different from his previous debriefs. That is useful feedback about this exchange without establishing how safe he felt or how all applicants understood the instructions.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "Your explanation is accurate and kind, and the director thanks you. You never looked at the two instructions side by side, so nobody learns that they conflict. The next solicitation goes out with the same workbook.",
+      "after": "You explain the requirement as you understand it and the director thanks you, but the two instructions have not been compared. The specific conflict remains outside your referral to the solicitation writers, and no current review question has been clarified through this conversation. The courteous explanation therefore leaves the evidence he offered unexamined, rather than establishing that the original instructions were clear.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Your warmth repaired some of the chair’s rebuke. But an explanation of the rules answers a different question from the one he asked. He said the instructions conflicted; checking that would have taught the agency something.",
+      "after": "A courteous explanation can support the conversation, but it does not answer the question about two apparently conflicting instructions. Examine the passages and route any unresolved interpretation before describing the matter as settled.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The director says, “Understood,” and the call ends early. He does not mention the workbook again. The organization does not apply in the next round, and nobody at the agency knows why.",
+      "after": "The director says he understands your response, and the call ends without examining the workbook or documenting the instruction question. The organization does not apply in the next fictional round, but no one has asked why it made that decision. Its absence cannot establish that the debrief caused withdrawal, while the unanswered question remains a missed source of information.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "Worrying about saying something that could be used against the agency is understandable. Looking at two instructions together is not an admission. It is how you find out whether there is anything to fix.",
+      "after": "Concern about the agency’s position does not establish whether the instructions conflict. Examine the evidence within your role and use the applicable review route rather than promising that the conversation has no legal significance.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The director sounds relieved. But you do not write solicitations, and the person who does never hears the specific conflict. When the next solicitation comes out with the same workbook, the director emails you to ask what happened.",
+      "after": "The director asks when the correction will appear, but you have not obtained authority for the change or referred the specific passages. The next solicitation uses the same workbook, and he contacts you about the commitment you made during the debrief. Your promise created an expectation without arranging the review needed to determine whether and how the instructions should change.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        3,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You heard him and wanted his point to matter. Promising that every part of a process can change rarely holds; an honest scope and a specific route keep trust longer than a promise you cannot keep.",
+      "after": "You offered a change without authority or an arranged review. Explain what you can refer, who will consider it and when you can provide an update, without guaranteeing the decision.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "setup"
+      ],
+      "before": "The funded list has not started yet. The second-tab question has not had a clear hearing, and once the list starts, the item is closed for good. You have about a minute.",
+      "after": "The next agenda item has not begun, and the workbook question has not received a clear review or authorized interpretation. You can ask to pause now, although moving on would not eliminate any later correction or challenge process required by the solicitation. If you changed the status record yourself, that unauthorized change also needs to be identified and addressed through the established process.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The chair says, “Quickly.” You share the tab and say plainly what the scoring record shows now and how it got that way. The chair says whether the tab counts is for the person responsible for the solicitation. The item is marked pending, with the record showing only what the reviewers decided. The panelist nods once.",
+      "after": "The chair pauses while you show the workbook and explain both the original status and any unauthorized change you made. You follow the established correction process to preserve the history and keep the status from presenting your own interpretation as a reviewer decision. The chair records the requirement question as pending with the person responsible, and the panel continues without treating the tab’s presence as a final ruling.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You reopened the moment while it could still matter, and you were plain about what the record showed. That kept the record trustworthy and the decision with its owner. Build on it by bringing questions in before an item closes next time.",
+      "after": "You exposed the evidence and any record change to the authorized process rather than allowing your interpretation to stand as a panel decision. Follow through until the pending question and any correction are actually resolved.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the chair, a short, specific request is easy to grant. A minute now is cheaper than a reopened award later.",
+      "after": "A specific request helped the chair identify what needed review in this exchange. It does not guarantee that a pause will always be granted or establish the cost of a later award review.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "You make a note to include it. The funded list loads. The question will reach someone, but only after the panel has made its decision.",
+      "after": "You note that the workbook question must appear in the summary while the chair proceeds to the proposed funding list. The note preserves the issue for review, but it has not informed the discussion now occurring or resolved any unauthorized status change.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The funded list loads. Nobody on the panel has ruled on the second tab, and the question stays in your inbox.",
+      "after": "The chair opens the proposed funding list while the second-tab question remains in your inbox without a referral for interpretation. If you changed the record earlier, that alteration also remains unresolved; moving the agenda forward has not supplied the missing authority.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        2,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Time pressure in a consensus call is real. Constant urgency silences people. Here it silenced a question that had already been written down for you.",
+      "after": "Time pressure can make it harder to raise an issue, but here a written question was already available. Identify how that information can reach the authorized review instead of treating the meeting’s pace as a reason to discard it.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        2,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "From the small organization’s side, its proposal never got a minute of the panel’s time, because of where a page sat in a workbook.",
+      "after": "The application’s status has not been checked against the workbook evidence and the applicable requirement. That is the supported gap; the coordinator cannot yet determine the result the organization should receive.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "setup"
+      ],
+      "before": "The call is still open, and the chair is saying goodbye. The chair’s wording, “Unanimous consensus. No concerns raised,” is still the plan for the summary, and nobody has a way to add anything after the call ends.",
+      "after": "The chair is ending the call with the proposed summary still claiming unanimous consensus and no concerns, despite the unresolved workbook question. No additional written-comment process has been agreed, although existing correction or escalation routes remain available under the panel’s actual procedures. Consider how to preserve an accurate account and clarify what information can still reach the person or area responsible.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The chair shrugs. “If you think it matters.” One reviewer sends a short note that evening. The summary goes out accurate, if less tidy.",
+      "after": "The chair accepts a written-comment deadline, and one reviewer submits a note that becomes part of the summary’s account. You list the recommendations, unresolved questions and comments received, distinguishing them from issues that still require an authorized response. The record is more complete without suggesting that receiving a comment itself resolves a concern or establishes how every reviewer felt.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You used the last minute of the call to fix the record where it lives, in front of the chair, without making it a challenge. Build on it: next time, set up the written route at the start, not the end.",
+      "after": "You clarified the summary’s basis and added a route for written information before it was finalized. Set out those arrangements earlier next time so reviewers know how and when their comments can be considered.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The new wording is closer to the truth. Nobody had a way to add anything, so the summary is accurate about the decisions and silent about whether anyone held back.",
+      "after": "Replacing unanimous with consensus does not establish agreement that the meeting record has not demonstrated, and the workbook issue still needs a clear status. You have changed the label without supplying the evidence for it or arranging an additional opportunity to submit written comments. Existing review routes remain available, but this revision alone has not corrected the unsupported account.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Softer wording is more accurate, and that counts. But the reviewers who said nothing still had no route. The stronger choice changed the record and the opportunity.",
+      "after": "Consensus still claims agreement, so changing the adjective is not enough. Describe the actual responses, decisions and open questions, then use the applicable process for additional comments or correction.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For a reviewer who held back on the call, a changed word in a summary they never see does not change what they could say.",
+      "after": "The summary cannot establish what a quiet reviewer thought or whether someone held back. It can record the opportunities offered, the responses received and the issues that remain open.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The summary goes out: unanimous, no concerns. Downstream, nobody has reason to ask.",
+      "after": "The summary is sent with an unsupported claim that no concerns were raised, while the workbook question remains outside its account. Later reviewers might still discover the issue, but the document gives them an incomplete starting point for examining the recommendations.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        2,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Trusting later checks is common when a meeting has run long. But later reviewers can only check what the record tells them is there.",
+      "after": "Later checks may discover other evidence, but they do not excuse an account you already know is incomplete. Include the received question and its status through the appropriate records process.",
+      "reason": "Preserve the assessment while separating observed responses, decision authority and unresolved review issues."
+    }
+  ]
+}
