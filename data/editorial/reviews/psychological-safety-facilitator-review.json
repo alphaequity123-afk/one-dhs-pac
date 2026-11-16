@@ -1,0 +1,182 @@
+{
+  "date": "2026-11-16",
+  "training": "psychological-safety",
+  "status": "reviewed_facilitator_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read summary, objectives, action plan and entire facilitator guide. Correct unsupported claims, role distinctions and inconsistent instructions; preserve core narration bound to the recording plan.",
+  "changes": [
+    {
+      "path": [
+        "facilitator",
+        "purpose"
+      ],
+      "before": "Help colleagues practice psychological safety as the readings define it: a shared expectation that asking, admitting a mistake, raising a concern or disagreeing will be examined rather than ridiculed or punished, with standards and formal routes still in place. The session gives people room to think out loud, try the simulation together and leave with one concrete practice, without ranking anyone, scoring participation or asking for personal disclosure.",
+      "after": "Help colleagues examine how a team responds when someone asks a question, acknowledges an error, raises a concern or disagrees about the work. Use the simulation to practice responses that make useful information available while maintaining professional standards and required reporting procedures. Keep discussion grounded in the fictional examples so participants can explore the decisions without disclosing personal experiences or representing a community.",
+      "reason": "State the learning purpose without repeating system notices or implying that standards disappear."
+    },
+    {
+      "path": [
+        "facilitator",
+        "delivery",
+        3
+      ],
+      "before": "Works in person or online. Online, choose together by voice or in chat, and welcome chat responses from people who prefer to write first. Skip polls, and keep no tally or record of anyone's choices.",
+      "after": "Use voice or chat for an online discussion, allowing time for written responses before choosing the group’s next step. This gives participants more than one way to contribute without tallying individual choices.",
+      "reason": "Make the practical reason for multiple contribution routes clear."
+    },
+    {
+      "path": [
+        "facilitator",
+        "agenda",
+        0,
+        "notes",
+        0
+      ],
+      "before": "Keep this light. The opening exchange works because nobody in it is a villain.",
+      "after": "Ask what information the opening question could contribute to the work and what the response leaves unanswered. Keep the discussion on the exchange rather than judgments about the people involved.",
+      "reason": "Avoid inferring character from the fictional exchange."
+    },
+    {
+      "path": [
+        "facilitator",
+        "agenda",
+        4,
+        "steps",
+        0
+      ],
+      "before": "Read each setup aloud. Ask everyone to pick a choice silently, then hear two or three reasons. Choose by a show of hands and play the consequence and coaching.",
+      "after": "Read the setup aloud and allow time to consider the choices. Invite two or three reasons, agree on the group’s next choice through discussion, and examine its consequence and coaching.",
+      "reason": "Remove the show-of-hands instruction that contradicted the guide’s instruction not to tally choices."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        0,
+        "say",
+        0
+      ],
+      "before": "Think of the last question you held back at work. You do not have to share it. Just notice what you expected would happen.",
+      "after": "Consider a question that someone might hesitate to raise at work, using a fictional example if helpful. What response might the person anticipate, and what information could remain unavailable?",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        0,
+        "say",
+        1
+      ],
+      "before": "This is not about being nicer. It is about whether useful information reaches the work.",
+      "after": "A courteous exchange can still leave an important question unanswered, so examine whether the response helps useful information reach a decision.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        1,
+        "say",
+        0
+      ],
+      "before": "The research calls it a shared belief. So the question is not who is brave. It is what happens to a question here.",
+      "after": "The research describes a shared belief about interpersonal risk within a team. To examine that belief in practice, consider how questions and mistakes are received over time.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        1,
+        "say",
+        1
+      ],
+      "before": "High safety and high standards go together. Candor is how hard standards get met.",
+      "after": "Psychological safety and demanding standards can coexist when people can raise problems that need attention without being ridiculed for doing so.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        2,
+        "say",
+        0
+      ],
+      "before": "An open door helps only when what happens after someone walks through it supports it.",
+      "after": "An invitation to raise concerns needs follow-through: people also learn from what happens after a question reaches someone with authority to respond.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        2,
+        "say",
+        1
+      ],
+      "before": "Silence is not agreement. What other way could someone get a question to the person deciding?",
+      "after": "Silence alone does not establish agreement, so ask which other routes allow questions to reach the person responsible for the decision.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        3,
+        "say",
+        1
+      ],
+      "before": "When someone questions your work, one clarifying question before you explain changes the whole exchange.",
+      "after": "A clarifying question can help you understand the concern before responding, but its effect depends on what you ask and how you use the answer.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        4,
+        "say",
+        0
+      ],
+      "before": "Fix what people need now. Then ask how it happened. A meeting next month cannot fix today.",
+      "after": "Address the immediate needs of the people affected, then examine the conditions and choices that contributed to the mistake so the team can consider a change.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        4,
+        "say",
+        1
+      ],
+      "before": "When something lands badly, the person with more power leads the repair.",
+      "after": "When your role carries more authority, take responsibility for addressing your own response rather than requiring the person affected to manage the repair.",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "talking_points",
+        7,
+        "say",
+        0
+      ],
+      "before": "The experienced colleague was not a bad person. The newer team member was not fragile. What made the difference was whether the question stayed in the work.",
+      "after": "The experienced colleague’s response left the question unanswered, while later choices either brought it back into the work or let it disappear. What evidence and responsibilities should guide the next step?",
+      "reason": "Remove unsupported guarantees and character judgments while preserving the teaching distinction."
+    },
+    {
+      "path": [
+        "facilitator",
+        "when_tense",
+        3
+      ],
+      "before": "If someone raises protected-class harassment or discrimination, thank them, do not discuss it in the group, and offer to talk privately right after.",
+      "after": "Thank the person and move personal details out of the group. Explain reporting responsibilities before agreeing on a private support conversation.",
+      "reason": "Avoid suggesting that a report waits until a private conversation after the session."
+    }
+  ]
+}

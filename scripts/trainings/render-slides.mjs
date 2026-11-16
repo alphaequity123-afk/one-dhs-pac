@@ -18,6 +18,17 @@ function wrap(text, max) {
     else line = `${line} ${word}`.trim();
   }
   if (line) lines.push(line);
+  // Avoid a single short word stranded at the end of a heading or point.
+  if (lines.length > 1) {
+    while (lines.at(-1).length < 14) {
+      const previous = lines.at(-2).split(' ');
+      if (previous.length < 2) break;
+      const word = previous.at(-1);
+      if (`${word} ${lines.at(-1)}`.length > max || previous.slice(0,-1).join(' ').length < 14) break;
+      lines[lines.length - 1] = `${previous.pop()} ${lines.at(-1)}`;
+      lines[lines.length - 2] = previous.join(' ');
+    }
+  }
   return lines;
 }
 const report = [];
@@ -30,12 +41,12 @@ for (const scene of plan.sceneMap) {
   let y = 435;
   const heading = titleLines.map(line => { const tag = `<text x="200" y="${y}" font-size="106" font-weight="600">${esc(line)}</text>`; y += 128; return tag; }).join('');
   y += 100;
-  const points = scene.on_screen.map(point => {
+  const points = scene.on_screen.map((point, index) => {
     const lines = wrap(point, 53);
     let out = `<circle cx="212" cy="${y-21}" r="10" fill="#318365"/>`;
     for (const line of lines) { out += `<text x="260" y="${y}" font-size="62" fill="#263d4b">${esc(line)}</text>`; y += 86; }
     y += 52;
-    return out;
+    return `<g id="point-${index + 1}">${out}</g>`;
   }).join('');
   assert.ok(y <= 1870, `Slide exceeds text area: ${scene.id} (${y})`);
   const segmentNumber = segment ? training.segments.indexOf(segment) + 1 : 6;
@@ -54,9 +65,17 @@ for (const scene of plan.sceneMap) {
   const stem = `${root}/slides/${String(scene.index).padStart(4,'0')}`;
   writeFileSync(`${stem}.svg`, svg);
   await sharp(Buffer.from(svg)).png().toFile(`${stem}.png`);
+  for (let visible = 1; visible <= scene.on_screen.length; visible++) {
+    let frame = svg;
+    for (let point = visible + 1; point <= scene.on_screen.length; point++) {
+      frame = frame.replace(`<g id="point-${point}">`, `<g id="point-${point}" visibility="hidden">`);
+    }
+    await sharp(Buffer.from(frame)).png().toFile(`${stem}-points-${visible}.png`);
+  }
   report.push({ scene: scene.id, figure: scene.figure, dimensions: [3840,2160], textBottom: y,
     portraitSha256: createHash('sha256').update(portrait).digest('hex'),
-    frameSha256: createHash('sha256').update(readFileSync(`${stem}.png`)).digest('hex') });
+    frameSha256: createHash('sha256').update(readFileSync(`${stem}.png`)).digest('hex'),
+    progressiveFrames: scene.on_screen.length });
 }
 writeFileSync(`${root}/slide-layout-report.json`, JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({ id, slides: report.length, dimensions: [3840,2160], review: 'Visual inspection required before video assembly.' }));

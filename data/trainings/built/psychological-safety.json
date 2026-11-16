@@ -1392,7 +1392,7 @@
   },
   {
    "intro_by": "C7",
-   "intro": "If you work a front desk, a phone line or a schedule, you are often the first to see where a process breaks, and the last to be asked about it. I have found it easy to fix a problem quietly and move on. Here, you handle a teammate’s mistake with a visitor waiting, raise a template problem in a rushed huddle, and decide what to say when a break-room comment turns a process gap into a label.",
+   "intro": "If you work a front desk, a phone line or a schedule, you may notice a process problem before it reaches the people responsible for changing it. I have found it easy to fix a problem quietly and move on. Here, you respond to a missing interpreter with a visitor waiting, raise a template problem in a rushed huddle, and decide how to address a comment about a colleague.",
    "cast": [
     {
      "role": "visitor",
@@ -1419,13 +1419,13 @@
    "level": "intermediate",
    "title": "The Rescheduled Appointment",
    "learner_role": "You are an Office and Administrative Specialist at a DHS front desk. You greet visitors, schedule appointments, and arrange interpreters and accommodations through the scheduling system. You are not a supervisor. Changes to the shared scheduling template, and anything a policy requires, belong to your supervisor or the person or area responsible.",
-   "background": "A visitor arrives for a ten o’clock appointment. When you booked it two weeks ago, he asked for an interpreter, and you entered the request. Last week your teammate moved the appointment to today. Now there is no interpreter booked. Looking at the record, you see why: when an appointment is rescheduled in the team’s template, the interpreter request field clears. The visitor is waiting in the lobby, holding his appointment letter. This office’s practice when an interpreter is missing is to offer the visitor a phone interpreter now or a new appointment, whichever he prefers.",
+   "background": "A visitor arrives for a ten o’clock appointment that you booked two weeks ago, when he requested an interpreter and you entered the request. Last week your teammate moved the appointment to today, but no interpreter is booked in the current record for the meeting. Reviewing the record, you discover that the team’s template clears the interpreter request field when an appointment is rescheduled. The visitor waits in the lobby holding his appointment letter, while you consider how to address the immediate need and examine the process. In this example, the local practice is to offer a telephone interpreter now or a new appointment, according to the visitor’s preference.",
    "start": "d1-the-desk",
    "decisions": [
     {
      "id": "d1-the-desk",
      "recovery": false,
-     "setup": "Your teammate comes back from break and sees the record on your screen. “Oh no,” he says. “Did I do that?” The visitor is watching from the lobby. He holds up his letter and points to the line that says an interpreter was requested.",
+     "setup": "Your teammate returns from break and notices the record on your screen, asking, “Oh no. Did I do that?” The visitor watches from the lobby and holds up his appointment letter, pointing to the line that confirms an interpreter was requested. You need to address the visitor’s immediate options while deciding how to discuss the record with your teammate.",
      "prompt": "What do you do first?",
      "choices": [
       {
@@ -1436,7 +1436,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "With a phone interpreter on the line, the visitor chooses to go ahead now, and the appointment starts twenty minutes late. Your teammate studies the record. “So it wasn’t just me?” “The template cleared it,” you say. “Neither of us thought to re-check it, either.” He writes down the case so he can look at his other reschedules.",
+       "consequence": "With a telephone interpreter available, the visitor chooses to continue and the appointment starts twenty minutes later than scheduled. Your teammate studies the record and asks, “So it wasn’t just me?” You explain, “The template cleared it. Neither of us thought to re-check it, either.” He notes the case through the authorized record system so he can examine other appointments he rescheduled.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -1444,7 +1444,7 @@
         },
         {
          "style": "another-perspective",
-         "text": "For your teammate, “the field cleared” changes the story from “I failed” to “something in the process let us both down.” That makes him more likely to check, and to tell you next time."
+         "text": "Showing the record gives your teammate a specific process to examine alongside the missed check. His decision to review other appointments is observable; whether he feels safer raising a future mistake remains his to describe."
         }
        ],
        "next": "d2-the-huddle"
@@ -1457,7 +1457,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "You start dialing the phone interpreter. Your teammate relaxes and turns back to his queue. He does not see what the record shows: that moving an appointment can drop a request. The visitor is still standing at the counter, and nobody has asked him how he wants to go ahead.",
+       "consequence": "You begin calling the telephone interpreter, and your teammate returns to his queue without seeing how the request disappeared from the record. The visitor remains at the counter without being asked whether he prefers to continue with that interpreter or arrange another appointment.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -1478,11 +1478,11 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "Your teammate goes red and starts explaining the day he moved it. The visitor waits through it. Nobody has asked the visitor what he wants.",
+       "consequence": "Your teammate’s face reddens as he begins explaining what happened on the day he moved the appointment in the scheduling system. The visitor waits through the exchange without being asked which of the available options would work for him today.",
        "feedback": [
         {
          "style": "another-perspective",
-         "text": "From the lobby, the visitor watched two staff members discuss a mistake about his appointment while he waited. From your teammate’s side, a question asked in front of a visitor felt like a public judgment."
+         "text": "The visitor waits while staff discuss the error, without knowing what choices are available for the appointment. Your teammate must answer a question about his actions in public, which may make a useful review harder."
         },
         {
          "style": "compare-coach",
@@ -1503,7 +1503,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The visitor looks at the letter, then at you. He tells you he came by bus and took the morning off work. Your teammate says nothing, relieved the moment is passing. The visitor has not yet agreed to anything.",
+       "consequence": "The visitor looks between the letter and you before explaining that he traveled by bus and took the morning off work. Your teammate remains silent, and the visitor has not agreed to a new appointment or been offered the telephone interpreter available in this example.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -1521,7 +1521,7 @@
     {
      "id": "d2-the-huddle",
      "recovery": false,
-     "setup": "Yesterday afternoon you tested the template on two practice records: same result both times. At this morning’s huddle, your supervisor runs through the day fast: three people out, a full lobby expected. At the end she says, “Any questions? No? Good,” and starts to stand. Your teammate is sitting next to you.",
+     "setup": "Yesterday afternoon, you tested the template on two practice records and confirmed that rescheduling cleared the interpreter field in both cases. At this morning’s huddle, your supervisor moves quickly through the schedule because three staff members are absent and a full lobby is expected. She asks, “Any questions? No? Good,” and begins to stand before you have raised the finding, while your teammate sits beside you.",
      "prompt": "What do you do?",
      "choices": [
       {
@@ -1532,15 +1532,15 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Your supervisor sits back down and asks how you found it. You show her the test records. She says the template belongs to the person or area responsible for the scheduling system and she will send it there today. Until it is fixed, everyone re-checks the interpreter field after every reschedule. She thanks you in front of the team. Your teammate adds that he would never have known it cleared.",
+       "consequence": "Your supervisor sits down again to examine the practice records and asks how you identified the problem with the template. She agrees to send the finding to the person or area responsible for the scheduling system that day. Until a repair is confirmed, she asks everyone to check the interpreter field after rescheduling and thanks you for raising the issue. Your teammate adds that he had not known the field cleared when an appointment moved, making that information explicit to the team.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You spoke into a rushed moment with something short, specific and tested, and you asked for both a fix and a rule for today. That is what makes a busy supervisor able to act. Build on it: when the template is fixed, check one reschedule yourself and tell the team."
+         "text": "You gave the supervisor a concise finding supported by practice records, then asked about a repair and an interim check. Once the template changes, test a practice reschedule and share the result so the team knows what has been verified."
         },
         {
          "style": "another-perspective",
-         "text": "Your supervisor’s “Any questions? No? Good” was about getting through a short-staffed day, not about shutting people down. A precise question fit inside her day."
+         "text": "The supervisor’s rushed invitation provided little time for a response, whatever she intended. Your specific question gave her an opportunity to reconsider the agenda and address a problem affecting today’s appointments."
         },
         {
          "style": "reflective-prompt",
@@ -1557,15 +1557,15 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The huddle ends. Your supervisor heads straight into a call. Your teammate whispers, “Shouldn’t we have said something?” Two reschedules are already on today’s list.",
+       "consequence": "The huddle ends and your supervisor begins another call before discussing a temporary response to the scheduling problem with the team. Your teammate asks, “Shouldn’t we have said something?” Two reschedules already appear on today’s list, although no shared checking instruction has been agreed.",
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Not wanting to add to a stressed supervisor’s morning is considerate. Constant urgency silences people. Here it also delayed a fix the team needed today."
+         "text": "A written account can be useful when a supervisor is busy, but its timing matters when appointments are already being rescheduled. A brief alert can establish the immediate need while the detailed account follows."
         },
         {
          "style": "compare-coach",
-         "text": "A written account is useful, and you can still send it. The difference is timing: a ten-second mention in the huddle would have set a rule for today’s reschedules."
+         "text": "The written evidence supports the repair request, while a timely conversation gives the supervisor a chance to agree on an interim check. Mentioning the issue alone does not guarantee that a shared instruction follows."
         }
        ],
        "next": "r2-after-the-huddle"
@@ -1578,7 +1578,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "Everyone knows who moved yesterday’s appointment. Your teammate looks down at the table. Nobody mentions the template, because you did not. Your supervisor says, “Good reminder,” and stands up.",
+       "consequence": "Team members know who moved yesterday’s appointment, and your teammate looks down while the reminder is discussed in the huddle. Your supervisor responds, “Good reminder,” and stands, without hearing the test results or identifying who should address the template itself.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -1599,7 +1599,7 @@
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "Your supervisor stands up and the huddle ends. The template still clears the field, and nobody else on the team knows.",
+       "consequence": "Your supervisor ends the huddle without hearing the finding, and the template continues clearing the interpreter field when appointments move. Other team members have not received the information needed to recognize that behavior or agree on a temporary check.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -1617,7 +1617,7 @@
     {
      "id": "d3-the-break-room",
      "recovery": false,
-     "setup": "Later that week, in the break room, a coworker says, loud enough to carry, “He’s always rushing. No wonder that interpreter fell through.” Your teammate is at the microwave with his back turned. Two others look at you, since you were at the desk that morning.",
+     "setup": "Later that week, a coworker comments in the break room, “He’s always rushing. No wonder that interpreter fell through.” Your teammate stands at the microwave with his back turned, while two others look toward you because you were at the desk that morning. You have information about the scheduling template that is missing from the explanation the coworker has just offered.",
      "prompt": "What do you say?",
      "choices": [
       {
@@ -1628,15 +1628,15 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The coworker says, “Huh. I didn’t know that.” Someone asks what happens with the template now, and the conversation turns to it. Later your teammate says the comment had been sitting with him all week, and asks to see the test records so he can check his other reschedules. You do not repeat what anyone else said.",
+       "consequence": "The coworker replies, “Huh. I didn’t know that,” and someone asks what will happen with the template now that the problem is known. During the later private conversation, your teammate says the comment bothered him and asks to see the practice records to inform his own checks. You discuss his request without repeating other people’s remarks or deciding how he should feel about what happened.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You answered a personal label with what the record showed, without shaming the coworker or making a speech. Then you checked in privately, which leaves your teammate in charge of what happens next. Build on it: the same plain fact works the next time the story comes up."
+         "text": "You supplied relevant evidence without adding another personal judgment, then asked your teammate privately about his experience. That conversation gives him room to express preferences, while any reporting responsibilities that apply still remain in effect."
         },
         {
          "style": "another-perspective",
-         "text": "For the coworker, “the template clears the field” offered a way to change her mind without being called out in front of the room."
+         "text": "The coworker acknowledged that she had not known about the template. That response shows the information was new to her; it does not establish a lasting change in her view of your teammate."
         }
        ],
        "next": "end"
@@ -1649,11 +1649,11 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "People laugh, and the moment passes. Your teammate leaves with his lunch. Nobody heard what actually happened, so “always rushing” is still the story.",
+       "consequence": "People laugh and the conversation moves on, while your teammate leaves the room carrying his lunch without discussing the comment. No one hears the information about the template, leaving the claim about rushing unanswered by the available evidence.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Distracting is a real bystander option, and it eased the moment. But the label stood. One more sentence about the template would have corrected the story without confronting anyone."
+         "text": "Distraction can interrupt a difficult moment, but here the evidence about the template remained absent from the conversation. A brief factual correction would add information without requiring a judgment about the coworker’s motives."
         },
         {
          "style": "reflective-prompt",
@@ -1670,7 +1670,7 @@
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "The room goes silent. The coworker says she was only joking and leaves. Your teammate, who heard all of it, now knows exactly what was said about him, and the template still is not part of anyone’s story.",
+       "consequence": "The room becomes quiet, and the coworker says she was only joking before leaving without discussing the template problem. Your teammate has heard the exchange, but the information explaining how the interpreter request disappeared still has not been shared.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -1695,7 +1695,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "Two people nod. By the time you mention it to your supervisor the next week, “he rushes” is already how the visitor story gets told, and your teammate has started double-checking every entry in silence and asking fewer questions.",
+       "consequence": "Two people nod without hearing the information about the template, and subsequent retellings continue to describe the incident as rushing. By the time you raise the comment with your supervisor, your teammate is checking every entry silently and asking fewer questions. Those observations warrant a conversation about support; they do not establish what your teammate thinks or why his participation has changed.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -1713,7 +1713,7 @@
     {
      "id": "r1-at-the-counter",
      "recovery": true,
-     "setup": "The visitor is still at the counter, and your teammate is still beside you. The visitor has not been asked how he wants to go ahead, and your teammate has not seen what the record shows.",
+     "setup": "The visitor remains at the counter beside your teammate, without having been asked which available option he prefers for his appointment. Your teammate also has not seen the evidence that rescheduling cleared the interpreter field, leaving both the immediate choice and the process discussion unresolved.",
      "prompt": "What do you do now?",
      "choices": [
       {
@@ -1724,7 +1724,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "The visitor chooses the phone interpreter and goes ahead now. Your teammate looks at the record and says, “So the move cleared it.” He writes down the case so he can check his other reschedules.",
+       "consequence": "The visitor chooses to proceed with the telephone interpreter, after which your teammate reviews the record and says, “So the move cleared it.” He identifies the case through the authorized record system so he can check other appointments he has rescheduled.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -1745,7 +1745,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The visitor accepts the phone interpreter. The lobby never gets quiet, and the talk with your teammate does not happen today.",
+       "consequence": "The visitor accepts the offered telephone interpreter, allowing the appointment to proceed while you defer the discussion with your teammate. Because the lobby remains busy and no time was agreed, that conversation does not take place during the day.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -1766,7 +1766,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "Your teammate, still flustered, books a phone interpreter without asking the visitor. The record stays as it was, and only you know why the field cleared.",
+       "consequence": "Your teammate books a telephone interpreter without first asking the visitor which option he prefers for the appointment. The record remains unchanged, and your teammate has not received the explanation you found about how rescheduling cleared the field.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -1784,7 +1784,7 @@
     {
      "id": "r2-after-the-huddle",
      "recovery": true,
-     "setup": "The huddle has just ended. The template still clears the field, today’s list already has reschedules on it, and your supervisor is heading for her next call.",
+     "setup": "The huddle has ended without an agreed response to the template issue, and today’s appointment list already includes several reschedules. Your supervisor is heading to another call, leaving a brief opportunity to raise the finding before the team begins that work.",
      "prompt": "What do you do now?",
      "choices": [
       {
@@ -1795,7 +1795,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Your supervisor stops, looks, and says she will send it to the person or area responsible for the scheduling system. She asks you to tell the team to re-check the field after every reschedule until it is fixed. She says, “Next time, say it in the huddle. That’s what it’s for.”",
+       "consequence": "Your supervisor pauses to review the finding and agrees to send it to the person or area responsible for the scheduling system. She asks you to tell the team to check the interpreter field after every reschedule until the problem is fixed. Before leaving, she adds, “Next time, say it in the huddle. That’s what it’s for,” giving you an explicit invitation to raise similar findings.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -1816,11 +1816,11 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "Your two neighbors re-check their reschedules. The rest of the team does not know. The template issue waits for tomorrow.",
+       "consequence": "The two teammates you tell begin checking their reschedules, but the rest of the team has not received that information. Discussion of the template and a shared response remains deferred until tomorrow, despite the appointments being changed today.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Warning the people near you protects some appointments today. But the fix sits with the person who owns the template, and only your supervisor can get it there."
+         "text": "The nearby teammates now have a useful check, but others still lack the information and the shared template remains unchanged. Raise the finding with your supervisor or the person or area responsible so a wider response can be considered."
         },
         {
          "style": "feed-forward",
@@ -1837,11 +1837,11 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The day stays busy, and so does the next. The template keeps clearing the field.",
+       "consequence": "The team remains busy through the following day without discussing the finding or agreeing on an interim checking process. Each reschedule still clears the interpreter field, so the same problem remains available to affect another appointment.",
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Waiting for a good moment is understandable on a short-staffed day. Constant urgency silences people, and there may not be a calmer day."
+         "text": "Waiting for a quieter moment is understandable, but the problem can continue affecting appointments while the team remains busy. A concise alert about the tested behavior helps separate the immediate need from the longer repair discussion."
         },
         {
          "style": "reflective-prompt",
@@ -1862,7 +1862,7 @@
     "Checking in privately with a colleague after a comment about him"
    ],
    "this_week": [
-    "Pick one step in your scheduling or intake process where information could drop. Test it once, and if it drops, tell your supervisor with the example.",
+    "Choose one scheduling or intake step where information might be lost. Use an authorized practice record to test it, and share a confirmed problem with your supervisor.",
     "At your next huddle, if something affects today’s work, say it in one sentence before the meeting ends.",
     "If you hear a colleague described by a label after a mistake, add one fact about what actually happened."
    ],
@@ -5952,12 +5952,12 @@
   "narration": "The course began with a reply that referred to an earlier discussion without answering the question someone had just raised. That exchange illustrates how everyday responses can teach colleagues whether useful information will receive attention or be dismissed. Psychological safety supports candid questions, acknowledgment of mistakes and substantive disagreement alongside demanding standards and professional accountability. You can contribute by raising a precise concern, examining a question about your own work and explaining how an answer will return. When an error occurs, address the present need and then examine the conditions and choices that produced it. When your response causes harm, take responsibility within your authority and follow any reporting duties without waiting for repair. Return to the moment you considered at the beginning and identify one response you would now approach differently. Explain the reason for that change, then consider how another person would recognize it in your next working conversation."
  },
  "facilitator": {
-  "purpose": "Help colleagues practice psychological safety as the readings define it: a shared expectation that asking, admitting a mistake, raising a concern or disagreeing will be examined rather than ridiculed or punished, with standards and formal routes still in place. The session gives people room to think out loud, try the simulation together and leave with one concrete practice, without ranking anyone, scoring participation or asking for personal disclosure.",
+  "purpose": "Help colleagues examine how a team responds when someone asks a question, acknowledges an error, raises a concern or disagrees about the work. Use the simulation to practice responses that make useful information available while maintaining professional standards and required reporting procedures. Keep discussion grounded in the fictional examples so participants can explore the decisions without disclosing personal experiences or representing a community.",
   "delivery": [
    "Individually: each person watches the segments and works through the simulation, then brings one reflection to a team conversation.",
    "As a team session of about 90 minutes: watch the segments together, pause for the checks, and run the simulation as a group, choosing together at each decision.",
    "As two shorter sessions: segments one to three in the first, segments four to six and the simulation in the second, one to two weeks apart.",
-   "Works in person or online. Online, choose together by voice or in chat, and welcome chat responses from people who prefer to write first. Skip polls, and keep no tally or record of anyone's choices."
+   "Use voice or chat for an online discussion, allowing time for written responses before choosing the group’s next step. This gives participants more than one way to contribute without tallying individual choices."
   ],
   "preparation": [
    "Watch all six segments and play the simulation at least twice, once with strong choices and once with weaker ones, so you know both recovery paths.",
@@ -5978,7 +5978,7 @@
      "Ask the check question and take two or three answers."
     ],
     "notes": [
-     "Keep this light. The opening exchange works because nobody in it is a villain."
+     "Ask what information the opening question could contribute to the work and what the response leaves unanswered. Keep the discussion on the exchange rather than judgments about the people involved."
     ]
    },
    {
@@ -6021,7 +6021,7 @@
     "title": "Simulation: The Monday huddle",
     "minutes": 22,
     "steps": [
-     "Read each setup aloud. Ask everyone to pick a choice silently, then hear two or three reasons. Choose by a show of hands and play the consequence and coaching.",
+     "Read the setup aloud and allow time to consider the choices. Invite two or three reasons, agree on the group’s next choice through discussion, and examine its consequence and coaching.",
      "Try at least one weaker choice on purpose to show a recovery decision.",
      "After the last decision, read the practiced list aloud."
     ],
@@ -6043,36 +6043,36 @@
    {
     "moment": "Opening the session",
     "say": [
-     "Think of the last question you held back at work. You do not have to share it. Just notice what you expected would happen.",
-     "This is not about being nicer. It is about whether useful information reaches the work."
+     "Consider a question that someone might hesitate to raise at work, using a fictional example if helpful. What response might the person anticipate, and what information could remain unavailable?",
+     "A courteous exchange can still leave an important question unanswered, so examine whether the response helps useful information reach a decision."
     ]
    },
    {
     "moment": "After the definition",
     "say": [
-     "The research calls it a shared belief. So the question is not who is brave. It is what happens to a question here.",
-     "High safety and high standards go together. Candor is how hard standards get met."
+     "The research describes a shared belief about interpersonal risk within a team. To examine that belief in practice, consider how questions and mistakes are received over time.",
+     "Psychological safety and demanding standards can coexist when people can raise problems that need attention without being ridiculed for doing so."
     ]
    },
    {
     "moment": "Why the risk differs",
     "say": [
-     "An open door helps only when what happens after someone walks through it supports it.",
-     "Silence is not agreement. What other way could someone get a question to the person deciding?"
+     "An invitation to raise concerns needs follow-through: people also learn from what happens after a question reaches someone with authority to respond.",
+     "Silence alone does not establish agreement, so ask which other routes allow questions to reach the person responsible for the decision."
     ]
    },
    {
     "moment": "Raising and receiving",
     "say": [
      "Try the shape: what I saw, how it could affect the work, what I am asking for.",
-     "When someone questions your work, one clarifying question before you explain changes the whole exchange."
+     "A clarifying question can help you understand the concern before responding, but its effect depends on what you ask and how you use the answer."
     ]
    },
    {
     "moment": "Mistakes and repair",
     "say": [
-     "Fix what people need now. Then ask how it happened. A meeting next month cannot fix today.",
-     "When something lands badly, the person with more power leads the repair."
+     "Address the immediate needs of the people affected, then examine the conditions and choices that contributed to the mistake so the team can consider a change.",
+     "When your role carries more authority, take responsibility for addressing your own response rather than requiring the person affected to manage the repair."
     ]
    },
    {
@@ -6093,7 +6093,7 @@
    {
     "moment": "Debriefing the simulation",
     "say": [
-     "The experienced colleague was not a bad person. The newer team member was not fragile. What made the difference was whether the question stayed in the work.",
+     "The experienced colleague’s response left the question unanswered, while later choices either brought it back into the work or let it disappear. What evidence and responsibilities should guide the next step?",
      "Which moment felt most like your real job?"
     ]
    }
@@ -6108,7 +6108,7 @@
    "If someone feels blamed: “This is about what happens to a question, not about anyone's worth.”",
    "If someone says safety means no hard feedback: “The readings say the opposite. High safety goes with high expectations.”",
    "If a person is asked to speak for a group: “Nobody here speaks for a whole community. Speak from your own experience if you choose to.”",
-   "If someone raises protected-class harassment or discrimination, thank them, do not discuss it in the group, and offer to talk privately right after.",
+   "Thank the person and move personal details out of the group. Explain reporting responsibilities before agreeing on a private support conversation.",
    "If you supervise or manage, report it immediately to Human Resources or the agency Affirmative Action Officer under Policy 1436 and follow agency procedures. Do not wait for the session to end.",
    "If you do not supervise, explain the DHS employee reporting expectation and share support routes privately. Do not promise secrecy, investigate or require proof before raising the concern."
   ],

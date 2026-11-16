@@ -1,0 +1,354 @@
+{
+  "date": "2026-11-16",
+  "training": "cultural-humility",
+  "version": "data-research",
+  "status": "reviewed_simulation_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read the complete scenario, choices and feedback, including the rerun promise and recovery paths. Preserve choices, measures, limits and next IDs. Clarify respondent scope, measurement and privacy constraints.",
+  "changes": [
+    {
+      "path": [
+        "background"
+      ],
+      "before": "A program that oversees in-home support services asked for an analysis of a statewide survey. The survey asked people whether they can reach their case manager and whether they understand their service plan. You are reporting results by race, ethnicity and preferred language. The survey was offered online and by phone in English and one other language, and on paper in English only. Far fewer surveys came back from people whose preferred language is not English. The program manager needs findings for a report to the Legislature in three weeks. Three partners, one from each of three community organizations, have agreed to a results session next week.",
+      "after": "A DHS program overseeing in-home support services requested an analysis of a statewide survey about access to case managers and understanding service plans. Your report groups responses by race, ethnicity and preferred language, using a survey offered online and by telephone in English and one other language. The paper version was available only in English, and far fewer completed surveys came from people whose preferred language was not English. The program manager needs findings for a legislative report in three weeks, with a community-partner results session scheduled for next week. Three people representing different community organizations have agreed to participate, providing an opportunity to examine interpretations and limitations before the report is finalized.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "setup"
+      ],
+      "before": "A colleague’s draft of the key finding reads: “People whose preferred language is not English were less engaged with the survey and less satisfied with their case managers.” What the data shows: fewer surveys returned from that group, and among those who did respond, a lower share said they understand their service plan. The methods checklist says “Language access: yes.”",
+      "after": "A colleague’s draft states, “People whose preferred language is not English were less engaged with the survey and less satisfied with their case managers.” The data establish that fewer surveys were returned from that group and that, among respondents, a lower proportion reported understanding their service plan. The methods checklist records “Language access: yes,” without distinguishing the languages and formats available to different potential respondents. Consider whether the draft accurately describes the measures collected and what the findings can establish about the people who did not respond.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The program manager likes the clarity and plans to quote the sentence in a briefing. A community partner reads the advance copy and writes back: “Less engaged? The survey was never offered in the language most of our members read.” The finding now carries a reason no one in the data supplied.",
+      "after": "The program manager plans to quote the sentence in a briefing, extending its interpretation beyond the analysis where the wording began. A partner reviewing the advance copy responds, “Less engaged? The survey was never offered in the language most of our members read.” The draft attributes a disposition to potential respondents without evidence that distinguishes that explanation from barriers in the survey itself.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "Your finding is longer but harder to misread. The program manager asks why the reasons are questions instead of answers. You explain that several reasons fit the data, including the survey’s own reach, and that the partner session can help sort them out. She agrees to bring the questions to the session.",
+      "after": "The revised finding distinguishes returned surveys, reported understanding and collection limits without assigning an explanation to people who did not respond. When the program manager asks why the reasons remain questions, you explain that several possibilities fit the observations, including limitations in survey reach. She agrees to discuss those possibilities with the partners rather than presenting the first interpretation as an established conclusion.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You kept the observation, the limits and the open questions distinct, which is what lets evidence that does not fit the first account stay visible. Extend it to the checklist too: “Language access: yes” should say what was actually offered.",
+      "after": "You kept respondent findings, collection limitations and possible explanations distinct, allowing additional evidence to challenge the first interpretation. Apply the same distinction to the checklist by specifying which languages and formats were offered.",
+      "reason": "Preserve statistical scope and avoid inferring motives or guaranteeing partnership."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The sentence reads as expert context. Reading the advance copy, a partner points out that the brief describes one study in another state, and that people she works with rate services all the time when they are asked in a usable way. The brief has become an explanation for people it never described.",
+      "after": "A partner reviewing the draft points out that the community brief concerns a study conducted in another state with a different population. She describes people who regularly evaluate services when the questions are offered in a usable format, challenging the explanation attached to your findings. The brief provides background for further inquiry, but its findings have been applied to respondents and nonrespondents it did not study.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The report is cleaner. It now says nothing about the people the survey reached least. The program manager reads the totals and concludes there is no meaningful difference by language. Reading the advance copy, a partner asks where their members went.",
+      "after": "The revised tables no longer show results for the group least reached by the survey, without explaining that omission in the report. Reading the totals, the program manager concludes that no meaningful difference by language exists, although the analysis does not establish that conclusion. A partner reviewing the advance copy asks what happened to the experiences of the people her organization serves.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "setup"
+      ],
+      "before": "At the results session, the program manager asks you to “walk them through it and get their sign-off by the end of the hour.” The first partner says the combined category in your tables groups together communities whose experiences of services are very different. The second partner says many people he works with got the survey in a language they read poorly. The third partner has not spoken yet. The data is already collected; the report date is fixed.",
+      "after": "At the results session, the program manager asks you to “walk them through it and get their sign-off by the end of the hour.” The first partner questions a combined category that groups communities with different service experiences, while the second describes surveys received in a language people read poorly. The third partner has not yet spoken, leaving her interpretation of the findings unknown to the group at this point. Data collection is complete and the reporting deadline is fixed, but some decisions about presentation, limitations and future collection remain open.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You add that no one is there to speak for a whole community. The partners relax once they know what their input can shape. The first partner suggests showing the combined category with a note on what it hides. The second partner offers wording for the limits section. The third partner says the questions about “understanding your plan” assume a written plan she has rarely seen people receive. That is a point no one on your team had raised.",
+      "after": "You explain that partners can contribute their knowledge without being asked to represent everyone in a community or endorse the complete report. The first suggests a note explaining what the combined category conceals, while the second offers language for describing collection limits. The third questions whether asking about understanding a written plan assumes receipt of a document she rarely sees people receive. Her observation introduces a question about the survey measure itself that the research team had not previously raised.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You made the invitation honest. People can contribute well when they know what can change and what cannot. The third partner’s point shows why: partnership can change the question itself, not just the wording of the answer.",
+      "after": "You clarified the decisions available for discussion and received a question about what the survey measure assumes. That contribution can inform further analysis without being treated as proof about every person’s experience.",
+      "reason": "Preserve statistical scope and avoid inferring motives or guaranteeing partnership."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The partners listen politely. The first partner says she cannot sign off on categories that erase her members. The second partner asks what the meeting is for if nothing can change. Forty minutes are gone, and the concerns are headed for a file for a survey that is two years away.",
+      "after": "The first partner says she cannot endorse categories that obscure differences among the people her organization serves, while the second questions the meeting’s purpose. Forty minutes pass without identifying a decision their input can affect in the current report, despite its remaining scope for revision. Their concerns are recorded for a survey two years away, leaving the present interpretation and limitations unchanged.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The room warms. Then you check the codebook on your laptop: the survey did not collect detail at that level, and your unit’s small-number rules would block most split tables anyway. You will have to take the promise back. The second partner sees your face change.",
+      "after": "After promising separate tables, you consult the codebook and discover that the survey did not collect the detail needed for that breakdown. Your unit’s small-number rules would also limit disclosure in many proposed tables, requiring further review even where more detailed data were available. You must now correct the commitment and explain which revisions remain possible within the collected information and applicable rules.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The first partner pauses, then says she can share what members have told her, but she cannot speak for everyone, and people in her community do not all feel the same way. The third partner still has not spoken. The session has turned into a request for a community’s opinion through one person.",
+      "after": "The first partner explains that she can describe what members have told her, but their experiences and views are not uniform. The third partner remains silent, while the discussion shifts toward obtaining a community-wide opinion through a single participant. That request goes beyond the interpretation and firsthand information the partner has offered to contribute to the analysis.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "setup"
+      ],
+      "before": "Two weeks later, the program manager points out that the program sent a new outreach letter halfway through the survey period, and no complaints have come in since. The letter went out in English only. She wants the report to say: “Outreach improved understanding of service plans for all groups.” You also owe the partners an account of what happened to their input.",
+      "after": "Two weeks later, the program manager notes that an English-only outreach letter was sent halfway through the survey period, with no complaints received afterward. She proposes the conclusion, “Outreach improved understanding of service plans for all groups,” although the survey has not established the letter’s effect. You also owe the partners an explanation of how their input affected the report and which suggestions could not be incorporated.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The program manager pushes back, then agrees when you point out that the letter reached people in one language, and that no complaints is missing information, not proof. The report now names the outreach, its unknown effect and the survey’s limits. Your note to partners lists each point they raised, what it changed, and the tables that could not be split, with the reason. The second partner replies that this is the first time a study told them what happened afterward.",
+      "after": "The program manager initially questions the limitation, then agrees that an English-only letter and an absence of complaints do not establish improved understanding across groups. The report describes the outreach action, its unmeasured effect and the limits of the survey’s reach and interpretation. Your follow-up identifies each partner suggestion, what changed, and why certain tables could not be separated under the available data and disclosure rules. The second partner replies that this is the first study to explain what happened afterward, providing feedback about the follow-up itself.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You kept three things separate that are easy to blur: an action, its effect and the silence after it. That honesty protects the program as much as the partners. Keep doing the follow-up note; it is what turns a session into partnership.",
+      "after": "You distinguished the outreach action, its unmeasured effect and the absence of complaints. The follow-up makes the use of partner input visible, while the quality of the partnership still depends on participants’ experience and subsequent work.",
+      "reason": "Preserve statistical scope and avoid inferring motives or guaranteeing partnership."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The report goes forward with the improvement claim. The partners read it and see none of their points. When the next survey shows the same gap, the program has already told the Legislature it was fixed.",
+      "after": "The report proceeds with the improvement claim, while the partners find that their concerns about interpretation and reach are absent from the published account. When the next survey shows a similar difference, the program must explain why its earlier report described an improvement that had not been established.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The report is cautious to the point of saying little. The partners’ work on the limits section, and the finding about understanding service plans, both disappear into a general warning. The program manager has nothing to act on.",
+      "after": "The report replaces the specific findings and partner contributions with a general statement that the data cannot support any conclusion for the group. The program manager loses both the observed information about respondents and the explanation of collection limits that could inform further work.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Caution can turn into dismissing what is known. The readings warn against saying nothing useful happened because an outcome was not measured. The data does show a gap in reach and in understanding, with limits.",
+      "after": "The survey provides information about respondents and its own reach, even though it does not establish the experiences of everyone who did not respond. Report what can be supported within the unit’s rules and explain the remaining uncertainty.",
+      "reason": "Preserve statistical scope and avoid inferring motives or guaranteeing partnership."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The report is careful and fair. The program manager is busy, and no note goes to the partners. Months later, the first partner’s organization declines an invitation to the next study, saying they never heard what came of the last one.",
+      "after": "The report distinguishes the outreach action from its unknown effect, but no one sends the partners an account of how their contributions were used. Months later, the first partner’s organization declines another invitation, explaining that it never heard what happened after the previous study. Accurate analysis has been retained, while the promised communication about participation remains incomplete.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "setup"
+      ],
+      "before": "A partner’s comment on the advance copy is in front of you. The session is next week, and the draft can still change. You read the finding again: is it saying what the data shows, or something more?",
+      "after": "A partner’s comment on the advance copy gives you a reason to examine the finding before next week’s results session. The draft remains open to revision, allowing you to distinguish what the observed responses establish from the additional explanation the wording supplies.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The new draft keeps every group in view within your unit’s rules, says fewer surveys returned, names the two languages and lists three possible reasons as questions. The program manager agrees to bring them to the partners.",
+      "after": "The revised draft reports the returned surveys and respondent findings within the unit’s disclosure rules, identifying where results cannot be shown. It names the available survey languages and presents three possible explanations as questions, which the program manager agrees to discuss with partners.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The limits line helps, but the sentence still points to the people, not the survey. When you send the revision, the partner replies that the motive is still there, just quieter.",
+      "after": "The added limitation makes the collection constraint visible, but the main sentence still directs readers toward an untested explanation about people’s engagement. Reviewing the revision, the partner replies that the same attributed motive remains despite the more tentative wording.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The partners arrive having read “less engaged.” The first twenty minutes of the session go to that sentence.",
+      "after": "The partners arrive having read the unchanged description of engagement, and the opening twenty minutes focus on challenging that interpretation. Time available for examining other findings is reduced because the concern raised on the advance copy was deferred.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "setup"
+      ],
+      "before": "The second partner asks, “So what are we here for?” The program manager looks at you. There are twenty minutes left.",
+      "after": "The second partner asks, “So what are we here for?” and the program manager looks toward you for a response. Twenty minutes remain in the session, leaving time to clarify which decisions the partners can still inform before the report is finalized.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "The tone changes. The first partner proposes a note under the combined category. The third partner raises her question about written service plans. You leave with three concrete changes and one item to check.",
+      "after": "The first partner proposes a note about the combined category, and the third raises her question about whether people received written service plans. The remaining discussion produces three proposed revisions and one question to investigate, connecting participants’ knowledge with decisions still open in the report.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "The second partner’s question was not hostility. It was a request to know whether his knowledge could matter.",
+      "after": "The partner explicitly asked what the session was intended to accomplish. Answering that question clarified the available decisions without requiring an inference about whether his tone reflected hostility.",
+      "reason": "Preserve statistical scope and avoid inferring motives or guaranteeing partnership."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The partners accept, but the session ends without their input attached to any decision. The email will have to carry what the hour did not.",
+      "after": "The partners accept the promised follow-up, but the session closes without connecting their observations to specific choices in the current report. The email must now clarify the scope and invite responses that could have been discussed during the remaining meeting time.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    },
+    {
+      "path": [
+        "decisions",
+        4,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The partners take the draft, but it is your work, and they were not asked or paid to write it. Two send edits; one does not reply.",
+      "after": "The partners receive a request to rewrite material they were invited to discuss, without a prior agreement about that additional work or compensation. Two send edits and one does not reply, leaving you responsible for the analysis and for clarifying how their contributions will be used.",
+      "reason": "Preserve the evidence, decision conditions and branch while using connected professional prose."
+    }
+  ]
+}
