@@ -2028,6 +2028,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-803bc77ceb99a985f19f4c2e",
+      "slug": "gc-accommodation-transitions",
+      "legacyHref": "/courses/gc-accommodation-transitions",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accommodation-transitions.json",
+      "sourceRecordId": "gc-accommodation-transitions",
+      "sourcePath": [],
+      "sourceSha256": "6fd4d3fe787a16310d1f6e18c1949d76cfea0007f8c7c56a0846db4bb9efcf70",
+      "readingSha256": "c881cc90578325ef23a6cd5c14f47ff82e7e9aa07c7b5b24270f93a738501c05",
+      "bodySha256": "c199c273c0064c6f9b2c1cc41142394639529d897bfcdca28b8c9a9d54b43053",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accommodation-complete-review.json",
+        "receiptSha256": "977bd460f00e06ecb9d9894d4c5769d0b56c0ea7724a3cab28ad42bd2c10efc8",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-444be9e83aef0dc0a36cef6f",
+      "slug": "gc-accommodation-transitions--the-accommodation-cliff",
+      "legacyHref": "/courses/gc-accommodation-transitions/gc-accommodation-transitions-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accommodation-transitions.json",
+      "sourceRecordId": "gc-accommodation-transitions",
+      "sourcePath": [],
+      "sourceSha256": "6fd4d3fe787a16310d1f6e18c1949d76cfea0007f8c7c56a0846db4bb9efcf70",
+      "readingSha256": "d2cb0995eadcb149ebc2c0761f7823442f6df3d0a6c12a69444c6cb8fa53101c",
+      "bodySha256": "c65438de8b86a4b898723ee486c761786a2e4ecd95a7aca14bad02f298267a94",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accommodation-complete-review.json",
+        "receiptSha256": "977bd460f00e06ecb9d9894d4c5769d0b56c0ea7724a3cab28ad42bd2c10efc8",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-b95e73c5cdf86fae953c68df",
+      "slug": "gc-accommodation-transitions--carrying-accommodations-forward",
+      "legacyHref": "/courses/gc-accommodation-transitions/gc-accommodation-transitions-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accommodation-transitions.json",
+      "sourceRecordId": "gc-accommodation-transitions",
+      "sourcePath": [],
+      "sourceSha256": "6fd4d3fe787a16310d1f6e18c1949d76cfea0007f8c7c56a0846db4bb9efcf70",
+      "readingSha256": "69d47b0a3a2d7c57490528cd1ef749ca6072b1ef575969b80cc79a59afad578f",
+      "bodySha256": "55b7afb7f611253f2d7cd4b05cdad585b93fd79915d2f3dde160670355afb58d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accommodation-complete-review.json",
+        "receiptSha256": "977bd460f00e06ecb9d9894d4c5769d0b56c0ea7724a3cab28ad42bd2c10efc8",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-5a098ff305c0cf0865afb40c",
+      "slug": "gc-accommodation-transitions--leadership-criteria-that-are-job-related",
+      "legacyHref": "/courses/gc-accommodation-transitions/gc-accommodation-transitions-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accommodation-transitions.json",
+      "sourceRecordId": "gc-accommodation-transitions",
+      "sourcePath": [],
+      "sourceSha256": "6fd4d3fe787a16310d1f6e18c1949d76cfea0007f8c7c56a0846db4bb9efcf70",
+      "readingSha256": "b941249b876d570ea93260479b853f76a7dfdc0eb99ffd7a53e8088d522ccbd4",
+      "bodySha256": "cad1c6c13268e1a063a5d085cce5fef53f18e638bd0978fd62a725313a8973db",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accommodation-complete-review.json",
+        "receiptSha256": "977bd460f00e06ecb9d9894d4c5769d0b56c0ea7724a3cab28ad42bd2c10efc8",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f1e85eec7d8673f3e84e580c",
+      "slug": "gc-accommodation-transitions--sponsorship-and-accessible-leadership-pathways",
+      "legacyHref": "/courses/gc-accommodation-transitions/gc-accommodation-transitions-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-accommodation-transitions.json",
+      "sourceRecordId": "gc-accommodation-transitions",
+      "sourcePath": [],
+      "sourceSha256": "6fd4d3fe787a16310d1f6e18c1949d76cfea0007f8c7c56a0846db4bb9efcf70",
+      "readingSha256": "5f32f5d11001c297625558b7318a2030dd22265d13a72e7f74df0678019ce3a9",
+      "bodySha256": "8f708f64ef70f3aaf13e7f4f182b8e3f1ab873c2e45bccc1e559a7387fb72c41",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-accommodation-complete-review.json",
+        "receiptSha256": "977bd460f00e06ecb9d9894d4c5769d0b56c0ea7724a3cab28ad42bd2c10efc8",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
