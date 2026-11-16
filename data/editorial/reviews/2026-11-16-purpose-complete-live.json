@@ -1,0 +1,321 @@
+{
+  "verifiedAt": "2026-11-16T11:28:04.006Z",
+  "dsdDeployment": "ea2208f7-9d2d-4695-9185-8c528ec80084",
+  "agencyContentDeployment": "308c0ad0-d099-4877-bf81-bde1fb1672f9",
+  "method": "Compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "2e41a105217dbfb6c2ec3d1a886e2217fbe3fa700d354432cc1c180c12efb1f3",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "matches": true
+        },
+        {
+          "name": "action",
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

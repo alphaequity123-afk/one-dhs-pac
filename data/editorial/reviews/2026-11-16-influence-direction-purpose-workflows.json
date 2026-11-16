@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-16",
+  "status": "live_workflows_verified",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "dsdDeployment": "ea2208f7-9d2d-4695-9185-8c528ec80084",
+  "scope": "Embedded DSD course controls after exact text checks on both public origins.",
+  "checks": [
+    {
+      "route": "/courses/gc-leading-without-authority/gc-leading-without-authority-4",
+      "exercise": "Knowledge check",
+      "observed": "Selected investigation-first distractor, submitted and observed designated-route and immediate-reporting feedback; retried, selected the recommended referral answer and observed feedback; retried again to leave all choices empty. Revised reporting-duty context was visible."
+    },
+    {
+      "route": "/courses/gc-setting-direction/gc-setting-direction-3",
+      "exercise": "Knowledge check",
+      "observed": "Selected the recorded-comments distractor and submitted; feedback distinguished actual revision from thoughtful retention of a plan. Retried and submitted the recommended communication response, then cleared it. The question explicitly stated an authorized revision occurred."
+    },
+    {
+      "route": "/courses/gc-leading-with-purpose/gc-leading-with-purpose-3",
+      "exercise": "Finish this lesson scenario",
+      "observed": "Selected consultation-after-publication response and observed its feedback. Retried, selected the recommended timely accessible outreach response and observed the limits on representativeness. The scenario displayed authority, deadline flexibility and mandatory-consultation qualifications. Cleared the response afterward."
+    }
+  ],
+  "completionCheckboxesChanged": false,
+  "reflectionNotesEntered": false,
+  "testResponsesCleared": true,
+  "browserErrors": [],
+  "limitations": "These are targeted workflow checks, not acceptance of the remaining editorial inventory or unpublished recordings. Knowledge-check feedback is explanatory and is not a visible score assertion."
+}
