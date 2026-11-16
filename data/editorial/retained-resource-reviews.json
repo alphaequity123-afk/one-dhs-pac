@@ -1503,6 +1503,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-f612103fba1266e675a1d8d1",
+      "slug": "gc-leading-culture-at-scale",
+      "legacyHref": "/courses/gc-leading-culture-at-scale",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-culture-at-scale.json",
+      "sourceRecordId": "gc-leading-culture-at-scale",
+      "sourcePath": [],
+      "sourceSha256": "cb943d77ba90c8e0d84515ad3abf6bde188d9fceac7c3713f37083c522a0eac3",
+      "readingSha256": "5647db388771c20625b6a6c5c2be6610f2f6f1e78c5d4f6223eb35a6bd6d629b",
+      "bodySha256": "be4ba2321500dc4e9d1e36480aad1abd98193c4da148c08b3454ad86a8f20d33",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-culture-complete-review.json",
+        "receiptSha256": "d30bd2cd872eef218487d9f339c9020091392f616a49ff333983e827dbe7da13",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-f502f544e335687617dfa885",
+      "slug": "gc-leading-culture-at-scale--what-this-division-rewards-in-practice",
+      "legacyHref": "/courses/gc-leading-culture-at-scale/gc-leading-culture-at-scale-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-culture-at-scale.json",
+      "sourceRecordId": "gc-leading-culture-at-scale",
+      "sourcePath": [],
+      "sourceSha256": "cb943d77ba90c8e0d84515ad3abf6bde188d9fceac7c3713f37083c522a0eac3",
+      "readingSha256": "f2eb71de12a259c0f3d2b5507500eede802e2fcaaf59c2ac72c69e9e18de95ca",
+      "bodySha256": "4a57a066a405d38570ea009a7c1ee5aea362751e16c44f26939820a62a21739a",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-culture-complete-review.json",
+        "receiptSha256": "d30bd2cd872eef218487d9f339c9020091392f616a49ff333983e827dbe7da13",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8153ce3a75018fa837d47ff3",
+      "slug": "gc-leading-culture-at-scale--the-signals-a-senior-leader-sends-every-week",
+      "legacyHref": "/courses/gc-leading-culture-at-scale/gc-leading-culture-at-scale-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-culture-at-scale.json",
+      "sourceRecordId": "gc-leading-culture-at-scale",
+      "sourcePath": [],
+      "sourceSha256": "cb943d77ba90c8e0d84515ad3abf6bde188d9fceac7c3713f37083c522a0eac3",
+      "readingSha256": "1cfe5db1c0a3fec4158fc7b6f173cacbdbdf7c1842b4c65867373d74599137f9",
+      "bodySha256": "d56790329702e0105734977ecff7a107f8e3a5d9634067ffb0d5e34db70628b4",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-culture-complete-review.json",
+        "receiptSha256": "d30bd2cd872eef218487d9f339c9020091392f616a49ff333983e827dbe7da13",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-11756d4906a444a2d14a79a4",
+      "slug": "gc-leading-culture-at-scale--listening-at-scale-without-exposing-anyone",
+      "legacyHref": "/courses/gc-leading-culture-at-scale/gc-leading-culture-at-scale-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-culture-at-scale.json",
+      "sourceRecordId": "gc-leading-culture-at-scale",
+      "sourcePath": [],
+      "sourceSha256": "cb943d77ba90c8e0d84515ad3abf6bde188d9fceac7c3713f37083c522a0eac3",
+      "readingSha256": "bbafd1a28e0833d6f703c073d9df6428309b580a21c7078b1c65691b95e7216c",
+      "bodySha256": "1c5316086482ab9eac7a82084bb058231c9679419927dac1c3e8d800f2858b1d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-culture-complete-review.json",
+        "receiptSha256": "d30bd2cd872eef218487d9f339c9020091392f616a49ff333983e827dbe7da13",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-45dcd2e031511465b6ad5ea7",
+      "slug": "gc-leading-culture-at-scale--changing-culture-one-routine-at-a-time",
+      "legacyHref": "/courses/gc-leading-culture-at-scale/gc-leading-culture-at-scale-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-leading-culture-at-scale.json",
+      "sourceRecordId": "gc-leading-culture-at-scale",
+      "sourcePath": [],
+      "sourceSha256": "cb943d77ba90c8e0d84515ad3abf6bde188d9fceac7c3713f37083c522a0eac3",
+      "readingSha256": "d67bfa501de7e108eefffee07d3f312b708f25199e785921b322207bde35eca3",
+      "bodySha256": "b4b9598cba3c03f3bc29af6e9e643275af43e4907d878ebadb0b490b4c98b6f7",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-culture-complete-review.json",
+        "receiptSha256": "d30bd2cd872eef218487d9f339c9020091392f616a49ff333983e827dbe7da13",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
