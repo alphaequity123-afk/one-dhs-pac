@@ -192,3 +192,8 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .tasks a:hover { border-color: var(--blue); }
 .card h3 a { text-decoration: none; }
 .card h3 a:hover { text-decoration: underline; }
+.family-picker { display: flex; align-items: center; gap: .6rem; margin: .9rem 0; flex-wrap: wrap; }
+.family-picker label { font-weight: 600; }
+.family-picker select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-width: 100%; }
+.related { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.related ul { padding-left: 1.2rem; }

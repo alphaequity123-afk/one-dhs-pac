@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ask, type AskProgress } from "@/lib/ask/ask";
 import { databaseConfigured } from "@/lib/db";
+import { familyFromCookieHeader } from "@/lib/workforce/family";
 
 export const maxDuration = 120;
 
@@ -16,6 +17,8 @@ export async function POST(request: Request) {
   if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
+  // The reader's job family only changes the order of what Ask draws on and suggests next.
+  const family = familyFromCookieHeader(request.headers.get("cookie"));
 
   // A page that asks for it gets the answer line by line as it is written; anything else gets one finished reply.
   if (request.headers.get("accept")?.includes(STREAM_TYPE)) {
@@ -25,8 +28,8 @@ export async function POST(request: Request) {
         let open = true;
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
-          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event));
-          send({ type: "done", answer: result.answer, citations: result.citations, outcome: result.outcome, timings: result.timings });
+          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family });
+          send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
           send({ type: "error", error: "Ask could not answer just now. Please try again." });
@@ -37,8 +40,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await ask(parsed.data.question, parsed.data.history);
-    return NextResponse.json({ answer: result.answer, citations: result.citations, outcome: result.outcome, timings: result.timings });
+    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family });
+    return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);
     return NextResponse.json({ error: "Ask could not answer just now. Please try again." }, { status: 502 });

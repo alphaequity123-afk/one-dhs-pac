@@ -33,7 +33,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const query = await searchParams;
   const [children, owner, depths, jar] = await Promise.all([publishedChildren(resource.id), currentOwner(), readingDepths(resource), cookies()]);
   const ownerLink = owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null;
-  const facts = [kindLabel(resource.kind), resource.tier ? tierLabel(resource.tier) : "", resource.outcome_title ?? "", ...resource.audience].filter(Boolean).join(" · ");
+  const facts = [kindLabel(resource.kind), resource.tier ? tierLabel(resource.tier) : "", resource.outcome_title ?? "", ...resource.audience, resource.origin_unit === "dsd" ? "From the Disability Services Division" : ""].filter(Boolean).join(" · ");
 
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
   const added = findAddedCourse(resource.slug);
