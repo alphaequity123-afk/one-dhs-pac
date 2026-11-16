@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
 
 const DONE: Record<string, string> = {
   edit: "Saved. Published resources use the updated wording in search and Ask.",
+  "edit-pending": "Saved. Search uses the updated wording. Ask can find it by matching words; matching by meaning is awaiting an index retry.",
   publish: "Published. It is now in search and Ask.",
   unpublish: "Unpublished. It has left search and Ask.",
   archive: "Archived. It has left search and Ask and can be restored.",

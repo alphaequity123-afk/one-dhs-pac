@@ -102,16 +102,25 @@ export async function changeStatus(id: string, action: keyof typeof TRANSITIONS,
 
 export async function editResource(id: string, fields: { title: string; summary: string; body: string; tier: string | null; outcome_area_id: string | null; source_url: string | null }, actor: string, note?: string) {
   const db = sql();
-  await db.begin(async tx => {
+  const titleChanged = await db.begin(async tx => {
     const [before] = await tx<Array<{ title: string; summary: string; body: string }>>`select title, summary, body from resources where id = ${id} for update`;
     if (!before) throw new Error("Resource not found.");
     await tx`insert into resource_revisions (resource_id, title, summary, body, changed_by, note) values (${id}, ${before.title}, ${before.summary}, ${before.body}, ${actor}, ${note ?? null})`;
     await tx`update resources set title = ${fields.title}, summary = ${fields.summary}, body = ${fields.body}, tier = ${fields.tier}::resource_tier,
       outcome_area_id = ${fields.outcome_area_id}, source_url = ${fields.source_url} where id = ${id}`;
     await tx`insert into resource_events (resource_id, action, actor, note) values (${id}, 'edited', ${actor}, ${note ?? null})`;
+    return before.title !== fields.title;
   });
   // New wording is searchable as soon as it is saved; the meaning index follows when embeddings are available.
-  return reindexResource(db, id, aiConfigured() ? embed : undefined);
+  const children = titleChanged ? await db<Array<{ id: string }>>`select id from resources where parent_id = ${id}` : [];
+  const result = { passages: 0, embedded: 0, embeddingPending: false };
+  for (const resource of [{ id }, ...children]) {
+    const indexed = await reindexResource(db, resource.id, aiConfigured() ? embed : undefined, { allowEmbeddingRetry: true });
+    result.passages += indexed.passages;
+    result.embedded += indexed.embedded;
+    result.embeddingPending ||= Boolean(indexed.embeddingPending);
+  }
+  return result;
 }
 
 export async function recentEvents(id: string) {
