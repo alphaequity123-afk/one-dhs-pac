@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-11-16T14:55:51.255Z",
+  "deployment": "f03f6d9c-810c-4122-b604-f25035c87a0b",
+  "route": "/trainings/psychological-safety",
+  "part1": {
+    "listen": {
+      "duration": 841.175,
+      "currentTime": 0.492197,
+      "readyState": 4,
+      "paused": false
+    },
+    "chapterSeek": {
+      "currentTime": 244.182929,
+      "readyState": 4,
+      "paused": false
+    },
+    "watchAfterModeSwitch": {
+      "currentTime": 252.555242,
+      "duration": 841.175,
+      "readyState": 4,
+      "paused": false,
+      "width": 3840,
+      "height": 2160
+    }
+  },
+  "part2": {
+    "watchChapterSeek": {
+      "currentTime": 296.417292,
+      "duration": 983.25,
+      "readyState": 4,
+      "paused": false
+    },
+    "listenAfterModeSwitch": {
+      "currentTime": 303.08612,
+      "duration": 983.235,
+      "readyState": 4,
+      "paused": false
+    },
+    "finalState": "Paused using native audio control."
+  },
+  "limitations": [
+    "No complete human listening review.",
+    "Native caption menu stalled browser input; reloading restored controls. Caption file content and live delivery passed; visible caption rendering still needs a separate browser check."
+  ],
+  "observations": [
+    "Both part selectors and chapter lists worked.",
+    "Playback position continued across Watch and Listen.",
+    "Two video elements exist because the role introduction is separate; core video was inspected by its observed poster URL."
+  ]
+}

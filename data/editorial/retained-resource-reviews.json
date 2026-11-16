@@ -3771,6 +3771,111 @@
           "Written acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-d02ee63565bd47ac32bd7c29",
+      "slug": "dsd-leading-system-change",
+      "legacyHref": "/courses/dsd-leading-system-change",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-leading-system-change.json",
+      "sourceRecordId": "dsd-leading-system-change",
+      "sourcePath": [],
+      "sourceSha256": "ff3e55e95337261c4626096d7d934c3c5a46b5f69944bb597dd9019ce26609c5",
+      "readingSha256": "cd934636e91c00fd013c4bb49e1940876810990889322dad1f09d9716b4ab792",
+      "bodySha256": "88cf00ae4a7f7d150f429cd7875e1a51ad290bbeaa4b03644eb8a4691936723f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-system-change-complete-review.json",
+        "receiptSha256": "7798328cfe3e5885771416b4cd0336672f7843e668d797ca84f36b1acd5d22c4",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-d41180f11256e7522da478cf",
+      "slug": "dsd-leading-system-change--the-frame-for-system-change-olmstead-settings-and",
+      "legacyHref": "/courses/dsd-leading-system-change/dsd-leading-system-change-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-leading-system-change.json",
+      "sourceRecordId": "dsd-leading-system-change",
+      "sourcePath": [],
+      "sourceSha256": "ff3e55e95337261c4626096d7d934c3c5a46b5f69944bb597dd9019ce26609c5",
+      "readingSha256": "0e39c05677a5776b4e23e55f5214ca7593de073787a6ad18b6566c89c505909b",
+      "bodySha256": "3e3ad87a4d356f4f7697b01013485892cfaca4e326158ed763297ede6b13c447",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-system-change-complete-review.json",
+        "receiptSha256": "7798328cfe3e5885771416b4cd0336672f7843e668d797ca84f36b1acd5d22c4",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-ee0df8f125f2c7200ebdd5fe",
+      "slug": "dsd-leading-system-change--leading-a-major-redesign-under-uncertainty-waiver",
+      "legacyHref": "/courses/dsd-leading-system-change/dsd-leading-system-change-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-leading-system-change.json",
+      "sourceRecordId": "dsd-leading-system-change",
+      "sourcePath": [],
+      "sourceSha256": "ff3e55e95337261c4626096d7d934c3c5a46b5f69944bb597dd9019ce26609c5",
+      "readingSha256": "9fb3f3d30658d57eff247dcba80892bbf7f6f5ce6fcd32fbfc3dea1a2f98c2dc",
+      "bodySha256": "477232d87108a5d7b4f9a3abb5f95f9badf6ff5caa09719f0bd7cb3ebb6cb7b7",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-system-change-complete-review.json",
+        "receiptSha256": "7798328cfe3e5885771416b4cd0336672f7843e668d797ca84f36b1acd5d22c4",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-5d312a185038a8796a16789f",
+      "slug": "dsd-leading-system-change--designing-with-self-advocates-counties-and-tribal",
+      "legacyHref": "/courses/dsd-leading-system-change/dsd-leading-system-change-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-leading-system-change.json",
+      "sourceRecordId": "dsd-leading-system-change",
+      "sourcePath": [],
+      "sourceSha256": "ff3e55e95337261c4626096d7d934c3c5a46b5f69944bb597dd9019ce26609c5",
+      "readingSha256": "8b9836fc4f36d406623e633aeb9d1ad7c43f475905d5d1a2c48ba2ec2234312a",
+      "bodySha256": "7d5669459f458ad1b9883f4ff83f822754e0925b9f87e89e8b5411235c647676",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-system-change-complete-review.json",
+        "receiptSha256": "7798328cfe3e5885771416b4cd0336672f7843e668d797ca84f36b1acd5d22c4",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-48b49183bf85130f40ccafc5",
+      "slug": "dsd-leading-system-change--provider-quality-oversight-and-measuring-outcomes",
+      "legacyHref": "/courses/dsd-leading-system-change/dsd-leading-system-change-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/dsd-leading-system-change.json",
+      "sourceRecordId": "dsd-leading-system-change",
+      "sourcePath": [],
+      "sourceSha256": "ff3e55e95337261c4626096d7d934c3c5a46b5f69944bb597dd9019ce26609c5",
+      "readingSha256": "2d75f8928f202e0e8d1b17e19a8bb48aeaaee24c2ad53917f2bba5748760f2d3",
+      "bodySha256": "44d095a83985c14f8e43509a88cdc7dca606e48f64b6770199265e8cb9dcb657",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-system-change-complete-review.json",
+        "receiptSha256": "7798328cfe3e5885771416b4cd0336672f7843e668d797ca84f36b1acd5d22c4",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
