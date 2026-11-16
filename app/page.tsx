@@ -1,33 +1,26 @@
 import Link from "next/link";
+import { TIERS } from "@/lib/labels";
 import { AskForm } from "@/components/ask-form";
-
-/** What colleagues most often come to do. Each opens Ask with the question already asked. */
-const TASKS: Array<[string, string]> = [
-  ["Plan an accessible meeting", "How do I plan a meeting so everyone can take part?"],
-  ["Work with an interpreter", "How do I arrange and work well with an interpreter?"],
-  ["Handle an accommodation request", "What do I do when an employee asks for a reasonable accommodation?"],
-  ["Respond to a discrimination concern", "What do I do when someone raises a discrimination or harassment concern?"],
-  ["Prepare for community engagement", "How do I prepare to engage a community about a service change?"],
-  ["Analyze a decision for equity", "How do I carry out an equity analysis on a proposed decision?"],
-  ["Write in plain language", "How do I rewrite a notice in plain language?"],
-  ["Give difficult feedback", "How do I give a colleague difficult feedback respectfully?"],
-];
 
 export default function HomePage() {
   return <>
     <section className="hero"><div className="shell">
       <h1>People, Access and Culture</h1>
-      <p className="lede">Ask a question about your work, or start from a task.</p>
+      <p className="lede">Build the knowledge and judgment to improve access, strengthen working relationships, and respond to the communities served by the Minnesota Department of Human Services.</p>
       <AskForm compact />
-      <ul className="tasks" aria-label="Common tasks">{TASKS.map(([label, question]) => <li key={label}><Link href={`/ask?q=${encodeURIComponent(question)}`}>{label}</Link></li>)}</ul>
     </div></section>
     <div className="shell">
-      <h2>Browse</h2>
+      <h2>Choose learning for the work ahead</h2>
+      <p className="reading">Explore shared concepts, work through practical decisions, or examine responsibilities that extend across teams and systems. Choose the depth that fits your purpose; the levels describe the learning, not your ability or job title.</p>
+      <ul className="cards">{TIERS.map(tier => <li className="card" key={tier.id}>
+        <h3>{tier.label}</h3><p>{tier.blurb}</p>
+        <Link className="more" href={`/learn?tier=${tier.id}`}>Open {tier.label} courses</Link>
+      </li>)}</ul>
+      <h2>Find guidance for a specific question</h2>
       <ul className="cards">
-        <li className="card"><h3><Link href="/learn">Learn</Link></h3><p>Courses by outcome and level.</p></li>
-        <li className="card"><h3><Link href="/library">Library</Link></h3><p>Policies, tools and readings.</p></li>
-        <li className="card"><h3><Link href="/library?collection=minnesota-communities">Minnesota communities</Link></h3><p>Histories, perspectives and organizations.</p></li>
-        <li className="card"><h3><Link href="/dsd">Disability Services Division</Link></h3><p>Division policies, data and tools.</p></li>
+        <li className="card"><h3>Library</h3><p>Find policy references, practical tools, and readings that support a decision or task. Follow the original source when you need the governing requirements.</p><Link className="more" href="/library">Open the Library</Link></li>
+        <li className="card"><h3>Minnesota communities</h3><p>Explore community histories, perspectives, and organizations to prepare for informed engagement. Use the material to develop questions, then learn directly from the people involved.</p><Link className="more" href="/library?collection=minnesota-communities">Explore Minnesota communities</Link></li>
+        <li className="card"><h3>Ask</h3><p>Describe your question and the work it concerns. Ask connects an explanation to the supporting resources so you can examine the evidence and its limits.</p><Link className="more" href="/ask">Open Ask</Link></li>
       </ul>
     </div>
   </>;

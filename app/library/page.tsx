@@ -25,7 +25,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   return <div className="shell">
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     <h1>{selected ? selected.title : "Library"}</h1>
-    <p className="reading">Search, or open a collection.</p>
+    <p className="reading">Search by topic, program, or task, or open a collection to browse related resources. Read the source and its qualifications before applying guidance to a particular decision.</p>
     <form action="/library" role="search" style={{ maxWidth: "40rem" }}>
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>

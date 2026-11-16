@@ -165,30 +165,3 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
   .teaching-portrait { width: 160px; justify-self: center; }
   .lesson-practice { padding: 1rem; }
 }
-
-/* Reading depths: Brief, Working, Full. One quiet control under the title; the reading follows. */
-.reading-facts { margin: -.25rem 0 .75rem; }
-.depth-switch { display: inline-flex; border: 1px solid var(--blue); border-radius: 999px; overflow: hidden; margin: .25rem 0 1.1rem; }
-.depth-switch a { padding: .4rem 1.1rem; text-decoration: none; color: var(--blue); font-weight: 600; font-size: .98rem; border-right: 1px solid var(--blue); }
-.depth-switch a:last-child { border-right: 0; }
-.depth-switch a:hover { background: var(--panel); }
-.depth-switch a[aria-current="page"] { background: var(--blue); color: #fff; }
-.depth-brief { font-size: 1.2rem; line-height: 1.55; }
-.depth-brief p { margin: 0 0 .9rem; }
-.depth-working p { margin: 0 0 1rem; }
-.read-more { margin: 1.5rem 0 0; font-weight: 600; }
-.lessons { list-style: decimal; padding-left: 1.4rem; max-width: 46rem; }
-.lessons li { padding: .6rem 0; }
-.show-all { max-width: 46rem; margin-top: .25rem; }
-.show-all summary { cursor: pointer; font-weight: 600; color: var(--blue-mid); padding: .5rem 0; }
-.reading-parts { max-width: 46rem; margin: 0 0 1rem; }
-.reading-parts ol { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
-.reading-parts a { display: block; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; font-size: .92rem; text-decoration: none; color: var(--blue); }
-.reading-parts a[aria-current="page"] { background: var(--blue); color: #fff; border-color: var(--blue); }
-.reading-pager { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 46rem; margin: 1.5rem 0 .5rem; }
-@media print { .depth-switch, .reading-parts, .reading-pager, .read-more, .site-header .utilities, .nav { display: none; } }
-.tasks { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 0; padding: 0; max-width: 52rem; }
-.tasks a { display: block; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; text-decoration: none; color: var(--blue); background: #fff; font-size: .98rem; }
-.tasks a:hover { border-color: var(--blue); }
-.card h3 a { text-decoration: none; }
-.card h3 a:hover { text-decoration: underline; }
