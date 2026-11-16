@@ -1713,6 +1713,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-3578f1cb08a0f85c3b81c641",
+      "slug": "gc-equity-committee-roles",
+      "legacyHref": "/courses/gc-equity-committee-roles",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-equity-committee-roles.json",
+      "sourceRecordId": "gc-equity-committee-roles",
+      "sourcePath": [],
+      "sourceSha256": "f88a923ae8d5ea56aa007ac300aee9dff2253331062b8e22ae3c1f166821d8e1",
+      "readingSha256": "64c225f868c81013dc42fe890786e574f14da6350be64560ce6108a5e03848e3",
+      "bodySha256": "bada18a217b0a09b01d66f32ad0e59298d85dd0ed319ab1b5397e801db222b8b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-committee-complete-review.json",
+        "receiptSha256": "e6a4e10ad45633b79e52f9f340e8209183da9d293285ba513084b19cada279b1",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-44d0d08f69ee36ebfc814f7b",
+      "slug": "gc-equity-committee-roles--purpose-charter-and-decision-rights",
+      "legacyHref": "/courses/gc-equity-committee-roles/gc-equity-committee-roles-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-equity-committee-roles.json",
+      "sourceRecordId": "gc-equity-committee-roles",
+      "sourcePath": [],
+      "sourceSha256": "f88a923ae8d5ea56aa007ac300aee9dff2253331062b8e22ae3c1f166821d8e1",
+      "readingSha256": "b73c915ab284ffa6b3ad4f03bca376573742c223db1d664355196ac9dd24762e",
+      "bodySha256": "d3c0ce914cbfd5cf90d6718739da1bfd1767a1a70617b7669d2d321c0f015820",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-committee-complete-review.json",
+        "receiptSha256": "e6a4e10ad45633b79e52f9f340e8209183da9d293285ba513084b19cada279b1",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-79f1ea76f28f8436ab395279",
+      "slug": "gc-equity-committee-roles--membership-without-extracting-unpaid-labor",
+      "legacyHref": "/courses/gc-equity-committee-roles/gc-equity-committee-roles-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-equity-committee-roles.json",
+      "sourceRecordId": "gc-equity-committee-roles",
+      "sourcePath": [],
+      "sourceSha256": "f88a923ae8d5ea56aa007ac300aee9dff2253331062b8e22ae3c1f166821d8e1",
+      "readingSha256": "9ec5f7e96ee6f14c5fdd5a8453494d1be0f6fc175b76ddca8c46a7bb967777a4",
+      "bodySha256": "32b98a28551e53167074c9db95b394f0b997e76e40da39b69bb032941d455762",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-committee-complete-review.json",
+        "receiptSha256": "e6a4e10ad45633b79e52f9f340e8209183da9d293285ba513084b19cada279b1",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-2e53ba5ec94bbb629cae10bf",
+      "slug": "gc-equity-committee-roles--activity-inventory-and-action-plans",
+      "legacyHref": "/courses/gc-equity-committee-roles/gc-equity-committee-roles-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-equity-committee-roles.json",
+      "sourceRecordId": "gc-equity-committee-roles",
+      "sourcePath": [],
+      "sourceSha256": "f88a923ae8d5ea56aa007ac300aee9dff2253331062b8e22ae3c1f166821d8e1",
+      "readingSha256": "025030b560e5b56d3008e194dd95e4e85ac9cf299f9e06d459117c8d73c364a3",
+      "bodySha256": "b2610f9f30847da322f2a1fbd2e4da1328da0a5b4bd686de6d07aae356ac2d25",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-committee-complete-review.json",
+        "receiptSha256": "e6a4e10ad45633b79e52f9f340e8209183da9d293285ba513084b19cada279b1",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-4128bbb1640de3ffd13c3e7e",
+      "slug": "gc-equity-committee-roles--accountability-measures-and-executive-sponsors",
+      "legacyHref": "/courses/gc-equity-committee-roles/gc-equity-committee-roles-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-equity-committee-roles.json",
+      "sourceRecordId": "gc-equity-committee-roles",
+      "sourcePath": [],
+      "sourceSha256": "f88a923ae8d5ea56aa007ac300aee9dff2253331062b8e22ae3c1f166821d8e1",
+      "readingSha256": "53edc7f4ed1a36d3497fc098be2282b1f0b3c89cca58cc0e061b0e1cfcad63e2",
+      "bodySha256": "a45c4b441c80f338f14611808168d34b5ae4f7cb4ef7805b7b36c1b0e10b5e7f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-committee-complete-review.json",
+        "receiptSha256": "e6a4e10ad45633b79e52f9f340e8209183da9d293285ba513084b19cada279b1",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }

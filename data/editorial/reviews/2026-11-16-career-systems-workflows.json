@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-16",
+  "dsdDeployment": "dec9628a-94fa-4a60-9b3f-f0928c1fdc3c",
+  "origin": "https://web-production-50d04b26.up.railway.app",
+  "method": "Observed live browser controls, saved choices, feedback and retry state through the accessibility tree.",
+  "checks": [
+    {
+      "course": "gc-career-pathways-succession",
+      "lesson": 4,
+      "surface": "Check your understanding",
+      "observed": [
+        "Question limits ordinary assignments to established duties and authority.",
+        "Project-lead distractor saved and displayed classification-review explanation.",
+        "Retry cleared the choice and disabled Check answer.",
+        "Classification-change answer saved and displayed the explanation.",
+        "Final retry restored an empty response."
+      ],
+      "limitation": "The knowledge check displays explanatory feedback; this receipt does not claim a separate visible score."
+    },
+    {
+      "course": "gc-systems-thinking",
+      "lesson": 4,
+      "surface": "Finish this lesson scenario",
+      "observed": [
+        "Scenario requires effective access and immediate protection before any further trial.",
+        "Stop-test response saved and displayed feedback confirming that stopping is necessary when access or safety cannot be protected.",
+        "Retry cleared the response and feedback.",
+        "Further-learning response saved and displayed feedback keeping expansion on hold and requiring effective access routes.",
+        "Final retry restored an empty response."
+      ]
+    }
+  ],
+  "completionCheckboxesChanged": false,
+  "personalNotesChanged": false,
+  "browserErrorsObserved": []
+}
