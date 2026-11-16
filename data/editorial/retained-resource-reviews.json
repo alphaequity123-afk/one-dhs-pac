@@ -3498,6 +3498,69 @@
           "Live publication and link behavior require separate verification."
         ]
       }
+    },
+    {
+      "legacyId": "lm-how-this-program-works",
+      "slug": "how-to-use-this-program",
+      "legacyHref": "/library/lm-how-this-program-works",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.lm-how-this-program-works",
+      "sourcePath": [],
+      "sourceSha256": "b75df6785d61a146f65cd52dd150bd8f9634af56e507dc38b26977a0daf342d6",
+      "readingSha256": "7a8b18d1ada1b02fafdfd98832838da7426cd8bdbe8475df1886a0bd23a99a28",
+      "bodySha256": "7750c6ffd1abb5ab90aab52c6340041ab530780b4ca26a62aee7bf7e023e72ef",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-program-practice-complete-review.json",
+        "receiptSha256": "33efec6241fe59a8451ff5f724b523326cfa10addaf7371c97caf7964189af09",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "pn-role-aware-entry",
+      "slug": "start-from-the-work-you-are-doing-role-aware-entry-points",
+      "legacyHref": "/library/pn-role-aware-entry",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-role-aware-entry",
+      "sourcePath": [],
+      "sourceSha256": "adbfa09fbf2999013e6f957de960e134449cab677dcb993fdd247b88e60f0146",
+      "readingSha256": "181e3a753c679e926393c4aeb978c98cfc69b3e5da3f2c0470e33d5ff2b9e2f1",
+      "bodySha256": "5b996c58cd3d3ef5ad13b2c17fcded645ad292cb39bc54ee9cf2e2aa21a90224",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-program-practice-complete-review.json",
+        "receiptSha256": "33efec6241fe59a8451ff5f724b523326cfa10addaf7371c97caf7964189af09",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
+    },
+    {
+      "legacyId": "pn-measurement-without-surveillance",
+      "slug": "measuring-whether-equity-work-is-working-without-scoring-people",
+      "legacyHref": "/library/pn-measurement-without-surveillance",
+      "sourceFile": "lib/content/professional-language-revisions.json",
+      "sourceRecordId": "resource.pn-measurement-without-surveillance",
+      "sourcePath": [],
+      "sourceSha256": "786147a802feed1d15e363550e563a3eafa5a61ff2168c7a50e1ba65b36aeb21",
+      "readingSha256": "1d7f7a67bcbd71fd8907d133e579f80ebab5f242a4795f8283664e6f352bb4c0",
+      "bodySha256": "24c580e9b262ea932324003f610982f7efc496d04e3a8c7864e733cb87233eec",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain final source-bound reading after complete reference review and documented revisions.",
+        "receipt": "data/editorial/reviews/2026-11-16-program-practice-complete-review.json",
+        "receiptSha256": "33efec6241fe59a8451ff5f724b523326cfa10addaf7371c97caf7964189af09",
+        "limitations": [
+          "Live publication and link behavior require separate verification."
+        ]
+      }
     }
   ]
 }
