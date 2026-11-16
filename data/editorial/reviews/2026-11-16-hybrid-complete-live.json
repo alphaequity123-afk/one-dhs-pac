@@ -1,0 +1,385 @@
+{
+  "verifiedAt": "2026-11-16T12:38:48.070Z",
+  "dsdDeployment": "d6307514-fb37-409a-84b5-8ca1e3bd244a",
+  "agencyContentDeployment": "c3856595-abf0-4bb6-8b83-1441292be382",
+  "method": "Applied the verified shared owner responsible-wording rule to expected text, then compared complete visible server-rendered lesson teaching, title, objectives, key point and action at standalone and embedded origins. Browser interaction is recorded separately.",
+  "completeWrittenReviewReceiptSha256": "cb73509a191994f7e4204f769953f52209f228f7e42bfebffbd4c5ce63be3125",
+  "results": [
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://one-people-access-culture.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-1",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-2",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-3",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "origin": "https://web-production-50d04b26.up.railway.app",
+      "path": "/courses/gc-remote-hybrid-equity/gc-remote-hybrid-equity-4",
+      "status": 200,
+      "checks": [
+        {
+          "name": "title",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "teaching",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "keyPoint",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "action",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective1",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective2",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective3",
+          "ownerWordingApplied": false,
+          "matches": true
+        },
+        {
+          "name": "objective4",
+          "ownerWordingApplied": false,
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

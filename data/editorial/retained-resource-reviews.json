@@ -2343,6 +2343,111 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-eb2c23afc3918e0a1501bf29",
+      "slug": "gc-disability-led-leadership",
+      "legacyHref": "/courses/gc-disability-led-leadership",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-disability-led-leadership.json",
+      "sourceRecordId": "gc-disability-led-leadership",
+      "sourcePath": [],
+      "sourceSha256": "5796c7c140e784f2516353a691ebfd387715430a723da376bbdc8eaca720d28d",
+      "readingSha256": "a191bfe4e5a1153458beb2b30e2140d4e76be63f01b4674085bc1e61710d188a",
+      "bodySha256": "9006b7303318d19c13c0d917f29b322d003ee72c08eaebafcf7792d56cd57fac",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-disability-leadership-complete-review.json",
+        "receiptSha256": "73bfa13a1f94175b0a8008bf2b5bf241f8f95dd6a14648df20dc27eae4f7b799",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-aa2885ef0c2e73efef7f6ef7",
+      "slug": "gc-disability-led-leadership--what-disability-led-leadership-asks-of-a-leader",
+      "legacyHref": "/courses/gc-disability-led-leadership/gc-disability-led-leadership-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-disability-led-leadership.json",
+      "sourceRecordId": "gc-disability-led-leadership",
+      "sourcePath": [],
+      "sourceSha256": "5796c7c140e784f2516353a691ebfd387715430a723da376bbdc8eaca720d28d",
+      "readingSha256": "2a4ef46f51995209f18378c989e1748c087b1733968bc6e620d86463b8283ad1",
+      "bodySha256": "90f45a7b8ffef252a4b2c07543bfcffbac4af72ee96f114fe2f112681bdf30f7",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-disability-leadership-complete-review.json",
+        "receiptSha256": "73bfa13a1f94175b0a8008bf2b5bf241f8f95dd6a14648df20dc27eae4f7b799",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-324e8104b710154c6e75d249",
+      "slug": "gc-disability-led-leadership--history-as-a-leadership-lesson",
+      "legacyHref": "/courses/gc-disability-led-leadership/gc-disability-led-leadership-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-disability-led-leadership.json",
+      "sourceRecordId": "gc-disability-led-leadership",
+      "sourcePath": [],
+      "sourceSha256": "5796c7c140e784f2516353a691ebfd387715430a723da376bbdc8eaca720d28d",
+      "readingSha256": "097ba9526726e0c4b4f579101ab5a8f7642f933710314beecc5d9fc438fd15b6",
+      "bodySha256": "239f97ade004c016765eba3e58b3ca72e41b44a53b488755c7ec2858aeb211c4",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-disability-leadership-complete-review.json",
+        "receiptSha256": "73bfa13a1f94175b0a8008bf2b5bf241f8f95dd6a14648df20dc27eae4f7b799",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-44218521f7e0e1b055a65cc9",
+      "slug": "gc-disability-led-leadership--sharing-power-with-self-advocates-and-families",
+      "legacyHref": "/courses/gc-disability-led-leadership/gc-disability-led-leadership-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-disability-led-leadership.json",
+      "sourceRecordId": "gc-disability-led-leadership",
+      "sourcePath": [],
+      "sourceSha256": "5796c7c140e784f2516353a691ebfd387715430a723da376bbdc8eaca720d28d",
+      "readingSha256": "14590e80e9ea131ebd44c3f3106cc95d3374e6154cb8e586d2ad90705dbad07c",
+      "bodySha256": "9d1375fab71537fab2a3d960939e8caf3827ace58ea9994afec78f07dd87b400",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-disability-leadership-complete-review.json",
+        "receiptSha256": "73bfa13a1f94175b0a8008bf2b5bf241f8f95dd6a14648df20dc27eae4f7b799",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8415d9aeffbbd1b66f29c8e7",
+      "slug": "gc-disability-led-leadership--leading-frontline-teams-in-the-same-spirit",
+      "legacyHref": "/courses/gc-disability-led-leadership/gc-disability-led-leadership-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-disability-led-leadership.json",
+      "sourceRecordId": "gc-disability-led-leadership",
+      "sourcePath": [],
+      "sourceSha256": "5796c7c140e784f2516353a691ebfd387715430a723da376bbdc8eaca720d28d",
+      "readingSha256": "bcf602b3ee6db80f96547ca8598e446abe32a61482a050b0c0da8b466fbdd382",
+      "bodySha256": "35c47c29facc44f5acbbe7165b902f106da5f2e2adb783d0a7567604c72164f0",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-disability-leadership-complete-review.json",
+        "receiptSha256": "73bfa13a1f94175b0a8008bf2b5bf241f8f95dd6a14648df20dc27eae4f7b799",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
