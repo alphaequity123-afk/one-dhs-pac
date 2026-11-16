@@ -48,7 +48,7 @@ export async function saveEdit(formData: FormData) {
       title: text("title").slice(0, 300), summary: text("summary").slice(0, 2000), body: text("body"),
       tier: text("tier") || null, outcome_area_id: text("outcome") || null, source_url: text("source_url") || null,
     }, owner, text("note") || undefined);
-    message = `done=edit&passages=${result.passages}`;
+    message = `done=${result.embeddingPending ? "edit-pending" : "edit"}&passages=${result.passages}`;
   } catch (error) {
     message = `error=${encodeURIComponent(error instanceof Error ? error.message : "The edit could not be saved.")}`;
   }

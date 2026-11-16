@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-16",
+  "training": "cultural-humility",
+  "status": "partial_correction_full_review_in_progress",
+  "countsAsCompleteReview": false,
+  "read": ["Shared narration, concept checks and reflections", "All-staff simulation, including all recovery branches", "Facilitator guide and action plan"],
+  "corrections": [
+    {"path": "segments[1].check.options[2].feedback[0].text", "finding": "The claim about what many other trainings teach was unsupported. Replaced it with a direct explanation of why group knowledge cannot establish an individual's priorities."},
+    {"path": "segments[4].reflection[2]", "finding": "Removed the duplicated word across and made the question about professional practice."}
+  ],
+  "policyChecks": [
+    {"source": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscriminationprohibited.pdf", "finding": "The manager and supervisor reporting language agrees with the policy's responsibility section."},
+    {"source": "https://mn.gov/mmb-stat/equal-opportunity/ada/1433-reasonable-accommodation.pdf", "finding": "Request recognition, prompt forwarding, notice to the requestor and limits on medical-information requests agree with the relevant policy sections."}
+  ],
+  "remaining": ["Review all ten job-family simulations", "Complete separate readability and professional-depth assessment", "Finish recording, actual-time captions, visual review and deployed playback checks", "Reconcile the complete source context and final publication receipt"],
+  "media": {"spokenWordsChanged": false, "approvedExistingRecordingsChanged": false, "newRecordingStatus": "production_in_progress_using_current_selected_profile"}
+}
