@@ -3,7 +3,7 @@
   "reports": [
     {
       "id": "cultural-humility",
-      "sourceSha256": "75bc3c48d769d05578df098a2a0e11902403da86d43ab0bb186b704cd65d6d8e",
+      "sourceSha256": "57cc1f54cc5ff063376b28b66444349efa66fe3b850b95285feef18086e053f7",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -108,15 +108,15 @@
           "version": "enterprise-services",
           "metrics": {
             "words": 1484,
-            "sents": 69,
-            "asl": 21.507246376811594,
-            "fk": 14.131653580217979,
-            "fog": 16.90478534317747,
-            "smog": 15.198779798353499,
-            "poly": 20.754716981132077,
-            "long": 38.14016172506739,
+            "sents": 79,
+            "asl": 18.78481012658228,
+            "fk": 12.926776757992428,
+            "fog": 15.734948309393019,
+            "smog": 14.353969737903927,
+            "poly": 20.552560646900268,
+            "long": 37.93800539083558,
             "short": 0.0,
-            "ease": 32.05244950974648
+            "ease": 35.84186785628992
           },
           "repeatedSentences": [],
           "namedWorkReferences": 1
@@ -245,7 +245,7 @@
     },
     {
       "id": "psychological-safety",
-      "sourceSha256": "0693e1b6942272471335d0a1862e0ff065b8ef656be5f85c83b08007c256c9d4",
+      "sourceSha256": "5bee75860b2c43d9767b0464055fded0d809df89708e689ccdf925acfc4e0ac2",
       "scope": "Narration and scenario prose measured separately from assessment options, feedback, menus, sources and instructions. Quoted dialogue remains in context; source wording must not be rewritten to change a score.",
       "editorialAcceptanceInferred": false,
       "narration": {
@@ -268,19 +268,19 @@
         {
           "version": "all-staff",
           "metrics": {
-            "words": 1412,
-            "sents": 112,
-            "asl": 12.607142857142858,
-            "fk": 5.555964184540674,
-            "fog": 8.074018615944963,
-            "smog": 8.712873757504864,
-            "poly": 7.577903682719547,
-            "long": 17.988668555240793,
-            "short": 39.285714285714285,
-            "ease": 77.68379249291787
+            "words": 1518,
+            "sents": 75,
+            "asl": 20.24,
+            "fk": 10.951953096179182,
+            "fog": 13.339741765480895,
+            "smog": 12.434624187277148,
+            "poly": 13.10935441370224,
+            "long": 29.64426877470356,
+            "short": 1.3333333333333333,
+            "ease": 52.592190513834
           },
           "repeatedSentences": [],
-          "namedWorkReferences": 2
+          "namedWorkReferences": 3
         },
         {
           "version": "admin-support",

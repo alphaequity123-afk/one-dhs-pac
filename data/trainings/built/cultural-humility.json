@@ -2826,7 +2826,7 @@
     {
      "id": "d1-opening",
      "recovery": false,
-     "setup": "Before the hearing begins, the appellant asks through the interpreter whether her sister can describe the daily routine she observes. The interpreter reports a connection delay and asks for two repetitions, despite being supplied through the approved vendor arrangement. Your standard opening covers the hearing process in legal terms, and you need to retain the required information while checking how participants can follow it.",
+     "setup": "Before the hearing begins, the appellant asks through the interpreter whether her sister can describe the daily routine she observes. The interpreter reports a connection delay and asks for two repetitions, despite being supplied through the approved vendor arrangement. Your standard opening covers the hearing process using legal terms. Retain the required information while checking how participants can follow it.",
      "prompt": "How do you open the hearing?",
      "choices": [
       {
@@ -2862,7 +2862,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "After the interpreter changes connections, you ask participants to confirm that they can hear and explain how to identify any further communication problem. You retain the required opening information and explain your impartial role, the recommendation you prepare and how the final decision is made. The appellant asks to answer herself and have her sister testify about the daily routine, so you clarify that participation under the hearing procedure. Both witnesses are sworn, and the hearing proceeds with those arrangements stated on the record, without assuming that every later question will be understood.",
+       "consequence": "After the interpreter changes connections, you ask participants to confirm that they can hear and explain how to identify any further communication problem. You retain the required opening information and explain your impartial role, the recommendation you prepare and how the final decision is made. The appellant asks to answer herself and have her sister describe the daily routine. You explain how each can take part under the hearing procedure. Both witnesses are sworn, and you state the arrangements on the record. During testimony, continue checking for questions instead of assuming that everyone understands.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -2926,7 +2926,7 @@
     {
      "id": "d2-testimony",
      "recovery": false,
-     "setup": "When you ask about bathing, the appellant describes her morning routine, stiffness in her hands and help her mother previously provided. Through the interpreter she adds, “On bad days, no,” after which the county representative calls the answer evasive and says it does not address the question. You are taking notes for the findings and must distinguish the testimony from that characterization while identifying what still needs clarification.",
+     "setup": "When you ask about bathing, the appellant describes her morning routine, stiffness in her hands and help her mother previously provided. Through the interpreter, she adds that she cannot bathe without help on bad days. The county representative calls this evasive and says it does not answer the question. You are taking notes for the findings and must distinguish the testimony from that characterization while identifying what still needs clarification.",
      "prompt": "What do you do?",
      "choices": [
       {
@@ -2958,7 +2958,7 @@
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "The appellant gives brief affirmative or negative responses to the next questions, without explaining how often difficulty occurs or what assistance she needs. Her earlier description remains in the record, but your note about indirect answers sits beside an unresolved factual question rather than supplying an answer.",
+       "consequence": "The appellant gives brief affirmative or negative responses to the next questions, without explaining how often difficulty occurs or what assistance she needs. Her earlier account remains in the record alongside your description of indirect answers. That description does not resolve the factual question about her need for help.",
        "feedback": [
         {
          "style": "compare-coach",
@@ -2983,7 +2983,7 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "The county representative objects that you are taking the appellant’s side, while she hears the interpreted comment without offering a response. You have introduced a group explanation she did not supply, leaving both the individual meaning of her answer and the concern about impartiality unresolved.",
+       "consequence": "The county representative objects that you are taking the appellant’s side, while she hears the interpreted comment without offering a response. You have supplied a group explanation that she did not offer herself. The meaning of her answer and the concern about impartiality remain unresolved.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -3022,7 +3022,7 @@
     {
      "id": "d3-decision",
      "recovery": false,
-     "setup": "For this fictional decision exercise, the supplied assessment exhibits support a reduction for one task but do not support reducing the bathing hours. During the hearing, the interpreter also identifies a possible mismatch between the broader assessment phrase “household tasks” and the narrower meaning conveyed to the appellant. Depending on your earlier choices, parts of her testimony or her understanding of the hearing may still need clarification before the record is complete. Consider how to address those gaps through the hearing procedure and explain what the completed record supports in your recommended decision.",
+     "setup": "For this fictional decision exercise, the supplied assessment exhibits support a reduction for one task but do not support reducing the bathing hours. The interpreter also identifies a possible mismatch in how “household tasks” was understood. The assessment used a broader meaning than the one conveyed to the appellant. Depending on your earlier choices, parts of her testimony or her understanding of the hearing may still need clarification before the record is complete. Consider how to address those gaps through the hearing procedure and explain what the completed record supports in your recommended decision.",
      "prompt": "How do you write the decision?",
      "choices": [
       {
@@ -3033,7 +3033,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Before completing the recommendation, you address any remaining testimony or communication gaps through the hearing procedure and distinguish them from established evidence. You describe the appellant’s account accurately, explain the proposed findings on each task and identify how the interpretation issue affected your analysis. The recommendation supports restoring bathing hours while retaining the other reduction on the completed fictional record, leaving final action to the authorized decision process. Clear reasons and appropriate language access support the appellant’s review of the result, without guaranteeing that the wording alone makes it understandable to her.",
+       "consequence": "Before completing the recommendation, you address any remaining testimony or communication gaps through the hearing procedure and distinguish them from established evidence. You describe the appellant’s account accurately, explain the proposed findings on each task and identify how the interpretation issue affected your analysis. On this fictional record, you recommend restoring bathing hours and retaining the other reduction. The authorized decision process determines what final action will follow. Clear reasons and language access support her review of the result. The wording alone does not establish whether she can understand the findings.",
        "feedback": [
         {
          "style": "affirm-extend",
@@ -3200,7 +3200,7 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "You invite the appellant to finish and ask the factual follow-up, after which she describes difficulty holding the shower handle three or four times weekly. The additional testimony addresses the gap in her earlier account, while its significance still needs examination alongside the other evidence.",
+       "consequence": "You invite the appellant to finish and ask the factual follow-up. She then describes difficulty holding the shower handle three or four times weekly. The additional testimony addresses the gap in her earlier account, while its significance still needs examination alongside the other evidence.",
        "feedback": [
         {
          "style": "affirm-extend",
