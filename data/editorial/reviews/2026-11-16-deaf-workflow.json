@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-16",
+  "courseId": "gc-deaf-minnesota",
+  "url": "https://web-production-50d04b26.up.railway.app/courses/gc-deaf-minnesota/gc-deaf-minnesota-4",
+  "dsdDeployment": "b59f3e7c-9b83-4059-a63f-493249351723",
+  "method": "Live browser accessibility observations and reversible scenario interactions",
+  "checks": [
+    "Agency breadcrumb and embedded DSD navigation visible",
+    "Revised communication-access guidance visible, including authorized undue-burden decisions and employment/service distinction",
+    "Finish this lesson opens the Luis appeal scenario",
+    "Selecting the sister response produces accuracy, impartiality and privacy feedback",
+    "Retry clears selection and disables submission",
+    "Recommended response produces guidance protecting appeal deadlines, rights and service continuity",
+    "Second retry restores the scenario to unanswered"
+  ],
+  "notesAndCompletionChanged": false,
+  "limitations": "No audio playback or visual-layout assessment in this check. HTTP content checks for all eight Deaf lesson routes across both origins are recorded separately."
+}
