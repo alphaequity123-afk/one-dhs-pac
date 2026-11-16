@@ -4296,6 +4296,111 @@
           "Written acceptance; recordings and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-137f2c4fe722c9249d5c81c7",
+      "slug": "idi-acceptance",
+      "legacyHref": "/courses/idi-acceptance",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-acceptance.json",
+      "sourceRecordId": "idi-acceptance",
+      "sourcePath": [],
+      "sourceSha256": "312eb8c6d29c37d7337b2b5c7bb95b237e68287288c9ae4497d2284fcce56ee1",
+      "readingSha256": "a596966167840bc079f309fe63206adc11a6c12a885997255d07df3b76100491",
+      "bodySha256": "2dab956d8d74d1185aa063f3b3f1fde6a061f1f78cc4428594ba8763fe86858d",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-acceptance-complete-review.json",
+        "receiptSha256": "f033b4add92e98b59b94c6ccf09d20ac2502e587f69c760affb7ef4c5721add6",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-8e3a6c036c1fe7809de61e7c",
+      "slug": "idi-acceptance--naming-acceptance-seeing-patterns-of-difference-an",
+      "legacyHref": "/courses/idi-acceptance/idi-acceptance-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-acceptance.json",
+      "sourceRecordId": "idi-acceptance",
+      "sourcePath": [],
+      "sourceSha256": "312eb8c6d29c37d7337b2b5c7bb95b237e68287288c9ae4497d2284fcce56ee1",
+      "readingSha256": "5b51c4206c91952b37cfa3a26a75d6965cc0afb2bf4982f49c6c20a5ab47ec80",
+      "bodySha256": "9680c43bc9ab827fd99f092ef97bdb8c7ea1120f966d578f924f90da8083321b",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-acceptance-complete-review.json",
+        "receiptSha256": "f033b4add92e98b59b94c6ccf09d20ac2502e587f69c760affb7ef4c5721add6",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-056288f3e7d68445c183efaa",
+      "slug": "idi-acceptance--noticing-acceptance-in-a-team-curiosity-without-ch",
+      "legacyHref": "/courses/idi-acceptance/idi-acceptance-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-acceptance.json",
+      "sourceRecordId": "idi-acceptance",
+      "sourcePath": [],
+      "sourceSha256": "312eb8c6d29c37d7337b2b5c7bb95b237e68287288c9ae4497d2284fcce56ee1",
+      "readingSha256": "14949bf0662618c43a5a57b37935605d609edb1f3aa8b64a65c81bd780b0534b",
+      "bodySha256": "0c63b4d22944b0fbb4d5ed52153d1c73e3d502db7b717a900e1cc7d695aa0194",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-acceptance-complete-review.json",
+        "receiptSha256": "f033b4add92e98b59b94c6ccf09d20ac2502e587f69c760affb7ef4c5721add6",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-84b72997c108c3415ac5fee1",
+      "slug": "idi-acceptance--finding-your-own-acceptance-honestly",
+      "legacyHref": "/courses/idi-acceptance/idi-acceptance-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-acceptance.json",
+      "sourceRecordId": "idi-acceptance",
+      "sourcePath": [],
+      "sourceSha256": "312eb8c6d29c37d7337b2b5c7bb95b237e68287288c9ae4497d2284fcce56ee1",
+      "readingSha256": "9ca500e775f21bd470d0a07c176d9e8d10c1df6ab4f88af8d507d70ce67b2b28",
+      "bodySha256": "517e24191449854bbdf7c7d5a985719d5f8b164fa4600bd80a7075888a0671d3",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-acceptance-complete-review.json",
+        "receiptSha256": "f033b4add92e98b59b94c6ccf09d20ac2502e587f69c760affb7ef4c5721add6",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-4a52271f62ab1169cedbaeaa",
+      "slug": "idi-acceptance--from-recognizing-to-adapting-applying-acceptance-t",
+      "legacyHref": "/courses/idi-acceptance/idi-acceptance-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/idi-acceptance.json",
+      "sourceRecordId": "idi-acceptance",
+      "sourcePath": [],
+      "sourceSha256": "312eb8c6d29c37d7337b2b5c7bb95b237e68287288c9ae4497d2284fcce56ee1",
+      "readingSha256": "b907064e662d476f8668eef83259cb88af42c84ea4f95794352023a0e06626c7",
+      "bodySha256": "3f3f53a7a233c8409e7865efba8ec0b7f2ccb81f7956d53d71a3af025745c430",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Complete written-course and primary-source review, with explicit evidence and authority limits.",
+        "receipt": "data/editorial/reviews/2026-11-16-acceptance-complete-review.json",
+        "receiptSha256": "f033b4add92e98b59b94c6ccf09d20ac2502e587f69c760affb7ef4c5721add6",
+        "limitations": [
+          "Written acceptance; recordings and final live verification are separate."
+        ]
+      }
     }
   ]
 }
