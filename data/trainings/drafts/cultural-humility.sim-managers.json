@@ -1,18 +1,38 @@
 {
   "intro_by": "C5",
-  "intro": "If you run a program, a plan crosses your desk long before anyone feels its effects. In this version you turn a new law into a notice, weigh two supervisors’ views on one budget, and report on how the launch went. Watch the difference between an arrangement on paper and help that people can actually use.",
+  "intro": "If you run a program, an implementation plan can describe an arrangement without showing whether people can use it. I have found that the distinction matters when a contract or completed checklist is offered as the evidence of access. Here, you examine a fictional notice requirement, weigh competing uses of a limited budget and report what is known after launch.",
   "cast": [
-    {"role": "call-line-supervisor", "label": "the call-line supervisor", "portrait": "C6"},
-    {"role": "notices-supervisor", "label": "the notices supervisor", "portrait": "C8"},
-    {"role": "county-relations-supervisor", "label": "the county relations supervisor", "portrait": "C1"},
-    {"role": "county-eligibility-supervisor", "label": "the county eligibility supervisor", "portrait": "C2"},
-    {"role": "division-director", "label": "your director", "portrait": "C4"}
+    {
+      "role": "call-line-supervisor",
+      "label": "the call-line supervisor",
+      "portrait": "C6"
+    },
+    {
+      "role": "notices-supervisor",
+      "label": "the notices supervisor",
+      "portrait": "C8"
+    },
+    {
+      "role": "county-relations-supervisor",
+      "label": "the county relations supervisor",
+      "portrait": "C1"
+    },
+    {
+      "role": "county-eligibility-supervisor",
+      "label": "the county eligibility supervisor",
+      "portrait": "C2"
+    },
+    {
+      "role": "division-director",
+      "label": "your director",
+      "portrait": "C4"
+    }
   ],
   "version": "managers",
   "level": "intermediate",
   "title": "Turning a new law into a notice people can use",
   "learner_role": "You are a Human Services Manager. You run a statewide program and supervise three supervisors. You turn legislative requirements into services, decide how staff time and budget are used, and sign off on implementation plans.",
-  "background": "The legislature changed your program. In six months, everyone enrolled must get a reassessment notice 60 days before their eligibility review, and the notice must explain how to ask for help. You have a fixed amount of new money. Your implementation plan is due to your division director in three weeks. Three supervisors report to you: the call-line supervisor; the notices supervisor, who leads notices and policy; and the county relations supervisor, who works with counties and lead agencies. The plan includes an equity analysis and a language-access checklist.",
+  "background": "In this fictional program, a new law requires a reassessment notice sixty days before each eligibility review, including information about how to request help. Implementation begins in six months, and your plan is due to the division director in three weeks with a fixed amount of new funding. You supervise the call line, notices and policy, and county relations through three supervisors whose evidence needs to inform the plan. The exercise uses an illustrative requirement, so actual notice content, timing and language-access duties must be checked against the law and policy governing your program.",
   "start": "d1-the-checked-box",
   "decisions": [
     {
@@ -29,7 +49,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The plan is on track to reach your director on time. The call-line supervisor tells his staff to remind callers about interpreter help. The notice still says nothing about it. The notices supervisor moves on to the next line. The call-line supervisor says little for the rest of the review. He came with a real pattern from the phones, and it was filed as his team’s problem.",
+          "consequence": "You retain the checked box while asking call-line staff to remind callers about interpreter help, leaving the notice itself without that information. The plan is ready for the deadline, but it still offers the contract as evidence that people know how to request assistance. The call-line supervisor says little afterward; that silence does not establish agreement or explain what he thinks about your decision.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -37,7 +57,7 @@
             },
             {
               "style": "compare-coach",
-              "text": "Compare this with keeping the contract information and asking how requests work in practice. That takes a week. It finds the gap before launch, not after."
+              "text": "Keep the contract information and check the steps people actually use to request help. Set a feasible review date and address known barriers promptly rather than assuming the work always takes one week."
             }
           ],
           "next": "r1-the-call-notes"
@@ -50,7 +70,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The notices supervisor is a little stung, then interested. The contract is real; no one had asked her how it works on the phones. The call-line supervisor pulls two weeks of call notes. They show that the current notice never mentions interpreter help, and that staff transfer callers to the interpreter line without explaining the wait. The county relations supervisor adds that counties field the same confusion. The plan now has a named gap, an owner and a date, instead of a checked box.",
+          "consequence": "The two supervisors review the notice and authorized call information, finding no interpreter information in the notice and transfers made without an explanation of the wait. The county relations supervisor reports similar questions from counties, adding another source to examine rather than establishing statewide prevalence. You record the evidence gap, identify the people responsible for checking proposed changes and set a review date. The contract remains part of the plan, with practical access still requiring verification.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -58,7 +78,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "For the notices supervisor, being told her line was wrong would have felt like blame. Being asked how it works in practice let her help find the answer."
+              "text": "The notices supervisor can contribute contract and wording knowledge while the call-line supervisor brings information about use. Examining those sources together avoids treating either role as a substitute for evidence."
             },
             {
               "style": "reflective-prompt",
@@ -75,7 +95,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The notices supervisor removes the checklist. The plan is shorter. The call-line supervisor’s concern is still there, but now nothing in the plan asks about language access at all. The question that might have led your team to the notice wording leaves with the form.",
+          "consequence": "The notices supervisor removes the checklist, shortening the plan without resolving the call-line concern about interpreter information and transfers. No replacement section identifies who will examine that concern or how the team will check whether callers can reach assistance. Removing a form does not remove the underlying access requirements or the need to demonstrate how they are being met.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -96,7 +116,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "The notices supervisor starts the translation work, which would use most of the new money. The call-line supervisor points out that what his staff hear most is not about the notice language. Callers do not know they can ask for an interpreter, and transfers end without explanation. The money is close to committed before anyone has checked what the barrier is.",
+          "consequence": "The notices supervisor begins scoping translation work and another vendor, with estimates that would consume most of the new funding. The call-line supervisor reiterates that the reported problems concern information about help and transfers, which these proposals have not yet addressed. No binding commitment has been made in this exercise, so you can still review the proposed work through the authorized budget and procurement process.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -114,7 +134,7 @@
     {
       "id": "d2-the-budget-call",
       "recovery": false,
-      "setup": "Now the budget. The new money covers one of two options. Option one adds call-line staff for the months around review dates. Option two rewrites the notice in plain language, adds a line about free interpreter help, and tests the draft with people who receive it. The notices supervisor would add one line about interpreter help and keep the rest of the notice. “The same words for everyone is fair,” she says. “Consistency protects people.” The call-line supervisor wants staff. The law requires certain content and the 60-day timing. It does not require the current wording.",
+      "setup": "Before allocating funds, you check any translation or vendor work proposed earlier and confirm that no binding commitment has reduced the available budget. The approved estimate can fund either peak call-line staffing or a notice rewrite with interpreter information and testing by intended readers; it cannot fully fund both. The notices supervisor favors adding interpreter information while retaining wording she considers consistent, and the call-line supervisor favors additional staff. In this fictional program, legal review has confirmed the required content and sixty-day timing, while allowing the current wording to be revised. Other applicable accessibility, procurement and program requirements still govern either option.",
       "prompt": "Your supervisors disagree, and the money covers one option. How do you make the call?",
       "choices": [
         {
@@ -125,15 +145,15 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You list the legal requirements on the whiteboard: certain content, 60-day timing, how to ask for help. Everything else is open. You tell the notices supervisor that consistency matters, and ask whether the current wording, full of terms only staff use, gives people an equal chance to act. She looks at the call notes and says, “Probably not.” The county relations supervisor suggests testing a draft with county workers and a few people who get the notice. You choose the rewrite, keep a small amount for peak staffing, and explain your reasons to both supervisors. The call-line supervisor is disappointed. He also knows his evidence shaped the choice.",
+          "consequence": "You distinguish the required notice content and timing from wording that legal review permits you to change, retaining the other applicable program requirements. The supervisors compare caller questions with the proposal, and the notices supervisor acknowledges that consistent wording may still be difficult for recipients to use. You fund the rewrite and reader testing within the available budget, without also promising the peak staffing option that the same funds cannot cover. You explain the reasons, address the call-transfer problem within existing operations and set a review of testing results and call demand.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You separated a real requirement from an avoidable habit, and you treated the notices supervisor’s value as worth keeping, not wrong. That let her reconsider without losing face. Build on it by telling the team how the test results could change the plan."
+              "text": "You distinguished requirements from revisable wording and chose an option the budget can support. Explain how testing may change the implementation, while retaining applicable access duties and attention to the transfer problem."
             },
             {
               "style": "another-perspective",
-              "text": "To the notices supervisor, consistency is a way to protect people from unfair treatment. Asking whether equal wording gives equal access respects that value and widens it."
+              "text": "Consistency can be a legitimate program aim, but the same words do not demonstrate that every reader can use them. Examine the effect of the wording without assuming that a supervisor’s stated value explains every decision."
             },
             {
               "style": "reflective-prompt",
@@ -150,15 +170,15 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The rewrite is funded. The notices supervisor carries it out, but she still believes the old wording was fairer, and she drops the test with readers to save time. The new notice reads better to staff. No one knows yet whether it reads better to the people who get it.",
+          "consequence": "You fund the rewrite but do not clarify how reader testing will be protected within the schedule or how the supervisors will resolve implementation concerns. The notices supervisor later reports omitting the test to meet the deadline, a change that requires your attention regardless of her reasons. Staff prefer the revised wording, but their reaction does not establish whether intended recipients can understand and use it.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "The evidence did point to the notice. Skipping the notices supervisor’s value left her carrying out a change she did not believe in, and the test that would show the effect fell away."
+              "text": "The evidence supported examining the notice, but the implementation still needed clear responsibilities and protection for the planned reader test. Address the omitted test rather than treating staff preference as proof of access."
             },
             {
               "style": "another-perspective",
-              "text": "To the notices supervisor, consistency is a way to protect people from unfair treatment. Being skipped told her that value did not count, so she had little reason to protect the parts of the plan she did not choose."
+              "text": "You know the test was omitted and the stated reason was time pressure. Ask about that decision and resolve the implementation problem without attributing an unreported motive to the supervisor."
             },
             {
               "style": "reflective-prompt",
@@ -175,11 +195,11 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "The notices supervisor adds the interpreter line and keeps the rest of the notice as is, and the money goes to call-line staff. The call-line supervisor notices how the choice was made: the call notes about confusing terms never came up. He takes it as a sign that call-line knowledge does not count in policy choices. In his next staff meeting, he stops raising caller patterns. The disagreement is settled, and an important source of knowledge goes quiet.",
+          "consequence": "You fund peak staffing and retain the notice apart from an interpreter-information line, relying on the notices supervisor’s role without examining the caller evidence together. The additional staff may affect waiting times, but the decision has not addressed whether the existing terms prevent people from understanding the notice. The call-line supervisor’s future willingness to raise concerns is unknown; the present gap is that relevant evidence did not enter the reasoning.",
           "feedback": [
             {
               "style": "another-perspective",
-              "text": "To the call-line supervisor, deferring to the policy lead says that role decides whose knowledge counts. If only expert accounts count, barriers that front-line staff see can stay outside decisions."
+              "text": "The notices supervisor’s expertise matters, but so does evidence from calls and county partners. Explain how those sources informed the decision instead of relying on organizational role to settle the access question."
             },
             {
               "style": "normalize-reframe",
@@ -196,11 +216,11 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Each supervisor gets half. Half is not enough to staff the peak months or to test a new notice. The notices supervisor makes small wording edits without testing them. The call-line supervisor adds one part-time worker. Neither change is big enough to tell whether it helped. The decision avoided the conflict, and the access question with it.",
+          "consequence": "You divide the funds equally, although the estimates do not support either complete option at that level of funding. The supervisors arrange limited wording edits and some additional staffing, but the planned reader test and full peak coverage cannot proceed as proposed. Those smaller changes may still have effects, yet the split was chosen without evaluating which scoped option would address the documented barriers.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "Splitting the difference avoids choosing, but it also avoids asking which option meets the barrier. A clear decision with stated reasons respects both supervisors more than a split that serves neither."
+              "text": "An equal split needs an evidence-based scope and feasible cost, just as choosing one option does. Here the division of funds left both original proposals incomplete without evaluating the smaller alternatives."
             },
             {
               "style": "feed-forward",
@@ -225,7 +245,7 @@
             "trust": "high",
             "engagement": "medium"
           },
-          "consequence": "The two supervisors spend an afternoon walking through a single call. They find that the notice says nothing about free interpreter help, and that transfers have no warm handoff. They also flag the call where a caller’s son interpreted: if the notice and the call line made interpreter help clear, no one would need to rely on family for a review date. The plan now names two fixes, who owns each, and a date to check whether callers reach help. The box stays unchecked until then.",
+          "consequence": "The supervisors trace an authorized example from notice to interpreter connection and identify missing interpreter information and an unexplained transfer. They also flag a note about a son interpreting as a reason to check whether qualified assistance was offered and understood. The plan identifies proposed corrections, responsible staff and a date to assess the results, with the access claim left unsupported until evidence is available. This example informs the review but does not establish that the same changes will resolve every caller’s barrier or preferences.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -233,7 +253,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "For the call-line supervisor, bringing the notes was a risk. Seeing them change the plan tells him it was worth it."
+              "text": "The call notes changed what the plan needs to verify. Report back on that work without assuming that referral or a revised plan has already resolved the caller’s experience."
             }
           ],
           "next": "d2-the-budget-call"
@@ -246,7 +266,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The line is accurate and asks nothing of anyone. No one owns the monitoring, and no date is set. The call-line supervisor files the printout. The dropped transfers will keep happening after launch, now with a note in the plan saying the agency knew.",
+          "consequence": "The plan now mentions confusion but assigns no one to investigate it and sets no date or method for checking the reported barriers. The note preserves evidence that the concern was raised, while the notice wording and transfer process remain unchanged by your response. What happens after launch is not yet known, and the team has no defined follow-up for finding out.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -267,7 +287,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "The call-line supervisor hesitates. The notes show individual callers who did not know they could ask for help. They do not show that a group is confused. A fix built on a guess about which communities struggle would miss the people the guess leaves out, and it would not touch the notice or the transfers.",
+          "consequence": "The call-line supervisor explains that the notes describe individual barriers and do not establish a pattern across a particular community. Your question has not yet produced evidence for selecting groups or addressed the missing information and transfer problem already identified. Targeted outreach may be appropriate when supported by relevant evidence, but these few accounts do not supply that basis.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -285,7 +305,7 @@
     {
       "id": "d3-no-complaints",
       "recovery": false,
-      "setup": "Four months after launch, your director asks for an update. The notices supervisor’s draft report says, “No complaints received. Notice rollout successful.” The same week, the county relations supervisor forwards an email from a county eligibility supervisor. Her workers still get calls from people who do not understand what the notice asks them to do. She writes, “Maybe it’s just our county.”",
+      "setup": "Four months after launch, the notices supervisor’s draft report equates the absence of formal complaints with a successful notice rollout. The county relations supervisor forwards a county colleague’s report that workers still receive calls from people unsure what the notice requires. That colleague does not know whether other counties see the same problem, and any unresolved notice or transfer issue from earlier decisions still needs attention. Your director asks for an update that distinguishes timely delivery from evidence about whether people can understand and act on the notice.",
       "prompt": "The report says success. A county partner says otherwise. What goes to your director?",
       "choices": [
         {
@@ -296,15 +316,15 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Your update says the notice went out on time, no formal complaints were filed, and early county reports suggest some people still do not understand the next step. It names a check: the call-line team will sample calls, and the county relations supervisor will ask three counties what workers hear. Results go to your director in six weeks. You call the county eligibility supervisor yourself. She says it helps to be asked directly. Her answer points to one confusing sentence about where to send forms.",
+          "consequence": "You report timely notice delivery, no formal complaints and the county’s account of continuing difficulty, without treating any one fact as a complete assessment. You assign a review of authorized call data and reports from three counties, with findings due to the director in six weeks. A focused conversation identifies a potentially confusing sentence about sending forms, which you route for prompt verification and correction without waiting for the broader study. You explain that next step to the county supervisor and commit to an update once the review establishes what changed.",
           "feedback": [
             {
               "style": "affirm-extend",
-              "text": "You kept what was done, what was heard, and what is still unknown as separate claims. No complaints is missing information, not proof. Calling the county eligibility supervisor closed the loop with the person who raised it. Build on it by telling her what changed because of her email."
+              "text": "You separated delivery, reported experience and remaining uncertainty, then assigned follow-through. Contact with the county begins that response; an update on the findings and any correction is still needed."
             },
             {
               "style": "another-perspective",
-              "text": "For the county eligibility supervisor, “Maybe it’s just our county” was a way to raise a concern without seeming to complain. Your call told her a county account counts as evidence."
+              "text": "The county supervisor has identified a concern while acknowledging limited knowledge of other counties. Treat both parts of that account as evidence rather than interpreting the qualification as reluctance to complain."
             },
             {
               "style": "feed-forward",
@@ -321,11 +341,11 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Your director shares the report upward. The county eligibility supervisor does not hear back. Three months later, completed reviews drop in several counties, and staff trace it to the same unclear sentence about where to send forms. The report that said success is the record leaders relied on.",
+          "consequence": "Your director shares the success claim upward without the county report or a clear distinction between timely delivery and usable instructions. The county supervisor receives no response, and no one is assigned to examine the difficulty her workers reported. Leaders now have an overstated assessment, while the extent and consequences of the possible barrier remain unknown.",
           "feedback": [
             {
               "style": "normalize-reframe",
-              "text": "It is natural to trust a clean report after a hard launch. But no feedback does not show a barrier is gone. People who struggle with a notice often do not file complaints."
+              "text": "An absence of formal complaints does not establish that recipients understood the notice or knew how to challenge a problem. Report the available evidence and its limits while examining the county’s concern."
             },
             {
               "style": "compare-coach",
@@ -342,7 +362,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The report now says success, with one county reporting issues. Your director reads it as a local problem. The county eligibility supervisor gets a thank-you email from the county relations supervisor. No one checks whether other counties see the same thing, so the confusing sentence stays in the notice.",
+          "consequence": "You include the county report but label it an exception before checking whether other counties encounter similar questions. Your director asks county relations to handle it locally, relying on the report’s overall success finding. The county receives thanks, but the program has not examined whether its notice contributes to the concern or whether a broader correction is needed.",
           "feedback": [
             {
               "style": "compare-coach",
