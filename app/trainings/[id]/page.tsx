@@ -24,6 +24,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     <p className="crumbs"><Link href="/learn">Learn</Link></p>
     <h1>{t.title}</h1>
     <p className="lede-text">{t.subtitle}</p>
+    <Image className="training-hero" src={t.hero.src} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
 
     <nav className="versions" aria-label="Versions of this training">
