@@ -38,4 +38,4 @@ Revisions cover Home, Learn, Your work, Library, Ask, Across DHS, area pages, th
 
 Connected DSD screens receive matching revisions in their separate local checkout, including Practice, My Work, learning paths, community guidance and support. Its exact-source matching protects later owner edits and original publications.
 
-These changes remain in local preview for owner review. No release has been published from this revision.
+The owner approved production validation and publication on November 16, 2026. See docs/ASK-LIVE-VALIDATION.md for the live-service checks.
