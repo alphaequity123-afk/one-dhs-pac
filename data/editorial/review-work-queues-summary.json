@@ -1,9 +1,9 @@
 {
-  "inventory": 9453,
+  "inventory": 9475,
   "queueCounts": {
     "community_context_and_directory_editorial_review": 3491,
     "accepted_authored_course_revision": 84,
-    "authored_learning_editorial_review": 4763,
+    "authored_learning_editorial_review": 4785,
     "authored_reference_or_tool_editorial_review": 600,
     "authored_policy_explanation_and_scope_review": 274,
     "recorded_transcript_fidelity_not_prose_rewrite": 232,
@@ -14,14 +14,15 @@
   "retainedEditorialResources": 6,
   "totalEditoriallyReviewed": 90,
   "recordedTranscriptBodiesNotAwaitingRewrite": 232,
-  "authoredOrMixedPagesStillRequiringReview": 9131,
+  "authoredOrMixedPagesStillRequiringReview": 9153,
   "recordingBoundCoursePagesWithFramingReview": 3,
   "rebuiltLegacyDestinationsOutsideImportedInventory": 183,
   "canonicalSourceRecordsWithoutRetainedMapping": 1551,
   "mappingCounts": {
     "candidate_requires_context": 3355,
     "exact_identity": 4728,
-    "mapping_unresolved": 1370
+    "mapping_unresolved": 1370,
+    "generated_training_identity": 22
   },
   "limits": [
     "A classification is a work boundary, not editorial acceptance or verification of current source facts.",
