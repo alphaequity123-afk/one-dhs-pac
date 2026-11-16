@@ -2658,6 +2658,132 @@
           "Written acceptance; recording and final live verification are separate."
         ]
       }
+    },
+    {
+      "legacyId": "asset-program-f041db04fdbc33a3b9ece5f9",
+      "slug": "gc-faith-in-minnesota",
+      "legacyHref": "/courses/gc-faith-in-minnesota",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-faith-in-minnesota.json",
+      "sourceRecordId": "gc-faith-in-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "b8921ffcc4e9614fed5925a006aebf0a80ccdbce9949ad88f5612ee5a54fcf7f",
+      "readingSha256": "f86ee0a2a67fec8fc96cf50d9ff4e2280399295921a5b544f15b27953dcd9f38",
+      "bodySha256": "72fc94e1aef304c771c14261284302d3c7dd2cea0b9847df225b4f225de0ba32",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-faith-complete-review.json",
+        "receiptSha256": "db9621a09beb11bd23677e330f44ac573a3970035b5f00f52309517dc1fffe38",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-767c26fce4667b37fe257a2c",
+      "slug": "gc-faith-in-minnesota--religion-in-minnesota-public-service-and-why-it-ma",
+      "legacyHref": "/courses/gc-faith-in-minnesota/gc-faith-in-minnesota-1",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-faith-in-minnesota.json",
+      "sourceRecordId": "gc-faith-in-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "b8921ffcc4e9614fed5925a006aebf0a80ccdbce9949ad88f5612ee5a54fcf7f",
+      "readingSha256": "0f57906d0b922562263aa52e15072e6b16e8d274c382d5fa90e841bfd12b095a",
+      "bodySha256": "434bed1200cc958167dc2c7fa025b1e51d09bb78265cb62b75459dac8f04f0e9",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-faith-complete-review.json",
+        "receiptSha256": "db9621a09beb11bd23677e330f44ac573a3970035b5f00f52309517dc1fffe38",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-2eb862306170e3e876febf79",
+      "slug": "gc-faith-in-minnesota--christian-traditions-lutheran-catholic-black-churc",
+      "legacyHref": "/courses/gc-faith-in-minnesota/gc-faith-in-minnesota-2",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-faith-in-minnesota.json",
+      "sourceRecordId": "gc-faith-in-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "b8921ffcc4e9614fed5925a006aebf0a80ccdbce9949ad88f5612ee5a54fcf7f",
+      "readingSha256": "aa2ae9598bc0350a3235de477acfb096b3455acb8facaa64eb5b3705accfbba2",
+      "bodySha256": "fdb68cb45a0f07adecb8362d0fc9c27aac569aa88d0c217f4dab69ea5f8fc66f",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-faith-complete-review.json",
+        "receiptSha256": "db9621a09beb11bd23677e330f44ac573a3970035b5f00f52309517dc1fffe38",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-4cd5d5dda0731443908d402e",
+      "slug": "gc-faith-in-minnesota--muslim-and-jewish-life-in-minnesota",
+      "legacyHref": "/courses/gc-faith-in-minnesota/gc-faith-in-minnesota-3",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-faith-in-minnesota.json",
+      "sourceRecordId": "gc-faith-in-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "b8921ffcc4e9614fed5925a006aebf0a80ccdbce9949ad88f5612ee5a54fcf7f",
+      "readingSha256": "9f3d1b8049b0eab9efbc4be56dcc27b261eafe2828f893727caf6468c98bf93b",
+      "bodySha256": "9a993789db4327d3fc88a5f2e5b769bd60275ea477e6c8bb647c09cdb2c720b0",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-faith-complete-review.json",
+        "receiptSha256": "db9621a09beb11bd23677e330f44ac573a3970035b5f00f52309517dc1fffe38",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-00fbc116475ca87bded91872",
+      "slug": "gc-faith-in-minnesota--traditional-healing-and-ceremony-and-people-who-ar",
+      "legacyHref": "/courses/gc-faith-in-minnesota/gc-faith-in-minnesota-4",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-faith-in-minnesota.json",
+      "sourceRecordId": "gc-faith-in-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "b8921ffcc4e9614fed5925a006aebf0a80ccdbce9949ad88f5612ee5a54fcf7f",
+      "readingSha256": "582418a1ef6e2a4783f1f0702cfde8ec2c9dd901a9d5e88febc34eda56c2b327",
+      "bodySha256": "8718134d80fdf6e42b85b8117c23561bda1a44a72b604d5848a48466a2676774",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-faith-complete-review.json",
+        "receiptSha256": "db9621a09beb11bd23677e330f44ac573a3970035b5f00f52309517dc1fffe38",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
+    },
+    {
+      "legacyId": "asset-lesson-a80ba5581d64c6155ded8f0e",
+      "slug": "gc-faith-in-minnesota--practice-calendars-food-accommodation-and-respectf",
+      "legacyHref": "/courses/gc-faith-in-minnesota/gc-faith-in-minnesota-5",
+      "sourceFile": "lib/content/courses/authored/gap-completion/specs/gc-faith-in-minnesota.json",
+      "sourceRecordId": "gc-faith-in-minnesota",
+      "sourcePath": [],
+      "sourceSha256": "b8921ffcc4e9614fed5925a006aebf0a80ccdbce9949ad88f5612ee5a54fcf7f",
+      "readingSha256": "6db576f7253a5998c98ba02c6d1db08dc11d1da454311f3bad6a4e9b34abc290",
+      "bodySha256": "e70b782356cff45da27cffa58214c389d259d7b104f40eba0835f3e4393c9615",
+      "review": {
+        "status": "accepted_retained",
+        "date": "2026-11-16",
+        "method": "Retain the final reading following complete written-course review and documented guidance corrections.",
+        "receipt": "data/editorial/reviews/2026-11-16-faith-complete-review.json",
+        "receiptSha256": "db9621a09beb11bd23677e330f44ac573a3970035b5f00f52309517dc1fffe38",
+        "limitations": [
+          "Written acceptance; recording and final live verification are separate."
+        ]
+      }
     }
   ]
 }
