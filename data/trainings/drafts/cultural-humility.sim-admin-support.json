@@ -1,26 +1,45 @@
 {
+  "intro_by": "C5",
+  "intro": "If you work the front desk or the phones, you are often the first person someone meets at DHS. I know how easy it is to trust the email, the file or the usual routine over what the person in front of you is saying. In this version, you greet a visitor who could not find the door, set up his next visit and decide what to do about the directions.",
+  "cast": [
+    {
+      "role": "visitor",
+      "label": "the visitor",
+      "portrait": "C7"
+    },
+    {
+      "role": "staff-member",
+      "label": "the staff member",
+      "portrait": "C2"
+    },
+    {
+      "role": "coworker",
+      "label": "your coworker",
+      "portrait": "C8"
+    }
+  ],
   "version": "admin-support",
   "level": "intermediate",
   "title": "The Front Desk",
   "learner_role": "You are a Customer Service Specialist at the front desk of a DHS building. You greet visitors, book meetings with program staff, arrange interpreters and other supports, and keep visitor records up to date. You can propose changes to the confirmation email, but the template belongs to the person or area responsible for building communications.",
-  "background": "Every visitor gets the same confirmation email before a meeting. It gives the street address and the meeting time. The building has four sets of doors facing the street; only one is the public entrance, and it is not marked from the sidewalk. Today Paulo is booked to meet Hana, a program staff member, about a service his family uses. Your coworker Jill is at the desk with you. The next visitor is due in twenty minutes.",
+  "background": "Every visitor gets the same confirmation email before a meeting. It gives the street address and the meeting time. The building has four sets of doors facing the street; only one is the public entrance, and it is not marked from the sidewalk. Today a visitor is booked to meet a program staff member about a service his family uses. Your coworker is at the desk with you. The next visitor is due in twenty minutes.",
   "start": "d1-at-the-desk",
   "decisions": [
     {
       "id": "d1-at-the-desk",
       "recovery": false,
-      "setup": "Paulo arrives twenty-five minutes late, out of breath. He says the email gave the address, but he walked around the building twice and every door he tried was locked or marked staff only. Jill says quietly, “The address is right there on the email.” Hana has another meeting in twenty minutes.",
+      "setup": "The visitor arrives twenty-five minutes late, out of breath. He says the email gave the address, but he walked around the building twice and every door he tried was locked or marked staff only. Your coworker says quietly, “The address is right there on the email.” The staff member has another meeting in twenty minutes.",
       "prompt": "What do you do first?",
       "choices": [
         {
           "id": "point-to-address",
-          "text": "Agree that the address is correct, show Paulo exactly where it is on the email so he has it for next time, then check whether Hana can still see him today.",
+          "text": "Agree that the address is correct, show the visitor exactly where it is on the email so he has it for next time, then check whether the staff member can still see him today.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Paulo says, “I know the address.” He sounds more frustrated than when he walked in, and you have not yet called Hana. Her next meeting is getting closer.",
+          "consequence": "The visitor says, “I know the address.” He sounds more frustrated than when he walked in, and you have not yet called the staff member. Her next meeting is getting closer.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -28,7 +47,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "From Paulo’s side, he did everything the email said and still could not get in. Being shown the address again tells him the problem is him."
+              "text": "From the visitor’s side, he did everything the email said and still could not get in. Being shown the address again tells him the problem is him."
             },
             {
               "style": "normalize-reframe",
@@ -39,13 +58,13 @@
         },
         {
           "id": "hear-and-help",
-          "text": "Say you are sorry it was hard to find and ask which part of the directions did not help. Call Hana about the time left, and let Paulo choose.",
+          "text": "Say you are sorry it was hard to find and ask which part of the directions did not help. Call the staff member about the time left, and let the visitor choose.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Paulo says the email never said which doors are public, and the locked ones look like the front. Hana can see him for fifteen minutes now. Paulo chooses to use the fifteen minutes and book a longer follow-up. You write down the entrance problem in his words: “Could not tell which doors are public. Tried two locked sets first.”",
+          "consequence": "The visitor says the email never said which doors are public, and the locked ones look like the front. The staff member can see him for fifteen minutes now. The visitor chooses to use the fifteen minutes and book a longer follow-up. You write down the entrance problem in his words: “Could not tell which doors are public. Tried two locked sets first.”",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -53,41 +72,41 @@
             },
             {
               "style": "another-perspective",
-              "text": "To Jill, the email looked complete. Paulo’s account shows her something about the building she cannot see from behind the desk."
+              "text": "To your coworker, the email looked complete. The visitor’s account shows her something about the building she cannot see from behind the desk."
             }
           ],
           "next": "d2-next-visit"
         },
         {
           "id": "promise-full-hour",
-          "text": "Tell Paulo not to worry and that it was not his fault: Hana will still see him for the full hour, and you will let her know he is here.",
+          "text": "Tell the visitor not to worry and that it was not his fault: the staff member will still see him for the full hour, and you will let her know he is here.",
           "measures": {
             "learning": "low",
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Paulo relaxes. Then Hana comes down and explains she has fifteen minutes before her next meeting. Paulo looks at you. The promise was yours, but the time was not.",
+          "consequence": "The visitor relaxes. Then the staff member comes down and explains she has fifteen minutes before her next meeting. The visitor looks at you. The promise was yours, but the time was not.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "Wanting to fix it for him was kind. The promise came before checking. Calling Hana first, then giving Paulo the real options, would have kept your word good."
+              "text": "Wanting to fix it for him was kind. The promise came before checking. Calling the staff member first, then giving the visitor the real options, would have kept your word good."
             },
             {
               "style": "feed-forward",
-              "text": "Try: “Let me call Hana right now and find out what time she has. Then you can decide what works best.”"
+              "text": "Try: “Let me call the staff member right now and find out what time she has. Then you can decide what works best.”"
             }
           ],
           "next": "r1-the-door"
         },
         {
           "id": "late-rule",
-          "text": "Explain this desk’s practice: visitors more than fifteen minutes late reschedule, so staff calendars stay on track. Apologize for the trouble, and offer Paulo the next opening.",
+          "text": "Explain this desk’s practice: visitors more than fifteen minutes late reschedule, so staff calendars stay on track. Apologize for the trouble, and offer the visitor the next opening.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Paulo says he was here on time, outside. He picks up his coat. Hana, who might have had time to see him briefly, does not know he is here. Nothing about the doors has reached anyone.",
+          "consequence": "The visitor says he was here on time, outside. He picks up his coat. The staff member, who might have had time to see him briefly, does not know he is here. Nothing about the doors has reached anyone.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -99,7 +118,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "From Paulo’s side, the building kept him out, and then the desk did too."
+              "text": "From the visitor’s side, the building kept him out, and then the desk did too."
             }
           ],
           "next": "r1-the-door"
@@ -109,18 +128,18 @@
     {
       "id": "d2-next-visit",
       "recovery": false,
-      "setup": "Paulo wants a longer follow-up next week. The booking form asks whether an interpreter is needed. His visitor record, from an old form someone else filled in years ago, lists a preferred language other than English. Jill says, “It’s in his file. Just book the interpreter.” Paulo has been speaking English with you the whole time. He also mentions, without detail, that standing for a long time is hard for him.",
+      "setup": "The visitor wants a longer follow-up next week. The booking form asks whether an interpreter is needed. His visitor record, from an old form someone else filled in years ago, lists a preferred language other than English. Your coworker says, “It’s in his file. Just book the interpreter.” The visitor has been speaking English with you the whole time. He also mentions, without detail, that standing for a long time is hard for him.",
       "prompt": "How do you set up his next visit?",
       "choices": [
         {
-          "id": "ask-paulo",
-          "text": "Ask how Paulo wants to communicate and whether he wants an interpreter, in which language. Offer a seat near the entrance and a call when Hana is ready, without asking why.",
+          "id": "ask-the-visitor",
+          "text": "Ask how he wants to communicate and whether he wants an interpreter, in which language. Offer a seat near the entrance and a call when it is time, without asking why.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Paulo says he wants to meet in English, but would like his wife to be able to join by phone, and she would like an interpreter in the language on the old form. He takes the seat and the call. He does not explain the standing, and you do not ask. Booking takes three minutes longer. The visit is now built on what he told you, not on a file.",
+          "consequence": "The visitor says he wants to meet in English, but would like his wife to be able to join by phone, and she would like an interpreter in the language on the old form. He takes the seat and the call. He does not explain the standing, and you do not ask. Booking takes three minutes longer. The visit is now built on what he told you, not on a file.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -135,17 +154,17 @@
         },
         {
           "id": "book-from-file",
-          "text": "Book the interpreter in the language from the file, as Jill suggests. It is in his record, and it is better to have one there and not need it than the reverse.",
+          "text": "Book the interpreter in the language from the file, as your coworker suggests. It is in his record, and it is better to have one there and not need it than the reverse.",
           "measures": {
             "learning": "low",
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "You book it. As you read the confirmation back, Paulo frowns: “An interpreter? For me?” He asks what else his file says about him. Nobody has asked who else might join.",
+          "consequence": "You book it. As you read the confirmation back, the visitor frowns: “An interpreter? For me?” He asks what else his file says about him. Nobody has asked who else might join.",
           "feedback": [
             {
               "style": "normalize-reframe",
-              "text": "Booking from the record feels safe, and it is meant kindly. But an old entry filled in by someone else is a guess about Paulo, not his answer. The readings ask you to check how language support works in practice, starting with asking the person."
+              "text": "Booking from the record feels safe, and it is meant kindly. But an old entry filled in by someone else is a guess about the visitor, not his answer. The readings ask you to check how language support works in practice, starting with asking the person."
             },
             {
               "style": "compare-coach",
@@ -162,7 +181,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "You book it without support. As he turns to go, Paulo asks whether his wife could join by phone, and whether she could have an interpreter. Nothing in the booking allows for that.",
+          "consequence": "You book it without support. As he turns to go, the visitor asks whether his wife could join by phone, and whether she could have an interpreter. Nothing in the booking allows for that.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -177,25 +196,25 @@
         },
         {
           "id": "ask-condition",
-          "text": "Ask Paulo, kindly, what health condition makes standing hard, so you can note it for Hana and staff can plan the right support for his visit.",
+          "text": "Ask the visitor, kindly, what health condition makes standing hard, so you can note it for the staff member and staff can plan the right support for his visit.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Paulo says, “I’d rather not get into that.” The desk goes quiet. You have not yet offered the seat, and the language question has not come up.",
+          "consequence": "The visitor says, “I’d rather not get into that.” The desk goes quiet. You have not yet offered the seat, and the language question has not come up.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "A seat near the entrance and a call when Hana is ready do not need a diagnosis. Practical help should not depend on sharing a personal history."
+              "text": "A seat near the entrance and a call when the staff member is ready do not need a diagnosis. Practical help should not depend on sharing a personal history."
             },
             {
               "style": "another-perspective",
-              "text": "From Paulo’s side, a passing comment has turned into a health question at a public desk, in front of a coworker."
+              "text": "From the visitor’s side, a passing comment has turned into a health question at a public desk, in front of a coworker."
             },
             {
               "style": "feed-forward",
-              "text": "Offer the support and let the person choose: “Would a seat near the entrance help, with a call when Hana is ready?”"
+              "text": "Offer the support and let the person choose: “Would a seat near the entrance help, with a call when the staff member is ready?”"
             }
           ],
           "next": "r2-the-booking"
@@ -205,18 +224,18 @@
     {
       "id": "d3-the-routine",
       "recovery": false,
-      "setup": "The visit is booked. Paulo is not the first person to arrive late and lost; you remember at least two others this month. The confirmation email template still gives only the street address. Paulo’s visitor record still shows the old language entry.",
+      "setup": "The visit is booked. The visitor is not the first person to arrive late and lost; you remember at least two others this month. The confirmation email template still gives only the street address. The visitor’s record still shows the old language entry.",
       "prompt": "What do you do now that the visit is set?",
       "choices": [
         {
           "id": "fix-the-route",
-          "text": "Update Paulo’s record, send his words and a clearer entrance line to the person or area responsible for the template, and ask the next visitors whether they found the door.",
+          "text": "Update the visitor’s record, send his words and a clearer entrance line to the person or area responsible for the template, and ask the next visitors whether they found the door.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You confirm with Paulo what his record should say. It now reads English for him, with an interpreter by phone for the person joining him, as he asked. The communications team adds “The public entrance is the glass doors facing the parking lot” to the template, and a request for a clearer sign goes to facilities. You send Paulo the clearer directions now. Over the next two weeks, you ask visitors how they found the door. Most say it was easy. One still tried the side doors first. You pass that on too, and treat the fix as untested until more visitors say it works.",
+          "consequence": "You confirm with the visitor what his record should say. It now reads English for him, with an interpreter by phone for the person joining him, as he asked. The communications team adds “The public entrance is the glass doors facing the parking lot” to the template, and a request for a clearer sign goes to facilities. You send the visitor the clearer directions now. Over the next two weeks, you ask visitors how they found the door. Most say it was easy. One still tried the side doors first. You pass that on too, and treat the fix as untested until more visitors say it works.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -237,7 +256,7 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Your wording is clearer. Two days later, the communications team changes it back, because template changes go through their review. Your supervisor reports the problem fixed in a meeting. Paulo’s record still lists the old language entry.",
+          "consequence": "Your wording is clearer. Two days later, the communications team changes it back, because template changes go through their review. Your supervisor reports the problem fixed in a meeting. The visitor’s record still lists the old language entry.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -252,38 +271,38 @@
         },
         {
           "id": "note-confused",
-          "text": "Add “visitor confused by directions” to Paulo’s record, so the next person at the desk knows to explain the entrance to him, and move on to the next visitor.",
+          "text": "Add “visitor confused by directions” to the visitor’s record, so the next person at the desk knows to explain the entrance to him, and move on to the next visitor.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "The next person to open Paulo’s record reads that he gets confused. The template does not change. Next week, another visitor arrives late and lost.",
+          "consequence": "The next person to open the visitor’s record reads that he gets confused. The template does not change. Next week, another visitor arrives late and lost.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "“Confused” puts the problem in Paulo. His account put it in the directions. Compare: “Could not tell which doors are public.” One labels the visitor; the other names the gap."
+              "text": "“Confused” puts the problem in the visitor. His account put it in the directions. Compare: “Could not tell which doors are public.” One labels the visitor; the other names the gap."
             },
             {
               "style": "another-perspective",
-              "text": "Picture Paulo’s next visit. Whoever greets him may now speak to him slowly and simply, because of one word in a record."
+              "text": "Picture the visitor’s next visit. Whoever greets him may now speak to him slowly and simply, because of one word in a record."
             }
           ],
           "next": "end"
         },
         {
-          "id": "just-paulo",
-          "text": "Update Paulo’s record and send him a personal email with clear directions to the glass doors. Leave the template alone, since templates belong to communications and are not part of your job.",
+          "id": "just-this-visitor",
+          "text": "Update the visitor’s record and send him a personal email with clear directions to the glass doors. Leave the template alone, since templates belong to communications and are not part of your job.",
           "measures": {
             "learning": "medium",
             "trust": "high",
             "engagement": "low"
           },
-          "consequence": "Paulo writes back thanking you, and arrives on time next week. The template still gives only the address. The other visitors this month never get the email you sent him.",
+          "consequence": "The visitor writes back thanking you, and arrives on time next week. The template still gives only the address. The other visitors this month never get the email you sent him.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "You did right by Paulo. The stronger choice also passes his account to the person or area responsible, because the barrier is in a routine every visitor meets."
+              "text": "You did right by the visitor. The stronger choice also passes his account to the person or area responsible, because the barrier is in a routine every visitor meets."
             },
             {
               "style": "feed-forward",
@@ -297,18 +316,18 @@
     {
       "id": "r1-the-door",
       "recovery": true,
-      "setup": "Paulo says, “I was here. I just couldn’t find the door.” Jill looks at you.",
+      "setup": "The visitor says, “I was here. I just couldn’t find the door.” Your coworker looks at you.",
       "prompt": "What do you do now?",
       "choices": [
         {
           "id": "ask-which-part",
-          "text": "Say “That makes sense. Which doors did you try?” Listen, call Hana to see what time is left, and let Paulo choose what to do with it.",
+          "text": "Say “That makes sense. Which doors did you try?” Listen, call the staff member about the time left, and let him choose how to use it.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Paulo describes the two locked sets of doors. Hana still has a short window. He takes it and books a longer follow-up. You write down which doors he tried.",
+          "consequence": "The visitor describes the two locked sets of doors. The staff member still has a short window. He takes it and books a longer follow-up. You write down which doors he tried.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -316,24 +335,24 @@
             },
             {
               "style": "another-perspective",
-              "text": "Jill heard it too. Paulo’s account is now something the whole desk knows."
+              "text": "Your coworker heard it too. The visitor’s account is now something the whole desk knows."
             }
           ],
           "next": "d2-next-visit"
         },
         {
           "id": "apologize-reschedule",
-          "text": "Apologize warmly for the trouble, tell him the building is confusing for a lot of people, and offer him the first open time on Hana’s calendar.",
+          "text": "Apologize warmly for the trouble, tell him the building is confusing for a lot of people, and offer him the first open time on the staff member’s calendar.",
           "measures": {
             "learning": "medium",
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "Paulo takes a new time. The few minutes Hana had today go unused. The doors he tried are not written down anywhere.",
+          "consequence": "The visitor takes a new time. The few minutes the staff member had today go unused. The doors he tried are not written down anywhere.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "The apology helps. Asking which doors he tried, and checking Hana’s time, would have turned it into something useful for him and for the next visitor."
+              "text": "The apology helps. Asking which doors he tried, and checking the staff member’s time, would have turned it into something useful for him and for the next visitor."
             },
             {
               "style": "feed-forward",
@@ -350,7 +369,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Paulo says he did not see a sign. He is quiet for the rest of the check-in.",
+          "consequence": "The visitor says he did not see a sign. He is quiet for the rest of the check-in.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -368,18 +387,18 @@
     {
       "id": "r2-the-booking",
       "recovery": true,
-      "setup": "Paulo’s answer tells you the booking was built on an assumption, or that a question went further than he wanted. The visit is still a week away.",
+      "setup": "The visitor’s answer tells you the booking was built on an assumption, or that a question went further than he wanted. The visit is still a week away.",
       "prompt": "How do you set it right?",
       "choices": [
         {
           "id": "ask-and-rebook",
-          "text": "Ask Paulo how he wants to communicate, who will join and what would help. Change the booking to match, without asking for a reason.",
+          "text": "Ask the visitor how he wants to communicate, who will join and what would help. Change the booking to match, without asking for a reason.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Paulo explains that the interpreter would be for his wife, joining by phone. You rebook it that way and offer the seat near the entrance and a call when Hana is ready. He takes both, without having to explain why, and thanks you for asking.",
+          "consequence": "The visitor explains that the interpreter would be for his wife, joining by phone. You rebook it that way and offer the seat near the entrance and a call when the staff member is ready. He takes both, without having to explain why, and thanks you for asking.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -394,13 +413,13 @@
         },
         {
           "id": "cancel-quietly",
-          "text": "Fix the booking quietly: adjust what you set up, apologize for the mix-up, and ask nothing more, so Paulo is not put on the spot again.",
+          "text": "Fix the booking quietly: adjust what you set up, apologize for the mix-up, and ask nothing more, so the visitor is not put on the spot again.",
           "measures": {
             "learning": "medium",
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The booking is tidier, and Paulo does not have to explain anything. But no one asks what he does want, so who joins the meeting, in which language, and the seat near the entrance all stay unsettled.",
+          "consequence": "The booking is tidier, and the visitor does not have to explain anything. But no one asks what he does want, so who joins the meeting, in which language, and the seat near the entrance all stay unsettled.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -408,7 +427,7 @@
             },
             {
               "style": "reflective-prompt",
-              "text": "What did you learn about Paulo just now, and what do you still not know?"
+              "text": "What did you learn about the visitor just now, and what do you still not know?"
             }
           ],
           "next": "d3-the-routine"
@@ -421,7 +440,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Paulo says the record was filled in by someone else years ago, and nobody asked him then either. The conversation is now about the desk’s process, not about his visit.",
+          "consequence": "The visitor says the record was filled in by someone else years ago, and nobody asked him then either. The conversation is now about the desk’s process, not about his visit.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -429,7 +448,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "To Paulo, an old record is being taken over what he is saying in front of you."
+              "text": "To the visitor, an old record is being taken over what he is saying in front of you."
             }
           ],
           "next": "d3-the-routine"

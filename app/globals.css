@@ -187,3 +187,11 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .versions a { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .92rem; }
 .versions a[aria-current="page"] { background: #1f2f4a; color: #fff; border-color: #1f2f4a; }
 .sim-result h4 { font-weight: 700; margin: 1rem 0 .25rem; color: #1f2f4a; }
+.slide { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 0; max-width: 52rem; }
+.slide-text { padding-bottom: 1rem; }
+.slide-label { font-variant: small-caps; letter-spacing: .06em; color: var(--muted); margin: 0 0 .3rem; font-size: .9rem; }
+.slide-figure { width: 120px; height: auto; align-self: end; }
+@media (max-width: 700px) { .slide-figure { width: 80px; } }
+.cast-strip { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0; max-width: 52rem; }
+.cast-strip li { display: flex; align-items: center; gap: .4rem; font-size: .92rem; }
+.cast-strip img { width: 34px; height: auto; }

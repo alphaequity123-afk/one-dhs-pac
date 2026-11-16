@@ -1,4 +1,33 @@
 {
+  "intro_by": "C8",
+  "intro": "If you manage grants or contracts, the requirements you inherit decide who can even apply. I have watched small organizations that families trust give up before the deadline. In this version, you answer an applicant’s question, guide a review panel and debrief an applicant who was not funded.",
+  "cast": [
+    {
+      "role": "director",
+      "label": "the director",
+      "portrait": "C6"
+    },
+    {
+      "role": "first-reviewer",
+      "label": "the first reviewer",
+      "portrait": "C7"
+    },
+    {
+      "role": "second-reviewer",
+      "label": "the second reviewer",
+      "portrait": "C3"
+    },
+    {
+      "role": "grants-policy",
+      "label": "the person responsible for grants policy",
+      "portrait": "C5"
+    },
+    {
+      "role": "supervisor",
+      "label": "your supervisor",
+      "portrait": "C4"
+    }
+  ],
   "version": "finance-contracts",
   "level": "intermediate",
   "title": "Who Can Apply",
@@ -9,7 +38,7 @@
     {
       "id": "d1-the-question",
       "recovery": false,
-      "setup": "Nuno, director of a community organization with four staff, writes in during the question period. His organization has reviewed financial statements, not audited ones. Writing 25 pages will take his staff away from families for weeks, and the portal will not accept the file format his bookkeeper uses. He asks: “Can an organization like ours apply?”",
+      "setup": "The director of a community organization with four staff writes in during the question period. His organization has reviewed financial statements, not audited ones. Writing 25 pages will take his staff away from families for weeks, and the portal will not accept the file format his bookkeeper uses. He asks: “Can an organization like ours apply?”",
       "prompt": "How do you answer?",
       "choices": [
         {
@@ -32,7 +61,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "From Nuno’s side, the answer confirms what he suspected: the grant was not written with organizations like his in mind."
+              "text": "From the director’s side, the answer confirms what he suspected: the grant was not written with organizations like his in mind."
             }
           ],
           "next": "r1-should-not-bother"
@@ -45,7 +74,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "The person responsible for grants policy confirms that, for this program, the financial review can use statements like Nuno’s; the audit requirement had been copied from the larger contracts. The page count and portal-only upload were carried over, not required. The program issues an addendum: a shorter narrative, a second way to submit, and a plain explanation of the financial review. Every applicant sees it, not only Nuno. He writes back that his organization will apply.",
+          "consequence": "The person responsible for grants policy confirms that, for this program, the financial review can use statements like the director’s; the audit requirement had been copied from the larger contracts. The page count and portal-only upload were carried over, not required. The program issues an addendum: a shorter narrative, a second way to submit, and a plain explanation of the financial review. Every applicant sees it, not only the director. He writes back that his organization will apply.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -60,13 +89,13 @@
         },
         {
           "id": "promise-waiver",
-          "text": "Tell Nuno the audit requirement looks like a holdover from the larger contracts, so you can waive it for small organizations like his, and he should start writing his proposal now.",
+          "text": "Tell the director the audit requirement looks like a holdover from the larger contracts, so you can waive it for small organizations like his, and he should start writing his proposal now.",
           "measures": {
             "learning": "low",
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Nuno thanks you and starts writing. An hour later, the person responsible for grants policy tells you a waiver for one applicant would be unfair to others and would have to go through an addendum. You write to Nuno that your answer was not yours to give.",
+          "consequence": "The director thanks you and starts writing. An hour later, the person responsible for grants policy tells you a waiver for one applicant would be unfair to others and would have to go through an addendum. You write to the director that your answer was not yours to give.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -81,17 +110,17 @@
         },
         {
           "id": "suggest-lead-partner",
-          "text": "Suggest Nuno partner with a larger organization as the lead applicant, since small community groups often struggle to manage state grants and the reporting that comes with them.",
+          "text": "Suggest the director partner with a larger organization as the lead applicant, since small community groups often struggle to manage state grants and the reporting that comes with them.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Nuno replies that his organization has managed private grants for ten years and that families come to them because they are not a large agency. He asks whether the program wants organizations like his or not.",
+          "consequence": "The director replies that his organization has managed private grants for ten years and that families come to them because they are not a large agency. He asks whether the program wants organizations like his or not.",
           "feedback": [
             {
               "style": "another-perspective",
-              "text": "Nuno asked about the requirements, and the answer was about his organization’s ability. From his side, a general belief about small groups replaced a question about his actual situation."
+              "text": "The director asked about the requirements, and the answer was about his organization’s ability. From his side, a general belief about small groups replaced a question about his actual situation."
             },
             {
               "style": "compare-coach",
@@ -99,7 +128,7 @@
             },
             {
               "style": "reflective-prompt",
-              "text": "What did you assume about Nuno’s organization before he told you anything about it?"
+              "text": "What did you assume about the director’s organization before he told you anything about it?"
             }
           ],
           "next": "r1-should-not-bother"
@@ -109,18 +138,18 @@
     {
       "id": "d2-the-panel",
       "recovery": false,
-      "setup": "You facilitate the review panel. Proposal 14 is from Nuno’s organization. Glen says it “doesn’t read as professional,” and that its plan to reach families through gatherings at a community center and home visits by trusted neighbors is “unproven.” Simone answers, “I know that community. They won’t go to a formal clinic anyway, so this makes sense.” The published criteria cover need, approach, capacity and budget. Nothing in them mentions writing style.",
+      "setup": "You facilitate the review panel. Proposal 14 is from the director’s organization. The first reviewer says it “doesn’t read as professional,” and that its plan to reach families through gatherings at a community center and home visits by trusted neighbors is “unproven.” The second reviewer answers, “I know that community. They won’t go to a formal clinic anyway, so this makes sense.” The published criteria cover need, approach, capacity and budget. Nothing in them mentions writing style.",
       "prompt": "How do you guide the panel?",
       "choices": [
         {
           "id": "back-to-criteria",
-          "text": "Bring the panel back to the published criteria. Ask each reviewer what in the proposal supports their view, Glen’s and Simone’s alike.",
+          "text": "Bring the panel back to the published criteria. Ask both reviewers, critical and approving alike, what in the proposal supports their view.",
           "measures": {
             "learning": "high",
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You note that writing style is not a criterion, and that neither “professional” nor a belief about a community is evidence. Glen points to the approach section and admits the plan is described clearly, just not in the language he is used to. Simone finds the proposal’s own data on how families found them last year, which is stronger than her general view. The panel scores the approach on what the applicant wrote. Glen still has questions about capacity, and those go into the notes as questions for the applicant.",
+          "consequence": "You note that writing style is not a criterion, and that neither “professional” nor a belief about a community is evidence. The first reviewer points to the approach section and admits the plan is described clearly, just not in the language he is used to. The second reviewer finds the proposal’s own data on how families found them last year, which is stronger than her general view. The panel scores the approach on what the applicant wrote. The first reviewer still has questions about capacity, and those go into the notes as questions for the applicant.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -141,7 +170,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "The scores come in far apart. Glen scores the approach low with the comment “unprofessional tone.” Simone scores it high with “culturally appropriate for this community.” Neither comment refers to what the proposal says.",
+          "consequence": "The scores come in far apart. The first reviewer scores the approach low with the comment “unprofessional tone.” The second reviewer scores it high with “culturally appropriate for this community.” Neither comment refers to what the proposal says.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -155,14 +184,14 @@
           "next": "r2-the-scores"
         },
         {
-          "id": "side-with-simone",
-          "text": "Agree with Simone. She knows the community well, and her view balances Glen’s concern about the plan, so the score reflects both sides.",
+          "id": "side-with-second-reviewer",
+          "text": "Agree with the second reviewer. She knows the community well, and her view balances the first reviewer’s concern about the plan, so the score reflects both sides.",
           "measures": {
             "learning": "low",
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Glen goes quiet and scores as he planned. Simone’s statement about the community goes into the notes as the reason for the high score. If the applicant ever reads those notes, they will find a description of their community that they never gave.",
+          "consequence": "The first reviewer goes quiet and scores as he planned. The second reviewer’s statement about the community goes into the notes as the reason for the high score. If the applicant ever reads those notes, they will find a description of their community that they never gave.",
           "feedback": [
             {
               "style": "normalize-reframe",
@@ -170,20 +199,20 @@
             },
             {
               "style": "feed-forward",
-              "text": "Try: “Simone, what in the proposal shows that? Glen, which criterion does your concern fall under?” Then both views stand on the same evidence."
+              "text": "Ask the second reviewer, “What in the proposal shows that?” and the first reviewer, “Which criterion does your concern fall under?” Then both views stand on the same evidence."
             }
           ],
           "next": "r2-the-scores"
         },
         {
           "id": "adjust-later",
-          "text": "Let the discussion go to keep the panel on schedule, then quietly raise Proposal 14’s approach score afterward to balance Glen’s low one.",
+          "text": "Let the discussion go to keep the panel on schedule, then quietly raise Proposal 14’s approach score afterward to balance the first reviewer’s low one.",
           "measures": {
             "learning": "low",
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "As you open the score sheet, Simone asks what you are changing. It is not your role to change a reviewer’s score. If you did, the whole panel’s results for this proposal would have to be checked again. Glen’s comment is still in the file.",
+          "consequence": "As you open the score sheet, the second reviewer asks what you are changing. It is not your role to change a reviewer’s score. If you did, the whole panel’s results for this proposal would have to be checked again. The first reviewer’s comment is still in the file.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -201,7 +230,7 @@
     {
       "id": "d3-the-debrief",
       "recovery": false,
-      "setup": "Awards are announced. Nuno’s organization scored well on approach but was not funded; capacity scores were lower. In the debrief call he says, “This process rewards organizations that can pay grant writers. Families trust us. That didn’t count.” You can explain the scores. The next solicitation is being drafted now by another team.",
+      "setup": "Awards are announced. The director’s organization scored well on approach but was not funded; capacity scores were lower. In the debrief call he says, “This process rewards organizations that can pay grant writers. Families trust us. That didn’t count.” You can explain the scores. The next solicitation is being drafted now by another team.",
       "prompt": "How do you respond, and what happens to his point?",
       "choices": [
         {
@@ -212,7 +241,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Nuno is still disappointed, and says so. He also says it helps to hear that the approach scored well and where capacity fell short. You send his point, in his words, to the team drafting the next solicitation. A month later you tell him they are considering a capacity-building option and a shorter first-stage application. Nothing is decided yet, and you say that too.",
+          "consequence": "The director is still disappointed, and says so. He also says it helps to hear that the approach scored well and where capacity fell short. You send his point, in his words, to the team drafting the next solicitation. A month later you tell him they are considering a capacity-building option and a shorter first-stage application. Nothing is decided yet, and you say that too.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -233,7 +262,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Nuno says he understands the rules were the same. That was his point. The call ends politely. His comment goes nowhere, and the next solicitation keeps the same capacity section.",
+          "consequence": "The director says he understands the rules were the same. That was his point. The call ends politely. His comment goes nowhere, and the next solicitation keeps the same capacity section.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -258,7 +287,7 @@
             "trust": "medium",
             "engagement": "medium"
           },
-          "consequence": "Nuno sounds hopeful. The next solicitation is drafted by another team under its own requirements, and community trust is not added as a criterion. When it is posted, he writes to ask what happened to your promise.",
+          "consequence": "The director sounds hopeful. The next solicitation is drafted by another team under its own requirements, and community trust is not added as a criterion. When it is posted, he writes to ask what happened to your promise.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -266,7 +295,7 @@
             },
             {
               "style": "another-perspective",
-              "text": "From Nuno’s side, a broken promise from the state may weigh more than the original disappointment."
+              "text": "From the director’s side, a broken promise from the state may weigh more than the original disappointment."
             }
           ],
           "next": "end"
@@ -279,7 +308,7 @@
             "trust": "medium",
             "engagement": "low"
           },
-          "consequence": "Nuno feels heard on the call. The file now says he was disappointed, not what he said about grant writers and trust. Nobody drafting the next solicitation sees his point.",
+          "consequence": "The director feels heard on the call. The file now says he was disappointed, not what he said about grant writers and trust. Nobody drafting the next solicitation sees his point.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -297,7 +326,7 @@
     {
       "id": "r1-should-not-bother",
       "recovery": true,
-      "setup": "Nuno writes back: “So organizations like ours shouldn’t bother.” The question period still has ten days.",
+      "setup": "The director writes back: “So organizations like ours shouldn’t bother.” The question period still has ten days.",
       "prompt": "What do you do now?",
       "choices": [
         {
@@ -308,7 +337,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "You take the question to the person responsible for grants policy. The addendum goes out with a shorter narrative and a second way to submit. Nuno decides to apply.",
+          "consequence": "You take the question to the person responsible for grants policy. The addendum goes out with a shorter narrative and a second way to submit. The director decides to apply.",
           "feedback": [
             {
               "style": "affirm-extend",
@@ -329,11 +358,11 @@
             "trust": "low",
             "engagement": "medium"
           },
-          "consequence": "Your supervisor agrees the requirements should be checked, and an addendum goes out a week later. Nuno heard nothing in between and nearly gave up. He applies, with less time to prepare.",
+          "consequence": "Your supervisor agrees the requirements should be checked, and an addendum goes out a week later. The director heard nothing in between and nearly gave up. He applies, with less time to prepare.",
           "feedback": [
             {
               "style": "compare-coach",
-              "text": "Raising it was right. A short reply to Nuno saying what you were checking, and when he would hear, would have kept him in the process."
+              "text": "Raising it was right. A short reply to the director saying what you were checking, and when he would hear, would have kept him in the process."
             },
             {
               "style": "feed-forward",
@@ -350,7 +379,7 @@
             "trust": "low",
             "engagement": "low"
           },
-          "consequence": "Nuno replies with one line: they will try, but meeting the audit and the page count means pulling staff from families for weeks. His proposal arrives on the last day, thinner than it could have been.",
+          "consequence": "The director replies with one line: they will try, but meeting the audit and the page count means pulling staff from families for weeks. His proposal arrives on the last day, thinner than it could have been.",
           "feedback": [
             {
               "style": "compare-coach",
@@ -379,7 +408,7 @@
             "trust": "high",
             "engagement": "high"
           },
-          "consequence": "Glen rewrites his comment to name a capacity question. Simone replaces her community statement with a line from the proposal’s own data. The scores move closer and the file can be explained to the applicant.",
+          "consequence": "The first reviewer rewrites his comment to name a capacity question. The second reviewer replaces her community statement with a line from the proposal’s own data. The scores move closer and the file can be explained to the applicant.",
           "feedback": [
             {
               "style": "affirm-extend",

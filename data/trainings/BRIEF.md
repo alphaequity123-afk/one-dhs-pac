@@ -76,7 +76,7 @@ The all-staff version is `foundational`. Family versions are `intermediate` unle
 - No notices about the system or about taking part: nothing about voluntary, optional, self-paced, saved, credit.
   Readers are colleagues; minimal instruction.
 - Use People, Access and Culture wording; no DEI, DEIA or DEAI.
-- No real staff names. Characters are fictional with first names only.
+- No real staff names and no character names: people are described by role and played by the cast (see below).
 - Never infer a person's beliefs, needs, communication style or ability from a group they belong to. Scenarios
   model asking the person, not assuming. A community member raising a concern is never a stereotype.
 - Disability: person-centered practice and informed choice, as the corpus frames them.
@@ -88,3 +88,47 @@ The all-staff version is `foundational`. Family versions are `intermediate` unle
 All-staff course about 45 to 60 minutes: shared segments about 30 to 35 minutes of narration (about 130 words a
 minute when spoken), simulation about 15 minutes. Each family simulation about 12 to 15 minutes: three main
 decisions with four choices each, at least one recovery decision, distinct consequences per choice.
+
+## The recurring cast (owner decision 2026-11-15)
+
+Eight people appear as standalone full-body figures on white slides, in the style of The Water We Swim In video
+(white background, small caps "PEOPLE, ACCESS AND CULTURE" label, dark blue title, one to three short points on
+the left, one figure standing on the right). Portraits: `public/images/learning-guides/C1.png` to `C8.png`.
+
+| id | Figure |
+|---|---|
+| C1 | man, sage shirt, glasses |
+| C2 | woman, coral blouse, locs |
+| C3 | woman, white blouse, curly hair |
+| C4 | man, navy polo |
+| C5 | woman, royal blue blouse |
+| C6 | man, maroon polo |
+| C7 | man, olive shirt, hair tied back |
+| C8 | woman, mauve hijab |
+
+**The cast plays everyone**: the two hosts, the coaching voice, and every person in the scenarios.
+
+**No character names, anywhere** (narration, dialogue, consequences, feedback, facilitator material, and the
+readings' own practice stories). Describe each person by role: "a newer team member", "the caller", "her son",
+"the provider", "your supervisor", "a county representative", "the panel's second reviewer". In dialogue, people
+address each other without names. The checker rejects names used in earlier drafts.
+
+**Hosts for Cultural Humility: C8 and C6.** Every segment scene has a `figure`: the host presenting it (alternate
+C8 and C6 by segment), or the cast member playing a person the scene describes.
+
+**Version introductions** (`intro_by`, assigned for an even rotation; do not change):
+all-staff C8 · executive C2 · managers C5 · supervisors C7 · policy-program C3 · licensing-integrity C1 ·
+eligibility-public C4 · data-research C6 · finance-contracts C8 · enterprise-services C1 · admin-support C5.
+`intro` is two to four spoken sentences from that cast member, in the first person singular, connecting the
+version to the family's work ("If you supervise a team, ...").
+
+**Casting the scenario roles (`cast`)**: list everyone in the scenario with a role id, the label the text uses,
+and a portrait. Rules:
+- Never cast a role whose trait matches a common stereotype of how the cast member looks. In particular: a quiet
+  or reserved person is not C5; a person who needs an interpreter or speaks with an accent is not C5, C6 or C8;
+  an angry, defensive or "difficult" person is not C1 or C2; a person who voices a stereotype is not always the
+  same kind of figure across versions.
+- Spread authority: decision-makers, supervisors and executives are cast across all eight, not mostly C4 or C3.
+- In each scenario, a member of the public or community partner, and the colleague who errs, are played by
+  different kinds of figures across the eleven versions.
+- The learner ("you") is not cast.

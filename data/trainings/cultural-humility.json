@@ -20,6 +20,10 @@
   "role": "Course facilitator",
   "voice_notes": "Warm, steady colleague who has done this work and still gets it wrong sometimes. Unhurried pace, short sentences, plain words. Curious rather than certain. Quoted dialogue in a slightly different, conversational tone. Never lecturing, never grading. Confirm pronunciation of Tervalon, Murray-García and DeBlaere before recording."
  },
+ "hosts": [
+  "C8",
+  "C6"
+ ],
  "segments": [
   {
    "id": "welcome-why-it-matters",
@@ -28,7 +32,8 @@
    "scenes": [
     {
      "id": "welcome-open",
-     "visual": "The facilitator sits at a table in a bright DHS workspace, a coffee mug and a few printed letters beside them. They look into the camera.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Cultural Humility. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, facing the viewer with a warm, open expression, hands loosely clasped.",
      "on_screen": [
       "Cultural Humility",
       "Learning what something means to the person, and examining your own interpretation"
@@ -37,7 +42,8 @@
     },
     {
      "id": "welcome-entrance",
-     "visual": "Split screen. Left: an appointment letter with a building address circled. Right: a person standing outside a large building with several doors, looking from one to the next.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Correct and still hard to use. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, turned slightly toward the points, one hand raised toward the second line.",
      "on_screen": [
       "The address is correct.",
       "The entrance is still hard to find.",
@@ -47,7 +53,8 @@
     },
     {
      "id": "welcome-research",
-     "visual": "A simple graphic of two overlapping circles. One is labeled Inward, the other Outward. The facilitator gestures to each in turn.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Two sides of humility. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, gesturing first toward one point, then toward the other.",
      "on_screen": [
       "Inward: an accurate view of yourself, including your limits",
       "Outward: focus on the other person, with curiosity"
@@ -56,14 +63,12 @@
     },
     {
      "id": "welcome-path",
-     "visual": "The facilitator stands beside a whiteboard listing six short headings, touching each one lightly as they speak.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: The path ahead. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, half-turned toward the list, one hand open toward it.",
      "on_screen": [
-      "What it is and is not",
-      "Your own assumptions",
-      "Curiosity, listening and respect",
-      "When it goes wrong",
-      "Bringing it into your work",
-      "A workplace simulation"
+      "What it is, and your own assumptions",
+      "Curiosity, listening and repair",
+      "Your work, then a workplace simulation"
      ],
      "narration": "Here is the path ahead. First, what cultural humility is and is not, as the readings define it. Then you turn toward your own assumptions, the meanings you add without noticing. Next come practices for curiosity, listening and respect. After that, what to do when it goes wrong, because sometimes it will. Then you look at how humility fits the structured tools and real duties in DHS work. Each part ends with a few questions to think over, alone or with a colleague you trust. Before you go on, bring one real situation from your own work to mind. A conversation, a letter, a meeting. Let it travel with you through the next segments."
     }
@@ -138,7 +143,8 @@
    "scenes": [
     {
      "id": "is-origins",
-     "visual": "A slow pan across a 1998 journal page, softly blurred, then three words appear one at a time on a clean white slide.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Three commitments. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, standing upright and speaking to the viewer.",
      "on_screen": [
       "Ongoing self-examination",
       "Attention to unequal power",
@@ -148,42 +154,45 @@
     },
     {
      "id": "is-ongoing",
-     "visual": "Illustration of two friends in a half-packed apartment. One holds an empty box out toward the other, who shakes their head with a small smile.",
+     "figure": "C2",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Two friends and one offer. The points appear on the left, one at a time. On the right, the woman in the coral blouse, with locs (C2) stands full length, relaxed, with a small friendly smile, as the second friend, who declined the offer.",
      "on_screen": [
-      "What happened: Morgan declined help packing.",
-      "What Taylor first heard: distance.",
-      "What Morgan said: nothing about the friendship."
+      "What happened: the second friend declined help packing.",
+      "What the first friend heard: distance.",
+      "What the second friend said: nothing about the friendship."
      ],
-     "narration": "One reading uses a story about two friends. Taylor and Morgan are getting ready for a move. Taylor learned that accepting practical help shows trust and shared care. Morgan learned that making arrangements yourself shows responsibility and avoids imposing on others. When Morgan declines Taylor's offer to help pack, Taylor's first thought is, “Morgan does not value our friendship.” Morgan has not said that. Neither meaning needs to be tied to a nationality, a family type or a group. Morgan can value the friendship and still decline this one offer. Taylor's knowledge of their own way of caring cannot tell them what Morgan intended. A better next step is a question: “Would help feel useful, or would you rather make the arrangements yourself?” That is the heart of the practice. You keep your first reading open long enough for the other person's meaning to reach you."
+     "narration": "One reading uses a story about two friends getting ready for a move. The first friend learned that accepting practical help shows trust and shared care. The second friend learned that making arrangements yourself shows responsibility and avoids imposing on others. When the second friend declines an offer to help pack, the first friend's first thought is, “My friend does not value our friendship.” The second friend has not said that. Neither meaning needs to be tied to a nationality, a family type or a group. The second friend can value the friendship and still decline this one offer. Knowing their own way of caring cannot tell the first friend what the second friend intended. A better next step is a question: “Would help feel useful, or would you rather make the arrangements yourself?” That is the heart of the practice. You keep your first reading open long enough for the other person's meaning to reach you."
     },
     {
      "id": "is-not",
-     "visual": "The facilitator at the whiteboard draws a line down the middle. On the left they write Is, on the right Is not, and fill each side as they talk.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: What it is not. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, one hand raised slightly, counting the points off.",
      "on_screen": [
       "Not just modesty",
       "Not giving up your expertise",
-      "Not agreeing to every request",
-      "Not setting aside real responsibilities"
+      "Not agreeing to everything or setting aside real duties"
      ],
      "narration": "Cultural humility is easy to misread, so it helps to say what it is not. It is not just being modest, or saying you do not know everything. It asks you to look at how your expectations affect an exchange, and whether another person's view can actually change your response. It is not giving up your expertise. A community brief may explain useful history. Your role may carry knowledge people need. Neither one gives you complete knowledge of a person's priorities. It is not agreeing to every request. You can understand what someone is asking, explain a real limit, and look for an alternative, all without promising something you cannot provide. And it does not set aside your real duties. Humility improves the basis for your response. It does not replace decisions that belong to the person or area responsible for them."
     },
     {
      "id": "is-competence",
-     "visual": "Two friends at a kitchen table. One has a library book open about antique household objects. The other holds a worn serving bowl and smiles while describing it.",
+     "figure": "C5",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Knowledge and meaning. The points appear on the left, one at a time. On the right, the woman in the royal blue blouse (C5) stands full length, holding a worn serving bowl in both hands, as the bowl's owner.",
      "on_screen": [
       "Knowledge: what the object was made for",
       "The person's meaning: what it means to them now"
      ],
-     "narration": "You may have heard cultural humility set against cultural competence, as if one knows everything and the other knows nothing. The readings push back on that. Tervalon and Murray-García challenged the idea of competence as finished mastery. Hook and his colleagues go further and call mastering facts about groups an unreachable goal. Yet the National Center for Cultural Competence describes its own framework as developmental, including self-assessment and adaptation as well as knowledge. So the two need not be rivals. One reading shows how they fit. Rowan researches an old bowl that a friend, Sage, inherited. Rowan learns its period, its materials and how such bowls were often used. That is useful. Then Rowan assumes Sage should keep it on a shelf, untouched. Sage explains that using it carefully every day keeps a loved person present. History and Sage's meaning answer different questions. Rowan needs both."
+     "narration": "You may have heard cultural humility set against cultural competence, as if one knows everything and the other knows nothing. The readings push back on that. Tervalon and Murray-García challenged the idea of competence as finished mastery. Hook and his colleagues go further and call mastering facts about groups an unreachable goal. Yet the National Center for Cultural Competence describes its own framework as developmental, including self-assessment and adaptation as well as knowledge. So the two need not be rivals. One reading shows how they fit. A person researches an old bowl that a friend inherited. The researcher learns its period, its materials and how such bowls were often used. That is useful. Then the researcher assumes the bowl's owner should keep it on a shelf, untouched. The bowl's owner explains that using it carefully every day keeps a loved person present. History and the owner's meaning answer different questions. The researcher needs both."
     },
     {
      "id": "is-stance",
-     "visual": "Close on the facilitator, seated again, speaking directly to the learner.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A stance, not a credential. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, facing the viewer, hands at rest.",
      "on_screen": [
       "A stance, not a credential",
       "Knowledge informs the question. It does not answer for the person."
      ],
-     "narration": "Hook and his colleagues put it simply: cultural humility is a stance, not a credential. You do not finish it. Finishing this course will not mean you understand everyone's culture, and no label like humble or competent tells you what someone actually understood or did. A specific account says far more. Rowan learned the bowl's history and reconsidered an assumption about Sage. That leaves room for the next question. The same is true of you. Each conversation can clarify one interpretation and change one response. That is real progress. It is not mastery, and it does not need to be. Hold on to one line from the readings as you go: knowledge informs the question, it does not answer for the individual. Your experience helps you ask better questions. The person still holds the answer about their own life."
+     "narration": "Hook and his colleagues put it simply: cultural humility is a stance, not a credential. You do not finish it. Finishing this course will not mean you understand everyone's culture, and no label like humble or competent tells you what someone actually understood or did. A specific account says far more. The researcher learned the bowl's history and reconsidered an assumption about the bowl's owner. That leaves room for the next question. The same is true of you. Each conversation can clarify one interpretation and change one response. That is real progress. It is not mastery, and it does not need to be. Hold on to one line from the readings as you go: knowledge informs the question, it does not answer for the individual. Your experience helps you ask better questions. The person still holds the answer about their own life."
     }
    ],
    "check": {
@@ -256,7 +265,8 @@
    "scenes": [
     {
      "id": "assume-observation",
-     "visual": "A desk with a case folder. A sticky note reads Form not returned. A second sticky note slides over it reading Not interested, then lifts away again.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Observation or added reason. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, turned slightly toward the two sentences, one hand open.",
      "on_screen": [
       "Observation: “The form was not returned.”",
       "Added reason: “The person is not interested.”"
@@ -264,37 +274,41 @@
      "narration": "Compare two sentences. “The form was not returned.” That is an observation. “The person is not interested.” That adds a reason. An unfinished step can have many explanations. The person may have misunderstood. There may be a practical barrier. They may disagree, or their plans may have changed, or something else entirely is going on. A sound judgment keeps three things apart: the facts, the possible explanations, and the information you would need to choose a response. This is not about doubting everything. It is about noticing the moment your mind supplies a reason, and asking whether the person supplied it or you did."
     },
     {
-     "id": "assume-luca",
-     "visual": "A DHS staff member at a service counter with a printed sheet showing two appointment options. Across from them a person asks a question, one hand raised slightly.",
+     "id": "assume-counter",
+     "figure": "C4",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: What was asked, what was added. The points appear on the left, one at a time. On the right, the man in the navy polo (C4) stands full length, holding a printed sheet with two appointment options, as the staff member at the counter.",
      "on_screen": [
-      "Nyra asked: to compare options with someone she trusts.",
-      "Luca added: she is reluctant to decide."
+      "The person asked: to compare options with someone she trusts.",
+      "The staff member added: she is reluctant to decide."
      ],
-     "narration": "Here is a public-service version from the readings. A staff member, Luca, has prepared a clear explanation of two appointment options. Nyra listens and asks, “Can I compare the arrangements with someone I trust before I choose?” Luca has a complete answer ready, and hears the question as reluctance to decide. Nyra has not said that. She asked about chosen advice. Luca added the motive. If Luca believes Nyra is reluctant, his next move is pressure to decide now. If he keeps her actual words in front of him, his next move is a question: which part would you like to compare? Then he explains what the appointment process actually allows. Same person, same moment. The added meaning changes the whole response."
+     "narration": "Here is a public-service version from the readings. A staff member has prepared a clear explanation of two appointment options. The person he is serving listens and asks, “Can I compare the arrangements with someone I trust before I choose?” The staff member has a complete answer ready, and hears the question as reluctance to decide. She has not said that. She asked about chosen advice. He added the motive. If he believes she is reluctant, his next move is pressure to decide now. If he keeps her actual words in front of him, his next move is a question: which part would you like to compare? Then he explains what the appointment process actually allows. Same person, same moment. The added meaning changes the whole response."
     },
     {
      "id": "assume-learned",
-     "visual": "Two short inset scenes. On the left, students at a debate table with finished notes. On the right, musicians in a community orchestra leaning toward one another over a score.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Learned meanings. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, speaking to the viewer, hands loosely together.",
      "on_screen": [
       "A settled answer can show respect for someone's time.",
       "A shared question can show respect for a shared result.",
       "Neither is a rule for a group."
      ],
-     "narration": "Why did reluctance feel like the natural reading? The story goes further. Luca remembers a school debate group where you prepared a complete position before inviting questions. Doing the work first showed respect for the audience. His colleague Tavi learned something different in a community orchestra. Members asked each other what a passage meant before deciding how to play it. An open question showed responsibility for a shared result. Both are ways of acting responsibly. Then Nyra adds, “I want to ask my friend about travel time. I still want to tell you which route I choose.” Now Luca can see that talking it through may prepare her own decision rather than delay it. Tavi's account is Tavi's, not a rule for a nationality, a family or all musicians. Learned meanings come from experience in context. They are not predicted from someone's identity."
+     "narration": "Why did reluctance feel like the natural reading? The story goes further. The staff member remembers a school debate group where you prepared a complete position before inviting questions. Doing the work first showed respect for the audience. A colleague of his learned something different in a community orchestra. Members asked each other what a passage meant before deciding how to play it. An open question showed responsibility for a shared result. Both are ways of acting responsibly. Then the person he is serving adds, “I want to ask my friend about travel time. I still want to tell you which route I choose.” Now the staff member can see that talking it through may prepare her own decision rather than delay it. The colleague's account belongs to that colleague. It is not a rule for a nationality, a family or all musicians. Learned meanings come from experience in context. They are not predicted from someone's identity."
     },
     {
      "id": "assume-self-critique",
-     "visual": "The facilitator seated, speaking gently. Behind them, a soft illustration of neighbors carrying boxes up a front walk together.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Three paths after a reaction. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, standing calmly, speaking gently to the viewer.",
      "on_screen": [
       "Self-blame: “My value is a flaw.”",
       "Self-defense: “My value is right, so they should accept it.”",
       "Self-examination: “Does my value fit this moment?”"
      ],
-     "narration": "Looking at your own assumptions can feel uncomfortable, so it helps to know what this is not. Go back to Taylor, who heard Morgan's refusal as distance. Taylor remembers neighbors sharing tasks during a hard time. Accepting help meant belonging. That memory explains the reaction. It does not establish what Morgan owes. Taylor has three paths. Self-blame says the value is foolish and tries to suppress it. That swaps one rigid judgment for another. Self-defense lists reasons why help is good and concludes Morgan should accept it. That leaves the mistaken inference untouched. Self-examination notices the link between help and belonging, then asks whether it fits this refusal. A value is not an entitlement. Taylor can keep caring about mutual help and still change how it is offered. Self-critique examines your reasoning. It does not ask for shame, and it does not ask you to tell anyone your history."
+     "narration": "Looking at your own assumptions can feel uncomfortable, so it helps to know what this is not. Go back to the two friends. The first friend heard the second friend's refusal as distance, and remembers neighbors sharing tasks during a hard time. Accepting help meant belonging. That memory explains the reaction. It does not establish what the second friend owes. The first friend has three paths. Self-blame says the value is foolish and tries to suppress it. That swaps one rigid judgment for another. Self-defense lists reasons why help is good and concludes the second friend should accept it. That leaves the mistaken inference untouched. Self-examination notices the link between help and belonging, then asks whether it fits this refusal. A value is not an entitlement. The first friend can keep caring about mutual help and still change how it is offered. Self-critique examines your reasoning. It does not ask for shame, and it does not ask you to tell anyone your history."
     },
     {
      "id": "assume-meaning-preference",
-     "visual": "A planning meeting room set with several chairs. A person speaks quietly to a staff member near the door, away from the others.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A request, not a reason. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, turned toward the points, one hand lightly raised.",
      "on_screen": [
       "Valuing family is not the same as wanting family in every conversation.",
       "Ask what participation means now."
@@ -303,7 +317,8 @@
     },
     {
      "id": "assume-rewrite",
-     "visual": "A notepad with three phrases in a column: declined help, quiet in the meeting, questioned the instruction. A pen draws a narrower box around each.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Narrow the label. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, holding a small notepad and pen.",
      "on_screen": [
       "“Quiet in the meeting” is narrower than “not committed.”",
       "“Questioned the instruction” is narrower than “does not understand the service.”"
@@ -313,16 +328,16 @@
    ],
    "check": {
     "id": "assume-check",
-    "prompt": "Luca has prepared two appointment options. Nyra asks to compare them with someone she trusts, and Luca hears reluctance. What should Luca examine first?",
+    "prompt": "A staff member has prepared two appointment options. The person he is serving asks to compare them with someone she trusts, and he hears reluctance. What should he examine first?",
     "options": [
      {
       "id": "request-vs-inference",
-      "text": "The difference between what Nyra actually asked for, a chance to compare with someone she trusts, and the reluctance he added to it.",
+      "text": "The difference between what she actually asked for, a chance to compare the options with someone she trusts, and the reluctance he added to it.",
       "strong": true,
       "feedback": [
        {
         "style": "affirm-extend",
-        "text": "You put the actual request back at the center. From there Luca can ask what she wants to compare and explain what the process allows. Try spotting the same gap in your own next exchange."
+        "text": "You put the actual request back at the center. From there he can ask what she wants to compare and explain what the process allows. Try spotting the same gap in your own next exchange."
        },
        {
         "style": "reflective-prompt",
@@ -337,11 +352,11 @@
       "feedback": [
        {
         "style": "compare-coach",
-        "text": "A group explanation predicts Nyra's meaning without her. Examining his own inference lets Luca respond to what she actually said."
+        "text": "A group explanation predicts her meaning without her. Examining his own inference lets him respond to what she actually said."
        },
        {
         "style": "another-perspective",
-        "text": "Nyra asked a practical question. Being explained by a group label could leave her feeling unheard as a person."
+        "text": "She asked a practical question. Being explained by a group label could leave her feeling unheard as a person."
        }
       ]
      },
@@ -352,7 +367,7 @@
       "feedback": [
        {
         "style": "normalize-reframe",
-        "text": "Good preparation can make an answer feel complete. Being prepared is valuable. It still cannot tell Luca which question remains open for Nyra."
+        "text": "Good preparation can make an answer feel complete. Being prepared is valuable. It still cannot tell him which question remains open for her."
        },
        {
         "style": "feed-forward",
@@ -382,7 +397,8 @@
    "scenes": [
     {
      "id": "practice-purpose",
-     "visual": "Two speech bubbles side by side on a clean slide. The first fades as the second brightens.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A question with a purpose. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, turned toward the two questions, one hand open toward the second.",
      "on_screen": [
       "“Why are people from your community reluctant?”",
       "“What part is difficult to use?”"
@@ -391,25 +407,28 @@
     },
     {
      "id": "practice-disclosure",
-     "visual": "Back at the service counter. Nyra shakes her head politely and points to the travel times on the printed sheet. Luca nods and turns the sheet toward her.",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Help without a story. The points appear on the left, one at a time. On the right, the woman in the white blouse, with curly hair (C3) stands full length, at ease, holding a printed sheet of travel times, as the person being served.",
      "on_screen": [
       "A person can decline to share and still get practical help.",
       "No one represents a whole community."
      ],
-     "narration": "Curiosity can also become a burden. In the readings, Luca wants to understand Nyra better, so he asks about the family tradition behind seeking advice. Nyra answers, “I would rather just compare the travel arrangements.” That is not a refusal of help or a sign of distrust. It tells Luca which question she wants answered now. So he goes back to the travel times and explains what the appointment process allows. If Nyra later chooses to share more, he can listen, without assigning her account to everyone with a similar background. Practical help must never depend on someone sharing a personal story. And no one should be treated as the spokesperson for a culture. Hearing one person's account can improve your understanding of the moment. It does not tell you what a whole group wants."
+     "narration": "Curiosity can also become a burden. In the readings, the staff member wants to understand the person he is serving better, so he asks about the family tradition behind seeking advice. She answers, “I would rather just compare the travel arrangements.” That is not a refusal of help or a sign of distrust. It tells him which question she wants answered now. So he goes back to the travel times and explains what the appointment process allows. If she later chooses to share more, he can listen, without assigning her account to everyone with a similar background. Practical help must never depend on someone sharing a personal story. And no one should be treated as the spokesperson for a culture. Hearing one person's account can improve your understanding of the moment. It does not tell you what a whole group wants."
     },
     {
      "id": "practice-brief",
-     "visual": "A printed community brief lies open on a desk. A hand uses it to jot two open-ended questions on a notepad, then sets the brief aside and looks up toward a person off camera.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A brief prepares your questions. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, holding a printed brief at his side.",
      "on_screen": [
       "A brief prepares your questions.",
       "It does not predict a person's answers."
      ],
-     "narration": "What about background reading? Community briefs can help. They introduce history, language and experiences with institutions that you might otherwise miss. The risk is using a brief as the answer. One reading names the trap directly: a claim about “how Hmong families are” turns background information into a stereotype. Reading that some families value involvement in planning does not tell you whom this person wants involved, what they wish to share, or whether the meeting arrangements work for them. So turn the background into open questions. Then listen for what fits, what differs and what is missing. Watch the premise in your wording too. In the bowl example, Rowan is tempted to ask Sage why Sage is not following the proper custom. That question already treats a pattern as a rule. Asking what matters to her about everyday use leaves her answer open."
+     "narration": "What about background reading? Community briefs can help. They introduce history, language and experiences with institutions that you might otherwise miss. The risk is using a brief as the answer. One reading names the trap directly: a claim about “how Hmong families are” turns background information into a stereotype. Reading that some families value involvement in planning does not tell you whom this person wants involved, what they wish to share, or whether the meeting arrangements work for them. So turn the background into open questions. Then listen for what fits, what differs and what is missing. Watch the premise in your wording too. In the bowl example, the researcher is tempted to ask the bowl's owner why she is not following the proper custom. That question already treats a pattern as a rule. Asking what matters to her about everyday use leaves her answer open."
     },
     {
      "id": "practice-opportunities",
-     "visual": "The facilitator seated, leaning forward slightly. A simple caption appears beneath: cultural opportunities.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Cultural opportunities. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, leaning forward slightly toward the viewer.",
      "on_screen": [
       "Cultural opportunities: moments when identity comes to the front",
       "No single identity explains a person."
@@ -418,26 +437,28 @@
     },
     {
      "id": "practice-influence",
-     "visual": "A supervisor and employee in a small meeting room. The supervisor slides a one-page plan across the table and says something, then pauses, waiting.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Being heard is not the same as influence. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, one hand on each side, as if weighing two things.",
      "on_screen": [
       "Being heard is not the same as having influence.",
       "Say what is decided, what is open and what the input can change."
      ],
-     "narration": "Listening and sharing influence are not the same thing. Taylor owns the vehicle for the move and proposes leaving early. Morgan says the timing makes an important goodbye hard. Taylor says, “I understand,” and changes nothing. Listening happened. Influence did not. Taylor may have a real limit: the vehicle must be returned that afternoon. Humility does not mean promising an impossible schedule. It means separating the real limit from a preferred departure time, then exploring what is actually possible. Work has the same pattern. A supervisor announces an assignment, then asks the employee for ideas. The employee cannot tell what is still open. A clearer approach says what is decided, what remains open, and how a concern could affect the next step. Honest limits protect trust better than an invitation that cannot change anything."
+     "narration": "Listening and sharing influence are not the same thing. Go back to the two friends. The first friend owns the vehicle for the move and proposes leaving early. The second friend says the timing makes an important goodbye hard. The first friend says, “I understand,” and changes nothing. Listening happened. Influence did not. The first friend may have a real limit: the vehicle must be returned that afternoon. Humility does not mean promising an impossible schedule. It means separating the real limit from a preferred departure time, then exploring what is actually possible. Work has the same pattern. A supervisor announces an assignment, then asks the employee for ideas. The employee cannot tell what is still open. A clearer approach says what is decided, what remains open, and how a concern could affect the next step. Honest limits protect trust better than an invitation that cannot change anything."
     },
     {
      "id": "practice-role",
-     "visual": "Close on a computer screen as a short case summary is typed, then a sentence is selected and rewritten.",
+     "figure": "C4",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Carrying a question forward. The points appear on the left, one at a time. On the right, the man in the navy polo (C4) stands full length, holding a short printed summary, as the staff member who wrote it.",
      "on_screen": [
-      "Before: “Nyra has not made a decision.”",
-      "After: “Nyra wants to compare travel times with someone she trusts before choosing.”"
+      "Before: “The person has not made a decision.”",
+      "After: “The person wants to compare travel times with someone she trusts before choosing.”"
      ],
-     "narration": "Finally, notice how your role shapes the encounter. Staff often choose the questions, the order of an explanation, the words in a record and the route a request takes. That is influence, even in an ordinary exchange. In the readings, Luca writes a short summary for the staff who handle appointments. His first draft says, “Nyra has not made a decision.” That is accurate as far as it goes, but it leaves out her actual question. The next reader may simply send reminders to choose. His revision says Nyra wants to compare travel conditions with someone she trusts before choosing, and that the allowed arrangements still need checking. Cultural humility asks you to look at that kind of influence, not give up the responsibility attached to it. The way you carry someone's question forward can keep their meaning or quietly lose it."
+     "narration": "Finally, notice how your role shapes the encounter. Staff often choose the questions, the order of an explanation, the words in a record and the route a request takes. That is influence, even in an ordinary exchange. In the readings, the staff member writes a short summary for the staff who handle appointments. His first draft says, “The person has not made a decision.” That is accurate as far as it goes, but it leaves out her actual question. The next reader may simply send reminders to choose. His revision says she wants to compare travel conditions with someone she trusts before choosing, and that the allowed arrangements still need checking. Cultural humility asks you to look at that kind of influence, not give up the responsibility attached to it. The way you carry someone's question forward can keep their meaning or quietly lose it."
     }
    ],
    "check": {
     "id": "practice-check",
-    "prompt": "Nyra declines to talk about the family tradition behind her request and says she would rather just compare the travel arrangements. What should Luca do?",
+    "prompt": "The person at the counter declines to talk about the family tradition behind her request and says she would rather just compare the travel arrangements. What should the staff member do?",
     "options": [
      {
       "id": "return-to-task",
@@ -465,7 +486,7 @@
        },
        {
         "style": "another-perspective",
-        "text": "To Nyra, it could feel like she has to explain her family before getting a straight answer about appointment times."
+        "text": "To her, it could feel like she has to explain her family before getting a straight answer about appointment times."
        }
       ]
      },
@@ -480,7 +501,7 @@
        },
        {
         "style": "reflective-prompt",
-        "text": "What did Nyra actually say, word for word, and what would an accurate note contain?"
+        "text": "What did she actually say, word for word, and what would an accurate note contain?"
        }
       ]
      }
@@ -507,7 +528,8 @@
    "scenes": [
     {
      "id": "wrong-will-happen",
-     "visual": "The facilitator seated, relaxed, with a small rueful smile.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Missed moments will happen. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, relaxed, with a small rueful smile.",
      "on_screen": [
       "Missed opportunities will happen.",
       "Repair without defensiveness is a core skill."
@@ -516,16 +538,18 @@
     },
     {
      "id": "wrong-correction",
-     "visual": "Taylor and Morgan sit on moving boxes, talking. Morgan gestures openly; Taylor listens, then nods.",
+     "figure": "C2",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A correction is information. The points appear on the left, one at a time. On the right, the woman in the coral blouse, with locs (C2) stands full length, speaking openly, one hand raised, as the second friend explaining the refusal.",
      "on_screen": [
       "A correction is information.",
       "“I heard the refusal as distance, and I understand that was not what you meant.”"
      ],
-     "narration": "A correction gives you information your first interpretation missed. You might hear it at work as, “That is not why I asked,” or, “The explanation missed what matters to me.” In the friendship story, Morgan says, “I appreciated the offer. I wanted to manage the packing because accepting help would make me worry about owing you time you may need.” Taylor's rejection story now has clear contrary information. Look at how Taylor can respond: “I heard the refusal as distance, and I understand that was not what you meant.” That names the specific inference. It does not apologize for a whole identity. It does not ask Morgan to comfort Taylor. A further offer can stay open, with Morgan free to say no. A correction is about this person and this moment."
+     "narration": "A correction gives you information your first interpretation missed. You might hear it at work as, “That is not why I asked,” or, “The explanation missed what matters to me.” In the friendship story, the second friend says, “I appreciated the offer. I wanted to manage the packing because accepting help would make me worry about owing you time you may need.” The first friend's rejection story now has clear contrary information. Look at how the first friend can respond: “I heard the refusal as distance, and I understand that was not what you meant.” That names the specific inference. It does not apologize for a whole identity. It does not ask the second friend for comfort. A further offer can stay open, with the second friend free to say no. A correction is about this person and this moment."
     },
     {
      "id": "wrong-sideways",
-     "visual": "Three short panels, each showing the same two colleagues after a misunderstanding, with a caption under each.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Three sideways repairs. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, turned toward the points, counting them off on one hand.",
      "on_screen": [
       "Defending your intention",
       "Asking for reassurance",
@@ -535,7 +559,8 @@
     },
     {
      "id": "wrong-downstream",
-     "visual": "A sentence in a case note is highlighted, then dotted lines run from it to a calendar invite, a planning form and a later meeting agenda.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Where the first reading went. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, one hand raised, tracing a path in the air.",
      "on_screen": [
       "Where did the first interpretation go?",
       "A private change of mind may not reach a record or routine."
@@ -544,7 +569,8 @@
     },
     {
      "id": "wrong-formal",
-     "visual": "The facilitator at the whiteboard draws two separate paths: one labeled Misunderstanding, one labeled Formal concern, with a gap between them.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A misunderstanding or a formal concern. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, upright and steady, speaking directly to the viewer.",
      "on_screen": [
       "A misunderstanding and a formal allegation are not the same.",
       "Supervisors and managers report protected-class allegations to HR or the agency Affirmative Action Officer immediately."
@@ -553,12 +579,13 @@
     },
     {
      "id": "wrong-comfort",
-     "visual": "Two colleagues at adjacent desks. One turns their chair toward the other and starts a conversation; the other relaxes and turns too.",
+     "figure": "C8",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Build comfort step by step. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, relaxed, with an encouraging expression.",
      "on_screen": [
       "Avoiding the subject leaves the old default in place.",
       "Comfort grows with practice."
      ],
-     "narration": "After a misstep, a common reaction is to pull back. If asking caused trouble, maybe it is safer not to ask at all. In the friendship story, Taylor considers quietly withdrawing and never raising the offer again. That avoids an awkward moment, but it leaves the rejection story unexamined. Avoidance keeps the existing default untouched. Remember the finding that anxiety reduces curiosity. The answer is not to force yourself into hard conversations all at once. It is to build comfort step by step. Ask one relevant question with permission to decline. Notice one opening and respond to it. Each small, honest attempt makes the next one easier."
+     "narration": "After a misstep, a common reaction is to pull back. If asking caused trouble, maybe it is safer not to ask at all. In the friendship story, the first friend considers quietly withdrawing and never raising the offer again. That avoids an awkward moment, but it leaves the rejection story unexamined. Avoidance keeps the existing default untouched. Remember the finding that anxiety reduces curiosity. The answer is not to force yourself into hard conversations all at once. It is to build comfort step by step. Ask one relevant question with permission to decline. Notice one opening and respond to it. Each small, honest attempt makes the next one easier."
     }
    ],
    "check": {
@@ -632,7 +659,8 @@
    "scenes": [
     {
      "id": "work-both-true",
-     "visual": "A desk with an open equity analysis form on one side and a phone on the other. The facilitator picks up the form, then gestures to the phone.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A fact sheet is not a person. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, holding a printed analysis form at his side.",
      "on_screen": [
       "A fact sheet is not a person.",
       "A blank analysis is not humility."
@@ -641,7 +669,8 @@
     },
     {
      "id": "work-checklist",
-     "visual": "A checklist on a clipboard with a box checked next to Interpreter services available. A pen hovers, then adds three question marks in the margin.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Arrangement or access. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, holding a clipboard with a checklist.",
      "on_screen": [
       "A contract is an arrangement.",
       "Access is what people can actually use."
@@ -650,35 +679,39 @@
     },
     {
      "id": "work-partnership",
-     "visual": "A small work session. A staff member shows a draft appointment instruction on a laptop to a community member, who points at one line. The staff member makes a note.",
+     "figure": "C7",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Partnership with honest limits. The points appear on the left, one at a time. On the right, the man in the olive shirt, hair tied back (C7) stands full length, pointing to one line on a printed draft instruction, as the community member.",
      "on_screen": [
       "Explain what input can change.",
       "Do not hand staff work to the person who spoke up.",
       "No one speaks for everyone."
      ],
-     "narration": "In one reading, a community member named Avery tells a staff member, Lee, that a proposed instruction describes the route accurately but never says how to recognize the public entrance. Avery also describes the feeling of a service hidden behind insider knowledge. Lee can learn from both. Partnership means asking which part should be clearer, explaining what staff can change, and offering Avery a chance to review the revision if Avery wants one. It does not mean asking Avery to rewrite every letter or to speak for all service users. It also does not mean asking for a thank-you on an unchanged draft. That turns participation into endorsement. If staff hold the decision, say so honestly. Repeated invitations that collect stories without considering them use up people's time while the barrier stays in place."
+     "narration": "In one reading, a community member tells a staff member that a proposed instruction describes the route accurately but never says how to recognize the public entrance. The community member also describes the feeling of a service hidden behind insider knowledge. The staff member can learn from both. Partnership means asking which part should be clearer, explaining what staff can change, and offering the community member a chance to review the revision if they want one. It does not mean asking them to rewrite every letter or to speak for all service users. It also does not mean asking for a thank-you on an unchanged draft. That turns participation into endorsement. If staff hold the decision, say so honestly. Repeated invitations that collect stories without considering them use up people's time while the barrier stays in place."
     },
     {
      "id": "work-capacity",
-     "visual": "A new-employee orientation room. A coordinator hands out a sheet of discussion questions before the session starts; one participant reads it closely and makes a note.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Openness needs capacity. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, holding a sheet of discussion questions.",
      "on_screen": [
       "A welcome is a statement.",
       "A usable route takes time, information and a way to respond."
      ],
-     "narration": "Openness also needs capacity to matter. In a practice orientation from the readings, the coordinator, Alex, tells newcomers they can ask questions freely. A participant, Jamie, explains that raising an unfinished question in front of the group can feel like challenging the facilitator before understanding their purpose. Jamie would welcome time to think first. Alex had seen quick public questions as a sign of engagement. Jamie's account changes that reading, and Alex does not need to decide what it says about Jamie's identity. Alex can share the discussion questions ahead of time and explain the purpose of the activity. That only works if people get the questions in time and know how to respond. A promise nobody can keep is not capacity. The same pattern runs through the employee life cycle, from hiring to onboarding to supervision."
+     "narration": "Openness also needs capacity to matter. In a practice orientation from the readings, the coordinator tells newcomers they can ask questions freely. One participant explains that raising an unfinished question in front of the group can feel like challenging the facilitator before understanding their purpose. The participant would welcome time to think first. The coordinator had seen quick public questions as a sign of engagement. The participant's account changes that reading, and the coordinator does not need to decide what it says about the participant's identity. The coordinator can share the discussion questions ahead of time and explain the purpose of the activity. That only works if people get the questions in time and know how to respond. A promise nobody can keep is not capacity. The same pattern runs through the employee life cycle, from hiring to onboarding to supervision."
     },
     {
      "id": "work-responsibilities",
-     "visual": "A supervisor at a desk reads a short message from an employee on screen, then opens a new message and begins typing a name into the To field.",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A request needs no special words. The points appear on the left, one at a time. On the right, the man in the sage shirt and glasses (C1) stands full length, holding a short written note, as the employee asking for written information.",
      "on_screen": [
       "A request does not need special words.",
       "Forward it promptly, and tell the person who asked who will decide."
      ],
-     "narration": "Keep real responsibilities clear, too. In one practice example, an employee named Remi tells a supervisor that hearing loss makes spoken briefings difficult and asks for written information. Remi never uses the words reasonable accommodation, and does not need to. Under state policy, whoever receives the request forwards it promptly to the person who decides. At the same time, they tell Remi who that is. Supervisors and managers do not ask for medical information or documentation. Requests for documentation belong to the agency ADA Coordinator. A learning conversation should never ask Remi to explain a diagnosis or put the adjustment to a team vote. Respect Remi's own description of what would help and let the actual process decide. The same applies to equity analysis for a real decision and to any formal process. Your reflection supports that work. It never replaces or delays it."
+     "narration": "Keep real responsibilities clear, too. In one practice example, an employee tells a supervisor that hearing loss makes spoken briefings difficult and asks for written information. The employee never uses the words reasonable accommodation, and does not need to. Under state policy, whoever receives the request forwards it promptly to the person who decides. At the same time, they tell the employee who that is. Supervisors and managers do not ask for medical information or documentation. Requests for documentation belong to the agency ADA Coordinator. A learning conversation should never ask the employee to explain a diagnosis or put the adjustment to a team vote. Respect the employee's own description of what would help and let the actual process decide. The same applies to equity analysis for a real decision and to any formal process. Your reflection supports that work. It never replaces or delays it."
     },
     {
      "id": "work-follow-through",
-     "visual": "A whiteboard with three columns: What I learned, What I did, What is still unknown. The facilitator writes a short entry in each.",
+     "figure": "C6",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Learned, did, still unknown. The points appear on the left, one at a time. On the right, the man in the maroon polo (C6) stands full length, turned toward the three points, one hand open.",
      "on_screen": [
       "Confirm the concern. Name who can act. Say how people will hear back.",
       "Insight, action and effect are different claims."
@@ -754,32 +787,56 @@
  ],
  "simulations": [
   {
+   "intro_by": "C8",
+   "intro": "Whatever your role at DHS, you have probably written or answered something that made perfect sense from the inside. In this scenario, you sit at a small team table where a letter is accurate and still not working for someone. You are a peer on the team, not its lead, so your influence comes from what you notice and what you say. Watch for the moment a correct answer starts standing in for a usable one.",
+   "cast": [
+    {
+     "role": "visitor",
+     "label": "the visitor",
+     "portrait": "C3"
+    },
+    {
+     "role": "experienced-teammate",
+     "label": "the experienced teammate",
+     "portrait": "C7"
+    },
+    {
+     "role": "newer-teammate",
+     "label": "the newer teammate",
+     "portrait": "C1"
+    },
+    {
+     "role": "team-lead",
+     "label": "the team lead",
+     "portrait": "C5"
+    }
+   ],
    "version": "all-staff",
    "level": "foundational",
    "title": "The visitor letter",
-   "learner_role": "You are a member of a small DHS team that keeps the appointment letter and web page up to date for people coming in person to a DHS building. You are a peer on the team, not its lead. Your teammates are Dale, who has written the letter for years, Kim, who joined two months ago, and Rena, who leads the team.",
-   "background": "On Monday the team inbox gets an email from a member of the public named Teresa. She writes: “Your letter gave me the address, and I found the building. Then I walked around it twice. There were four doors and none of them said which one was for visitors. I almost went home and missed my appointment.” Rena puts it on the agenda for Tuesday's team meeting. The letter has not changed in three years, and Dale checked the address against the official listing last spring. You have about twenty minutes of meeting time, a shared draft of the letter, and a team tracker where items are opened and closed.",
+   "learner_role": "You are a member of a small DHS team that keeps the appointment letter and web page up to date for people coming in person to a DHS building. You are a peer on the team, not its lead. Your teammates are an experienced teammate who has written the letter for years, a newer teammate who joined two months ago, and the team lead.",
+   "background": "On Monday the team inbox gets an email from a visitor, a member of the public. She writes: “Your letter gave me the address, and I found the building. Then I walked around it twice. There were four doors and none of them said which one was for visitors. I almost went home and missed my appointment.” The team lead puts it on the agenda for Tuesday's team meeting. The letter has not changed in three years, and the experienced teammate checked the address against the official listing last spring. You have about twenty minutes of meeting time, a shared draft of the letter, and a team tracker where items are opened and closed.",
    "start": "d1-email",
    "decisions": [
     {
      "id": "d1-email",
      "recovery": false,
-     "setup": "Rena reads Teresa's email aloud. Dale speaks first: “The address is correct. I checked it myself. The directions are complete. People just need to read the letter.” Kim is taking notes and says nothing. Rena looks around the table and asks, “Thoughts?” Everyone turns toward you.",
-     "prompt": "What do you say about Teresa's email?",
+     "setup": "The team lead reads the visitor's email aloud. The experienced teammate speaks first: “The address is correct. I checked it myself. The directions are complete. People just need to read the letter.” The newer teammate is taking notes and says nothing. The team lead looks around the table and asks, “Thoughts?” Everyone turns toward you.",
+     "prompt": "What do you say about the visitor's email?",
      "choices": [
       {
        "id": "d1-thank-close",
-       "text": "“Dale checked the address, so the letter is accurate. Let's send Teresa a warm thank-you, confirm the address, and invite her to call if she gets lost again.”",
+       "text": "“The address was checked, so the letter is accurate. Let's send her a warm thank-you, confirm the address, and invite her to call if she gets lost again.”",
        "measures": {
         "learning": "low",
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "Dale agrees right away and offers to send the reply. Rena hesitates, then says that sounds fine. Kim starts to say something, then looks back down at the notes. The item is marked done in the tracker in under two minutes. Later that afternoon, Dale shares a draft reply in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” It has not been sent yet.",
+       "consequence": "The experienced teammate agrees right away and offers to send the reply. The team lead hesitates, then says that sounds fine. The newer teammate starts to say something, then looks back down at the notes. The item is marked done in the tracker in under two minutes. Later that afternoon, the experienced teammate shares a draft reply in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” It has not been sent yet.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Confirming the address answers where the building is. Teresa was telling the team which door to use is unclear. A stronger move keeps the checked address and asks her where the route broke down."
+         "text": "Confirming the address answers where the building is. The visitor was telling the team which door to use is unclear. A stronger move keeps the checked address and asks her where the route broke down."
         },
         {
          "style": "normalize-reframe",
@@ -800,15 +857,15 @@
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Dale pauses, then nods slowly. “Fair. The address and the door are two different things.” Rena offers to reply to Teresa and ask which part of the route was unclear. Kim looks up and adds quietly that the letter says to use the north entrance, but nothing outside says north. Dale had never noticed. Rena writes two items on the whiteboard: ask Teresa, walk the route. The meeting moves on with the question still open instead of closed.",
+       "consequence": "The experienced teammate pauses, then nods slowly. “Fair. The address and the door are two different things.” The team lead offers to reply to the visitor and ask which part of the route was unclear. The newer teammate looks up and adds quietly that the letter says to use the north entrance, but nothing outside says north. The experienced teammate had never noticed. The team lead writes two items on the whiteboard: ask the visitor, walk the route. The meeting moves on with the question still open instead of closed.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You kept Dale's checked fact and Teresa's experience side by side, and you turned the concern into two concrete next steps. Notice that your question gave Kim an opening too. Keep looking for who else in the room has knowledge the discussion has not reached yet."
+         "text": "You kept your teammate's checked fact and the visitor's experience side by side, and you turned the concern into two concrete next steps. Notice that your question gave the newer teammate an opening too. Keep looking for who else in the room has knowledge the discussion has not reached yet."
         },
         {
          "style": "another-perspective",
-         "text": "For Teresa, a reply asking where it got confusing says her walk around the building counted for something. That is very different from being told the address is correct."
+         "text": "For the visitor, a reply asking where it got confusing says her walk around the building counted for something. That is very different from being told the address is correct."
         },
         {
          "style": "feed-forward",
@@ -819,13 +876,13 @@
       },
       {
        "id": "d1-rewrite-all",
-       "text": "“If Teresa got lost, others probably did too. Let's rewrite the letter from scratch and redo the web page this week, so we fix every gap at once.”",
+       "text": "“If she got lost, others probably did too. Let's rewrite the letter from scratch and redo the web page this week, so we fix every gap at once.”",
        "measures": {
         "learning": "medium",
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "Rena likes the energy but looks uncertain. Dale crosses his arms. “One email and the whole letter is broken?” The discussion turns into a debate about workload and who has time to rewrite everything. Nobody asks Teresa anything. Kim stays quiet. Rena ends by asking everyone to send comments on the current letter by Friday, when she will decide how much to change. The door question is still there, now buried under a bigger argument.",
+       "consequence": "The team lead likes the energy but looks uncertain. The experienced teammate crosses his arms. “One email and the whole letter is broken?” The discussion turns into a debate about workload and who has time to rewrite everything. Nobody asks the visitor anything. The newer teammate stays quiet. The team lead ends by asking everyone to send comments on the current letter by Friday, when she will decide how much to change. The door question is still there, now buried under a bigger argument.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -833,36 +890,36 @@
         },
         {
          "style": "compare-coach",
-         "text": "A stronger move starts with the specific difficulty Teresa named, which door, and finds out more before sizing the change. That also keeps Dale's knowledge of the letter in the conversation."
+         "text": "A stronger move starts with the specific difficulty the visitor named, which door, and finds out more before sizing the change. That also keeps the experienced teammate's knowledge of the letter in the conversation."
         },
         {
          "style": "another-perspective",
-         "text": "To Dale, “rewrite it from scratch” can sound like years of careful work dismissed. He may defend the letter instead of looking at the door problem."
+         "text": "To the experienced teammate, “rewrite it from scratch” can sound like years of careful work dismissed. He may defend the letter instead of looking at the door problem."
         }
        ],
        "next": "d2-comments"
       },
       {
        "id": "d1-ask-background",
-       "text": "“Before we change anything, do we know anything about her? Maybe she's new to the area, or English isn't her first language. That would tell us who to write for.”",
+       "text": "“Before we change anything, do we know anything about her? Maybe she's new to the area, or English isn't her first language. That would tell us who we should write for.”",
        "measures": {
         "learning": "low",
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "There is a short silence. Dale says, “Could be. Most people find it fine.” Rena says the email does not say anything about that. Kim frowns slightly but does not speak. The conversation drifts toward guessing about Teresa instead of looking at the doors. The item ends with Dale offering to send a polite reply confirming the address. Teresa's actual point, that four doors look the same, never gets discussed.",
+       "consequence": "There is a short silence. The experienced teammate says, “Could be. Most people find it fine.” The team lead says the email does not say anything about that. The newer teammate frowns slightly but does not speak. The conversation drifts toward guessing about the visitor instead of looking at the doors. The item ends with the experienced teammate offering to send a polite reply confirming the address. The visitor's actual point, that four doors look the same, never gets discussed.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Guessing at Teresa's background puts the explanation inside her before she has said anything about herself. Asking which part of the route was unclear points at the letter, which the team can actually change."
+         "text": "Guessing at the visitor's background puts the explanation inside her before she has said anything about herself. Asking which part of the route was unclear points at the letter, which the team can actually change."
         },
         {
          "style": "another-perspective",
-         "text": "Teresa wrote clearly about four unmarked doors. If she learned the team spent its time guessing about her instead, she might not bother writing next time."
+         "text": "The visitor wrote clearly about four unmarked doors. If she learned the team spent its time guessing about her instead, she might not bother writing next time."
         },
         {
          "style": "reflective-prompt",
-         "text": "What did Teresa's email actually say, and what did your question add to it?"
+         "text": "What did the visitor's email actually say, and what did your question add to it?"
         }
        ],
        "next": "r1-reply"
@@ -872,76 +929,76 @@
     {
      "id": "d2-comments",
      "recovery": false,
-     "setup": "Wednesday morning, Kim sends the team written comments on the draft letter. They are careful and specific, and they go further than anything said in the meeting: no sign outside says north even though the letter tells visitors to use the north entrance; visitors arriving by bus come from the opposite side; and the web page photo shows a door that was replaced last year. Twenty minutes later Dale replies to everyone: “Good points, but this is the kind of thing to raise in the meeting. People who care about this speak up in the room.” Rena has not responded. The letter decision is not due until Friday.",
+     "setup": "Wednesday morning, the newer teammate sends the team written comments on the draft letter. They are careful and specific, and they go further than anything said in the meeting: no sign outside says north even though the letter tells visitors to use the north entrance; visitors arriving by bus come from the opposite side; and the web page photo shows a door that was replaced last year. Twenty minutes later the experienced teammate replies to everyone: “Good points, but this is the kind of thing to raise in the meeting. People who care about this speak up in the room.” The team lead has not responded. The letter decision is not due until Friday.",
      "prompt": "How do you respond to the thread?",
      "choices": [
       {
        "id": "d2-private-comfort",
-       "text": "Stay out of the thread so it does not turn into an argument, and message Kim privately: “Don't worry about Dale, that's just how he is. Your comments were great.”",
+       "text": "Stay out of the thread so it does not turn into an argument, and message the newer teammate privately: “Don't worry about him, that's just how he is. Your comments were great.”",
        "measures": {
         "learning": "medium",
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "Kim thanks you and seems relieved. On the thread, though, nobody answers Dale, and the message stands as the team's last word. Rena finally replies that she will look at the comments. By Thursday, only the photo fix has made it into the draft. Kim's point about the bus side is still sitting in an email, and Kim does not send written comments on the next item.",
+       "consequence": "The newer teammate thanks you and seems relieved. On the thread, though, nobody answers the experienced teammate, and his message stands as the team's last word. The team lead finally replies that she will look at the comments. By Thursday, only the photo fix has made it into the draft. The bus-side point is still sitting in an email, and the newer teammate does not send written comments on the next item.",
        "feedback": [
         {
          "style": "normalize-reframe",
-         "text": "Supporting a colleague privately is kind, and avoiding a public disagreement feels safer. It helped Kim feel better, but the expectation Dale stated is still unanswered where the whole team saw it."
+         "text": "Supporting a colleague privately is kind, and avoiding a public disagreement feels safer. It helped your teammate feel better, but the expectation stated in the thread is still unanswered where the whole team saw it."
         },
         {
          "style": "compare-coach",
-         "text": "A stronger response does both: it speaks to the content and the real deadline in the thread, then checks with Kim. That way the useful input actually changes the letter."
+         "text": "A stronger response does both: it speaks to the content and the real deadline in the thread, then checks in privately. That way the useful input actually changes the letter."
         },
         {
          "style": "feed-forward",
-         "text": "A short public line can do a lot: “Written comments work for me. The decision isn't until Friday. Kim's bus-side point is worth adding.”"
+         "text": "A short public line can do a lot: “Written comments work for me. The decision isn't until Friday. The bus-side point is worth adding.”"
         }
        ],
        "next": "d3-follow-through"
       },
       {
        "id": "d2-content-and-need",
-       "text": "Reply in the thread: Kim's north-sign and bus-side points are useful, and written comments work for a Friday decision, so fold them in. Then check with Kim privately.",
+       "text": "Reply in the thread: the north-sign and bus-side points are useful, and written comments work for a Friday decision, so fold them in. Then check in with the newer teammate privately.",
        "measures": {
         "learning": "high",
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Rena replies within the hour: “Agreed. Friday is the deadline, and written comments work.” Dale answers more slowly, then adds a thumbs-up and a question to Kim about the bus stop. When you message Kim privately, Kim says the meeting moved too fast to check the building map, and writing it up was the best way to get it right. Kim asks if Rena could share the agenda earlier next time. The bus-side detail goes into the draft.",
+       "consequence": "The team lead replies within the hour: “Agreed. Friday is the deadline, and written comments work.” The experienced teammate answers more slowly, then adds a thumbs-up and a question about the bus stop. When you check in privately, the newer teammate says the meeting moved too fast to check the building map, and writing it up was the best way to get it right. They ask whether the agenda could go out earlier next time. The bus-side detail goes into the draft.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You separated the real work need, useful input before Friday, from a familiar style of contributing, and you asked Kim directly instead of guessing why. Build on it by suggesting the agenda change Kim raised, so the next newcomer does not have to ask."
+         "text": "You separated the real work need, useful input before Friday, from a familiar style of contributing, and you asked your teammate directly instead of guessing why. Build on it by suggesting the agenda change they raised, so the next newcomer does not have to ask."
         },
         {
          "style": "another-perspective",
-         "text": "For Kim, two months in, a public note about the content signals that careful written work counts here. A private check-in shows someone noticed without making Kim the topic."
+         "text": "For a newer teammate two months in, a public note about the content signals that careful written work counts here. A private check-in shows someone noticed without making them the topic."
         },
         {
          "style": "compare-coach",
-         "text": "Compared with simply reassuring Kim in private, this response also addresses the expectation in front of the team, where it was stated."
+         "text": "Compared with simply reassuring your teammate in private, this response also addresses the expectation in front of the team, where it was stated."
         }
        ],
        "next": "d3-follow-through"
       },
       {
-       "id": "d2-agree-dale",
-       "text": "Reply to keep things moving: “Good points from Kim, and Dale's right that it helps to hear these in the meeting. Kim, next time just jump in so we can discuss them live.”",
+       "id": "d2-back-the-room",
+       "text": "Reply to keep things moving: “Good points, and it does help to hear these in the meeting. Next time, just jump in so we can discuss them live.”",
        "measures": {
         "learning": "low",
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "Dale reacts with a thumbs-up. Rena says nothing. Kim replies with a short “Okay, will do” and does not add anything else to the thread. The north-sign and bus-side points sit in the thread without anyone acting on them. That afternoon, you pass Kim in the hallway and Kim stops you.",
+       "consequence": "The experienced teammate reacts with a thumbs-up. The team lead says nothing. The newer teammate replies with a short “Okay, will do” and does not add anything else to the thread. The north-sign and bus-side points sit in the thread without anyone acting on them. That afternoon, you pass the newer teammate in the hallway, and they stop you.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "The team needed useful input before Friday, and Kim delivered it. Backing a speak-in-the-room rule treats one style as the measure of commitment. A stronger reply addresses what Kim found and whether written comments meet the need."
+         "text": "The team needed useful input before Friday, and your teammate delivered it. Backing a speak-in-the-room rule treats one style as the measure of commitment. A stronger reply addresses what they found and whether written comments meet the need."
         },
         {
          "style": "another-perspective",
-         "text": "To Kim, this thread may read as: careful work gets criticized for its format. That lesson can follow a newcomer into supervision and the assignments they are offered."
+         "text": "To the newer teammate, this thread may read as: careful work gets criticized for its format. That lesson can follow a newcomer into supervision and the assignments they are offered."
         },
         {
          "style": "reflective-prompt",
@@ -951,26 +1008,26 @@
        "next": "r2-correction"
       },
       {
-       "id": "d2-explain-kim",
-       "text": "Message Dale privately to calm things down: “Go easy on Kim. Kim probably comes from a background where people don't speak up in meetings, so writing felt safer.”",
+       "id": "d2-explain-for-them",
+       "text": "Message the experienced teammate privately to calm things down: “Go easy on our new teammate. They probably come from a background where people don't speak up in meetings, so writing felt safer.”",
        "measures": {
         "learning": "low",
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "Dale writes back, “Oh, I didn't realize. I'll keep that in mind,” and softens his tone in the next message. The thread moves on. But now Dale has a new explanation for Kim that Kim never gave. A few days later, Dale mentions to Rena that Kim may not be comfortable presenting, so maybe someone else should take the next presentation. Kim hears about it secondhand and comes to find you near the elevators.",
+       "consequence": "The experienced teammate writes back, “Oh, I didn't realize. I'll keep that in mind,” and softens his tone in the next message. The thread moves on. But now he has an explanation for the newer teammate's comments that the newer teammate never gave. A few days later, he mentions to the team lead that the newer teammate may not be comfortable presenting, so maybe someone else should take the next presentation. The newer teammate hears about it secondhand and comes to find you near the elevators.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "You wanted to protect Kim, and the tone did soften. But the explanation came from a guess about a group, not from Kim. Asking Kim directly, and addressing whether written comments meet the need, would not leave a new label behind."
+         "text": "You wanted to protect your teammate, and the tone did soften. But the explanation came from a guess about a group, not from the person. Asking them directly, and addressing whether written comments meet the need, would not leave a new label behind."
         },
         {
          "style": "another-perspective",
-         "text": "From Kim's side, a colleague has explained Kim's behavior to others using an identity, without asking. It has already shaped who gets the next presentation."
+         "text": "From the newer teammate's side, a colleague has explained their behavior to others using an identity, without asking. It has already shaped who gets the next presentation."
         },
         {
          "style": "reflective-prompt",
-         "text": "What did Kim actually do, and what reason did you add to it?"
+         "text": "What did the newer teammate actually do, and what reason did you add to it?"
         }
        ],
        "next": "r2-label"
@@ -980,7 +1037,7 @@
     {
      "id": "r1-reply",
      "recovery": true,
-     "setup": "That afternoon, Dale's draft reply to Teresa appears in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” Rena reacts with a thumbs-up. Before it goes out, you reread Teresa's email. She never said the address was wrong. She said four doors looked the same. You still have a moment before Dale sends it.",
+     "setup": "That afternoon, the experienced teammate's draft reply to the visitor appears in the team chat: “Thank you for your feedback. We have confirmed the address in our letter is correct. If you need help finding us, please call.” The team lead reacts with a thumbs-up. Before it goes out, you reread the visitor's email. She never said the address was wrong. She said four doors looked the same. You still have a moment before the reply is sent.",
      "prompt": "Do you say anything about the draft reply?",
      "choices": [
       {
@@ -991,28 +1048,28 @@
         "trust": "medium",
         "engagement": "medium"
        },
-       "consequence": "Dale replies after a few minutes: “Huh, you're right. I read it fast.” He rewrites the reply to thank Teresa and ask which door she tried first and what sign or detail would have helped. Rena reopens the item in the tracker, shares the letter as a draft, and asks for comments by Friday. Kim reacts to your message with a check mark and sends you a private note: “Glad you said that. The north entrance thing always confused me too.”",
+       "consequence": "The experienced teammate replies after a few minutes: “Huh, you're right. I read it fast.” He rewrites the reply to thank the visitor and ask which door she tried first and what sign or detail would have helped. The team lead reopens the item in the tracker, shares the letter as a draft, and asks for comments by Friday. The newer teammate reacts to your message with a check mark and sends you a private note: “Glad you said that. The north entrance thing always confused me too.”",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You went back to Teresa's actual words and offered Dale a way to adjust without losing face. That is a recovery in real time. Next time, try raising the distinction in the meeting itself, while the whole team is there to hear it."
+         "text": "You went back to the visitor's actual words and offered your teammate a way to adjust without losing face. That is a recovery in real time. Next time, try raising the distinction in the meeting itself, while the whole team is there to hear it."
         },
         {
          "style": "another-perspective",
-         "text": "For Dale, a specific, friendly pointer to what the email said is much easier to act on than being told he got it wrong."
+         "text": "For the experienced teammate, a specific, friendly pointer to what the email said is much easier to act on than being told he got it wrong."
         }
        ],
        "next": "d2-comments"
       },
       {
        "id": "r1-let-it-go",
-       "text": "Let it go. Dale has handled this letter for years, the meeting already decided, and reopening it now could leave Dale feeling second-guessed in front of Rena.",
+       "text": "Let it go. The experienced teammate has handled this letter for years, the meeting already decided, and reopening it now could leave him feeling second-guessed in front of the team lead.",
        "measures": {
         "learning": "low",
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "Dale sends the reply. The next morning, Teresa writes back: “I know the address is right. I said I couldn't find the door.” Rena reopens the item, shares the letter as a draft, and asks for comments by Friday. Teresa is now a little less sure anyone is listening.",
+       "consequence": "The experienced teammate sends the reply. The next morning, the visitor writes back: “I know the address is right. I said I couldn't find the door.” The team lead reopens the item, shares the letter as a draft, and asks for comments by Friday. The visitor is now a little less sure anyone is listening.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -1030,22 +1087,22 @@
     {
      "id": "r2-correction",
      "recovery": true,
-     "setup": "Kim stops you in the hallway. “Can I tell you something? I wrote my comments instead of talking because I needed to check the building map and the bus routes first. I didn't want to say something wrong about the entrances in front of everyone. And now it feels like people have decided something about me.” Kim waits for your response.",
-     "prompt": "What do you say to Kim?",
+     "setup": "The newer teammate stops you in the hallway. “Can I tell you something? I wrote my comments instead of talking because I needed to check the building map and the bus routes first. I didn't want to say something wrong about the entrances in front of everyone. And now it feels like people have decided something about me.” They wait for your response.",
+     "prompt": "What do you say to the newer teammate?",
      "choices": [
       {
        "id": "r2-defend",
-       "text": "“I am so sorry, Kim. I really was just trying to help the thread move along. I hope you know I am on your side, and I would never want you to feel singled out.”",
+       "text": "“I am so sorry. I really was just trying to help the thread move along. I hope you know I am on your side, and I would never want you to feel singled out.”",
        "measures": {
         "learning": "medium",
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "Kim says, “I know,” and the conversation ends politely. You feel better. But nothing in the thread changes, and Dale's speak-in-the-room expectation stands as the team's last word. The bus-side point still has not made it into the draft. Kim is friendly with you afterward but keeps comments short and verbal from then on.",
+       "consequence": "The newer teammate says, “I know,” and the conversation ends politely. You feel better. But nothing in the thread changes, and the speak-in-the-room expectation stands as the team's last word. The bus-side point still has not made it into the draft. The newer teammate is friendly with you afterward but keeps comments short and verbal from then on.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Your apology was sincere, but it centered your intention and asked Kim for reassurance. Naming the specific mistaken reading, and fixing it where it traveled, would address what Kim actually raised."
+         "text": "Your apology was sincere, but it centered your intention and asked your teammate for reassurance. Naming the specific mistaken reading, and fixing it where it traveled, would address what they actually raised."
         },
         {
          "style": "feed-forward",
@@ -1053,7 +1110,7 @@
         },
         {
          "style": "normalize-reframe",
-         "text": "Reaching for your good intentions when you learn you caused harm is one of the most common reactions there is. Notice the pull, then turn back to what Kim told you."
+         "text": "Reaching for your good intentions when you learn you caused harm is one of the most common reactions there is. Notice the pull, then turn back to what you were just told."
         }
        ],
        "next": "d3-follow-through"
@@ -1066,15 +1123,15 @@
         "trust": "high",
         "engagement": "medium"
        },
-       "consequence": "Kim nods. “Yes. Just that written comments are a real way to contribute.” You post a short note in the thread: you were wrong to tell Kim to just jump in, Kim's points are solid, and written comments are a real way to contribute to a Friday decision. Rena adds that she will send agendas a day ahead from now on. Dale replies to Kim directly with a question about the bus stop. The draft picks up the bus-side detail.",
+       "consequence": "The newer teammate nods. “Yes. Just that written comments are a real way to contribute.” You post a short note in the thread: you were wrong to say “just jump in,” the north-sign and bus-side points are solid, and written comments are a real way to contribute to a Friday decision. The team lead adds that she will send agendas a day ahead from now on. The experienced teammate replies with a question about the bus stop. The draft picks up the bus-side detail.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You named the specific thing you got wrong, did not ask Kim to reassure you, and asked what Kim wanted said before saying anything. Then you corrected it where the impression formed. How it lands for Kim is something you will learn over time. Keep the habit of asking what else needs correcting."
+         "text": "You named the specific thing you got wrong, did not ask for reassurance, and asked what your teammate wanted said before saying anything. Then you corrected it where the impression formed. How it lands for them is something you will learn over time. Keep the habit of asking what else needs correcting."
         },
         {
          "style": "another-perspective",
-         "text": "For Kim, a correction that reaches the thread matters more than a private apology, because the thread is where the impression formed. Being asked first also leaves Kim in charge of what the team hears about Kim's reasons."
+         "text": "For the newer teammate, a correction that reaches the thread matters more than a private apology, because the thread is where the impression formed. Being asked first also leaves them in charge of what the team hears about their reasons."
         }
        ],
        "next": "d3-follow-through"
@@ -1084,51 +1141,51 @@
     {
      "id": "r2-label",
      "recovery": true,
-     "setup": "Kim stops you near the elevators. “Can I tell you something? I heard you told Dale I come from a background where people don't speak up. That isn't why I wrote my comments instead of talking. I needed to check the building map and the bus routes first. Now someone else is doing the next presentation, and it feels like people have decided something about me.” Kim waits for your response.",
-     "prompt": "What do you say to Kim?",
+     "setup": "The newer teammate stops you near the elevators. “Can I tell you something? I heard you told him I come from a background where people don't speak up. That isn't why I wrote my comments instead of talking. I needed to check the building map and the bus routes first. Now someone else is doing the next presentation, and it feels like people have decided something about me.” They wait for your response.",
+     "prompt": "What do you say to the newer teammate?",
      "choices": [
       {
        "id": "r2-label-defend",
-       "text": "“I am so sorry, Kim. I was only trying to get Dale to ease up on you. I hope you know I am on your side, and I never meant it as criticism.”",
+       "text": "“I am so sorry. I was only trying to get him to ease up on you. I hope you know I am on your side, and I never meant it as criticism.”",
        "measures": {
         "learning": "medium",
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "Kim says, “I know,” and the conversation ends politely. You feel better. But Dale still believes the reason you gave him, and the next presentation stays with someone else. The bus-side point still has not made it into the draft. Kim is friendly with you afterward but keeps comments short and verbal from then on.",
+       "consequence": "The newer teammate says, “I know,” and the conversation ends politely. You feel better. But the experienced teammate still believes the reason you gave him, and the next presentation stays with someone else. The bus-side point still has not made it into the draft. The newer teammate is friendly with you afterward but keeps comments short and verbal from then on.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Your apology was sincere, but it centered your intention and asked Kim for reassurance. Naming the guess you passed to Dale, and correcting it with him, would address what Kim actually raised."
+         "text": "Your apology was sincere, but it centered your intention and asked your teammate for reassurance. Naming the guess you passed on, and correcting it with the person who heard it, would address what they actually raised."
         },
         {
          "style": "feed-forward",
-         "text": "Try: “I got that wrong. I guessed a reason and passed it to Dale. I'd like to tell him it was my guess. Is that okay with you?” Short, specific and about the action."
+         "text": "Try: “I got that wrong. I guessed a reason and passed it on. I'd like to tell him it was my guess. Is that okay with you?” Short, specific and about the action."
         },
         {
          "style": "normalize-reframe",
-         "text": "Reaching for your good intentions when you learn you caused harm is one of the most common reactions there is. Notice the pull, then turn back to what Kim told you."
+         "text": "Reaching for your good intentions when you learn you caused harm is one of the most common reactions there is. Notice the pull, then turn back to what you were just told."
         }
        ],
        "next": "d3-follow-through"
       },
       {
        "id": "r2-label-name-and-fix",
-       "text": "“Thank you for telling me. I got it wrong: I guessed a reason and told Dale. Can I tell him it was my guess? What else should I correct?”",
+       "text": "“Thank you for telling me. I got it wrong: I guessed a reason and passed it on. Can I tell him it was my guess? What else should I correct?”",
        "measures": {
         "learning": "high",
         "trust": "high",
         "engagement": "medium"
        },
-       "consequence": "Kim nods. “Tell Dale. And I'd like a fair shot at presenting.” You tell Dale directly that the reason you gave him was your guess, not Kim's, and that it was wrong. You leave Kim's own reasons for Kim to share. Dale says he will tell Rena that Kim wants to present. He also replies to Kim in the thread with a question about the bus stop, and the draft picks up the bus-side detail.",
+       "consequence": "The newer teammate nods. “Tell him. And I'd like a fair shot at presenting.” You tell the experienced teammate directly that the reason you gave him was your guess, not something your teammate said, and that it was wrong. You leave your teammate's own reasons for them to share. He says he will tell the team lead that the newer teammate wants to present. He also replies in the thread with a question about the bus stop, and the draft picks up the bus-side detail.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You named the specific guess you made, did not ask Kim to reassure you, and took the correction to Dale, where the label had traveled. You let Kim decide what else was said. How it lands for Kim is something you will learn over time. Keep asking what else needs correcting."
+         "text": "You named the specific guess you made, did not ask for reassurance, and took the correction to the experienced teammate, where the label had traveled. You let your teammate decide what else was said. How it lands for them is something you will learn over time. Keep asking what else needs correcting."
         },
         {
          "style": "another-perspective",
-         "text": "For Kim, knowing Dale was told the reason was a guess matters more than a private apology, because that guess was already shaping who presents."
+         "text": "For the newer teammate, knowing the experienced teammate was told the reason was a guess matters more than a private apology, because that guess was already shaping who presents."
         }
        ],
        "next": "d3-follow-through"
@@ -1138,22 +1195,22 @@
     {
      "id": "d3-follow-through",
      "recovery": false,
-     "setup": "By Friday the revised letter is ready. It names the visitor door by what you see, the one with the blue awning facing the parking lot, and has an updated photo. The team also learned that no sign outside the building says Visitors; signs are handled by the building's facilities staff, not your team. Dale suggests marking Teresa's item closed in the tracker as feedback addressed, and sending her a thank-you. Rena asks what you think before she decides.",
+     "setup": "By Friday the revised letter is ready. It names the visitor door by what you see, the one with the blue awning facing the parking lot, and has an updated photo. The team also learned that no sign outside the building says Visitors; signs are handled by the building's facilities staff, not your team. The experienced teammate suggests marking the visitor's item closed in the tracker as feedback addressed, and sending her a thank-you. The team lead asks what you think before she decides.",
      "prompt": "What do you suggest for closing the loop?",
      "choices": [
       {
        "id": "d3-close-it",
-       "text": "“The letter is fixed, so mark it closed, and send Teresa a thank-you that lists exactly what changed in the letter, so she knows her email made a difference.”",
+       "text": "“The letter is fixed, so mark it closed, and send her a thank-you that lists exactly what changed in the letter, so she knows her email made a difference.”",
        "measures": {
         "learning": "low",
         "trust": "medium",
         "engagement": "low"
        },
-       "consequence": "The item turns green in the tracker. Teresa gets a thank-you that lists the letter changes, and it reads well. But nobody owns the sign request, so it never gets sent, and nobody asks Teresa whether the new wording would have worked. Two months later, the front desk mentions that visitors still ask which door is the public one. No one on the team connects it to the closed item.",
+       "consequence": "The item turns green in the tracker. The visitor gets a thank-you that lists the letter changes, and it reads well. But nobody owns the sign request, so it never gets sent, and nobody asks the visitor whether the new wording would have worked. Two months later, the front desk mentions that visitors still ask which door is the public one. No one on the team connects it to the closed item.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "Revising the letter was a real action, and listing the changes for Teresa was a good touch. Whether visitors can now find the door is a separate question that needs its own evidence. Keeping that question open, and naming who owns the sign, would have caught the gap."
+         "text": "Revising the letter was a real action, and listing the changes for the visitor was a good touch. Whether visitors can now find the door is a separate question that needs its own evidence. Keeping that question open, and naming who owns the sign, would have caught the gap."
         },
         {
          "style": "normalize-reframe",
@@ -1168,21 +1225,21 @@
       },
       {
        "id": "d3-honest-loop",
-       "text": "“Tell Teresa what changed and what went to facilities, ask if the new wording would have helped, and keep ‘does it work?’ open in the tracker.”",
+       "text": "“Tell her what changed and what went to facilities, ask if the new wording would have helped, and keep ‘does it work?’ open in the tracker.”",
        "measures": {
         "learning": "high",
         "trust": "high",
         "engagement": "high"
        },
-       "consequence": "Rena likes it and asks Dale to send the sign request to facilities. The reply to Teresa thanks her, explains the new wording, says the sign question has gone to the people responsible for building signs, and asks whether the revision would have gotten her to the right door. A week later Teresa answers: the blue awning detail would have helped, though from the sidewalk the awning is hidden behind a tree until you are almost at the door. The team has a next step, and a member of the public who knows she was heard.",
+       "consequence": "The team lead likes it and asks the experienced teammate to send the sign request to facilities. The reply to the visitor thanks her, explains the new wording, says the sign question has gone to the people responsible for building signs, and asks whether the revision would have gotten her to the right door. A week later the visitor answers: the blue awning detail would have helped, though from the sidewalk the awning is hidden behind a tree until you are almost at the door. The team has a next step, and a member of the public who knows she was heard.",
        "feedback": [
         {
          "style": "affirm-extend",
-         "text": "You kept three things apart: what the team changed, what belongs to someone else, and whether it actually works for visitors. Asking Teresa directly is what turned up the hidden awning. Set a date to check the sign request, too."
+         "text": "You kept three things apart: what the team changed, what belongs to someone else, and whether it actually works for visitors. Asking the visitor directly is what turned up the hidden awning. Set a date to check the sign request, too."
         },
         {
          "style": "another-perspective",
-         "text": "For Teresa, hearing what changed and what did not, and being asked again, shows her contribution did something. That makes it more likely she, and others, will speak up next time."
+         "text": "For the visitor, hearing what changed and what did not, and being asked again, shows her contribution did something. That makes it more likely she, and others, will speak up next time."
         },
         {
          "style": "feed-forward",
@@ -1193,21 +1250,21 @@
       },
       {
        "id": "d3-promise-sign",
-       "text": "“Let's tell Teresa a new Visitors sign is going up. She circled the building twice, and a firm promise shows her we took it seriously.”",
+       "text": "“Let's tell her a new Visitors sign is going up. She circled the building twice, and a firm promise shows her we took it seriously.”",
        "measures": {
         "learning": "medium",
         "trust": "low",
         "engagement": "medium"
        },
-       "consequence": "Teresa replies warmly and thanks the team. Then Dale contacts facilities, who explain that exterior signs go through a review and may take months, if they are approved at all. Rena has to decide whether to write Teresa again and walk the promise back. The revised letter is a real improvement, but the team now has a commitment it does not control.",
+       "consequence": "The visitor replies warmly and thanks the team. Then the experienced teammate contacts facilities, who explain that exterior signs go through a review and may take months, if they are approved at all. The team lead has to decide whether to write to the visitor again and walk the promise back. The revised letter is a real improvement, but the team now has a commitment it does not control.",
        "feedback": [
         {
          "style": "compare-coach",
-         "text": "You wanted Teresa to know her concern mattered, which is right. A promise about a sign the team does not control can undercut that trust. Saying the request has gone to the people responsible, and what the team did change, is honest and still shows follow-through."
+         "text": "You wanted the visitor to know her concern mattered, which is right. A promise about a sign the team does not control can undercut that trust. Saying the request has gone to the people responsible, and what the team did change, is honest and still shows follow-through."
         },
         {
          "style": "another-perspective",
-         "text": "If the sign never appears, Teresa may remember the promise more than the improved letter."
+         "text": "If the sign never appears, the visitor may remember the promise more than the improved letter."
         },
         {
          "style": "feed-forward",
@@ -1217,14 +1274,14 @@
        "next": "end"
       },
       {
-       "id": "d3-hand-to-teresa",
-       "text": "“Teresa clearly knows what visitors need. Let's thank her and ask her to review all our building letters, since she can spot problems we would miss.”",
+       "id": "d3-hand-to-visitor",
+       "text": "“She clearly knows what visitors need. Let's thank her and ask her to review all our building letters, since she can spot problems we would miss.”",
        "measures": {
         "learning": "medium",
         "trust": "low",
         "engagement": "low"
        },
-       "consequence": "Teresa replies that she is glad the letter changed, but she does not have time to review letters for other buildings and only knows this one. The team's other letters stay as they are, waiting on her. The question of whether the revised letter actually works for visitors never gets asked, because attention moved to the bigger request.",
+       "consequence": "The visitor replies that she is glad the letter changed, but she does not have time to review letters for other buildings and only knows this one. The team's other letters stay as they are, waiting on her. The question of whether the revised letter actually works for visitors never gets asked, because attention moved to the bigger request.",
        "feedback": [
         {
          "style": "normalize-reframe",
@@ -1232,7 +1289,7 @@
         },
         {
          "style": "compare-coach",
-         "text": "A stronger move asks Teresa about the one thing she knows, whether the new wording would have helped her, and keeps the review of other letters with the team."
+         "text": "A stronger move asks the visitor about the one thing she knows, whether the new wording would have helped her, and keeps the review of other letters with the team."
         },
         {
          "style": "reflective-prompt",
@@ -1279,7 +1336,8 @@
  ],
  "closing": {
   "id": "closing",
-  "visual": "The facilitator back at the table from the opening, the appointment letters now beside a notepad with a few handwritten lines. They look into the camera.",
+  "figure": "C8",
+  "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Keep the next question open. The points appear on the left, one at a time. On the right, the woman in the mauve hijab (C8) stands full length, facing the viewer, hands loosely clasped, as at the opening.",
   "on_screen": [
    "Knowledge informs the question.",
    "The person holds the answer about their own life.",
@@ -1357,7 +1415,7 @@
      "After the last decision, read the practiced list aloud."
     ],
     "notes": [
-     "Ask the group which character's view they found hardest to see: Teresa, Dale, Kim or Rena."
+     "Ask the group whose view they found hardest to see: the visitor, the experienced teammate, the newer teammate or the team lead."
     ]
    },
    {
@@ -1402,7 +1460,7 @@
    {
     "moment": "During the simulation",
     "say": [
-     "First decision: what did Teresa actually say, and what question does the address answer?",
+     "First decision: what did the visitor actually say, and what question does the address answer?",
      "Thread decision: what does the team actually need before Friday, and does written input meet it?",
      "Closing the loop: what did the team change, what belongs to someone else, and how would anyone know it works?"
     ]
@@ -1410,7 +1468,7 @@
    {
     "moment": "Debriefing the simulation",
     "say": [
-     "Dale was not wrong about the address. Kim was not wrong to write instead of talk. Teresa was not wrong about the doors. What made the difference was whether the team kept all of that in view.",
+     "The experienced teammate was not wrong about the address. The newer teammate was not wrong to write instead of talk. The visitor was not wrong about the doors. What made the difference was whether the team kept all of that in view.",
      "Which moment in the simulation felt most like your real job?"
     ]
    },
