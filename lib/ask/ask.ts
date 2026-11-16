@@ -125,10 +125,6 @@ async function finish(question: string, result: AskResult, started: number, retr
   ]).catch(error => { console.error("related resources skipped", error); return []; });
   result.timings.related_ms = Date.now() - t;
   result.timings.total_ms = Date.now() - started;
-  // Recording the question must not delay the answer.
-  void (async () => { try {
-    await sql()`insert into ask_log (question, answer, citations, retrieved, timings, outcome)
-      values (${question}, ${result.answer}, ${sql().json(result.citations as never)}, ${sql().json(retrieved.slice(0, 20).map(p => ({ id: p.passageId, title: p.title, score: p.score, k: p.keywordRank, s: p.semanticRank })) as never)}, ${sql().json(result.timings)}, ${result.outcome})`;
-  } catch (error) { console.error("ask log write failed", error); } })();
+  // Nothing about the question or the answer is stored (owner decision 2026-11-16).
   return result;
 }
