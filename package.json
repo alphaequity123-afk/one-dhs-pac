@@ -12,14 +12,15 @@
     "start": "node .next/standalone/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "kb:build": "node scripts/kb/build-import.ts",
+    "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/kb/build-import.ts",
     "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",
-    "kb:blocks": "node --env-file-if-exists=.env.local scripts/kb/load-blocks.ts",
+    "kb:blocks": "node --env-file-if-exists=.env.local scripts/kb/load-blocks.ts && node --env-file-if-exists=.env.local scripts/workforce/load.ts",
     "kb:embed": "node --env-file-if-exists=.env.local scripts/kb/embed-missing.ts",
     "deploy:prepare": "npm run db:migrate && npm run kb:load -- --no-embed && npm run kb:blocks && npm run kb:embed",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db/migrate.ts",
     "ask:eval": "node --env-file-if-exists=.env.local scripts/eval/run.ts",
-    "media:check": "node scripts/media/check-releases.ts"
+    "media:check": "node scripts/media/check-releases.ts",
+    "workforce:tag": "node --env-file-if-exists=.env.local scripts/workforce/tag.ts"
   },
   "dependencies": {
     "next": "16.4.3",

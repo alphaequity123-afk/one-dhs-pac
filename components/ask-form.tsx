@@ -5,7 +5,8 @@ import { useState } from "react";
 import { AnswerText } from "./answer-text";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
-type Turn = { question: string; answer: string; citations: Citation[]; outcome: string };
+type Related = { slug: string; title: string };
+type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[] };
 
 export function AskForm({ compact = false, initialQuestion = "" }: { compact?: boolean; initialQuestion?: string }) {
   const router = useRouter();
@@ -22,7 +23,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
     setBusy(true); setError("");
     const earlier = turns;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing") => setTurns([...earlier, { question: q, answer, citations, outcome }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related }]);
     try {
       const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
         body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })) }) });
@@ -38,7 +39,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(written); }
         else if (event.type === "restart") { written = ""; }
-        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome); }
+        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? []); }
         else if (event.type === "error") throw new Error(event.error || "Ask could not answer just now.");
       };
       for (;;) {
@@ -64,6 +65,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
         {c.sourceUrl ? <> · <a href={c.sourceUrl} rel="noreferrer">original source</a></> : null}
         <blockquote>{c.excerpt}</blockquote>
       </li>)}</ol></div> : null}
+      {turn.related?.length ? <div className="related"><h3>Read next</h3><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></div> : null}
     </article>)}
     <form onSubmit={submit} style={{ marginTop: "1.25rem", maxWidth: "48rem" }}>
       <label htmlFor="ask-question">{turns.length ? "Ask a follow-up" : "Ask a question"}</label>

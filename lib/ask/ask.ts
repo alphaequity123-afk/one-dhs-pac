@@ -1,13 +1,17 @@
 import "server-only";
 import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
-import { retrieve, type RetrievedPassage } from "./retrieve";
-import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
+import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
+import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
+import { areaTitle } from "@/lib/workforce/areas";
+import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
   answer: string;
   citations: Citation[];
   outcome: "answered" | "no_evidence" | "unavailable";
+  /** Resources the knowledge graph connects to the cited ones, ordered for the reader's job family. */
+  related: RelatedResource[];
   timings: Record<string, number>;
   retrieved: number;
 };
@@ -23,7 +27,11 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.max(200, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 420) || 420);
 
-export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void): Promise<AskResult> {
+export type AskOptions = { family?: string | null; area?: string | null };
+
+export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
+  const family = options.family ?? null;
+  const area = options.area ?? null;
   const timings: Record<string, number> = {};
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
@@ -31,19 +39,19 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
-  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40 }).then(found => found.passages, error => { console.error("search failed; answering without the library", error); return []; });
+  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => found.passages, error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length) {
     t = Date.now();
     const general = await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history), onProgress);
     mark("answer_ms", t);
-    return finish(question, { answer: general, citations: [], outcome: "answered", timings, retrieved: 0 }, started, []);
+    return finish(question, { answer: general, citations: [], outcome: "answered", timings, retrieved: 0, related: [] }, started, [], family);
   }
   const fromLibrary = (found: RetrievedPassage[]) => answerFromPassages(found.slice(0, 3).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })));
   if (!aiConfigured()) {
     const library = fromLibrary(passages);
-    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length }, started, passages);
+    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [] }, started, passages, family);
   }
 
   t = Date.now();
@@ -59,23 +67,34 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("rerank_ms", t);
 
+  // The graph around the evidence, so the answer can reason across job families and areas. Bounded so it never slows the answer.
+  t = Date.now();
+  const nodes = await Promise.race([graphContext(chosen.map(p => p.resourceId), family), new Promise<[]>(resolve => setTimeout(() => resolve([]), 600))])
+    .catch(error => { console.error("graph context skipped", error); return []; });
+  mark("graph_ms", t);
+  const familyInfo = JOB_FAMILIES.find(f => f.id === family);
+  const context = {
+    family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
+    area: area ? areaTitle(area) : null,
+    connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
+  };
   const evidence: EvidencePassage[] = chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl }));
   t = Date.now();
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS, answerInput(question, evidence, history), onProgress); }
+  try { draft = await write(ANSWER_INSTRUCTIONS, answerInput(question, evidence, history, context), onProgress); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     console.error("answer writing failed; answering from the library text", error);
     mark("answer_ms", t);
     const library = fromLibrary(chosen);
     if (!library.text) throw error;
-    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length }, started, passages);
+    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [] }, started, passages, family);
   }
   mark("answer_ms", t);
   const checked = checkCitations(draft, evidence);
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
-  return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length }, started, passages);
+  return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [] }, started, passages, family);
 }
 
 /** Write the answer, showing it as it is written; try again and then a second model before giving up. */
@@ -95,7 +114,16 @@ async function write(instructions: string, input: string, onProgress?: (event: A
   throw last instanceof Error ? last : new Error("answer writing failed");
 }
 
-async function finish(question: string, result: AskResult, started: number, retrieved: RetrievedPassage[]): Promise<AskResult> {
+async function finish(question: string, result: AskResult, started: number, retrieved: RetrievedPassage[], family: string | null = null): Promise<AskResult> {
+  // What to read next comes from the knowledge graph around the cited resources. It never holds up the answer for long.
+  const cited = new Set(result.citations.map(c => c.slug));
+  const sources = retrieved.filter(p => cited.has(p.slug)).map(p => p.resourceId);
+  const t = Date.now();
+  result.related = await Promise.race([
+    relatedFor(sources.length ? sources : retrieved.slice(0, 3).map(p => p.resourceId), family, [...cited]),
+    new Promise<RelatedResource[]>(resolve => setTimeout(() => resolve([]), 800)),
+  ]).catch(error => { console.error("related resources skipped", error); return []; });
+  result.timings.related_ms = Date.now() - t;
   result.timings.total_ms = Date.now() - started;
   // Recording the question must not delay the answer.
   void (async () => { try {

@@ -165,3 +165,34 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
   .teaching-portrait { width: 160px; justify-self: center; }
   .lesson-practice { padding: 1rem; }
 }
+
+.family-picker { display: flex; align-items: center; gap: .6rem; margin: .9rem 0; flex-wrap: wrap; }
+.family-picker label { font-weight: 600; }
+.family-picker select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-width: 100%; }
+.related { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.related ul { padding-left: 1.2rem; }
+.pickers { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.training-segment { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1rem; }
+.scene { max-width: 48rem; margin: .7rem 0; }
+.on-screen { list-style: none; padding: .6rem .9rem; margin: 0 0 .5rem; border-left: 3px solid var(--line); background: #fafaf7; }
+.reflect, .training-check { max-width: 48rem; margin-top: 1rem; }
+.simulation { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; max-width: 48rem; }
+.sim-choices { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.sim-choice { width: 100%; text-align: left; font: inherit; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
+.sim-choice:hover, .sim-choice:focus-visible, .sim-choice[aria-pressed="true"] { border-color: #333; }
+.coach { border-left: 3px solid var(--line); padding: .2rem 0 .2rem .8rem; margin: .7rem 0; }
+.coach h4 { margin: 0 0 .2rem; font-size: .95rem; }
+.sim-step summary { cursor: pointer; }
+.versions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 1.2rem; max-width: 52rem; }
+.versions a { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .92rem; }
+.versions a[aria-current="page"] { background: #1f2f4a; color: #fff; border-color: #1f2f4a; }
+.sim-result h4 { font-weight: 700; margin: 1rem 0 .25rem; color: #1f2f4a; }
+.slide { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 0; max-width: 52rem; }
+.slide-text { padding-bottom: 1rem; }
+.slide-label { font-variant: small-caps; letter-spacing: .06em; color: var(--muted); margin: 0 0 .3rem; font-size: .9rem; }
+.slide-figure { width: 120px; height: auto; align-self: start; position: sticky; top: 1rem; }
+@media (max-width: 700px) { .slide-figure { width: 80px; } }
+.cast-strip { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0; max-width: 52rem; }
+.cast-strip li { display: flex; align-items: center; gap: .4rem; font-size: .92rem; }
+.cast-strip img { width: 48px; height: auto; }
+.training-hero { display: block; width: 100%; max-width: 65rem; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 14px; margin: .8rem 0 1rem; }

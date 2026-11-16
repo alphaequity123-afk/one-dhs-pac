@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { databaseConfigured } from "@/lib/db";
+import { Unavailable } from "@/components/unavailable";
+import { AREAS } from "@/lib/workforce/areas";
+import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
+import { areaCollections, areaResources } from "@/lib/workforce/resources";
+import { AREA_DOORS } from "@/lib/workforce/area-doors";
+
+export const dynamic = "force-dynamic";
+
+/** One administration, office or division: what concerns its work, with links up and down the organization. */
+export default async function AreaPage({ params }: { params: Promise<{ id: string }> }) {
+  if (!databaseConfigured()) return <Unavailable what="This area" />;
+  const { id } = await params;
+  const area = AREAS.find(a => a.id === id);
+  if (!area) notFound();
+  const family = parseFamily((await cookies()).get(FAMILY_COOKIE)?.value);
+  const door = AREA_DOORS[area.id];
+  const [resources, collections] = await Promise.all([areaResources(area.id, family), areaCollections(area.id, door?.collections.map(([c]) => c) ?? [])]);
+  const line = (id: string) => door?.collections.find(([c]) => c === id)?.[1];
+  const ordered = door ? door.collections.map(([c]) => collections.find(x => x.id === c)).filter((x): x is NonNullable<typeof x> => Boolean(x)) : collections;
+  const parent = AREAS.find(a => a.id === area.parent);
+  const children = AREAS.filter(a => a.parent === area.id);
+  return <div className="shell">
+    <p className="crumbs"><Link href="/areas">Across DHS</Link>{parent ? <> › <Link href={`/areas/${parent.id}`}>{parent.title}</Link></> : null}</p>
+    <h1>{area.title}</h1>
+    <p className="reading">{area.about}</p>
+    {children.length ? <p className="meta">Includes {children.map((c, i) => <span key={c.id}>{i ? ", " : ""}<Link href={`/areas/${c.id}`}>{c.title}</Link></span>)}</p> : null}
+    {ordered.length ? <><h2>Collections</h2>
+      <ul className="cards">{ordered.map(c => <li className="card" key={c.id}>
+        <h3><Link href={`/library?collection=${c.id}`}>{c.title}</Link></h3><p>{line(c.id) ?? `${c.count} resources`}</p>
+      </li>)}</ul></> : null}
+    {door?.tools.length ? <><h2>Tools</h2>
+      <ul className="cards">{door.tools.map(([label, href, text]) => <li className="card" key={href}>
+        <h3><a href={href}>{label}</a></h3><p>{text}</p>
+      </li>)}</ul></> : null}
+    <h2>Specific to this area</h2>
+    {resources.length ? <ul className="list">{resources.map(r => <li key={r.slug}>
+      <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
+      {r.origin_unit === "dsd" ? <div className="meta">From the Disability Services Division</div> : null}
+      {r.summary ? <p>{r.summary}</p> : null}
+    </li>)}</ul> : <p className="reading">Nothing here is specific to this area yet. Everything across DHS applies: see <Link href="/work">Your work</Link>.</p>}
+    <p className="reading">For what applies across DHS, see <Link href="/work">Your work</Link> and <Link href="/learn">Learn</Link>.</p>
+  </div>;
+}

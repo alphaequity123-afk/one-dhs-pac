@@ -1,27 +1,87 @@
+import Image from "next/image";
 import Link from "next/link";
-import { TIERS } from "@/lib/labels";
 import { AskForm } from "@/components/ask-form";
+import { HeroMotion } from "@/components/hero-motion";
+import { DSD_SITE } from "@/lib/workforce/area-doors";
+import "./home.css";
+import { HomeTaskFinder } from "@/components/home-task-finder";
+import { upcomingObservances, observanceDate } from "@/lib/calendar";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * The landing page as originally approved (the One DSD home: full-width hero with its short motion loop, the title,
+ * then three ways in). Owner rule 2026-11-15: the landing page stays as designed; only inner pages get calmer.
+ */
+const pathways = [
+  { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Courses, trainings and readings to build your understanding.", href: "/learn", action: "Open Learn" },
+  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Work through a real decision, meeting, process or review.", href: `${DSD_SITE}/practice`, action: "Open Practice" },
+  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Minnesota communities, their history and how to connect well.", href: "/library?collection=minnesota-communities", action: "Open Communities" },
+] as const;
 
 export default function HomePage() {
-  return <>
-    <section className="hero"><div className="shell">
-      <h1>People, Access and Culture</h1>
-      <p className="lede">Build the knowledge and judgment to improve access, strengthen working relationships, and respond to the communities served by the Minnesota Department of Human Services.</p>
-      <AskForm compact />
-    </div></section>
-    <div className="shell">
-      <h2>Choose learning for the work ahead</h2>
-      <p className="reading">Explore shared concepts, work through practical decisions, or examine responsibilities that extend across teams and systems. Choose the depth that fits your purpose; the levels describe the learning, not your ability or job title.</p>
-      <ul className="cards">{TIERS.map(tier => <li className="card" key={tier.id}>
-        <h3>{tier.label}</h3><p>{tier.blurb}</p>
-        <Link className="more" href={`/learn?tier=${tier.id}`}>Open {tier.label} courses</Link>
-      </li>)}</ul>
-      <h2>Find guidance for a specific question</h2>
-      <ul className="cards">
-        <li className="card"><h3>Library</h3><p>Find policy references, practical tools, and readings that support a decision or task. Follow the original source when you need the governing requirements.</p><Link className="more" href="/library">Open the Library</Link></li>
-        <li className="card"><h3>Minnesota communities</h3><p>Explore community histories, perspectives, and organizations to prepare for informed engagement. Use the material to develop questions, then learn directly from the people involved.</p><Link className="more" href="/library?collection=minnesota-communities">Explore Minnesota communities</Link></li>
-        <li className="card"><h3>Ask</h3><p>Describe your question and the work it concerns. Ask connects an explanation to the supporting resources so you can examine the evidence and its limits.</p><Link className="more" href="/ask">Open Ask</Link></li>
-      </ul>
+  const upcoming = upcomingObservances();
+  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
+  return <div className="dsd-home od">
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="pilot-wrap home-title">
+        <h1 id="home-title">People, Access and Culture</h1>
+        <p>Learning, guidance and tools for equity in the work and workplace of the Minnesota Department of Human Services.</p>
+        <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
+      </div>
+      <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
+    </section>
+
+    <div className="pilot-wrap">
+      <HomeTaskFinder />
+      <section className="pilot-section pilot-task" aria-label="Ask">
+        <AskForm compact />
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-explore">
+        <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
+        <p>People, programs and partnerships across the Department of Human Services.</p>
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-pathways">
+        <h2 id="pilot-pathways">Three ways in</h2>
+        <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
+          <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 760px) 33vw, 100vw" />
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <Link className="pilot-secondary" href={item.href}>{item.action}</Link>
+          </div>
+        </li>)}</ul>
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-calendar">
+        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the DHS Culture Calendar</Link></div>
+        <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
+          <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
+            <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
+            <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
+          </Link>
+        </li>)}</ul>
+      </section>
+
+      <section className="pilot-section home-water" aria-labelledby="water-title">
+        <Image src="/images/home/water-we-swim-in.jpg" alt="Two staff members meet with a family around a table in a bright room." width={1000} height={667} sizes="(min-width: 760px) 480px, 100vw" />
+        <div><h2 id="water-title">The Water We Swim In</h2>
+          <p>Explore culture at work through the American and Minnesota briefs and the Equity Analysis Toolkit.</p>
+          <Link className="pilot-primary" href="/library?collection=curricula-water-we-swim-in-self-directed">Open the collection</Link>
+        </div>
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-more">
+        <h2 id="pilot-more">For your work</h2>
+        <ul className="pilot-list">
+          <li><Link href="/work"><strong>Your work</strong><span>What fits your job family first, and work from other job families.</span></Link></li>
+          <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>
+          <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>A narrated training with a version for each job family.</span></Link></li>
+          <li><Link href="/work?family=executive"><strong>Leadership and the program</strong><span>Resources for decisions that span teams and administrations.</span></Link></li>
+        </ul>
+      </section>
     </div>
-  </>;
+  </div>;
 }
