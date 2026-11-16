@@ -1,0 +1,339 @@
+{
+  "date": "2026-11-16",
+  "training": "cultural-humility",
+  "version": "licensing-integrity",
+  "status": "reviewed_simulation_revision",
+  "countsAsCompleteCourseReview": false,
+  "method": "Read all paths and preserve assessment. Explicitly scope illustrative medication requirements; distinguish family identity from interpreting qualification; retain prompt access and records-history requirements; repair pending-order continuity and remove narrator production notes from learner background.",
+  "productionDirectionRetained": "The provider speaks naturally and confidently, with no performed accent. She is competent and precise.",
+  "changes": [
+    {
+      "path": [
+        "intro"
+      ],
+      "before": "If you license, investigate or audit, your notes outlast the visit and shape how the next person reads a provider. In this version you run a licensing review, write the record, and hold an exit interview. Keep the standard clear, and keep your own reading of the person out of the record.",
+      "after": "If you license, investigate or audit, your notes can shape how another reviewer understands a provider long after the visit. I have learned to separate the evidence for a finding from an interpretation of the person who supplied it. Here, you examine a communication request, document a verified record issue and correct your account without disregarding an applicable standard.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "background"
+      ],
+      "before": "Today you have a licensing review at a small licensed program that the provider has owned and run for eleven years. She supports a few adults with disabilities, and her last two reviews found no violations. When you scheduled the visit by phone, she asked whether an interpreter could join for the exit interview. On your team, your supervisor reviews correction orders before they go out. Voice note for recording: the provider speaks with a natural, confident delivery and no performed accent. She is competent and precise.",
+      "after": "This fictional licensing review concerns a small program serving adults with disabilities, operated by the same provider for eleven years. Her two previous reviews found no violations, and she requested an interpreter for the exit interview when the visit was scheduled. Your supervisor reviews proposed correction orders before issuance, and the exercise assumes that the cited documentation requirements have been verified for this program. Actual findings, review rights and deadlines must follow the current law and procedures governing the licensed service; a conversational impression does not decide the provider’s communication needs.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You say, “You asked for an interpreter for this part. I want to make sure you have one. Would a phone interpreter work, or would you rather finish on another day?” The provider says a phone interpreter is fine. She explains that everyday English is easy for her, but rules and orders are where she wants to be sure. The interpreter joins in twenty minutes, and you use the wait to start the record review. When you later explain a records issue, she asks two precise questions.",
+      "after": "You acknowledge the missed booking and ask whether a qualified telephone interpreter would meet her needs for the substantive discussion. She agrees, and one becomes available in twenty minutes in this scenario; availability is not assured for other visits. You coordinate the remaining review and any time-sensitive duties so the request is addressed before discussing the findings with her. She asks questions through the interpreter, and you check the practical arrangements rather than treating earlier conversational English as proof that assistance was unnecessary.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You trusted what she told you over what you heard in small talk. Asking what she needed, and arranging qualified help, kept her able to understand and answer the parts with real stakes. Build on it by telling the scheduler how the booking note missed her request.",
+      "after": "You responded to the stated request and checked a suitable arrangement for the discussion. Follow up on the missed booking and verify communication rather than assuming that arranging a service alone proves effective access.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "You begin the record review in English. The provider answers in short phrases and nods often. When you start explaining the medication standard, you are not sure she is following, and she does not ask questions. Whatever you write next, she may not fully understand what it will ask of her.",
+      "after": "You begin discussing the records in English despite the earlier request, and the provider gives brief replies and nods. Those responses do not establish what she understands or whether she has withdrawn the request. You have not resolved the missed arrangement, so the substantive interview still needs appropriate language support under the applicable procedure.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        1,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "Compare this with asking what she needs and arranging a phone interpreter. That costs twenty minutes. It protects her ability to understand an order she is responsible for meeting.",
+      "after": "Arrange appropriate qualified assistance and coordinate the visit around actual availability and required deadlines. The twenty-minute connection in another path is a scenario event, not a service guarantee.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The provider’s daughter agrees. She translates quickly, sometimes summing up. When you explain the medication standard, mother and daughter talk for a while, and the provider’s daughter says, “She understands.” You do not know what was said. The provider’s daughter is family, not a qualified interpreter, and this is the part of the visit where the provider learns what she must fix.",
+      "after": "The daughter agrees to help, but you have not verified interpreting qualifications or established that relying on her is appropriate for this regulatory discussion. You also have not confirmed the provider’s own preference independently of the daughter’s offer. After an exchange you cannot understand, the daughter says her mother understands, which does not by itself verify what was conveyed or answer the original request for qualified assistance.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "Using family is quick and can feel natural. But good intentions do not make someone a qualified interpreter, and you cannot check what was conveyed. A qualified interpreter protects the provider and the accuracy of your visit.",
+      "after": "A family relationship or willingness to help does not establish interpreting qualifications or suitability for the discussion. Confirm the provider’s needs and follow the applicable language-access process rather than relying on an unverified substitute.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        2,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the provider’s daughter, carrying a regulatory conversation about her mother’s license is a lot to ask. For the provider, it may change what she feels able to ask in front of her daughter.",
+      "after": "The daughter’s offer and the provider’s request are different pieces of information. Do not assume consent, qualification or what either person feels able to discuss because they are family.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        0,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The provider’s face tightens. “The rules and the order,” she says. “That is where I want to be sure. I asked for this when you scheduled.” The question made her defend a reasonable request. She agrees to go on in English so she does not seem difficult. The visit continues with less trust than it started with.",
+      "after": "The provider repeats that she requested help for understanding rules and orders, rather than for everyday conversation. She agrees to continue in English, but you have not established whether that agreement reflects a freely chosen change to her request or the pressure of proceeding with the review. Her original communication concern still needs an appropriate response without treating your impression of fluency as the deciding evidence.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "setup"
+      ],
+      "before": "In the record review, two weeks of medication entries for one resident are not in the medication record you expected to see. The provider says the entries are in a notebook her pharmacy gave her, which she has used for years. She brings it. The entries are there. One dose has no initials, and three entries do not show the time the dose was given. Whether the notebook itself can serve as the required record is a question for the current standard. The missing initials and times are not. Your draft visit note reads, “Provider was evasive about medication records and resistant to licensing requirements.”",
+      "after": "Two weeks of entries are absent from the record location you expected, but the provider promptly produces them in a pharmacy-supplied notebook. One entry lacks initials and three lack a time; in this exercise, the applicable standard has been checked and requires those details. Whether the notebook’s format can satisfy the record requirement remains a separate question for verification. Your draft labels the provider evasive and resistant, although the observed response was to bring the requested notebook.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "Your note now reads: “Medication entries for two weeks were kept in a pharmacy-supplied notebook. One dose on the 14th had no initials. Three entries did not show the time given.” The correction order cites the missing initials and times. You email the person or area responsible for the medication standard to ask whether the notebook can serve as the required record. Your supervisor reviews the note and the order and has no questions. A licensor who visits in two years will see what happened, not your read of the provider’s attitude.",
+      "after": "The note identifies the pharmacy notebook and the specific entries lacking initials or times, separating those observations from the unresolved format question. You submit the proposed order under the verified standard for supervisory review and refer the notebook question to the responsible area. The reviewed finding states its factual basis, while any necessary follow-up and review information remain part of the licensing process. A clearer note does not guarantee how a future reader will interpret the whole file.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "To the next licensor, or an investigator, a word like “resistant” becomes the starting point. The provider would carry it into every future visit.",
+      "after": "Unsupported labels can influence later review, but the actual effect on a particular reader is unknown. Give the record a clear factual basis and correct inaccurate descriptions through the records procedure.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "You send the note and the correction order to your supervisor. The order is accurate. But the first thing anyone will read in the provider’s file is that she was evasive and resistant. An investigator looking at an unrelated complaint later would start from that frame. The provider, who brought the notebook as soon as you asked, would never see why her file reads that way.",
+      "after": "You submit an order addressing the verified missing details alongside a note that still labels the provider evasive and resistant without supporting observations. The supervisor can examine that discrepancy before issuance, but the draft already contains an unsupported account that needs correction. You do not know which part a future reviewer will read first or what conclusion they will draw.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The provider is relieved. But the standard exists so every dose can be traced, and some of these doses cannot be fully traced. You send your draft note, still containing “evasive,” to your supervisor with no correction order. Respect for her experience did not change what the standard requires, and the note still describes her attitude.",
+      "after": "You submit the draft note without a proposed correction order, leaving the verified documentation issue unaddressed through the required review process. The note also retains the unsupported attitude description, so omitting the citation has not corrected your account of the provider. Her prior record and the notebook’s usefulness do not resolve the missing details identified under the applicable standard.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        1,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The provider looks puzzled. “The pharmacy gave me the notebook,” she says. “It is easier.” The question had nothing to do with the record, and it suggested her background was the problem. You send your supervisor the draft note as it was, with the order.",
+      "after": "The provider explains that the pharmacy supplied the notebook and that she finds it easier to use. Her answer gives a practical reason for the format without establishing that cultural background is relevant to the documentation issue. You nevertheless submit the unchanged attitude description with the proposed order, leaving both the unsupported language and the format question for review.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You say, “She did not hide anything. I wrote what it felt like, not what happened.” You rewrite the note: the pharmacy notebook, the missing initials, the missing times. You find “resistant” also appears in your visit notes in the case system, and you fix that too. You ask the person or area responsible whether the notebook can serve as the required record. Your supervisor clears the correction order. The record now says what happened.",
+      "after": "You acknowledge that the provider produced the notebook and revise the draft to identify the actual missing details and the unresolved format question. You find the same unsupported description in the case system and correct it through the approved records procedure, preserving the required history of the change. Your supervisor clears the order based on the verified findings, while you seek an answer about whether the notebook format satisfies the standard. You also check where the earlier description was shared so any necessary correction reaches those recipients.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For your supervisor, clearing an order means standing behind it. A note he can defend with facts protects him, you, and the provider.",
+      "after": "The supervisor needs evidence supporting the order and an accurate record of corrections. Preserving the required history matters as well as changing the current wording.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "Your supervisor asks you to name the facts. You struggle to find any. He asks you to remove the word and cite the violation, and he clears the order once you do. The note changes, but only because he insisted. The habit that produced the word is untouched.",
+      "after": "Your supervisor asks for the observations supporting the label, and you cannot identify conduct beyond the provider producing the notebook. You revise the note and citation as directed before the supervisor clears the order, but have not checked whether the earlier account appears elsewhere. That correction establishes what changed in this draft, not whether your underlying assumptions or other records have been examined.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        2,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "Your supervisor reads the new word and sighs. “Reluctant” still describes her attitude, not what happened. She brought the notebook as soon as you asked. The note comes back to you a second time, and the exit interview starts late.",
+      "after": "Your supervisor returns the revised draft because reluctant still describes an attitude unsupported by the provider’s prompt production of the notebook. The note needs an account of the evidence before the order can be cleared, and the review takes longer as a result. A gentler label has not resolved the factual problem or answered the separate format question.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "setup"
+      ],
+      "before": "At the exit interview, you explain the correction order: every dose must be initialed and show the time given. The provider listens, then says, “In the review you said I did not keep the record. I kept every entry. They are in the other book. Eleven years, and no problems. You make me sound careless.” She is upset. The violation is real. Her account of what she did is also real. Whether an interpreter is on the line depends on what you arranged earlier. This is the part the provider asked for help with.",
+      "after": "Before the exit interview, your supervisor requires factual wording and clears an order addressing the verified missing details, including after any earlier draft was returned. That review does not establish that every unsupported description elsewhere has been corrected or that the notebook-format question has been answered. The provider challenges an earlier spoken statement that she had not kept the entries, pointing out that she produced them in the other book. Any interpreter request left unmet still needs to be addressed for this substantive discussion, alongside applicable safety and procedural deadlines.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "consequence"
+      ],
+      "before": "You say, “You are right. You kept every entry. I said you did not keep the record, and that was not accurate. The order is about the missing initials and times.” You tell her you will find out whether the notebook can serve as the required record, and let her know. She asks whether the order goes in her file. You say yes, and explain how she can request a review if she disagrees, and whom to contact. If no interpreter has joined, you offer to set a short follow-up call with one, so she can ask about the order in the language she chose. You ask what would make initials and times easier to record. She says she will initial and time each dose as she gives it. She is still unhappy about the order. She also says, “Thank you for saying that.”",
+      "after": "You acknowledge that she kept the entries in another book and correct your earlier statement, while distinguishing that fact from the verified missing details. If the interpreter request remains unmet, you arrange appropriate support before continuing the substantive explanation, coordinating any urgent duties and deadlines through the required process. You explain the order, its actual review route and applicable deadlines without inventing a waiver or promising that the notebook format will be accepted. You document the correction, confirm how she can ask further questions and commit to returning the verified answer about the notebook.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "feedback",
+        0,
+        "text"
+      ],
+      "before": "You named the specific inaccuracy without asking her to make you feel better, and you did not give up the standard to smooth things over. Explaining her review route, in a language she can use, respects her rights in the process. Build on it by bringing her the answer about the notebook, and checking at follow-up that each dose is initialed and timed.",
+      "after": "You corrected your description while retaining a finding supported by the applicable standard. Provide appropriate communication support and accurate review information, then follow through on the outstanding format question.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        0,
+        "feedback",
+        1,
+        "text"
+      ],
+      "before": "For the provider, eleven years of care is part of who she is as a provider. Hearing you correct the specific word matters, even with the order in place.",
+      "after": "The provider has identified a specific inaccuracy that merits a specific response. Acknowledge her account without assuming that the correction removes her disagreement or restores confidence in the process.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        1,
+        "consequence"
+      ],
+      "before": "The provider says, “I know it applies to everyone. I am saying what you said about me was not true.” You repeat that it is not personal. She says nothing more and signs where you show her. The order is accurate. Her correction was never answered.",
+      "after": "The provider repeats that she is correcting your description rather than claiming the standard does not apply, and you respond again that the order is not personal. The factual inaccuracy remains unanswered, while any unmet interpreter request and review information still require attention. Her later silence or acknowledgment would not establish agreement with your account or understanding of the order.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        2,
+        "consequence"
+      ],
+      "before": "The provider is relieved. Your supervisor is not. He reminds you that one dose has no initials and three entries have no times. The order is reissued the next week, now with a note that it was withdrawn and issued again. The provider is more confused than before, and the repair you meant to offer has become a second surprise.",
+      "after": "You announce withdrawal based on the provider’s history and your wish to repair the interaction, without using the authorized review process for the verified finding. Your supervisor directs you to correct that assurance and handle the order through the applicable procedure, with its basis and status explained accurately to the provider. The records issue remains, and your additional promise now needs correction alongside the original description.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    },
+    {
+      "path": [
+        "decisions",
+        3,
+        "choices",
+        3,
+        "consequence"
+      ],
+      "before": "The provider says it is fine, because you seem to need her to say so. The conversation is now about how you feel. She still does not know what you got wrong, or how to ask for a review of the order. You leave with her reassurance and without giving her the answer she needed.",
+      "after": "She says it is fine after your extended apology, but you have not identified the factual correction or explained the order’s review route. Her response does not establish why she said it or that the substantive issues are settled. You still need to address the inaccurate account, communication support and applicable review information without making reassurance from her a condition of finishing the visit.",
+      "reason": "Scope fictional standards, preserve record correction and language access, and separate observation from inferred attitude."
+    }
+  ]
+}
