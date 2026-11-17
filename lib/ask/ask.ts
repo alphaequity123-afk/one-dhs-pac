@@ -5,7 +5,7 @@ import { graphContext, relatedFor, retrieve, type RelatedResource, type Retrieve
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
 import functionalContexts from "@/data/workforce/functional-context.json";
-import { occupationalContext } from "./occupational-context";
+import { occupationalContext, workFunctionSignals } from "./occupational-context";
 import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
@@ -47,7 +47,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length) {
     t = Date.now();
-    const general = await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion) }), onProgress);
+    const general = await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }), onProgress);
     mark("answer_ms", t);
     return finish(question, { answer: general, citations: [], outcome: "answered", timings, retrieved: 0, related: [] }, started, [], family);
   }
@@ -80,6 +80,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     area: area ? areaTitle(area) : null,
     functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null,
     occupationalContext: occupationalContext(searchQuestion),
+    functionSignals: workFunctionSignals(searchQuestion),
     connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
   };
   const evidence: EvidencePassage[] = chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl }));
