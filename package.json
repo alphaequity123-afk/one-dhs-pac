@@ -19,7 +19,7 @@
     "deploy:prepare": "npm run db:migrate && npm run kb:load -- --no-embed && npm run kb:blocks && npm run kb:embed",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db/migrate.ts",
     "ask:eval": "node --env-file-if-exists=.env.local scripts/eval/run.ts",
-    "media:check": "node scripts/media/check-releases.ts",
+    "media:check": "node scripts/media/check-releases.ts && node scripts/media/check-guide-videos.ts",
     "workforce:tag": "node --env-file-if-exists=.env.local scripts/workforce/tag.ts"
   },
   "dependencies": {

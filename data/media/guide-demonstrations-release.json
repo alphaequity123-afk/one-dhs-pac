@@ -1,0 +1,289 @@
+{
+  "voice": "Geffen",
+  "approved_profile_sha256": "e90c5f79ba2e53059dfc52d68e270f26d71255f1fc6d76fb9ba209fd2a95ba6c",
+  "approved_reference_sha256": "aa3f6f17d9f977e2a24768a863b280b310b7b3020153c09a7c863695e415a959",
+  "figures": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8"
+  ],
+  "figure_hashes": {
+    "C1": "af42ef36a0db32e799fd0073226e704905cf3189ad2bc9d6820b8a0a450ae8a0",
+    "C2": "4c7446c17d0572d35db9f665e43c6383f128e4f0ee30ea5d1c172bb35f644e1e",
+    "C3": "056f228f12826f16f5045e735847f8a886b0e5426f50e04cc058237b70f3e7fd",
+    "C4": "3cb112ffcc5215d9f81fb3046efa103ad0778bf5199a0e364dea5563da87b71f",
+    "C5": "477566c44d6a2c0dc72d441494619c4ca8d447a6f0fa72c2b4a7d98490d1ef05",
+    "C6": "7c1e21374a0a25c4145122ea63cdd410e0616234401744670c398cc9346a24d5",
+    "C7": "80eac646012831b31713c0476ac0f92e492e90b6d8825ae9f78dd78f0a6f79a3",
+    "C8": "ba7013f2e1f0309f7a9d96d3adc7e9879c87b91fc6aa7bc5143932856fa41419"
+  },
+  "entries": [
+    {
+      "id": "ask-workflow",
+      "duration": 49.168333,
+      "narration": [
+        "Start with a specific work question. Leave out names and private information.",
+        "Choose Ask and read the guidance. This example concerns participation in team meetings.",
+        "Review the linked sources before relying on the answer.",
+        "After practice, add your draft notes and ask for a focused revision.",
+        "Compare the revised plan with your starting question. Confirm responsibilities before using it.",
+        "Use Back to learning pathway to continue your learning."
+      ],
+      "files": {
+        "mp4": "b8404125692d03b18359a590e559920c7ae7d0e7b69d6011b13e48d3544443aa",
+        "png": "8a69bc91914988c750e7253154d72356618f2918d0610224b435dc35ab51b198",
+        "vtt": "aee1ebf168c973d6de4e5ac94edef50b68b88e9b8e911ebdf56c981652194818",
+        "txt": "8d0e7db5bea3bdc147c3343e5f02fd833927f72d8c38089694dcc82ffe6d235d"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "interpret-evidence",
+      "duration": 57.010333,
+      "narration": [
+        "In Learn, search for your role. Choose Data, research and evaluation.",
+        "Choose Interpret data and explain findings.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "16d7c72d020b3278413628165834085c04f5a7aa25787d5dd80b5ccadd1f036f",
+        "png": "8e98614aa7d9ba52c1dc94421e5823532259905ec29bd120b5bed99a39923c12",
+        "vtt": "3c264806a28055bf9ff8dbcf688deb6b0987bb40fb99e2c10720dd22577207be",
+        "txt": "3e7db72bdf2c803bd4e5084a95ae6761547eed146181786aa9a49c8ff669bfae"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "write-policy",
+      "duration": 58.68,
+      "narration": [
+        "In Learn, search for your role. Choose Enterprise professional services.",
+        "Choose Write or revise policy and guidance.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "bf0197308c1e9eeabaa133c6db3683bf8b9a21fbc1bbe44c385ad9f144dbc14f",
+        "png": "e7bf613b4d5e29f25d88ac4020efe95a4be0b571670abd4456d17ceca66e6db2",
+        "vtt": "814ac541a1f6991efa9c9c6682f3527dc29844c91d3074b15a0bbfd063ffa391",
+        "txt": "22ac6053dd882685e9bdf41c0527798a353a7062b0587c9926bae43d941ad46c"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "design-service",
+      "duration": 61.72,
+      "narration": [
+        "In Learn, search for your role. Choose Policy and program professionals.",
+        "Choose Design a program or service.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "46dc3ba60211b6816a946e0ad781a0e5e9810948fec62e6c193e7828702e002a",
+        "png": "f49bd586ab169f5ebf02cf604deb26359438ccce029b3af3e0a150d3e6e93b8b",
+        "vtt": "d71e2ebd9b39e80a62a0e8d7abdf8d7a6f70efda2495012e3ead2ac00aa67121",
+        "txt": "cae7530ac725177b62049184bfc36d600f94f1d00b9d088b1c4de18d38827718"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "hire-fairly",
+      "duration": 59.810333,
+      "narration": [
+        "In Learn, search for your role. Choose Managers and directors.",
+        "Choose Make fair hiring decisions.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "d32d96f81f670a2b7086a5d56795bc24c4f7e700d3828f6eada5158b2b80b39c",
+        "png": "e7b3e2d22eb8ef3448d5b2e53355ca42b9e4fc73a8f25cfc28afc5fab217cd97",
+        "vtt": "b85a11800ab02ea94eba5b1ee819583dd9ef693354526acbc82c73a6b2f8da9d",
+        "txt": "60ed975abc6e2f54ba1034b4c1352e8e5b43cb17ea835210139dd068421da2e2"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "support-team",
+      "duration": 59.748333,
+      "narration": [
+        "In Learn, search for your role. Choose Supervisors.",
+        "Choose Support a team and respond to concerns.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "728b8b03cb299f812d8c53c93ac02208bac738fa5956a67e59a3a7366ddbaf69",
+        "png": "545a4db85340a681d55b935dc78563e4dd6ab23507618a88f7120678ef227713",
+        "vtt": "3da3230080b081dcdd77a3f7ef0d0620cbfc26e2cfa0a2db57e50717c256b9f6",
+        "txt": "beab4f449944eac7f1b21291594a4e4e2ddebb1666f3d6c128b6052709952851"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "lead-change",
+      "duration": 59.801333,
+      "narration": [
+        "In Learn, search for your role. Choose Executive leadership.",
+        "Choose the organizational change pathway.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "ff62be289c2ab88c923594e6ded445764104761fc8706edc0b680aace3ef5381",
+        "png": "d5776b368badf6c3d4b9cb786acabe784c6ce89ad67f6d2f2d0423090ddea933",
+        "vtt": "eb33ce54ab081adf82e91153b9e342ca669068f1c3fe94ba58395bc0414b9501",
+        "txt": "82e49e859e30862a6c1d59f30b444c8f47db00cca441ebb88ffa001a5a1e4d5b"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "communicate-accessibly",
+      "duration": 58.6,
+      "narration": [
+        "In Learn, search for your role. Choose Administrative and technical support.",
+        "Choose Make information and meetings accessible.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "f3e9f7696492aa60076fedaec4b08d56e5ad03f1b36a02dbdef84b26f78b5312",
+        "png": "6c8c984f9a227c7819c7b4e41de310b40c5a889c91577ec93ac367bccbf218d0",
+        "vtt": "ce820ce51b7003b8a2253e45e47a7a4a802582c96f7f4b4e6553650df08f8505",
+        "txt": "74a61bfd020c0c9eae04b70c34eaab9de9eda74e7d1a75b6020e8abc01289c59"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "support-choice",
+      "duration": 56.939333,
+      "narration": [
+        "In Learn, search for your role. Choose Eligibility and direct public service.",
+        "Choose Explain options and support informed choice.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "a7bb55c039fb2865d3a8981fe95165b89869246b271e84aa316b75ad179d6d1c",
+        "png": "a55fd30009f56772319bd47ef0b40befc931e550614000be3a4c8aa2323278a8",
+        "vtt": "913bea331c41fd03fc66c2331ab992a70f6609f1bdda446d52848f1994f8a983",
+        "txt": "a8815ae8d0bfc41ef794c0db2d32e15ebdd706db1ae84052edad9bb8c258a82a"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "review-oversight",
+      "duration": 57.96,
+      "narration": [
+        "In Learn, search for your role. Choose Licensing, investigations and program integrity.",
+        "Choose Review oversight and program integrity.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "9fe6b020bf4ef5655fc2cb3d88d99078d62e51c2afc557ca7a6075b55df11c44",
+        "png": "9672ea3eba166817db001ee0f0e4eeee9343b9f8cd1c202379818ec5fa4a6014",
+        "vtt": "c6844a9c7060d4981a4d11fd31980da72f8b9ea6c35a111456c622bc4760ca68",
+        "txt": "5dff5961aa2a4bfb1e5ce6759ef97da4d4dd09cbf887eeb7bc619ffabbfb5ae4"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "fund-services",
+      "duration": 58.24,
+      "narration": [
+        "In Learn, search for your role. Choose Finance, contracts and grants.",
+        "Choose Review budgets, grants and contracts.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "f262f80aa1bf220dbef044efd868e6deaec170d19379161276236008a0971ee1",
+        "png": "2c0e4d0185120341d3e5274e09a0db7d7f2374f887fa32f8f3fd49220bc36eb7",
+        "vtt": "6fb7ae1c115034e4367c0c0ef367e85a0fffd5bb75f0a5276967166d22e60a4e",
+        "txt": "9d207b108dfcab4dd7216f0437e891d5b0dc6f49c2bee37b24a52bc32b0e7eff"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    },
+    {
+      "id": "engage-community",
+      "duration": 57.469333,
+      "narration": [
+        "In Learn, search for your role. Choose Policy and program professionals.",
+        "Choose Plan meaningful community engagement.",
+        "Review the two courses and the guided practice.",
+        "Open the first course. After reviewing its lessons, choose Next.",
+        "After the second course, choose Apply to open the practice.",
+        "Prepare your notes. Leave out private information and confirm authority before acting.",
+        "Use Back to learning pathway to return to your task.",
+        "Open Ask to refine your notes. Review the sources and return to your learning."
+      ],
+      "files": {
+        "mp4": "e89c5adc4af3975e42e3b03f3ee1e4bd9261cb0ea9ac298349238038892d9361",
+        "png": "6f87bfce5ae3f73d5a0fb2c700ef7c2c4fb92678953e770a6341cb40f3e96e0e",
+        "vtt": "8720bdede0f17a2a3f5556adde541421978851ecfad368fdfb7e86898ddebff4",
+        "txt": "9b655a630a295c287caa54d5fd3a9d0137186f4df7c645c7e355ecf43b2e0f94"
+      },
+      "audio_codec": "aac",
+      "decoded": true
+    }
+  ]
+}

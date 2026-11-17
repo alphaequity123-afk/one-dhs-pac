@@ -1,0 +1,10 @@
+.user-guide > p,
+.user-guide section > p,
+.user-guide article > p,
+.user-guide details {
+  max-width: 46rem;
+}
+.user-guide video { border: 1px solid #b5c5d4; border-radius: 4px; }
+.user-guide details { margin-block: 1rem; }
+.user-guide summary { cursor: pointer; font-weight: 600; }
+.user-guide li { margin-block: .4rem; }
