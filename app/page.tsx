@@ -27,7 +27,7 @@ export default function HomePage() {
       <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
-        <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
+        <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
     </section>

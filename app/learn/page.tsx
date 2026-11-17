@@ -6,7 +6,7 @@ import { Unavailable } from "@/components/unavailable";
 import { LearningRoleFinder } from "@/components/learning-role-finder";
 import { LearningPathways } from "@/components/learning-pathways";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
-import { LEARNING_PATHS, learningHref, practiceHref } from "@/lib/learning/paths";
+import { LEARNING_PATHS, learningHref, practiceHref, pathwayAskHref } from "@/lib/learning/paths";
 import { learningCatalog, learningCounts, pathwayCourses, COURSE_PAGE_SIZE } from "@/lib/learning/catalog";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }) {
@@ -47,6 +47,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
         const course = steps.find(c => c.slug === step.slug);
         return <li key={step.slug}><span className="meta">Step {index + 1}</span><h2>{course ? <Link href={`/r/${course.slug}?path=${task.id}${family ? `&family=${family.id}` : ""}`}>{course.title}</Link> : "Course currently unavailable"}</h2><p>{step.purpose}</p>{course?.tier ? <span className={`pill ${course.tier}`}>{tierLabel(course.tier)}</span> : null}</li>;
       })}<li><span className="meta">Apply the learning</span><h2><a href={practiceHref(task, family?.id)}>{task.practice.title}</a></h2><p>{task.practice.purpose}</p></li></ol>
+      <p><Link href={pathwayAskHref(task, family?.id)}>Ask about this pathway</Link></p>
       <p><Link href={learningHref({ family: family?.id }) + "#tasks"}>Choose another task</Link> · <Link href={learningHref({ family: family?.id, browse: "all" })}>Browse courses</Link></p>
     </section> : null}
     {!task ? <form action="/learn" method="get" className="learning-search" role="search" aria-label="Search courses">

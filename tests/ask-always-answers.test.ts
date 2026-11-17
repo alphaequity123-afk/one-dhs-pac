@@ -4,10 +4,11 @@ import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, answerFromPassages } 
 const passage = (n: number, content: string) => ({ n, passageId: n, slug: `s${n}`, title: `Title ${n}`, parentTitle: n === 1 ? "Course" : null, heading: "", content, sourceUrl: null });
 
 describe("Ask always answers", () => {
-  it("tells the writer to answer every question and never to send a stock notice", () => {
+  it("asks for useful guidance while making unsupported requirements and uncertainty clear", () => {
     for (const text of [ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS]) {
-      expect(text).toContain("Always answer the question");
-      expect(text).toContain("Never reply that you cannot answer");
+      expect(text).toMatch(/always respond .*helpfully/i);
+      expect(text).toMatch(/say what remains uncertain/i);
+      expect(text).toMatch(/never invent an answer or imply an unsupported requirement/i);
     }
     expect(ANSWER_INSTRUCTIONS).not.toContain("Use only the numbered passages");
   });

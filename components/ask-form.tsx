@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
+import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Related = { slug: string; title: string };
@@ -10,7 +11,7 @@ type Turn = { question: string; answer: string; citations: Citation[]; outcome: 
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ compact = false, initialQuestion = "" }: { compact?: boolean; initialQuestion?: string }) {
+export function AskForm({ compact = false, initialQuestion = "", returnTarget }: { compact?: boolean; initialQuestion?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const router = useRouter();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -24,9 +25,13 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
   // A question carried over from another page is asked once, then forgotten.
   useEffect(() => {
     if (compact) return;
-    let pending: string | null = null;
-    try { pending = sessionStorage.getItem(PENDING); sessionStorage.removeItem(PENDING); } catch { /* nothing carried over */ }
-    if (pending) { setQuestion(pending); setTimeout(() => form.current?.requestSubmit(), 0); }
+    let pending: string | null = null; let reviewDraft: string | null = null;
+    try { reviewDraft = sessionStorage.getItem(ASK_REVIEW_DRAFT_KEY); sessionStorage.removeItem(ASK_REVIEW_DRAFT_KEY); pending = sessionStorage.getItem(PENDING); sessionStorage.removeItem(PENDING); } catch { /* nothing carried over */ }
+    if (reviewDraft) {
+      const draft = readAskReviewDraft(reviewDraft);
+      if (draft) { setQuestion(draft.question); if (draft.attachment) setAttachment(draft.attachment); }
+      else setError("The review draft could not be opened. Return to your work and try again.");
+    } else if (pending) { setQuestion(pending); setTimeout(() => form.current?.requestSubmit(), 0); }
   }, [compact]);
 
   async function submit(event: React.FormEvent) {
@@ -87,6 +92,15 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
     finally { setBusy(false); }
   }
 
+  function bringFeedback(turn: Turn) {
+    if (!returnTarget) return;
+    if (!turn.answer.trim() || turn.answer.length > 12000) { setError("This answer is too long to carry back. Copy the parts you want to use."); return; }
+    const sources = turn.citations.slice(0, 8).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => ({ n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title, slug: citation.slug }));
+    try { sessionStorage.setItem(askFeedbackKey(returnTarget.kind, returnTarget.id), JSON.stringify({ text: turn.answer, sources })); }
+    catch { setError("This browser could not carry the feedback back. Copy the parts you want to use."); return; }
+    window.location.assign(returnTarget.href);
+  }
+
   return <div>
     {turns.map((turn, i) => <article className="answer" key={i} aria-labelledby={`answer-${i}`} aria-busy={busy && i === turns.length - 1}>
       <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
@@ -97,6 +111,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
         {c.sourceUrl ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original source</a></> : null}
         <blockquote>{c.excerpt}</blockquote>
       </li>)}</ol></div> : null}
+      {returnTarget && i === turns.length - 1 && !busy ? <p><button type="button" className="button secondary" onClick={() => bringFeedback(turn)}>Bring feedback back to my work</button></p> : null}
       {turn.related?.length ? <div className="related"><h3>Read next</h3><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></div> : null}
     </article>)}
     <form ref={form} onSubmit={submit} style={{ marginTop: "1.25rem", maxWidth: "48rem" }}>
@@ -111,7 +126,8 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
       {!compact ? <div style={{ marginTop: ".75rem" }}>
         <input ref={fileInput} type="file" id="ask-attachment" aria-label="Choose a file to attach" accept=".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.png,.jpg,.jpeg,.webp,.mp3,.wav,.m4a,.mp4,.webm" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
         <button type="button" className="button" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach a file" aria-describedby="ask-attachment-help" disabled={busy}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle" }}><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg></button>
-        {file ? <span> {file.name} <button type="button" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>Remove attachment</button></span> : null}
+        {file || attachment ? <span> {file?.name ?? attachment?.title} <button type="button" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>Remove attachment</button></span> : null}
+        {!file && attachment ? <details className="transcript" open><summary>Review your working notes</summary><label htmlFor="ask-working-notes">Notes for Ask to review</label><textarea id="ask-working-notes" rows={10} maxLength={50000} value={attachment.text} disabled={busy} onChange={event => setAttachment({ ...attachment, text: event.target.value })} /></details> : null}
         <p className="meta" id="ask-attachment-help">Attach one document, image, audio or video file up to 20 MB. Use only public or appropriately de-identified material approved for this purpose. Choosing Ask reads the file to answer your question. Video is sampled, and audio and video are limited to the first five minutes.</p>
         {attachment?.note ? <p className="meta">{attachment.note}</p> : null}
       </div> : null}

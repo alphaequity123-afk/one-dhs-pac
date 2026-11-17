@@ -18,8 +18,8 @@ export function playerParts(course: AddedCourse, manifest: MediaManifest | undef
  * A course written after the export, or one of its parts. The video sits directly under the title so it is in view
  * without scrolling; everything else on the page works without the media.
  */
-export function AddedCourseView({ course, part, title, summary, header, manifest = mediaFor(course.slug) }: {
-  course: AddedCourse; part: AddedPart | null; title?: string; summary?: string; header?: ReactNode; manifest?: MediaManifest;
+export function AddedCourseView({ course, part, title, summary, header, after, manifest = mediaFor(course.slug) }: {
+  course: AddedCourse; part: AddedPart | null; title?: string; summary?: string; header?: ReactNode; after?: ReactNode; manifest?: MediaManifest;
 }) {
   const media = playerParts(course, manifest, part);
   const parts = part ? [part] : course.parts;
@@ -51,6 +51,7 @@ export function AddedCourseView({ course, part, title, summary, header, manifest
         </div>)}</div>
       </details>
     </section>)}
+    {after}
     {part
       ? <p>{course.parts.filter(p => p.slug !== part.slug).map(p => <span key={p.slug}><Link href={`/r/${p.slug}`}>Part {p.number}. {p.title}</Link>. </span>)}<Link href={`/r/${course.slug}#sources`}>Sources</Link> are on the course page.</p>
       : course.sources.length ? <section id="sources" aria-labelledby="sources-title">

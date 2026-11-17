@@ -14,6 +14,8 @@ import { resourceImage } from "@/lib/kb/resource-images";
 import { trainingResourceHref } from "@/lib/kb/training-resources";
 import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
+import { resourceAskHref } from "@/lib/learning/ask-links";
+import { AppliedLearning } from "@/components/applied-learning";
 
 export const dynamic = "force-dynamic";
 
@@ -42,10 +44,11 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
   </div>;
   const trainingHref = trainingResourceHref(resource.legacy_id, trainings());
-  const ownerLink = <>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
+  const ownerLink = <><p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
+  const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{learningContext}{pills}{ownerLink}</>} />;
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{learningContext}{pills}{ownerLink}</>} after={applied} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   return <div className="shell">
@@ -67,6 +70,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
       <div className="reading resource-body"><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /></div>
     </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /></div> : null}
+    {applied}
     {resource.source_url ? <p className="meta">Original source: <a href={resource.source_url} rel="noreferrer">{resource.source_name || resource.source_url}</a></p> : null}
   </div>;
 }

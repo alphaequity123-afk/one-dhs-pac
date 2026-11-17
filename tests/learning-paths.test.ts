@@ -3,7 +3,7 @@ import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { JOB_FAMILY_IDS } from "../lib/workforce/matrix";
-import { LEARNING_PATHS, matchingFamilies, pathsForFamily, learningHref, practiceHref } from "../lib/learning/paths";
+import { LEARNING_PATHS, matchingFamilies, pathsForFamily, learningHref, practiceHref, pathwayAskHref, PATHWAY_ASK_QUESTIONS } from "../lib/learning/paths";
 import decisions from "../data/kb/decisions.json";
 import review from "../data/workforce/learning-level-review.json";
 
@@ -63,5 +63,25 @@ describe("learning navigation and source coverage", () => {
   });
   it("does not carry an unrecognized role", () => {
     expect(practiceHref(LEARNING_PATHS[0], "unknown")).not.toContain("learningFamily");
+  });
+});
+
+describe("Ask from a learning pathway", () => {
+  it("offers a task-specific question and preserves the return context for every pathway", () => {
+    const questions = new Set<string>();
+    for (const path of LEARNING_PATHS) {
+      const url = new URL(pathwayAskHref(path, path.families[0]), "https://example.test");
+      expect(url.pathname).toBe("/ask");
+      expect(url.searchParams.get("learningPath")).toBe(path.id);
+      expect(url.searchParams.get("learningFamily")).toBe(path.families[0]);
+      expect(url.searchParams.has("q")).toBe(false);
+      const question = PATHWAY_ASK_QUESTIONS[path.id];
+      expect(question?.length).toBeGreaterThan(30);
+      questions.add(question!);
+    }
+    expect(questions.size).toBe(LEARNING_PATHS.length);
+  });
+  it("does not carry an unrecognized role into Ask", () => {
+    expect(new URL(pathwayAskHref(LEARNING_PATHS[0], "unknown"), "https://example.test").searchParams.has("learningFamily")).toBe(false);
   });
 });

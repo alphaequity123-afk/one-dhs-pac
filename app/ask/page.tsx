@@ -1,14 +1,47 @@
+import Link from "next/link";
+import { JOB_FAMILIES } from "@/lib/workforce/matrix";
+import { LEARNING_PATHS, PATHWAY_ASK_QUESTIONS, learningHref } from "@/lib/learning/paths";
+import { PRACTICE_ASK_QUESTIONS } from "@/lib/learning/practice-ask";
+import { databaseConfigured } from "@/lib/db";
+import { getPublishedResource } from "@/lib/kb/resources";
 import { AskForm } from "@/components/ask-form";
 import { AutoAsk } from "@/components/auto-ask";
 
 export const metadata = { title: "Ask" };
 
-export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q } = await searchParams;
+export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
+  const { q, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = await searchParams;
+  const path = LEARNING_PATHS.find(item => item.id === learningPath);
+  const family = JOB_FAMILIES.find(item => item.id === learningFamily);
+  const resourceSlug = resource && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(resource) ? resource : undefined;
+  const communitySlug = community && /^[a-z0-9][a-z0-9-]{0,99}$/i.test(community) ? community : undefined;
+  const communitySection = communityPart && /^[a-z0-9][a-z0-9-]{0,99}$/i.test(communityPart) ? communityPart : undefined;
+  const practice = practicePath && Object.hasOwn(PRACTICE_ASK_QUESTIONS, practicePath) ? practicePath : undefined;
+  const legacyPrefixes: Record<string, string> = { resource: "/resources", reading: "/source-reading", podcast: "/podcasts" };
+  const legacyResource = legacyKind && Object.hasOwn(legacyPrefixes, legacyKind) && legacyId && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(legacyId) ? { kind: legacyKind, id: legacyId, href: `${legacyPrefixes[legacyKind]}/${legacyId}` } : undefined;
+  const selectedResource = resourceSlug && databaseConfigured() ? await getPublishedResource(resourceSlug).catch(() => undefined) : undefined;
+  const resourceTitle = selectedResource?.title.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 180);
+  const communityName = communitySlug?.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+  const suggested = resourceTitle ? `How can I apply the guidance in ${resourceTitle} to my work?`
+    : communityName ? `How can I use the ${communityName} brief to prepare for respectful engagement, ask about people's preferences, and avoid assuming that one person represents a whole community?`
+    : practice ? PRACTICE_ASK_QUESTIONS[practice]
+    : path ? PATHWAY_ASK_QUESTIONS[path.id] : undefined;
+  const practiceReturn = practice === "equity-toolkit" ? "/equity-review/toolkit" : `/practice/${practice}`;
+  const practiceContext = new URLSearchParams({ ...(path ? { learningPath: path.id } : {}), ...(family ? { learningFamily: family.id } : {}) }).toString();
+  const resourceContext = new URLSearchParams({ ...(path ? { path: path.id } : {}), ...(family ? { family: family.id } : {}) }).toString();
+  const returnTarget = practice ? { kind: "practice" as const, id: practice, href: `${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}` }
+    : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
+    : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
+    : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
   return <div className="shell">
     <p className="crumbs">Ask</p>
     <h1>Ask</h1>
-    <AskForm initialQuestion={q ?? ""} />
+    {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
+    {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
+    {legacyResource ? <p><Link href={legacyResource.href}>Return to resource</Link></p> : null}
+    {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
+    {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
+    <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} />
     {q ? <AutoAsk /> : null}
   </div>;
 }

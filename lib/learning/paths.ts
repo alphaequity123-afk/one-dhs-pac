@@ -73,6 +73,29 @@ export const LEARNING_PATHS: LearningPath[] = [
   ], practice: { href: "/practice/gp-3", title: "Plan community engagement", purpose: "Identify the open decision, participants and follow-through." } },
 ];
 
+/** A ready-to-use question for the work in each pathway; no personal information is included. */
+export const PATHWAY_ASK_QUESTIONS: Readonly<Record<string, string>> = {
+  "interpret-evidence": "How can I check whose perspectives are represented in this data, examine my assumptions, and explain the findings with their limitations?",
+  "write-policy": "How can I consider different perspectives and make policy guidance easier to use while preserving its requirements?",
+  "design-service": "How can I involve people affected by a service, question my assumptions, and adapt the design to their needs?",
+  "hire-fairly": "How can I check assumptions about communication and experience while designing an accessible, job-related hiring process?",
+  "support-team": "How can I invite different perspectives on my team and adapt how we communicate and respond to concerns?",
+  "lead-change": "How can I involve different perspectives in an organizational change and learn whether the change improves people's experience?",
+  "communicate-accessibly": "How can I check my assumptions and adapt information or a meeting to people's communication and access needs?",
+  "support-choice": "How can I explain options and ask about a person's priorities without assuming what matters to them?",
+  "review-oversight": "How can I apply requirements consistently, check assumptions and communicate respectfully during a review?",
+  "fund-services": "How can I examine who can access funding, question assumptions in the requirements and consider practical alternatives?",
+  "engage-community": "How can I invite community perspectives, avoid assumptions and adapt engagement so people can influence the decision?",
+};
+
+export function pathwayAskHref(path: LearningPath, family?: string | null) {
+  const q = PATHWAY_ASK_QUESTIONS[path.id];
+  if (!q) return "/ask";
+  const query = new URLSearchParams({ learningPath: path.id });
+  if (JOB_FAMILIES.some(item => item.id === family)) query.set("learningFamily", family!);
+  return `/ask?${query.toString()}`;
+}
+
 export function pathsForFamily(family?: string | null) {
   return family ? LEARNING_PATHS.filter(p => p.families.includes(family as JobFamilyId)) : LEARNING_PATHS;
 }
