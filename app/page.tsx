@@ -79,7 +79,7 @@ export default function HomePage() {
           <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
           <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
-          <li><Link href="/work?family=executive"><strong>Leadership and the program</strong><span>Resources for decisions that span teams and administrations.</span></Link></li>
+          <li><Link href="/learn/leadership"><strong>Leadership development</strong><span>Explore a decision you face as a colleague, a new supervisor or an experienced leader.</span></Link></li>
         </ul>
       </section>
     </div>

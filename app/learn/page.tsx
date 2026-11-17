@@ -4,6 +4,7 @@ import { outcomeAreas } from "@/lib/kb/resources";
 import { TIERS, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { LearningRoleFinder } from "@/components/learning-role-finder";
+import { LeadershipSearchResults } from "@/components/leadership-search-results";
 import { LearningPathways } from "@/components/learning-pathways";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { LEARNING_PATHS, learningHref, practiceHref, pathwayAskHref } from "@/lib/learning/paths";
@@ -19,7 +20,7 @@ export const dynamic = "force-dynamic";
 type Query = Record<string, string | string[] | undefined>;
 
 export default async function LearnPage({ searchParams }: { searchParams: Promise<Query> }) {
-  if (!databaseConfigured()) return <Unavailable what="Learn" />;
+  if (!databaseConfigured()) return <><Unavailable what="The course catalog" /><div className="shell"><Link href="/learn/leadership">Open the leadership development program</Link></div></>;
   const params = await searchParams;
   const value = (key: string) => typeof params[key] === "string" ? params[key] as string : "";
   const family = JOB_FAMILIES.find(f => f.id === value("family"));
@@ -39,8 +40,9 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
     <h1>{heading}</h1>
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
     {!family && !task && !browsing ? <><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p>
-      <nav className="learning-doors" aria-label="Ways to find learning"><a className="button" href="#roles">Find my role</a><a className="button secondary" href="#tasks">Explore learning pathways</a><Link href="/learn?browse=all">Browse all courses</Link></nav></> : null}
+      <nav className="learning-doors" aria-label="Ways to find learning"><a className="button" href="#roles">Find my role</a><a className="button secondary" href="#tasks">Explore learning pathways</a><Link href="/learn?browse=all">Browse all courses</Link><Link href="/learn/leadership">Leadership development</Link></nav></> : null}
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
+    {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
     {task ? <section className="learning-path" aria-label="Suggested learning sequence">
       <p className="reading">{task.summary}</p><p className="meta">Follow the suggested sequence or begin with the step that fits your experience and current needs. Each course contributes to the task, with a guided practice to help you apply the learning.</p>
       <ol className="learning-steps">{task.steps.map((step, index) => {
@@ -57,6 +59,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
       <div><label htmlFor="course-level">Level</label><select id="course-level" name="tier" defaultValue={tier || ""}><option value="">All levels</option>{TIERS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></div></> : null}
       <button className="button" type="submit">{browsing ? "Apply filters" : "Search courses"}</button>
     </form> : null}
+    {q && !area && !tier ? <LeadershipSearchResults query={q} /> : null}
     {catalog ? <section aria-labelledby="results-title">
       <h2 id="results-title">{catalog.total} {catalog.total === 1 ? "course" : "courses"}{q ? ` matching “${q}”` : ""}</h2>
       <p className="meta">{[area?.title, tier ? tierLabel(tier) : "All levels", family ? `${family.title} recommendations first` : "All roles"].filter(Boolean).join(" · ")}</p>

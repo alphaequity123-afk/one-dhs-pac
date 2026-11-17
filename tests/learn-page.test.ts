@@ -16,6 +16,7 @@ describe("Learn journeys", () => {
     expect(html).toContain("Learning for the work you do");
     expect(html).toContain('href="#roles"');
     expect(html).toContain('href="#tasks"');
+    expect(html).toContain('href="/learn/leadership"');
     expect(html).not.toContain("<table");
   });
   it("opens the selected task immediately with course and practice links", async () => {
