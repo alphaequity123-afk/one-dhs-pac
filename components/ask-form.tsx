@@ -6,7 +6,7 @@ import { AnswerText } from "./answer-text";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Related = { slug: string; title: string };
-type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[] };
+type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; attachmentTitle?: string; attachmentNote?: string };
 
 const PENDING = "ask-pending-question";
 
@@ -18,6 +18,9 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [attachment, setAttachment] = useState<{ title: string; text: string; note?: string } | null>(null);
   // A question carried over from another page is asked once, then forgotten.
   useEffect(() => {
     if (compact) return;
@@ -34,13 +37,26 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
     if (compact) { try { sessionStorage.setItem(PENDING, q); } catch { /* the Ask page opens empty */ } router.push("/ask"); return; }
-    setBusy(true); setError(""); setStatus("Finding relevant resources and preparing an answer…");
+    setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Finding relevant resources and preparing an answer…");
     const earlier = turns;
+    let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
     try {
+      let material = attachment;
+      if (file && !material) {
+        if (file.size > 20 * 1024 * 1024 || !file.size) throw new Error("Choose a nonempty file no larger than 20 MB.");
+        const body = new FormData(); body.append("file", file);
+        const read = await fetch("/api/ask-attachment", { method: "POST", body });
+        const data = await read.json().catch(() => ({}));
+        if (!read.ok || typeof data.source?.text !== "string" || !data.source.text.trim()) throw new Error(data.error || "The attachment could not be read. Try another file.");
+        material = { title: data.source.title, text: data.source.text, ...(data.note ? { note: data.note } : {}) };
+        setAttachment(material);
+        currentAttachment = material;
+        setStatus("Attachment read. Preparing your answer…");
+      }
       const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })) }) });
+        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
@@ -74,6 +90,7 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
   return <div>
     {turns.map((turn, i) => <article className="answer" key={i} aria-labelledby={`answer-${i}`} aria-busy={busy && i === turns.length - 1}>
       <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
+      {turn.attachmentTitle ? <p className="meta">Attachment reviewed: {turn.attachmentTitle}{turn.attachmentNote ? ` — ${turn.attachmentNote}` : ""}</p> : null}
       <AnswerText text={turn.answer} turn={i} />
       {turn.citations.length ? <div className="sources"><h3>Sources</h3><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
         <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>
@@ -91,6 +108,13 @@ export function AskForm({ compact = false, initialQuestion = "" }: { compact?: b
           onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
         <button className="button" type="submit" aria-disabled={busy}>{busy ? "Working…" : "Ask"}</button>
       </div>
+      {!compact ? <div style={{ marginTop: ".75rem" }}>
+        <input ref={fileInput} type="file" id="ask-attachment" aria-label="Choose a file to attach" accept=".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.png,.jpg,.jpeg,.webp,.mp3,.wav,.m4a,.mp4,.webm" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
+        <button type="button" className="button" onClick={() => fileInput.current?.click()} aria-describedby="ask-attachment-help" disabled={busy}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle", marginRight: ".4rem" }}><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg>Attach a file</button>
+        {file ? <span> {file.name} <button type="button" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>Remove attachment</button></span> : null}
+        <p className="meta" id="ask-attachment-help">Attach one document, image, audio or video file up to 20 MB. Use only public or appropriately de-identified material approved for this purpose. Choosing Ask sends the file for processing. The extracted material and your question may be sent to an outside answer service; images and recordings may also be sent for interpretation. Video is sampled, and audio and video are limited to the first five minutes.</p>
+        {attachment?.note ? <p className="meta">{attachment.note}</p> : null}
+      </div> : null}
       <p className="meta" id="ask-help">Describe the work or decision you need help with. To protect privacy, leave out names, case details and other private information.</p>
       <p className="meta" id="ask-keyboard">Press Enter to ask, or Shift+Enter for a new line. You can also use the Ask button. Limit: 2,000 characters.</p>
       <p className="meta" role="status" aria-live="polite" aria-atomic="true">{status}</p>

@@ -10,13 +10,33 @@ export const maxDuration = 120;
 const Body = z.object({
   question: z.string().trim().min(2).max(2000),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
+  attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(50000), note: z.string().max(2000).optional() }).optional(),
 });
 
 const STREAM_TYPE = "application/x-ndjson";
+const MAX_BODY_BYTES = 1_000_000;
+
+async function readBody(request: Request): Promise<unknown> {
+  const length = request.headers.get("content-length");
+  if (length && (!/^\d+$/.test(length) || Number(length) > MAX_BODY_BYTES)) return null;
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const chunks: Uint8Array[] = []; let size = 0;
+  try {
+    while (true) {
+      const part = await reader.read(); if (part.done) break;
+      size += part.value.byteLength;
+      if (size > MAX_BODY_BYTES) { await reader.cancel(); return null; }
+      chunks.push(part.value);
+    }
+    return JSON.parse(new TextDecoder().decode(Buffer.concat(chunks)));
+  } catch { return null; }
+  finally { reader.releaseLock(); }
+}
 
 export async function POST(request: Request) {
   if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
-  const parsed = Body.safeParse(await request.json().catch(() => null));
+  const parsed = Body.safeParse(await readBody(request));
   if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
   // The selected family informs source ordering and tentative work context; it does not establish authority.
   const family = familyFromCookieHeader(request.headers.get("cookie"));
@@ -30,7 +50,7 @@ export async function POST(request: Request) {
         let open = true;
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
-          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area });
+          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment });
           send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
@@ -42,7 +62,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area });
+    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment });
     return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);
