@@ -15,7 +15,7 @@ The release also includes separately reviewed media-player and tutorial changes.
 
 ## Verification recorded
 
-- The complete agency test suite passed: **47 files, 186 tests**. Added resource-rendering and management-component coverage accounts for eight targeted tests; the full total also includes other team changes.
+- The complete agency test suite passed: **48 files, 195 tests**. Added resource-rendering and management-component coverage accounts for eight targeted tests; the full total also includes other team changes and nine regression cases for cached legacy work-area redirects.
 - TypeScript checking and the final production build passed. The build's approved media, captions, transcript and release-hash checks passed.
 - Seven targeted local production routes and two rendered management fixtures had no findings in the selected axe checks. At 200% root text size with increased line, letter, word and paragraph spacing, those pages had no document overflow; inspected controls retained a visible three-pixel focus outline in forced-colors mode.
 - Role-search matching, empty results and reset focus passed. Ask keyboard checks covered initial and follow-up questions, answer/citation focus, request failure and retry. Simulation feedback/completion/restart and opt-in/reduced-motion hero checks passed.

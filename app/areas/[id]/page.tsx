@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { legacyDomainDestination } from "@/lib/workforce/legacy-domains";
 import { cookies } from "next/headers";
 import { databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
@@ -16,11 +17,18 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 /** One administration, office or division: what concerns its work, with links up and down the organization. */
-export default async function AreaPage({ params }: { params: Promise<{ id: string }> }) {
-  if (!databaseConfigured()) return <Unavailable what="This area" />;
+export default async function AreaPage({ params, searchParams }: {
+  params: Promise<{ id: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { id } = await params;
   const area = AREAS.find(a => a.id === id);
-  if (!area) notFound();
+  if (!area) {
+    const destination = legacyDomainDestination(id, await searchParams ?? {});
+    if (destination) permanentRedirect(destination);
+    notFound();
+  }
+  if (!databaseConfigured()) return <Unavailable what="This area" />;
   const family = parseFamily((await cookies()).get(FAMILY_COOKIE)?.value);
   const door = AREA_DOORS[area.id];
   const [resources, collections] = await Promise.all([areaResources(area.id, family), areaCollections(area.id, door?.collections.map(([c]) => c) ?? [])]);
