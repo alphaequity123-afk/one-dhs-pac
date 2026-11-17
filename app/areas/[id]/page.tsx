@@ -10,6 +10,11 @@ import { AREA_DOORS } from "@/lib/workforce/area-doors";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return { title: AREAS.find(area => area.id === id)?.title ?? "Area unavailable" };
+}
+
 /** One administration, office or division: what concerns its work, with links up and down the organization. */
 export default async function AreaPage({ params }: { params: Promise<{ id: string }> }) {
   if (!databaseConfigured()) return <Unavailable what="This area" />;

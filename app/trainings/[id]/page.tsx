@@ -13,6 +13,11 @@ import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return { title: trainingById(id)?.title ?? "Training unavailable" };
+}
+
 const LEVEL: Record<string, string> = { foundational: "Foundational", intermediate: "Intermediate", advanced: "Advanced" };
 const versionTitle = (v: string) => v === "all-staff" ? "All staff" : JOB_FAMILIES.find(f => f.id === v)?.title ?? v;
 

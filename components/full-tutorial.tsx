@@ -1,19 +1,51 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import chapters from "@/data/one-dhs-workflows-chapters.json";
+import transcript from "@/data/one-dhs-workflows-transcript.json";
+import { formatTime, spokenTime } from "@/lib/media/player";
+
 export function FullTutorial() {
   const player = useRef<HTMLVideoElement>(null);
+  const [message, setMessage] = useState("");
+  const pendingSeek = useRef<number | null>(null);
+  async function playFrom(start: number, title: string) {
+    const media = player.current;
+    if (!media) return;
+    try {
+      if (media.readyState < 1) { pendingSeek.current = start; media.load(); }
+      else { pendingSeek.current = null; media.currentTime = start; }
+      await media.play(); setMessage(`Playing ${title}.`);
+    }
+    catch { setMessage(`Ready at ${title}. Use the video’s Play control to begin, or read the tutorial below.`); }
+  }
   return <article id="complete-orientation" style={{ marginBlock: "2.5rem", scrollMarginTop: "1rem" }}>
-      <h3>Using One DHS in your work: three guided scenarios</h3>
-      <p>Follow a supervisor, an analyst, and a public-service employee through three fictional work situations. Each demonstration includes short steps, a chance to practice and feedback to compare with your response.</p>
-      <h4>After this tutorial, you can:</h4>
-      <ul><li>Frame a focused work question in Ask.</li><li>Review the answer, sources and important limits.</li><li>Find a relevant job family, pathway and guided practice.</li><li>Refine working notes and check the next step before applying it.</li></ul>
-      <video ref={player} controls playsInline preload="none" width={1600} height={900} poster="/guide-videos/one-dhs-workflows.png" style={{ width: "100%", height: "auto", background: "#003865" }} aria-label="Using One DHS in your work: complete narrated tutorial">
-        <source src="/guide-videos/one-dhs-workflows.mp4" type="video/mp4" />
-        <track kind="captions" srcLang="en" label="English" src="/guide-videos/one-dhs-workflows.vtt" />
-        <a href="/guide-videos/one-dhs-workflows.mp4">Open the video</a>
-      </video>
-      <nav aria-label="Tutorial chapters"><p>Choose a chapter:</p><ul>{chapters.map(c => <li key={c.title}><button type="button" className="tool" onClick={() => { if (player.current) { player.current.currentTime = c.start; void player.current.play(); } }}>{c.title} ({Math.floor(c.start / 60)}:{String(Math.floor(c.start % 60)).padStart(2, "0")})</button></li>)}</ul></nav>
-      <p><a href="/guide-videos/one-dhs-workflows.txt" download>Download the full transcript</a></p>
-    </article>;
+    <h3>Using One DHS in your work: three guided scenarios</h3>
+    <p>Follow a supervisor, an analyst, and a public-service employee through three fictional work situations. Each demonstration includes short steps, a chance to practice and feedback to compare with your response.</p>
+    <h4>After this tutorial, you can:</h4>
+    <ul><li>Frame a focused work question in Ask.</li><li>Review the answer, sources and important limits.</li><li>Find a relevant job family, pathway and guided practice.</li><li>Refine working notes and check the next step before applying it.</li></ul>
+    <p id="tutorial-player-help">Start when you are ready. Use the video controls to pause, adjust volume, choose English captions or view fullscreen. The complete written tutorial below includes every teaching point and practice prompt; you can work through it at your own pace.</p>
+    <video ref={player} onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }} controls playsInline preload="none" width={1600} height={900} poster="/guide-videos/one-dhs-workflows.png" style={{ width: "100%", height: "auto", background: "#003865" }} aria-label="Using One DHS in your work: complete narrated tutorial" aria-describedby="tutorial-player-help" onError={() => setMessage("The video could not be loaded. You can read the complete tutorial below or try loading the page again.")}>
+      <source src="/guide-videos/one-dhs-workflows.mp4" type="video/mp4" />
+      <track kind="captions" srcLang="en" label="English" src="/guide-videos/one-dhs-workflows.vtt" />
+      Your browser cannot play this video. Read the complete tutorial below.
+    </video>
+    <p role="status" aria-live="polite">{message}</p>
+    <nav aria-label="Complete tutorial chapters"><p>Choose a chapter:</p><ul>{chapters.map(c => <li key={c.title}><button type="button" className="tool" onClick={() => void playFrom(c.start, c.title)} aria-label={`${c.title}, starts at ${spokenTime(c.start)}`}>{c.title} ({formatTime(c.start)})</button></li>)}</ul></nav>
+    <details id="complete-orientation-transcript" className="tutorial-transcript">
+      <summary>Read the complete tutorial and practice prompts</summary>
+      <p>The written version includes the on-screen teaching points and narration. The individual guides accompany the lesson visually. They do not add instructions beyond those provided here. Take as much time as you need for each practice.</p>
+      <nav aria-label="Written tutorial chapters"><ul>{chapters.map((chapter, i) => <li key={chapter.title}><a href={`#tutorial-written-${i}`}>{chapter.title}</a></li>)}</ul></nav>
+      {chapters.map((chapter, chapterIndex) => <section key={chapter.title} aria-labelledby={`tutorial-written-${chapterIndex}`}>
+        <h4 id={`tutorial-written-${chapterIndex}`}>{chapter.title}</h4>
+        {transcript.filter(scene => scene.chapter === chapter.title).map(scene => <section key={scene.title}>
+          <h5>{scene.title}</h5>
+          <button className="tool" type="button" onClick={() => void playFrom(scene.start, `${scene.chapter}: ${scene.title}`)} aria-label={`Play ${scene.chapter}: ${scene.title}, starts at ${spokenTime(scene.start)}`}>Play this step ({formatTime(scene.start)})</button>
+          <ul>{scene.bullets.map(point => <li key={point}>{point}</li>)}</ul>
+          <p>{scene.narration}</p>
+          {scene.practice_seconds ? <p><strong>Time to reflect.</strong> The recording allows {scene.practice_seconds} seconds here. Pause it if you need more time, or continue with this written version at your own pace.</p> : null}
+        </section>)}
+      </section>)}
+    </details>
+    <p><a href="/guide-videos/one-dhs-workflows.txt" download>Download the complete tutorial transcript (plain text)</a> · <a href="/guide-videos/one-dhs-workflows.vtt" download>Download the English caption file (VTT)</a></p>
+  </article>;
 }

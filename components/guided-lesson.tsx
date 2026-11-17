@@ -15,7 +15,7 @@ export function GuidedLesson({ part }: { part: AddedPart }) {
         <a href={`#${part.slug}-chapter-${i + 1}`}>{section.heading}</a>
       </li>)}</ol>
     </nav>
-    {part.sections.map((section, i) => <section className="teaching-chapter" id={`${part.slug}-chapter-${i + 1}`} key={section.heading} aria-labelledby={`${part.slug}-heading-${i + 1}`}>
+    {part.sections.map((section, i) => <section className="teaching-chapter" id={`${part.slug}-chapter-${i + 1}`} key={section.heading} aria-labelledby={`${part.slug}-heading-${i + 1}`} tabIndex={-1}>
       <p className="meta">Chapter {i + 1} of {part.sections.length}</p>
       <h3 id={`${part.slug}-heading-${i + 1}`}>{section.heading}</h3>
       {section.teaching ? <div className="teaching-screen">

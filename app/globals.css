@@ -21,7 +21,7 @@
 
 html { background: #fff; color: var(--ink); font-family: var(--sans); }
 body { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
-a { color: var(--blue-mid); text-underline-offset: .18em; }
+a { color: var(--blue-mid); text-decoration: underline; text-underline-offset: .18em; }
 a:hover { color: var(--blue); }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 h1, h2, h3 { color: var(--blue); line-height: 1.25; }
@@ -82,7 +82,7 @@ h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 .35rem; }
   .brand .brand-name { border-left: 0; padding-left: 0; }
 }
 .utilities { display: flex; gap: .5rem; align-items: center; }
-.tool { border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 999px; padding: .35rem 1rem; font: inherit; font-size: .95rem; text-decoration: none; cursor: pointer; }
+.tool { display: inline-block; border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 999px; padding: .35rem 1rem; font: inherit; font-size: .95rem; text-decoration: none; cursor: pointer; }
 .tool:hover, .tool[aria-current="page"] { background: var(--blue); color: #fff; }
 .nav { background: var(--blue); border-top: 1px solid #496e8c; }
 .nav ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0 auto; padding: 0 16px; }
@@ -123,19 +123,29 @@ main { min-height: 60vh; padding-bottom: 3rem; }
 .reading p { margin: 0 0 1rem; }
 
 form.inline { display: inline; }
-input[type=text], input[type=search], input[type=password], textarea, select { font: inherit; border: 1px solid #8f8f8a; border-radius: 6px; padding: .55rem .7rem; width: 100%; box-sizing: border-box; background: #fff; }
+input[type=text], input[type=search], input[type=password], input[type=url], textarea, select { font: inherit; border: 1px solid #8f8f8a; border-radius: 6px; padding: .55rem .7rem; width: 100%; box-sizing: border-box; background: #fff; }
 textarea { min-height: 7rem; }
+input, textarea, select, button { min-width: 0; }
+button, .button, .tool { overflow-wrap: anywhere; }
+[tabindex="-1"]:focus { outline: 3px solid var(--blue); outline-offset: 4px; }
+@media (forced-colors: active) {
+  :focus-visible, [tabindex="-1"]:focus { outline-color: Highlight; }
+  .button, .tool, .choice, .sim-choice { border: 1px solid ButtonText; }
+}
+@media (max-width: 420px) { .ask-box { flex-wrap: wrap; } .ask-box textarea, .ask-box input { flex-basis: 100%; } }
 label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .button { font: inherit; border: 0; border-radius: 6px; padding: .6rem 1.1rem; background: var(--green-strong); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
 .button:hover { background: #003865; }
 .button.secondary { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
 .button.danger { background: var(--red-strong); }
-.button[disabled] { opacity: .6; cursor: progress; }
+.button[disabled], .button[aria-disabled="true"] { opacity: .6; cursor: progress; }
 .notice { background: var(--amber-soft); border-left: 4px solid #e6c46a; padding: .8rem 1rem; margin: 1rem 0; }
 .error { background: var(--red-soft); border-left: 4px solid var(--red-strong); padding: .8rem 1rem; margin: 1rem 0; }
 
 .ask-box { display: flex; gap: .5rem; align-items: flex-end; }
 .ask-box textarea { min-height: 3.2rem; }
+.ask-box > input, .ask-box > textarea { flex: 1 1 auto; }
+.ask-box > button { flex-shrink: 0; max-width: 100%; }
 .answer { margin-top: 1.25rem; max-width: 48rem; }
 .answer p { margin: 0 0 .9rem; }
 .answer sup a, .cite { font-size: .78em; font-weight: 700; text-decoration: none; padding: 0 .15em; }
@@ -236,3 +246,11 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .cast-strip li { display: flex; align-items: center; gap: .4rem; font-size: .92rem; }
 .cast-strip img { width: 48px; height: auto; }
 .training-hero { display: block; width: 100%; max-width: 65rem; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 14px; margin: .8rem 0 1rem; }
+
+/* Source data tables preserve row/column relationships and scroll independently when magnified. */
+.table-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
+.reading-table { width: 100%; border-collapse: collapse; }
+.reading-table caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
+.reading-table th, .reading-table td { border: 1px solid #8b9ca9; padding: .55rem; text-align: left; vertical-align: top; }
+.reading-table thead { color: var(--blue); background: #e5edf6; }
+.reading-table th[scope="row"] { font-weight: 600; }

@@ -15,10 +15,10 @@ export function GuideDemonstrations() {
       <video controls playsInline preload="none" width={1600} height={1100} poster={`/guide-videos/${d.id}.png`} style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`${d.title}: narrated screen demonstration`}>
         <source src={`/guide-videos/${d.id}.mp4`} type="video/mp4" />
         <track kind="captions" srcLang="en" label="English" src={`/guide-videos/${d.id}.vtt`} />
-        <a href={`/guide-videos/${d.id}.mp4`}>Open the video</a>
+        Your browser cannot play this video. Use the written steps below.
       </video>
-      <details><summary>Follow the written steps</summary><ol>{d.steps.map((step,i) => <li key={i}>{step.replace(/^\d+\.\s*/, "")}</li>)}</ol></details>
-      <p><Link href={d.href}>Try this in the application</Link> · <a href={`/guide-videos/${d.id}.txt`} download>Download the steps</a></p>
+      <details><summary>Follow the written steps for {d.title}</summary><ol>{d.steps.map((step,i) => <li key={i}>{step.replace(/^\d+\.\s*/, "")}</li>)}</ol></details>
+      <p><Link href={d.href} aria-label={`Try ${d.title} in the application`}>Try this in the application</Link> · <a href={`/guide-videos/${d.id}.txt`} download aria-label={`Download the written steps for ${d.title}`}>Download the steps</a> · <a href={`/guide-videos/${d.id}.vtt`} download aria-label={`Download English captions for ${d.title}`}>Download captions</a></p>
     </article>)}
   </section>;
 }

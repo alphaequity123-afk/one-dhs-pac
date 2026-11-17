@@ -9,7 +9,12 @@ import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { LEARNING_PATHS, learningHref, practiceHref } from "@/lib/learning/paths";
 import { learningCatalog, learningCounts, pathwayCourses, COURSE_PAGE_SIZE } from "@/lib/learning/catalog";
 
-export const metadata = { title: "Learn" };
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }) {
+  const params = await searchParams;
+  const task = LEARNING_PATHS.find(p => p.id === params.task);
+  const family = JOB_FAMILIES.find(f => f.id === params.family);
+  return { title: task ? `${task.title} — Learn` : family ? `${family.title} — Learn` : "Learn" };
+}
 export const dynamic = "force-dynamic";
 type Query = Record<string, string | string[] | undefined>;
 

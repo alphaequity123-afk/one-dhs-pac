@@ -14,9 +14,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return <html lang="en">
     <body>
       <SiteHeader owner={owner} />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-footer"><div className="shell">
         <p>One DHS People, Access and Culture. Learning and guidance for staff; it does not replace law, approved policy or delegated authority.</p>
+        <p><Link href="/accessibility">Accessibility and help using this application</Link> · <a href="/support">Help and Support</a></p>
         <p>{owner ? <>Signed in as {owner}. <Link href="/manage">Manage resources</Link></> : <Link href="/manage/login">Owner sign-in</Link>}</p>
       </div></footer>
     </body>

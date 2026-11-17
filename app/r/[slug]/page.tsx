@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   if (!databaseConfigured()) return {};
   const resource = await getPublishedResource((await params).slug);
-  return resource ? { title: resource.title, description: resource.summary.slice(0, 160) } : {};
+  return resource ? { title: resource.parent_title ? resource.title + " — " + resource.parent_title : resource.title, description: resource.summary.slice(0, 160) } : {};
 }
 
 export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string }> }) {
@@ -65,8 +65,8 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     </> : null}
     {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context">
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
-      <div className="reading resource-body"><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} /></div>
-    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} /></div> : null}
+      <div className="reading resource-body"><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /></div>
+    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /></div> : null}
     {resource.source_url ? <p className="meta">Original source: <a href={resource.source_url} rel="noreferrer">{resource.source_name || resource.source_url}</a></p> : null}
   </div>;
 }

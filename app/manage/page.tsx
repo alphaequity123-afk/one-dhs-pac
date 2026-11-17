@@ -32,6 +32,7 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
       <div className="ask-box"><input id="manage-q" type="search" name="q" defaultValue={q ?? ""} /><button className="button" type="submit">Find</button></div>
     </form>
     <table className="grid-table">
+      <caption>Resources matching the selected status and title search</caption>
       <thead><tr><th scope="col">Resource</th><th scope="col">Type</th><th scope="col">Level</th><th scope="col">Updated</th></tr></thead>
       <tbody>{rows.map(r => <tr key={r.id}>
         <td><Link href={`/manage/${r.id}`}>{r.parent_title ? `${r.parent_title} › ` : ""}{r.title}</Link></td>

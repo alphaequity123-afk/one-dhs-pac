@@ -5,7 +5,15 @@ import { retrieve } from "@/lib/ask/retrieve";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 
-export const metadata = { title: "Library" };
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; collection?: string }> }) {
+  const { q, collection } = await searchParams;
+  if (q?.trim()) return { title: `Search results for “${q.trim().slice(0,100)}” — Library` };
+  if (collection && databaseConfigured()) {
+    const rows = await sql()<Array<{ title: string }>>`select title from collections where id = ${collection} limit 1`;
+    if (rows[0]) return { title: `${rows[0].title} — Library` };
+  }
+  return { title: "Library" };
+}
 export const dynamic = "force-dynamic";
 
 export default async function LibraryPage({ searchParams }: { searchParams: Promise<{ q?: string; collection?: string }> }) {

@@ -8,3 +8,9 @@
 .user-guide details { margin-block: 1rem; }
 .user-guide summary { cursor: pointer; font-weight: 600; }
 .user-guide li { margin-block: .4rem; }
+
+.tutorial-transcript { max-width: 50rem; }
+.tutorial-transcript h4 { color: #003865; font-size: 1.25rem; margin: 1.8rem 0 .7rem; }
+.tutorial-transcript h5 { color: #003865; font-size: 1.1rem; margin: 1.4rem 0 .6rem; }
+.tutorial-transcript section { scroll-margin-top: 1rem; }
+.tutorial-transcript button { margin-bottom: .5rem; }

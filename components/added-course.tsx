@@ -32,10 +32,10 @@ export function AddedCourseView({ course, part, title, summary, header, manifest
     <p className="reading lede-text">{summary || (part ? part.summary : course.summary)}</p>
     {parts.map(p => <section key={p.slug} id={`part-${p.number}`} className="course-part" aria-labelledby={`part-${p.number}-title`}>
       {part
-        ? <h2 id={`part-${p.number}-title`}>Key points</h2>
+        ? <h2 id={`part-${p.number}-title`}>Lesson overview</h2>
         : <h2 id={`part-${p.number}-title`}><Link href={`/r/${p.slug}`}>Part {p.number}. {p.title}</Link></h2>}
       <p className="meta">About {p.duration_minutes} minutes{p.sections.some(s => s.teaching) ? " including practice" : ""}, {p.sections.length} chapters</p>
-      {part ? null : <h3>Key points</h3>}
+      <h3>Key points</h3>
       <ul className="key-points">{p.key_points.map(k => <li key={k}>{k}</li>)}</ul>
       {p.sections.some(s => s.teaching) ? part ? <GuidedLesson part={p} /> : <p><Link className="button secondary" href={`/r/${p.slug}`}>Explore the guided lesson</Link></p> : null}
       <details className="transcript">

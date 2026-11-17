@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 import { trainingById } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const training = trainingById(id);
+  return { title: training ? `${training.title}: facilitator guide` : "Facilitator guide unavailable" };
+}
+
 /** The facilitator guide and talking points for running a training with a team or cohort. */
 export default async function FacilitatorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

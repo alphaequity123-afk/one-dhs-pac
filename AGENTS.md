@@ -13,3 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Use the owner-approved Learn introduction as the benchmark: “Learning for the work you do.” Write in a calm, warm, supportive and direct voice for experienced adults working in human services. Explain what each page offers, how it relates to their work, and the next useful action. Use familiar language with professional nuance; keep simple controls simple. Avoid robotic system phrasing, promotional enthusiasm, overfamiliarity and condescension. Warmth comes from useful guidance and respect for the reader's judgment.
 
 Apply this standard to navigation, introductions, forms, status messages, error recovery, generated answers and new learning material. Preserve official names, policy requirements, evidence, uncertainty, source quotations and recorded transcripts. Do not silently rewrite source publications or create a mismatch with approved recordings. See docs/WRITING-STANDARD.md.
+
+## Application accessibility
+
+The owner requires application-wide accessibility for this internal staff tool. Follow `docs/ACCESSIBILITY-STANDARD.md` for shared interfaces, Ask, learning, practice, media and document exports. Preserve approved branding and voice. Test meaningful keyboard and assistive-technology behavior; never infer full conformance from automated checks alone.

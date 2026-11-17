@@ -45,11 +45,11 @@ export default async function ManageResourcePage({ params, searchParams }: { par
     <h2>Status</h2>
     {uses.length ? <div className="notice"><strong>{uses.length} published {uses.length === 1 ? "resource depends" : "resources depend"} on this resource.</strong> Unpublishing or archiving it also removes its published parts from public access. Other resources remain available, but people cannot open this resource while it is unpublished or archived.
       <ul>{uses.slice(0, 8).map(u => <li key={u.slug + u.relation}><Link href={`/r/${u.slug}`}>{u.title}</Link> ({u.relation})</li>)}</ul>{uses.length > 8 ? <p>and {uses.length - 8} more.</p> : null}</div> : null}
-    <p>
+    <div className="status-actions">
       {resource.status === "draft" || resource.status === "unpublished" ? <StatusButton id={id} action="publish" label="Publish" kind="" /> : null}
       {resource.status === "published" ? <StatusButton id={id} action="unpublish" label="Unpublish" /> : null}
       {resource.status !== "archived" ? <StatusButton id={id} action="archive" label="Archive" kind="danger" /> : <StatusButton id={id} action="restore" label="Restore" />}
-    </p>
+    </div>
 
     <h2>Edit</h2>
     <form action={saveEdit} style={{ maxWidth: "52rem" }}>
@@ -61,7 +61,7 @@ export default async function ManageResourcePage({ params, searchParams }: { par
       <select id="tier" name="tier" defaultValue={resource.tier ?? ""}><option value="">None</option><option value="foundational">Foundational</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="reference">Reference</option></select>
       <label htmlFor="outcome">Outcome area</label>
       <select id="outcome" name="outcome" defaultValue={resource.outcome_area_id ?? ""}><option value="">None</option>{areas.map(a => <option key={a.id} value={a.id}>{a.title}</option>)}</select>
-      <label htmlFor="source_url">Original source link</label><input id="source_url" name="source_url" type="text" defaultValue={resource.source_url ?? ""} />
+      <label htmlFor="source_url">Original source link</label><input id="source_url" name="source_url" type="url" defaultValue={resource.source_url ?? ""} />
       <label htmlFor="note">What changed (kept in the history)</label><input id="note" name="note" type="text" />
       <p><button className="button" type="submit">Save changes</button></p>
     </form>
