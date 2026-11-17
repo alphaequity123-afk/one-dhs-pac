@@ -4,6 +4,7 @@ import { browse } from "@/lib/kb/resources";
 import { retrieve } from "@/lib/ask/retrieve";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
+import { LeadershipSearchResults } from "@/components/leadership-search-results";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; collection?: string }> }) {
   const { q, collection } = await searchParams;
@@ -34,13 +35,15 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     <h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</p>
+    {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the competencies, choose a scenario or make a plan to try an idea at work.</p> : null}
     <form action="/library" role="search" style={{ maxWidth: "40rem" }}>
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} /><button className="button" type="submit">Search</button></div>
     </form>
+    {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>
-      <h2>{results.length ? `Results for “${query}”` : `No results for “${query}”`}</h2>
+      <h2>{results.length ? `Library results for “${query}”` : `No library resources found for “${query}”`}</h2>
       {!results.length ? <p className="reading">Try a program name or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
       <ul className="list">{results.map(hit => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>

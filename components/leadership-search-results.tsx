@@ -1,0 +1,28 @@
+import Link from "next/link";
+import { leadershipPages, pageHref } from "@/lib/leadership/program";
+
+const normalize = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/** A separate set of article matches keeps course filters, library counts and Ask sources accurate. */
+export function LeadershipSearchResults({ query }: { query: string }) {
+  const words = normalize(query).split(" ").filter(Boolean);
+  if (!words.length) return null;
+  const matches = leadershipPages.filter(page => {
+    if (page.type !== "article") return false;
+    const keywords = normalize([page.title, page.contentsTitle, page.competencyId, String(page.number)].filter(Boolean).join(" "));
+    return words.every(word => keywords.includes(word));
+  });
+  const programMatch = words.every(word => "one dhs leadership development program self directed learning".includes(word));
+  if (!matches.length && !programMatch) return null;
+
+  return <section className="leadership-discovery" aria-label="Leadership development program">
+    <h2>Leadership development program</h2>
+    <p><Link href="/learn/leadership">Explore leadership development</Link> through articles, decisions and practice at your own pace.</p>
+    {matches.length > 0 && <><h3>Matching leadership articles</h3>
+      <ul className="list">{matches.slice(0, 6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{page.title}</Link></li>)}</ul>
+      {matches.length > 6 && <details><summary>Show {matches.length - 6} more matching articles</summary>
+        <ul className="list">{matches.slice(6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{page.title}</Link></li>)}</ul>
+      </details>}
+    </>}
+  </section>;
+}
