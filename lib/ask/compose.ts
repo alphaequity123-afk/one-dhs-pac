@@ -61,11 +61,12 @@ export function evidenceBlock(passages: EvidencePassage[]): string {
   return passages.map(p => `[${p.n}] ${p.parentTitle ? `${p.parentTitle} › ` : ""}${p.title}${p.heading && !p.heading.endsWith(p.title) ? ` (${p.heading})` : ""}\n${p.content}`).join("\n\n");
 }
 
-export type AnswerContext = { family?: { title: string; roles: string } | null; area?: string | null; connections?: string };
+export type AnswerContext = { family?: { title: string; roles: string } | null; area?: string | null; connections?: string; functionalContext?: { functions: string; boundary: string } | null };
 
 export function answerInput(question: string, passages: EvidencePassage[], history: Array<{ question: string; answer: string }> = [], context: AnswerContext = {}): string {
   const earlier = history.slice(-3).map(turn => `Earlier question: ${turn.question}\nEarlier answer: ${turn.answer.slice(0, 1200)}`).join("\n\n");
   const lines = [context.family ? `Reader's job family: ${context.family.title} (${context.family.roles})` : "", context.area ? `Reader works in: ${context.area}` : ""].filter(Boolean);
+  if (context.functionalContext) lines.push(`General family context, not a verified position description: ${context.functionalContext.functions} ${context.functionalContext.boundary} Use only when relevant to the question; do not assume the person performs these duties or has authority.`);
   const reader = lines.length ? `${lines.join("\n")}\n\n` : "";
   const connections = context.connections ? `\n\nConnections:\n${context.connections}` : "";
   return `${earlier ? `${earlier}\n\n` : ""}${reader}Passages:\n\n${evidenceBlock(passages)}${connections}\n\nQuestion: ${question}`;

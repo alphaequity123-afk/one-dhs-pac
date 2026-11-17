@@ -31,6 +31,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   return <div className="shell">
     <h1>Your work</h1>
     <p className="reading">Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.</p>
+    <p className="meta">Your selected job family helps order resources and gives Ask general work context. It does not define your duties or authority. Choose All staff to remove that context.</p>
     <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
     <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} />
     {areaInfo ? <p className="meta">Resources for your area: <a href={`/areas/${areaInfo.id}`}>{areaInfo.title}</a></p> : null}

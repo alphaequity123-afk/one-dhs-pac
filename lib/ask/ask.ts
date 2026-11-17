@@ -4,6 +4,7 @@ import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
+import functionalContexts from "@/data/workforce/functional-context.json";
 import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
@@ -32,6 +33,7 @@ export type AskOptions = { family?: string | null; area?: string | null };
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
   const family = options.family ?? null;
   const area = options.area ?? null;
+  const familyInfo = JOB_FAMILIES.find(f => f.id === family);
   const timings: Record<string, number> = {};
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
@@ -44,7 +46,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length) {
     t = Date.now();
-    const general = await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history), onProgress);
+    const general = await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null }), onProgress);
     mark("answer_ms", t);
     return finish(question, { answer: general, citations: [], outcome: "answered", timings, retrieved: 0, related: [] }, started, [], family);
   }
@@ -72,10 +74,10 @@ export async function ask(question: string, history: Array<{ question: string; a
   const nodes = await Promise.race([graphContext(chosen.map(p => p.resourceId), family), new Promise<[]>(resolve => setTimeout(() => resolve([]), 600))])
     .catch(error => { console.error("graph context skipped", error); return []; });
   mark("graph_ms", t);
-  const familyInfo = JOB_FAMILIES.find(f => f.id === family);
   const context = {
     family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
     area: area ? areaTitle(area) : null,
+    functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null,
     connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
   };
   const evidence: EvidencePassage[] = chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl }));

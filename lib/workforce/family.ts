@@ -1,4 +1,4 @@
-/** The reader's job family: chosen once, kept in a cookie, used only to set the order of what they see. */
+/** The reader's job family: chosen once, kept in a cookie, used to order resources and provide tentative context for Ask. */
 import { JOB_FAMILY_IDS, type JobFamilyId } from "./matrix.ts";
 
 export const FAMILY_COOKIE = "job-family";
