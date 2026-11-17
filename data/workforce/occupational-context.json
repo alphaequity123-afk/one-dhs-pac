@@ -1,0 +1,128 @@
+[
+  {
+    "role": "Management consultant or management analyst",
+    "terms": [
+      "management consultant",
+      "management analyst",
+      "business consultant",
+      "program management analyst"
+    ],
+    "functions": "Gather information about work problems, analyze alternatives, document findings and develop recommendations with the people responsible for implementation.",
+    "consultant_lens": "Clarify the question, decision owner, access to evidence and whether the engagement is advisory or includes implementation.",
+    "boundary": "A management consultant is a broad occupational comparison, not necessarily the same classification or assignment as a Minnesota Human Services Program Consultant.",
+    "source": "https://www.onetonline.org/link/summary/13-1111.00"
+  },
+  {
+    "role": "Social and community service manager",
+    "terms": [
+      "social and community service manager",
+      "community service manager"
+    ],
+    "functions": "Coordinate or supervise programs serving the public and work with community members and other stakeholders.",
+    "consultant_lens": "Explore service objectives, participant experience, staffing, constraints and how program decisions are reviewed.",
+    "boundary": "The occupation spans government, nonprofit and private employers; it does not establish a DHS manager\u2019s actual authority.",
+    "source": "https://www.bls.gov/OOH/management/social-and-community-service-managers.htm"
+  },
+  {
+    "role": "Compliance and licensing work",
+    "terms": [
+      "compliance officer",
+      "licensing analyst",
+      "licensor"
+    ],
+    "functions": "Review applications or records, assess information against applicable rules and communicate findings.",
+    "consultant_lens": "Understand the relevant standard, evidence, review process, documentation and opportunities to respond.",
+    "boundary": "Enforcement and decision authority depend on the actual role and jurisdiction.",
+    "source": "https://www.onetonline.org/link/details/13-1041.00"
+  },
+  {
+    "role": "Data scientist and analytical work",
+    "terms": [
+      "data scientist",
+      "data analyst",
+      "research analyst"
+    ],
+    "functions": "Analyze and visualize data, evaluate methods or models and communicate findings to users.",
+    "consultant_lens": "Ask about the decision, data provenance, access permissions, definitions, methods and uncertainty.",
+    "boundary": "Not every data analyst or research scientist uses the methods in this broad comparison.",
+    "source": "https://www.onetonline.org/link/details/15-2051.00"
+  },
+  {
+    "role": "Training and development specialist",
+    "terms": [
+      "training and development specialist",
+      "learning and development consultant",
+      "trainer"
+    ],
+    "functions": "Assess learning needs, design or deliver instruction and evaluate training effectiveness.",
+    "consultant_lens": "Identify the performance need, audience, learning objectives, delivery constraints and evidence of application.",
+    "boundary": "A training specialist or consultant may have a different scope and authority in a specific engagement.",
+    "source": "https://www.onetonline.org/link/summary/13-1151.00"
+  },
+  {
+    "role": "Social and human service assistance",
+    "terms": [
+      "social and human service assistant",
+      "human service assistant"
+    ],
+    "functions": "Depending on the assignment, provide information, connect people with services and support completion of forms or processes.",
+    "consultant_lens": "Explore the person\u2019s goals, access needs, handoffs, service constraints and how staff verify current information.",
+    "boundary": "This is an occupational comparison, not a statement that eligibility staff perform every listed task.",
+    "source": "https://www.onetonline.org/search/task/choose/21-1093.00"
+  },
+  {
+    "role": "Budget analyst",
+    "terms": [
+      "budget analyst",
+      "fiscal analyst"
+    ],
+    "functions": "Review budget estimates, analyze spending and accounting reports, and support fiscal planning.",
+    "consultant_lens": "Ask which budget decision is pending, what data is available, what constraints apply and who reviews the proposal.",
+    "boundary": "Actual budget responsibilities and approval rights vary by position.",
+    "source": "https://www.onetonline.org/link/details/13-2031.00"
+  },
+  {
+    "role": "Human resources specialist",
+    "terms": [
+      "human resources specialist",
+      "hr specialist"
+    ],
+    "functions": "Support recruiting and placement and may work across other human resources functions.",
+    "consultant_lens": "Clarify the HR function, applicable process, stakeholder roles and records needed to advise.",
+    "boundary": "Do not assume a specific employee has authority over a hiring or personnel decision.",
+    "source": "https://www.onetonline.org/link/summary/13-1071.00"
+  },
+  {
+    "role": "Administrative assistant",
+    "terms": [
+      "administrative assistant",
+      "office assistant"
+    ],
+    "functions": "Coordinate administrative work such as scheduling, records, correspondence and responding to inquiries.",
+    "consultant_lens": "Examine workflow handoffs, document access, scheduling needs and the information needed to support colleagues or callers.",
+    "boundary": "A comparable private-sector occupation does not establish an individual state position\u2019s duties.",
+    "source": "https://www.onetonline.org/link/summary/43-6014.00"
+  },
+  {
+    "role": "Minnesota state procurement",
+    "terms": [
+      "state procurement specialist",
+      "state procurement"
+    ],
+    "functions": "The Department of Administration describes enterprise procurement, vendor relations and contracting support as functions of its Office of State Procurement.",
+    "consultant_lens": "Clarify whether work concerns enterprise procurement, an agency purchasing process, vendor access or a specific contract.",
+    "boundary": "Office-level functions do not authorize an individual employee or establish DHS-specific delegation.",
+    "source": "https://mn.gov/admin/about/contact-us/state-procurement.jsp"
+  },
+  {
+    "role": "Minnesota labor and industry licensing and enforcement",
+    "terms": [
+      "construction licensing investigator",
+      "construction code investigator"
+    ],
+    "functions": "The Department of Labor and Industry describes construction licensing, code administration and investigation of complaints in the industries it regulates.",
+    "consultant_lens": "Distinguish the regulated program, jurisdiction, investigation process, evidence and public communication responsibilities.",
+    "boundary": "Construction oversight is a cross-agency comparison; it does not establish DHS licensing procedures or authority.",
+    "source": "https://dli.mn.gov/about-department/our-areas-service/construction-codes-and-licensing"
+  }
+]
