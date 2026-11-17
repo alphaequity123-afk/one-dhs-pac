@@ -24,3 +24,10 @@ for (const demo of demos) {
   if (!captions.startsWith("WEBVTT") || demo.steps.some(s => !captions.includes(s) || !transcript.includes(s))) throw Error(`Guide captions and transcript do not match: ${demo.id}`);
 }
 console.log("Twelve Geffen guide videos, captions, transcripts and release hashes match.");
+
+const complete = JSON.parse(read("data/media/one-dhs-workflows-release.json").toString()) as Record<string,string>;
+for (const [field, file] of Object.entries({mp4:"one-dhs-workflows.mp4",vtt:"one-dhs-workflows.vtt",txt:"one-dhs-workflows.txt",png:"one-dhs-workflows.png",chapters:"one-dhs-workflows-chapters.json"})) {
+  const hash = createHash("sha256").update(read(`public/guide-videos/${file}`)).digest("hex");
+  if (hash !== complete[field]) throw Error(`Complete tutorial media differs from verified release: ${file}`);
+}
+console.log("Complete tutorial and companion files match their release hashes.");

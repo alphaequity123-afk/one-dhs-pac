@@ -2,3 +2,5 @@
 data/media/releases/*-chapters.json -text whitespace=cr-at-eol
 public/guide-videos/*.txt -text whitespace=cr-at-eol
 public/guide-videos/*.vtt -text whitespace=cr-at-eol
+
+public/guide-videos/one-dhs-workflows-chapters.json -text whitespace=cr-at-eol
