@@ -124,6 +124,8 @@ main { min-height: 60vh; padding-bottom: 3rem; }
 
 form.inline { display: inline; }
 input[type=text], input[type=search], input[type=password], input[type=url], textarea, select { font: inherit; border: 1px solid #8f8f8a; border-radius: 6px; padding: .55rem .7rem; width: 100%; box-sizing: border-box; background: #fff; }
+/* Keep instructional examples readable on the shared white form controls. */
+input::placeholder, textarea::placeholder { color: #43566a; opacity: 1; }
 textarea { min-height: 7rem; }
 input, textarea, select, button { min-width: 0; }
 button, .button, .tool { overflow-wrap: anywhere; }
