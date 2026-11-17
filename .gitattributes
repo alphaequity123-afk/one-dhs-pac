@@ -1,2 +1,4 @@
 # Preserve the approved artifact bytes for the release checksum on every OS.
 data/media/releases/*-chapters.json -text whitespace=cr-at-eol
+public/guide-videos/*.txt -text whitespace=cr-at-eol
+public/guide-videos/*.vtt -text whitespace=cr-at-eol
