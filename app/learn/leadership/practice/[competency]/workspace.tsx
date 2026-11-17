@@ -11,6 +11,8 @@ const roleOptions: {key: Role; label: string}[] = [
 ];
 
 export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const [stepId, setStepId] = useState(scenario.start);
   const [selection, setSelection] = useState<number | null>(null);
   const [response, setResponse] = useState<PracticeChoice | null>(null);
@@ -55,6 +57,7 @@ export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
     setMessage("Your plan is ready in your browser downloads.");
   }
   return <>
+    <noscript><p>Turn on JavaScript to try the decisions and download a plan. You can still read the scenario, reflection questions and worked example below.</p></noscript>
     <div className="leadership-actions"><a href="#reflect">Go to reflection and planning</a><a href="#related-reading">Explore related readings</a></div>
     {decision ? <section aria-label="Simulation decision">
       <h2 ref={heading} tabIndex={-1}>{stepId === scenario.start ? "Your first decision" : "Your next decision"}</h2>
@@ -64,13 +67,13 @@ export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
         moveFocus.current = true;
         setResponse(decision.choices[selection]);
       }}>
-        <fieldset disabled={Boolean(response)}><legend>{decision.prompt}</legend>
+        <fieldset disabled={!ready || Boolean(response)}><legend>{decision.prompt}</legend>
           {decision.choices.map((choice, index) => <label className="leadership-choice" key={choice.label}>
             <input type="radio" name="response" value={index} required checked={selection === index} onChange={() => setSelection(index)} />
             <span>{choice.label}</span>
           </label>)}
         </fieldset>
-        {!response && <button className="button" type="submit">See what happens</button>}
+        {!response && <button className="button" type="submit" disabled={!ready}>See what happens</button>}
       </form>
       {response && <div className="choice-response"><h2 ref={feedback} tabIndex={-1}>What happens next</h2><p>{response.feedback}</p>
         <button type="button" className="button" onClick={() => go(response.next)}>{response.next === "finish" ? "Debrief this decision" : "Continue the scenario"}</button>
@@ -81,7 +84,7 @@ export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
     <section id="reflect" aria-labelledby="reflection-title">
       <h2 id="reflection-title">Reflect on your own practice</h2>
       <label htmlFor="responsibility">Which responsibility would you like to explore?</label>
-      <select id="responsibility" value={role} onChange={event => setRole(event.target.value as Role | "")}>
+      <select disabled={!ready} id="responsibility" value={role} onChange={event => setRole(event.target.value as Role | "")}>
         <option value="">Choose a perspective (optional)</option>
         {roleOptions.map(option => <option key={option.key} value={option.key}>{option.label}</option>)}
       </select>
@@ -89,7 +92,7 @@ export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
       <ul className="leadership-links" id="reflection-prompts">{scenario.reflection.map(prompt => <li key={prompt}>{prompt}</li>)}</ul>
       <p id="notes-guidance">Writing is optional. Use a fictional or de-identified example. Your notes stay on this page until you leave or reload it. Download a copy if you want to return to them.</p>
       <div className="leadership-form-row"><label htmlFor="reflection-note">My reflection</label>
-        <textarea id="reflection-note" aria-describedby="notes-guidance reflection-prompts" value={notes.reflection} onChange={e => changeNote("reflection", e.target.value)} /></div>
+        <textarea disabled={!ready} id="reflection-note" aria-describedby="notes-guidance reflection-prompts" value={notes.reflection} onChange={e => changeNote("reflection", e.target.value)} /></div>
     </section>
     <section aria-labelledby="plan-title"><h2 id="plan-title">Try a change at work</h2>
       <p>A SMART goal is specific, measurable, achievable, relevant and time-bound. Choose one action within your authority. Say how you will know it helped and when you will check.</p>
@@ -98,12 +101,12 @@ export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
         <dl>{cycles.map(({key, label}) => <div key={key}><dt><strong>{label}</strong></dt><dd>{scenario.pdsa[key]}</dd></div>)}</dl>
       </details>
       <div className="leadership-form-row"><label htmlFor="my-goal">My SMART goal</label>
-        <textarea id="my-goal" value={notes.goal} onChange={e => changeNote("goal", e.target.value)} /></div>
+        <textarea disabled={!ready} id="my-goal" value={notes.goal} onChange={e => changeNote("goal", e.target.value)} /></div>
       {cycles.map(({key, label, prompt}) => <div className="leadership-form-row" key={key}>
         <label htmlFor={"my-" + key}>{label}</label><p id={key + "-prompt"}>{prompt}</p>
-        <textarea id={"my-" + key} aria-describedby={key + "-prompt"} value={notes[key]} onChange={e => changeNote(key, e.target.value)} />
+        <textarea disabled={!ready} id={"my-" + key} aria-describedby={key + "-prompt"} value={notes[key]} onChange={e => changeNote(key, e.target.value)} />
       </div>)}
-      <button type="button" className="button" onClick={savePlan}>Download my plan</button><p role="status">{message}</p>
+      <button type="button" className="button" disabled={!ready} onClick={savePlan}>Download my plan</button><p role="status">{message}</p>
     </section>
   </>;
 }
