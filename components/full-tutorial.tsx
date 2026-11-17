@@ -5,8 +5,10 @@ export function FullTutorial() {
   const player = useRef<HTMLVideoElement>(null);
   return <article id="complete-orientation" style={{ marginBlock: "2.5rem", scrollMarginTop: "1rem" }}>
       <h3>Using One DHS in your work: three guided scenarios</h3>
-      <p>Follow a supervisor, an analyst, and a public-service employee as they use Ask, Learn and Practice. The fictional examples include time to prepare your own notes.</p>
-      <video ref={player} controls playsInline preload="none" width={1280} height={720} poster="/guide-videos/one-dhs-workflows.png" style={{ width: "100%", height: "auto", background: "#003865" }} aria-label="Using One DHS in your work: complete narrated tutorial">
+      <p>Follow a supervisor, an analyst, and a public-service employee through three fictional work situations. Each demonstration includes short steps, a chance to practice and feedback to compare with your response.</p>
+      <h4>After this tutorial, you can:</h4>
+      <ul><li>Frame a focused work question in Ask.</li><li>Review the answer, sources and important limits.</li><li>Find a relevant job family, pathway and guided practice.</li><li>Refine working notes and check the next step before applying it.</li></ul>
+      <video ref={player} controls playsInline preload="none" width={1600} height={900} poster="/guide-videos/one-dhs-workflows.png" style={{ width: "100%", height: "auto", background: "#003865" }} aria-label="Using One DHS in your work: complete narrated tutorial">
         <source src="/guide-videos/one-dhs-workflows.mp4" type="video/mp4" />
         <track kind="captions" srcLang="en" label="English" src="/guide-videos/one-dhs-workflows.vtt" />
         <a href="/guide-videos/one-dhs-workflows.mp4">Open the video</a>
