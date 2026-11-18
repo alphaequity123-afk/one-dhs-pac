@@ -98,7 +98,7 @@ export default function Practice({
             rows={3}
           />
           <p id={id + "-privacy"} className="lo-fine">
-            Use a fictional example. This exercise keeps your note on this page.
+            Use a fictional example.
           </p>
           <button
             type="button"

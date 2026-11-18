@@ -33,13 +33,12 @@ function clock(seconds: number) {
 }
 
 export default function FeaturePlayer({
-  part,
+  media,
   title,
 }: {
-  part: string;
+  media: string;
   title: string;
 }) {
-  const media = `/media/leading-others-part-${part}/v2`;
   const video = useRef<HTMLVideoElement>(null);
   const pendingSeek = useRef<number | null>(null);
   const [chapters, setChapters] = useState<Chapter[]>([]);

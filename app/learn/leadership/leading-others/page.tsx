@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { courses, families, root } from "@/lib/leadership/collection";
+import { deepCourses } from "@/lib/leadership/deep";
+import films from "@/lib/leadership/collection/films.json";
 import Directory from "./directory";
 
 export const metadata = { title: "Leading Others" };
 
 export default function LeadingOthers() {
+  const list = deepCourses.length ? deepCourses : courses;
   return (
     <>
       <nav className="crumbs" aria-label="Breadcrumb">
@@ -41,26 +44,31 @@ export default function LeadingOthers() {
       <section aria-labelledby="feature-title" className="lo-band">
         <h2 id="feature-title">Leadership styles in practice</h2>
         <p>
-          Two short films follow an acting assignment and a disability services
-          conversation. Watch how a change in who gets heard can change the
-          decision a leader makes.
+          Three films replay one workplace moment under thirteen leadership
+          styles and show what each one builds in staff, and what it costs
+          them. A fourth follows a disability services planning conversation.
         </p>
         <div className="leadership-library">
+          {films.map((f) => (
+            <article className="leadership-card" key={f.part}>
+              <h3>
+                <Link href={root + "/feature/" + f.part}>
+                  Film {f.part} · {f.title}
+                </Link>
+              </h3>
+              <p>
+                {f.chapters
+                  .filter((c) => c.startsWith("Style"))
+                  .map((c) => c.split("·")[1]?.trim())
+                  .join(", ")}{" "}
+                · about {f.minutes} minutes
+              </p>
+            </article>
+          ))}
           <article className="leadership-card">
             <h3>
-              <Link href={root + "/feature/1"}>
-                Part 1 · How leaders use authority
-              </Link>
-            </h3>
-            <p>
-              Compare ten approaches as a supervisor decides whose work counts
-              as evidence.
-            </p>
-          </article>
-          <article className="leadership-card">
-            <h3>
-              <Link href={root + "/feature/2"}>
-                Part 2 · How a decision changes access
+              <Link href={root + "/feature/4"}>
+                Film 4 · When leadership changes access
               </Link>
             </h3>
             <p>
@@ -73,11 +81,12 @@ export default function LeadingOthers() {
       <section aria-labelledby="courses" className="lo-band">
         <h2 id="courses">Choose a course</h2>
         <p>
-          The 73 courses are voluntary and open in any order. Choose a decision
-          you face or explore a responsibility you want to grow into.
+          The {list.length} courses open in any order. Each one draws on
+          checked research and a case you work through. Choose a decision you
+          face or explore a responsibility you want to grow into.
         </p>
         <Directory
-          courses={courses.map(({ id, title, series, theme, roles }) => ({
+          courses={list.map(({ id, title, series, theme, roles }) => ({
             id,
             title,
             series,

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -13,18 +13,29 @@ import {
   podcasts,
   root,
 } from "@/lib/leadership/collection";
+import { absorbedBy, deepCourse } from "@/lib/leadership/deep";
 import { pageHref } from "@/lib/leadership/program";
 import Listen from "../listen";
 import Practice from "../practice";
+import DeepCoursePage from "../deep-course";
 
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  return { title: courses.find((c) => c.id === slug)?.title ?? "Course" };
+  return {
+    title:
+      deepCourse(slug)?.title ??
+      courses.find((c) => c.id === slug)?.title ??
+      "Course",
+  };
 }
 
 export default async function CoursePage({ params }: Props) {
   const { slug } = await params;
+  const deep = deepCourse(slug);
+  if (deep) return <DeepCoursePage c={deep} />;
+  const replacement = absorbedBy(slug);
+  if (replacement) permanentRedirect(courseHref(replacement.id));
   const c = courses.find((c) => c.id === slug);
   if (!c) notFound();
   const guide = guides[c.guide - 1];
