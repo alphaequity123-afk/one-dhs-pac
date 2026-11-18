@@ -29,7 +29,7 @@ export type Course = {
 };
 
 export const courses: Course[] = [...leadership, ...intercultural];
-export const root = "/learn/leadership/leading-others";
+export const root = "/learn/leadership/courses";
 export const courseHref = (id: string) => root + "/" + id;
 export const podcasts = podcastData;
 export const guidedLessons: { id: string; paragraphs: string[] }[] =

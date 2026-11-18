@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import LeadershipReading, { generateStaticParams } from "../app/learn/leadership/read/[id]/page";
 import { leadershipResourceHref } from "@/lib/agency/leadership-resource-links";
+import { areaSlug } from "@/lib/leadership/areas";
 import { blockText, competencies, getLeadershipPage, leadershipPages, pageHref } from "@/lib/leadership/program";
 
 async function render(id: string) {
@@ -39,8 +40,8 @@ describe("leadership reading routes", () => {
         const teaching = page.blocks.filter(b => b.style === "Normal");
         expect(teaching.length).toBeGreaterThanOrEqual(9);
         for (const block of teaching) expect(html).toContain(renderToStaticMarkup(blockText(block)));
-        expect(html).toContain(`href="/learn/leadership#${competency.id}"`);
-        expect(html).toContain(`href="/learn/leadership/practice/${competency.id}"`);
+        expect(html).toContain(`href="/learn/leadership#${areaSlug(competency.id)}"`);
+        expect(html).toContain(`href="/learn/leadership/practice/${areaSlug(competency.id)}"`);
         for (const title of page.related!.resources) {
           const href = leadershipResourceHref(title);
           expect(href, title).toBeTruthy();

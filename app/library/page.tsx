@@ -35,7 +35,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     <h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</p>
-    {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the competencies, or <Link href="/learn/leadership/leading-others">choose a course in Leading Others</Link> to try a workplace or service decision.</p> : null}
+    {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
     <form action="/library" role="search" style={{ maxWidth: "40rem" }}>
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>

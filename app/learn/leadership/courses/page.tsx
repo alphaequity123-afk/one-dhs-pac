@@ -5,20 +5,20 @@ import { deepCourses } from "@/lib/leadership/deep";
 import films from "@/lib/leadership/collection/films.json";
 import Directory from "./directory";
 
-export const metadata = { title: "Leading Others" };
+export const metadata = { title: "Leadership courses" };
 
-export default function LeadingOthers() {
+export default function LeadershipCourses() {
   const list = deepCourses.length ? deepCourses : courses;
   return (
     <>
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learn</Link> ›{" "}
-        <Link href="/learn/leadership">Leadership development</Link> › Leading
-        Others
+        <Link href="/learn/leadership">Leadership development</Link> › Leadership
+        courses
       </nav>
       <div className="leadership-hero lo-hero">
         <div>
-          <h1>Leading Others</h1>
+          <h1>Leadership courses</h1>
           <p>
             An acting assignment opens on your team. You know whose work gets
             seen at the morning meeting. What evidence would help you compare

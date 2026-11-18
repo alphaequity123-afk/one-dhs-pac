@@ -8,6 +8,7 @@ import {
   type LeadershipBlock, type LeadershipPage, type LeadershipSpan,
 } from "@/lib/leadership/program";
 import styles from "./reading.module.css";
+import { areaSlug } from "@/lib/leadership/areas";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -94,7 +95,7 @@ export default async function LeadershipReading({ params }: Props) {
       <Link href="/learn">Learn</Link>
       <span aria-hidden="true">/</span>
       <Link href="/learn/leadership">Leadership development</Link>
-      {competency && <><span aria-hidden="true">/</span><Link href={`/learn/leadership#${competency.id}`}>{competency.title}</Link></>}
+      {competency && <><span aria-hidden="true">/</span><Link href={`/learn/leadership#${areaSlug(competency.id)}`}>{competency.title}</Link></>}
     </nav>
     <article className={styles.article} aria-labelledby="reading-title">
       <h1 id="reading-title">{readingTitle(page)}</h1>
@@ -102,7 +103,7 @@ export default async function LeadershipReading({ params }: Props) {
       {page.related && competency && <section className={styles.practice} aria-labelledby="practice-title">
         <h2 id="practice-title">Take this into your work</h2>
         <p>Try a decision in {competency.title}, set a SMART goal, or plan a small change you can test in your role.</p>
-        <p><Link href={`/learn/leadership/practice/${competency.id}`}>Open the {competency.title} practice</Link></p>
+        <p><Link href={`/learn/leadership/practice/${areaSlug(competency.id)}`}>Open the {competency.title} practice</Link></p>
         <h3>Related learning</h3>
         <ul className={styles.resources}>{page.related.resources.map(name =>
           <li key={name}><CatalogTitle label={name} /></li>

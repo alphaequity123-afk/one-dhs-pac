@@ -54,7 +54,7 @@ function select(part: string) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const film = select((await params).part);
-  return { title: `${film.title} · Leading Others, Film ${film.part}` };
+  return { title: `${film.title} · Leadership film ${film.part}` };
 }
 
 export default async function FeatureLesson({ params }: Props) {
@@ -68,11 +68,11 @@ export default async function FeatureLesson({ params }: Props) {
         <span aria-hidden="true">/</span>
         <Link href="/learn/leadership">Leadership development</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/learn/leadership/leading-others">Leading Others</Link>
+        <Link href="/learn/leadership/courses">Leadership courses</Link>
       </nav>
       <header className={styles.header}>
         <p className={styles.part}>
-          Leading Others · Film {film.part} of {series.length}
+          Film {film.part} of {series.length}
         </p>
         <h1>{film.title}</h1>
         <p>{film.purpose}</p>
@@ -110,12 +110,12 @@ export default async function FeatureLesson({ params }: Props) {
             </ul>
           </details>
         )}
-        <nav className={styles.next} aria-label="More in Leading Others">
-          <Link href={`/learn/leadership/leading-others/feature/${next.part}`}>
+        <nav className={styles.next} aria-label="More leadership films">
+          <Link href={`/learn/leadership/courses/feature/${next.part}`}>
             {next.part === "1" ? "Back to" : "Continue to"} Film {next.part} ·{" "}
             {next.title}
           </Link>
-          <Link href="/learn/leadership/leading-others">Explore the courses</Link>
+          <Link href="/learn/leadership/courses">Explore the courses</Link>
         </nav>
       </div>
     </article>
