@@ -6,6 +6,7 @@ import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
 import { HomeTaskFinder } from "@/components/home-task-finder";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
+import { currentUnit } from "@/lib/unit";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ const pathways = [
 
 export default function HomePage() {
   const upcoming = upcomingObservances();
+  const unit = currentUnit();
   const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
   return <div className="dsd-home od">
     <section className="home-hero" aria-labelledby="home-title">
@@ -56,7 +58,7 @@ export default function HomePage() {
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-calendar">
-        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the DHS Culture Calendar</Link></div>
+        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
         <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
           <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
             <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
@@ -77,7 +79,9 @@ export default function HomePage() {
         <h2 id="pilot-more">For your work</h2>
         <ul className="pilot-list">
           <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
-          <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>
+          {unit.id === "dsd"
+            ? <li><Link href="/areas/dsd"><strong>The Disability Services Division</strong><span>The division’s programs, people and partnerships within the agency.</span></Link></li>
+            : <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>}
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
           <li><Link href="/learn/leadership"><strong>Leadership development</strong><span>Explore a decision you face as a colleague, a new supervisor or an experienced leader.</span></Link></li>
         </ul>

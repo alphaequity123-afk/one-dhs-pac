@@ -1,3 +1,5 @@
+import { currentUnit } from "../unit.ts";
+
 /** Pure prompt building and citation checking for Ask. No network, so it is fully testable. */
 
 export type EvidencePassage = { n: number; passageId: number; slug: string; title: string; parentTitle: string | null; heading: string; content: string; sourceUrl: string | null };
@@ -16,7 +18,7 @@ const SUPPORT_GUIDANCE = `
 - Do not prescribe a specific lead time, deadline, or approval as generally required unless the user or a directly applicable authoritative source establishes it. If a time is useful only as an illustration, identify it as a proposed example and explain what needs confirmation.
 - Be candid about uncertainty. Never invent a requirement, contact, deadline or approval. When a decision requires official authority, explain the boundary and point to the verified source or responsible role when known. If it is not known, say what needs to be confirmed. Useful support can include explaining a limit and a way to resolve it.`;
 
-export const ANSWER_INSTRUCTIONS = `You answer questions for staff of the Minnesota Department of Human Services using the One DHS People, Access and Culture knowledge base.
+export const ANSWER_INSTRUCTIONS = `You answer questions for staff of ${currentUnit().organization} using the ${currentUnit().name} knowledge base.
 
 Rules:
 ${SUPPORT_GUIDANCE}

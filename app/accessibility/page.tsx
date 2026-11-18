@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { currentUnit } from "@/lib/unit";
 
-export const metadata = { title: "Accessibility and help using One DHS" };
+export function generateMetadata() { return { title: `Accessibility and help using ${currentUnit().short}` }; }
 
 export default function AccessibilityPage() {
+  const unit = currentUnit();
   return <div className="shell reading">
-    <p className="crumbs"><Link href="/">One DHS</Link></p>
-    <h1>Accessibility and help using One DHS</h1>
-    <p>One DHS People, Access and Culture is an internal staff application for learning, guidance and practical work. You should be able to use its resources in ways that meet your access needs.</p>
+    <p className="crumbs"><Link href="/">{unit.short}</Link></p>
+    <h1>Accessibility and help using {unit.short}</h1>
+    <p>{unit.name} is an internal staff application for learning, guidance and practical work. You should be able to use its resources in ways that meet your access needs.</p>
     <h2>Choose how to navigate and learn</h2>
     <ul>
       <li>Use Tab and Shift+Tab to move between links and controls. A visible outline shows your position. The first link, Skip to main content, moves past the banner and navigation.</li>
@@ -21,6 +23,6 @@ export default function AccessibilityPage() {
     <h2>Our accessibility work</h2>
     <p>We are reviewing the application against the Minnesota Digital Accessibility Standard and the project’s accessible-document requirements. This includes navigation, Ask, learning pathways, practice, videos and downloadable materials.</p>
     <p>Automated checks cannot establish accessibility on their own. Screen-reader workflows, media descriptions and downloadable formats also need human review. This page does not claim that every resource has completed that review.</p>
-    <p><a href="https://mn.gov/mnit/government/policies/accessibility/">Read Minnesota’s digital accessibility standard</a>, or visit the <Link href="/user-guide">One DHS User Guide</Link>.</p>
+    <p><a href="https://mn.gov/mnit/government/policies/accessibility/">Read Minnesota’s digital accessibility standard</a>, or visit the <Link href="/user-guide">{unit.short} User Guide</Link>.</p>
   </div>;
 }

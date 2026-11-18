@@ -1,14 +1,16 @@
 import Link from "next/link";
+import { currentUnit } from "@/lib/unit";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "DHS Culture Calendar" };
+export function generateMetadata() { return { title: currentUnit().calendar }; }
 
 export default function Calendar() {
   const upcoming = upcomingObservances(undefined, 60);
+  const unit = currentUnit();
   return <div className="shell">
-    <p className="crumbs"><Link href="/">One DHS</Link> › Culture Calendar</p>
-    <h1>DHS Culture Calendar</h1>
+    <p className="crumbs"><Link href="/">{unit.short}</Link> › Culture Calendar</p>
+    <h1>{unit.calendar}</h1>
     <p className="reading">Explore upcoming observances across Minnesota communities. Follow each source for current details; dates and ways of observing can differ among communities and individuals.</p>
     <ul className="list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`} id={`${entry.id}-${entry.start}`}>
       <h2>{entry.name}</h2>

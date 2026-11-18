@@ -7,14 +7,14 @@ import { LearningReturn } from "./learning-return";
 
 const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Library", "/library"], ["Communities", "/library?collection=minnesota-communities"], ["Ask", "/ask"]];
 
-export function SiteHeader({ owner }: { owner?: string }) {
+export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, Access and Culture" }: { owner?: string; short?: string; name?: string }) {
   const pathname = usePathname();
   return <><header className="site-header">
     <a className="skip" href="#main">Skip to main content</a>
     <div className="shell brand-row">
-      <Link href="/" className="brand" aria-label="One DHS People, Access and Culture home">
+      <Link href="/" className="brand" aria-label={`${name} home`}>
         <Image className="agency-logo" src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" priority />
-        <span className="brand-name"><strong>One DHS</strong><span>People, Access and Culture</span></span>
+        <span className="brand-name"><strong>{short}</strong><span>People, Access and Culture</span></span>
       </Link>
       <div className="utilities">
         <Link className="tool" href="/ask" aria-current={pathname === "/ask" ? "page" : undefined}>Ask</Link>
