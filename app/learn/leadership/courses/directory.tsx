@@ -115,7 +115,7 @@ export default function Directory({
             <ul>
               {rows.map((c) => (
                 <li key={c.id}>
-                  <Link href={"/learn/leadership/leading-others/" + c.id}>
+                  <Link href={"/learn/leadership/courses/" + c.id}>
                     {c.title}
                   </Link>
                 </li>

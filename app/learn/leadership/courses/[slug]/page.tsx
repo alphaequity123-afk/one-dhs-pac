@@ -64,7 +64,7 @@ export default async function CoursePage({ params }: Props) {
     <>
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learn</Link> ›{" "}
-        <Link href={root}>Leading Others</Link> › Course
+        <Link href={root}>Leadership courses</Link> › Course
       </nav>
       <header className="lo-course-heading">
         <div>

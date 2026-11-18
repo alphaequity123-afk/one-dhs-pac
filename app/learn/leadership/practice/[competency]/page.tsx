@@ -1,18 +1,19 @@
 import Link from "next/link";
+import { areaIdFromSlug, areaSlug } from "@/lib/leadership/areas";
 import { notFound } from "next/navigation";
 import { practiceCases, practiceHome, practiceSources } from "@/lib/leadership/practice";
 import { leadershipPages, pageHref } from "@/lib/leadership/program";
 import { PracticeWorkspace } from "./workspace";
 
 type Props = { params: Promise<{ competency: string }> };
-export function generateStaticParams() { return practiceCases.map(item => ({ competency: item.id })); }
+export function generateStaticParams() { return practiceCases.map(item => ({ competency: areaSlug(item.id) })); }
 export async function generateMetadata({ params }: Props) {
   const { competency } = await params;
-  return { title: practiceCases.find(item => item.id === competency)?.title ?? "Leadership simulation" };
+  return { title: practiceCases.find(item => item.id === areaIdFromSlug(competency))?.title ?? "Leadership simulation" };
 }
 export default async function Simulation({ params }: Props) {
   const { competency } = await params;
-  const item = practiceCases.find(value => value.id === competency);
+  const item = practiceCases.find(value => value.id === areaIdFromSlug(competency));
   if (!item) notFound();
   return <article className="leadership-section">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn/leadership">Leadership development</Link> › <Link href={practiceHome}>Simulations</Link> › {item.competency}</nav>
@@ -26,6 +27,6 @@ export default async function Simulation({ params }: Props) {
       const source = practiceSources.find(s => s.id === id);
       return source ? <li key={id}><Link href={"/learn/leadership/research#" + id}>{source.title}</Link></li> : null;
     })}</ul></details>
-    <p><Link href={"/learn/leadership#" + item.id}>Return to {item.competency}</Link></p>
+    <p><Link href={"/learn/leadership#" + areaSlug(item.id)}>Return to {item.competency}</Link></p>
   </article>;
 }

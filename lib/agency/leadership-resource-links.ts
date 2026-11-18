@@ -47,7 +47,7 @@ const practiceLinks: Record<string, string> = {
   "The Water We Swim In": `${DSD_SITE}/learn/water-we-swim-in/course`,
   "Learning about communities without predicting people": `${DSD_SITE}/learn/water-we-swim-in/course`,
   "Cultural humility simulation for finance and contracts": "/trainings/cultural-humility?version=finance-contracts",
-  "Getting Work Done": "/work?family=admin-support#c-getting-work-done",
+  "Planning and delivery": "/work?family=admin-support#c-getting-work-done",
   "Digital access": "/work?family=admin-support#c-digital-access",
 };
 for (const [title, href] of Object.entries(practiceLinks)) hrefs.set(titleKey(title), href);

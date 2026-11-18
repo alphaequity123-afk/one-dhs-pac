@@ -12,7 +12,7 @@ type DeepCourseText = {
   sources: { title: string; authors: string; year: number; url: string }[];
 };
 
-export const leadershipCourseHref = (id: string) => `/learn/leadership/leading-others/${id}`;
+export const leadershipCourseHref = (id: string) => `/learn/leadership/courses/${id}`;
 
 /** Each research-based leadership course as one searchable record, so Ask can draw on it and link to it. */
 export function leadershipResources(file = new URL("../leadership/deep/courses.json", import.meta.url)): ImportResource[] {
@@ -30,8 +30,8 @@ export function leadershipResources(file = new URL("../leadership/deep/courses.j
       `Job aid: ${c.jobAid.title}`, c.jobAid.use, ...c.jobAid.steps,
       "Sources", ...c.sources.map(s => `${s.title}, ${s.authors}, ${s.year}`),
     ].join("\n\n"),
-    collection_id: "leading-others", collection_title: "Leading Others",
-    parent_slug: null, position: 0, tier: "advanced", outcome_area_id: c.series === "Leading Others" ? "team-culture" : "intercultural",
+    collection_id: "leading-others", collection_title: "Leadership courses",
+    parent_slug: null, position: 0, tier: "advanced", outcome_area_id: c.series === "People and teams" ? "team-culture" : "intercultural",
     audience: c.roles.length ? c.roles : ["All staff"], source_url: null, source_name: null, status: "published" as const,
     links: [],
   }));
