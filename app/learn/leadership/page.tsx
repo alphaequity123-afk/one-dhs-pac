@@ -24,8 +24,8 @@ export default function LeadershipHome() {
     <section className="leadership-hero">
       <div><h1>Leadership development</h1>
         <p>Choose a leadership decision you want to handle better. Explore how it affects your colleagues and the people who use DHS services, rehearse a response, then try a small change at work.</p>
-        <p>Learning is voluntary and self-directed. Start wherever your work gives you a reason to act.</p>
-        <div className="leadership-actions"><a className="button" href="#competencies">Explore the competencies</a><Link href="/learn/leadership/practice">Try a simulation</Link></div>
+        <p>Start wherever your work gives you a reason to act.</p>
+        <div className="leadership-actions"><Link className="button" href="/learn/leadership/leading-others">Explore the Leading Others collection</Link><a href="#competencies">Explore the competencies</a><Link href="/learn/leadership/practice">Try a simulation</Link></div>
       </div>
       <Image src="/images/home/people-access-culture-hero.webp" alt="Eight colleagues sharing perspectives around a conference table." width={3840} height={1748} sizes="(max-width:720px) 94vw, 540px" />
     </section>
