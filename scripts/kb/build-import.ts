@@ -28,6 +28,7 @@ import { responsibleWording } from "../../lib/kb/responsible-wording.ts";
 import { withoutSystemNotices } from "../../lib/kb/system-notices.ts";
 import { TRAININGS } from "../../lib/trainings/catalog.generated.ts";
 import { trainingResources } from "../../lib/kb/training-resources.ts";
+import { leadershipResources } from "../../lib/kb/leadership-resources.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -203,6 +204,11 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
     usedSlugs.add(resource.slug);
     resources.push(resource);
   }
+  for (const resource of leadershipResources()) {
+    if (usedSlugs.has(resource.slug)) throw new Error(`Duplicate leadership course slug: ${resource.slug}`);
+    usedSlugs.add(resource.slug);
+    resources.push(resource);
+  }
   return { resources, skipped };
 }
 
@@ -243,7 +249,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // Owner rule: whoever holds a responsibility is "the person or area responsible", never an office.
   // Recorded material keeps its exact words, so it still matches its audio.
   const spoken = new Set<string>(recordedBindings.map((binding: { legacyId: string }) => binding.legacyId));
-  const resources = process.argv.includes("--without-editorial") ? repaired : repaired.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") || resource.legacy_id.startsWith("training:") ? resource
+  const resources = process.argv.includes("--without-editorial") ? repaired : repaired.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") || resource.legacy_id.startsWith("training:") || resource.legacy_id.startsWith("leadership:") ? resource
     : { ...resource, title: responsibleWording(resource.title), summary: withoutSystemNotices(responsibleWording(resource.summary)), body: withoutSystemNotices(responsibleWording(resource.body)) });
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
