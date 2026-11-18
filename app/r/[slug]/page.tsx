@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { deepCourse } from "@/lib/leadership/deep";
+import { leadershipCourseHref } from "@/lib/kb/leadership-resources";
 import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource, publishedChildren } from "@/lib/kb/resources";
 import { currentOwner } from "@/lib/auth";
@@ -26,6 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string }> }) {
+  // A research-based leadership course has its own page; Ask's links to it land there.
+  const leadership = deepCourse((await params).slug);
+  if (leadership) permanentRedirect(leadershipCourseHref(leadership.id));
   if (!databaseConfigured()) return <Unavailable what="This resource" />;
   const resource = await getPublishedResource((await params).slug);
   if (!resource) notFound();
