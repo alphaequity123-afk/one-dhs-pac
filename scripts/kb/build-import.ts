@@ -25,6 +25,7 @@ import { assertRecordedResourceFidelity } from "../../lib/kb/recorded-fidelity.t
 import { syncCourseSourceAttribution } from "../../lib/kb/source-attribution.ts";
 import { applyLinkRepairs } from "../../lib/kb/link-repairs.ts";
 import { responsibleWording } from "../../lib/kb/responsible-wording.ts";
+import { withoutRetiredLabels } from "../../lib/kb/retired-labels.ts";
 import { withoutSystemNotices } from "../../lib/kb/system-notices.ts";
 import { TRAININGS } from "../../lib/trainings/catalog.generated.ts";
 import { trainingResources } from "../../lib/kb/training-resources.ts";
@@ -250,7 +251,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // Recorded material keeps its exact words, so it still matches its audio.
   const spoken = new Set<string>(recordedBindings.map((binding: { legacyId: string }) => binding.legacyId));
   const resources = process.argv.includes("--without-editorial") ? repaired : repaired.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") || resource.legacy_id.startsWith("training:") || resource.legacy_id.startsWith("leadership:") ? resource
-    : { ...resource, title: responsibleWording(resource.title), summary: withoutSystemNotices(responsibleWording(resource.summary)), body: withoutSystemNotices(responsibleWording(resource.body)) });
+    : { ...resource, title: responsibleWording(resource.title), summary: withoutSystemNotices(responsibleWording(resource.summary)), body: withoutSystemNotices(responsibleWording(resource.body)) })
+    // Owner rule: no MMB leader-competency labels in visible text; recorded material keeps its exact words.
+    .map(resource => spoken.has(resource.legacy_id) ? resource
+      : { ...resource, title: withoutRetiredLabels(resource.title), summary: withoutRetiredLabels(resource.summary), body: withoutRetiredLabels(resource.body) });
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
   writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
