@@ -6,6 +6,9 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG DHS_DSD_ZONE_ORIGIN
 ENV DHS_DSD_ZONE_ORIGIN=$DHS_DSD_ZONE_ORIGIN
+# Which application this build serves: dhs (default) or dsd. See lib/unit.ts.
+ARG PAC_UNIT=dhs
+ENV PAC_UNIT=$PAC_UNIT
 RUN npm run kb:build
 RUN npm run build
 

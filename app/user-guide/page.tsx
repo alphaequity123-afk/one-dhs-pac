@@ -1,14 +1,16 @@
 import Link from "next/link";
+import { currentUnit } from "@/lib/unit";
 import { GuideDemonstrations } from "@/components/guide-demonstrations";
 import "./guide.css";
 
-export const metadata = { title: "How to use One DHS" };
+export function generateMetadata() { return { title: `How to use ${currentUnit().short}` }; }
 
 export default function UserGuide() {
+  const unit = currentUnit();
   return <div className="shell user-guide">
-    <p className="crumbs"><Link href="/">One DHS</Link></p>
-    <h1>How to use One DHS</h1>
-    <p>Start with the work in front of you. One DHS People, Access and Culture brings learning, practical guidance and supporting sources together across the agency.</p>
+    <p className="crumbs"><Link href="/">{unit.short}</Link></p>
+    <h1>How to use {unit.short}</h1>
+    <p>Start with the work in front of you. {unit.name} brings learning, practical guidance and supporting sources together {unit.id === "dsd" ? "for the division and its work across the agency" : "across the agency"}.</p>
     <p><a href="#demonstrations-title">Watch a short step-by-step demonstration</a>, or use the guidance below to choose where to begin.</p>
     <h2>Find a useful starting point</h2>
     <p>Choose a task on the home page, search the <Link href="/library">Library</Link>, or describe your question in <Link href="/ask">Ask</Link>. Follow the linked sources to examine the evidence and the requirements that apply to your decision.</p>
