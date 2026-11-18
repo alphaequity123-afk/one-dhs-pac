@@ -39,8 +39,7 @@ export default function FeaturePlayer({
   part: string;
   title: string;
 }) {
-  const version = part === "1" ? "v2" : "v1";
-  const media = `/media/leading-others-part-${part}/${version}`;
+  const media = `/media/leading-others-part-${part}/v2`;
   const video = useRef<HTMLVideoElement>(null);
   const pendingSeek = useRef<number | null>(null);
   const [chapters, setChapters] = useState<Chapter[]>([]);
