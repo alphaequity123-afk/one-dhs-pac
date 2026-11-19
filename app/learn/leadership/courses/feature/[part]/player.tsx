@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./feature.module.css";
-import { CaptionsBelow } from "./captions-below";
+import { CaptionsBelow } from "@/components/captions-below";
 
 type Chapter = {
   id: string | number;

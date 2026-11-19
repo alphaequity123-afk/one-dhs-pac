@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   images: { qualities: [75, 90] },
+  // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
+  serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
+  outputFileTracingIncludes: {
+    "/api/downloads/r/[slug]": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf", "./node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION"],
+  },
   async rewrites() { return dsdZoneRewrites(process.env.DHS_DSD_ZONE_ORIGIN); },
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {

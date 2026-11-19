@@ -18,6 +18,7 @@ import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
 import { resourceAskHref } from "@/lib/learning/ask-links";
 import { AppliedLearning } from "@/components/applied-learning";
+import { ResourceDownloads } from "@/components/resource-downloads";
 
 export const dynamic = "force-dynamic";
 
@@ -51,9 +52,11 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const trainingHref = trainingResourceHref(resource.legacy_id, trainings());
   const ownerLink = <><p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
+  // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
+  const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{learningContext}{pills}{ownerLink}</>} after={applied} />;
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{learningContext}{pills}{downloads}{ownerLink}</>} after={applied} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   return <div className="shell">
@@ -64,6 +67,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     <h1>{resource.title}</h1>
     {learningContext}
     {pills}
+    {downloads}
     {ownerLink}
     {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
     {hero ? <Image src={hero.src} alt={hero.alt} width={1536} height={1024} sizes="(max-width: 760px) 100vw, 736px" style={{ width: "100%", maxWidth: "46rem", height: "auto", borderRadius: "1rem", marginBlock: "1.5rem" }} /> : null}

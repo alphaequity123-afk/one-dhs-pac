@@ -96,7 +96,7 @@ describe("player helpers", () => {
 
 describe("course player and page", () => {
   const parts = readyParts(readyManifest()).map(p => ({ ...p, title: course.parts[p.part - 1].title }));
-  it("renders an HTML5 video with poster, metadata preload, inline play and optional captions", () => {
+  it("renders an HTML5 video with poster, metadata preload, inline play and captions under the video", () => {
     const markup = html(createElement(CoursePlayer, { parts }));
     expect(markup).toMatch(/<video[^>]*controls/);
     expect(markup).toContain('controlsList="nodownload"');
@@ -104,7 +104,9 @@ describe("course player and page", () => {
     expect(markup).toMatch(/<video[^>]*playsInline|<video[^>]*playsinline/);
     expect(markup).toMatch(/<video[^>]*poster="\/media\/assertive-communication\/v1\/poster.png"/);
     expect(markup).toMatch(/<track kind="captions"/);
-    expect(markup).not.toMatch(/<track[^>]*default/);
+    // Captions are on by default and shown in a panel under the picture, never over it; a button hides them.
+    expect(markup).toMatch(/<track[^>]*default/);
+    expect(markup).toMatch(/Hide captions for /);
     expect(markup).toContain(">Listen</button>");
   });
   it("gives each chapter a real button and marks the current one", () => {

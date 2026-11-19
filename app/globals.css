@@ -256,3 +256,11 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .reading-table th, .reading-table td { border: 1px solid #8b9ca9; padding: .55rem; text-align: left; vertical-align: top; }
 .reading-table thead { color: var(--blue); background: #e5edf6; }
 .reading-table th[scope="row"] { font-weight: 600; }
+
+/* Small download and share buttons on course and resource pages. */
+.downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: .9rem 0 .4rem; }
+.downloads-label { font-size: .9rem; font-weight: 600; color: var(--muted); }
+.downloads-label:not(:first-child) { margin-left: .5rem; }
+.chip-button { font: inherit; font-size: .88rem; line-height: 1.2; border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 999px; padding: .32rem .8rem; min-height: 32px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.chip-button:hover, .chip-button:focus-visible { background: var(--blue); color: #fff; }
+@media print { .downloads { display: none; } }
