@@ -31,3 +31,12 @@ for (const [field, file] of Object.entries({mp4:"one-dhs-workflows.mp4",vtt:"one
   if (hash !== complete[field]) throw Error(`Complete tutorial media differs from verified release: ${file}`);
 }
 console.log("Complete tutorial and companion files match their release hashes.");
+
+// One DSD's copy: the same tutorial with One DSD on the slides and in the closing line (chapters are shared).
+const dsd = JSON.parse(read("data/media/one-dsd-workflows-release.json").toString()) as Record<string,string>;
+for (const [field, file] of Object.entries({mp4:"one-dsd-workflows.mp4",vtt:"one-dsd-workflows.vtt",txt:"one-dsd-workflows.txt",png:"one-dsd-workflows.png",chapters:"one-dhs-workflows-chapters.json"})) {
+  const hash = createHash("sha256").update(read(`public/guide-videos/${file}`)).digest("hex");
+  if (hash !== dsd[field]) throw Error(`One DSD tutorial media differs from verified release: ${file}`);
+}
+if (read("public/guide-videos/one-dsd-workflows.vtt").toString().includes("One DHS")) throw Error("One DSD tutorial captions still name One DHS");
+console.log("One DSD tutorial copy matches its release hashes.");

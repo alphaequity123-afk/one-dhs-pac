@@ -3,10 +3,13 @@ import { useRef, useState } from "react";
 import chapters from "@/data/one-dhs-workflows-chapters.json";
 import transcript from "@/data/one-dhs-workflows-transcript.json";
 import { formatTime, spokenTime } from "@/lib/media/player";
+import { CaptionsBelow } from "@/components/captions-below";
 
 /** The complete narrated tutorial. `appName` is the application's short name (One DHS or One DSD), so the title and written version match the site. */
 export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
   const player = useRef<HTMLVideoElement>(null);
+  // One DSD has its own copy: the same tutorial with its name on the slides and in the closing line.
+  const file = `/guide-videos/${appName === "One DSD" ? "one-dsd" : "one-dhs"}-workflows`;
   const [message, setMessage] = useState("");
   const pendingSeek = useRef<number | null>(null);
   async function playFrom(start: number, title: string) {
@@ -24,12 +27,13 @@ export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
     <p>Follow a supervisor, an analyst, and a public-service employee through three fictional work situations. Each demonstration includes short steps, a chance to practice and feedback to compare with your response.</p>
     <h4>After this tutorial, you can:</h4>
     <ul><li>Frame a focused work question in Ask.</li><li>Review the answer, sources and important limits.</li><li>Find a relevant job family, pathway and guided practice.</li><li>Refine working notes and check the next step before applying it.</li></ul>
-    <p id="tutorial-player-help">Start when you are ready. Use the video controls to pause, adjust volume, choose English captions or view fullscreen. The complete written tutorial below includes every teaching point and practice prompt; you can work through it at your own pace.</p>
-    <video ref={player} onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }} controls playsInline preload="none" width={1600} height={900} poster="/guide-videos/one-dhs-workflows.png" style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`Using ${appName} in your work: complete narrated tutorial`} aria-describedby="tutorial-player-help" onError={() => setMessage("The video could not be loaded. You can read the complete tutorial below or try loading the page again.")}>
-      <source src="/guide-videos/one-dhs-workflows.mp4" type="video/mp4" />
-      <track kind="captions" srcLang="en" label="English" src="/guide-videos/one-dhs-workflows.vtt" />
+    <p id="tutorial-player-help">Start when you are ready. Use the video controls to pause, adjust volume, hide or show the captions under the video, or view fullscreen. The complete written tutorial below includes every teaching point and practice prompt; you can work through it at your own pace.</p>
+    <video ref={player} onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }} controls playsInline preload="none" width={1600} height={900} poster={`${file}.png`} style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`Using ${appName} in your work: complete narrated tutorial`} aria-describedby="tutorial-player-help" onError={() => setMessage("The video could not be loaded. You can read the complete tutorial below or try loading the page again.")}>
+      <source src={`${file}.mp4`} type="video/mp4" />
+      <track kind="captions" srcLang="en" label="English" src={`${file}.vtt`} default />
       Your browser cannot play this video. Read the complete tutorial below.
     </video>
+    <CaptionsBelow media={player} label={`Using ${appName} in your work`} />
     <p role="status" aria-live="polite">{message}</p>
     <nav aria-label="Complete tutorial chapters"><p>Choose a chapter:</p><ul>{chapters.map(c => <li key={c.title}><button type="button" className="tool" onClick={() => void playFrom(c.start, c.title)} aria-label={`${c.title}, starts at ${spokenTime(c.start)}`}>{c.title} ({formatTime(c.start)})</button></li>)}</ul></nav>
     <details id="complete-orientation-transcript" className="tutorial-transcript">
@@ -47,6 +51,6 @@ export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
         </section>)}
       </section>)}
     </details>
-    <p><a href="/guide-videos/one-dhs-workflows.txt" download>Download the complete tutorial transcript (plain text)</a> · <a href="/guide-videos/one-dhs-workflows.vtt" download>Download the English caption file (VTT)</a></p>
+    <p><a href={`${file}.txt`} download>Download the complete tutorial transcript (plain text)</a> · <a href={`${file}.vtt`} download>Download the English caption file (VTT)</a></p>
   </article>;
 }
