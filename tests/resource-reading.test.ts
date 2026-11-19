@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+nvi.mock("server-only", () => ({}));
 
 const fixture = vi.hoisted(() => ({
   resource: { id: "resource", slug: "example", kind: "course", title: "Making a service decision", summary: "An overview of the decision.", body: "Consider the available evidence.\n\nExplain the reason for the next step.", collection_id: "courses", collection_title: "Courses", audience: [], tier: "foundational", source_url: null },

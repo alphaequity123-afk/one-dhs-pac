@@ -5,16 +5,18 @@ import { databaseConfigured } from "@/lib/db";
 import { familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 
+// Room for a whole attached document: Ask's model reads about a million tokens, so long reports fit.
+const MAX_ATTACHMENT_CHARACTERS = 1_250_000;
 const Body = z.object({
   question: z.string().trim().min(2).max(2000),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
-  attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(50000), note: z.string().max(2000).optional() }).optional(),
+  attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(MAX_ATTACHMENT_CHARACTERS), note: z.string().max(2000).optional() }).optional(),
 });
 
 const STREAM_TYPE = "application/x-ndjson";
-const MAX_BODY_BYTES = 1_000_000;
+const MAX_BODY_BYTES = 7_000_000;
 
 async function readBody(request: Request): Promise<unknown> {
   const length = request.headers.get("content-length");

@@ -105,6 +105,9 @@ export async function ask(question: string, history: Array<{ question: string; a
   return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [] }, started, passages, family);
 }
 
+/** A long attached document takes the model longer to read: 45 seconds, plus about 10 more per 100,000 characters, up to 4 minutes. */
+const answerTimeout = (input: string) => 45_000 + Math.min(195_000, Math.floor(input.length / 10));
+
 /** Write the answer, showing it as it is written; try again and then a second model before giving up. */
 async function write(instructions: string, input: string, onProgress?: (event: AskProgress) => void): Promise<string> {
   const attempts = [MODELS.answer(), MODELS.answer(), MODELS.rerank()];
@@ -112,7 +115,7 @@ async function write(instructions: string, input: string, onProgress?: (event: A
   for (const model of attempts) {
     let shown = false;
     try {
-      const text = (await respondStream({ model, instructions, input, maxOutputTokens: answerTokens(), timeoutMs: 45_000, onDelta: delta => { shown = true; onProgress?.({ type: "text", delta }); } })).trim();
+      const text = (await respondStream({ model, instructions, input, maxOutputTokens: answerTokens(), timeoutMs: answerTimeout(input), onDelta: delta => { shown = true; onProgress?.({ type: "text", delta }); } })).trim();
       if (text) return text;
       last = new Error("empty answer");
     } catch (error) { last = error; }
