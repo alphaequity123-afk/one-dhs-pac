@@ -85,9 +85,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{child.title}</strong></Link><p>{child.summary.slice(0, 220)}</p></li>)}</ol>
     </> : null}
-    {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context">
+    {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
-      <div className="reading resource-body"><ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /></div>
+      {/* A reading with a Brief opens on it here too, so the short version is in view under the list of parts. */}
+      <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>
     </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div> : null}
     {applied}
     {resource.source_url ? <p className="meta">Original source: <a href={resource.source_url} rel="noreferrer">{resource.source_name || resource.source_url}</a></p> : null}
