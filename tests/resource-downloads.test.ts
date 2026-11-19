@@ -38,3 +38,29 @@ describe("course and resource downloads", () => {
     expect(JSON.stringify(doc)).not.toMatch(/user|email|session/i);
   });
 });
+
+describe("training downloads", () => {
+  it("builds every training version, and each format opens", async () => {
+    const { trainings, versionFor } = await import("@/lib/trainings/catalog");
+    const { trainingDocument } = await import("@/lib/downloads/training");
+    const { renderDocx } = await import("@/lib/downloads/exporters/docx");
+    const { renderPdf } = await import("@/lib/downloads/exporters/pdf");
+    const { renderPptx } = await import("@/lib/downloads/exporters/pptx");
+    const { renderXlsx } = await import("@/lib/downloads/exporters/xlsx");
+    let versions = 0;
+    for (const t of trainings()) for (const s of t.simulations) {
+      const sim = versionFor(t, null, s.version);
+      expect(sim.version).toBe(s.version);
+      const doc = trainingDocument(t, sim, s.version, `https://example.test/trainings/${t.id}`);
+      expect(doc.sections.some(x => x.heading?.startsWith("Decision"))).toBe(true);
+      expect((await renderDocx(doc)).subarray(0, 2).toString("latin1")).toBe("PK");
+      versions++;
+    }
+    expect(versions).toBeGreaterThanOrEqual(11);
+    const t = trainings()[0];
+    const doc = trainingDocument(t, versionFor(t, null, "all-staff"), "All staff", "https://example.test/x");
+    expect((await renderPdf(doc)).subarray(0, 5).toString("latin1")).toBe("%PDF-");
+    expect((await renderPptx(doc)).subarray(0, 2).toString("latin1")).toBe("PK");
+    expect((await renderXlsx(doc)).subarray(0, 2).toString("latin1")).toBe("PK");
+  }, 120_000);
+});

@@ -10,6 +10,7 @@ import { TrainingCheck } from "@/components/training-check";
 import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
+import { ResourceDownloads } from "@/components/resource-downloads";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.title ?? p.chapters[0]?.title ?? t.title }))} />
       : <Image className="training-hero" src={t.hero.src} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
+    <ResourceDownloads slug={t.id} title={`${t.title}: ${versionTitle(sim.version)}`} noun="training" download={`/api/downloads/training/${t.id}?version=${sim.version}`} share={`/trainings/${t.id}?version=${sim.version}`} />
 
     <p className="reading">Choose a version connected to your responsibilities, or explore how the same ideas apply in another role. The all-staff version provides a shared starting point.</p>
     <nav className="versions" aria-label="Versions of this training">
