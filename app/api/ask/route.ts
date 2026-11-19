@@ -7,8 +7,10 @@ import { areaFromCookieHeader } from "@/lib/workforce/areas";
 
 export const maxDuration = 300;
 
-// Room for a whole attached document: Ask's model reads about a million tokens, so long reports fit.
-const MAX_ATTACHMENT_CHARACTERS = 1_250_000;
+// Room for a whole attached document. Ask's model reads about a million tokens in one request; measured on the
+// program's own readings that is about 5.2 million characters, so 4.8 million leaves room for the question,
+// the program sources and the answer.
+const MAX_ATTACHMENT_CHARACTERS = 4_800_000;
 const Body = z.object({
   question: z.string().trim().min(2).max(2000),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
@@ -16,7 +18,7 @@ const Body = z.object({
 });
 
 const STREAM_TYPE = "application/x-ndjson";
-const MAX_BODY_BYTES = 7_000_000;
+const MAX_BODY_BYTES = 24_000_000;
 
 async function readBody(request: Request): Promise<unknown> {
   const length = request.headers.get("content-length");

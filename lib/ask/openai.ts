@@ -14,7 +14,8 @@ export function aiConfigured(): boolean {
 
 export const MODELS = {
   embedding: () => process.env.EMBEDDING_MODEL || "text-embedding-3-small",
-  answer: () => process.env.ASK_MODEL || "gpt-4.1",
+  // The same current model the One DSD program uses; it reads about 1,050,000 tokens in one request.
+  answer: () => process.env.ASK_MODEL || "gpt-5.6-sol",
   rerank: () => process.env.RERANK_MODEL || "gpt-4.1-mini",
 };
 
