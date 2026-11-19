@@ -1,13 +1,14 @@
 import Link from "next/link";
 import demonstrations from "@/data/guide-demonstrations.json";
 import { FullTutorial } from "@/components/full-tutorial";
+import { currentUnit } from "@/lib/unit";
 
 export function GuideDemonstrations() {
   return <section aria-labelledby="demonstrations-title">
     <h2 id="demonstrations-title">See the steps in action</h2>
     <p>These short screen demonstrations show how to find a pathway, move into practice and return to your work. They use the application with fictional examples and skip the time you would spend studying or preparing your notes.</p>
-    <p>Geffen narrates each demonstration, accompanied by the familiar individual learning guides and matching English captions. Use the player to pause or revisit a step, or open the written steps below it. Completing a video does not record course completion or authorize a work decision.</p>
-    <FullTutorial />
+    <p>Geffen narrates each demonstration, accompanied by the familiar individual learning guides and matching English captions. Use the player to pause or revisit a step, or open the written steps below it.</p>
+    <FullTutorial appName={currentUnit().short} />
     <nav aria-label="Choose a demonstration"><ul>{demonstrations.map(d => <li key={d.id}><a href={`#demo-${d.id}`}>{d.title}</a> <span className="meta">· {d.durationLabel}</span></li>)}</ul></nav>
     {demonstrations.map(d => <article key={d.id} id={`demo-${d.id}`} style={{ marginBlock: "2.5rem", scrollMarginTop: "1rem" }}>
       <h3>{d.title}</h3>
