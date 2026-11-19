@@ -2,6 +2,7 @@
 import { useId, useRef, useState } from "react";
 import { chapterAt, formatTime, seekTo, spokenTime } from "@/lib/media/player";
 import type { MediaPart } from "@/lib/media/manifest";
+import { CaptionsBelow } from "@/components/captions-below";
 
 export type PlayerPart = MediaPart & { title: string };
 
@@ -40,7 +41,7 @@ function PartPlayer({ part }: { part: PlayerPart }) {
     const el = media.current;
     carry.current = el ? { time: el.currentTime, playing: !el.paused } : null;
     setMode(next);
-    setMessage(next === "audio" ? "Audio version selected." : "Video version selected. English captions are available in the player controls.");
+    setMessage(next === "audio" ? "Audio version selected." : "Video version selected. Captions appear under the video.");
   };
   const resume = () => {
     const el = media.current, from = carry.current;
@@ -57,14 +58,15 @@ function PartPlayer({ part }: { part: PlayerPart }) {
       {mode === "video"
         ? <video ref={media} controls controlsList="nodownload" aria-label={`${part.title}: video`} aria-describedby={helpId} onError={() => setMessage("The video could not be loaded. Open the transcript below or try Listen.")} preload="metadata" playsInline poster={part.poster} crossOrigin={crossOrigin} onTimeUpdate={onTime} onSeeked={onTime} onLoadedMetadata={resume}>
             <source src={part.video} type="video/mp4" />
-            <track kind="captions" src={part.captions} srcLang="en" label="English captions" />
+            <track kind="captions" src={part.captions} srcLang="en" label="English captions" default />
             Your browser cannot play this video. The transcript is on this page.
           </video>
         : <audio ref={media} controls controlsList="nodownload" aria-label={`${part.title}: audio`} aria-describedby={helpId} onError={() => setMessage("The audio could not be loaded. Open the transcript below or try Watch.")} preload="metadata" onTimeUpdate={onTime} onSeeked={onTime} onLoadedMetadata={resume}>
             <source src={part.audio} type="audio/mpeg" />
             Your browser cannot play this audio. The transcript is on this page.
           </audio>}
-      <p id={helpId} className="meta">Use the player controls to play, pause or adjust volume. English captions are available while watching. <a href={part.transcript}>Read the transcript for {part.title}</a>.</p>
+      {mode === "video" ? <CaptionsBelow media={media} label={part.title} /> : null}
+      <p id={helpId} className="meta">Use the player controls to play, pause or adjust volume. Captions appear under the video while watching. <a href={part.transcript}>Read the transcript for {part.title}</a>.</p>
       <p className="meta" role="status" aria-live="polite">{message}</p>
       <div className="listen-choice" role="group" aria-label={`${part.title}: watch or listen`}>
         <button type="button" className="choice" aria-pressed={mode === "video"} onClick={() => switchTo("video")}>Watch</button>
