@@ -91,7 +91,7 @@ if (mode === "prepare") {
   for (const r of readings) {
     if (existsSync(join(third, `${r.slug}.json`)) || AS_WRITTEN.test(r.slug)) continue;
     const { pieces, base } = prepared(r);
-    if (base < 400 || pieces.some(p => wordCount(p.text) > 90)) continue;
+    if (base < 400) continue; // a very long sentence simply stays whole
     writeFileSync(join(work, `${r.slug}.listing.txt`), `READING: ${r.title}
 WORDS TO RANK: ${base}
 
