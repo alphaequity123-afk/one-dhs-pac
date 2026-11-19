@@ -59,7 +59,7 @@ async function call(key, method, body, query, extra, label) {
   await fs.writeFile(tmp, payload);
   for (let attempt = 1; ; attempt++) {
     const {url, headers} = request(key, method, sha(payload), query, extra);
-    const args = ['-sS', '-X', method, '--max-time', '900', '-D', hdr, '-o', out, '-w', '%{http_code}',
+    const args = ['-sS', '-X', method, '--max-time', '900', '-H', 'Expect:', '-D', hdr, '-o', out, '-w', '%{http_code}',
       ...Object.entries(headers).flatMap(([k, v]) => ['-H', `${k}: ${v}`]),
       ...(payload.length ? ['--data-binary', '@' + tmp] : ['-H', 'Content-Length: 0']), url];
     const res = spawnSync(process.platform === 'win32' ? 'curl.exe' : 'curl', args, {encoding: 'utf8'});
