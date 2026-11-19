@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./feature.module.css";
+import { CaptionsBelow } from "./captions-below";
 
 type Chapter = {
   id: string | number;
@@ -107,8 +108,10 @@ export default function FeaturePlayer({
             src={`${media}/captions.vtt`}
             srcLang="en"
             label="English"
+            default
           />
         </video>
+        <CaptionsBelow media={video} label={title} />
         {videoError && (
           <p role="status">
             The video could not load.{" "}
