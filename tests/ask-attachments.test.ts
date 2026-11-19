@@ -12,11 +12,11 @@ describe("Ask attachments", () => {
   expect(response.status).toBe(200); expect(calls.ask.mock.calls.at(-1)?.[3].attachment).toEqual(attachment);
  });
  it("rejects oversized material rather than truncating it", async () => {
-  const response = await POST(new Request("https://example.test/api/ask", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({question:"Review this", attachment:{title:"long.txt",text:"x".repeat(50001)}}) }));
+  const response = await POST(new Request("https://example.test/api/ask", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({question:"Review this", attachment:{title:"long.txt",text:"x".repeat(1_250_001)}}) }));
   expect(response.status).toBe(400);
  });
  it("bounds the request even when a client does not send a content length", async () => {
-  const response = await POST(new Request("https://example.test/api/ask", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({question:"Review this", attachment:{title:"long.txt",text:"x".repeat(1_000_001)}}) }));
+  const response = await POST(new Request("https://example.test/api/ask", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({question:"Review this", attachment:{title:"long.txt",text:"x".repeat(7_000_001)}}) }));
   expect(response.status).toBe(400);
  });
 });

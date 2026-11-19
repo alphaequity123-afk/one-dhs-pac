@@ -163,7 +163,7 @@ async function build(r: Reading) {
   let lastLength = "";
   for (let round = 1; round <= 2; round++) {
     const ask = `Reading: ${r.title}\nTotal words: ${total}${feedback}\n\n${listing}`;
-    const chosen = await chat(round === 1 ? CHOOSER : CHOOSER_STRONG, CHOOSE_RULES, ask, CHOOSE_SCHEMA);
+    const chosen = await chat(round === 1 && !args.includes("--strong") ? CHOOSER : CHOOSER_STRONG, CHOOSE_RULES, ask, CHOOSE_SCHEMA);
     const brief = version(blocks, chosen.ranked, base * 0.22);
     const working = wantWorking ? version(blocks, [...brief.ids, ...chosen.ranked], base * 0.5) : null;
     const ratioOk = brief.words >= base * 0.1 && brief.words <= base * 0.4 && (!working || (working.words > brief.words * 1.4 && working.words <= base * 0.7));
