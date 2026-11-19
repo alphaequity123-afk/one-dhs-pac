@@ -264,3 +264,7 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .chip-button { font: inherit; font-size: .88rem; line-height: 1.2; border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 999px; padding: .32rem .8rem; min-height: 32px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
 .chip-button:hover, .chip-button:focus-visible { background: var(--blue); color: #fff; }
 @media print { .downloads { display: none; } }
+
+/* Brief / Working / Full choice above a long reading. */
+.depth-choice { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; }
+.depth-minutes { font-size: .85em; opacity: .85; }
