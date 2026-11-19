@@ -4,7 +4,8 @@ import chapters from "@/data/one-dhs-workflows-chapters.json";
 import transcript from "@/data/one-dhs-workflows-transcript.json";
 import { formatTime, spokenTime } from "@/lib/media/player";
 
-export function FullTutorial() {
+/** The complete narrated tutorial. `appName` is the application's short name (One DHS or One DSD), so the title and written version match the site. */
+export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
   const player = useRef<HTMLVideoElement>(null);
   const [message, setMessage] = useState("");
   const pendingSeek = useRef<number | null>(null);
@@ -19,12 +20,12 @@ export function FullTutorial() {
     catch { setMessage(`Ready at ${title}. Use the video’s Play control to begin, or read the tutorial below.`); }
   }
   return <article id="complete-orientation" style={{ marginBlock: "2.5rem", scrollMarginTop: "1rem" }}>
-    <h3>Using One DHS in your work: three guided scenarios</h3>
+    <h3>Using {appName} in your work: three guided scenarios</h3>
     <p>Follow a supervisor, an analyst, and a public-service employee through three fictional work situations. Each demonstration includes short steps, a chance to practice and feedback to compare with your response.</p>
     <h4>After this tutorial, you can:</h4>
     <ul><li>Frame a focused work question in Ask.</li><li>Review the answer, sources and important limits.</li><li>Find a relevant job family, pathway and guided practice.</li><li>Refine working notes and check the next step before applying it.</li></ul>
     <p id="tutorial-player-help">Start when you are ready. Use the video controls to pause, adjust volume, choose English captions or view fullscreen. The complete written tutorial below includes every teaching point and practice prompt; you can work through it at your own pace.</p>
-    <video ref={player} onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }} controls playsInline preload="none" width={1600} height={900} poster="/guide-videos/one-dhs-workflows.png" style={{ width: "100%", height: "auto", background: "#003865" }} aria-label="Using One DHS in your work: complete narrated tutorial" aria-describedby="tutorial-player-help" onError={() => setMessage("The video could not be loaded. You can read the complete tutorial below or try loading the page again.")}>
+    <video ref={player} onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }} controls playsInline preload="none" width={1600} height={900} poster="/guide-videos/one-dhs-workflows.png" style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`Using ${appName} in your work: complete narrated tutorial`} aria-describedby="tutorial-player-help" onError={() => setMessage("The video could not be loaded. You can read the complete tutorial below or try loading the page again.")}>
       <source src="/guide-videos/one-dhs-workflows.mp4" type="video/mp4" />
       <track kind="captions" srcLang="en" label="English" src="/guide-videos/one-dhs-workflows.vtt" />
       Your browser cannot play this video. Read the complete tutorial below.
@@ -41,7 +42,7 @@ export function FullTutorial() {
           <h5>{scene.title}</h5>
           <button className="tool" type="button" onClick={() => void playFrom(scene.start, `${scene.chapter}: ${scene.title}`)} aria-label={`Play ${scene.chapter}: ${scene.title}, starts at ${spokenTime(scene.start)}`}>Play this step ({formatTime(scene.start)})</button>
           <ul>{scene.bullets.map(point => <li key={point}>{point}</li>)}</ul>
-          <p>{scene.narration}</p>
+          <p>{scene.narration.replaceAll("One DHS", appName)}</p>
           {scene.practice_seconds ? <p><strong>Time to reflect.</strong> The recording allows {scene.practice_seconds} seconds here. Pause it if you need more time, or continue with this written version at your own pace.</p> : null}
         </section>)}
       </section>)}
