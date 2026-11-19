@@ -51,7 +51,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const resource = await getPublishedResource(slug);
   if (!resource) return problem(404, "This page is not available to download.");
   const children = await publishedChildren(resource.id);
-  const pageUrl = new URL(`/r/${resource.slug}`, request.nextUrl.origin).toString();
+  // Behind the host's proxy the server sees its own internal address; the forwarded host is the one people use.
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim();
+  const proto = (request.headers.get("x-forwarded-proto") ?? "https").split(",")[0].trim();
+  const origin = /^[a-z0-9.-]+(:\d+)?$/i.test(host) && !host.startsWith("0.0.0.0") ? `${proto === "http" ? "http" : "https"}://${host}` : request.nextUrl.origin;
+  const pageUrl = new URL(`/r/${resource.slug}`, origin).toString();
   const document = resourceDocument(resource, children, findAddedCourse(resource.slug), pageUrl);
 
   const { renderHtml, renderText } = await import("@/lib/downloads/exporters/text");
