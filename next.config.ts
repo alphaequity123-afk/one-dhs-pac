@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
+      // The earlier numbered films were replaced by the leadership series; their addresses lead to the closest film.
+      { source: "/learn/leadership/courses/feature/1", destination: "/learn/leadership/courses/feature/authority", permanent: false },
+      { source: "/learn/leadership/courses/feature/2", destination: "/learn/leadership/courses/feature/growth", permanent: false },
+      { source: "/learn/leadership/courses/feature/3", destination: "/learn/leadership/courses/feature/change", permanent: false },
+      { source: "/learn/leadership/courses/feature/4", destination: "/learn/leadership/courses/feature/everyone-gets-in", permanent: false },
+      { source: "/learn/leadership/courses/feature/5", destination: "/learn/leadership/courses/feature/choosing-your-approach", permanent: false },
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];

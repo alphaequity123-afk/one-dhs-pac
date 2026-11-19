@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import feature from "@/lib/leadership/collection/feature.json";
 import films from "@/lib/leadership/collection/films.json";
 import FeaturePlayer from "./player";
 import styles from "./feature.module.css";
@@ -13,35 +12,15 @@ type Film = {
   purpose: string;
   reflect: string;
   media: string;
+  chapters: string[];
   transcript: { chapter: string; lines: { speaker: string; text: string }[] }[];
   sources?: { title: string; url: string; scope: string }[];
 };
 
-/* Films 1 to 3 cover thirteen leadership styles and what each does to staff development.
-   Film 4 follows a disability services planning conversation. */
-const series: Film[] = [
-  ...films.map((f) => ({ ...f, part: String(f.part) })),
-  {
-    part: "4",
-    title: "When leadership changes access",
-    purpose:
-      "Follow a disability services planning conversation through three responses to the same request. Look for the moment when recognizing a difference changes who can direct a decision.",
-    reflect:
-      "What would you change about a real decision, and what could the person affected tell you about whether it helped?",
-    media: "/media/leading-others-part-2/v2",
-    transcript: feature.chapters
-      .filter((c) => c.part === 2)
-      .map((c) => ({
-        chapter: c.title,
-        lines: c.beats.map((b) => ({ speaker: "Narrator", text: b.narration })),
-      })),
-    sources: feature.sources.filter(
-      (s) =>
-        s.scope.includes("Part 2") ||
-        s.scope.startsWith("Source for the curriculum"),
-    ),
-  },
-];
+/* The leadership series: an opening film, six core leadership choices, six team dynamics and a closing film on
+   choosing an approach. Each film tells one story with a person served at its center. Films are named by
+   subject, never numbered. */
+const series: Film[] = films;
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -54,7 +33,7 @@ function select(part: string) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const film = select((await params).part);
-  return { title: `${film.title} · Leadership film ${film.part}` };
+  return { title: `${film.title} · Leadership styles` };
 }
 
 export default async function FeatureLesson({ params }: Props) {
@@ -71,9 +50,7 @@ export default async function FeatureLesson({ params }: Props) {
         <Link href="/learn/leadership/courses">Leadership courses</Link>
       </nav>
       <header className={styles.header}>
-        <p className={styles.part}>
-          Film {film.part} of {series.length}
-        </p>
+        <p className={styles.part}>Leadership styles</p>
         <h1>{film.title}</h1>
         <p>{film.purpose}</p>
       </header>
@@ -91,7 +68,7 @@ export default async function FeatureLesson({ params }: Props) {
               {chapter.lines.map((line, i) => (
                 <p key={i}>
                   {line.speaker !== "Narrator" && <strong>{line.speaker}: </strong>}
-                  {line.text}
+                  {line.text.startsWith("[") ? <em>{line.text.slice(1, -1)}</em> : line.text}
                 </p>
               ))}
             </details>
@@ -112,8 +89,7 @@ export default async function FeatureLesson({ params }: Props) {
         )}
         <nav className={styles.next} aria-label="More leadership films">
           <Link href={`/learn/leadership/courses/feature/${next.part}`}>
-            {next.part === "1" ? "Back to" : "Continue to"} Film {next.part} ·{" "}
-            {next.title}
+            {index === series.length - 1 ? "Back to the opening film" : "Continue with"}: {next.title}
           </Link>
           <Link href="/learn/leadership/courses">Explore the courses</Link>
         </nav>

@@ -17,3 +17,11 @@ describe("leadership wording", () => {
     expect(text.match(RETIRED)?.[0]).toBeUndefined();
   });
 });
+
+describe("leadership films", () => {
+  // Owner rule: films are named by subject, never numbered ("Film 2", "Film 3 of 4").
+  it.each(["app/learn/leadership/courses/page.tsx", "app/learn/leadership/courses/feature/[part]/page.tsx", "lib/leadership/collection/films.json"])("%s does not number the films", file => {
+    const text = readFileSync(file, "utf8");
+    expect(text.match(/\bFilm \d|Film \{|of \{series\.length\}|Leadership film \$|Style \d+ ·/)?.[0]).toBeUndefined();
+  });
+});

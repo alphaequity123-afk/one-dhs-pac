@@ -42,40 +42,23 @@ export default function LeadershipCourses() {
         />
       </div>
       <section aria-labelledby="feature-title" className="lo-band">
-        <h2 id="feature-title">Leadership styles in practice</h2>
+        <h2 id="feature-title">Leadership styles and team dynamics</h2>
         <p>
-          Three films replay one workplace moment under thirteen leadership
-          styles and show what each one builds in staff, and what it costs
-          them. A fourth follows a disability services planning conversation.
+          Fourteen short films, each built around one story with a person
+          served at its center. They show how leaders shape the people around
+          them, and how those people shape leaders in return. Start with any
+          film that is close to a situation you are facing.
         </p>
         <div className="leadership-library">
           {films.map((f) => (
             <article className="leadership-card" key={f.part}>
               <h3>
-                <Link href={root + "/feature/" + f.part}>
-                  Film {f.part} · {f.title}
-                </Link>
+                <Link href={root + "/feature/" + f.part}>{f.title}</Link>
               </h3>
-              <p>
-                {f.chapters
-                  .filter((c) => c.startsWith("Style"))
-                  .map((c) => c.split("·")[1]?.trim())
-                  .join(", ")}{" "}
-                · about {f.minutes} minutes
-              </p>
+              <p>{f.purpose}</p>
+              <p>About {f.minutes} minutes</p>
             </article>
           ))}
-          <article className="leadership-card">
-            <h3>
-              <Link href={root + "/feature/4"}>
-                Film 4 · When leadership changes access
-              </Link>
-            </h3>
-            <p>
-              Follow what happens when staff recognize a difference and change
-              how a decision is made.
-            </p>
-          </article>
         </div>
       </section>
       <section aria-labelledby="courses" className="lo-band">
