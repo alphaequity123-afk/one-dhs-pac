@@ -146,7 +146,11 @@ function readingOnly(blocks: Block[]): Block[] {
   return kept;
 }
 
+// Native and Tribal material stays exactly as written (owner rule): it is never shortened.
+const AS_WRITTEN = /(^|-)(alaska-native|american-indian|native-american|tribal|tribes|ojibwe|anishinaabe|dakota|lakota|ho-chunk|indigenous)(-|$)/;
+
 async function build(r: Reading) {
+  if (AS_WRITTEN.test(r.slug)) return { slug: r.slug, status: "skipped", reason: "Native and Tribal material stays as written" };
   const blocks = readingOnly(segment(r.body));
   const pieces = blocks.flatMap(b => b.pieces);
   if (wordCount(pieces.map(p => p.text).join(" ")) < 400) return { slug: r.slug, status: "skipped", reason: "mostly practice; too little reading text for a shorter version" };
