@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "./work.css";
 import { cookies } from "next/headers";
 import { databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
@@ -13,10 +14,10 @@ export const metadata = { title: "Your work" };
 export const dynamic = "force-dynamic";
 
 /** Resources for a job family, by competency, the ones deepest for that family first. Nothing is hidden. */
-export default async function WorkPage({ searchParams }: { searchParams: Promise<{ family?: string }> }) {
+export default async function WorkPage({ searchParams }: { searchParams: Promise<{ family?: string | string[] }> }) {
   if (!databaseConfigured()) return <Unavailable what="Your work" />;
   const [{ family: asked }, jar] = await Promise.all([searchParams, cookies()]);
-  const family = parseFamily(asked) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
+  const family = parseFamily(typeof asked === "string" ? asked : undefined) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
   const info = JOB_FAMILIES.find(f => f.id === family);
   const area = parseArea(jar.get(AREA_COOKIE)?.value);
   const areaInfo = AREAS.find(a => a.id === area);
@@ -28,36 +29,60 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       return family ? rank[MATRIX[family][a.id]] - rank[MATRIX[family][b.id]] : 0;
     });
 
-  return <div className="shell">
+  return <div className="shell work-page">
     <h1>Your work</h1>
-    <p className="reading">Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.</p>
-    <p><Link href="/learn/leadership">Leadership development</Link> is open to anyone who influences a decision, leads a team or is considering a leadership role.</p>
-    <p className="meta">Your selected job family helps order resources and gives Ask general work context. It does not define your duties or authority. Choose All staff to remove that context.</p>
-    <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
-    <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} />
-    {areaInfo ? <p className="meta">Resources for your area: <a href={`/areas/${areaInfo.id}`}>{areaInfo.title}</a></p> : null}
-    {!info ? <><p className="reading">Choose your job family to see what fits your work first.</p><p><Link href="/learn?view=role#roles">Find a family by job title or work</Link></p></> : <>
-      <p className="meta">{info.typical_roles}</p>
+    <p className="reading">Bring together learning, guidance and resources for your responsibilities. Explore a role or start with the work you need to do.</p>
+    <section className="work-selection" aria-labelledby="work-selection-title">
+      <h2 id="work-selection-title">Choose what fits your work</h2>
+      <p className="meta">These choices are remembered in this browser. They do not define your duties or authority.</p>
+      <div className="work-selection-grid">
+        <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
+        <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} />
+      </div>
+      <p><Link href="/learn?view=role#roles">Find a role by job title or work</Link></p>
+      {areaInfo ? <p>Resources for your area: <Link href={`/areas/${areaInfo.id}`}>{areaInfo.title}</Link></p> : null}
+    </section>
+    {!info ? <section aria-labelledby="work-start-title">
+      <h2 id="work-start-title">Starting points for all staff</h2>
+      <p>You can explore any of these without selecting a role.</p>
+      <ul className="cards work-starts">
+        <li className="card"><h3><Link href="/learn?view=task">Learn for a task</Link></h3><p>Find a learning pathway for a decision or responsibility.</p></li>
+        <li className="card"><h3><Link href="/library">Find guidance and resources</Link></h3><p>Search the Library or explore its collections.</p></li>
+        <li className="card"><h3><Link href="/areas/dsd">Explore DSD resources</Link></h3><p>Find the division’s programs, partnerships and practical tools.</p></li>
+      </ul>
+    </section> : <>
+      <section className="work-context" aria-labelledby="work-context-title">
+        <h2 id="work-context-title">Resources for {info.title.toLowerCase()}</h2>
+        <p className="meta">{info.typical_roles}</p>
+        <a href="#job-family">Change role or choose All staff</a>
+      </section>
       <LearningPathways family={family} />
       <p><Link href={`/learn?family=${family}&browse=all`}>Browse courses for this work</Link></p>
-      <details className="learning-library"><summary>Browse resources by competency</summary>
-      {byCompetency.map(c => <section key={c.id} aria-labelledby={`c-${c.id}`}>
-        <h2 id={`c-${c.id}`}>{c.title}</h2>
+      <section className="work-competencies" aria-labelledby="work-resources-title">
+      <h2 id="work-resources-title">Guidance and resources by competency</h2>
+      <p>Open a subject to explore selected resources relevant to this role.</p>
+      {byCompetency.map(c => <details className="work-competency" key={c.id}>
+        <summary>{c.title}<span className="meta">{c.items.length} resources</span></summary>
         <p className="meta">{c.definition}</p>
         <ul className="list">{c.items.map(r => <li key={r.slug}>
           <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
           {r.origin_unit === "dsd" ? <div className="meta">From the Disability Services Division</div> : null}
           {r.summary ? <p>{r.summary}</p> : null}
         </li>)}</ul>
-      </section>)}
-      {across.length ? <section aria-labelledby="across">
-        <h2 id="across">From other job families</h2>
+      </details>)}
+      </section>
+      {across.length ? <section className="work-across" aria-labelledby="across">
+        <h2 id="across">Perspectives from other roles</h2>
         <ul className="list">{across.map(r => <li key={`${r.family}:${r.slug}`}>
           <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
           <div className="meta">{[JOB_FAMILIES.find(f => f.id === r.family)?.title, r.origin_unit === "dsd" ? "From the Disability Services Division" : ""].filter(Boolean).join(" · ")}</div>
         </li>)}</ul>
       </section> : null}
-      </details>
     </>}
+    <section className="work-leadership" aria-labelledby="work-leadership-title">
+      <h2 id="work-leadership-title">Leadership development</h2>
+      <p>Explore how you influence decisions, support a team or prepare for a leadership role.</p>
+      <Link href="/learn/leadership">Explore leadership development for any role</Link>
+    </section>
   </div>;
 }
