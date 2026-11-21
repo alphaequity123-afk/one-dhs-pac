@@ -1,7 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
-import { reindexResource } from "./reindex";
+import { reindexResource, refreshPassageText } from "./reindex";
 
 export type ResourceStatus = "draft" | "published" | "unpublished" | "archived";
 export type ResourceRow = {
@@ -102,23 +102,31 @@ export async function changeStatus(id: string, action: keyof typeof TRANSITIONS,
 
 export async function editResource(id: string, fields: { title: string; summary: string; body: string; tier: string | null; outcome_area_id: string | null; source_url: string | null }, actor: string, note?: string) {
   const db = sql();
-  const titleChanged = await db.begin(async tx => {
+  const prepared = await db.begin(async tx => {
     const [before] = await tx<Array<{ title: string; summary: string; body: string }>>`select title, summary, body from resources where id = ${id} for update`;
     if (!before) throw new Error("Resource not found.");
     await tx`insert into resource_revisions (resource_id, title, summary, body, changed_by, note) values (${id}, ${before.title}, ${before.summary}, ${before.body}, ${actor}, ${note ?? null})`;
     await tx`update resources set title = ${fields.title}, summary = ${fields.summary}, body = ${fields.body}, tier = ${fields.tier}::resource_tier,
       outcome_area_id = ${fields.outcome_area_id}, source_url = ${fields.source_url} where id = ${id}`;
     await tx`insert into resource_events (resource_id, action, actor, note) values (${id}, 'edited', ${actor}, ${note ?? null})`;
-    return before.title !== fields.title;
+    const children = before.title !== fields.title ? await tx<Array<{ id: string }>>`select id from resources where parent_id = ${id} order by id` : [];
+    const affected = [{ id }, ...children];
+    let passages = 0;
+    for (const resource of affected) passages += await refreshPassageText(tx, resource.id);
+    return { affected, passages };
   });
   // New wording is searchable as soon as it is saved; the meaning index follows when embeddings are available.
-  const children = titleChanged ? await db<Array<{ id: string }>>`select id from resources where parent_id = ${id}` : [];
-  const result = { passages: 0, embedded: 0, embeddingPending: false };
-  for (const resource of [{ id }, ...children]) {
-    const indexed = await reindexResource(db, resource.id, aiConfigured() ? embed : undefined, { allowEmbeddingRetry: true });
-    result.passages += indexed.passages;
-    result.embedded += indexed.embedded;
-    result.embeddingPending ||= Boolean(indexed.embeddingPending);
+  const result = { passages: prepared.passages, embedded: 0, embeddingPending: false };
+  for (const resource of prepared.affected) {
+    try {
+      const indexed = await reindexResource(db, resource.id, aiConfigured() ? embed : undefined, { allowEmbeddingRetry: true });
+      result.embedded += indexed.embedded;
+      result.embeddingPending ||= Boolean(indexed.embeddingPending);
+    } catch {
+      // The edit and current keyword passages are already committed. Do not tell
+      // the owner the save failed, or leave old text searchable, if a follow-up fails.
+      result.embeddingPending = true;
+    }
   }
   return result;
 }

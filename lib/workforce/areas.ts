@@ -43,5 +43,6 @@ export function parseArea(value: string | null | undefined): AreaId | null {
 }
 export function areaFromCookieHeader(header: string | null): AreaId | null {
   const match = header?.match(new RegExp(`(?:^|;\\s*)${AREA_COOKIE}=([^;]+)`));
-  return parseArea(match ? decodeURIComponent(match[1]) : null);
+  try { return parseArea(match ? decodeURIComponent(match[1]) : null); }
+  catch { return null; }
 }

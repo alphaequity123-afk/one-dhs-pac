@@ -19,6 +19,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  const pendingSubmit = useRef<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [attachment, setAttachment] = useState<{ title: string; text: string; note?: string } | null>(null);
@@ -31,8 +32,14 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
       const draft = readAskReviewDraft(reviewDraft);
       if (draft) { setQuestion(draft.question); if (draft.attachment) setAttachment(draft.attachment); }
       else setError("The review draft could not be opened. Return to your work and try again.");
-    } else if (pending) { setQuestion(pending); setTimeout(() => form.current?.requestSubmit(), 0); }
+    } else if (pending) { pendingSubmit.current = pending; setQuestion(pending); }
   }, [compact]);
+  useEffect(() => {
+    if (pendingSubmit.current && question === pendingSubmit.current) {
+      pendingSubmit.current = null;
+      form.current?.requestSubmit();
+    }
+  }, [question]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -41,9 +48,15 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
     if (!q) { setError("Enter a work question before choosing Ask."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
-    if (compact) { try { sessionStorage.setItem(PENDING, q); } catch { /* the Ask page opens empty */ } router.push("/ask"); return; }
+    if (compact) {
+      try { sessionStorage.setItem(PENDING, q); }
+      catch { setError("This browser could not carry your question to Ask. Copy your question, then open Ask from the navigation."); return; }
+      router.push("/ask"); return;
+    }
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Finding relevant resources and preparing an answer…");
     const earlier = turns;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 310_000);
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
     const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
@@ -52,7 +65,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
       if (file && !material) {
         if (file.size > 20 * 1024 * 1024 || !file.size) throw new Error("Choose a nonempty file no larger than 20 MB.");
         const body = new FormData(); body.append("file", file);
-        const read = await fetch("/api/ask-attachment?for=ask", { method: "POST", body });
+        const read = await fetch("/api/ask-attachment?for=ask", { method: "POST", body, signal: controller.signal });
         const data = await read.json().catch(() => ({}));
         if (!read.ok || typeof data.source?.text !== "string" || !data.source.text.trim()) throw new Error(data.error || "The attachment could not be read. Try another file.");
         material = { title: data.source.title, text: data.source.text, ...(data.note ? { note: data.note } : {}) };
@@ -60,7 +73,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
         currentAttachment = material;
         setStatus("Attachment read. Preparing your answer…");
       }
-      const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
+      const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
         body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
@@ -88,8 +101,8 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
       if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
       setStatus("Your answer is ready. Use Read latest answer to review it and its sources.");
-    } catch (e) { setTurns(earlier); setStatus(""); setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
-    finally { setBusy(false); }
+    } catch (e) { setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
+    finally { clearTimeout(timeout); setBusy(false); }
   }
 
   function bringFeedback(turn: Turn) {

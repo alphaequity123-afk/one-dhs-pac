@@ -20,7 +20,8 @@
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db/migrate.ts",
     "ask:eval": "node --env-file-if-exists=.env.local scripts/eval/run.ts",
     "media:check": "node scripts/media/check-releases.ts && node scripts/media/check-guide-videos.ts",
-    "workforce:tag": "node --env-file-if-exists=.env.local scripts/workforce/tag.ts"
+    "workforce:tag": "node --env-file-if-exists=.env.local scripts/workforce/tag.ts",
+    "kb:audit": "node --env-file-if-exists=.env.local scripts/kb/audit.ts"
   },
   "dependencies": {
     "@types/pdfkit": "^0.17.7",
@@ -37,6 +38,7 @@
     "zod": "4.6.6"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "24.13.3",
     "@types/react": "19.2.18",

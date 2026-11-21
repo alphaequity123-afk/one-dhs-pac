@@ -19,6 +19,11 @@ function database() {
 }
 
 describe("owner edit indexing", () => {
+  it("reports degraded semantic search when no embedding provider is configured", async () => {
+    const fixture = database();
+    expect(await reindexResource(fixture.db, "id")).toEqual({ passages: 1, embedded: 0, embeddingPending: true });
+    expect(fixture.writes.some(q => q.includes("insert into passages"))).toBe(true);
+  });
   it("replaces stale text before an embedding outage and reports the pending work", async () => {
     const fixture = database();
     const result = await reindexResource(fixture.db, "id", async () => {

@@ -10,7 +10,10 @@ import { AutoAsk } from "@/components/auto-ask";
 export const metadata = { title: "Ask" };
 
 export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
-  const { q, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = await searchParams;
+  const raw = await searchParams;
+  const { q, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = Object.fromEntries(
+    Object.entries(raw).map(([key, value]) => [key, typeof value === 'string' ? value : undefined]),
+  ) as Record<string, string | undefined>;
   const path = LEARNING_PATHS.find(item => item.id === learningPath);
   const family = JOB_FAMILIES.find(item => item.id === learningFamily);
   const resourceSlug = resource && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(resource) ? resource : undefined;

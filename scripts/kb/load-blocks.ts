@@ -75,6 +75,7 @@ for (const m of accepted) {
   loaded.push(m);
 }
 let links = 0;
+const missingLinks: Array<{ from: string; to: string }> = [];
 for (const m of loaded) {
   await db.begin(async tx => {
     await tx`delete from resource_links where block_id = ${m.id}`;
@@ -84,7 +85,7 @@ for (const m of loaded) {
       for (const link of item.links) {
         let to = idOf.get(link.to);
         if (!to) { const [row] = await tx<Array<{ id: string }>>`select id from resources where slug = ${link.to}`; to = row?.id; }
-        if (!to) continue;
+        if (!to) { missingLinks.push({ from: item.id, to: link.to }); continue; }
         await tx`insert into resource_links (from_id, to_id, kind, note, block_id) values (${from}, ${to}, ${link.kind}, ${link.note ?? null}, ${m.id})
           on conflict (from_id, to_id, kind) do update set note = excluded.note, block_id = excluded.block_id`;
         links++;
@@ -95,6 +96,6 @@ for (const m of loaded) {
 const orphans = await db<Array<{ slug: string; title: string; problem: string }>>`select slug, title, problem from orphan_resources() order by problem, slug`;
 const unblocked = await db<Array<{ kind: string; n: number }>>`select kind, count(*)::int as n from resources where parent_id is null and block_id is null group by kind order by n desc`;
 console.log(JSON.stringify({ ...summary, loaded: loaded.length, items: idOf.size, links, missing_from_database: missing.slice(0, 20), missing_count: missing.length,
-  orphans: orphans.slice(0, 20), orphan_count: orphans.length, not_yet_in_a_block: unblocked }, null, 1));
+  orphans: orphans.slice(0, 20), orphan_count: orphans.length, missing_links: missingLinks, not_yet_in_a_block: unblocked }, null, 1));
 await db.end();
-if (rejected.size || orphans.length || missing.length) process.exit(1);
+if (rejected.size || orphans.length || missing.length || missingLinks.length) process.exit(1);

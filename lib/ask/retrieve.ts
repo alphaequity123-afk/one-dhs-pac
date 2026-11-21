@@ -44,6 +44,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     join passages p on p.id = s.passage_id
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
+    where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
     order by s.score desc`;
   return {
     usedEmbedding: Boolean(vector),
@@ -66,9 +67,9 @@ export async function relatedFor(resourceIds: string[], family: string | null, e
       select distinct on (r.slug) r.slug, r.title, g.kind,
         (case when ${family}::text is null then 1 else family_depth_rank(r.id, ${family}::text) end) as ord
       -- A lesson's connections are its course's, so cited lessons are traced to their course first.
-      from related_resources((select array_agg(distinct coalesce(s.parent_id, s.id)) from resources s where s.id = any(${resourceIds}::uuid[])), ${family}::text, 3) g
+      from related_resources((select array_agg(distinct coalesce(s.parent_id, s.id)) from resources s where s.id = any(${resourceIds}::uuid[]) and s.status = 'published'), ${family}::text, 3) g
       join resources r on r.id = g.resource_id
-      where r.parent_id is null and not (r.slug = any(${exclude}::text[]))
+      where r.status = 'published' and r.parent_id is null and not (r.slug = any(${exclude}::text[]))
       order by r.slug, ord
     ) x order by ord, title limit ${max}`;
 }
@@ -87,7 +88,7 @@ export async function graphContext(resourceIds: string[], family: string | null)
   if (!resourceIds.length) return [];
   const rows = await sql()<Array<{ resource_id: string; slug: string; title: string; competencies: string[] | null; deep_for: string[] | null; origin_unit: string | null; areas: string[] | null;
     connected: Array<{ title: string; kind: string; deep_for: string[] | null; origin_unit: string | null; areas: string[] | null }> | null }>>`
-    with tops as (select distinct coalesce(s.parent_id, s.id) as id from resources s where s.id = any(${resourceIds}::uuid[]))
+    with tops as (select distinct coalesce(s.parent_id, s.id) as id from resources s where s.id = any(${resourceIds}::uuid[]) and s.status = 'published')
     select r.id as resource_id, r.slug, r.title, r.origin_unit,
       (select array_agg(c.competency_id order by c.rank) from resource_competencies c where c.resource_id = r.id) as competencies,
       (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = r.id and j.depth = 'deep') as deep_for,
@@ -96,7 +97,7 @@ export async function graphContext(resourceIds: string[], family: string | null)
                  'deep_for', (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = n.id and j.depth = 'deep'),
                  'areas', (select array_agg(ra.area_id) from resource_areas ra where ra.resource_id = n.id)))
          from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id) as connected
-    from tops t join resources r on r.id = t.id`;
+    from tops t join resources r on r.id = t.id where r.status = 'published'`;
   return rows.map(row => ({
     resourceId: row.resource_id, slug: row.slug, title: row.title, competencies: row.competencies ?? [], deepFor: row.deep_for ?? [], fromDsd: row.origin_unit === "dsd", areas: row.areas ?? [],
     connected: (row.connected ?? []).slice(0, 4).map(n => ({ title: n.title, kind: n.kind, deepFor: n.deep_for ?? [], fromDsd: n.origin_unit === "dsd", areas: n.areas ?? [] })),
