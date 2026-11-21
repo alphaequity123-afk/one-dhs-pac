@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "./learn.css";
 import { databaseConfigured } from "@/lib/db";
 import { outcomeAreas } from "@/lib/kb/resources";
 import { TIERS, tierLabel } from "@/lib/labels";
@@ -30,19 +31,21 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   const area = areas.find(a => a.id === value("outcome"));
   const q = value("q").trim().slice(0, 200);
   const browsing = Boolean(q || tier || area || value("browse") === "all");
+  const landing = !family && !task && !browsing;
+  const view = value("view") === "role" ? "role" : value("view") === "topic" ? "topic" : "task";
   const invalid = Boolean(value("family") && !family || value("task") && !task || value("tier") && !tier || value("outcome") && !area);
   const selected = { family: family?.id, q, tier, outcome: area?.id, browse: "all" };
   const catalog = browsing ? await learningCatalog({ q, tier, outcome: area?.id, family: family?.id, page: /^\d{1,6}$/.test(value("page")) ? Number(value("page")) : 1 }) : null;
   const steps = task ? await pathwayCourses(task.steps.map(s => s.slug)) : [];
   const heading = task?.title || (browsing ? area?.title || "Browse courses" : family?.title || "Learning for the work you do");
-  return <div className="shell learning-page">
+  return <div className={`shell learning-page${landing ? " learn-landing" : ""}`}>
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
     <h1>{heading}</h1>
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
     {!family && !task && !browsing ? <><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p>
-      <nav className="learning-doors" aria-label="Ways to find learning"><a className="button" href="#roles">Find my role</a><a className="button secondary" href="#tasks">Explore learning pathways</a><Link href="/learn?browse=all">Browse all courses</Link><Link href="/learn/leadership">Leadership development</Link></nav></> : null}
-    {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
+</> : null}
+    {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn?view=role#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
     {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
     {task ? <section className="learning-path" aria-label="Suggested learning sequence">
       <p className="reading">{task.summary}</p><p className="meta">Follow the suggested sequence or begin with the step that fits your experience and current needs. Each course contributes to the task, with a guided practice to help you apply the learning.</p>
@@ -60,6 +63,11 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
       <div><label htmlFor="course-level">Level</label><select id="course-level" name="tier" defaultValue={tier || ""}><option value="">All levels</option>{TIERS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></div></> : null}
       <button className="button" type="submit">{browsing ? "Apply filters" : "Search courses"}</button>
     </form> : null}
+    {landing ? <nav className="learn-explore" aria-label="Explore learning">
+      <Link href="/learn?view=task" aria-current={view === "task" ? "page" : undefined}><strong>By task</strong><span>Start with a responsibility or decision.</span></Link>
+      <Link href="/learn?view=role" aria-current={view === "role" ? "page" : undefined}><strong>By role</strong><span>Find learning connected to your work.</span></Link>
+      <Link href="/learn?view=topic" aria-current={view === "topic" ? "page" : undefined}><strong>By topic</strong><span>Explore a subject that interests you.</span></Link>
+    </nav> : null}
     {q && !area && !tier ? <LeadershipSearchResults query={q} /> : null}
     {catalog ? <section aria-labelledby="results-title">
       <h2 id="results-title">{catalog.total} {catalog.total === 1 ? "course" : "courses"}{q ? ` matching “${q}”` : ""}</h2>
@@ -68,8 +76,15 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
       <details className="learning-levels"><summary>Choosing a level for your learning</summary><p>Foundational courses introduce key concepts and context. Intermediate courses focus on applying those ideas in practice. Advanced courses examine complex decisions and organizational responsibilities. Choose the level that fits what you want to learn; it does not depend on your job title.</p></details>
       {catalog.total ? <><p className="meta">Showing {(catalog.page - 1) * COURSE_PAGE_SIZE + 1}–{Math.min(catalog.page * COURSE_PAGE_SIZE, catalog.total)} of {catalog.total}</p><ul className="list">{catalog.courses.map(c => <li key={c.slug}><h3><Link href={`/r/${c.slug}`}>{c.title}</Link></h3><div>{c.tier ? <span className={`pill ${c.tier}`}>{tierLabel(c.tier)}</span> : null}{c.written_for && family ? <span className="pill">Written for {family.title}</span> : null}</div><p>{c.summary}</p></li>)}</ul>
       <nav className="learning-pagination" aria-label="Course result pages">{catalog.page > 1 ? <Link href={learningHref({ ...selected, page: String(catalog.page - 1) })}>Previous</Link> : <span />}<span>Page {catalog.page} of {catalog.pages}</span>{catalog.page < catalog.pages ? <Link href={learningHref({ ...selected, page: String(catalog.page + 1) })}>Next</Link> : <span />}</nav></> : <p>No courses match these filters. Try a broader term or clear the filters.</p>}
-    </section> : !task ? <>{family ? <LearningPathways family={family.id} /> : <><LearningRoleFinder /><LearningPathways /></>}
-      <section aria-labelledby="topics-title"><h2 id="topics-title">Browse courses by topic</h2><p>Explore the full collection by subject or level. You can follow a pathway or choose an individual course that addresses your current needs.</p><ul className="cards learning-cards">{areas.filter(a => counts.some(c => c.outcome_area_id === a.id && c.count)).map(a => <li className="card" key={a.id}><h3><Link href={learningHref({ outcome: a.id, family: family?.id })}>{a.title}</Link></h3><p>{a.description}</p><span className="meta">{counts.find(c => c.outcome_area_id === a.id)?.count} courses</span></li>)}</ul><p><Link href={learningHref({ family: family?.id, browse: "all" })}>Browse all courses</Link></p></section>
+    </section> : !task ? <>{family ? <LearningPathways family={family.id} /> : <>{view === "role" ? <LearningRoleFinder /> : view === "task" ? <LearningPathways /> : null}</>}
+      {family || view === "topic" ? <section className="learn-topics" aria-labelledby="topics-title"><h2 id="topics-title">Browse courses by topic</h2><p>Explore the full collection by subject or level. You can follow a pathway or choose an individual course that addresses your current needs.</p><ul className="cards learning-cards">{areas.filter(a => counts.some(c => c.outcome_area_id === a.id && c.count)).map(a => <li className="card" key={a.id}><h3><Link href={learningHref({ outcome: a.id, family: family?.id })}>{a.title}</Link></h3><p>{a.description}</p><span className="meta">{counts.find(c => c.outcome_area_id === a.id)?.count} courses</span></li>)}</ul><p><Link href={learningHref({ family: family?.id, browse: "all" })}>Browse all courses</Link></p></section> : null}
+    </> : null}
+    {landing ? <>
+      <section className="learn-leadership" aria-labelledby="learn-leadership-title">
+        <div><h2 id="learn-leadership-title">Leadership development</h2><p>Explore how you work with others, make decisions and support change. Find learning and practice for any role.</p></div>
+        <Link className="button secondary" href="/learn/leadership">Explore leadership development</Link>
+      </section>
+      <p className="learn-browse-all">Prefer to explore the full collection? <Link href="/learn?browse=all">Browse all courses</Link></p>
     </> : null}
   </div>;
 }

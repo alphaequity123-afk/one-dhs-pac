@@ -35,14 +35,20 @@ export default function HomePage() {
     </section>
 
     <div className="pilot-wrap">
-      <HomeTaskFinder />
-      <section className="pilot-section pilot-task" aria-label="Ask">
-        <AskForm compact />
-      </section>
-
-      <section className="pilot-section" aria-labelledby="pilot-explore">
-        <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
-        <p>People, programs and partnerships across the Department of Human Services.</p>
+      <section className="pilot-section home-start" aria-labelledby="home-start-title">
+        <h2 id="home-start-title">How can we help with your work?</h2>
+        <div className="home-start-grid">
+          <section className="pilot-task" aria-labelledby="home-find-title">
+            <h3 id="home-find-title">Find resources for a task</h3>
+            <p>Choose what you’re working on to find relevant learning and resources.</p>
+            <HomeTaskFinder />
+          </section>
+          <section className="pilot-task home-ask" aria-labelledby="home-ask-title">
+            <h3 id="home-ask-title">Get guidance with Ask</h3>
+            <p>Describe a question about your work and continue the conversation in Ask.</p>
+            <AskForm compact />
+          </section>
+        </div>
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
@@ -54,16 +60,6 @@ export default function HomePage() {
             <p>{item.description}</p>
             <Link className="pilot-secondary" href={item.href}>{item.action}</Link>
           </div>
-        </li>)}</ul>
-      </section>
-
-      <section className="pilot-section" aria-labelledby="pilot-calendar">
-        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
-        <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
-          <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
-            <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
-            <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
-          </Link>
         </li>)}</ul>
       </section>
 
@@ -79,13 +75,30 @@ export default function HomePage() {
         <h2 id="pilot-more">For your work</h2>
         <ul className="pilot-list">
           <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
-          {unit.id === "dsd"
-            ? <li><Link href="/areas/dsd"><strong>The Disability Services Division</strong><span>The division’s programs, people and partnerships within the agency.</span></Link></li>
-            : <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>}
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
           <li><Link href="/learn/leadership"><strong>Leadership development</strong><span>Explore a decision you face as a colleague, a new supervisor or an experienced leader.</span></Link></li>
         </ul>
       </section>
+      <section className="pilot-section" aria-labelledby="pilot-explore">
+        <h2 id="pilot-explore">Within DSD and across DHS</h2>
+        <ul className="pilot-list">
+          {unit.id === "dsd"
+            ? <li><Link href="/areas/dsd"><strong>The Disability Services Division</strong><span>The division’s programs, people and partnerships within the agency.</span></Link></li>
+            : <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>}
+          <li><Link href="/areas"><strong>Across DHS</strong><span>People, programs and partnerships across the Department of Human Services.</span></Link></li>
+        </ul>
+      </section>
+
+      <section className="pilot-section" aria-labelledby="pilot-calendar">
+        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
+        <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
+          <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
+            <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
+            <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
+          </Link>
+        </li>)}</ul>
+      </section>
+
     </div>
   </div>;
 }

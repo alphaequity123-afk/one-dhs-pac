@@ -36,7 +36,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
     <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
     <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} />
     {areaInfo ? <p className="meta">Resources for your area: <a href={`/areas/${areaInfo.id}`}>{areaInfo.title}</a></p> : null}
-    {!info ? <><p className="reading">Choose your job family to see what fits your work first.</p><p><Link href="/learn#roles">Find a family by job title or work</Link></p></> : <>
+    {!info ? <><p className="reading">Choose your job family to see what fits your work first.</p><p><Link href="/learn?view=role#roles">Find a family by job title or work</Link></p></> : <>
       <p className="meta">{info.typical_roles}</p>
       <LearningPathways family={family} />
       <p><Link href={`/learn?family=${family}&browse=all`}>Browse courses for this work</Link></p>

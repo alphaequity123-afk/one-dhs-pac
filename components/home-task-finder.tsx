@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const tasks = [
@@ -16,7 +15,7 @@ const tasks = [
 
 export function HomeTaskFinder() {
   const router = useRouter();
-  return <form className="pilot-task" onSubmit={event => {
+  return <form className="home-task-form" onSubmit={event => {
     event.preventDefault();
     const task = String(new FormData(event.currentTarget).get("task"));
     if (!tasks.some(([value]) => value === task)) return;
@@ -24,11 +23,11 @@ export function HomeTaskFinder() {
   }}>
     <label htmlFor="home-task">What are you working on?</label>
     <div className="pilot-task-fields">
-      <select id="home-task" name="task" defaultValue={tasks[0][0]}>
+      <select id="home-task" name="task" defaultValue="" required>
+        <option value="" disabled>Choose a task</option>
         {tasks.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select>
       <button type="submit" className="pilot-primary">Show resources</button>
     </div>
-    <Link href="/user-guide">New to DHS? Get started here</Link>
   </form>;
 }

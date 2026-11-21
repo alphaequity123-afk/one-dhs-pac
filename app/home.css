@@ -92,7 +92,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .od .home-title h1{margin:0 0 6px;font-family:inherit;font-size:clamp(2rem,4.4vw,3rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--od-navy)}
 .od .home-title p{color:var(--od-muted);font-size:1.12rem;max-width:62ch}
 /* Keep the pilotâ€™s full-width crop for both the photo and video. */
-.od .home-hero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3840/1748;object-fit:cover;object-position:center;margin:0 auto}
+.od .home-hero-image{display:block;width:100%;max-width:none;height:clamp(220px,28vw,380px);object-fit:cover;object-position:center 40%;margin:0 auto}
 .home-hero-motion { position: relative; margin-inline: auto; }
 .home-hero-frame { position: relative; }
 .home-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; visibility: hidden; }
@@ -106,3 +106,20 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .home-water > div { padding: 24px; }
 .home-water .pilot-primary { margin-top: 16px; }
 @media (min-width: 760px) { .home-water { grid-template-columns: 1fr 1fr; } }
+
+/* Home page starting points share a section, with distinct purposes. */
+.dsd-home .home-start { margin-top: 12px; }
+.home-start-grid { display: grid; gap: 20px; }
+.dsd-home .home-start-grid .pilot-task { margin-top: 0; align-content: start; min-width: 0; }
+.dsd-home .home-start-grid h3 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.home-task-form { display: grid; gap: 10px; margin-top: 8px; }
+.dsd-home .home-start-grid .pilot-task-fields { grid-template-columns: minmax(0, 1fr); }
+.home-task-form label { display: block; }
+.dsd-home .home-ask .ask-box { flex-wrap: wrap; }
+.dsd-home .home-ask .ask-box textarea { flex-basis: 100%; min-width: 0; }
+.dsd-home .home-ask .meta { margin-top: 10px; }
+.dsd-home .pilot-pathways li > div { grid-template-rows: auto 1fr auto; }
+.dsd-home .pilot-pathways .pilot-secondary { align-self: end; }
+@media (min-width: 900px) {
+  .home-start-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

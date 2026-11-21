@@ -14,7 +14,7 @@ export function LearningRoleFinder() {
     <input ref={search} id="role-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try data analyst, policy analyst or supervisor" aria-describedby="role-help" />
     <p className="meta" id="role-help">Job titles vary. These groups organize related responsibilities and suggest relevant learning; they do not define your official classification.</p>
     <p className="meta" role="status">{families.length} job {families.length === 1 ? "family" : "families"}{query ? " matching your search" : ""}</p>
-    {families.length ? <ul className="cards learning-cards">{families.map(f => <li className="card" key={f.id}>
+    {families.length ? <ul className="learn-role-list">{families.map(f => <li className="learn-role-item" key={f.id}>
       <h3><Link href={learningHref({ family: f.id })}>{f.title}</Link></h3><p>{f.typical_roles.replace(/ (MAPE.*|MMA\.|AFSCME\.|Managerial Plan\.|Unclassified\.)$/, "")}</p>
     </li>)}</ul> : <p>No matching family. Try the kind of work you do, or <button className="tool" onClick={() => { setQuery(""); search.current?.focus(); }}>Show all job families</button>.</p>}
   </section>;

@@ -14,10 +14,23 @@ describe("Learn journeys", () => {
   it("gives people direct starting points without the old matrix", async () => {
     const html = await render();
     expect(html).toContain("Learning for the work you do");
-    expect(html).toContain('href="#roles"');
-    expect(html).toContain('href="#tasks"');
+    expect(html).toContain('href="/learn?view=role"');
+    expect(html).toContain('href="/learn?view=task"');
+    expect(html).toContain('id="tasks"');
+    expect(html).not.toContain('id="roles"');
+    expect(html).not.toContain('id="topics-title"');
     expect(html).toContain('href="/learn/leadership"');
     expect(html).not.toContain("<table");
+  });
+  it("opens only the requested exploration view and defaults unknown views to tasks", async () => {
+    const role = await render({ view: "role" });
+    expect(role).toContain('id="roles"');
+    expect(role).not.toContain('id="tasks"');
+    const topic = await render({ view: "topic" });
+    expect(topic).toContain('id="topics-title"');
+    expect(topic).not.toContain('id="roles"');
+    expect(topic).not.toContain('id="tasks"');
+    expect(await render({ view: "unknown" })).toContain('id="tasks"');
   });
   it("opens the selected task immediately with course and practice links", async () => {
     const html = await render({ family: "data-research", task: "interpret-evidence" });
