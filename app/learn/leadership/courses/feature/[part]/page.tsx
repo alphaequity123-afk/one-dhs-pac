@@ -57,7 +57,7 @@ export default async function FeatureLesson({ params }: Props) {
       <FeaturePlayer key={film.part} media={film.media} title={film.title} />
       <div className={styles.reading}>
         <section aria-labelledby="reflect">
-          <h2 id="reflect">Consider in your work</h2>
+          <h2 id="reflect">Stay with the question</h2>
           <p>{film.reflect}</p>
         </section>
         <details id="transcript" className={styles.details}>

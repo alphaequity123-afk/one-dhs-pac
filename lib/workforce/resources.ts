@@ -1,4 +1,5 @@
 import "server-only";
+import { staffVisible } from "../kb/staff-visibility";
 import { sql } from "@/lib/db";
 import type { FamilyDepth } from "./matrix";
 
@@ -18,7 +19,7 @@ export async function familyResources(family: string, perCompetency = 6): Promis
       from resource_job_families j
       join resources r on r.id = j.resource_id and r.status = 'published' and r.parent_id is null
       join resource_competencies c on c.resource_id = r.id and c.rank = 1
-      where j.job_family_id = ${family} and j.depth <> 'awareness'
+      where ${staffVisible(sql())} and j.job_family_id = ${family} and j.depth <> 'awareness'
     ) x where n <= ${perCompetency}`;
 }
 
@@ -35,7 +36,7 @@ export async function crossFamilyResources(family: string): Promise<CrossFamilyR
       from resource_job_families o
       join resource_job_families mine on mine.resource_id = o.resource_id and mine.job_family_id = ${family} and mine.depth in ('practice', 'deep')
       join resources r on r.id = o.resource_id and r.status = 'published' and r.parent_id is null
-      where o.job_family_id <> ${family} and o.depth = 'deep'
+      where ${staffVisible(sql())} and o.job_family_id <> ${family} and o.depth = 'deep'
       order by o.job_family_id, o.written_for desc, (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
     ) x order by family`;
 }
@@ -51,7 +52,7 @@ export async function areaResources(area: string, family: string | null, max = 6
     select r.slug, r.title, left(coalesce(r.summary, ''), 240) as summary, r.origin_unit, min(ra.area_id) as area_id
     from resource_areas ra
     join resources r on r.id = ra.resource_id and r.status = 'published' and r.parent_id is null
-    where ra.area_id = ${area} or ra.area_id in (select c.id from org_areas c where c.parent_id = ${area})
+    where ${staffVisible(sql())} and (ra.area_id = ${area} or ra.area_id in (select c.id from org_areas c where c.parent_id = ${area}))
     group by r.id, r.slug, r.title, r.summary, r.origin_unit, r.priority, r.sequence
     order by (case when ${family}::text is null then 1 else family_depth_rank(r.id, ${family}::text) end),
              (r.priority = 'starting_point') desc, r.sequence nulls last, r.title

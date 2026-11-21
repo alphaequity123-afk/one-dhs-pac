@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
+import { currentUnit } from "@/lib/unit";
 import "./work.css";
 import { cookies } from "next/headers";
 import { databaseConfigured } from "@/lib/db";
@@ -20,6 +22,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   const family = parseFamily(typeof asked === "string" ? asked : undefined) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
   const info = JOB_FAMILIES.find(f => f.id === family);
   const area = parseArea(jar.get(AREA_COOKIE)?.value);
+  const equityFocus = currentUnit().id === "dsd";
   const areaInfo = AREAS.find(a => a.id === area);
   const [resources, across] = family ? await Promise.all([familyResources(family), crossFamilyResources(family)]) : [[], []];
   const byCompetency = COMPETENCIES.map(c => ({ ...c, items: resources.filter(r => r.competency_id === c.id) })).filter(c => c.items.length)
@@ -31,24 +34,25 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
 
   return <div className="shell work-page">
     <h1>Your work</h1>
-    <p className="reading">Bring together learning, guidance and resources for your responsibilities. Explore a role or start with the work you need to do.</p>
+    <p className="reading">People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold.</p>
+    <DsdPracticeLinks compact />
     <section className="work-selection" aria-labelledby="work-selection-title">
-      <h2 id="work-selection-title">Choose what fits your work</h2>
+      <h2 id="work-selection-title">Explore from your role</h2>
       <p className="meta">These choices are remembered in this browser. They do not define your duties or authority.</p>
       <div className="work-selection-grid">
         <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
-        <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} />
+        {!equityFocus ? <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} /> : null}
       </div>
-      <p><Link href="/learn?view=role#roles">Find a role by job title or work</Link></p>
-      {areaInfo ? <p>Resources for your area: <Link href={`/areas/${areaInfo.id}`}>{areaInfo.title}</Link></p> : null}
+      <p><Link href="/learn?view=role#roles">Find a role by job title or responsibility</Link></p>
+      {areaInfo && !equityFocus ? <p>Resources for your area: <Link href={`/areas/${areaInfo.id}`}>{areaInfo.title}</Link></p> : null}
     </section>
     {!info ? <section aria-labelledby="work-start-title">
       <h2 id="work-start-title">Starting points for all staff</h2>
       <p>You can explore any of these without selecting a role.</p>
       <ul className="cards work-starts">
-        <li className="card"><h3><Link href="/learn?view=task">Learn for a task</Link></h3><p>Find a learning pathway for a decision or responsibility.</p></li>
+        <li className="card"><h3><Link href="/learn?view=task">Explore a learning pathway</Link></h3><p>Find a learning pathway for a decision or responsibility.</p></li>
         <li className="card"><h3><Link href="/library">Find guidance and resources</Link></h3><p>Search the Library or explore its collections.</p></li>
-        <li className="card"><h3><Link href="/areas/dsd">Explore DSD resources</Link></h3><p>Find the division’s programs, partnerships and practical tools.</p></li>
+        <li className="card"><h3><Link href="/start">Begin with equity</Link></h3><p>Consider what dignity, access and belonging look like when someone encounters a barrier.</p></li>
       </ul>
     </section> : <>
       <section className="work-context" aria-labelledby="work-context-title">
@@ -57,7 +61,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         <a href="#job-family">Change role or choose All staff</a>
       </section>
       <LearningPathways family={family} />
-      <p><Link href={`/learn?family=${family}&browse=all`}>Browse courses for this work</Link></p>
+      <p><Link href={`/learn?family=${family}&browse=all`}>Browse courses for this role</Link></p>
       <section className="work-competencies" aria-labelledby="work-resources-title">
       <h2 id="work-resources-title">Guidance and resources by competency</h2>
       <p>Open a subject to explore selected resources relevant to this role.</p>
@@ -81,7 +85,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
     </>}
     <section className="work-leadership" aria-labelledby="work-leadership-title">
       <h2 id="work-leadership-title">Leadership development</h2>
-      <p>Explore how you influence decisions, support a team or prepare for a leadership role.</p>
+      <p>Leadership can begin with listening carefully, following through on a concern or helping a team see a barrier it has overlooked. Explore those responsibilities wherever you sit in the division.</p>
       <Link href="/learn/leadership">Explore leadership development for any role</Link>
     </section>
   </div>;

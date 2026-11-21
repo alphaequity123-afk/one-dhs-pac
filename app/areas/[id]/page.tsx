@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { currentUnit } from "@/lib/unit";
+import { redirect } from "next/navigation";
 import { notFound, permanentRedirect } from "next/navigation";
 import { legacyDomainDestination } from "@/lib/workforce/legacy-domains";
 import { cookies } from "next/headers";
@@ -22,6 +24,7 @@ export default async function AreaPage({ params, searchParams }: {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { id } = await params;
+  if (id === "dsd" && currentUnit().id === "dsd") redirect("/start");
   const area = AREAS.find(a => a.id === id);
   if (!area) {
     const destination = legacyDomainDestination(id, await searchParams ?? {});

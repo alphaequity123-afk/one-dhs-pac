@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
@@ -46,6 +47,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       {t.simulations.map(s => <Link key={s.version} href={`/trainings/${t.id}?version=${s.version}`} aria-current={s.version === sim.version ? "page" : undefined}>{versionTitle(s.version)}</Link>)}
     </nav>
 
+    <DsdPracticeLinks context={t.title} compact />
     <section className="reading">
       <h2>What you will practice</h2>
       <ul>{t.objectives.map(o => <li key={o}>{o}</li>)}</ul>

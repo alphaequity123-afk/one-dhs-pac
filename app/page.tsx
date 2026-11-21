@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { AskForm } from "@/components/ask-form";
 import { HeroMotion } from "@/components/hero-motion";
-import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
 import { HomeTaskFinder } from "@/components/home-task-finder";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
@@ -16,8 +16,8 @@ export const dynamic = "force-dynamic";
  */
 const pathways = [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
-  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: `${DSD_SITE}/practice`, action: "Open Practice" },
-  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: "/library?collection=minnesota-communities", action: "Open Communities" },
+  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: "/practice/disability", action: "Open Practice" },
+  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: "/communities", action: "Open Communities" },
 ] as const;
 
 export default function HomePage() {
@@ -29,28 +29,30 @@ export default function HomePage() {
       <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
-        <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
+        <p>People with disabilities should have a meaningful say in their lives and opportunities to belong, contribute and grow. Together, we can make our services and our workplace more responsive to the people who rely on them.</p>
+        <p><Link className="home-guide-link" href="/start">Begin with equity in practice</Link></p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
     </section>
 
     <div className="pilot-wrap">
       <section className="pilot-section home-start" aria-labelledby="home-start-title">
-        <h2 id="home-start-title">How can we help with your work?</h2>
+        <h2 id="home-start-title">Find a helpful place to begin</h2>
         <div className="home-start-grid">
           <section className="pilot-task" aria-labelledby="home-find-title">
-            <h3 id="home-find-title">Find resources for a task</h3>
-            <p>Choose what you’re working on to find relevant learning and resources.</p>
+            <h3 id="home-find-title">Explore a question or decision</h3>
+            <p>You may be helping someone explore employment, inviting people to shape a service or welcoming a new colleague. Find guidance for the next step.</p>
             <HomeTaskFinder />
           </section>
           <section className="pilot-task home-ask" aria-labelledby="home-ask-title">
             <h3 id="home-ask-title">Get guidance with Ask</h3>
-            <p>Describe a question about your work and continue the conversation in Ask.</p>
+            <p>When a situation needs a closer look, describe the question you are trying to resolve. Ask can help you consider options, examine assumptions and find supporting sources.</p>
             <AskForm compact />
           </section>
         </div>
       </section>
 
+      <DsdPracticeLinks compact />
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools and communities</h2>
         <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
@@ -66,27 +68,23 @@ export default function HomePage() {
       <section className="pilot-section home-water" aria-labelledby="water-title">
         <Image src="/images/home/water-we-swim-in.jpg" alt="Two staff members meet with a family around a table in a bright room." width={1000} height={667} sizes="(min-width: 760px) 480px, 100vw" />
         <div><h2 id="water-title">The Water We Swim In</h2>
-          <p>Explore culture at work through the American and Minnesota briefs and the Equity Analysis Toolkit.</p>
+          <p>Our habits and expectations can feel ordinary until someone experiences them differently. Explore how culture shapes the way we listen, make decisions and understand one another.</p>
           <Link className="pilot-primary" href="/library?collection=curricula-water-we-swim-in-self-directed">Open the collection</Link>
         </div>
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-more">
-        <h2 id="pilot-more">For your work</h2>
+        <h2 id="pilot-more">Keep learning together</h2>
         <ul className="pilot-list">
           <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
           <li><Link href="/learn/leadership"><strong>Leadership development</strong><span>Explore a decision you face as a colleague, a new supervisor or an experienced leader.</span></Link></li>
         </ul>
       </section>
-      <section className="pilot-section" aria-labelledby="pilot-explore">
-        <h2 id="pilot-explore">Within DSD and across DHS</h2>
-        <ul className="pilot-list">
-          {unit.id === "dsd"
-            ? <li><Link href="/areas/dsd"><strong>The Disability Services Division</strong><span>The division’s programs, people and partnerships within the agency.</span></Link></li>
-            : <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>}
-          <li><Link href="/areas"><strong>Across DHS</strong><span>People, programs and partnerships across the Department of Human Services.</span></Link></li>
-        </ul>
+      <section className="pilot-section" aria-labelledby="pilot-equity">
+        <h2 id="pilot-equity">Begin with equity</h2>
+        <p>A person can receive an invitation and still be unable to take part. Begin with dignity, fairness, access, belonging and accountability—and what those values ask of us when someone encounters a barrier.</p>
+        <Link className="pilot-primary" href="/start">Introduction to equity in practice</Link>
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-calendar">

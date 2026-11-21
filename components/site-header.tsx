@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { LearningReturn } from "./learning-return";
 
-const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Library", "/library"], ["Communities", "/library?collection=minnesota-communities"], ["Ask", "/ask"]];
+const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Library", "/library"], ["Communities", "/communities"], ["Ask", "/ask"]];
 
 export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, Access and Culture" }: { owner?: string; short?: string; name?: string }) {
   const pathname = usePathname();
@@ -23,7 +23,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
       </div>
     </div>
     <nav id="site-nav" aria-label="Program" className="nav">
-      <ul className="shell">{SECTIONS.map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
+      <ul className="shell">{(short === "One DSD" ? SECTIONS.flatMap(item => item[1] === "/areas" ? [["Begin with equity", "/start"]] : item[1] === "/learn" ? [item, ["Leadership", "/learn/leadership"]] : [item]) : SECTIONS).map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
     </nav>
   </header><Suspense fallback={null}><LearningReturn /></Suspense></>;
 }

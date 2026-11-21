@@ -4,6 +4,7 @@ import LeadershipReading, { generateStaticParams } from "../app/learn/leadership
 import { leadershipResourceHref } from "@/lib/agency/leadership-resource-links";
 import { areaSlug } from "@/lib/leadership/areas";
 import { blockText, competencies, getLeadershipPage, leadershipPages, pageHref } from "@/lib/leadership/program";
+import { dsdLeadershipReading } from "@/lib/dsd-practice/leadership-readings";
 
 async function render(id: string) {
   return renderToStaticMarkup(await LeadershipReading({ params: Promise.resolve({ id }) }));
@@ -30,7 +31,7 @@ describe("leadership reading routes", () => {
     await expect(render("unknown-reading")).rejects.toThrow("404");
   });
 
-  it("keeps the original teaching and an optional practice path on every article", async () => {
+  it("renders the applicable teaching without duplicate originals and retains the practice connections", async () => {
     expect(competencies.map(c => c.articleIds.length)).toEqual([16, 14, 6, 2, 8, 5]);
     for (const competency of competencies) {
       for (const id of competency.articleIds) {
@@ -39,7 +40,11 @@ describe("leadership reading routes", () => {
         const html = await render(id);
         const teaching = page.blocks.filter(b => b.style === "Normal");
         expect(teaching.length).toBeGreaterThanOrEqual(9);
-        for (const block of teaching) expect(html).toContain(renderToStaticMarkup(blockText(block)));
+        const revised = dsdLeadershipReading(id);
+        if (revised) {
+          expect(html).toContain(renderToStaticMarkup(revised.opening));
+          expect(html).not.toContain(renderToStaticMarkup(blockText(teaching[0])));
+        } else for (const block of teaching) expect(html).toContain(renderToStaticMarkup(blockText(block)));
         expect(html).toContain(`href="/learn/leadership#${areaSlug(competency.id)}"`);
         expect(html).toContain(`href="/learn/leadership/practice/${areaSlug(competency.id)}"`);
         for (const title of page.related!.resources) {

@@ -24,8 +24,8 @@ export default function LeadershipHome() {
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link> › Leadership development</nav>
     <section className="leadership-hero">
       <div><h1>Leadership development</h1>
-        <p>Choose a leadership decision you want to handle better. Explore how it affects your colleagues and the people who use DHS services, rehearse a response, then try a small change at work.</p>
-        <p>Start wherever your work gives you a reason to act.</p>
+        <p>Leadership helps create the conditions for people with disabilities to be heard, make choices and belong. In DSD, that can begin with listening to a colleague's concern, making a learning opportunity accessible or bringing people's experience into a service decision.</p>
+        <p>Explore a situation that feels familiar, and consider what you could help change.</p>
         <div className="leadership-actions"><Link className="button" href="/learn/leadership/courses">Explore the leadership courses</Link><a href="#areas">Explore the areas of practice</a><Link href="/learn/leadership/practice">Try a simulation</Link></div>
       </div>
       <Image src="/images/home/people-access-culture-hero.webp" alt="Eight colleagues sharing perspectives around a conference table." width={3840} height={1748} sizes="(max-width:720px) 94vw, 540px" />

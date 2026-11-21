@@ -18,9 +18,10 @@ export default async function FacilitatorPage({ params }: { params: Promise<{ id
   return <div className="shell reading">
     <p className="crumbs"><Link href={`/trainings/${t.id}`}>{t.title}</Link></p>
     <h1>Facilitator guide</h1>
+    <p>A useful learning conversation gives people room to think, ask questions and reconsider an assumption. As you prepare this session for DSD colleagues, choose an example about disability access, a person’s choices or a workplace relationship that participants can recognize. Invite reflection without asking anyone to disclose a disability or speak for a whole community.</p>
     <p>{f.purpose}</p>
     <h2>Ways to facilitate the training</h2><ul>{f.delivery.map(d => <li key={d}>{d}</li>)}</ul>
-    <h2>Before the session</h2><ul>{f.preparation.map(d => <li key={d}>{d}</li>)}</ul>
+    <h2>Before the session</h2><p>Ask about participation needs and make the materials usable before the group meets. Allow people to contribute by speaking, writing or another agreed method. When a conversation needs more time, adjust the pace rather than treating silence as lack of engagement.</p><ul>{f.preparation.map(d => <li key={d}>{d}</li>)}</ul>
     <h2>Session plan</h2>
     {f.agenda.map(a => <section key={a.title}><h3>{a.title} <span className="meta">({a.minutes} minutes)</span></h3>
       <ul>{a.steps.map(s => <li key={s}>{s}</li>)}</ul>

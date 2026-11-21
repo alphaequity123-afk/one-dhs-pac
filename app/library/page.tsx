@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import "./library.css";
 import { COLLECTION_DESCRIPTIONS, groupLibraryCollections } from "@/lib/kb/library-groups";
 import { databaseConfigured, sql } from "@/lib/db";
 import { browse } from "@/lib/kb/resources";
-import { retrieve } from "@/lib/ask/retrieve";
+import { searchLibrary } from "@/lib/kb/library-search";
+import { staffVisible } from "@/lib/kb/staff-visibility";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { LeadershipSearchResults } from "@/components/leadership-search-results";
@@ -19,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const collection = single(params.collection);
   if (q?.trim()) return { title: `Search results for “${q.trim().slice(0,100)}” — Library` };
   if (collection && databaseConfigured()) {
-    const rows = await sql()<Array<{ title: string }>>`select title from collections where id = ${collection} limit 1`;
+    const rows = await sql()<Array<{ title: string }>>`select c.title from collections c where c.id = ${collection} and exists (select 1 from resources r where r.collection_id=c.id and r.status='published' and ${staffVisible(sql())}) limit 1`;
     if (rows[0]) return { title: `${rows[0].title} — Library` };
   }
   return { title: "Library" };
@@ -34,17 +36,15 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const query = q?.trim().slice(0, 300);
   const collections = await sql()<Array<{ id: string; title: string; count: number }>>`
     select c.id, c.title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null
+    where ${staffVisible(sql())}
     group by c.id, c.title order by c.title`;
   const selected = collections.find(c => c.id === collection);
-  // Search uses the same passage search as Ask, so both always agree on what is published.
-  const hits = query ? (await retrieve(query, { limit: 30, collections: selected ? [selected.id] : undefined })).passages : [];
-  const seen = new Set<string>();
-  const results = hits.filter(h => !seen.has(h.resourceId) && seen.add(h.resourceId)).slice(0, 20);
+  const results = query ? await searchLibrary(query, selected?.id) : [];
   const pages = Math.max(1, Math.ceil((selected?.count ?? 0) / PAGE_SIZE));
   const requestedPage = /^\d{1,9}$/.test(single(params.page)) ? Number(params.page) : 1;
   const page = Math.min(Math.max(1, requestedPage), pages);
   const offset = (page - 1) * PAGE_SIZE;
-  const listing = !query && selected ? await browse({ collection: selected.id, limit: PAGE_SIZE, offset }) : [];
+  const listing = !query && selected ? await browse({ staffFacing: true, collection: selected.id, limit: PAGE_SIZE, offset }) : [];
   const pagination = selected && !query && pages > 1 ? <nav className="library-pagination" aria-label="Collection pages">
     {page > 1 ? <Link href={collectionPageHref(selected.id, page - 1)} rel="prev">Previous</Link> : <span />}
     <span>Page {page} of {pages}</span>
@@ -56,20 +56,21 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   return <div className={`shell${landing ? " library-landing" : ""}`}>
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     <h1>{selected ? selected.title : "Library"}</h1>
-    <p className="reading">{landing ? "Find guidance, courses and reference material for your work. Search for a resource or explore related collections below." : <>Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</>}</p>
+    <p className="reading">{landing ? "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." : <>Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</>}</p>
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>
-      {landing ? <><h2>Search the Library</h2><p id="library-search-help">Search by topic, program, or the work you’re doing.</p></> : null}
+      {landing ? <><h2>Search the Library</h2><p id="library-search-help">Search for a question, a subject or a resource you want to return to.</p></> : null}
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
-      <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? "Try language access, meetings or disability services" : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
+      <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? "Try Connect 700, employment, access or person-centered practice" : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
     </form>
+    {!selected ? <DsdPracticeLinks query={query || undefined} compact={!query} /> : null}
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>
-      <h2>{results.length ? `Top matching resources for “${query}”` : `No library resources found for “${query}”`}</h2>
+      <h2>{results.length ? `Top matching resources for “${query}”` : `No additional catalog results for “${query}”`}</h2>
       {results.length ? <p className="meta">Showing {results.length} top {results.length === 1 ? "match" : "matches"}, up to 20 resources. This is a ranked selection; browse a collection to explore its full list.</p> : null}
-      {!results.length ? <p className="reading">Try a program name or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
+      {!results.length ? <p className="reading">Try a value, a work task, or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
       <ul className="list">{results.map(hit => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
         <div><span className="pill">{kindLabel(hit.kind)}</span>{hit.tier ? <span className={`pill ${hit.tier}`}>{tierLabel(hit.tier)}</span> : null}</div>

@@ -1,0 +1,1 @@
+export const practiceRoutes: Record<string,string> = {"gp-1":"service-design","gp-2":"service-design","gp-3":"outreach","gp-4":"leadership","gp-5":"orientation","gp-6":"accessible-hiring","gp-7":"funding","gp-8":"communication","gp-9":"person-centered","gp-10":"funding","gp-11":"orientation","gp-12":"rights","gp-13":"communication","measurement":"data"};

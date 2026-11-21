@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
+import { dsdLeadershipReading } from "@/lib/dsd-practice/leadership-readings";
+import { sources } from "@/lib/dsd-practice/sources";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { leadershipResourceHref } from "@/lib/agency/leadership-resource-links";
@@ -89,6 +92,7 @@ export default async function LeadershipReading({ params }: Props) {
   const page = getLeadershipPage((await params).id);
   if (!page) notFound();
   const competency = competencies.find(c => c.id === page.competencyId);
+  const revised = dsdLeadershipReading(page.id);
   const { previous, next } = adjacentReadings(page);
   return <div className={`shell ${styles.shell}`}>
     <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
@@ -99,10 +103,19 @@ export default async function LeadershipReading({ params }: Props) {
     </nav>
     <article className={styles.article} aria-labelledby="reading-title">
       <h1 id="reading-title">{readingTitle(page)}</h1>
-      <SourceBlocks page={page} />
+      {revised ? <>
+        <p className="learning-lede">{revised.opening}</p>
+        {revised.sections.map(section => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}
+        <p><Link href={`/practice/disability/${revised.guide}`}>Explore a related disability services situation</Link></p>
+        <details><summary>Sources for this One DSD learning adaptation</summary><ul className={styles.resources}>{revised.sources.map(id => <li key={id}><a href={sources[id].url}>{sources[id].title}</a><p>{sources[id].use}</p></li>)}</ul></details>
+        <details><summary>Related readings</summary><ul className={styles.resources}>{Array.from(new Map(page.blocks.flatMap(block => block.spans).filter(span => span.href).map(span => [span.href!,span])).values()).map(span => {
+          const linked = span.href!.startsWith("#") ? getLeadershipPage(span.href!.slice(1)) : undefined;
+          return <li key={span.href}>{linked ? <Link href={pageHref(linked.id)}>{readingTitle(linked)}</Link> : <SourceSpan span={span} />}</li>;
+        })}</ul></details>
+      </> : <><DsdPracticeLinks context={`${readingTitle(page)} leadership`} compact /><SourceBlocks page={page} /></>}
       {page.related && competency && <section className={styles.practice} aria-labelledby="practice-title">
-        <h2 id="practice-title">Take this into your work</h2>
-        <p>Try a decision in {competency.title}, set a SMART goal, or plan a small change you can test in your role.</p>
+        <h2 id="practice-title">Continue with a situation</h2>
+        <p>Explore {competency.title} through a decision, consider the feedback and choose a next step that fits your responsibilities.</p>
         <p><Link href={`/learn/leadership/practice/${areaSlug(competency.id)}`}>Open the {competency.title} practice</Link></p>
         <h3>Related learning</h3>
         <ul className={styles.resources}>{page.related.resources.map(name =>

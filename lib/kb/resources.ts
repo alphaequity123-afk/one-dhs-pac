@@ -1,4 +1,7 @@
 import "server-only";
+import { reviseResource, revisedSummary } from "../dsd-practice/resource-revisions";
+import { practiceResource } from "../dsd-practice/resources";
+import { staffVisible } from "./staff-visibility";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
 import { reindexResource, refreshPassageText } from "./reindex";
@@ -19,9 +22,10 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
   left join resources parent on parent.id = r.parent_id`;
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
+  const local = practiceResource(slug); if (local) return local;
   const db = sql();
   const [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
-  return row;
+  return row ? reviseResource(row) : row;
 }
 
 export async function getResourceById(id: string): Promise<ResourceRow | undefined> {
@@ -31,11 +35,12 @@ export async function getResourceById(id: string): Promise<ResourceRow | undefin
 }
 
 export async function publishedChildren(parentId: string) {
+  if(parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
   return sql()<Array<{ slug: string; title: string; summary: string }>>`
-    select slug, title, summary from resources where parent_id = ${parentId} and status = 'published' order by position, title`;
+    select slug, title, summary from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
-export async function browse(filters: { tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
+export async function browse(filters: { staffFacing?: boolean; tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
   const db = sql();
   const status = filters.status ?? "published";
   return db<Array<ResourceRow & { children: number }>>`
@@ -46,6 +51,7 @@ export async function browse(filters: { tier?: string; outcome?: string; collect
       and (${filters.collection ?? null}::text is null or r.collection_id = ${filters.collection ?? null})
       and (${filters.q ?? null}::text is null or r.title ilike ${"%" + (filters.q ?? "") + "%"})
       and (${filters.topLevelOnly ?? true} = false or r.parent_id is null)
+      and ${filters.staffFacing ? staffVisible(db) : db`true`}
     order by r.title, r.id
     limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows);
 }

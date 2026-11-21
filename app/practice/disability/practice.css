@@ -1,0 +1,13 @@
+.dsd-practice { max-width: 76rem; padding-bottom: 4rem; }
+.dsd-practice > p, .dsd-practice .reading, .dsd-scenario { max-width: 52rem; }
+.dsd-practice section { margin-block: 2rem; }
+.dsd-practice li { margin-block: .8rem; }
+.dsd-practice-links { margin-block: 2rem; }
+.dsd-scenario { border: 1px solid #aebfba; background: #f4f8f6; padding: clamp(1rem, 3vw, 2rem); border-radius: 1rem; }
+.dsd-scenario fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
+.dsd-scenario legend { font-weight: 700; margin-bottom: .7rem; }
+.dsd-choice { display: flex; align-items: start; gap: .8rem; padding: 1rem; border: 1px solid #aebfba; border-radius: .5rem; margin-bottom: .6rem; background: white; cursor: pointer; }
+.dsd-choice input { flex: 0 0 auto; margin-top: .3rem; }
+.dsd-scenario textarea { display: block; width: 100%; max-width: 100%; margin-block: .5rem; }
+.dsd-feedback { border-left: 4px solid #006b54; padding: 1rem; background: white; }
+@media print { .dsd-scenario button, .dsd-scenario textarea { display: none; } }

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
+import { hasResourceRevision } from "@/lib/dsd-practice/resource-revisions";
 import { notFound, permanentRedirect } from "next/navigation";
 import { deepCourse } from "@/lib/leadership/deep";
 import { leadershipCourseHref } from "@/lib/kb/leadership-resources";
@@ -31,6 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string }> }) {
+  const requestedSlug = (await params).slug;
+  if (requestedSlug.startsWith("dsd-practice-")) { const { guides } = await import("@/lib/dsd-practice/guides"); const guide = guides.find(g => `dsd-practice-${g.id}` === requestedSlug); if(guide) permanentRedirect(`/practice/disability/${guide.id}`); }
   // A research-based leadership course has its own page; Ask's links to it land there.
   const leadership = deepCourse((await params).slug);
   if (leadership) permanentRedirect(leadershipCourseHref(leadership.id));
@@ -56,9 +60,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
   const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
+  const application = hasResourceRevision(resource.slug) ? null : <DsdPracticeLinks context={`${resource.parent_title || ""} ${resource.title}`} compact />;
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{learningContext}{pills}{downloads}{ownerLink}</>} after={applied} />;
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{learningContext}{pills}{downloads}{ownerLink}</>} after={<>{application}{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
@@ -81,6 +86,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {ownerLink}
     {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
     {hero ? <Image src={hero.src} alt={hero.alt} width={1536} height={1024} sizes="(max-width: 760px) 100vw, 736px" style={{ width: "100%", maxWidth: "46rem", height: "auto", borderRadius: "1rem", marginBlock: "1.5rem" }} /> : null}
+    {application}
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{child.title}</strong></Link><p>{child.summary.slice(0, 220)}</p></li>)}</ol>

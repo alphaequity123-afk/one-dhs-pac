@@ -46,7 +46,7 @@ export function AppliedLearning({ title, slug, path, family }: { title: string; 
   return <section className="card" style={{ marginBlock: "1.5rem" }}>
     <button type="button" className="button secondary" aria-expanded={expanded} aria-controls={`${id}-content`} onClick={() => setExpanded(value => !value)}>Try this in your work</button>
     <div id={`${id}-content`} hidden={!expanded}>
-    <p>Consider a task or decision, then review your approach with Ask.</p>
+    <p>Choose a disability-services task: explain an option, revise guidance, remove an access barrier or improve a workplace decision. Describe who needs to contribute and the next step you want to examine.</p>
     {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><p style={{ whiteSpace: "pre-wrap" }}>{feedback.text}</p>{feedback.sources.length ? <ol>{feedback.sources.map(source => <li key={`${source.n}-${source.slug}`} value={source.n}><Link href={`/r/${source.slug}`}>{source.title}</Link></li>)}</ol> : null}</section> : null}
     <div style={{ display: "grid", gap: ".65rem", maxWidth: "45rem" }}>
       <label htmlFor={`${id}-task`}>Your task or decision</label>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import "./learn.css";
 import { databaseConfigured } from "@/lib/db";
 import { outcomeAreas } from "@/lib/kb/resources";
@@ -37,18 +38,20 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   const selected = { family: family?.id, q, tier, outcome: area?.id, browse: "all" };
   const catalog = browsing ? await learningCatalog({ q, tier, outcome: area?.id, family: family?.id, page: /^\d{1,6}$/.test(value("page")) ? Number(value("page")) : 1 }) : null;
   const steps = task ? await pathwayCourses(task.steps.map(s => s.slug)) : [];
-  const heading = task?.title || (browsing ? area?.title || "Browse courses" : family?.title || "Learning for the work you do");
+  const heading = task?.title || (browsing ? area?.title || "Browse courses" : family?.title || "Learning that supports choice and belonging");
   return <div className={`shell learning-page${landing ? " learn-landing" : ""}`}>
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
     <h1>{heading}</h1>
+    <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} />
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
-    {!family && !task && !browsing ? <><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p>
+    {!family && !task && !browsing ? <p><Link href="/start">Begin with an introduction to equity in practice</Link> — shared values, a realistic situation, and one step to try.</p> : null}
+    {!family && !task && !browsing ? <><p className="reading">A conversation about employment, a service change or a colleague’s request for support can raise questions worth exploring. These pathways connect disability rights, culture and access with situations DSD staff and leaders encounter. Begin with a question that matters to you, and take the learning at your own pace.</p>
 </> : null}
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn?view=role#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
     {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
     {task ? <section className="learning-path" aria-label="Suggested learning sequence">
-      <p className="reading">{task.summary}</p><p className="meta">Follow the suggested sequence or begin with the step that fits your experience and current needs. Each course contributes to the task, with a guided practice to help you apply the learning.</p>
+      <p className="reading">{task.summary}</p><p className="meta">You can follow the sequence or begin where you need support. The readings offer context; the practice gives you room to consider a response before taking it into a conversation or decision.</p>
       <ol className="learning-steps">{task.steps.map((step, index) => {
         const course = steps.find(c => c.slug === step.slug);
         return <li key={step.slug}><span className="meta">Step {index + 1}</span><h2>{course ? <Link href={`/r/${course.slug}?path=${task.id}${family ? `&family=${family.id}` : ""}`}>{course.title}</Link> : "Course currently unavailable"}</h2><p>{step.purpose}</p>{course?.tier ? <span className={`pill ${course.tier}`}>{tierLabel(course.tier)}</span> : null}</li>;
@@ -65,7 +68,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
     </form> : null}
     {landing ? <nav className="learn-explore" aria-label="Explore learning">
       <Link href="/learn?view=task" aria-current={view === "task" ? "page" : undefined}><strong>By task</strong><span>Start with a responsibility or decision.</span></Link>
-      <Link href="/learn?view=role" aria-current={view === "role" ? "page" : undefined}><strong>By role</strong><span>Find learning connected to your work.</span></Link>
+      <Link href="/learn?view=role" aria-current={view === "role" ? "page" : undefined}><strong>By role</strong><span>Explore the responsibilities you hold.</span></Link>
       <Link href="/learn?view=topic" aria-current={view === "topic" ? "page" : undefined}><strong>By topic</strong><span>Explore a subject that interests you.</span></Link>
     </nav> : null}
     {q && !area && !tier ? <LeadershipSearchResults query={q} /> : null}
@@ -81,7 +84,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
     </> : null}
     {landing ? <>
       <section className="learn-leadership" aria-labelledby="learn-leadership-title">
-        <div><h2 id="learn-leadership-title">Leadership development</h2><p>Explore how you work with others, make decisions and support change. Find learning and practice for any role.</p></div>
+        <div><h2 id="learn-leadership-title">Leadership development</h2><p>How we respond to a concern can shape whether someone feels heard and whether a barrier is addressed. Explore leadership through accessible hiring, supportive supervision and decisions that affect people’s lives.</p></div>
         <Link className="button secondary" href="/learn/leadership">Explore leadership development</Link>
       </section>
       <p className="learn-browse-all">Prefer to explore the full collection? <Link href="/learn?browse=all">Browse all courses</Link></p>

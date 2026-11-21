@@ -27,47 +27,47 @@ export function matchingFamilies(query: string) {
 }
 
 export const LEARNING_PATHS: LearningPath[] = [
-  { id: "interpret-evidence", title: "Interpret data and explain findings", summary: "Interpret findings with attention to the question, the people represented in the data, and the limits of the evidence.", families: ["data-research", "policy-program", "licensing-integrity", "finance-contracts"], steps: [
+  { id: "interpret-evidence", title: "Interpret data and explain findings", summary: "Examine disability-service and workforce data: who is represented, who is missing and what a result can support.", families: ["data-research", "policy-program", "licensing-integrity", "finance-contracts"], steps: [
     { slug: "dc-s93-equity-in-data-analysis", purpose: "Start with the question, population and denominator behind a finding." },
     { slug: "dc-i95-intercultural-skills-for-data-and-research", purpose: "Consider how question wording and the meanings people share can affect your interpretation." },
   ], practice: { href: "/practice/measurement?area=measurement&task=evaluation-plan", title: "Prepare an evaluation plan", purpose: "Connect a useful question with evidence, limits and the next decision." } },
-  { id: "write-policy", title: "Write or revise policy and guidance", summary: "Develop clear guidance that preserves requirements, addresses barriers and explains responsibilities.", families: ["policy-program", "enterprise-services", "managers"], steps: [
+  { id: "write-policy", title: "Write or revise policy and guidance", summary: "Revise DSD guidance so people can understand their options, partners can act and disability access is built into the process.", families: ["policy-program", "enterprise-services", "managers"], steps: [
     { slug: "ipe-12-policy-writing-equity-lens", purpose: "Identify the document's purpose, settled obligations and open choices." },
     { slug: "dc-s92-equity-in-policy-writing-and-guidance", purpose: "Compare a complete draft and revision while preserving conditions and responsibilities." },
   ], practice: { href: "/practice/gp-2", title: "Review a form or policy change", purpose: "Apply the learning to an example or an appropriate draft." } },
-  { id: "design-service", title: "Design a program or service", summary: "Examine how steps, channels and choices affect the people using a service.", families: ["policy-program", "eligibility-public", "managers"], steps: [
+  { id: "design-service", title: "Design a program or service", summary: "Design a DSD form, process or service change with people with disabilities; examine choice, communication access and avoidable work for the person.", families: ["policy-program", "eligibility-public", "managers"], steps: [
     { slug: "ipe-04-person-centered-systems", purpose: "Recognize how systems shape a person's choices and experience." },
     { slug: "ipe-13-program-service-design", purpose: "Identify design decisions, invite relevant experience and examine burdens." },
   ], practice: { href: "/practice?topic=gp-1", title: "Plan a program or service", purpose: "Develop the next design question and identify who needs to contribute." } },
-  { id: "hire-fairly", title: "Make fair hiring decisions", summary: "Plan an accessible selection process and assess candidates consistently against job requirements.", families: ["managers", "supervisors", "enterprise-services"], steps: [
+  { id: "hire-fairly", title: "Make fair hiring decisions", summary: "Plan disability-inclusive outreach, accessible assessments and job-related selection; understand when to involve HR about Connect 700.", families: ["managers", "supervisors", "enterprise-services"], steps: [
     { slug: "dc-l53-reducing-bias-in-hiring-and-selection", purpose: "Examine recruitment, screening and the criteria used to compare candidates." },
     { slug: "sm-hiring-decisions", purpose: "Work through structured interviews and a decision recorded against job-related criteria." },
   ], practice: { href: "/practice/gp-6", title: "Plan hiring or role design", purpose: "Prepare a process for review through the applicable hiring procedures." } },
-  { id: "support-team", title: "Support a team and respond to concerns", summary: "Support open discussion, respond thoughtfully to concerns and understand when formal procedures apply.", families: ["supervisors", "managers", "enterprise-services"], steps: [
+  { id: "support-team", title: "Support a team and respond to concerns", summary: "Respond to access barriers and workplace concerns while preserving privacy, clear expectations and development opportunities.", families: ["supervisors", "managers", "enterprise-services"], steps: [
     { slug: "sm-first-week", purpose: "Identify supervisory duties and the people to contact when a concern reaches you." },
     { slug: "dc-l74-building-psychological-safety-on-teams", purpose: "Develop team practices for questions, disagreement and uncertainty." },
   ], practice: { href: "/practice?topic=gp-4", title: "Plan support for a team", purpose: "Choose a practical action and appropriate follow-through." } },
-  { id: "lead-change", title: "Lead an organizational change", summary: "Turn organizational commitments into practical decisions, implementation plans and opportunities to learn from results.", families: ["executive", "managers", "supervisors"], steps: [
+  { id: "lead-change", title: "Lead an organizational change", summary: "Lead a DSD change with accessible staff participation, clear responsibilities and evidence about effects on people with disabilities.", families: ["executive", "managers", "supervisors"], steps: [
     { slug: "dc-l4-leading-deia-as-systems-change-not-a-one-time-ev", purpose: "Connect learning and everyday decisions with continuing organizational improvement." },
     { slug: "dc-l91-leading-equity-through-organizational-change", purpose: "Follow a change from its purpose through implementation and review." },
   ], practice: { href: "/practice/measurement?area=measurement&task=evaluation-plan", title: "Plan how to learn from results", purpose: "Distinguish activity from outcomes and identify the evidence a next decision needs." } },
-  { id: "communicate-accessibly", title: "Make information and meetings accessible", summary: "Help people find, understand and use information in the formats they need.", families: ["admin-support", "enterprise-services", "data-research", "eligibility-public"], steps: [
+  { id: "communicate-accessibly", title: "Make information and meetings accessible", summary: "Prepare usable DSD letters, guidance, meetings and training with accessible formats, language support and ways to participate.", families: ["admin-support", "enterprise-services", "data-research", "eligibility-public"], steps: [
     { slug: "plain-language-in-human-services", purpose: "Identify the action, timing and help a reader needs." },
     { slug: "dc-s62-accessible-word-documents", purpose: "Build meaningful document structure and examine whether people can use it." },
   ], practice: { href: "/practice?topic=gp-8", title: "Plan a meeting or training", purpose: "Connect usable materials with participation and communication needs." } },
-  { id: "support-choice", title: "Explain options and support informed choice", summary: "Make options understandable without assuming what someone wants or deciding for them.", families: ["eligibility-public", "admin-support", "licensing-integrity"], steps: [
+  { id: "support-choice", title: "Explain options and support informed choice", summary: "Explain disability-service and employment options in a usable way; begin with the person’s goals and chosen supports.", families: ["eligibility-public", "admin-support", "licensing-integrity"], steps: [
     { slug: "dc-s21-person-centered-practices-in-minnesota", purpose: "Begin with the person's goals, chosen support and available options." },
     { slug: "dc-s22-informed-choice-in-plain-language", purpose: "Explain material differences and check the explanation without judging the person." },
   ], practice: { href: "/practice?topic=gp-9", title: "Review a draft explanation", purpose: "Check what the reader needs to understand and what remains uncertain." } },
-  { id: "review-oversight", title: "Review oversight and program integrity", summary: "Use clear criteria and relevant evidence to make review decisions that address access and are proportionate to the concern.", families: ["licensing-integrity", "executive", "managers"], steps: [
+  { id: "review-oversight", title: "Review oversight and program integrity", summary: "Review disability-services concerns using applicable requirements, communication access, relevant evidence and appropriate routes for rights questions.", families: ["licensing-integrity", "executive", "managers"], steps: [
     { slug: "sm-fair-oversight", purpose: "Examine consistent criteria, reviewable records and communication access." },
     { slug: "pi-equitable-oversight-design", purpose: "Consider how oversight design supports proportionate review and due process." },
   ], practice: { href: "/practice/gp-7", title: "Analyze a proposed decision", purpose: "Compare alternatives and identify the evidence and responsibility needed." } },
-  { id: "fund-services", title: "Review budgets, grants and contracts", summary: "Consider who can access funding, how requirements affect participation, and what the evidence shows about distribution.", families: ["finance-contracts", "executive", "policy-program"], steps: [
+  { id: "fund-services", title: "Review budgets, grants and contracts", summary: "Examine whether DSD budgets and contracts support accessible tools and services, including testing, remediation and people with different support needs.", families: ["finance-contracts", "executive", "policy-program"], steps: [
     { slug: "dc-l26-equity-in-grants-and-contracting", purpose: "Examine who can reach an opportunity and how requirements and review choices work." },
     { slug: "dc-l23-equity-in-rate-setting-and-budget-decisions", purpose: "Compare a proposed payment's distribution and identify missing evidence." },
   ], practice: { href: "/practice/gp-7", title: "Analyze a funding proposal", purpose: "Organize alternatives, supporting evidence and open decisions for review." } },
-  { id: "engage-community", title: "Plan meaningful community engagement", summary: "Plan accessible opportunities for people to shape decisions and understand how their contributions will be used.", families: ["policy-program", "executive", "enterprise-services"], steps: [
+  { id: "engage-community", title: "Plan meaningful community engagement", summary: "Involve people with disabilities and relevant community partners before DSD decisions are fixed; explain what changed because of their input.", families: ["policy-program", "executive", "enterprise-services"], steps: [
     { slug: "ipe-15-stakeholder-partnership", purpose: "Examine who participates, when they enter the work and what partnership requires." },
     { slug: "dc-l43-meaningful-community-engagement-for-leaders", purpose: "Plan accessible contribution and a visible response to what people share." },
   ], practice: { href: "/practice/gp-3", title: "Plan community engagement", purpose: "Identify the open decision, participants and follow-through." } },

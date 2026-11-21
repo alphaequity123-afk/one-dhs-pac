@@ -10,7 +10,10 @@ const tasks = [
   ["review a change", "Review a change"],
   ["learning", "Build my understanding"],
   ["responsibilities", "Understand decision-making responsibilities"],
-  ["equity director", "Lead equity work across DHS"],
+  ["Connect 700", "Explore Connect 700"],
+  ["employment", "Support someone’s employment goals"],
+  ["orientation", "Welcome and support a new colleague"],
+  ["leadership", "Support an accessible DSD workplace"],
 ] as const;
 
 export function HomeTaskFinder() {
@@ -21,10 +24,10 @@ export function HomeTaskFinder() {
     if (!tasks.some(([value]) => value === task)) return;
     router.push(task === "learning" ? "/learn" : `/library?q=${encodeURIComponent(task)}`);
   }}>
-    <label htmlFor="home-task">What are you working on?</label>
+    <label htmlFor="home-task">Where would guidance help?</label>
     <div className="pilot-task-fields">
       <select id="home-task" name="task" defaultValue="" required>
-        <option value="" disabled>Choose a task</option>
+        <option value="" disabled>Choose a starting point</option>
         {tasks.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select>
       <button type="submit" className="pilot-primary">Show resources</button>

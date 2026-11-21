@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { LEARNING_PATHS, PATHWAY_ASK_QUESTIONS, learningHref } from "@/lib/learning/paths";
 import { PRACTICE_ASK_QUESTIONS } from "@/lib/learning/practice-ask";
@@ -25,7 +26,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const selectedResource = resourceSlug && databaseConfigured() ? await getPublishedResource(resourceSlug).catch(() => undefined) : undefined;
   const resourceTitle = selectedResource?.title.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 180);
   const communityName = communitySlug?.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-  const suggested = resourceTitle ? `How can I apply the guidance in ${resourceTitle} to my work?`
+  const suggested = resourceTitle ? `How can I apply the guidance in ${resourceTitle} to Disability Services Division work, with a concrete example and clear distinctions between requirements and suggestions?`
     : communityName ? `How can I use the ${communityName} brief to prepare for respectful engagement, ask about people's preferences, and avoid assuming that one person represents a whole community?`
     : practice ? PRACTICE_ASK_QUESTIONS[practice]
     : path ? PATHWAY_ASK_QUESTIONS[path.id] : undefined;
@@ -39,6 +40,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   return <div className="shell">
     <p className="crumbs">Ask</p>
     <h1>Ask</h1>
+    <p className="reading">A person’s question or a colleague’s experience may reveal something you need to understand more clearly. Describe the situation in general terms and what you want to explore. Ask can help you consider perspectives and find sources; leave out private case and personnel information.</p>
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
     {legacyResource ? <p><Link href={legacyResource.href}>Return to resource</Link></p> : null}
@@ -46,5 +48,6 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
     <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} />
     {q ? <AutoAsk /> : null}
+    <DsdPracticeLinks compact />
   </div>;
 }
