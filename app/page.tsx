@@ -65,6 +65,14 @@ export default function HomePage() {
         </li>)}</ul>
       </section>
 
+      <section className="pilot-section home-water home-featured" aria-labelledby="featured-title">
+        <Image src="/images/home/water-we-swim-in.jpg" alt="Staff members meet with a family around a table in a bright room." width={1000} height={667} sizes="(min-width: 760px) 480px, 100vw" />
+        <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
+          <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
+          <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
+        </div>
+      </section>
+
       <section className="pilot-section" aria-labelledby="pilot-more">
         <h2 id="pilot-more">Keep learning together</h2>
         <ul className="pilot-list">
