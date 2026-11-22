@@ -93,7 +93,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
         <ul className="list">
           <li><h3><Link href="/learn/water-we-swim-in/essay">The Water We Swim In</Link></h3><p>A reading on Minnesota&apos;s mainstream culture, its strengths and blind spots, with every source it draws on.</p></li>
           <li><h3><Link href="/minnesota-communities/american">American culture</Link> and <Link href="/minnesota-communities/minnesota">Minnesotan culture</Link></h3><p>Community briefs on the majority culture many workplaces take for granted.</p></li>
-          <li><h3><Link href="/learn/self-directed">Self-directed courses</Link></h3><p>Self-paced courses on culture, access and everyday decisions at work.</p></li>
+          <li><h3><Link href="/learn/self-directed">Practice for the Moments That Matter</Link></h3><p>Courses built on real service and workplace situations, at three levels.</p></li>
           <li><h3><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></h3><p>Practice checking who a decision affects and how, before it is final.</p></li>
         </ul>
       </section>
