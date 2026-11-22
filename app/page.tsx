@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { HeroMotion } from "@/components/hero-motion";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
@@ -61,8 +60,6 @@ export default function HomePage() {
           <Link className="pilot-primary" href="/learning/self-directed/index.html?course=F09">Start the course</Link>
         </div>
       </section>
-
-      <DsdPracticeLinks compact />
 
       <section className="pilot-section" aria-labelledby="pilot-calendar">
         <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
