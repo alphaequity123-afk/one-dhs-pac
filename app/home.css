@@ -127,3 +127,21 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .home-featured-kicker { margin: 0 0 6px; font-size: .875rem; font-weight: 600; letter-spacing: .02em; color: var(--od-link); }
 
 .dsd-home .pilot-wrap > .home-featured:first-child { margin-top: 28px; }
+
+/* Owner decision 2026-11-22: featured Leadership with a compact equity bar; one combined row. */
+.home-feature-lead { display: grid; gap: 20px; }
+.home-equity-bar { --z1: #c9603f; --z2: #e3a93b; --z3: #78BE21; --z4: #3f7a0e; background: linear-gradient(180deg, #f5f8fb 0%, #eef3f8 100%); border-radius: 18px; padding: 20px 22px; }
+.home-equity-bar h3 { margin: 0 0 10px; font-size: 1.15rem; color: var(--od-navy); }
+.home-equity-scale { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; margin-bottom: 14px; font-size: .8125rem; color: var(--od-muted); background: linear-gradient(90deg, var(--z1) 0%, var(--z2) 34%, var(--z3) 68%, var(--z4) 100%) top / 100% 8px no-repeat; }
+.home-equity-bar ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 760px) { .home-equity-bar ol { grid-template-columns: repeat(4, 1fr); } }
+.home-zone { --zone: var(--z1); background: #fff; border-top: 4px solid var(--zone); border-radius: 10px; padding: 12px 14px; }
+.home-zone-mixed { --zone: var(--z2); }
+.home-zone-foundation { --zone: var(--z3); }
+.home-zone-advances { --zone: var(--z4); }
+.home-zone strong { display: block; font-weight: 600; color: var(--od-navy); margin-bottom: 6px; }
+.home-zone ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.home-zone li a { display: inline-block; padding: 3px 10px; border: 1px solid #c3ced9; border-radius: 999px; font-size: .875rem; text-decoration: none; }
+.home-zone li a:hover, .home-zone li a:focus-visible { border-color: var(--zone); }
+.home-row { display: grid; gap: 16px; }
+@media (min-width: 760px) { .home-row { grid-template-columns: 1fr 1fr; } }

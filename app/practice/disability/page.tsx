@@ -1,8 +1,23 @@
 import Link from "next/link";
-import { DsdPracticeLinks } from "@/components/dsd-practice-links";
+import { guides } from "@/lib/dsd-practice/guides";
 import { sources } from "@/lib/dsd-practice/sources";
 import "./practice.css";
 export const metadata = { title: "Disability services in practice" };
+
+// Owner decision 2026-11-22: calmer page. Guides in four short headed lists; sources in one section that opens on request.
+const GROUPS: { title: string; ids: string[] }[] = [
+  { title: "Support people’s choices", ids: ["community-living", "employment-first", "person-centered", "intercultural"] },
+  { title: "Hiring and the workplace", ids: ["connect-700", "accessible-hiring", "orientation", "leadership"] },
+  { title: "Communication and engagement", ids: ["communication", "outreach", "rights"] },
+  { title: "Projects, data and resources", ids: ["service-design", "data", "funding"] },
+];
+
 export default function PracticeIndex() {
-  return <div className="shell dsd-practice"><p className="crumbs"><Link href="/">Home</Link> › Practice</p><h1>Real decisions. Disability-informed practice.</h1><p className="reading">Prepare for the work of the Disability Services Division: supporting choice, improving access, hiring and developing colleagues, and making policy and resource decisions that affect people with disabilities.</p><p>Start with the task you have. Each guide includes an illustrative scenario, feedback and a draft you can prepare. Examples are learning exercises, not records of actual cases or new agency requirements.</p><DsdPracticeLinks /><section id="sources"><h2>Sources behind the practice</h2><p>Public resources checked November 21, 2026. Follow the linked authority for current procedures. A resource’s inclusion does not imply a partnership or endorsement.</p><ul className="list">{Object.entries(sources).map(([id,s]) => <li key={id}><h3><a href={s.url}>{s.title}</a></h3><p className="meta">{s.type}</p><p>{s.use}</p></li>)}</ul></section></div>;
+  const byId = new Map(guides.map(g => [g.id, g]));
+  const grouped = new Set(GROUPS.flatMap(g => g.ids));
+  const rest = guides.filter(g => !grouped.has(g.id)).map(g => g.id);
+  const groups = rest.length ? [...GROUPS, { title: "More guides", ids: rest }] : GROUPS;
+  return <div className="shell dsd-practice"><p className="crumbs"><Link href="/">Home</Link> › Practice</p><h1>Real decisions. Disability-informed practice.</h1><p className="reading">Prepare for the work of the Disability Services Division: supporting choice, improving access, hiring and developing colleagues, and making policy and resource decisions that affect people with disabilities. Start with the task you have. Each guide includes an illustrative scenario, feedback and a draft you can prepare.</p>
+    <div className="practice-groups">{groups.map((group, i) => <section key={group.title} aria-labelledby={`practice-group-${i}`}><h2 id={`practice-group-${i}`}>{group.title}</h2><ul>{group.ids.flatMap(id => { const g = byId.get(id); return g ? [<li key={g.id}><Link href={`/practice/disability/${g.id}`}>{g.title}</Link></li>] : []; })}</ul></section>)}</div>
+    <details id="sources" className="practice-sources"><summary>Sources behind the practice</summary><p>Public resources checked November 21, 2026. Follow the linked authority for current procedures. A resource’s inclusion does not imply a partnership or endorsement.</p><ul>{Object.entries(sources).map(([id, s]) => <li key={id}><a href={s.url}>{s.title}</a> <span className="meta">{s.type}</span></li>)}</ul></details></div>;
 }
