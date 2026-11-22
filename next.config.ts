@@ -22,6 +22,21 @@ const nextConfig: NextConfig = {
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
       // Owner decision 2026-11-22: The Water We Swim In is removed entirely, essay included; its addresses open Learn.
       ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({ source, destination: "/learn", permanent: false })),
+      // Owner decision 2026-11-22, consolidation: one place for each kind of thing; old addresses open that place.
+      ...(process.env.PAC_UNIT === "dsd" ? ([
+        ["/my-work", "/work"],                                        // C: duplicate of Your work
+        ["/leading", "/learn/leadership"],                            // B: one leadership home
+        ["/learn/leadership-styles", "/learn/leadership"],
+        ["/learn/sources", "/library"],                               // E: Library holds readings and sources
+        ["/operationalizing-equity", "/learn"],                       // F: set aside
+        ["/explore", "/learn"],
+        ["/practice-guides", "/learn"],
+        ["/minnesota-agencies", "/library"],
+        ["/administrations", "/library"],
+      ] as const).flatMap(([from, to]) => [
+        { source: from, destination: to, permanent: false },
+        { source: `${from}/:path*`, destination: to, permanent: false },
+      ]) : []),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
   },
