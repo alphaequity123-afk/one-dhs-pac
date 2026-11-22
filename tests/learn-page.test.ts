@@ -13,7 +13,7 @@ const render = async (query: Record<string, string | string[]> = {}) => renderTo
 describe("Learn journeys", () => {
   it("gives people direct starting points without the old matrix", async () => {
     const html = await render();
-    expect(html).toContain("Learning for the work you do");
+    expect(html).toContain("Learning that supports choice and belonging");
     expect(html).toContain('href="/learn?view=role"');
     expect(html).toContain('href="/learn?view=task"');
     expect(html).toContain('id="tasks"');
@@ -48,6 +48,6 @@ describe("Learn journeys", () => {
   });
   it("handles unknown and repeated URL parameters without losing navigation", async () => {
     expect(await render({ family: "unknown" })).toContain("selection is no longer available");
-    expect(await render({ family: ["data-research", "managers"] })).toContain("Learning for the work you do");
+    expect(await render({ family: ["data-research", "managers"] })).toContain("Learning that supports choice and belonging");
   });
 });

@@ -14,7 +14,7 @@ describe("Ask return links", () => {
     expect(url.searchParams.has("q")).toBe(false);
     const page = await AskPage({ searchParams: Promise.resolve(Object.fromEntries(url.searchParams)) });
     const html = renderToStaticMarkup(page);
-    expect(html).toContain("How can I apply the guidance in Equity guide to my work?");
+    expect(html).toContain("How can I apply the guidance in Equity guide to Disability Services Division work");
     expect(html).not.toContain("Auto submit");
     expect(html).toContain('href="/r/equity-guide?path=interpret-evidence&amp;family=data-research"');
     expect(html).toContain('href="/learn?task=interpret-evidence&amp;family=data-research"');
