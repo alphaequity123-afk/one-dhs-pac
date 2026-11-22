@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
         ["/practice-guides", "/learn"],
         ["/minnesota-agencies", "/library"],
         ["/administrations", "/library"],
+        ["/communities", "/minnesota-communities"],                  // one Communities page
       ] as const).flatMap(([from, to]) => [
         { source: from, destination: to, permanent: false },
         { source: `${from}/:path*`, destination: to, permanent: false },
