@@ -96,7 +96,17 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
           <li><h3><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></h3><p>Practice checking who a decision affects and how, before it is final.</p></li>
         </ul>
       </section>
-      <p className="learn-browse-all">Prefer to explore the full collection? <Link href="/learn?browse=all">Browse all courses</Link></p>
+      {/* Owner decision 2026-11-22: Learn is the one home for courses; the old course hubs open this section. */}
+      <section className="learn-find" id="find-courses" aria-labelledby="find-courses-title">
+        <h2 id="find-courses-title">Find courses</h2>
+        <h3>Collections</h3>
+        <ul className="learn-find-list"><li><Link href="/learn/collections/start-here">Start here: equity at DSD</Link></li><li><Link href="/learn/collections/race-bias-respect">Race, bias and everyday respect</Link></li><li><Link href="/learn/collections/disability-access">Disability and access</Link></li><li><Link href="/learn/collections/services-choice-system">Services, choice and the DSD system</Link></li><li><Link href="/learn/collections/culture-language">Culture, language and communication</Link></li><li><Link href="/learn/collections/minnesota-communities">Minnesota communities</Link></li><li><Link href="/learn/collections/working-together">Working together, career and well-being</Link></li><li><Link href="/learn/collections/policy-data-decisions">Policy, data and public decisions</Link></li></ul>
+        <h3>Learning paths</h3>
+        <ul className="learn-find-list"><li><Link href="/learn/paths/access-and-communication">Make access work in practice</Link></li><li><Link href="/learn/paths/perspectives-and-culture">Understand a different perspective</Link></li><li><Link href="/learn/paths/workplace-culture">Make participation meaningful</Link></li><li><Link href="/learn/paths/decisions-and-systems">Change a decision or process</Link></li><li><Link href="/learn/paths/learning-and-leadership">Help learning become everyday practice</Link></li></ul>
+        <h3>Course series</h3>
+        <ul className="learn-find-list"><li><Link href="/learn/emotions-and-values">Emotions, Values, and Everyday Practice</Link></li><li><Link href="/learn/clas">National Culturally and Linguistically Appropriate Services Standards</Link></li><li><Link href="/learn/cultural-intelligence">Cultural Intelligence collection</Link></li></ul>
+        <p className="learn-browse-all"><Link href="/learn?browse=all">Browse all courses</Link></p>
+      </section>
     </> : null}
   </div>;
 }
