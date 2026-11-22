@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AskForm } from "@/components/ask-form";
 import { HeroMotion } from "@/components/hero-motion";
 import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
-import { HomeTaskFinder } from "@/components/home-task-finder";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
 
@@ -35,11 +33,6 @@ export default function HomePage() {
     </section>
 
     <div className="pilot-wrap">
-      <HomeTaskFinder />
-      <section className="pilot-section pilot-task" aria-label="Ask">
-        <AskForm compact />
-      </section>
-
       <section className="pilot-section" aria-labelledby="pilot-explore">
         <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
         <p>People, programs and partnerships across the Department of Human Services.</p>
