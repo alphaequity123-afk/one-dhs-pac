@@ -28,6 +28,6 @@ export default async function Simulation({ params }: Props) {
       const source = practiceSources.find(s => s.id === id);
       return source ? <li key={id}><Link href={"/learn/leadership/research#" + id}>{source.title}</Link></li> : null;
     })}</ul></details>
-    <p><Link href={"/learn/leadership#" + areaSlug(item.id)}>Return to {item.competency}</Link></p>
+    <p><Link href={"/learn/leadership/areas#" + areaSlug(item.id)}>Return to {item.competency}</Link></p>
   </article>;
 }
