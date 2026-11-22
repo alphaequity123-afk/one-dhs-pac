@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DsdPracticeLinks } from "@/components/dsd-practice-links";
-import { AskForm } from "@/components/ask-form";
 import { HeroMotion } from "@/components/hero-motion";
 import "./home.css";
-import { HomeTaskFinder } from "@/components/home-task-finder";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
 
@@ -41,26 +39,6 @@ export default function HomePage() {
         <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
           <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
           <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
-        </div>
-      </section>
-
-      <section className="pilot-section home-start home-start-compact" aria-labelledby="home-start-title">
-        <h2 id="home-start-title">Find a helpful place to begin</h2>
-        <div className="home-start-toggles">
-          <details className="home-toggle">
-            <summary>Find something</summary>
-            <div className="pilot-task">
-              <p>You may be helping someone explore employment, inviting people to shape a service or welcoming a new colleague. Find guidance for the next step.</p>
-              <HomeTaskFinder />
-            </div>
-          </details>
-          <details className="home-toggle">
-            <summary>Ask a question</summary>
-            <div className="pilot-task home-ask">
-              <p>Describe the question you are trying to resolve. Ask can help you consider options, examine assumptions and find supporting sources.</p>
-              <AskForm compact />
-            </div>
-          </details>
         </div>
       </section>
 

@@ -126,15 +126,4 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 
 .home-featured-kicker { margin: 0 0 6px; font-size: .875rem; font-weight: 600; letter-spacing: .02em; color: var(--od-link); }
 
-/* Collapsed starting points: two buttons that open in place (owner redesign 2026-11-21). */
-.home-start-compact h2 { margin-bottom: 12px; }
-.home-start-toggles { display: grid; gap: 12px; }
-@media (min-width: 760px) { .home-start-toggles { grid-template-columns: 1fr 1fr; align-items: start; } }
-.home-toggle { border: 1.5px solid var(--od-line); border-radius: 14px; background: #fff; }
-.home-toggle > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px 20px; font-size: 1.125rem; font-weight: 600; color: var(--od-navy); }
-.home-toggle > summary::-webkit-details-marker { display: none; }
-.home-toggle > summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--od-link); }
-.home-toggle[open] > summary::after { content: "2"; }
-.home-toggle[open] { border-color: var(--od-navy); }
-.home-toggle > .pilot-task { border: 0; padding: 0 20px 20px; }
 .dsd-home .pilot-wrap > .home-featured:first-child { margin-top: 28px; }
