@@ -4,6 +4,8 @@ import { HeroMotion } from "@/components/hero-motion";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
+import { getStyle, styleHref } from "@/lib/leadership/styles";
+import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 
 export const dynamic = "force-dynamic";
 
@@ -45,46 +47,41 @@ export default function HomePage() {
         </li>)}</ul>
       </section>
 
-      <section className="pilot-section home-water home-featured" aria-labelledby="featured-title">
-        <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
-        <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
-          <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
-          <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
+      {/* Owner decision 2026-11-22: Home features One DSD Leadership; one combined row below. */}
+      <section className="pilot-section home-feature-lead" aria-labelledby="featured-title">
+        <div className="home-water home-featured">
+          <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
+          <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
+            <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
+            <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
+          </div>
         </div>
-      </section>
-
-      <section className="pilot-section home-water home-featured" aria-labelledby="featured-course-title">
-        <Image src="/images/home/featured-course-disability-rights.4k.webp" alt="Three adults work at pottery wheels in a sunny studio; the woman in front, who uses a wheelchair, smiles as she shapes a bowl." width={3840} height={2160} sizes="(min-width: 760px) 560px, 100vw" />
-        <div><p className="home-featured-kicker">Featured course</p><h2 id="featured-course-title">Disability, Rights, Identity, and Belonging</h2>
-          <p>See disability as part of a person&apos;s identity and culture, not only a need to be managed. Compare ways of understanding disability, notice the barriers around a person, and respect identity without asking anyone to speak for everyone.</p>
-          <Link className="pilot-primary" href="/learning/self-directed/index.html?course=F09">Start the course</Link>
+        <div className="home-equity-bar" aria-labelledby="home-equity-title">
+          <h3 id="home-equity-title">How the styles relate to advancing equity</h3>
+          <div className="home-equity-scale" aria-hidden="true"><span>Works against equity</span><span>Most directly advances equity</span></div>
+          <ol>{EQUITY_ZONES.map(zone => <li key={zone.id} className={`home-zone home-zone-${zone.id}`}>
+            <strong>{zone.label}</strong>
+            <ul>{zone.styles.map(slug => { const style = getStyle(slug)!; return <li key={slug}><Link href={styleHref(slug)}>{style.name.replace(/ leadership$/, "")}</Link></li>; })}</ul>
+          </li>)}</ol>
         </div>
-      </section>
-
-      <section className="pilot-section" aria-labelledby="pilot-calendar">
-        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
-        <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
-          <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
-            <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
-            <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
-          </Link>
-        </li>)}</ul>
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-more">
-        <h2 id="pilot-more">Keep learning together</h2>
-        <ul className="pilot-list">
-          <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
-          <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
-          <li><Link href="/learn/leadership"><strong>One DSD Leadership</strong><span>Explore a decision you face as a colleague, a new supervisor or an experienced leader.</span></Link></li>
-        </ul>
+        <div className="pilot-section-heading"><h2 id="pilot-more">Coming up and keep learning</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
+        <div className="home-row">
+          <ul className="pilot-list">{upcoming.slice(0, 3).map(entry => <li key={`${entry.id}-${entry.start}`}>
+            <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
+              <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
+              <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
+            </Link>
+          </li>)}</ul>
+          <ul className="pilot-list">
+            <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
+            <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
+            <li><Link href="/learning/self-directed/index.html?course=F09"><strong>Disability, Rights, Identity, and Belonging</strong><span>See disability as part of a person&apos;s identity and culture.</span></Link></li>
+          </ul>
+        </div>
       </section>
-      <section className="pilot-section" aria-labelledby="pilot-equity">
-        <h2 id="pilot-equity">Begin with equity</h2>
-        <p>A person can receive an invitation and still be unable to take part. Begin with dignity, fairness, access, belonging and accountability—and what those values ask of us when someone encounters a barrier.</p>
-        <Link className="pilot-primary" href="/start">Introduction to equity in practice</Link>
-      </section>
-
 
     </div>
   </div>;
