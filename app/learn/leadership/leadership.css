@@ -178,11 +178,9 @@
 .equity-chip { max-width: 100%; }
 .equity-chip a { white-space: normal; max-width: 100%; border-radius: 14px; line-height: 1.3; }
 
-/* Equity bar palettes: color carries meaning, from caution (works against equity) to go (most directly advances it).
+/* Equity bar palette "Sunrise to growth" (owner-approved 2026-11-21): color carries meaning, from caution (works against equity) to go (most directly advances it).
    Zone names and order carry the meaning too, so color is never the only cue. */
-.equity-bar[data-palette="1"] { --z1: #c86a5a; --z2: #d9a441; --z3: #8fb36a; --z4: #4f8a3a; --t1: #fbefec; --t2: #fbf5e6; --t3: #f1f6ea; --t4: #e9f2e4; }
 .equity-bar[data-palette="2"] { --z1: #c9603f; --z2: #e3a93b; --z3: #78BE21; --z4: #3f7a0e; --t1: #fbede7; --t2: #fdf5e3; --t3: #f0f8e6; --t4: #e7f1de; }
-.equity-bar[data-palette="3"] { --z1: #cf4a55; --z2: #e8a827; --z3: #5aa845; --z4: #2e7d32; --t1: #fcebec; --t2: #fdf4e1; --t3: #ecf6e8; --t4: #e5f1e5; }
 .equity-bar[data-palette] .equity-scale { height: 10px; background: linear-gradient(90deg, var(--z1) 0%, var(--z2) 34%, var(--z3) 68%, var(--z4) 100%); }
 .equity-bar[data-palette] .equity-zone { --zone: var(--z1); background: linear-gradient(180deg, var(--t1) 0, #fff 3.2rem); }
 .equity-bar[data-palette] .equity-zone-mixed { --zone: var(--z2); background: linear-gradient(180deg, var(--t2) 0, #fff 3.2rem); }
@@ -190,6 +188,3 @@
 .equity-bar[data-palette] .equity-zone-advances { --zone: var(--z4); background: linear-gradient(180deg, var(--t4) 0, #fff 3.2rem); box-shadow: 0 1px 2px rgba(11, 59, 102, .05), 0 6px 18px rgba(11, 59, 102, .06); }
 .equity-bar[data-palette] .equity-zone { border-top: 4px solid var(--zone); }
 .equity-bar[data-palette] .equity-node { background: var(--zone); }
-.equity-palette-switch { font-size: .85rem; color: var(--muted); margin: .6rem 0 0; }
-.equity-palette-switch a { margin-left: .6rem; font-weight: 600; }
-.equity-palette-switch a[aria-current="true"] { color: #0b3b66; text-decoration: none; border-bottom: 2px solid #0b3b66; }
