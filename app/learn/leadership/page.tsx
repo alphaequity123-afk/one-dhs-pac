@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { styleGroups, styleHref, stylesInGroup } from "@/lib/leadership/styles";
+import { getStyle, styleGroups, styleHref, stylesInGroup } from "@/lib/leadership/styles";
+import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 import { currentUnit } from "@/lib/unit";
 
 export function generateMetadata() {
@@ -21,6 +22,17 @@ export default function LeadershipHome() {
       <h1>{section}</h1>
       <p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself.</p>
     </header>
+
+    <section className="equity-bar" aria-labelledby="equity-title">
+      <h2 id="equity-title">How the styles relate to advancing equity</h2>
+      <div className="equity-scale" aria-hidden="true"><span>Works against equity</span><span>Most directly advances equity</span></div>
+      <ol className="equity-zones">{EQUITY_ZONES.map(zone => <li key={zone.id} className={`equity-zone equity-zone-${zone.id}`}>
+        <h3>{zone.label}</h3>
+        <p>{zone.note}</p>
+        <ul>{zone.styles.map(slug => { const style = getStyle(slug)!; return <li key={slug} className={`equity-chip style-group-${style.group}`}><Link href={styleHref(slug)}>{style.name.replace(/ leadership$/, "")}</Link></li>; })}</ul>
+      </li>)}</ol>
+      <p className="equity-note">Placement follows the program&apos;s leadership styles guide. Any style can be used well or poorly, and strong leaders move between styles on purpose. In a representative survey of Norway&apos;s workforce, passive, hands-off leadership was the most common harmful leadership behavior, more common than harsh, controlling leadership (<a href="https://doi.org/10.1111/j.1467-8551.2009.00672.x">Aasland and colleagues, British Journal of Management, 2010</a>).</p>
+    </section>
 
     <div id="styles" className="leadership-styles">
       {styleGroups.map(group => <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className={`style-group-block style-group-${group.id}`}>

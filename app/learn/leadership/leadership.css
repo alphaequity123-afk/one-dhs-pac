@@ -109,3 +109,27 @@
 @media (max-width: 1000px) { .style-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .style-cards { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .style-tile { transition: none; } .style-tile:hover { transform: none; } }
+
+/* Equity bar: where each style tends to sit in relation to advancing equity (owner-approved 2026-11-21). */
+.equity-bar { margin: 0 0 2rem; padding: 1.3rem 1.4rem 1.1rem; background: #fff; border: 1px solid #c3ced9; border-radius: 12px; box-shadow: 0 1px 3px rgba(0, 34, 68, .06); }
+.equity-bar > h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
+.equity-scale { display: flex; justify-content: space-between; gap: 1rem; height: 14px; border-radius: 999px; margin-bottom: .5rem; background: linear-gradient(90deg, #a34a0c 0%, #b7791f 30%, #2c7a7b 62%, #2f6b3a 100%); }
+.equity-scale span { position: relative; top: 18px; font-size: .85rem; font-weight: 600; color: #3f4850; white-space: nowrap; }
+.equity-zones { list-style: none; padding: 0; margin: 1.9rem 0 0; display: grid; gap: .8rem; grid-template-columns: 2fr 5fr 7fr 2fr; }
+.equity-zone { --zone: #a34a0c; --zone-tint: #fbf0e6; background: var(--zone-tint); border-top: 4px solid var(--zone); border-radius: 0 0 8px 8px; padding: .7rem .75rem .8rem; }
+.equity-zone-mixed { --zone: #b7791f; --zone-tint: #fbf5e6; }
+.equity-zone-foundation { --zone: #2c7a7b; --zone-tint: #e9f4f4; }
+.equity-zone-advances { --zone: #2f6b3a; --zone-tint: #edf5ee; }
+.equity-zone h3 { font-size: .98rem; margin: 0 0 .15rem; color: #1b2530; border: 0; padding: 0; }
+.equity-zone > p { font-size: .85rem; color: #3f4850; margin: 0 0 .55rem; line-height: 1.35; }
+.equity-zone ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.equity-chip { --accent: #003865; }
+.equity-chip a { display: inline-block; background: #fff; border: 1px solid #c3ced9; border-left: 4px solid var(--accent); border-radius: 6px; padding: .25rem .55rem; font-size: .9rem; font-weight: 600; color: var(--blue); text-decoration: none; }
+.equity-chip a:hover { border-color: var(--accent); background: #f6f8fa; }
+.equity-chip.style-group-vision { --accent: #00676e; }
+.equity-chip.style-group-participation { --accent: #5b3577; }
+.equity-chip.style-group-people { --accent: #2f6b3a; }
+.equity-note { font-size: .88rem; color: var(--muted); margin: .9rem 0 0; line-height: 1.45; }
+@media (max-width: 900px) { .equity-zones { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .equity-zones { grid-template-columns: 1fr; } .equity-scale span { font-size: .78rem; } }
+.leadership-focus .leadership-styles { max-width: none; }
