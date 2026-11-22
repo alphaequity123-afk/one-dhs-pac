@@ -84,7 +84,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       </section> : null}
     </>}
     <section className="work-leadership" aria-labelledby="work-leadership-title">
-      <h2 id="work-leadership-title">Leadership development</h2>
+      <h2 id="work-leadership-title">One DSD Leadership</h2>
       <p>Leadership can begin with listening carefully, following through on a concern or helping a team see a barrier it has overlooked. Explore those responsibilities wherever you sit in the division.</p>
       <Link href="/learn/leadership">Explore leadership development for any role</Link>
     </section>

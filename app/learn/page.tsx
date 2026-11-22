@@ -84,7 +84,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
     </> : null}
     {landing ? <>
       <section className="learn-leadership" aria-labelledby="learn-leadership-title">
-        <div><h2 id="learn-leadership-title">Leadership development</h2><p>How we respond to a concern can shape whether someone feels heard and whether a barrier is addressed. Explore leadership through accessible hiring, supportive supervision and decisions that affect people’s lives.</p></div>
+        <div><h2 id="learn-leadership-title">One DSD Leadership</h2><p>How we respond to a concern can shape whether someone feels heard and whether a barrier is addressed. Explore leadership through accessible hiring, supportive supervision and decisions that affect people’s lives.</p></div>
         <Link className="button secondary" href="/learn/leadership">Explore leadership development</Link>
       </section>
       <p className="learn-browse-all">Prefer to explore the full collection? <Link href="/learn?browse=all">Browse all courses</Link></p>

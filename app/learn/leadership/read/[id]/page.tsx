@@ -12,6 +12,7 @@ import {
 } from "@/lib/leadership/program";
 import styles from "./reading.module.css";
 import { areaSlug } from "@/lib/leadership/areas";
+import { styleForScenario, styleHref } from "@/lib/leadership/styles";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -98,11 +99,12 @@ export default async function LeadershipReading({ params }: Props) {
     <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
       <Link href="/learn">Learn</Link>
       <span aria-hidden="true">/</span>
-      <Link href="/learn/leadership">Leadership development</Link>
+      <Link href="/learn/leadership">One DSD Leadership</Link>
       {competency && <><span aria-hidden="true">/</span><Link href={`/learn/leadership#${areaSlug(competency.id)}`}>{competency.title}</Link></>}
     </nav>
     <article className={styles.article} aria-labelledby="reading-title">
       <h1 id="reading-title">{readingTitle(page)}</h1>
+      {styleForScenario(page.id) ? <p><Link href={styleHref(styleForScenario(page.id)!.slug)}>Read the full guide to {styleForScenario(page.id)!.name.toLowerCase()}</Link>: what it looks like, where it helps and costs, and how it affects staff.</p> : null}
       {revised ? <>
         <p className="learning-lede">{revised.opening}</p>
         {revised.sections.map(section => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}

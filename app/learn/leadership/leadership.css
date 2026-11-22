@@ -27,3 +27,39 @@
 .leadership-form-row p { font-size:.97rem; margin:.2rem 0 .5rem; }
 .leadership-card[id], .leadership-shell [id] { scroll-margin-top:1rem; }
 @media(max-width: 720px) { .leadership-hero, .leadership-library, .leadership-roles { grid-template-columns: 1fr; } .leadership-hero{padding-top:.5rem;} .leadership-hero img { max-height: 15rem; object-fit:contain; } }
+
+/* Leadership styles: the spine of the section */
+.leadership-why, .leadership-styles { max-width: 60rem; }
+.leadership-why { padding: 1.5rem 0 .5rem; }
+.leadership-why p { font-size: 1.08rem; line-height: 1.6; max-width: 46rem; }
+.style-group-block { margin: 1.6rem 0 1.2rem; }
+.style-group-block h3 { margin-bottom: .2rem; }
+.style-cards { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.style-card-title { font-weight: 700; font-size: 1.1rem; }
+.style-cards .meta { color: var(--muted); font-size: .97rem; }
+.style-page { max-width: 48rem; padding-bottom: 1rem; }
+.style-head { padding: .5rem 0 1.25rem; border-bottom: 1px solid var(--line); }
+.style-group { color: var(--muted); font-weight: 600; margin: 0; }
+.style-head h1 { margin: .2rem 0 .5rem; }
+.style-summary { font-size: 1.2rem; line-height: 1.5; }
+.style-brief { border-left: 4px solid var(--blue); padding: .3rem 1rem; margin: 1rem 0; background: #f6f8fa; }
+.style-brief h2 { font-size: 1rem; margin: .3rem 0; }
+.style-brief p { margin: .2rem 0 .4rem; }
+.style-contents { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .97rem; }
+.style-page section { padding-top: 1.2rem; }
+.style-page p, .style-page li { line-height: 1.6; }
+.style-list { padding-inline-start: 1.3rem; }
+.style-list li { margin: .5rem 0; }
+.style-swot { display: grid; gap: .25rem 1.5rem; }
+.style-point { border-top: 1px solid var(--line); padding-top: .6rem; margin-top: .9rem; }
+.style-tone { font-size: .9rem; font-weight: 600; color: var(--muted); margin: 0; }
+.style-point h3 { margin: .15rem 0 .3rem; }
+.style-next { border-top: 3px solid var(--blue); margin-top: 1.5rem; }
+.style-related { list-style: none; padding: 0; }
+.style-related li { margin: .6rem 0; }
+.style-related a { font-weight: 600; display: block; }
+.style-related span { color: var(--muted); }
+.style-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; }
+.style-download { color: var(--muted); }
+@media (max-width: 720px) { .style-cards { grid-template-columns: 1fr; } .style-pager { flex-direction: column; } }
+@media print { .style-contents, .style-pager, .leadership-actions { display: none; } }

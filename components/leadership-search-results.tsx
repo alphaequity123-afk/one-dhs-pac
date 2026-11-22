@@ -22,8 +22,8 @@ export function LeadershipSearchResults({ query }: { query: string }) {
   });
   if (!matches.length && !programMatch && !courseMatches.length) return null;
 
-  return <section className="leadership-discovery" aria-label="Leadership development program">
-    <h2>Leadership development program</h2>
+  return <section className="leadership-discovery" aria-label="One DSD Leadership">
+    <h2>One DSD Leadership</h2>
     <p><Link href="/learn/leadership">Explore leadership development</Link> through articles, decisions and practice at your own pace.</p>
     {(programMatch || courseMatches.length > 0) && <p><Link href={root}>Browse the leadership courses</Link></p>}
     {courseMatches.length > 0 && <><h3>Matching self-directed courses</h3>
