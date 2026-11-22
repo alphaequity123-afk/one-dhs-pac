@@ -29,19 +29,17 @@
 @media(max-width: 720px) { .leadership-hero, .leadership-library, .leadership-roles { grid-template-columns: 1fr; } .leadership-hero{padding-top:.5rem;} .leadership-hero img { max-height: 15rem; object-fit:contain; } }
 
 /* Leadership styles: the spine of the section */
-.leadership-why, .leadership-styles { max-width: 60rem; }
-.leadership-why { padding: 1.5rem 0 .5rem; }
-.leadership-why p { font-size: 1.08rem; line-height: 1.6; max-width: 46rem; }
+.leadership-styles { max-width: 60rem; margin-inline: auto; padding-top: .5rem; }
+.leadership-why { padding: .5rem 0 1rem; }
 .style-group-block { margin: 1.6rem 0 1.2rem; }
 .style-group-block h3 { margin-bottom: .2rem; }
 .style-cards { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .style-card-title { font-weight: 700; font-size: 1.1rem; }
 .style-cards .meta { color: var(--muted); font-size: .97rem; }
-.style-page { max-width: 48rem; padding-bottom: 1rem; }
-.style-head { padding: .5rem 0 1.25rem; border-bottom: 1px solid var(--line); }
+.style-page { padding-bottom: 1rem; }
+.style-head { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
 .style-group { color: var(--muted); font-weight: 600; margin: 0; }
 .style-head h1 { margin: .2rem 0 .5rem; }
-.style-summary { font-size: 1.2rem; line-height: 1.5; }
 .style-brief { border-left: 4px solid var(--blue); padding: .3rem 1rem; margin: 1rem 0; background: #f6f8fa; }
 .style-brief h2 { font-size: 1rem; margin: .3rem 0; }
 .style-brief p { margin: .2rem 0 .4rem; }

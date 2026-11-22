@@ -43,12 +43,13 @@ export default async function StylePage({ params }: Props) {
   const next = leadershipStyles[index + 1];
   const related = style.related.map(slug => getStyle(slug)!).filter(Boolean);
   const downloads = guideDownloads(unit.id);
-  return <article className="style-page">
-    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link> › <Link href="/learn/leadership">{section}</Link> › <Link href={`/learn/leadership#${group.id}`}>{group.title}</Link></nav>
-    <header className="style-head">
-      <p className="style-group">{group.title}</p>
+  const words = JSON.stringify([style.look, style.swot, style.impact]).split(/\s+/).length;
+  return <article className="style-page article-layout">
+    <header className="style-head article-head">
+      <Link className="article-tag" href={`/learn/leadership#${group.id}`}>{group.title}</Link>
       <h1>{style.name}</h1>
-      <p className="style-summary">{style.summary}</p>
+      <p className="article-meta"><Link href="/learn/leadership">{section}</Link><span>About a {Math.max(4, Math.round(words / 230))}-minute read</span></p>
+      <p className="article-lede">{style.summary}</p>
       <p>{style.opener}</p>
       <div className="style-brief"><h2>How it affects staff</h2><p>{style.staff}</p></div>
       <nav aria-label="On this page" className="style-contents">

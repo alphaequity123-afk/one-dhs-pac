@@ -7,7 +7,7 @@ export function generateMetadata() { return { title: `How to use ${currentUnit()
 
 export default function UserGuide() {
   const unit = currentUnit();
-  return <div className="shell user-guide">
+  return <div className="shell user-guide article-layout">
     <p className="crumbs"><Link href="/">{unit.short}</Link></p>
     <h1>How to use {unit.short}</h1>
     <p>Start with the work in front of you. {unit.name} brings learning, practical guidance and supporting sources together {unit.id === "dsd" ? "for the division and its work across the agency" : "across the agency"}.</p>

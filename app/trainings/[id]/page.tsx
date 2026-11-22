@@ -32,7 +32,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
   const media = readyParts(mediaFor(t.id));
   const introduction = introductionFor(t.id, sim.version, sim.intro, sim.intro_by);
 
-  return <div className="shell training">
+  return <div className="shell training article-layout">
     <p className="crumbs"><Link href="/learn">Learn</Link></p>
     <h1>{t.title}</h1>
     <p className="lede-text">{t.subtitle}</p>

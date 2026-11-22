@@ -95,7 +95,7 @@ export default async function LeadershipReading({ params }: Props) {
   const competency = competencies.find(c => c.id === page.competencyId);
   const revised = dsdLeadershipReading(page.id);
   const { previous, next } = adjacentReadings(page);
-  return <div className={`shell ${styles.shell}`}>
+  return <div className={`shell ${styles.shell} article-layout`}>
     <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
       <Link href="/learn">Learn</Link>
       <span aria-hidden="true">/</span>
