@@ -9,6 +9,7 @@ import { LearningPathways } from "@/components/learning-pathways";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { LEARNING_PATHS, learningHref, practiceHref, pathwayAskHref } from "@/lib/learning/paths";
 import { learningCatalog, learningCounts, pathwayCourses, COURSE_PAGE_SIZE } from "@/lib/learning/catalog";
+import { currentUnit } from "@/lib/unit";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }) {
   const params = await searchParams;
@@ -41,7 +42,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
     {!family && !task && !browsing ? <><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p>
-      <nav className="learning-doors" aria-label="Ways to find learning"><a className="button" href="#roles">Find my role</a><a className="button secondary" href="#tasks">Explore learning pathways</a><Link href="/learn?browse=all">Browse all courses</Link><Link href="/learn/leadership">Leadership development</Link></nav></> : null}
+      <nav className="learning-doors" aria-label="Ways to find learning"><a className="button" href="#roles">Find my role</a><a className="button secondary" href="#tasks">Explore learning pathways</a><Link href="/learn?browse=all">Browse all courses</Link><Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link></nav></> : null}
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
     {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
     {task ? <section className="learning-path" aria-label="Suggested learning sequence">

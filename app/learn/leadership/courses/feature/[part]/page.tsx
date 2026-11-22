@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import films from "@/lib/leadership/collection/films.json";
 import FeaturePlayer from "./player";
 import styles from "./feature.module.css";
+import { currentUnit } from "@/lib/unit";
 
 type Props = { params: Promise<{ part: string }> };
 type Film = {
@@ -45,7 +46,7 @@ export default async function FeatureLesson({ params }: Props) {
       <nav className={styles.crumbs} aria-label="Breadcrumb">
         <Link href="/learn">Learn</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/learn/leadership">Leadership development</Link>
+        <Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/learn/leadership/courses">Leadership courses</Link>
       </nav>

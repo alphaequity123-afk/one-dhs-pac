@@ -238,7 +238,7 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .versions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 1.2rem; max-width: 52rem; }
 .versions a { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .92rem; }
 .versions a[aria-current="page"] { background: #1f2f4a; color: #fff; border-color: #1f2f4a; }
-.sim-result h4 { font-weight: 700; margin: 1rem 0 .25rem; color: #1f2f4a; }
+.sim-result h4 { font-weight: 700; margin: 1rem 0 .25rem; color: var(--blue); }
 .slide { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 0; max-width: 52rem; }
 .slide-text { padding-bottom: 1rem; }
 .slide-label { font-variant: small-caps; letter-spacing: .06em; color: var(--muted); margin: 0 0 .3rem; font-size: .9rem; }
@@ -268,3 +268,24 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 /* Brief / Working / Full choice above a long reading. */
 .depth-choice { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; }
 .depth-minutes { font-size: .85em; opacity: .85; }
+/* Bold text reads in navy, like the headings. Links, buttons and selected controls keep their own colors. */
+main :is(strong, b, dt, th, legend, summary, label, h4, h5, h6) { color: var(--blue); }
+main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) :is(strong, b) { color: inherit; }
+
+/* Article layout: one readable column for pages people read from start to finish. Hub pages keep their grids. */
+.article-layout { max-width: 46rem; margin-inline: auto; }
+.article-layout p, .article-layout li { font-size: 1.125rem; line-height: 1.7; }
+.article-layout p { margin: 0 0 1.15rem; }
+.article-layout h2 { font-size: 1.5rem; margin: 2.4rem 0 .9rem; }
+.article-layout h3 { font-size: 1.2rem; margin: 1.6rem 0 .5rem; }
+.article-head { padding-top: 2.2rem; }
+.article-head h1 { font-size: clamp(2.2rem, 4.8vw, 3rem); font-weight: 700; line-height: 1.15; margin: 1rem 0 1rem; max-width: 24ch; }
+.article-tag { display: inline-block; border: 1px solid #5c6670; color: #3f4850; font-size: .9rem; padding: .2rem .9rem; text-decoration: none; }
+.article-tag:hover { border-color: var(--blue); color: var(--blue); }
+.article-meta { display: flex; flex-wrap: wrap; row-gap: .3rem; color: var(--muted); font-size: 1rem !important; margin: 0 0 1.4rem !important; }
+.article-meta > * + *::before { content: "|"; margin: 0 .7rem; color: #9aa3ab; }
+.article-lede { font-size: 1.3rem !important; line-height: 1.55 !important; color: #1b2530; }
+.article-figure { margin: 1.6rem 0 0; }
+.article-figure img { display: block; width: 100%; height: auto; }
+.article-figure figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+@media (max-width: 720px) { .article-head { padding-top: 1rem; } .article-layout p, .article-layout li { font-size: 1.0625rem; } }

@@ -15,7 +15,7 @@ export default async function FacilitatorPage({ params }: { params: Promise<{ id
   const t = trainingById(id);
   if (!t) notFound();
   const f = t.facilitator;
-  return <div className="shell reading">
+  return <div className="shell reading article-layout">
     <p className="crumbs"><Link href={`/trainings/${t.id}`}>{t.title}</Link></p>
     <h1>Facilitator guide</h1>
     <p>{f.purpose}</p>
