@@ -123,3 +123,5 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 @media (min-width: 900px) {
   .home-start-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+.home-featured-kicker { margin: 0 0 6px; font-size: .875rem; font-weight: 600; letter-spacing: .02em; color: var(--od-link); }
