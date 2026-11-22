@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
         { source: from, destination: to, permanent: false },
         { source: `${from}/:path*`, destination: to, permanent: false },
       ]) : []),
+      // A: Learn is the one home for courses. Only the hub pages move; each course, path and collection page stays.
+      ...(process.env.PAC_UNIT === "dsd" ? [
+        { source: "/learn/paths", destination: "/learn#find-courses", permanent: false },
+        { source: "/learn/collections", destination: "/learn#find-courses", permanent: false },
+        { source: "/collections", destination: "/learn#find-courses", permanent: false },
+        { source: "/courses", destination: "/learn?browse=all", permanent: false },
+      ] : []),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
   },
