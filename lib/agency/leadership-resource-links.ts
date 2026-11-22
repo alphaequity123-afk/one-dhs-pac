@@ -39,8 +39,6 @@ const practiceLinks: Record<string, string> = {
   "Inclusive leadership": "/learn/leadership/read/style_inclusive",
   "Ethical leadership": "/learn/leadership/read/style_ethical",
   "Leadership style scenarios": `${DSD_SITE}/learn/leadership-styles/scenarios`,
-  "The Water We Swim In": `${DSD_SITE}/learn/water-we-swim-in/essay`,
-  "Learning about communities without predicting people": `${DSD_SITE}/learn/water-we-swim-in/essay`,
   "Who gets the visible work?": `${DSD_SITE}/learn/leadership-styles#common-scenario`,
   "Make participation more accessible": `${DSD_SITE}/practice-guides/inclusive-meetings`,
   "Make a process easier to use": `${DSD_SITE}/practice-guides/clearer-processes`,
@@ -49,6 +47,7 @@ const practiceLinks: Record<string, string> = {
   "Cultural humility simulation for finance and contracts": "/trainings/cultural-humility?version=finance-contracts",
   "Planning and delivery": "/work?family=admin-support#c-getting-work-done",
   "Digital access": "/work?family=admin-support#c-digital-access",
+  "Learning about communities without predicting people": "/minnesota-communities",
 };
 for (const [title, href] of Object.entries(practiceLinks)) hrefs.set(titleKey(title), href);
 

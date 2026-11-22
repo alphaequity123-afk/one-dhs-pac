@@ -2,14 +2,15 @@ import type postgres from "postgres";
 import { currentUnit } from "../unit";
 
 /** Discovery policy only. Published status and source access stay intact.
- * One DSD (owner decision 2026-11-21): The Water We Swim In is a reading, not a course, so its course hub,
- * modules and collection page are not offered; its essay stays. Ask applies the same rule (lib/ask/retrieve.ts). */
+ * Owner decision 2026-11-22: The Water We Swim In is removed entirely, essay included, in both apps.
+ * Ask applies the same rule (lib/ask/retrieve.ts). */
 /** Ask passages: the resource or its parent course. */
-export const WATER_COURSE_SQL = "coalesce(parent.title, r.title) ~* '^The Water We Swim In' and coalesce(parent.title, r.title) !~* '^The Water We Swim In essay'";
+export const WATER_COURSE_SQL = "coalesce(parent.title, r.title) ~* 'Water We Swim In'";
 export const BACKGROUND_COLLECTIONS = ["disability-services-policies", "program-foundation", "equity-data", "community-outreach"];
 export function staffVisible(db: postgres.Sql, alias = "r") {
   if (!/^[a-z_]+$/.test(alias)) throw new Error("Invalid resource alias");
-  if (currentUnit().id !== "dsd") return db`true`;
+  if (currentUnit().id !== "dsd") return db.unsafe(`not exists (select 1 from resources staff_source
+    where staff_source.id = coalesce(${alias}.parent_id, ${alias}.id) and staff_source.title ~* 'Water We Swim In')`);
   // A lesson inherits its parent's classification. Do not hide general disability-inclusion learning.
   return db.unsafe(`not exists (
     select 1 from resources staff_source
@@ -18,6 +19,6 @@ export function staffVisible(db: postgres.Sql, alias = "r") {
         or staff_source.block_id = 'disability-services'
         or staff_source.title ~* '\\mDSD\\M|Disability Services Division|\\m(waiver|HCBS|MnCHOICES|EIDBI|CFSS|DWRS)\\M'
         or staff_source.slug = 'dc-l31-understanding-disparities-in-disability-services'
-        or (staff_source.title ~* '^The Water We Swim In' and staff_source.title !~* '^The Water We Swim In essay'))
+        or staff_source.title ~* 'Water We Swim In')
   )`);
 }

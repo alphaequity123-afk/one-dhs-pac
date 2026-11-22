@@ -49,7 +49,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
     where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
-      and ${currentUnit().id === "dsd" ? db.unsafe(`not (${WATER_COURSE_SQL})`) : db`true`}
+      and ${db.unsafe(`not (${WATER_COURSE_SQL})`)}
     order by s.score desc`;
   return {
     usedEmbedding: Boolean(vector),

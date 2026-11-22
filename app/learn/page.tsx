@@ -91,7 +91,6 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
         <h2 id="learn-culture-title">Culture at work</h2>
         <p>How familiar habits and expectations shape the way people listen, decide and understand one another, with practice you can bring to real decisions.</p>
         <ul className="list">
-          <li><h3><Link href="/learn/water-we-swim-in/essay">The Water We Swim In</Link></h3><p>A reading on Minnesota&apos;s mainstream culture, its strengths and blind spots, with every source it draws on.</p></li>
           <li><h3><Link href="/minnesota-communities/american">American culture</Link> and <Link href="/minnesota-communities/minnesota">Minnesotan culture</Link></h3><p>Community briefs on the majority culture many workplaces take for granted.</p></li>
           <li><h3><Link href="/learn/self-directed">Practice for the Moments That Matter</Link></h3><p>Courses built on real service and workplace situations, at three levels.</p></li>
           <li><h3><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></h3><p>Practice checking who a decision affects and how, before it is final.</p></li>
