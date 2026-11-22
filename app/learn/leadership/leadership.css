@@ -66,7 +66,7 @@
 .leadership-shell :is(strong, b), .style-page :is(strong, b) { font-weight: 600; }
 .leadership-shell :is(h1, h2, h3) { font-weight: 600; }
 
-/* Test (owner review 2026-11-21): more structural contrast on the leadership pages. Text colors unchanged. */
+/* Structural contrast on the leadership pages (owner-approved 2026-11-21). Text colors unchanged. */
 .leadership-shell .article-head h1::after, .style-page .article-head h1::after { content: ""; display: block; width: 5rem; height: 4px; background: #78BE21; margin-top: .9rem; border-radius: 2px; }
 .leadership-why { background: #eef3f8; border-radius: 8px; padding: 1.6rem 1.8rem 1rem; margin-top: 1.5rem; }
 .style-cards .leadership-card { border: 1px solid #c3ced9; border-top: 4px solid var(--blue); border-radius: 6px; box-shadow: 0 1px 3px rgba(0, 34, 68, .08); transition: border-color .15s, box-shadow .15s; }
