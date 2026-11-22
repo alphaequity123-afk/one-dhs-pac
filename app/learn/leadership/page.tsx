@@ -25,8 +25,10 @@ export default function LeadershipHome() {
 
     <section className="equity-bar" aria-labelledby="equity-title">
       <h2 id="equity-title">How the styles relate to advancing equity</h2>
+      <p className="equity-sub">Where each style tends to sit, from approaches that undermine equity to those that most directly advance it.</p>
       <div className="equity-scale" aria-hidden="true"><span>Works against equity</span><span>Most directly advances equity</span></div>
       <ol className="equity-zones">{EQUITY_ZONES.map(zone => <li key={zone.id} className={`equity-zone equity-zone-${zone.id}`}>
+        <span className="equity-node" aria-hidden="true" />
         <h3>{zone.label}</h3>
         <p>{zone.note}</p>
         <ul>{zone.styles.map(slug => { const style = getStyle(slug)!; return <li key={slug} className={`equity-chip style-group-${style.group}`}><Link href={styleHref(slug)}>{style.name.replace(/ leadership$/, "")}</Link></li>; })}</ul>
