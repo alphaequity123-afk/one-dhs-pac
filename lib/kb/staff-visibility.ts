@@ -1,7 +1,11 @@
 import type postgres from "postgres";
 import { currentUnit } from "../unit";
 
-/** Discovery policy only. Published status, source access and Ask's knowledge stay intact. */
+/** Discovery policy only. Published status and source access stay intact.
+ * One DSD (owner decision 2026-11-21): The Water We Swim In is a reading, not a course, so its course hub,
+ * modules and collection page are not offered; its essay stays. Ask applies the same rule (lib/ask/retrieve.ts). */
+/** Ask passages: the resource or its parent course. */
+export const WATER_COURSE_SQL = "coalesce(parent.title, r.title) ~* '^The Water We Swim In' and coalesce(parent.title, r.title) !~* '^The Water We Swim In essay'";
 export const BACKGROUND_COLLECTIONS = ["disability-services-policies", "program-foundation", "equity-data", "community-outreach"];
 export function staffVisible(db: postgres.Sql, alias = "r") {
   if (!/^[a-z_]+$/.test(alias)) throw new Error("Invalid resource alias");
@@ -13,6 +17,7 @@ export function staffVisible(db: postgres.Sql, alias = "r") {
       and (staff_source.collection_id in ('disability-services-policies','program-foundation','equity-data','community-outreach')
         or staff_source.block_id = 'disability-services'
         or staff_source.title ~* '\\mDSD\\M|Disability Services Division|\\m(waiver|HCBS|MnCHOICES|EIDBI|CFSS|DWRS)\\M'
-        or staff_source.slug = 'dc-l31-understanding-disparities-in-disability-services')
+        or staff_source.slug = 'dc-l31-understanding-disparities-in-disability-services'
+        or (staff_source.title ~* '^The Water We Swim In' and staff_source.title !~* '^The Water We Swim In essay'))
   )`);
 }

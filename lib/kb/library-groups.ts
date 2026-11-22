@@ -12,7 +12,7 @@ export const COLLECTION_DESCRIPTIONS: Record<string, string> = {
   "leadership-learning": "Find leadership readings and resources to support reflection and practice.",
   "cultural-intelligence": "Explore perspectives on culture, communication and learning across differences.",
   "curricula-clas-and-other-lessons": "Find lessons on culturally and linguistically appropriate services and applying them in your work.",
-  "curricula-water-we-swim-in-self-directed": "Explore culture at work through The Water We Swim In and related self-directed learning.",
+  "curricula-water-we-swim-in-self-directed": "Self-paced courses on culture, access and everyday decisions at work.",
   "staff-library": "Find practical guidance for meetings, communication, access and everyday workplace decisions.",
   "disability-services-policies": "Explore policies and guidance that shape disability services.",
   "equity-policy-and-framework": "Review the policy and framework that guide the program’s equity work.",
@@ -40,3 +40,9 @@ export function groupLibraryCollections<T extends { id: string }>(collections: T
   const remaining = collections.filter(item => !assigned.has(item.id));
   return remaining.length ? [...groups, { id: "more", title: "More collections", collections: remaining }] : groups;
 }
+
+/** Display names that replace a stored collection title. */
+export const COLLECTION_TITLES: Record<string, string> = {
+  "curricula-water-we-swim-in-self-directed": "Self-directed courses",
+};
+export function collectionTitle(id: string, title: string) { return COLLECTION_TITLES[id] ?? title; }

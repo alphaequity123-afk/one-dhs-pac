@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import "./library.css";
-import { COLLECTION_DESCRIPTIONS, groupLibraryCollections } from "@/lib/kb/library-groups";
+import { COLLECTION_DESCRIPTIONS, groupLibraryCollections, collectionTitle } from "@/lib/kb/library-groups";
 import { databaseConfigured, sql } from "@/lib/db";
 import { browse } from "@/lib/kb/resources";
 import { searchLibrary } from "@/lib/kb/library-search";
@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   if (q?.trim()) return { title: `Search results for “${q.trim().slice(0,100)}” — Library` };
   if (collection && databaseConfigured()) {
     const rows = await sql()<Array<{ title: string }>>`select c.title from collections c where c.id = ${collection} and exists (select 1 from resources r where r.collection_id=c.id and r.status='published' and ${staffVisible(sql())}) limit 1`;
-    if (rows[0]) return { title: `${rows[0].title} — Library` };
+    if (rows[0]) return { title: `${collectionTitle(collection, rows[0].title)} — Library` };
   }
   return { title: "Library" };
 }
@@ -37,7 +37,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const collections = await sql()<Array<{ id: string; title: string; count: number }>>`
     select c.id, c.title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null
     where ${staffVisible(sql())}
-    group by c.id, c.title order by c.title`;
+    group by c.id, c.title order by c.title`.then(list => list.map(c => ({ ...c, title: collectionTitle(c.id, c.title) })));
   const selected = collections.find(c => c.id === collection);
   const results = query ? await searchLibrary(query, selected?.id) : [];
   const pages = Math.max(1, Math.ceil((selected?.count ?? 0) / PAGE_SIZE));

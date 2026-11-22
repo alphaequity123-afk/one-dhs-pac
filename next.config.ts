@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
       { source: "/learn/leadership/courses/feature/4", destination: "/learn/leadership/courses/feature/everyone-gets-in", permanent: false },
       { source: "/learn/leadership/courses/feature/5", destination: "/learn/leadership/courses/feature/choosing-your-approach", permanent: false },
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
+      // One DSD: The Water We Swim In is a reading now; the course pages open the essay.
+      ...(process.env.PAC_UNIT === "dsd" ? ["/learn/water-we-swim-in", "/learn/water-we-swim-in/course", "/learn/water-we-swim-in/collection", "/learn/water-we-swim-in/module-:n"]
+        .map(source => ({ source, destination: "/learn/water-we-swim-in/essay", permanent: false })) : []),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
   },
