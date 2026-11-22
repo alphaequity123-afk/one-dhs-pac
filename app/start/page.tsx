@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { EquityIntroductionPractice } from "@/components/equity-introduction-practice";
 import "./equity.css";
 
@@ -24,7 +23,6 @@ export default function EquityIntroduction() {
       <section id="understand-equity"><h2>An opportunity needs to be usable</h2><p>Imagine someone receives information about a job they would like to pursue. The application is online, but they cannot complete it with their assistive technology. The opportunity exists; the path to it is still closed.</p><p>Equity asks us to notice that difference and respond. In DSD, that may mean changing a form, making room for someone to communicate in their own way or asking whether a service decision reflects the person’s goals. We begin by listening, then examine the process that created the barrier and what we can do to improve it.</p><aside className="equity-note"><h3>A question to carry into a conversation</h3><p>“What would make it possible for you to take part, and what are we missing?”</p></aside></section>
       <section id="values"><h2>Five values to guide the work</h2><p>Use these values as practical prompts for learning and reflection. They support judgment and conversation; they do not replace applicable policy or decision-making responsibilities.</p><ul className="equity-values">{values.map(([name, meaning, action], i) => <li key={name}><span className="equity-value-number" aria-hidden="true">0{i + 1}</span><h3>{name}</h3><p>{meaning}</p><p className="equity-value-action">{action}</p></li>)}</ul></section>
       <EquityIntroductionPractice />
-      <DsdPracticeLinks compact />
       <section className="equity-continue" aria-labelledby="continue-title"><h2 id="continue-title">Build understanding through experience</h2><p>A conversation may reveal a barrier you had not noticed. A colleague may suggest a different approach. Stay open to that feedback, try a thoughtful change and ask whether it helped.</p><ul className="cards"><li className="card"><h3><Link href="/learn?view=task">Explore the learning pathways</Link></h3><p>Follow a question about choice, access or a decision that affects people’s lives.</p></li><li className="card"><h3><Link href="/trainings/cultural-humility">Practise cultural humility</Link></h3><p>Notice an assumption and consider what another person’s experience can teach you.</p></li><li className="card"><h3><Link href="/library?q=accessibility">Find guidance on access</Link></h3><p>Make information and opportunities easier for people to use.</p></li></ul></section>
     </div>
   </div>;

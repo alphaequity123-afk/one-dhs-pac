@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { LEARNING_PATHS, PATHWAY_ASK_QUESTIONS, learningHref } from "@/lib/learning/paths";
 import { PRACTICE_ASK_QUESTIONS } from "@/lib/learning/practice-ask";
@@ -48,6 +47,5 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
     <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} />
     {q ? <AutoAsk /> : null}
-    <DsdPracticeLinks compact />
   </div>;
 }
