@@ -23,7 +23,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
       </div>
     </div>
     <nav id="site-nav" aria-label="Program" className="nav">
-      <ul className="shell">{(short === "One DSD" ? SECTIONS.flatMap(item => item[1] === "/areas" ? [["Begin with equity", "/start"]] : item[1] === "/learn" ? [item, ["One DSD Leadership", "/learn/leadership"]] : [item]) : SECTIONS).map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
+      <ul className="shell">{(short === "One DSD" ? SECTIONS.flatMap(item => item[1] === "/areas" ? [["Begin with equity", "/start"]] : item[1] === "/learn" ? [item, ["One DSD Leadership", "/learn/leadership"]] : item[1] === "/ask" ? [] : [item]) : SECTIONS).map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
     </nav>
   </header><Suspense fallback={null}><LearningReturn /></Suspense></>;
 }

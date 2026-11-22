@@ -36,23 +36,34 @@ export default function HomePage() {
     </section>
 
     <div className="pilot-wrap">
-      <section className="pilot-section home-start" aria-labelledby="home-start-title">
-        <h2 id="home-start-title">Find a helpful place to begin</h2>
-        <div className="home-start-grid">
-          <section className="pilot-task" aria-labelledby="home-find-title">
-            <h3 id="home-find-title">Explore a question or decision</h3>
-            <p>You may be helping someone explore employment, inviting people to shape a service or welcoming a new colleague. Find guidance for the next step.</p>
-            <HomeTaskFinder />
-          </section>
-          <section className="pilot-task home-ask" aria-labelledby="home-ask-title">
-            <h3 id="home-ask-title">Get guidance with Ask</h3>
-            <p>When a situation needs a closer look, describe the question you are trying to resolve. Ask can help you consider options, examine assumptions and find supporting sources.</p>
-            <AskForm compact />
-          </section>
+      <section className="pilot-section home-water home-featured" aria-labelledby="featured-title">
+        <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
+        <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
+          <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
+          <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
         </div>
       </section>
 
-      <DsdPracticeLinks compact />
+      <section className="pilot-section home-start home-start-compact" aria-labelledby="home-start-title">
+        <h2 id="home-start-title">Find a helpful place to begin</h2>
+        <div className="home-start-toggles">
+          <details className="home-toggle">
+            <summary>Find something</summary>
+            <div className="pilot-task">
+              <p>You may be helping someone explore employment, inviting people to shape a service or welcoming a new colleague. Find guidance for the next step.</p>
+              <HomeTaskFinder />
+            </div>
+          </details>
+          <details className="home-toggle">
+            <summary>Ask a question</summary>
+            <div className="pilot-task home-ask">
+              <p>Describe the question you are trying to resolve. Ask can help you consider options, examine assumptions and find supporting sources.</p>
+              <AskForm compact />
+            </div>
+          </details>
+        </div>
+      </section>
+
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools and communities</h2>
         <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
@@ -65,20 +76,24 @@ export default function HomePage() {
         </li>)}</ul>
       </section>
 
-      <section className="pilot-section home-water home-featured" aria-labelledby="featured-title">
-        <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
-        <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
-          <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
-          <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
-        </div>
-      </section>
-
       <section className="pilot-section home-water home-featured" aria-labelledby="featured-course-title">
         <Image src="/images/home/featured-course-disability-rights.4k.webp" alt="Three adults work at pottery wheels in a sunny studio; the woman in front, who uses a wheelchair, smiles as she shapes a bowl." width={3840} height={2160} sizes="(min-width: 760px) 560px, 100vw" />
         <div><p className="home-featured-kicker">Featured course</p><h2 id="featured-course-title">Disability, Rights, Identity, and Belonging</h2>
           <p>See disability as part of a person&apos;s identity and culture, not only a need to be managed. Compare ways of understanding disability, notice the barriers around a person, and respect identity without asking anyone to speak for everyone.</p>
           <Link className="pilot-primary" href="/learning/self-directed/index.html?course=F09">Start the course</Link>
         </div>
+      </section>
+
+      <DsdPracticeLinks compact />
+
+      <section className="pilot-section" aria-labelledby="pilot-calendar">
+        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
+        <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
+          <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
+            <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
+            <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
+          </Link>
+        </li>)}</ul>
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-more">
@@ -95,15 +110,6 @@ export default function HomePage() {
         <Link className="pilot-primary" href="/start">Introduction to equity in practice</Link>
       </section>
 
-      <section className="pilot-section" aria-labelledby="pilot-calendar">
-        <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
-        <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
-          <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
-            <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
-            <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
-          </Link>
-        </li>)}</ul>
-      </section>
 
     </div>
   </div>;
