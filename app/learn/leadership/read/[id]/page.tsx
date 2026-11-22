@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { dsdLeadershipReading } from "@/lib/dsd-practice/leadership-readings";
 import { sources } from "@/lib/dsd-practice/sources";
 import { notFound } from "next/navigation";
@@ -114,7 +113,7 @@ export default async function LeadershipReading({ params }: Props) {
           const linked = span.href!.startsWith("#") ? getLeadershipPage(span.href!.slice(1)) : undefined;
           return <li key={span.href}>{linked ? <Link href={pageHref(linked.id)}>{readingTitle(linked)}</Link> : <SourceSpan span={span} />}</li>;
         })}</ul></details>
-      </> : <><DsdPracticeLinks context={`${readingTitle(page)} leadership`} compact /><SourceBlocks page={page} /></>}
+      </> : <SourceBlocks page={page} />}
       {page.related && competency && <section className={styles.practice} aria-labelledby="practice-title">
         <h2 id="practice-title">Continue with a situation</h2>
         <p>Explore {competency.title} through a decision, consider the feedback and choose a next step that fits your responsibilities.</p>

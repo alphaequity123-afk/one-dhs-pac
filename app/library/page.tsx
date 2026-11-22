@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import "./library.css";
 import { COLLECTION_DESCRIPTIONS, groupLibraryCollections, collectionTitle } from "@/lib/kb/library-groups";
 import { databaseConfigured, sql } from "@/lib/db";
@@ -64,7 +63,6 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? "Try Connect 700, employment, access or person-centered practice" : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
     </form>
-    {!selected ? <DsdPracticeLinks query={query || undefined} compact={!query} /> : null}
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { currentUnit } from "@/lib/unit";
 import "./work.css";
 import { cookies } from "next/headers";
@@ -35,7 +34,6 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   return <div className="shell work-page">
     <h1>Your work</h1>
     <p className="reading">People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold.</p>
-    <DsdPracticeLinks compact />
     <section className="work-selection" aria-labelledby="work-selection-title">
       <h2 id="work-selection-title">Explore from your role</h2>
       <p className="meta">These choices are remembered in this browser. They do not define your duties or authority.</p>
