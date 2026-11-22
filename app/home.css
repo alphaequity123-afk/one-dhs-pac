@@ -92,7 +92,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .od .home-title h1{margin:0 0 6px;font-family:inherit;font-size:clamp(2rem,4.4vw,3rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--od-navy)}
 .od .home-title p{color:var(--od-muted);font-size:1.12rem;max-width:62ch}
 /* Keep the pilotâ€™s full-width crop for both the photo and video. */
-.od .home-hero-image{display:block;width:100%;max-width:none;height:clamp(220px,28vw,380px);object-fit:cover;object-position:center 40%;margin:0 auto}
+.od .home-hero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3840/1748;object-fit:cover;object-position:center;margin:0 auto}
 .home-hero-motion { position: relative; margin-inline: auto; }
 .home-hero-frame { position: relative; }
 .home-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; visibility: hidden; }
@@ -125,3 +125,5 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 }
 
 .home-featured-kicker { margin: 0 0 6px; font-size: .875rem; font-weight: 600; letter-spacing: .02em; color: var(--od-link); }
+
+.dsd-home .pilot-wrap > .home-featured:first-child { margin-top: 28px; }
