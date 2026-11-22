@@ -23,9 +23,13 @@ describe("staff discovery keeps DSD program knowledge in the background", () => 
       expect((await db.query<{ n: number }>('select count(*)::int n from resources')).rows[0].n).toBe(6);
     } finally { await db.close(); vi.unstubAllEnvs(); }
   });
-  it("does not change the separate DHS catalog", () => {
+  it("leaves the DHS catalog as it is, except that The Water We Swim In is removed", () => {
     vi.stubEnv("PAC_UNIT", "dhs");
-    const db = ((parts: TemplateStringsArray) => parts.join("")) as unknown as postgres.Sql;
-    try { expect(staffVisible(db)).toBe("true"); } finally { vi.unstubAllEnvs(); }
+    const db = { unsafe: (s: string) => s } as unknown as postgres.Sql;
+    try {
+      const fragment = String(staffVisible(db));
+      expect(fragment).toContain("Water We Swim In");
+      expect(fragment).not.toContain("disability-services-policies");
+    } finally { vi.unstubAllEnvs(); }
   });
 });

@@ -20,9 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },
       { source: "/learn/leadership/courses/feature/:part", destination: "/learn/leadership", permanent: false },
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
-      // One DSD: The Water We Swim In is a reading now; the course pages open the essay.
-      ...(process.env.PAC_UNIT === "dsd" ? ["/learn/water-we-swim-in", "/learn/water-we-swim-in/course", "/learn/water-we-swim-in/collection", "/learn/water-we-swim-in/module-:n"]
-        .map(source => ({ source, destination: "/learn/water-we-swim-in/essay", permanent: false })) : []),
+      // Owner decision 2026-11-22: The Water We Swim In is removed entirely, essay included; its addresses open Learn.
+      ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({ source, destination: "/learn", permanent: false })),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
   },
