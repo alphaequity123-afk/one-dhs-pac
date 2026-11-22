@@ -40,7 +40,7 @@ describe("leadership reading routes", () => {
         const teaching = page.blocks.filter(b => b.style === "Normal");
         expect(teaching.length).toBeGreaterThanOrEqual(9);
         for (const block of teaching) expect(html).toContain(renderToStaticMarkup(blockText(block)));
-        expect(html).toContain(`href="/learn/leadership#${areaSlug(competency.id)}"`);
+        expect(html).toContain(`href="/learn/leadership/areas#${areaSlug(competency.id)}"`);
         expect(html).toContain(`href="/learn/leadership/practice/${areaSlug(competency.id)}"`);
         for (const title of page.related!.resources) {
           const href = leadershipResourceHref(title);
