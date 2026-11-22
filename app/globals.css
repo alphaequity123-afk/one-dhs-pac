@@ -92,6 +92,11 @@ h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 .35rem; }
   .nav ul { gap: 0; }
   .nav a { padding: .65rem .75rem; font-size: .9rem; }
 }
+/* The menu always stays on one row; on narrow screens it slides sideways instead of wrapping (owner, 2026-11-21). */
+.nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav li { flex: 0 0 auto; }
+.nav a { white-space: nowrap; }
 
 main { min-height: 60vh; padding-bottom: 3rem; }
 .hero { background: #fff; padding: 2.5rem 0 1.5rem; }
