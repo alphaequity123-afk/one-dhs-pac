@@ -44,8 +44,6 @@ const practiceLinks: Record<string, string> = {
   "Make a process easier to use": `${DSD_SITE}/practice-guides/clearer-processes`,
   "Find out what changed in practice": `${DSD_SITE}/practice-guides/review-a-change`,
   "Plan how to learn from results": `${DSD_SITE}/practice/measurement?area=measurement&task=evaluation-plan`,
-  "The Water We Swim In": `${DSD_SITE}/learn/water-we-swim-in/course`,
-  "Learning about communities without predicting people": `${DSD_SITE}/learn/water-we-swim-in/course`,
   "Cultural humility simulation for finance and contracts": "/trainings/cultural-humility?version=finance-contracts",
   "Planning and delivery": "/work?family=admin-support#c-getting-work-done",
   "Digital access": "/work?family=admin-support#c-digital-access",

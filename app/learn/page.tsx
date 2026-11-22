@@ -87,6 +87,16 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
         <div><h2 id="learn-leadership-title">One DSD Leadership</h2><p>How we respond to a concern can shape whether someone feels heard and whether a barrier is addressed. Explore leadership through accessible hiring, supportive supervision and decisions that affect people’s lives.</p></div>
         <Link className="button secondary" href="/learn/leadership">Explore leadership development</Link>
       </section>
+      <section className="learn-culture" aria-labelledby="learn-culture-title">
+        <h2 id="learn-culture-title">Culture at work</h2>
+        <p>How familiar habits and expectations shape the way people listen, decide and understand one another, with practice you can bring to real decisions.</p>
+        <ul className="list">
+          <li><h3><Link href="/learn/water-we-swim-in/essay">The Water We Swim In</Link></h3><p>A reading on Minnesota&apos;s mainstream culture, its strengths and blind spots, with every source it draws on.</p></li>
+          <li><h3><Link href="/minnesota-communities/american">American culture</Link> and <Link href="/minnesota-communities/minnesota">Minnesotan culture</Link></h3><p>Community briefs on the majority culture many workplaces take for granted.</p></li>
+          <li><h3><Link href="/learn/self-directed">Self-directed courses</Link></h3><p>Self-paced courses on culture, access and everyday decisions at work.</p></li>
+          <li><h3><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></h3><p>Practice checking who a decision affects and how, before it is final.</p></li>
+        </ul>
+      </section>
       <p className="learn-browse-all">Prefer to explore the full collection? <Link href="/learn?browse=all">Browse all courses</Link></p>
     </> : null}
   </div>;

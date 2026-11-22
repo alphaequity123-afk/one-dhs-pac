@@ -65,14 +65,6 @@ export default function HomePage() {
         </li>)}</ul>
       </section>
 
-      <section className="pilot-section home-water" aria-labelledby="water-title">
-        <Image src="/images/home/water-we-swim-in.jpg" alt="Two staff members meet with a family around a table in a bright room." width={1000} height={667} sizes="(min-width: 760px) 480px, 100vw" />
-        <div><h2 id="water-title">The Water We Swim In</h2>
-          <p>Our habits and expectations can feel ordinary until someone experiences them differently. Explore how culture shapes the way we listen, make decisions and understand one another.</p>
-          <Link className="pilot-primary" href="/library?collection=curricula-water-we-swim-in-self-directed">Open the collection</Link>
-        </div>
-      </section>
-
       <section className="pilot-section" aria-labelledby="pilot-more">
         <h2 id="pilot-more">Keep learning together</h2>
         <ul className="pilot-list">

@@ -16,7 +16,7 @@ export const AREA_DOORS: Record<string, AreaDoor> = {
       ["equity-director-toolkit", "Find templates and guidance to plan, carry out and review equity work."],
       ["community-outreach", "Find connections with counties, providers and community organizations."],
       ["program-foundation", "The program's purpose, model and plan."],
-      ["curricula-water-we-swim-in-self-directed", "The Water We Swim In and self-directed courses."],
+      ["curricula-water-we-swim-in-self-directed", "Self-directed courses."],
     ],
     tools: [
       ["Complete One DSD program", `${DSD_SITE}/one-dsd`, "Explore the division's program, leadership resources, planning tools and working examples."],
