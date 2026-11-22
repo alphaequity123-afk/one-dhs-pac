@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DsdPracticeLinks } from "@/components/dsd-practice-links";
+import { guides } from "@/lib/dsd-practice/guides";
 import "./learn.css";
 import { databaseConfigured } from "@/lib/db";
 import { outcomeAreas } from "@/lib/kb/resources";
@@ -42,10 +43,9 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   return <div className={`shell learning-page${landing ? " learn-landing" : ""}`}>
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
     <h1>{heading}</h1>
-    <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} />
+    {!landing ? <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} /> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
-    {!family && !task && !browsing ? <p><Link href="/start">Begin with an introduction to equity in practice</Link> — shared values, a realistic situation, and one step to try.</p> : null}
     {!family && !task && !browsing ? <><p className="reading">A conversation about employment, a service change or a colleague’s request for support can raise questions worth exploring. These pathways connect disability rights, culture and access with situations DSD staff and leaders encounter. Begin with a question that matters to you, and take the learning at your own pace.</p>
 </> : null}
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn?view=role#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
@@ -67,9 +67,12 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
       <button className="button" type="submit">{browsing ? "Apply filters" : "Search courses"}</button>
     </form> : null}
     {landing ? <nav className="learn-explore" aria-label="Explore learning">
-      <Link href="/learn?view=task" aria-current={view === "task" ? "page" : undefined}><strong>By task</strong><span>Start with a responsibility or decision.</span></Link>
-      <Link href="/learn?view=role" aria-current={view === "role" ? "page" : undefined}><strong>By role</strong><span>Explore the responsibilities you hold.</span></Link>
-      <Link href="/learn?view=topic" aria-current={view === "topic" ? "page" : undefined}><strong>By topic</strong><span>Explore a subject that interests you.</span></Link>
+      <Link href="/learn?view=task" aria-current={value("view") === "task" ? "page" : undefined}><strong>By task</strong><span>Start with a responsibility or decision.</span></Link>
+      <Link href="/learn?view=role" aria-current={value("view") === "role" ? "page" : undefined}><strong>By role</strong><span>Explore the responsibilities you hold.</span></Link>
+      <Link href="/learn?view=topic" aria-current={value("view") === "topic" ? "page" : undefined}><strong>By topic</strong><span>Explore a subject that interests you.</span></Link>
+    </nav> : null}
+    {landing ? <nav className="learn-practice-row" aria-labelledby="learn-practice-title"><h2 id="learn-practice-title">Disability services in practice</h2>
+      <ul>{guides.slice(0, 3).map(g => <li key={g.id}><Link href={`/practice/disability/${g.id}`}>{g.title}</Link></li>)}<li><Link href="/practice/disability">All practice guides</Link></li></ul>
     </nav> : null}
     {q && !area && !tier ? <LeadershipSearchResults query={q} /> : null}
     {catalog ? <section aria-labelledby="results-title">
@@ -79,23 +82,10 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
       <details className="learning-levels"><summary>Choosing a level for your learning</summary><p>Foundational courses introduce key concepts and context. Intermediate courses focus on applying those ideas in practice. Advanced courses examine complex decisions and organizational responsibilities. Choose the level that fits what you want to learn; it does not depend on your job title.</p></details>
       {catalog.total ? <><p className="meta">Showing {(catalog.page - 1) * COURSE_PAGE_SIZE + 1}–{Math.min(catalog.page * COURSE_PAGE_SIZE, catalog.total)} of {catalog.total}</p><ul className="list">{catalog.courses.map(c => <li key={c.slug}><h3><Link href={`/r/${c.slug}`}>{c.title}</Link></h3><div>{c.tier ? <span className={`pill ${c.tier}`}>{tierLabel(c.tier)}</span> : null}{c.written_for && family ? <span className="pill">Written for {family.title}</span> : null}</div><p>{c.summary}</p></li>)}</ul>
       <nav className="learning-pagination" aria-label="Course result pages">{catalog.page > 1 ? <Link href={learningHref({ ...selected, page: String(catalog.page - 1) })}>Previous</Link> : <span />}<span>Page {catalog.page} of {catalog.pages}</span>{catalog.page < catalog.pages ? <Link href={learningHref({ ...selected, page: String(catalog.page + 1) })}>Next</Link> : <span />}</nav></> : <p>No courses match these filters. Try a broader term or clear the filters.</p>}
-    </section> : !task ? <>{family ? <LearningPathways family={family.id} /> : <>{view === "role" ? <LearningRoleFinder /> : view === "task" ? <LearningPathways /> : null}</>}
+    </section> : !task ? <>{family ? <LearningPathways family={family.id} /> : <>{view === "role" ? <LearningRoleFinder /> : value("view") === "task" ? <LearningPathways /> : null}</>}
       {family || view === "topic" ? <section className="learn-topics" aria-labelledby="topics-title"><h2 id="topics-title">Browse courses by topic</h2><p>Explore the full collection by subject or level. You can follow a pathway or choose an individual course that addresses your current needs.</p><ul className="cards learning-cards">{areas.filter(a => counts.some(c => c.outcome_area_id === a.id && c.count)).map(a => <li className="card" key={a.id}><h3><Link href={learningHref({ outcome: a.id, family: family?.id })}>{a.title}</Link></h3><p>{a.description}</p><span className="meta">{counts.find(c => c.outcome_area_id === a.id)?.count} courses</span></li>)}</ul><p><Link href={learningHref({ family: family?.id, browse: "all" })}>Browse all courses</Link></p></section> : null}
     </> : null}
     {landing ? <>
-      <section className="learn-leadership" aria-labelledby="learn-leadership-title">
-        <div><h2 id="learn-leadership-title">One DSD Leadership</h2><p>How we respond to a concern can shape whether someone feels heard and whether a barrier is addressed. Explore leadership through accessible hiring, supportive supervision and decisions that affect people’s lives.</p></div>
-        <Link className="button secondary" href="/learn/leadership">Explore leadership development</Link>
-      </section>
-      <section className="learn-culture" aria-labelledby="learn-culture-title">
-        <h2 id="learn-culture-title">Culture at work</h2>
-        <p>How familiar habits and expectations shape the way people listen, decide and understand one another, with practice you can bring to real decisions.</p>
-        <ul className="list">
-          <li><h3><Link href="/minnesota-communities/american">American culture</Link> and <Link href="/minnesota-communities/minnesota">Minnesotan culture</Link></h3><p>Community briefs on the majority culture many workplaces take for granted.</p></li>
-          <li><h3><Link href="/learn/self-directed">Practice for the Moments That Matter</Link></h3><p>Courses built on real service and workplace situations, at three levels.</p></li>
-          <li><h3><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></h3><p>Practice checking who a decision affects and how, before it is final.</p></li>
-        </ul>
-      </section>
       {/* Owner decision 2026-11-22: Learn is the one home for courses; the old course hubs open this section. */}
       <section className="learn-find" id="find-courses" aria-labelledby="find-courses-title">
         <h2 id="find-courses-title">Find courses</h2>
@@ -104,7 +94,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
         <h3>Learning paths</h3>
         <ul className="learn-find-list"><li><Link href="/learn/paths/access-and-communication">Make access work in practice</Link></li><li><Link href="/learn/paths/perspectives-and-culture">Understand a different perspective</Link></li><li><Link href="/learn/paths/workplace-culture">Make participation meaningful</Link></li><li><Link href="/learn/paths/decisions-and-systems">Change a decision or process</Link></li><li><Link href="/learn/paths/learning-and-leadership">Help learning become everyday practice</Link></li></ul>
         <h3>Course series</h3>
-        <ul className="learn-find-list"><li><Link href="/learn/emotions-and-values">Emotions, Values, and Everyday Practice</Link></li><li><Link href="/learn/clas">National Culturally and Linguistically Appropriate Services Standards</Link></li><li><Link href="/learn/cultural-intelligence">Cultural Intelligence collection</Link></li></ul>
+        <ul className="learn-find-list"><li><Link href="/learn/self-directed">Practice for the Moments That Matter</Link></li><li><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></li><li><Link href="/minnesota-communities/american">American culture</Link> and <Link href="/minnesota-communities/minnesota">Minnesotan culture</Link></li><li><Link href="/learn/emotions-and-values">Emotions, Values, and Everyday Practice</Link></li><li><Link href="/learn/clas">National Culturally and Linguistically Appropriate Services Standards</Link></li><li><Link href="/learn/cultural-intelligence">Cultural Intelligence collection</Link></li></ul>
         <p className="learn-browse-all"><Link href="/learn?browse=all">Browse all courses</Link></p>
       </section>
     </> : null}
