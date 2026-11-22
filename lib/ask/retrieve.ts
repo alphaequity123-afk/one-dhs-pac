@@ -44,6 +44,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     join passages p on p.id = s.passage_id
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
+    where r.title !~* 'Water We Swim In' and coalesce(parent.title, '') !~* 'Water We Swim In'
     order by s.score desc`;
   return {
     usedEmbedding: Boolean(vector),

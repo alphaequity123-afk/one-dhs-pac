@@ -8,7 +8,7 @@ export const COURSE_PAGE_SIZE = 24;
 // Family changes relevance, not access.
 export async function learningCatalog(filters: CourseFilters) {
   const db = sql();
-  const predicate = db`r.status = 'published' and r.parent_id is null and r.kind = 'course'
+  const predicate = db`r.status = 'published' and r.parent_id is null and r.kind = 'course' and r.title !~* 'Water We Swim In'
     and (${filters.tier || null}::text is null or r.tier::text = ${filters.tier || null})
     and (${filters.outcome || null}::text is null or r.outcome_area_id = ${filters.outcome || null})
     and (${filters.q || null}::text is null or concat_ws(' ', r.title, r.summary) ilike ${"%" + (filters.q || "").replace(/[\\%_]/g, "\\$&") + "%"})`;
@@ -27,9 +27,9 @@ export async function learningCatalog(filters: CourseFilters) {
 export async function pathwayCourses(slugs: string[]) {
   if (!slugs.length) return [];
   return sql()<LearningCourse[]>`select slug, title, summary, tier, audience, outcome_area_id, false as written_for
-    from resources where slug = any(${slugs}) and status = 'published' and parent_id is null and kind = 'course'`;
+    from resources where slug = any(${slugs}) and status = 'published' and parent_id is null and kind = 'course' and title !~* 'Water We Swim In'`;
 }
 export async function learningCounts() {
   return sql()<{ outcome_area_id: string; count: number }[]>`select outcome_area_id, count(*)::int as count
-    from resources where status = 'published' and parent_id is null and kind = 'course' group by outcome_area_id`;
+    from resources where status = 'published' and parent_id is null and kind = 'course' and title !~* 'Water We Swim In' group by outcome_area_id`;
 }

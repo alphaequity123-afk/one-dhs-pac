@@ -10,7 +10,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const { q, collection } = await searchParams;
   if (q?.trim()) return { title: `Search results for “${q.trim().slice(0,100)}” — Library` };
   if (collection && databaseConfigured()) {
-    const rows = await sql()<Array<{ title: string }>>`select title from collections where id = ${collection} limit 1`;
+    const rows = await sql()<Array<{ title: string }>>`select case when id = 'curricula-water-we-swim-in-self-directed' then 'Practice for the Moments That Matter' else title end as title from collections where id = ${collection} limit 1`;
     if (rows[0]) return { title: `${rows[0].title} — Library` };
   }
   return { title: "Library" };
@@ -22,8 +22,8 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const { q, collection } = await searchParams;
   const query = q?.trim().slice(0, 300);
   const collections = await sql()<Array<{ id: string; title: string; count: number }>>`
-    select c.id, c.title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null
-    group by c.id, c.title order by c.title`;
+    select c.id, case when c.id = 'curricula-water-we-swim-in-self-directed' then 'Practice for the Moments That Matter' else c.title end as title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null and r.title !~* 'Water We Swim In'
+    group by c.id, c.title order by 2`;
   const selected = collections.find(c => c.id === collection);
   // Search uses the same passage search as Ask, so both always agree on what is published.
   const hits = query ? (await retrieve(query, { limit: 30, collections: selected ? [selected.id] : undefined })).passages : [];
