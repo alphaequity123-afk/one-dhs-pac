@@ -16,12 +16,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
-      // The earlier numbered films were replaced by the leadership series; their addresses lead to the closest film.
-      { source: "/learn/leadership/courses/feature/1", destination: "/learn/leadership/courses/feature/authority", permanent: false },
-      { source: "/learn/leadership/courses/feature/2", destination: "/learn/leadership/courses/feature/growth", permanent: false },
-      { source: "/learn/leadership/courses/feature/3", destination: "/learn/leadership/courses/feature/change", permanent: false },
-      { source: "/learn/leadership/courses/feature/4", destination: "/learn/leadership/courses/feature/everyone-gets-in", permanent: false },
-      { source: "/learn/leadership/courses/feature/5", destination: "/learn/leadership/courses/feature/choosing-your-approach", permanent: false },
+      // Owner decision 2026-11-22: the leadership films are retired; their addresses open the Leadership page.
+      { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },
+      { source: "/learn/leadership/courses/feature/:part", destination: "/learn/leadership", permanent: false },
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
       // One DSD: The Water We Swim In is a reading now; the course pages open the essay.
       ...(process.env.PAC_UNIT === "dsd" ? ["/learn/water-we-swim-in", "/learn/water-we-swim-in/course", "/learn/water-we-swim-in/collection", "/learn/water-we-swim-in/module-:n"]
