@@ -100,7 +100,7 @@ export default async function LeadershipReading({ params }: Props) {
       <Link href="/learn">Learn</Link>
       <span aria-hidden="true">/</span>
       <Link href="/learn/leadership">One DSD Leadership</Link>
-      {competency && <><span aria-hidden="true">/</span><Link href={`/learn/leadership/areas#${areaSlug(competency.id)}`}>{competency.title}</Link></>}
+      {competency && <><span aria-hidden="true">/</span><Link href={`/learn/leadership#${areaSlug(competency.id)}`}>{competency.title}</Link></>}
     </nav>
     <article className={styles.article} aria-labelledby="reading-title">
       <h1 id="reading-title">{readingTitle(page)}</h1>
