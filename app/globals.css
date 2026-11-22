@@ -274,7 +274,7 @@ main :is(strong, b, dt, th, legend, summary, label, h4, h5, h6) { color: var(--b
 main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) :is(strong, b) { color: inherit; }
 
 /* Article layout: one readable column for pages people read from start to finish. Hub pages keep their grids. */
-.article-layout { max-width: 46rem; margin-inline: auto; }
+.article-layout, .shell.article-layout { max-width: 46rem; margin-inline: auto; }
 .article-layout p, .article-layout li { font-size: 1.125rem; line-height: 1.7; }
 .article-layout p { margin: 0 0 1.15rem; }
 .article-layout h2 { font-size: 1.5rem; margin: 2.4rem 0 .9rem; }
