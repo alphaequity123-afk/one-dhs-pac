@@ -34,7 +34,7 @@
 .style-group-block { margin: 1.6rem 0 1.2rem; }
 .style-group-block h3 { margin-bottom: .2rem; }
 .style-cards { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.style-card-title { font-weight: 700; font-size: 1.1rem; }
+.style-card-title { font-weight: 600; font-size: 1.1rem; }
 .style-cards .meta { color: var(--muted); font-size: .97rem; }
 .style-page { padding-bottom: 1rem; }
 .style-head { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
@@ -61,3 +61,7 @@
 .style-download { color: var(--muted); }
 @media (max-width: 720px) { .style-cards { grid-template-columns: 1fr; } .style-pager { flex-direction: column; } }
 @media print { .style-contents, .style-pager, .leadership-actions { display: none; } }
+
+/* Lighter emphasis in the leadership section (owner, 2026-11-21): semibold instead of bold. */
+.leadership-shell :is(strong, b), .style-page :is(strong, b) { font-weight: 600; }
+.leadership-shell :is(h1, h2, h3) { font-weight: 600; }

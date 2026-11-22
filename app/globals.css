@@ -280,7 +280,7 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 .article-layout h2 { font-size: 1.5rem; margin: 2.4rem 0 .9rem; }
 .article-layout h3 { font-size: 1.2rem; margin: 1.6rem 0 .5rem; }
 .article-head { padding-top: 2.2rem; }
-.article-head h1 { font-size: clamp(2.2rem, 4.8vw, 3rem); font-weight: 700; line-height: 1.15; margin: 1rem 0 1rem; max-width: 24ch; }
+.article-head h1 { font-size: clamp(2.2rem, 4.8vw, 3rem); font-weight: 600; line-height: 1.15; margin: 1rem 0 1rem; max-width: 24ch; }
 .article-tag { display: inline-block; border: 1px solid #5c6670; color: #3f4850; font-size: .9rem; padding: .2rem .9rem; text-decoration: none; }
 .article-tag:hover { border-color: var(--blue); color: var(--blue); }
 .article-meta { display: flex; flex-wrap: wrap; row-gap: .3rem; color: var(--muted); font-size: 1rem !important; margin: 0 0 1.4rem !important; }
