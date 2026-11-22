@@ -33,18 +33,21 @@ export default function LeadershipHome() {
     : "every person the department serves";
   const downloads = guideDownloads(unit.id);
   return <>
-    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link> › {section}</nav>
-    <section className="leadership-hero">
-      <div><h1>{section}</h1>
-        <p>Leadership shapes whether {served} get service that is fair, respectful and easy to understand. It shows up in ordinary moments: who is asked before a decision, how work is shared, which concerns are heard and who is given the chance to grow.</p>
-        <p>This section helps you see how you lead, how it affects the people around you, and what to try next.</p>
-        <div className="leadership-actions"><a className="button" href="#styles">Explore the leadership styles</a><a href="#why">Why leadership matters here</a><Link href="/learn/leadership/courses">Leadership courses</Link></div>
-      </div>
-      <Image src="/images/home/people-access-culture-hero.webp" alt="Eight colleagues sharing perspectives around a conference table." width={3840} height={1748} sizes="(max-width:720px) 94vw, 540px" />
-    </section>
+    <header className="article-layout article-head">
+      <Link className="article-tag" href="/learn">Learn</Link>
+      <h1>{section}</h1>
+      <p className="article-meta"><span>{unit.name}</span><span>Leadership styles, practice and courses</span></p>
+      <p className="article-lede">Leadership shapes whether {served} get service that is fair, respectful and easy to understand. It shows up in ordinary moments: who is asked before a decision, how work is shared, which concerns are heard and who is given the chance to grow.</p>
+      <div className="leadership-actions"><a className="button" href="#styles">Explore the leadership styles</a><a href="#why">Why leadership matters here</a><Link href="/learn/leadership/courses">Leadership courses</Link></div>
+      <figure className="article-figure">
+        <Image src="/images/home/people-access-culture-hero.webp" alt="Eight colleagues sharing perspectives around a conference table." width={3840} height={1748} sizes="(max-width:720px) 94vw, 720px" priority />
+        <figcaption>Leadership shows up in everyday team moments, long before a decision reaches the public.</figcaption>
+      </figure>
+    </header>
 
-    <section id="why" aria-labelledby="why-title" className="leadership-why">
+    <section id="why" aria-labelledby="why-title" className="article-layout leadership-why">
       <h2 id="why-title">Why leadership matters here</h2>
+      <p>This section helps you see how you lead, how it affects the people around you, and what to try next.</p>
       <p>{unit.name} exists so that {dsd ? "the people the Disability Services Division serves" : "every person the Minnesota Department of Human Services serves"} receive fair, respectful and understandable service. {dsd
         ? "Many of them meet the division at important moments: planning support to live and work in the community, arranging care for a family member, or asking for a change in services."
         : "Many of them meet the department at hard moments: applying for food or health coverage, arranging care for a family member, or planning support to live and work in the community."} How staff listen, explain and decide shapes whether those people can actually reach the help the law promises them.</p>

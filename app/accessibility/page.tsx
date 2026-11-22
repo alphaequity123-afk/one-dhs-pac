@@ -5,7 +5,7 @@ export function generateMetadata() { return { title: `Accessibility and help usi
 
 export default function AccessibilityPage() {
   const unit = currentUnit();
-  return <div className="shell reading">
+  return <div className="shell reading article-layout">
     <p className="crumbs"><Link href="/">{unit.short}</Link></p>
     <h1>Accessibility and help using {unit.short}</h1>
     <p>You should be able to take part in the learning and use the resources in {unit.name}. This page explains the available navigation and learning options, and how to describe a barrier if something prevents you from continuing.</p>

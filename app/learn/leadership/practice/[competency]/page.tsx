@@ -15,7 +15,7 @@ export default async function Simulation({ params }: Props) {
   const { competency } = await params;
   const item = practiceCases.find(value => value.id === areaIdFromSlug(competency));
   if (!item) notFound();
-  return <article className="leadership-section">
+  return <article className="leadership-section article-layout">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn/leadership">One DSD Leadership</Link> › <Link href={practiceHome}>Simulations</Link> › {item.competency}</nav>
     <h1>{item.title}</h1><p className="learning-lede">{item.scenario}</p>
     <PracticeWorkspace key={item.id} scenario={item} />
