@@ -76,7 +76,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .dsd-home .pilot-list a:hover, .dsd-home .pilot-list a:focus-visible { background: var(--od-soft); }
 .dsd-home .pilot-list a:focus-visible { outline-offset: -4px; }
 .dsd-home .pilot-list a.pilot-calendar-row { grid-template-columns: auto 1fr; }
-.dsd-home .pilot-list strong { display: block; font-weight: 600; }
+.dsd-home .pilot-list strong { display: block; font-weight: 600; color: var(--od-navy); }
 .dsd-home .pilot-list strong + span { display: block; color: var(--od-muted); font-size: .9375rem; }
 .dsd-home .pilot-date { width: 52px; padding: 6px 0; border-radius: 12px; background: var(--od-soft); text-align: center; line-height: 1.1; }
 .dsd-home .pilot-date span { font-size: .6875rem; font-weight: 600; color: var(--od-link); }

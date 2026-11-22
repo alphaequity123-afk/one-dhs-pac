@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { practiceCases, practiceHome, practiceSources } from "@/lib/leadership/practice";
 import { leadershipPages, pageHref } from "@/lib/leadership/program";
 import { PracticeWorkspace } from "./workspace";
+import { currentUnit } from "@/lib/unit";
 
 type Props = { params: Promise<{ competency: string }> };
 export function generateStaticParams() { return practiceCases.map(item => ({ competency: areaSlug(item.id) })); }
@@ -15,8 +16,8 @@ export default async function Simulation({ params }: Props) {
   const { competency } = await params;
   const item = practiceCases.find(value => value.id === areaIdFromSlug(competency));
   if (!item) notFound();
-  return <article className="leadership-section">
-    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn/leadership">One DSD Leadership</Link> › <Link href={practiceHome}>Simulations</Link> › {item.competency}</nav>
+  return <article className="leadership-section article-layout">
+    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link> › <Link href={practiceHome}>Simulations</Link> › {item.competency}</nav>
     <h1>{item.title}</h1><p className="learning-lede">{item.scenario}</p>
     <PracticeWorkspace key={item.id} scenario={item} />
     <h2 id="related-reading">Go further</h2><ul className="leadership-links">{item.articleIds.map(number => {

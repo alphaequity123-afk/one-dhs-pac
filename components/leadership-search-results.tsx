@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { leadershipPages, pageHref } from "@/lib/leadership/program";
 import { courses, courseHref, root } from "@/lib/leadership/collection";
+import { currentUnit } from "@/lib/unit";
 
 const normalize = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -20,8 +21,8 @@ export function LeadershipSearchResults({ query }: { query: string }) {
   });
   if (!matches.length && !programMatch && !courseMatches.length) return null;
 
-  return <section className="leadership-discovery" aria-label="One DSD Leadership">
-    <h2>One DSD Leadership</h2>
+  return <section className="leadership-discovery" aria-label={`${currentUnit().short} Leadership`}>
+    <h2>{`${currentUnit().short} Leadership`}</h2>
     <p><Link href="/learn/leadership">Explore leadership development</Link> through articles, decisions and practice at your own pace.</p>
     {(programMatch || courseMatches.length > 0) && <p><Link href={root}>Browse the leadership courses</Link></p>}
     {courseMatches.length > 0 && <><h3>Matching self-directed courses</h3>

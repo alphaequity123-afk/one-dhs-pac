@@ -4,6 +4,7 @@ import { courses, families, root } from "@/lib/leadership/collection";
 import { deepCourses } from "@/lib/leadership/deep";
 import films from "@/lib/leadership/collection/films.json";
 import Directory from "./directory";
+import { currentUnit } from "@/lib/unit";
 
 export const metadata = { title: "Leadership courses" };
 
@@ -13,7 +14,7 @@ export default function LeadershipCourses() {
     <>
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learn</Link> ›{" "}
-        <Link href="/learn/leadership">One DSD Leadership</Link> › Leadership
+        <Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link> › Leadership
         courses
       </nav>
       <div className="leadership-hero lo-hero">
