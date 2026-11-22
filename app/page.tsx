@@ -34,14 +34,6 @@ export default function HomePage() {
     </section>
 
     <div className="pilot-wrap">
-      <section className="pilot-section home-water home-featured" aria-labelledby="featured-title">
-        <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
-        <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
-          <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
-          <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
-        </div>
-      </section>
-
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools and communities</h2>
         <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
@@ -52,6 +44,14 @@ export default function HomePage() {
             <Link className="pilot-secondary" href={item.href}>{item.action}</Link>
           </div>
         </li>)}</ul>
+      </section>
+
+      <section className="pilot-section home-water home-featured" aria-labelledby="featured-title">
+        <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
+        <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">One DSD Leadership</h2>
+          <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
+          <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
+        </div>
       </section>
 
       <section className="pilot-section home-water home-featured" aria-labelledby="featured-course-title">
