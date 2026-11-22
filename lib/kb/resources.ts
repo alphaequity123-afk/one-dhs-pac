@@ -46,6 +46,7 @@ export async function browse(filters: { tier?: string; outcome?: string; collect
       and (${filters.collection ?? null}::text is null or r.collection_id = ${filters.collection ?? null})
       and (${filters.q ?? null}::text is null or r.title ilike ${"%" + (filters.q ?? "") + "%"})
       and (${filters.topLevelOnly ?? true} = false or r.parent_id is null)
+      and r.title !~* 'Water We Swim In' and coalesce(parent.title, '') !~* 'Water We Swim In'
     order by r.title
     limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows);
 }
@@ -54,7 +55,7 @@ export async function catalogCounts() {
   return sql()<Array<{ outcome_area_id: string | null; outcome_title: string | null; tier: string | null; count: number }>>`
     select r.outcome_area_id, o.title as outcome_title, r.tier, count(*)::int as count
     from resources r left join outcome_areas o on o.id = r.outcome_area_id
-    where r.status = 'published' and r.parent_id is null and r.tier is not null
+    where r.status = 'published' and r.parent_id is null and r.tier is not null and r.title !~* 'Water We Swim In'
     group by 1, 2, 3 order by min(o.sort), 3`;
 }
 

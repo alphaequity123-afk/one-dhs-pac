@@ -60,13 +60,6 @@ export default function HomePage() {
         </li>)}</ul>
       </section>
 
-      <section className="pilot-section home-water" aria-labelledby="water-title">
-        <Image src="/images/home/water-we-swim-in.jpg" alt="Two staff members meet with a family around a table in a bright room." width={1000} height={667} sizes="(min-width: 760px) 480px, 100vw" />
-        <div><h2 id="water-title">The Water We Swim In</h2>
-          <p>Explore culture at work through the American and Minnesota briefs and the Equity Analysis Toolkit.</p>
-          <Link className="pilot-primary" href="/library?collection=curricula-water-we-swim-in-self-directed">Open the collection</Link>
-        </div>
-      </section>
 
       <section className="pilot-section" aria-labelledby="pilot-more">
         <h2 id="pilot-more">For your work</h2>
