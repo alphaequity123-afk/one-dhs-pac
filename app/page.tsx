@@ -73,6 +73,14 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="pilot-section home-water home-featured" aria-labelledby="featured-course-title">
+        <Image src="/images/home/featured-course-disability-rights.4k.webp" alt="Three adults work at pottery wheels in a sunny studio; the woman in front, who uses a wheelchair, smiles as she shapes a bowl." width={3840} height={2160} sizes="(min-width: 760px) 560px, 100vw" />
+        <div><p className="home-featured-kicker">Featured course</p><h2 id="featured-course-title">Disability, Rights, Identity, and Belonging</h2>
+          <p>See disability as part of a person&apos;s identity and culture, not only a need to be managed. Compare ways of understanding disability, notice the barriers around a person, and respect identity without asking anyone to speak for everyone.</p>
+          <Link className="pilot-primary" href="/learning/self-directed/index.html?course=F09">Start the course</Link>
+        </div>
+      </section>
+
       <section className="pilot-section" aria-labelledby="pilot-more">
         <h2 id="pilot-more">Keep learning together</h2>
         <ul className="pilot-list">
