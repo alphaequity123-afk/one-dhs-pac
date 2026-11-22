@@ -65,3 +65,18 @@
 /* Lighter emphasis in the leadership section (owner, 2026-11-21): semibold instead of bold. */
 .leadership-shell :is(strong, b), .style-page :is(strong, b) { font-weight: 600; }
 .leadership-shell :is(h1, h2, h3) { font-weight: 600; }
+
+/* Test (owner review 2026-11-21): more structural contrast on the leadership pages. Text colors unchanged. */
+.leadership-shell .article-head h1::after, .style-page .article-head h1::after { content: ""; display: block; width: 5rem; height: 4px; background: #78BE21; margin-top: .9rem; border-radius: 2px; }
+.leadership-why { background: #eef3f8; border-radius: 8px; padding: 1.6rem 1.8rem 1rem; margin-top: 1.5rem; }
+.style-cards .leadership-card { border: 1px solid #c3ced9; border-top: 4px solid var(--blue); border-radius: 6px; box-shadow: 0 1px 3px rgba(0, 34, 68, .08); transition: border-color .15s, box-shadow .15s; }
+.style-cards .leadership-card:hover, .style-cards .leadership-card:focus-within { border-color: var(--blue); box-shadow: 0 4px 12px rgba(0, 34, 68, .14); }
+.style-group-block h3 { border-left: 4px solid #78BE21; padding-left: .7rem; }
+.style-page #helps, .style-page #do { background: #f3f6f9; border-radius: 8px; padding: 1.2rem 1.5rem .6rem; margin-top: 1.6rem; }
+.style-page #helps h2, .style-page #do h2 { margin-top: .2rem; }
+.style-point { border-top: 0; border-left: 4px solid #c3ced9; padding: .3rem 0 .2rem 1rem; }
+.style-point-help { border-left-color: #2f6b3a; }
+.style-point-risk { border-left-color: #a8620a; }
+.style-point-help .style-tone { color: #2f6b3a; }
+.style-point-risk .style-tone { color: #8a4b00; }
+.style-brief { background: #eef3f8; border-left-width: 5px; border-radius: 0 6px 6px 0; }
