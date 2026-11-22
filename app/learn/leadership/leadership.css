@@ -80,3 +80,28 @@
 .style-point-help .style-tone { color: #2f6b3a; }
 .style-point-risk .style-tone { color: #8a4b00; }
 .style-brief { background: #eef3f8; border-left-width: 5px; border-radius: 0 6px 6px 0; }
+
+/* Calm landing page: a short map of the section (owner review 2026-11-21). */
+.leadership-calm { max-width: 64rem; margin-inline: auto; padding-bottom: 2rem; }
+.leadership-intro { display: grid; gap: 1.5rem 2.5rem; align-items: center; padding: 2rem 0 1.5rem; }
+@media (min-width: 760px) { .leadership-intro { grid-template-columns: 1.1fr 1fr; } }
+.leadership-intro h1 { font-size: clamp(2.1rem, 4.5vw, 2.8rem); line-height: 1.15; margin: .9rem 0 .6rem; }
+.leadership-intro h1::after { content: ""; display: block; width: 5rem; height: 4px; background: #78BE21; margin-top: .8rem; border-radius: 2px; }
+.leadership-intro .article-lede { margin-bottom: 1.2rem; }
+.leadership-intro img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.leadership-calm .leadership-why { max-width: none; }
+.leadership-calm .leadership-why p { max-width: 46rem; }
+.leadership-more > summary { cursor: pointer; font-weight: 600; color: var(--blue-mid); text-decoration: underline; text-underline-offset: .18em; padding: .3rem 0; }
+.leadership-more[open] > summary { margin-bottom: .6rem; }
+.leadership-groups { margin-top: 2.4rem; }
+.group-cards, .more-cards { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; }
+@media (min-width: 760px) { .group-cards { grid-template-columns: 1fr 1fr; } .more-cards { grid-template-columns: repeat(4, 1fr); } }
+.group-card { border: 1px solid #c3ced9; border-top: 4px solid var(--blue); border-radius: 8px; padding: 1.1rem 1.3rem; background: #fff; }
+.group-card h3 { border-left: 4px solid #78BE21; padding-left: .7rem; margin-bottom: .4rem; }
+.group-card > p { color: var(--muted); font-size: .97rem; margin: 0 0 .6rem; }
+.group-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.group-card li a { font-weight: 600; }
+.more-cards a { display: block; height: 100%; padding: 1rem 1.1rem; border: 1px solid #c3ced9; border-radius: 8px; background: #f6f8fa; text-decoration: none; }
+.more-cards a:hover { border-color: var(--blue); }
+.more-cards strong { display: block; color: var(--blue); margin-bottom: .25rem; }
+.more-cards span { color: var(--ink); font-size: .95rem; }
