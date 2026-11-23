@@ -50,3 +50,7 @@
 .user-guide-v2 .guide-scenarios ol { margin: 14px 0 4px; padding-left: 1.3rem; display: grid; gap: 10px; max-width: 52rem; line-height: 1.65; }
 .user-guide-v2 .guide-note { max-width: 46rem; margin-top: 14px; color: #4a5a6b; line-height: 1.65; }
 @media (prefers-reduced-motion: reduce) { .user-guide-v2 .guide-map a, .user-guide-v2 :is(.guide-doorways, .guide-help) a { transition: none; } }
+.user-guide-v2 .guide-scenarios ol { list-style: decimal; }
+.user-guide-v2 .guide-scenarios ol li::marker { color: #3f7a0e; font-weight: 600; }
+.user-guide-v2 .guide-tips ul { list-style: disc; }
+.user-guide-v2 .guide-tips ul li::marker { color: #5f9a1a; }
