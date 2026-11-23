@@ -33,7 +33,7 @@ try {
   await page.getByRole("radio").first().check();
   await page.getByRole("radio").first().focus(); await page.keyboard.press("ArrowDown");
   assert.equal(await page.getByRole("radio").nth(1).isChecked(),true,"Radio responses support keyboard navigation");
-  await page.getByRole("heading",{name:"Examine this response"}).waitFor();
+  await page.getByRole("heading",{name:"Consider this response"}).waitFor();
   await page.getByRole("button",{name:"Consider another perspective"}).click();
   assert.equal(await page.getByRole("button",{name:"Hide the additional perspective"}).getAttribute("aria-expanded"),"true");
   await page.getByLabel("Rehearse and revise your response").fill("I will invite interest and explain the authority, support and selection criteria.");
