@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { MODULES, moduleHref } from "@/lib/leadership/development/modules";
 import { PROGRAM_GUIDANCE, PROGRAM_ROOT, PROGRAM_TITLE, RESPONSIBILITIES, STAGES } from "@/lib/leadership/development/framework";
 import { currentUnit } from "@/lib/unit";
@@ -8,10 +9,11 @@ export const metadata = { title: PROGRAM_TITLE };
 export default function DevelopmentHome() {
   return <>
     <nav aria-label="Breadcrumb" className="crumbs"><Link href="/learn/leadership">{currentUnit().short} Leadership</Link> › Development program</nav>
-    <header className="development-hero"><p className="development-kicker">A full sequence for emerging and experienced leaders</p><h1>{PROGRAM_TITLE}</h1>
+    <header className="development-hero development-intro"><div><p className="development-kicker">Leadership development</p><h1>{PROGRAM_TITLE}</h1>
       <p>Develop the judgment and skills to use authority responsibly, work across cultural differences and change conditions that limit opportunity and access.</p>
       <p>Begin with a decision you can influence. Practice with a case, apply a tool, and return to what happened. Build toward changes in how teams, programs and the organization work.</p>
       <div className="development-actions"><Link className="button" href={moduleHref(MODULES[0].id)}>Begin the sequence</Link><Link href={`${PROGRAM_ROOT}/framework`}>Explore the intercultural crosswalk</Link><Link href={`${PROGRAM_ROOT}/facilitate`}>Run the program with a team</Link></div>
+      </div><figure className="development-intro-image"><Image src="/images/leadership-development/leadership-working-session.png" alt="Four colleagues, two seated and two standing, consider a decision together at a computer while one colleague explains a point on the screen." width={1536} height={1024} priority sizes="(max-width:760px) 94vw, 540px"/><figcaption>Illustrative leadership working session.</figcaption></figure>
     </header>
     <section><h2>A development sequence with room to enter</h2><p>{PROGRAM_GUIDANCE.sequence}</p><p>{PROGRAM_GUIDANCE.pace}</p>
       <div className="development-grid">{RESPONSIBILITIES.map(r => <article className="development-card" key={r.id}><h3>{r.title}</h3><p>{r.task}</p></article>)}</div>

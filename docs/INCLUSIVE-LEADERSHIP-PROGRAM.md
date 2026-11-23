@@ -12,13 +12,15 @@ A practice draft remains in session storage until the learner chooses feedback. 
 
 ## Media
 
-Modules reuse appropriate existing two-voice style podcasts, captions and transcripts, and existing illustrative course photography. New teaching has explicitly labeled device read-aloud, with pause, resume and stop; it is not represented as a new Geffen recording. The written learning is complete without audio. The facilitator guide explains when conversation, narration or an image helps the learning.
+Modules reuse appropriate existing two-voice style podcasts, captions and transcripts, and existing illustrative course photography. The section introduction has a newly generated photorealistic working session with four colleagues, two seated and two standing at a computer, paired with the application's open heading treatment. Its original prompt and provenance are recorded in data/media/leadership-development-image.json. New teaching has explicitly labeled device read-aloud, with pause, resume and stop; it is not represented as a new Geffen recording. The written learning is complete without audio. The facilitator guide explains when conversation, narration or an image helps the learning.
 
 ## Validation
 
 Production build and TypeScript checks pass. New curriculum tests verify all 24 modules, six stages, five orientation applications per module, existing reading and style destinations, image files, searchable routes, competency mappings and catalog graph validity. Targeted Ask, follow-up, return-link and privacy regression tests pass.
 
 The deterministic browser workflow uses a mocked Ask response to verify case selection, perspective reveal, draft review before sending, module context, conversation history, feedback return, Word download, clearing and reloading, and mobile layout. A separate live check is required to evaluate generated answers; mocked responses are not evidence of model quality.
+
+Four live One DHS Ask checks returned complete answers: orientation reasoning applied to an assignment, a follow-up rehearsal retaining a fixed deadline, refusal to infer a colleague's assessment from one statement, and a direct answer to an unrelated arithmetic question. The leadership answers linked to the new modules and supplied situation-specific follow-up questions. These representative checks establish observed behavior, not exhaustive model reliability or workplace effectiveness. Both local application variants passed the browser workflow, and the revised introduction fits a 320-pixel viewport without horizontal overflow.
 
 The complete existing suite reported 284 passing tests and one pre-existing media fixture failure: the older leading-others course test expects a lo-01 audio file absent from the base checkout. The new style-podcast files and release checks pass. Visual QA identified and corrected a hero heading contrast issue. Keyboard radio navigation and mobile overflow are included in the browser regression. These checks do not establish full assistive-technology conformance.
 

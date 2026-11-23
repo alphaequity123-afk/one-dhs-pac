@@ -25,7 +25,8 @@ try {
   }
   const invalid = await context.request.get(base + moduleHref("not-a-module")); assert.equal(invalid.status(),404);
   await page.goto(base + "/learn/leadership/development");
-  assert.equal(await page.locator(".development-hero h1").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)","Hero title must contrast with navy background");
+  assert.equal(await page.locator(".development-hero").evaluate(el=>getComputedStyle(el).backgroundColor),"rgba(0, 0, 0, 0)","Introduction follows the open application layout");
+  await page.locator(".development-intro-image img").evaluate(img=>img.decode());
   await page.screenshot({path:output+"/overview.png"});
   const m = MODULES.find(m=>m.id==="offer-real-opportunity");
   await page.getByRole("link",{name:m.title,exact:true}).click();
