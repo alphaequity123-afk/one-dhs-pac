@@ -48,7 +48,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
     event.preventDefault();
     const q = question.trim();
     if (busy) return;
-    if (!q) { setError("Enter a work question before choosing Ask."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
+    if (!q) { setError("Type your question first, then choose Ask."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
     if (compact) {
@@ -178,11 +178,11 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
         <button type="button" className="button" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach a file" aria-describedby="ask-attachment-help" disabled={busy}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle" }}><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg></button>
         {file || attachment ? <span> {file?.name ?? attachment?.title} <button type="button" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>Remove attachment</button></span> : null}
         {!file && attachment ? <details className="transcript" open><summary>Review your working notes</summary><label htmlFor="ask-working-notes">Notes for Ask to review</label><textarea id="ask-working-notes" rows={10} maxLength={4800000} value={attachment.text} disabled={busy} onChange={event => setAttachment({ ...attachment, text: event.target.value })} /></details> : null}
-        <p className="meta" id="ask-attachment-help">Attach one document, image, audio or video file up to 20 MB. Use only public or appropriately de-identified material approved for this purpose. Choosing Ask reads the file to answer your question. Video is sampled, and audio and video are limited to the first five minutes.</p>
+        <p className="meta" id="ask-attachment-help">You can add a document, image, audio or video file (up to 20 MB) for Ask to read alongside your question. Please use only public or de-identified material. For audio and video, Ask listens to the first five minutes.</p>
         {attachment?.note ? <p className="meta">{attachment.note}</p> : null}
       </div> : null}
-      <p className="meta" id="ask-help">Describe the work or decision you need help with. To protect privacy, leave out names, case details and other private information.</p>
-      <p className="meta" id="ask-keyboard">Press Enter to ask, or Shift+Enter for a new line. You can also use the Ask button. Limit: 2,000 characters.</p>
+      <p className="meta" id="ask-help">Tell Ask about the work or decision you'd like help with. Please leave out names, case details and other private information.</p>
+      <p className="meta" id="ask-keyboard">Press Enter to ask, or Shift+Enter to start a new line.</p>
       <p className="meta" role="status" aria-live="polite" aria-atomic="true">{status}</p>
       {!busy && turns.length > 0 ? <p><a href={`#answer-${turns.length - 1}`}>Read latest answer</a></p> : null}
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
