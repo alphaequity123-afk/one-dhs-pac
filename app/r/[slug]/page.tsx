@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { deepCourse } from "@/lib/leadership/deep";
+import { developmentResourceHref } from "@/lib/kb/development-resources";
 import { leadershipCourseHref } from "@/lib/kb/leadership-resources";
 import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource, publishedChildren } from "@/lib/kb/resources";
@@ -36,6 +37,8 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const requestedSlug = (await params).slug;
   if (requestedSlug.startsWith("dsd-practice-")) { const { guides } = await import("@/lib/dsd-practice/guides"); const guide = guides.find(g => `dsd-practice-${g.id}` === requestedSlug); if(guide) permanentRedirect(`/practice/disability/${guide.id}`); }
   // A research-based leadership course has its own page; Ask's links to it land there.
+  const developmentHref = developmentResourceHref((await params).slug);
+  if (developmentHref) permanentRedirect(developmentHref);
   const leadership = deepCourse((await params).slug);
   if (leadership) permanentRedirect(leadershipCourseHref(leadership.id));
   if (!databaseConfigured()) return <Unavailable what="This resource" />;

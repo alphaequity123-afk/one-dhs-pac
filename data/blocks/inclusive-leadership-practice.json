@@ -1,0 +1,649 @@
+{
+  "id": "inclusive-leadership-practice",
+  "name": "Inclusive leadership in practice",
+  "kind": "courses",
+  "version": 1,
+  "owner": null,
+  "review_date": null,
+  "sort": 77,
+  "items": [
+    {
+      "id": "leadership-development-purpose-and-power",
+      "legacy_id": "leadership:development:purpose-and-power",
+      "kind": "course",
+      "title": "What your authority makes possible",
+      "level": "foundational",
+      "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+      "competency": "leading-self",
+      "skill": "Explain how an everyday leadership decision distributes influence, benefit and burden.",
+      "priority": "starting_point",
+      "alignment": "aligns",
+      "sequence": 1,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-observe-before-interpreting",
+          "kind": "next_step",
+          "note": "Build on decision and authority brief in the next practice."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-observe-before-interpreting",
+      "legacy_id": "leadership:development:observe-before-interpreting",
+      "kind": "course",
+      "title": "Separate the observation from the story",
+      "level": "foundational",
+      "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+      "competency": "leading-self",
+      "skill": "Replace an unsupported interpretation with a respectful question and relevant evidence.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 2,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-orientations-in-decisions",
+          "kind": "next_step",
+          "note": "Build on observation and interpretation check in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-orientations-in-decisions",
+      "legacy_id": "leadership:development:orientations-in-decisions",
+      "kind": "course",
+      "title": "Understand the intercultural orientations in leadership",
+      "level": "foundational",
+      "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+      "competency": "leading-self",
+      "skill": "Explain the five orientations and use them to examine fictional leadership reasoning without labeling people.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 3,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-choose-authority",
+          "kind": "next_step",
+          "note": "Build on orientation-to-practice comparison in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-choose-authority",
+      "legacy_id": "leadership:development:choose-authority",
+      "kind": "course",
+      "title": "Use direction without closing down learning",
+      "level": "foundational",
+      "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+      "competency": "leading-self",
+      "skill": "Distinguish a necessary directive from decisions that benefit from shared influence.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 4,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-listen-and-adapt",
+          "kind": "next_step",
+          "note": "Build on authority and participation map in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-listen-and-adapt",
+      "legacy_id": "leadership:development:listen-and-adapt",
+      "kind": "course",
+      "title": "Listen for what your process misses",
+      "level": "foundational",
+      "topic": "inclusive-meetings-and-shared-decisions",
+      "competency": "leading-others",
+      "skill": "Use listening to change a decision rather than only acknowledge a concern.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 5,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-participation-before-decision",
+          "kind": "next_step",
+          "note": "Build on listening-to-action note in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-participation-before-decision",
+      "legacy_id": "leadership:development:participation-before-decision",
+      "kind": "course",
+      "title": "Make participation possible before the decision closes",
+      "level": "foundational",
+      "topic": "inclusive-meetings-and-shared-decisions",
+      "competency": "leading-others",
+      "skill": "Design an accessible contribution process with a truthful account of influence.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 6,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-feedback-across-difference",
+          "kind": "next_step",
+          "note": "Build on participation plan in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-feedback-across-difference",
+      "legacy_id": "leadership:development:feedback-across-difference",
+      "kind": "course",
+      "title": "Give feedback that helps the next attempt",
+      "level": "foundational",
+      "topic": "inclusive-meetings-and-shared-decisions",
+      "competency": "leading-others",
+      "skill": "Give specific, work-related feedback while examining assumptions about communication and competence.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 7,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-conflict-and-repair",
+          "kind": "next_step",
+          "note": "Build on developmental feedback planner in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-conflict-and-repair",
+      "legacy_id": "leadership:development:conflict-and-repair",
+      "kind": "course",
+      "title": "Handle disagreement and repair trust",
+      "level": "foundational",
+      "topic": "inclusive-meetings-and-shared-decisions",
+      "competency": "leading-others",
+      "skill": "Respond to disagreement without stereotyping, minimizing impact or bypassing a formal concern.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 8,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-offer-real-opportunity",
+          "kind": "next_step",
+          "note": "Build on repair and response plan in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-offer-real-opportunity",
+      "legacy_id": "leadership:development:offer-real-opportunity",
+      "kind": "course",
+      "title": "Who gets to lead the next project?",
+      "level": "intermediate",
+      "topic": "performance-assignments-and-promotion",
+      "competency": "leading-others",
+      "skill": "Design an assignment offer that makes readiness, access, authority and support explicit.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 9,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-coach-and-sponsor",
+          "kind": "next_step",
+          "note": "Build on assignment offer in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-coach-and-sponsor",
+      "legacy_id": "leadership:development:coach-and-sponsor",
+      "kind": "course",
+      "title": "Move from advice to supported development",
+      "level": "intermediate",
+      "topic": "performance-assignments-and-promotion",
+      "competency": "leading-others",
+      "skill": "Agree a development opportunity that includes practice, feedback and access to the work.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 10,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-fair-evidence-of-capability",
+          "kind": "next_step",
+          "note": "Build on supported development agreement in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-fair-evidence-of-capability",
+      "legacy_id": "leadership:development:fair-evidence-of-capability",
+      "kind": "course",
+      "title": "Recognize capability beyond familiarity",
+      "level": "intermediate",
+      "topic": "performance-assignments-and-promotion",
+      "competency": "leading-others",
+      "skill": "Connect an evaluation criterion to the work and distinguish evidence from a preferred personal style.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 11,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-workload-and-real-delegation",
+          "kind": "next_step",
+          "note": "Build on criterion and evidence check in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-workload-and-real-delegation",
+      "legacy_id": "leadership:development:workload-and-real-delegation",
+      "kind": "course",
+      "title": "Delegate authority and make hidden work visible",
+      "level": "intermediate",
+      "topic": "performance-assignments-and-promotion",
+      "competency": "leading-others",
+      "skill": "Rebalance a work assignment using evidence about capacity, decision rights and invisible support work.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 12,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-trace-a-service-barrier",
+          "kind": "next_step",
+          "note": "Build on delegation and capacity brief in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-trace-a-service-barrier",
+      "legacy_id": "leadership:development:trace-a-service-barrier",
+      "kind": "course",
+      "title": "Trace a barrier through the whole service journey",
+      "level": "intermediate",
+      "topic": "designing-programs-services-and-training",
+      "competency": "getting-work-done",
+      "skill": "Locate a recurring access barrier and distinguish an immediate remedy from a process change.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 13,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-person-directed-decisions",
+          "kind": "next_step",
+          "note": "Build on barrier-to-change request in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-person-directed-decisions",
+      "legacy_id": "leadership:development:person-directed-decisions",
+      "kind": "course",
+      "title": "Keep the person's choices at the center",
+      "level": "intermediate",
+      "topic": "designing-programs-services-and-training",
+      "competency": "leading-organization",
+      "skill": "Make options understandable and distinguish support for a decision from taking it over.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 14,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-engage-before-design",
+          "kind": "next_step",
+          "note": "Build on choice and support planner in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-engage-before-design",
+      "legacy_id": "leadership:development:engage-before-design",
+      "kind": "course",
+      "title": "Invite community influence while choices are open",
+      "level": "intermediate",
+      "topic": "designing-programs-services-and-training",
+      "competency": "leading-outside",
+      "skill": "Plan participation that connects community knowledge to a specific decision and response back.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 15,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-test-accessible-change",
+          "kind": "next_step",
+          "note": "Build on engagement and influence agreement in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-test-accessible-change",
+      "legacy_id": "leadership:development:test-accessible-change",
+      "kind": "course",
+      "title": "Test a change without hiding the tradeoffs",
+      "level": "intermediate",
+      "topic": "designing-programs-services-and-training",
+      "competency": "getting-work-done",
+      "skill": "Design a bounded test with access checks, a fallback and measures of unintended burden.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 16,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-partner-with-equity-professionals",
+          "kind": "next_step",
+          "note": "Build on bounded test plan in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-partner-with-equity-professionals",
+      "legacy_id": "leadership:development:partner-with-equity-professionals",
+      "kind": "course",
+      "title": "Turn equity expertise into an accountable decision",
+      "level": "advanced",
+      "topic": "leading-equity-commitment-modeling-and-accountability",
+      "competency": "leading-organization",
+      "skill": "Respond to an equity recommendation with a decision, resources and a clear account of unresolved questions.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 17,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-budget-for-access",
+          "kind": "next_step",
+          "note": "Build on equity recommendation response in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-budget-for-access",
+      "legacy_id": "leadership:development:budget-for-access",
+      "kind": "course",
+      "title": "Make access part of the resource decision",
+      "level": "advanced",
+      "topic": "leading-equity-commitment-modeling-and-accountability",
+      "competency": "leading-organization",
+      "skill": "Compare resource options using distribution of benefits, burdens and implementation capacity.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 18,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-cross-boundary-accountability",
+          "kind": "next_step",
+          "note": "Build on resource tradeoff brief in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-cross-boundary-accountability",
+      "legacy_id": "leadership:development:cross-boundary-accountability",
+      "kind": "course",
+      "title": "Resolve the barrier between organizations",
+      "level": "advanced",
+      "topic": "leading-equity-commitment-modeling-and-accountability",
+      "competency": "leading-outside",
+      "skill": "Negotiate a shared outcome and clear responsibilities across organizational boundaries.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 19,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-lead-change-with-dissent",
+          "kind": "next_step",
+          "note": "Build on cross-boundary agreement in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-lead-change-with-dissent",
+      "legacy_id": "leadership:development:lead-change-with-dissent",
+      "kind": "course",
+      "title": "Lead change while keeping dissent useful",
+      "level": "advanced",
+      "topic": "leading-equity-commitment-modeling-and-accountability",
+      "competency": "leading-organization",
+      "skill": "Respond to a challenge by examining evidence and implementation conditions while maintaining a clear decision process.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 20,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-evaluate-distribution",
+          "kind": "next_step",
+          "note": "Build on change and dissent review in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-evaluate-distribution",
+      "legacy_id": "leadership:development:evaluate-distribution",
+      "kind": "course",
+      "title": "Find out who benefited and who did not",
+      "level": "advanced",
+      "topic": "equity-data-disparities-and-measurement",
+      "competency": "getting-work-done",
+      "skill": "Interpret improvement evidence without hiding unequal effects or overstating causation.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 21,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-accountability-without-surveillance",
+          "kind": "next_step",
+          "note": "Build on effects and evidence review in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-accountability-without-surveillance",
+      "legacy_id": "leadership:development:accountability-without-surveillance",
+      "kind": "course",
+      "title": "Hold commitments accountable while protecting learning",
+      "level": "advanced",
+      "topic": "equity-data-disparities-and-measurement",
+      "competency": "leading-organization",
+      "skill": "Distinguish private development from appropriate review of decisions and implementation commitments.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 22,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-sustain-capability",
+          "kind": "next_step",
+          "note": "Build on learning and accountability agreement in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-sustain-capability",
+      "legacy_id": "leadership:development:sustain-capability",
+      "kind": "course",
+      "title": "Make the improvement survive a leadership transition",
+      "level": "advanced",
+      "topic": "equity-data-disparities-and-measurement",
+      "competency": "leading-organization",
+      "skill": "Embed a tested practice in ownership, resources and review without freezing it against future learning.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 23,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-capstone-equity-in-action",
+          "kind": "next_step",
+          "note": "Build on sustainability and handover plan in the next practice."
+        },
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "leadership-development-capstone-equity-in-action",
+      "legacy_id": "leadership:development:capstone-equity-in-action",
+      "kind": "course",
+      "title": "Lead a change and return to the evidence",
+      "level": "advanced",
+      "topic": "equity-data-disparities-and-measurement",
+      "competency": "leading-self",
+      "skill": "Integrate intercultural judgment, leadership choices and equity analysis in an authorized improvement and follow-up review.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 24,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-purpose-and-power",
+          "kind": "supports",
+          "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    }
+  ]
+}

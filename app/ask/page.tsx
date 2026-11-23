@@ -1,3 +1,4 @@
+import { moduleById, moduleHref } from "@/lib/leadership/development/modules";
 import Link from "next/link";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { LEARNING_PATHS, PATHWAY_ASK_QUESTIONS, learningHref } from "@/lib/learning/paths";
@@ -9,11 +10,12 @@ import { AutoAsk } from "@/components/auto-ask";
 
 export const metadata = { title: "Ask" };
 
-export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
+export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; leadershipModule?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
   const raw = await searchParams;
-  const { q, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = Object.fromEntries(
+  const { q, leadershipModule, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = Object.fromEntries(
     Object.entries(raw).map(([key, value]) => [key, typeof value === 'string' ? value : undefined]),
   ) as Record<string, string | undefined>;
+  const leadership = moduleById(leadershipModule);
   const path = LEARNING_PATHS.find(item => item.id === learningPath);
   const family = JOB_FAMILIES.find(item => item.id === learningFamily);
   const resourceSlug = resource && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(resource) ? resource : undefined;
@@ -32,7 +34,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const practiceReturn = practice === "equity-toolkit" ? "/equity-review/toolkit" : `/practice/${practice}`;
   const practiceContext = new URLSearchParams({ ...(path ? { learningPath: path.id } : {}), ...(family ? { learningFamily: family.id } : {}) }).toString();
   const resourceContext = new URLSearchParams({ ...(path ? { path: path.id } : {}), ...(family ? { family: family.id } : {}) }).toString();
-  const returnTarget = practice ? { kind: "practice" as const, id: practice, href: `${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}` }
+  const returnTarget = leadership ? { kind: "practice" as const, id: `leadership:${leadership.id}`, href: `${moduleHref(leadership.id)}#work-tool` } : practice ? { kind: "practice" as const, id: practice, href: `${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}` }
     : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
     : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
     : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
@@ -40,12 +42,13 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     <p className="crumbs">Ask</p>
     <h1>Ask</h1>
     <p className="reading">A person’s question or a colleague’s experience may reveal something you need to understand more clearly. Describe the situation in general terms and what you want to explore. Ask can help you consider perspectives and find sources; leave out private case and personnel information.</p>
+    {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
     {legacyResource ? <p><Link href={legacyResource.href}>Return to resource</Link></p> : null}
     {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
-    <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} />
+    <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} leadershipModule={leadership?.id} />
     {q ? <AutoAsk /> : null}
   </div>;
 }
