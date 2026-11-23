@@ -7,7 +7,10 @@ import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Related = { slug: string; title: string };
-type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; attachmentTitle?: string; attachmentNote?: string };
+type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
+
+/** While an answer is being written, the suggested questions at its end are held back; they appear as choices when it is finished. */
+const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
 
 const PENDING = "ask-pending-question";
 
@@ -59,7 +62,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
     const timeout = setTimeout(() => controller.abort(), 310_000);
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, followUps, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
     try {
       let material = attachment;
       if (file && !material) {
@@ -85,9 +88,9 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
       const handle = (line: string) => {
         if (!line.trim()) return;
         const event = JSON.parse(line);
-        if (event.type === "text") { written += event.delta; show(written); }
+        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? []); }
+        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -103,6 +106,13 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
       setStatus("Your answer is ready. Use Read latest answer to review it and its sources.");
     } catch (e) { setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally { clearTimeout(timeout); setBusy(false); }
+  }
+
+  /** Choosing a suggested question asks it straight away, keeping the conversation. */
+  function askNext(next: string) {
+    if (busy) return;
+    pendingSubmit.current = next;
+    setQuestion(next);
   }
 
   function bringFeedback(turn: Turn) {
@@ -125,6 +135,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
         <blockquote>{c.excerpt}</blockquote>
       </li>)}</ol></div> : null}
       {returnTarget && i === turns.length - 1 && !busy ? <p><button type="button" className="button secondary" onClick={() => bringFeedback(turn)}>Bring feedback back to my work</button></p> : null}
+      {turn.followUps?.length && i === turns.length - 1 && !busy ? <div className="ask-followups"><h3>You might also ask</h3><ul>{turn.followUps.map(f => <li key={f}><button type="button" onClick={() => askNext(f)}>{f}</button></li>)}</ul></div> : null}
       {turn.related?.length ? <div className="related"><h3>Read next</h3><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></div> : null}
     </article>)}
     <form ref={form} onSubmit={submit} style={{ marginTop: "1.25rem", maxWidth: "48rem" }}>

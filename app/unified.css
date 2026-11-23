@@ -96,3 +96,13 @@ main .style-page .style-point-risk h3::before { background: #c9603f; box-shadow:
 main .style-page .style-next { border-top: 0; }
 main .style-page .style-pager { border-top: 1px solid var(--u-line); }
 main .style-page .style-pager a { font-weight: 600; color: var(--u-navy); }
+
+/* Ask: suggested next questions, in the shared row style (owner decision 2026-11-22) */
+.ask-followups { margin-top: 1.25rem; }
+.ask-followups h3 { margin: 0 0 .5rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--u-muted); }
+.ask-followups ul { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--u-line); border-radius: var(--u-radius-md); box-shadow: var(--u-shadow); overflow: hidden; }
+.ask-followups li + li { border-top: 1px solid var(--u-row-line); }
+.ask-followups button { position: relative; display: block; width: 100%; padding: 12px 44px 12px 18px; background: none; border: 0; text-align: left; font: inherit; font-weight: 600; color: var(--u-navy); cursor: pointer; transition: background .15s ease; }
+.ask-followups button::after { content: "\203A"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.15rem; color: #8a9aab; }
+.ask-followups button:hover, .ask-followups button:focus-visible { background: var(--u-tint); }
+.ask-followups button:hover::after { color: var(--u-navy); }
