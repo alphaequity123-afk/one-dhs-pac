@@ -18,7 +18,7 @@ export default function DevelopmentHome() {
     <section><h2>A development sequence with room to enter</h2><p>{PROGRAM_GUIDANCE.sequence}</p><p>{PROGRAM_GUIDANCE.pace}</p>
       <div className="development-grid">{RESPONSIBILITIES.map(r => <article className="development-card" key={r.id}><h3>{r.title}</h3><p>{r.task}</p></article>)}</div>
     </section>
-    <section aria-labelledby="sequence-title"><h2 id="sequence-title">Six stages, twenty-four applied modules</h2><p>The stages describe increasing complexity in the work. They are not labels for a person's intercultural orientation.</p>
+    <section aria-labelledby="sequence-title"><h2 id="sequence-title">Six stages, twenty-four applied modules</h2><p>Build from everyday decisions to lasting changes in your organization.</p>
       {STAGES.map((stage, i) => <section key={stage.id} className="development-stage" id={stage.id}><p className="development-kicker">Stage {i + 1}</p><h3>{stage.title}</h3><p>{stage.purpose}</p>
         <ol>{MODULES.filter(m => m.stage === stage.id).map(m => <li key={m.id}><Link href={moduleHref(m.id)}>{m.title}</Link><p>{m.objective}</p></li>)}</ol>
         <p className="development-check"><strong>Practice review:</strong> {stage.checkpoint}</p></section>)}

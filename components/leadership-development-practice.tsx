@@ -60,15 +60,15 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
   return <div>
     <section id="practice"><h2>Try the decision</h2><p className="development-kicker">Fictional learning situation</p><p>{m.case}</p><p className="development-note">{m.dsd}</p>
       <fieldset><legend>{m.question}</legend>{m.choices.map((c, i) => <label className="development-choice" key={c.text}><input type="radio" name={`${uid}-choice`} checked={draft.choice === i} onChange={() => update({ choice: i })} /><span>{c.text}</span></label>)}</fieldset>
-      {draft.choice !== null ? <div className="development-feedback" role="status"><h3>Examine this response</h3><p>{m.choices[draft.choice].feedback}</p><p>Compare another response if it would help. This exercise does not score or label you.</p></div> : null}
+      {draft.choice !== null ? <div className="development-feedback" role="status"><h3>Consider this response</h3><p>{m.choices[draft.choice].feedback}</p><p>You can compare another response, too.</p></div> : null}
       <button type="button" onClick={() => update({ revealed: !draft.revealed })} aria-expanded={draft.revealed} aria-controls={`${uid}-perspective`}>{draft.revealed ? "Hide the additional perspective" : "Consider another perspective"}</button>
       <div id={`${uid}-perspective`} hidden={!draft.revealed}><h3>What changes your judgment?</h3><p>{m.reveal}</p></div>
       <label htmlFor={`${uid}-response`}>Rehearse and revise your response</label><p>{m.rehearsal}</p><textarea id={`${uid}-response`} maxLength={5000} value={draft.response} onChange={e => update({ response: e.target.value })} />
     </section>
-    <section className="development-work" id="work-tool"><h2>{m.tool.title}</h2><p>Use a fictional or de-identified example. Your draft is retained in this browser tab for a return visit; it is not a completion record. Download a copy for later use. Choosing Ask for feedback sends the draft for processing only after you submit it on Ask.</p>
+    <section className="development-work" id="work-tool"><h2>{m.tool.title}</h2><p>Use an example without identifying details. Your draft stays in this browser tab; download a copy to keep it. If you choose feedback from Ask, you can review your draft before sending it.</p>
       <label htmlFor={`${uid}-role`}>Apply this at your level of responsibility</label><select id={`${uid}-role`} value={draft.role} onChange={e => update({ role: e.target.value })}>{RESPONSIBILITIES.map(r => <option key={r.id} value={r.id}>{r.title}</option>)}</select><p>{role.task}</p>
       {draft.role === "program" || draft.role === "executive" ? <p className="development-note"><strong>Extend the work:</strong> {m.advanced}</p> : null}
-      <details><summary>See a worked example</summary><p>{m.tool.example}</p><p>This is an illustrative proposal, not an approved agency procedure.</p></details>
+      <details><summary>See an example</summary><p>{m.tool.example}</p></details>
       {m.tool.fields.map((field, i) => <div key={field}><label htmlFor={`${uid}-field-${i}`}>{field}</label><textarea id={`${uid}-field-${i}`} maxLength={5000} value={draft.fields[i]} onChange={e => update({ fields: draft.fields.map((value, j) => i === j ? e.target.value : value) })} /></div>)}
       <h3>Use it in your work</h3><p>{m.transfer}</p><p>Confirm the required authority and support before changing an actual process.</p>
       <label htmlFor={`${uid}-review`}>Return to what happened</label><p>{m.review}</p><textarea id={`${uid}-review`} maxLength={5000} value={draft.review} onChange={e => update({ review: e.target.value })} />
