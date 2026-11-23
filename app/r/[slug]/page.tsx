@@ -39,11 +39,13 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const loaded = await getPublishedResource((await params).slug);
   if (!loaded) notFound();
   // Owner decision 2026-11-22: community readings show community content only; researchers' notes are left out.
-  const resource = loaded.slug.startsWith("community-") ? { ...loaded, body: withoutResearchNotes(loaded.body) } : loaded;
+  const community = loaded.slug.startsWith("community-");
+  const resource = community ? { ...loaded, body: withoutResearchNotes(loaded.body), summary: withoutResearchNotes(loaded.summary) } : loaded;
   const context = await searchParams || {};
   const learningContext = context.path ? await LearningContext({ slug: resource.parent_slug || resource.slug, pathId: context.path, familyId: context.family }) : null;
   const sequenceQuery = context.path ? `?${new URLSearchParams({ path: context.path, ...(context.family ? { family: context.family } : {}) })}` : "";
-  const [children, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
+  const [loadedChildren, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
+  const children = community ? loadedChildren.map(child => ({ ...child, summary: withoutResearchNotes(child.summary) })) : loadedChildren;
   const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
