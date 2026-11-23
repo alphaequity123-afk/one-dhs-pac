@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { pageHref } from "@/lib/leadership/program";
 import { getStyle, guideDownloads, leadershipStyles, styleGroups, styleHref, styleScenarioId, type LabeledItem } from "@/lib/leadership/styles";
 import { currentUnit } from "@/lib/unit";
+import { InTheMoment } from "@/components/in-the-moment";
+import { momentFor } from "@/lib/leadership/in-the-moment";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -43,6 +45,7 @@ export default async function StylePage({ params }: Props) {
   const next = leadershipStyles[index + 1];
   const related = style.related.map(slug => getStyle(slug)!).filter(Boolean);
   const downloads = guideDownloads(unit.id);
+  const moment = momentFor(style.slug, unit.id);
   const words = JSON.stringify([style.look, style.swot, style.impact]).split(/\s+/).length;
   return <article className="style-page article-layout">
     <header className="style-head article-head">
@@ -53,7 +56,7 @@ export default async function StylePage({ params }: Props) {
       <p>{style.opener}</p>
       <div className="style-brief"><h2>How it affects staff</h2><p>{style.staff}</p></div>
       <nav aria-label="On this page" className="style-contents">
-        <a href="#looks">What it looks like</a><a href="#helps">Where it helps and where it costs</a><a href="#affects">How it affects staff and fair service</a><a href="#do">What to do</a><a href="#practice">Practice it</a>
+        <a href="#looks">What it looks like</a><a href="#helps">Where it helps and where it costs</a><a href="#affects">How it affects staff and fair service</a>{moment ? <a href="#moment">In the moment</a> : null}<a href="#do">What to do</a><a href="#practice">Practice it</a>
       </nav>
     </header>
 
@@ -79,6 +82,8 @@ export default async function StylePage({ params }: Props) {
         {point.text.map(text => <p key={text}>{text}</p>)}
       </div>)}
     </section>
+
+    {moment ? <InTheMoment moment={moment} kitHref={`/learn/leadership/styles/${style.slug}/team-kit`} /> : null}
 
     <section id="do" aria-labelledby="do-title">
       <h2 id="do-title">What to do</h2>

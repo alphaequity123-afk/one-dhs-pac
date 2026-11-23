@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getStyle, styleGroups, styleHref, stylesInGroup } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 import { currentUnit } from "@/lib/unit";
+import { StyleFinder } from "@/components/style-finder";
+import { leadershipStyles as allStyles } from "@/lib/leadership/styles";
 
 export function generateMetadata() {
   return { title: `${currentUnit().short} Leadership` };
@@ -10,6 +12,7 @@ export function generateMetadata() {
 const MORE = [
   { title: "Leadership courses", href: "/learn/leadership/courses" },
   { title: "Simulations", href: "/learn/leadership/practice" },
+  { title: "Team discussion kits", href: "/learn/leadership/team-kits" },
   { title: "Areas of practice", href: "/learn/leadership/areas" },
   { title: "About this section", href: "/learn/leadership/about" },
 ];
@@ -20,7 +23,7 @@ export default function LeadershipHome() {
   return <div className="leadership-focus">
     <header className="leadership-focus-head">
       <h1>{section}</h1>
-      <p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself.</p>
+      <p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself, or <a href="#find-a-style">find a style to explore</a>.</p>
     </header>
 
     <section className="equity-bar" data-palette="2" aria-labelledby="equity-title">
@@ -45,6 +48,8 @@ export default function LeadershipHome() {
         </li>)}</ul>
       </section>)}
     </div>
+
+    <StyleFinder styles={allStyles.map(st => ({ slug: st.slug, name: st.name.replace(/ leadership$/, ""), summary: st.summary, href: styleHref(st.slug) }))} />
 
     <nav className="leadership-more-row" aria-label="More for leaders">
       <h2>More for leaders</h2>
