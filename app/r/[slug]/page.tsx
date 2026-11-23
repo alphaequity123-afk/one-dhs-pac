@@ -22,6 +22,7 @@ import { ResourceDownloads } from "@/components/resource-downloads";
 import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
+import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
 
 export const dynamic = "force-dynamic";
 
@@ -40,12 +41,14 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   if (!loaded) notFound();
   // Owner decision 2026-11-22: community readings show community content only; researchers' notes are left out.
   const community = loaded.slug.startsWith("community-");
-  const resource = community ? { ...loaded, body: withoutResearchNotes(loaded.body), summary: withoutResearchNotes(loaded.summary) } : loaded;
+  // Owner rule 2026-11-18: retired leader-competency labels never show, even in text loaded before the rule.
+  const labeled = { ...loaded, title: withoutRetiredLabels(loaded.title), body: withoutRetiredLabels(loaded.body), summary: withoutRetiredLabels(loaded.summary) };
+  const resource = community ? { ...labeled, body: withoutResearchNotes(labeled.body), summary: withoutResearchNotes(labeled.summary) } : labeled;
   const context = await searchParams || {};
   const learningContext = context.path ? await LearningContext({ slug: resource.parent_slug || resource.slug, pathId: context.path, familyId: context.family }) : null;
   const sequenceQuery = context.path ? `?${new URLSearchParams({ path: context.path, ...(context.family ? { family: context.family } : {}) })}` : "";
   const [loadedChildren, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
-  const children = community ? loadedChildren.map(child => ({ ...child, summary: withoutResearchNotes(child.summary) })) : loadedChildren;
+  const children = loadedChildren.map(child => ({ ...child, title: withoutRetiredLabels(child.title), summary: community ? withoutResearchNotes(withoutRetiredLabels(child.summary)) : withoutRetiredLabels(child.summary) }));
   const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
