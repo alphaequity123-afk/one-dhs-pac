@@ -10,6 +10,9 @@ export function dsdZoneRewrites(origin?: string) {
     beforeFiles: [
       { source: '/dsd-static/:path*', destination: `${base}/dsd-static/:path*` },
       { source: '/dsd-api/ask', destination: `${base}/api/ask` },
+      // The Equity Analysis Toolkit links to these two planning tools, which the original app supplies; this app's own
+      // /practice/[id] route would otherwise answer them with page not found (site health check 2026-11-22).
+      ...['clas', 'requirements'].flatMap(id => [{ source: `/practice/${id}`, destination: `${base}/practice/${id}` }, { source: `/practice/${id}/:path*`, destination: `${base}/practice/${id}/:path*` }]),
     ],
     afterFiles: [],
     fallback: [{ source: '/:path*', destination: `${base}/:path*` }],
