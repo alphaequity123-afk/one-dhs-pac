@@ -152,3 +152,17 @@ main .style-page .style-contents a:hover { background: var(--u-navy); }
 .dsd-home .pilot-date { box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 5px -1px rgba(11,42,74,.14); }
 main .button.secondary, .dsd-home .pilot-secondary { box-shadow: var(--s3-shadow-sm); }
 @media (prefers-reduced-motion: reduce) { .dsd-home .pilot-pathways li:hover, main .card:has(a):hover, main .learn-explore a:hover { transform: none; } }
+
+/* Ask page, more contrast and a premium finish consistent with the other pages (owner, 2026-11-22) */
+.ask-page { --ask-deep: 0 1px 0 rgba(255,255,255,.95) inset, 0 2px 4px rgba(11,42,74,.08), 0 12px 24px -8px rgba(11,42,74,.16), 0 34px 64px -30px rgba(11,42,74,.42); }
+.ask-page form { background: var(--s3-face); border: 1px solid #cdd9e5; border-top: 3px solid #003865; border-radius: 20px; box-shadow: var(--ask-deep); padding: 22px 26px 18px; margin-top: 1.5rem; }
+.ask-page form > label { display: block; margin-bottom: 10px; font-size: 1.15rem; font-weight: 600; color: #0b2a4a; }
+.ask-page .ask-box textarea { background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 30%); border: 1px solid #b6c6d6; box-shadow: inset 0 2px 5px rgba(11,42,74,.07); }
+.ask-page .ask-box textarea:focus { outline: none; border-color: #003865; box-shadow: inset 0 2px 5px rgba(11,42,74,.07), 0 0 0 4px rgba(0,56,101,.14); }
+.ask-page .ask-box .button { padding: .8rem 1.6rem; font-size: 1.02rem; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 14px -6px rgba(0,56,101,.55); }
+.ask-page form .meta { color: #4a5a6b; }
+.ask-page .answer { border: 1px solid #cdd9e5; border-top: 3px solid #003865; box-shadow: var(--ask-deep); }
+.ask-page .answer > h2 { margin: -28px -32px 20px; padding: 18px 32px; background: linear-gradient(180deg, #eef3f9, #e7eef7); border-bottom: 1px solid #d6e0eb; border-radius: 17px 17px 0 0; font-size: 1.25rem; color: #0b2a4a; }
+.ask-page .sources h3, .ask-page .related h3 { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5a6b7d; }
+.ask-page .ask-followups ul { box-shadow: var(--ask-deep); }
+@media (max-width: 640px) { .ask-page .answer > h2 { margin: -20px -18px 16px; padding: 14px 18px; } .ask-page form { padding: 16px 16px 14px; } }
