@@ -14,6 +14,7 @@ describe("inclusive leadership development sequence", () => {
   it("provides a complete, connected progression with valid learning and media destinations", () => {
     expect(MODULES).toHaveLength(24);
     expect(new Set(MODULES.map(m => m.id)).size).toBe(MODULES.length);
+    expect(new Set(MODULES.flatMap(m => m.styles))).toEqual(new Set(styles.styles.map(s => s.slug)));
     for (const stage of STAGES) expect(MODULES.filter(m => m.stage === stage.id)).toHaveLength(4);
     for (const m of MODULES) {
       expect(source.pages.some(p => p.id === m.reading), m.id).toBe(true);
