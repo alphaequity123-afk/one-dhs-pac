@@ -10,6 +10,7 @@ export function generateMetadata() {
 }
 
 const MORE = [
+  { title: "Inclusive leadership development sequence", href: "/learn/leadership/development" },
   { title: "Leadership courses", href: "/learn/leadership/courses" },
   { title: "Simulations", href: "/learn/leadership/practice" },
   { title: "Team discussion kits", href: "/learn/leadership/team-kits" },
@@ -26,6 +27,11 @@ export default function LeadershipHome() {
       <p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself, or <a href="#find-a-style">find a style to explore</a>.</p>
     </header>
 
+    <section className="leadership-card" aria-labelledby="development-sequence-title">
+      <h2 id="development-sequence-title">Develop your inclusive leadership practice</h2>
+      <p>Build from foundations to advanced organizational change through six stages and twenty-four applied modules. Connect leadership approaches with intercultural understanding, rehearse decisions, use editable work tools and return to what happened.</p>
+      <p><Link href="/learn/leadership/development">Explore the full development sequence</Link> · <Link href="/learn/leadership/development/framework">See the intercultural crosswalk</Link></p>
+    </section>
     <section className="equity-bar" data-palette="2" aria-labelledby="equity-title">
       <h2 id="equity-title">How the styles relate to advancing equity</h2>
       <p className="equity-sub">Where each style tends to sit, from approaches that undermine equity to those that most directly advance it.</p>
