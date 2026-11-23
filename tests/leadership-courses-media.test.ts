@@ -10,7 +10,7 @@ import {
   podcasts,
 } from "../lib/leadership/collection";
 
-describe("Leading Others collection", () => {
+describe("Leadership course media", () => {
   it("provides each approved course with a distinct decision and a relevant photograph", () => {
     expect(courses).toHaveLength(73);
     expect(courses.filter((c) => c.id.startsWith("lo-"))).toHaveLength(51);

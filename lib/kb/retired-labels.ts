@@ -11,6 +11,7 @@ const PHRASES: Array<[RegExp, string]> = [
   [/proficient behaviors for Leading Others/g, "proficient behaviors for developing people"],
   [/Leading the Organization stages/g, "direction-setting stages"],
   [/the Leading Others item/g, "the developing-people item"],
+  [/expert description for leading others/g, "expert description for developing people"],
   [/under Leading the Organization/g, "under setting direction"],
   [/\bLeading Self\b/g, "Self-awareness and growth"],
   [/\bLeading Others\b/g, "Developing people"],
@@ -19,7 +20,7 @@ const PHRASES: Array<[RegExp, string]> = [
   [/\bGetting Work Done\b/g, "Planning and delivery"],
   [/\bLeading with DE(?:AI|IA)\b/g, "Fair access and inclusion"],
 ];
-const ANY = /Leading Self|Leading Others|Leading the Organization|Leading Outside the Organization|Getting Work Done|Leading with DE(?:AI|IA)/;
+const ANY = /expert description for leading others|Leading Self|Leading Others|Leading the Organization|Leading Outside the Organization|Getting Work Done|Leading with DE(?:AI|IA)/;
 
 export function withoutRetiredLabels(text: string): string {
   if (!text || !ANY.test(text)) return text;
