@@ -12,6 +12,8 @@ Find courses and guided learning pathways relevant to your responsibilities, the
 
 Calm, warm, supportive, direct and professional. Respect an experienced adult audience. Use familiar words with enough nuance to explain the work accurately. Do not simplify a substantive issue into a slogan or make a simple instruction unnecessarily complex.
 
+The owner expects writing that invites insight and self-discovery. Give learners credit for their experience and judgment. Start with a meaningful workplace question, a clear observation or a useful choice. Explain enough to support the next decision, then stop. When one or two sentences will do, use one or two sentences. Avoid repeated warnings, procedural narration and abstract descriptions of what the system is doing. Keep necessary privacy and source information accurate, brief and where it helps the reader.
+
 Explain what the page offers, why it is useful and what the reader can do next. Warmth comes from helpful guidance, choice and respect for judgment. Avoid robotic system messages, abstract institutional language, exaggerated reassurance, promotional claims and condescending instructions.
 
 For an error, state what could not be completed and offer an available next step. For an empty state, explain what is missing and where the person can continue. Describe data storage and privacy accurately; never imply guarantees the application does not provide.
