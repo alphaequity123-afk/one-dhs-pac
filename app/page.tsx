@@ -5,6 +5,8 @@ import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
+import { getStyle, styleHref } from "@/lib/leadership/styles";
+import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +52,25 @@ export default function HomePage() {
         </li>)}</ul>
       </section>
 
+      {/* Owner decision 2026-11-22: One DHS features Leadership the same way as One DSD: the feature and the styles as one panel. */}
+      <section className="pilot-section home-feature-lead" aria-labelledby="featured-title">
+        <div className="home-water home-featured">
+          <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
+          <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">{`${unit.short} Leadership`}</h2>
+            <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
+            <Link className="pilot-primary" href="/learn/leadership">{`Explore ${unit.short} Leadership`}</Link>
+          </div>
+        </div>
+        <div className="home-equity-bar" aria-labelledby="home-equity-title">
+          <h3 id="home-equity-title">How the styles relate to advancing equity</h3>
+          <div className="home-equity-scale" aria-hidden="true"><span>Works against equity</span><span>Most directly advances equity</span></div>
+          <ol>{EQUITY_ZONES.map(zone => <li key={zone.id} className={`home-zone home-zone-${zone.id}`}>
+            <strong>{zone.label}</strong>
+            <ul>{zone.styles.map(slug => { const style = getStyle(slug)!; return <li key={slug}><Link href={styleHref(slug)}>{style.name.replace(/ leadership$/, "")}</Link></li>; })}</ul>
+          </li>)}</ol>
+        </div>
+      </section>
+
       <section className="pilot-section" aria-labelledby="pilot-calendar">
         <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
         <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
@@ -69,7 +90,6 @@ export default function HomePage() {
             ? <li><Link href="/areas/dsd"><strong>The Disability Services Division</strong><span>The division’s programs, people and partnerships within the agency.</span></Link></li>
             : <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>}
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
-          <li><Link href="/learn/leadership"><strong>{`${currentUnit().short} Leadership`}</strong><span>Explore a decision you face as a colleague, a new supervisor or an experienced leader.</span></Link></li>
         </ul>
       </section>
     </div>
