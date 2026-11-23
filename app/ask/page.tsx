@@ -33,7 +33,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
     : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
     : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
-  return <div className="shell">
+  return <div className="shell ask-page">
     <p className="crumbs">Ask</p>
     <h1>Ask</h1>
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
