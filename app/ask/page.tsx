@@ -22,7 +22,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const practice = practicePath && Object.hasOwn(PRACTICE_ASK_QUESTIONS, practicePath) ? practicePath : undefined;
   const legacyPrefixes: Record<string, string> = { resource: "/resources", reading: "/source-reading", podcast: "/podcasts" };
   const legacyResource = legacyKind && Object.hasOwn(legacyPrefixes, legacyKind) && legacyId && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(legacyId) ? { kind: legacyKind, id: legacyId, href: `${legacyPrefixes[legacyKind]}/${legacyId}` } : undefined;
-  const selectedResource = resourceSlug && databaseConfigured() ? await getPublishedResource(resourceSlug).catch(() => undefined) : undefined;
+  const selectedResource = resourceSlug && databaseConfigured() ? await getPublishedResource(resourceSlug).catch(error => { console.error("ask: starting resource could not be loaded", error instanceof Error ? error.message : error); return undefined; }) : undefined;
   const resourceTitle = selectedResource?.title.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 180);
   const communityName = communitySlug?.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
   const suggested = resourceTitle ? `How can I apply the guidance in ${resourceTitle} to Disability Services Division work, with a concrete example and clear distinctions between requirements and suggestions?`

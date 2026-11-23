@@ -10,7 +10,7 @@ export async function searchLibrary(question: string, collection?: string) {
   const db = sql();
   let vector: number[] | null = null;
   if (aiConfigured()) {
-    try { [vector] = await embed([question]); } catch { /* Keyword search remains available. */ }
+    try { [vector] = await embed([question]); } catch (error) { console.error("library search: meaning-based search unavailable, using keyword search", error instanceof Error ? error.message : error); }
   }
   const embedding = vector ? `[${vector.join(",")}]` : null;
   return db<Array<{ passageId: number; resourceId: string; slug: string; title: string; kind: string; tier: string | null; parentTitle: string | null; content: string }>>`
