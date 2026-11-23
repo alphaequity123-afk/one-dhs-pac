@@ -21,6 +21,7 @@ import { AppliedLearning } from "@/components/applied-learning";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
+import { withoutResearchNotes } from "@/lib/kb/research-notes";
 
 export const dynamic = "force-dynamic";
 
@@ -37,8 +38,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const leadership = deepCourse((await params).slug);
   if (leadership) permanentRedirect(leadershipCourseHref(leadership.id));
   if (!databaseConfigured()) return <Unavailable what="This resource" />;
-  const resource = await getPublishedResource((await params).slug);
-  if (!resource) notFound();
+  const loaded = await getPublishedResource((await params).slug);
+  if (!loaded) notFound();
+  // Owner decision 2026-11-22: community readings show community content only; researchers' notes are left out.
+  const resource = loaded.slug.startsWith("community-") ? { ...loaded, body: withoutResearchNotes(loaded.body) } : loaded;
   const context = await searchParams || {};
   const learningContext = context.path ? await LearningContext({ slug: resource.parent_slug || resource.slug, pathId: context.path, familyId: context.family }) : null;
   const sequenceQuery = context.path ? `?${new URLSearchParams({ path: context.path, ...(context.family ? { family: context.family } : {}) })}` : "";
