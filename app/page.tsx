@@ -7,6 +7,8 @@ import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
 import { getStyle, styleHref } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
+import { TaskFinder } from "@/components/task-finder";
+import { finderTasks } from "@/lib/task-finder";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +37,8 @@ export default function HomePage() {
     </section>
 
     <div className="pilot-wrap">
+      <TaskFinder tasks={finderTasks(unit)} />
+
       <section className="pilot-section" aria-labelledby="pilot-explore">
         <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
         <p>People, programs and partnerships across the Department of Human Services.</p>
@@ -89,6 +93,7 @@ export default function HomePage() {
           {unit.id === "dsd"
             ? <li><Link href="/areas/dsd"><strong>The Disability Services Division</strong><span>The division’s programs, people and partnerships within the agency.</span></Link></li>
             : <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>}
+          <li><Link href="/minnesota-communities/prepare"><strong>Prepare for a conversation</strong><span>Plan a community meeting or a conversation about services, with questions and access arrangements ready.</span></Link></li>
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
         </ul>
       </section>
