@@ -36,7 +36,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
     : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
     : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
-  return <div className="shell">
+  return <div className="shell ask-page">
     <p className="crumbs">Ask</p>
     <h1>Ask</h1>
     <p className="reading">A person’s question or a colleague’s experience may reveal something you need to understand more clearly. Describe the situation in general terms and what you want to explore. Ask can help you consider perspectives and find sources; leave out private case and personnel information.</p>

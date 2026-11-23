@@ -108,6 +108,27 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
     finally { clearTimeout(timeout); setBusy(false); }
   }
 
+  const [actionNote, setActionNote] = useState<{ turn: number; text: string } | null>(null);
+  /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
+  function answerAsText(turn: Turn) {
+    const answer = turn.answer.replace(/\s*\[(\d+)\]/g, " [$1]").trim();
+    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${window.location.origin}/r/${c.slug}`);
+    return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
+  }
+  async function copyAnswer(turn: Turn, i: number) {
+    try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Copied. You can paste the answer and its sources wherever you need them." }); }
+    catch { setActionNote({ turn: i, text: "This browser didn't allow copying. You can select the answer text and copy it instead." }); }
+  }
+  async function shareAnswer(turn: Turn, i: number) {
+    const text = answerAsText(turn);
+    if (typeof navigator.share === "function") {
+      try { await navigator.share({ title: turn.question, text }); setActionNote(null); return; }
+      catch (e) { if (e instanceof DOMException && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(text); setActionNote({ turn: i, text: "Copied, so you can paste it into an email, a chat or a document to share it." }); }
+    catch { setActionNote({ turn: i, text: "This browser didn't allow sharing. You can select the answer text and copy it instead." }); }
+  }
+
   /** Choosing a suggested question asks it straight away, keeping the conversation. */
   function askNext(next: string) {
     if (busy) return;
@@ -135,6 +156,11 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
         <blockquote>{c.excerpt}</blockquote>
       </li>)}</ol></div> : null}
       {returnTarget && i === turns.length - 1 && !busy ? <p><button type="button" className="button secondary" onClick={() => bringFeedback(turn)}>Bring feedback back to my work</button></p> : null}
+      {turn.outcome !== "writing" && !(busy && i === turns.length - 1) ? <div className="answer-actions">
+        <button type="button" className="button secondary" onClick={() => void copyAnswer(turn, i)}>Copy answer</button>
+        <button type="button" className="button secondary" onClick={() => void shareAnswer(turn, i)}>Share</button>
+        <p className="meta" role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</p>
+      </div> : null}
       {turn.followUps?.length && i === turns.length - 1 && !busy ? <div className="ask-followups"><h3>You might also ask</h3><ul>{turn.followUps.map(f => <li key={f}><button type="button" onClick={() => askNext(f)}>{f}</button></li>)}</ul></div> : null}
       {turn.related?.length ? <div className="related"><h3>Read next</h3><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></div> : null}
     </article>)}
