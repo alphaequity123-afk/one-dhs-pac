@@ -194,3 +194,64 @@ main .learn-find > h2 { margin: -22px -24px 16px; padding: 16px 24px; border-rad
 .user-guide-v2 .guide-scenarios details[open] > summary { border-bottom: 1px solid #d6e0eb; margin-bottom: 4px; }
 main .style-page :is(#helps, #do) > h2 { margin: -1.4rem -1.6rem 1rem; padding: 1rem 1.6rem; background: var(--s3-band); border-bottom: 1px solid #d6e0eb; border-radius: 17px 17px 0 0; }
 main .style-page :is(#helps, #do) > h2::before { display: none; }
+
+/* "In the moment" (owner decision 2026-11-22): choose a response and see how it lands; nothing is kept */
+main .moment { margin-top: 2.4rem; padding: 26px 28px 22px; background: var(--s3-face); border: 1px solid var(--s3-line); border-top: 3px solid #003865; border-radius: 20px; box-shadow: var(--s3-shadow); }
+main .moment > h2 { margin: 0 0 12px; }
+main .moment .eyebrow { margin-bottom: 4px; }
+main .moment-situation { margin: 0 0 16px; padding: 16px 18px; background: var(--s3-band, #eef3f9); border-left: 4px solid #5f9a1a; border-radius: 12px; }
+main .moment-situation p { margin: 0; color: #1f2d3a; font-size: 1.05rem; line-height: 1.65; }
+main .moment-choices { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+main .moment-choices legend { margin-bottom: 10px; font-weight: 600; color: #0b2a4a; font-size: 1.08rem; }
+main .moment-choice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #fff; border: 1px solid #cdd9e5; border-radius: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(11,42,74,.05); transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; line-height: 1.55; }
+main .moment-choice:hover { border-color: #8fa8bd; }
+main .moment-choice.is-chosen { border-color: #003865; background: #f5f8fc; box-shadow: 0 0 0 3px rgba(0,56,101,.12); }
+main .moment-choice input { margin-top: .3rem; accent-color: #003865; flex: none; }
+main .moment .button[disabled] { opacity: .5; cursor: not-allowed; }
+main .moment-result { margin-top: 16px; padding: 16px 18px; background: #fff; border: 1px solid #dfe6ee; border-left: 5px solid #8a9aab; border-radius: 12px; }
+main .moment-strong { border-left-color: #3f7a0e; }
+main .moment-partial { border-left-color: #c98f1f; }
+main .moment-risky { border-left-color: #c9603f; }
+main .moment-fit { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+main .moment-strong .moment-fit { color: #2f5e0b; }
+main .moment-partial .moment-fit { color: #8a5a00; }
+main .moment-risky .moment-fit { color: #8a3a1c; }
+main .moment-result dl { display: grid; gap: 10px; margin: 12px 0 0; }
+@media (min-width: 720px) { main .moment-result dl { grid-template-columns: 1fr 1fr; } }
+main .moment-result dt { font-weight: 600; color: #0b2a4a; }
+main .moment-result dd { margin: 2px 0 0; color: #3b4048; }
+main .moment-quote { font-style: italic; color: #3b4048; }
+main .moment-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+main .moment-compare { display: grid; gap: 0; }
+main .moment-reflect { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e3e9ef; }
+main .moment-reflect h3 { margin: 12px 0 6px; }
+main .moment-reflect textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #b6c6d6; border-radius: 12px; font: inherit; line-height: 1.55; }
+main .moment-plan-label { display: block; margin-bottom: 6px; color: #4a5a6b; }
+
+/* Prepare for a conversation (owner decision 2026-11-22) */
+.planner-page { max-width: 1040px; padding-bottom: 3rem; }
+.planner-head { max-width: 46rem; }
+.planner-lede { font-size: 1.12rem; line-height: 1.7; color: #2c3a48; }
+.planner { display: grid; gap: 22px; margin-top: 24px; }
+.planner-step, .planner-plan { padding: 22px 24px; background: var(--s3-face); border: 1px solid var(--s3-line); border-top: 3px solid #003865; border-radius: 20px; box-shadow: var(--s3-shadow); }
+.planner-step h2, .planner-plan h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.planner-help { margin: 0 0 12px; color: #4a5a6b; }
+.planner-options { display: grid; gap: 10px; }
+@media (min-width: 760px) { .planner-options { grid-template-columns: 1fr 1fr; } }
+.planner-option, .planner-check { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #fff; border: 1px solid #cdd9e5; border-radius: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(11,42,74,.05); transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+.planner-option:hover, .planner-check:hover { border-color: #8fa8bd; }
+.planner-option.is-chosen, .planner-check.is-chosen { border-color: #003865; background: #f5f8fc; box-shadow: 0 0 0 3px rgba(0,56,101,.12); }
+.planner-option input, .planner-check input { margin-top: .3rem; accent-color: #003865; flex: none; }
+.planner-option strong { display: block; color: #0b2a4a; }
+.planner-option span span { display: block; margin-top: 2px; color: #4a5a6b; font-size: .94rem; }
+.planner-checks { display: grid; gap: 8px; }
+@media (min-width: 760px) { .planner-checks { grid-template-columns: 1fr 1fr; } }
+.planner select { width: 100%; max-width: 32rem; padding: 10px 12px; border: 1px solid #b6c6d6; border-radius: 10px; font: inherit; color: #0b2a4a; background: #fff; }
+.planner-grid { display: grid; gap: 16px; margin-top: 8px; }
+@media (min-width: 760px) { .planner-grid { grid-template-columns: 1fr 1fr; } }
+.planner-grid > div, .planner-reminders { padding: 14px 18px; background: #fff; border: 1px solid #dfe6ee; border-radius: 12px; }
+.planner-grid h3, .planner-reminders h3 { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3f7a0e; }
+.planner-grid ul, .planner-reminders ul { margin: 0; padding-left: 1.2rem; list-style: disc; display: grid; gap: 6px; line-height: 1.55; }
+.planner-reminders { margin-top: 16px; border-left: 4px solid #5f9a1a; }
+.planner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+@media print { .site-header, .pac-footer, .planner-step, .planner-actions, .crumbs { display: none !important; } .planner-plan { box-shadow: none; border: 0; } body, main { background: #fff !important; } }
