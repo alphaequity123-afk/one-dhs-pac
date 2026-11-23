@@ -166,3 +166,31 @@ main .button.secondary, .dsd-home .pilot-secondary { box-shadow: var(--s3-shadow
 .ask-page .sources h3, .ask-page .related h3 { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5a6b7d; }
 .ask-page .ask-followups ul { box-shadow: var(--ask-deep); }
 @media (max-width: 640px) { .ask-page .answer > h2 { margin: -20px -18px 16px; padding: 14px 18px; } .ask-page form { padding: 16px 16px 14px; } }
+
+/*
+ * Owner decision 2026-11-22: the Ask page finish, repeated throughout ("Love it"). Deeper shadows on every card, a navy
+ * accent line on the larger panels, and a soft navy-tinted header band where a panel opens with its heading.
+ * Cards that open with a photo keep a clean top.
+ */
+:root {
+  --s3-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 2px 4px rgba(11,42,74,.08), 0 12px 24px -8px rgba(11,42,74,.16), 0 34px 64px -30px rgba(11,42,74,.42);
+  --s3-shadow-hover: 0 1px 0 rgba(255,255,255,.95) inset, 0 3px 6px rgba(11,42,74,.09), 0 16px 30px -8px rgba(11,42,74,.2), 0 40px 72px -30px rgba(11,42,74,.48);
+  --s3-line: #cdd9e5;
+  --s3-band: linear-gradient(180deg, #eef3f9, #e7eef7);
+}
+.dsd-home .pilot-list, .home-feature-lead,
+main :is(.list, .learning-search, .learn-practice-row, .learn-find, .practice-groups section, .practice-sources, .ask-followups ul),
+main .style-page :is(#helps, #do),
+.user-guide-v2 :is(.guide-doorways, .guide-help, .guide-tips, .guide-scenarios details) {
+  border-top: 3px solid #003865;
+}
+/* Header bands for panels that open with their heading */
+main .practice-groups section > h2,
+main .learn-find > h2 {
+  margin: -18px -20px 14px; padding: 14px 20px; background: var(--s3-band); border-bottom: 1px solid #d6e0eb; border-radius: 13px 13px 0 0;
+}
+main .learn-find > h2 { margin: -22px -24px 16px; padding: 16px 24px; border-radius: 17px 17px 0 0; }
+.user-guide-v2 .guide-scenarios details > summary { margin: -20px -24px 0; padding: 16px 24px; background: var(--s3-band); border-radius: 17px 17px 0 0; }
+.user-guide-v2 .guide-scenarios details[open] > summary { border-bottom: 1px solid #d6e0eb; margin-bottom: 4px; }
+main .style-page :is(#helps, #do) > h2 { margin: -1.4rem -1.6rem 1rem; padding: 1rem 1.6rem; background: var(--s3-band); border-bottom: 1px solid #d6e0eb; border-radius: 17px 17px 0 0; }
+main .style-page :is(#helps, #do) > h2::before { display: none; }
