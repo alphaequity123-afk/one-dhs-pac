@@ -14,3 +14,39 @@
 .tutorial-transcript h5 { color: #003865; font-size: 1.1rem; margin: 1.4rem 0 .6rem; }
 .tutorial-transcript section { scroll-margin-top: 1rem; }
 .tutorial-transcript button { margin-bottom: .5rem; }
+
+/* How to use One DSD (owner decision 2026-11-22): unified design, satin cards, warm and scannable */
+.user-guide-v2 { max-width: 1040px; padding-bottom: 3rem; }
+.user-guide-v2 .guide-head { max-width: 46rem; margin-bottom: 8px; }
+.user-guide-v2 .guide-lede { font-size: 1.15rem; line-height: 1.7; color: #2c3a48; }
+.user-guide-v2 .guide-section { margin-top: 40px; }
+.user-guide-v2 .guide-section h2 { margin: 0 0 6px; font-size: 1.5rem; }
+.user-guide-v2 .guide-section-lede { max-width: 46rem; margin: 0 0 14px; color: #3b4048; line-height: 1.7; }
+.user-guide-v2 :is(.guide-doorways, .guide-help) { list-style: none; margin: 14px 0 0; padding: 0; background: var(--s3-face, #fff); border: 1px solid var(--s3-line, #dfe6ee); border-radius: 20px; box-shadow: var(--s3-shadow); overflow: hidden; }
+.user-guide-v2 :is(.guide-doorways, .guide-help) li + li { border-top: 1px solid #edf1f5; }
+.user-guide-v2 :is(.guide-doorways, .guide-help) a { position: relative; display: grid; gap: 2px 18px; padding: 16px 48px 16px 20px; color: #0b2a4a; text-decoration: none; transition: background .15s ease; }
+@media (min-width: 760px) { .user-guide-v2 .guide-doorways a { grid-template-columns: 17rem 1fr; } .user-guide-v2 .guide-doorways .guide-what { grid-column: 2; } }
+.user-guide-v2 :is(.guide-doorways, .guide-help) a::after { content: "\203A"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: #8a9aab; transition: transform .15s ease, color .15s ease; }
+.user-guide-v2 :is(.guide-doorways, .guide-help) a:hover { background: #f3f7fb; }
+.user-guide-v2 :is(.guide-doorways, .guide-help) a:hover::after { color: #0b2a4a; transform: translate(2px, -50%); }
+.user-guide-v2 .guide-need { font-weight: 600; font-size: 1.05rem; }
+.user-guide-v2 .guide-where { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #3f7a0e; }
+@media (min-width: 760px) { .user-guide-v2 .guide-where { grid-column: 2; grid-row: 1; } .user-guide-v2 .guide-need { grid-row: 1 / span 2; align-self: center; } }
+.user-guide-v2 .guide-what { color: #4a5a6b; font-size: .95rem; line-height: 1.55; }
+.user-guide-v2 .guide-help strong { font-weight: 600; }
+.user-guide-v2 .guide-help span { color: #4a5a6b; font-size: .95rem; }
+.user-guide-v2 .guide-map { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 700px) { .user-guide-v2 .guide-map { grid-template-columns: repeat(3, 1fr); } }
+.user-guide-v2 .guide-map a { display: grid; gap: 6px; height: 100%; box-sizing: border-box; padding: 18px 20px; background: var(--s3-face, #fff); border: 1px solid var(--s3-line, #dfe6ee); border-radius: 16px; box-shadow: var(--s3-shadow); color: #0b2a4a; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+.user-guide-v2 .guide-map a:hover { transform: translateY(-3px); box-shadow: var(--s3-shadow-hover); }
+.user-guide-v2 .guide-map strong { font-weight: 600; font-size: 1.05rem; }
+.user-guide-v2 .guide-map strong::after { content: "\203A"; margin-left: 8px; color: #8a9aab; }
+.user-guide-v2 .guide-map span { color: #4a5a6b; font-size: .93rem; line-height: 1.55; }
+.user-guide-v2 .guide-tips, .user-guide-v2 .guide-scenarios details { background: var(--s3-face, #fff); border: 1px solid var(--s3-line, #dfe6ee); border-radius: 20px; box-shadow: var(--s3-shadow); padding: 20px 24px; }
+.user-guide-v2 .guide-tips ul { margin: 0 0 14px; padding-left: 1.2rem; display: grid; gap: 10px; max-width: 52rem; line-height: 1.65; }
+.user-guide-v2 .guide-tips strong { color: #0b2a4a; }
+.user-guide-v2 .guide-scenarios { display: grid; gap: 14px; margin-top: 14px; }
+.user-guide-v2 .guide-scenarios summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; color: #0b2a4a; }
+.user-guide-v2 .guide-scenarios ol { margin: 14px 0 4px; padding-left: 1.3rem; display: grid; gap: 10px; max-width: 52rem; line-height: 1.65; }
+.user-guide-v2 .guide-note { max-width: 46rem; margin-top: 14px; color: #4a5a6b; line-height: 1.65; }
+@media (prefers-reduced-motion: reduce) { .user-guide-v2 .guide-map a, .user-guide-v2 :is(.guide-doorways, .guide-help) a { transition: none; } }
