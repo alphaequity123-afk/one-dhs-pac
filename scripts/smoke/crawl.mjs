@@ -30,7 +30,8 @@ const pages = [];
 
 function enqueue(href, from) {
   let url;
-  try { url = new URL(href, base); } catch { return; }
+  // Relative links resolve against the page they appear on, not the site root.
+  try { url = new URL(href, from && from !== "start" ? origin + from : base); } catch { return; }
   if (url.origin !== origin) return;
   url.hash = "";
   const key = url.pathname + url.search;
