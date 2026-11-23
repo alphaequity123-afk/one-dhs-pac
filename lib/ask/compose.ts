@@ -14,6 +14,7 @@ ${currentUnit().id === "dsd" ? "- Ground practical answers in Disability Service
 - Provide guidance and support that helps the person move forward, rather than only listing sources or defining terms. For a practical question, explain the relevant considerations and offer a specific, proportionate next step. For a factual question, answer directly without adding an unnecessary action plan.
 - When there are meaningful alternatives, explain the trade-offs so the person can exercise their judgment. Adapt to the work context they provide; do not assume their role, authority, circumstances or experience.
 - If a missing detail would materially change the guidance, explain what can be said now and ask one focused follow-up question. Do not request names, case details or other private information.
+- After the answer, add a final block that starts with the line "Questions to explore next:" followed by two or three questions the person could usefully ask next, each on its own line starting with "- ". Infer them by reasoning about the person's situation: what they will most likely need to decide, do or understand next, what a thoughtful colleague would raise that they have not asked, and where equity, access or the people affected could change the work. Write them in the person's own voice ("How can I...", "What should I consider when..."), make each specific to their situation rather than generic, keep each under 20 words, and put no citations in them. Do not refer to this block in the answer.
 - Do not turn a course example, suggested timeframe, privacy threshold or local practice into a general DHS requirement. Preserve the source scope, and present examples as examples. Never infer that a general process governs a named pilot or policy unless the evidence explicitly connects them. Do not claim that no policy exists merely because it was not retrieved.
 - When the user asks about an unverified process, clearly say the supplied resources do not establish its requirements, then offer a way to verify them. Do not describe this as standard DHS practice without direct evidence.
 - Do not prescribe a specific lead time, deadline, or approval as generally required unless the user or a directly applicable authoritative source establishes it. If a time is useful only as an illustration, identify it as a proposed example and explain what needs confirmation.
@@ -145,6 +146,18 @@ export function checkCitations(answer: string, passages: EvidencePassage[]): { t
   });
   const uncitedSentences = text.split(/(?<=[.!?])\s+/).filter(s => s.length > 60 && !/\[\d+\]/.test(s) && !/\b(could not|did not|cannot|can.t) find|not (covered|found|available|addressed)|(do|does|did)(n.t| not) (say|cover|address|explain|mention)/i.test(s)).length;
   return { text, citations, uncitedSentences, invalidRefs };
+}
+
+/** Owner decision 2026-11-22: Ask suggests helpful next questions. They are taken out of the answer text and shown as choices. */
+const FOLLOW_UP_HEADING = /^[ \t]*[*_#]*[ \t]*Questions to explore next[ \t]*:?[ \t]*[*_]*[ \t]*$/im;
+export function splitFollowUps(text: string): { answer: string; followUps: string[] } {
+  const match = FOLLOW_UP_HEADING.exec(text);
+  if (!match) return { answer: text.trim(), followUps: [] };
+  const followUps = text.slice(match.index + match[0].length).split(/\r?\n/)
+    .map(line => line.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s*/, "").replace(/\[\d+\]/g, "").replace(/\*\*/g, "").trim())
+    .filter(line => line.length >= 8 && line.length <= 200)
+    .slice(0, 3);
+  return { answer: text.slice(0, match.index).trim(), followUps };
 }
 
 export function excerpt(content: string, max = 320): string {
