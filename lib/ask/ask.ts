@@ -1,4 +1,5 @@
 import "server-only";
+import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
@@ -31,7 +32,7 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
-export type AskOptions = { family?: string | null; area?: string | null; attachment?: { title: string; text: string; note?: string } };
+export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; attachment?: { title: string; text: string; note?: string } };
 
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
   const family = options.family ?? null;
@@ -43,6 +44,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
   const searchQuestion = history.length ? `${history.slice(-1)[0].question} ${question}` : question;
+  const curriculum = developmentContext(searchQuestion, options.leadershipModule);
+  const leadershipGuidance = curriculum ? DEVELOPMENT_ASK_GUIDANCE : "";
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
@@ -51,7 +54,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length) {
     t = Date.now();
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + attachment, onProgress));
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment, onProgress));
     mark("answer_ms", t);
     return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: general.followUps }, started, [], family);
   }
@@ -90,7 +93,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const evidence: EvidencePassage[] = chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl }));
   t = Date.now();
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS, answerInput(question, evidence, history, context) + attachment, onProgress); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, evidence, history, context) + curriculum + attachment, onProgress); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     if (options.attachment) throw error;

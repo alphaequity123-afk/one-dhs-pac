@@ -28,6 +28,7 @@ import { responsibleWording } from "../../lib/kb/responsible-wording.ts";
 import { withoutRetiredLabels } from "../../lib/kb/retired-labels.ts";
 import { withoutSystemNotices } from "../../lib/kb/system-notices.ts";
 import { TRAININGS } from "../../lib/trainings/catalog.generated.ts";
+import { developmentResources } from "../../lib/kb/development-resources.ts";
 import { trainingResources } from "../../lib/kb/training-resources.ts";
 import { leadershipResources } from "../../lib/kb/leadership-resources.ts";
 
@@ -205,7 +206,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
     usedSlugs.add(resource.slug);
     resources.push(resource);
   }
-  for (const resource of leadershipResources()) {
+  for (const resource of [...leadershipResources(), ...developmentResources()]) {
     if (usedSlugs.has(resource.slug)) throw new Error(`Duplicate leadership course slug: ${resource.slug}`);
     usedSlugs.add(resource.slug);
     resources.push(resource);

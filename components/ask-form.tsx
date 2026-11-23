@@ -14,7 +14,7 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ compact = false, initialQuestion = "", returnTarget }: { compact?: boolean; initialQuestion?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ compact = false, initialQuestion = "", returnTarget, leadershipModule }: { compact?: boolean; initialQuestion?: string; leadershipModule?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const router = useRouter();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -52,7 +52,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
     if (!q) { setError("Type your question first, then choose Ask."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
-    if (compact) { try { sessionStorage.setItem(PENDING, q); } catch { /* the Ask page opens empty */ } router.push("/ask"); return; }
+    if (compact) { try { sessionStorage.setItem(PENDING, q); } catch { /* the Ask page opens empty */ } router.push(leadershipModule ? `/ask?leadershipModule=${encodeURIComponent(leadershipModule)}` : "/ask"); return; }
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Finding relevant resources and preparing an answer…");
     const earlier = turns;
     let currentAttachment = attachment;
@@ -72,7 +72,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
         setStatus("Attachment read. Preparing your answer…");
       }
       const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}) }) });
+        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
