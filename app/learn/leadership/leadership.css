@@ -188,3 +188,13 @@
 .equity-bar[data-palette] .equity-zone-advances { --zone: var(--z4); background: linear-gradient(180deg, var(--t4) 0, #fff 3.2rem); box-shadow: 0 1px 2px rgba(11, 59, 102, .05), 0 6px 18px rgba(11, 59, 102, .06); }
 .equity-bar[data-palette] .equity-zone { border-top: 4px solid var(--zone); }
 .equity-bar[data-palette] .equity-node { background: var(--zone); }
+
+/* Owner decision 2026-11-22: style buttons match the Home styles section (white button, colored dot for its place on the scale, arrow, deeper fill on hover). */
+.equity-bar[data-palette] .equity-zone ul { gap: 6px; }
+.equity-bar[data-palette] .equity-chip a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; background: #fff; border: 1px solid color-mix(in srgb, var(--zone) 30%, #e3e8ee); border-radius: 8px; color: #0b2a4a; font-size: .88rem; font-weight: 600; line-height: 1.3; box-shadow: 0 1px 2px rgba(11,42,74,.05); transition: transform .15s ease, background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.equity-bar[data-palette] .equity-chip a::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--zone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--zone) 18%, transparent); }
+.equity-bar[data-palette] .equity-chip a::after { content: "\203A"; font-size: 1.05rem; line-height: 1; color: color-mix(in srgb, var(--zone) 75%, #0b2a4a); }
+.equity-bar[data-palette] .equity-chip a:hover, .equity-bar[data-palette] .equity-chip a:focus-visible { transform: translateY(-1px); background: color-mix(in srgb, var(--zone) 72%, #10202f); border-color: transparent; color: #fff; box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--zone) 70%, transparent); }
+.equity-bar[data-palette] .equity-chip a:hover::before, .equity-bar[data-palette] .equity-chip a:focus-visible::before { background: #fff; box-shadow: none; }
+.equity-bar[data-palette] .equity-chip a:hover::after, .equity-bar[data-palette] .equity-chip a:focus-visible::after { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .equity-bar[data-palette] .equity-chip a { transition: none; } }
