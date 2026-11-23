@@ -1,0 +1,98 @@
+/*
+ * Owner decision 2026-11-22: carry the unified Home design through the whole application.
+ * One card surface, one action style (navy + arrow), one row style, navy headings, quiet green accent.
+ * The four-color equity scale stays only in the leadership styles sections.
+ * Applies to every page, the 16 leadership style pages included (owner, 2026-11-22).
+ */
+:root {
+  --u-page: #f4f6f9;
+  --u-line: #dfe6ee;
+  --u-row-line: #edf1f5;
+  --u-radius: 20px;
+  --u-radius-md: 16px;
+  --u-radius-sm: 12px;
+  --u-shadow: 0 1px 2px rgba(11,42,74,.04), 0 18px 40px -24px rgba(11,42,74,.22);
+  --u-shadow-hover: 0 1px 2px rgba(11,42,74,.05), 0 24px 44px -24px rgba(11,42,74,.3);
+  --u-shadow-sm: 0 1px 2px rgba(11,42,74,.05);
+  --u-navy: #0b2a4a;
+  --u-muted: #5a6b7d;
+  --u-tint: #f3f7fb;
+  --u-accent: #5f9a1a;
+}
+
+/* Page tone: soft gray so white cards read as layers */
+body { background: var(--u-page); }
+main { background: var(--u-page); }
+main :is(h1, h2) { color: var(--u-navy); letter-spacing: -.01em; }
+main h3 { color: var(--u-navy); }
+
+/* Section label: any element with .eyebrow */
+.eyebrow { display: block; margin: 0 0 6px; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--u-muted); }
+
+/* Cards */
+main .cards { gap: 16px; }
+main .card { border: 1px solid var(--u-line); border-radius: var(--u-radius-md); background: #fff; box-shadow: var(--u-shadow); transition: transform .18s ease, box-shadow .18s ease; }
+main .card:has(a):hover { transform: translateY(-2px); box-shadow: var(--u-shadow-hover); }
+main .learning-cards .card { border-top: 1px solid var(--u-line); }
+
+/* Lists become one card with rows */
+main .list { background: #fff; border: 1px solid var(--u-line); border-radius: var(--u-radius); box-shadow: var(--u-shadow); overflow: hidden; }
+main .list > li { position: relative; border-bottom: 0; padding: 14px 44px 14px 18px; transition: background .15s ease; }
+main .list > li + li { border-top: 1px solid var(--u-row-line); }
+main .list > li:has(a):hover { background: var(--u-tint); }
+main .list > li:has(a)::after { content: "\203A"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.15rem; color: #8a9aab; transition: transform .15s ease, color .15s ease; }
+main .list > li:has(a):hover::after { color: var(--u-navy); transform: translate(2px, -50%); }
+
+/* Buttons: navy pills; links that go somewhere get an arrow */
+main .button { border-radius: 999px; padding: .62rem 1.25rem; background: #003865; font-weight: 600; box-shadow: var(--u-shadow-sm); }
+main .button:hover { background: #17527d; }
+main .button.secondary { background: #fff; color: var(--u-navy); border: 1px solid color-mix(in srgb, var(--u-navy) 25%, #fff); }
+main .button.secondary:hover { background: var(--u-navy); color: #fff; }
+main .button.danger { background: var(--red-strong); }
+main a.button::after { content: "\203A"; display: inline-block; margin-left: 7px; }
+
+/* Search panel matches the card surface */
+main .learning-search { background: #fff; border: 1px solid var(--u-line); border-top: 1px solid var(--u-line); border-radius: var(--u-radius); box-shadow: var(--u-shadow); }
+
+/* Learn: explore choices, practice row and Find courses use the shared vocabulary */
+main .learn-explore a { background: #fff; border: 1px solid var(--u-line); border-radius: var(--u-radius-md); box-shadow: var(--u-shadow); transition: transform .18s ease, box-shadow .18s ease; }
+main .learn-explore a:hover { background: #fff; transform: translateY(-2px); box-shadow: var(--u-shadow-hover); }
+main .learn-explore strong { text-decoration: none; color: var(--u-navy); }
+main .learn-explore strong::after { content: "\203A"; margin-left: 8px; }
+main .learn-explore a[aria-current="page"] { border-color: var(--u-navy); box-shadow: inset 0 -3px var(--u-navy), var(--u-shadow); }
+main .learn-practice-row, main .learn-find { background: #fff; border: 1px solid var(--u-line); border-radius: var(--u-radius); box-shadow: var(--u-shadow); padding: 22px 24px; }
+main .learn-find-list a, main .learn-practice-row a, main .practice-groups a { color: var(--u-navy); font-weight: 600; text-decoration: none; }
+main .learn-find-list a::after, main .learn-practice-row a::after, main .practice-groups a::after { content: "\203A"; margin-left: 6px; color: #8a9aab; }
+main .learn-find-list a:hover, main .learn-practice-row a:hover, main .practice-groups a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--u-navy) 35%, transparent); }
+
+/* Disability services in practice: four groups as cards */
+main .practice-groups section { background: #fff; border: 1px solid var(--u-line); border-radius: var(--u-radius-md); box-shadow: var(--u-shadow); padding: 18px 20px; }
+main .practice-groups ul { list-style: none; padding-left: 0; }
+main .practice-groups li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; vertical-align: middle; border-radius: 50%; background: var(--u-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--u-accent) 16%, transparent); }
+main .practice-sources { background: #fff; border: 1px solid var(--u-line); border-radius: var(--u-radius-md); padding: 14px 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  main .card, main .list > li, main .learn-explore a { transition: none; }
+}
+
+/* Leadership style pages: same vocabulary, restrained (white cards on the soft page tone, navy text, one accent per meaning) */
+main .style-page .article-tag { border: 1px solid var(--u-line); border-radius: 999px; background: #fff; color: var(--u-muted); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 4px 12px; box-shadow: var(--u-shadow-sm); }
+main .style-page .article-tag:hover { color: var(--u-navy); border-color: var(--u-navy); }
+main .style-page .style-head { border-bottom: 0; }
+main .style-page .style-brief { background: #fff; border: 1px solid var(--u-line); border-left: 4px solid var(--u-accent); border-radius: var(--u-radius-sm); box-shadow: var(--u-shadow); padding: 16px 20px; }
+main .style-page .style-brief h2 { margin: 0 0 4px; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--u-muted); }
+main .style-page .style-brief p { color: var(--u-navy); font-weight: 600; }
+main .style-page .style-contents { gap: 8px; margin-top: 18px; }
+main .style-page .style-contents a { display: inline-flex; align-items: center; padding: 6px 12px; background: #fff; border: 1px solid var(--u-line); border-radius: 999px; color: var(--u-navy); font-size: .9rem; font-weight: 600; text-decoration: none; box-shadow: var(--u-shadow-sm); }
+main .style-page .style-contents a::after { content: "\203A"; margin-left: 6px; color: #8a9aab; }
+main .style-page .style-contents a:hover { background: var(--u-navy); border-color: var(--u-navy); color: #fff; }
+main .style-page .style-contents a:hover::after { color: #fff; }
+main .style-page #helps, main .style-page #do { background: #fff; border: 1px solid var(--u-line); border-radius: var(--u-radius); box-shadow: var(--u-shadow); padding: 1.4rem 1.6rem .8rem; }
+main .style-page .style-point { border-left: 0; padding: 12px 0 4px; }
+main .style-page .style-point + .style-point { border-top: 1px solid var(--u-row-line); }
+main .style-page .style-point h3::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: middle; border-radius: 50%; background: #8a9aab; }
+main .style-page .style-point-help h3::before { background: #3f7a0e; box-shadow: 0 0 0 3px rgba(63,122,14,.16); }
+main .style-page .style-point-risk h3::before { background: #c9603f; box-shadow: 0 0 0 3px rgba(201,96,63,.16); }
+main .style-page .style-next { border-top: 0; }
+main .style-page .style-pager { border-top: 1px solid var(--u-line); }
+main .style-page .style-pager a { font-weight: 600; color: var(--u-navy); }
