@@ -353,3 +353,16 @@ main .practice-try li span { color: #3b4048; }
   .no-print, .team-kit-back { display: none !important; }
   main .team-kit section, main .team-kit-notes .moment-result { box-shadow: none !important; background: #fff !important; break-inside: avoid; }
 }
+
+/* Leadership style podcasts (owner decision 2026-11-23): a labeled, tinted panel near the top of each style page */
+main .style-podcast { margin: 1.2rem 0 1.4rem; padding: 18px 22px; background: var(--s3-face); border: 1px solid var(--s3-line); border-top: 3px solid #003865; border-radius: 16px; box-shadow: var(--s3-shadow); }
+main .style-podcast-label { margin: 0 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3f7a0e; }
+main .style-podcast h2 { margin: 0 0 4px; font-size: 1.2rem; }
+main .style-podcast-meta { margin: 0 0 12px; color: #3b4048; }
+main .style-podcast .lo-listen { padding: 0; border: 0; background: transparent; }
+main .style-podcast audio { display: block; width: 100%; max-width: 36rem; margin-bottom: .7rem; }
+main .style-podcast .lo-caption { margin: .7rem 0; padding: .55rem .75rem; background: #142e3d; color: #fff; white-space: pre-line; max-width: 54ch; line-height: 1.5; border-radius: 8px; }
+main .style-podcast .lo-quiet { background: #fff; color: #003865; font: inherit; border: 1px solid #647781; padding: .3rem .65rem; border-radius: .25rem; cursor: pointer; }
+main .style-podcast details { margin-top: .6rem; }
+main .style-podcast summary { cursor: pointer; color: #003865; font-weight: 650; }
+main .style-podcast details p { line-height: 1.6; }
