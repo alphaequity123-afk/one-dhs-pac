@@ -4,6 +4,7 @@ import { ask, type AskProgress } from "@/lib/ask/ask";
 import { databaseConfigured } from "@/lib/db";
 import { familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
+import { moduleById } from "@/lib/leadership/development/modules";
 
 export const maxDuration = 300;
 
@@ -12,6 +13,7 @@ export const maxDuration = 300;
 // the program sources and the answer.
 const MAX_ATTACHMENT_CHARACTERS = 4_800_000;
 const Body = z.object({
+  leadershipModule: z.string().max(100).refine(id => Boolean(moduleById(id)), "Unknown leadership module").optional(),
   question: z.string().trim().min(2).max(2000),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
   attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(MAX_ATTACHMENT_CHARACTERS), note: z.string().max(2000).optional() }).optional(),
@@ -54,7 +56,7 @@ export async function POST(request: Request) {
         let open = true;
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
-          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment });
+          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule });
           send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
@@ -66,7 +68,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment });
+    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule });
     return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);

@@ -1,0 +1,77 @@
+/** Browser workflow regression. Ask is mocked here; live model evaluation is a separate check. */
+import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { MODULES, moduleHref } from "../../lib/leadership/development/modules.ts";
+const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_PACKAGE).href);
+const base = process.env.TEST_ORIGIN || "http://127.0.0.1:8925";
+const output = process.env.TEST_OUTPUT || "outputs/development-qa";
+mkdirSync(output, {recursive:true});
+const browser = await chromium.launch({headless:true, channel:"msedge"});
+const context = await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
+const page = await context.newPage();
+const errors = []; page.on("pageerror", e => errors.push(e.message));
+const requests = [];
+await page.route("**/api/ask", async route => {
+  requests.push(route.request().postDataJSON());
+  const answer = requests.length === 1 ? "Specify what the assignment requires and invite interest before selecting someone. Review access to the opportunity afterward." : "Compare who could express interest and what support made participation possible. Use the assignment brief as the review evidence.";
+  await route.fulfill({contentType:"application/x-ndjson",body:JSON.stringify({type:"done",answer,citations:[],related:[],outcome:"answered",followUps:["How can I test whether the invitation reached people?","What authority should the assignment include?"]})+"\n"});
+});
+try {
+  for (const m of MODULES) {
+    const response = await context.request.get(base + moduleHref(m.id));
+    assert.equal(response.status(),200,m.id);
+    const html = await response.text(); assert.ok(html.includes(m.title.replaceAll("&","&amp;")),m.id);
+  }
+  const invalid = await context.request.get(base + moduleHref("not-a-module")); assert.equal(invalid.status(),404);
+  await page.goto(base + "/learn/leadership/development");
+  assert.equal(await page.locator(".development-hero h1").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)","Hero title must contrast with navy background");
+  await page.screenshot({path:output+"/overview.png"});
+  const m = MODULES.find(m=>m.id==="offer-real-opportunity");
+  await page.getByRole("link",{name:m.title,exact:true}).click();
+  await page.getByRole("radio").first().check();
+  await page.getByRole("radio").first().focus(); await page.keyboard.press("ArrowDown");
+  assert.equal(await page.getByRole("radio").nth(1).isChecked(),true,"Radio responses support keyboard navigation");
+  await page.getByRole("heading",{name:"Examine this response"}).waitFor();
+  await page.getByRole("button",{name:"Consider another perspective"}).click();
+  assert.equal(await page.getByRole("button",{name:"Hide the additional perspective"}).getAttribute("aria-expanded"),"true");
+  await page.getByLabel("Rehearse and revise your response").fill("I will invite interest and explain the authority, support and selection criteria.");
+  await page.getByLabel("Apply this at your level of responsibility").selectOption("executive");
+  await page.getByLabel(m.tool.fields[0],{exact:true}).fill("Offer a real project assignment with clear criteria.");
+  await page.getByRole("button",{name:"Ask for feedback on this draft"}).click();
+  await page.waitForURL("**/ask?leadershipModule=offer-real-opportunity");
+  await page.getByLabel("Notes for Ask to review").waitFor();
+  assert.equal(requests.length,0,"Draft must wait for learner review before sending");
+  assert.ok((await page.getByLabel("Notes for Ask to review").inputValue()).includes("clear criteria"));
+  await page.getByRole("button",{name:"Ask",exact:true}).click();
+  await page.getByRole("button",{name:"How can I test whether the invitation reached people?"}).click();
+  await page.getByRole("button",{name:"Bring feedback back to my work"}).waitFor();
+  assert.equal(requests.length,2); assert.equal(requests[1].history.length,1);
+  assert.equal(requests[1].leadershipModule,m.id); assert.ok(requests[0].attachment.text.includes("clear criteria"));
+  await page.getByRole("button",{name:"Bring feedback back to my work"}).click();
+  await page.getByText("Feedback brought back from Ask",{exact:true}).waitFor();
+  assert.ok((await page.getByLabel(m.tool.fields[0],{exact:true}).inputValue()).includes("clear criteria"));
+  const download = page.waitForEvent("download");
+  await page.getByRole("button",{name:"Download Word draft"}).click();
+  const file = await download; assert.match(file.suggestedFilename(),/\.docx$/); await file.saveAs(output+"/practice-draft.docx");
+  await page.getByRole("button",{name:"Clear this module's draft"}).click();
+  assert.equal(await page.getByLabel(m.tool.fields[0],{exact:true}).inputValue(),"");
+  await page.reload(); assert.equal(await page.getByLabel("Rehearse and revise your response").inputValue(),"");
+  await page.setViewportSize({width:390,height:844}); await page.goto(base+moduleHref(m.id));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth),"No horizontal overflow at mobile width");
+  await page.screenshot({path:output+"/module-mobile.png"});
+  const illustration = page.locator(".development-figure img"); await illustration.scrollIntoViewIfNeeded();
+  await illustration.evaluate(img=>img.decode());
+  await page.screenshot({path:output+"/module-media-mobile.png"});
+  const audio = page.locator("audio").first();
+  const audioSrc = await audio.getAttribute("src");
+  assert.ok(audioSrc,"Companion podcast has a source");
+  assert.equal((await context.request.get(new URL(audioSrc,base).href,{headers:{range:"bytes=0-100"}})).ok(),true);
+  await page.getByLabel("Ask a question").fill("How could I rehearse this invitation?");
+  await page.getByRole("button",{name:"Ask",exact:true}).click();
+  await page.getByRole("button",{name:"Bring feedback back to my work"}).waitFor();
+  assert.equal(requests.at(-1).leadershipModule,m.id);
+  assert.equal(errors.length,0,errors.join("\n"));
+  const report={modulesChecked:MODULES.length,invalidRoute:404,draftReviewBeforeSubmit:true,askHistory:true,returnFeedback:true,wordExport:true,clearAndReload:true,mobileOverflow:false,compactAskContext:true,pageErrors:errors,askMode:"mocked response for deterministic workflow regression"};
+  writeFileSync(output+"/workflow.json",JSON.stringify(report,null,2)); console.log(JSON.stringify(report));
+} finally {await browser.close();}
