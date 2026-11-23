@@ -6,6 +6,8 @@ import { getStyle, guideDownloads, leadershipStyles, styleGroups, styleHref, sty
 import { currentUnit } from "@/lib/unit";
 import { InTheMoment } from "@/components/in-the-moment";
 import { momentFor } from "@/lib/leadership/in-the-moment";
+import { podcastFor } from "@/lib/leadership/style-podcasts";
+import { StylePodcast } from "@/components/style-podcast";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,6 +48,7 @@ export default async function StylePage({ params }: Props) {
   const related = style.related.map(slug => getStyle(slug)!).filter(Boolean);
   const downloads = guideDownloads(unit.id);
   const moment = momentFor(style.slug, unit.id);
+  const podcast = podcastFor(style.slug);
   const words = JSON.stringify([style.look, style.swot, style.impact]).split(/\s+/).length;
   return <article className="style-page article-layout">
     <header className="style-head article-head">
@@ -53,6 +56,7 @@ export default async function StylePage({ params }: Props) {
       <h1>{style.name}</h1>
       <p className="article-meta"><Link href="/learn/leadership">{section}</Link><span>About a {Math.max(4, Math.round(words / 230))}-minute read</span></p>
       <p className="article-lede">{style.summary}</p>
+      {podcast ? <StylePodcast podcast={podcast} styleName={style.name} /> : null}
       <p>{style.opener}</p>
       <div className="style-brief"><h2>How it affects staff</h2><p>{style.staff}</p></div>
       <nav aria-label="On this page" className="style-contents">
