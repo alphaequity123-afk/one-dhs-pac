@@ -6,6 +6,8 @@ import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
 import { getStyle, styleHref } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
+import { TaskFinder } from "@/components/task-finder";
+import { finderTasks } from "@/lib/task-finder";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +37,8 @@ export default function HomePage() {
     </section>
 
     <div className="pilot-wrap">
+      <TaskFinder tasks={finderTasks(unit)} />
+
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools and communities</h2>
         <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>

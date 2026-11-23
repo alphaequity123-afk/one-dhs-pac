@@ -13,5 +13,6 @@ export default function PreparePage() {
       <p className="planner-lede">Good conversations with communities start before anyone sits down. Answer three short questions and get a plan you can bring with you: what to do beforehand, respectful questions to ask, the access and language arrangements to make, and how to follow through.</p>
     </header>
     <ConversationPlanner />
+    <p className="assume-next">Before you go, <Link href="/minnesota-communities/assumptions">check your assumptions</Link>: twelve that often come up, and what tends to be true instead.</p>
   </div>;
 }

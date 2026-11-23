@@ -220,4 +220,50 @@ export const IN_THE_MOMENT: Record<string, InTheMoment> = {
   },
 };
 
-export const momentFor = (slug: string): InTheMoment | undefined => IN_THE_MOMENT[slug];
+type MomentChange = { situation?: string; question?: string; reflection?: string; tryThisWeek?: string; responses?: Record<string, Partial<Omit<MomentResponse, "id" | "fit">>> };
+
+/**
+ * One DHS versions of the situations that are specific to Disability Services Division work (owner decision 2026-11-22:
+ * One DHS gets DHS situations). Every other situation already fits both applications.
+ */
+const DHS_CHANGES: Record<string, MomentChange> = {
+  coaching: {
+    situation: "A colleague on your team has been asked to lead the monthly check-in with county partners for the first time. Two days before, they tell you they're worried. They have never run a meeting with partners outside DHS, and one county lead is known for pushing back hard. You have twenty minutes free this afternoon.",
+    responses: {
+      "ask-questions": { text: "Spend the time asking questions: what would a good meeting look like to them, what worries them most, and how might they respond if the county lead pushes back. Then agree on one thing they'll try, and a short conversation afterward.", service: "A better-prepared lead listens well, so county partners' concerns are more likely to be heard and acted on, and residents feel the difference." },
+      "take-over": { service: "County partners get a smooth meeting, but your team's capacity to lead these conversations doesn't grow." },
+      "send-script": { service: "A rigid script can leave partners' real concerns unanswered." },
+    },
+  },
+  authoritarian: {
+    situation: "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening.",
+  },
+  transactional: {
+    situation: "Your unit is measured on how many applications are processed each month. One colleague's numbers are lower, and you learn why: she spends extra time arranging interpreters and accessible formats so people can complete the process fully.",
+  },
+  transformational: {
+    situation: "Your team has taken up a new trauma-informed approach to working with the public with real enthusiasm. Now another big change is coming, and two of your most committed people seem exhausted.",
+  },
+  "adaptive-situational": {
+    situation: "Two colleagues are new to reviewing grant agreements with community organizations. One has a background in finance. The other recently came from front-line work in a county office and speaks two languages that several grantees use.",
+    responses: {
+      split: { text: "Give the colleague with the finance background the complex agreements, and the other colleague the simple ones.", feedback: "It matches visible experience, but it may hold back the colleague whose strengths don't fit the usual picture of grant work." },
+      ask: { service: "Grant reviews benefit from front-line and language insight." },
+    },
+  },
+};
+
+function applyChange(moment: InTheMoment, change?: MomentChange): InTheMoment {
+  if (!change) return moment;
+  const { responses, ...rest } = change;
+  return {
+    ...moment,
+    ...rest,
+    responses: moment.responses.map(r => ({ ...r, ...(responses?.[r.id] ?? {}) })),
+  };
+}
+
+export const momentFor = (slug: string, unit: "dhs" | "dsd" = "dsd"): InTheMoment | undefined => {
+  const moment = IN_THE_MOMENT[slug];
+  return moment && unit === "dhs" ? applyChange(moment, DHS_CHANGES[slug]) : moment;
+};
