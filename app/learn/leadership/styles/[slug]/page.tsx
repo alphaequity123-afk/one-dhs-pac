@@ -45,7 +45,7 @@ export default async function StylePage({ params }: Props) {
   const next = leadershipStyles[index + 1];
   const related = style.related.map(slug => getStyle(slug)!).filter(Boolean);
   const downloads = guideDownloads(unit.id);
-  const moment = momentFor(style.slug);
+  const moment = momentFor(style.slug, unit.id);
   const words = JSON.stringify([style.look, style.swot, style.impact]).split(/\s+/).length;
   return <article className="style-page article-layout">
     <header className="style-head article-head">
@@ -83,7 +83,7 @@ export default async function StylePage({ params }: Props) {
       </div>)}
     </section>
 
-    {moment ? <InTheMoment moment={moment} /> : null}
+    {moment ? <InTheMoment moment={moment} kitHref={`/learn/leadership/styles/${style.slug}/team-kit`} /> : null}
 
     <section id="do" aria-labelledby="do-title">
       <h2 id="do-title">What to do</h2>

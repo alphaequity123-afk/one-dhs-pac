@@ -5,7 +5,7 @@ import type { InTheMoment as Moment } from "@/lib/leadership/in-the-moment";
 const FIT_WORDS = { strong: "A strong fit for this moment", partial: "Helps in part", risky: "Likely to backfire" } as const;
 
 /** Choose a response to a realistic situation and see how it lands. Nothing chosen or written here is kept. */
-export function InTheMoment({ moment }: { moment: Moment }) {
+export function InTheMoment({ moment, kitHref }: { moment: Moment; kitHref?: string }) {
   const name = useId();
   const [chosen, setChosen] = useState<string | null>(null);
   const [revealed, setRevealed] = useState<string | null>(null);
@@ -60,5 +60,6 @@ export function InTheMoment({ moment }: { moment: Moment }) {
       <p className="moment-actions"><button type="button" className="button" onClick={() => void copyPlan()}>Copy my plan</button></p>
       <p className="meta" role="status">{note}</p>
     </div> : null}
+    {kitHref ? <p className="moment-kit"><a href={kitHref}>Use this situation with your team</a>: a 20-minute discussion guide you can print.</p> : null}
   </section>;
 }
