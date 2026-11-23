@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource, publishedChildren } from "@/lib/kb/resources";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
+import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
 import { findAddedCourse } from "@/lib/kb/added-courses";
 import { resourceDocument } from "@/lib/downloads/resource";
 import { downloadFileName, downloadFormatDetails, isAnyDownloadFormat, isDownloadFormat, type AnyDownloadFormat, type DownloadFormat, type ResourceDocument } from "@/lib/downloads/model";
@@ -52,7 +53,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const loaded = await getPublishedResource(slug);
   if (!loaded) return problem(404, "This page is not available to download.");
   // Community readings download without researchers' notes, as they read on the page (owner decision 2026-11-22).
-  const resource = loaded.slug.startsWith("community-") ? { ...loaded, body: withoutResearchNotes(loaded.body) } : loaded;
+  const labeled = { ...loaded, title: withoutRetiredLabels(loaded.title), body: withoutRetiredLabels(loaded.body), summary: withoutRetiredLabels(loaded.summary) };
+  const resource = loaded.slug.startsWith("community-") ? { ...labeled, body: withoutResearchNotes(labeled.body) } : labeled;
   const children = await publishedChildren(resource.id);
   // Behind the host's proxy the server sees its own internal address; the forwarded host is the one people use.
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim();
