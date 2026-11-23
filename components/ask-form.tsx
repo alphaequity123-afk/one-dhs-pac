@@ -36,6 +36,14 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget }:
       else setError("The review draft could not be opened. Return to your work and try again.");
     } else if (pending) { setQuestion(pending); setTimeout(() => form.current?.requestSubmit(), 0); }
   }, [compact]);
+  // A suggested question is asked once the box shows it, so the question asked is the one chosen.
+  const pendingSubmit = useRef<string | null>(null);
+  useEffect(() => {
+    if (pendingSubmit.current && question === pendingSubmit.current) {
+      pendingSubmit.current = null;
+      form.current?.requestSubmit();
+    }
+  }, [question]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
