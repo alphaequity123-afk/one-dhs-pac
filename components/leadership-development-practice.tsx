@@ -37,8 +37,10 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
   async function downloadWord() {
     setExporting(true);
     try {
-      const { Document, Packer, Paragraph, HeadingLevel } = await import("docx");
-      const doc = new Document({ title: m.tool.title, description: "Personal leadership practice draft", creator: "People, Access and Culture", styles: { default: { document: { run: { font: "Aptos", size: 24 }, paragraph: { spacing: { after: 160 } } } } }, sections: [{ children: [new Paragraph({ text: m.title, heading: HeadingLevel.TITLE }), ...workText().split("\n\n").slice(1).map(text => new Paragraph(text))] }] });
+      const { Document, Packer, Paragraph, HeadingLevel, TextRun } = await import("docx");
+      const body = (text: string) => new Paragraph({ children: [new TextRun({ text, font: "Arial", size: 22, color: "000000" })], spacing: { after: 100 } });
+      const heading = (text: string) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text, font: "Arial", size: 24, bold: true, color: "000000" })], keepNext: true, spacing: { before: 160, after: 60 } });
+      const doc = new Document({ title: m.tool.title, description: "Personal leadership practice draft", creator: "People, Access and Culture", styles: { default: { document: { run: { font: "Arial", size: 22, color: "000000", language: {value:"en-US"} } } } }, sections: [{ children: [new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({text:m.title.replace(/[^\p{L}\p{N}\s]/gu,""),font:"Arial",size:32,bold:true,color:"000000"})],spacing:{after:160} }), body(m.objective), body(`Responsibility: ${role.title}`), heading("My revised response"), body(draft.response || "Not yet drafted"), ...m.tool.fields.flatMap((field,i)=>[heading(field),body(draft.fields[i] || "Not yet drafted")]), heading("Return to the effects"), body(draft.review || "Not yet reviewed"), heading("Review question"), body(m.review)] }] });
       download(await Packer.toBlob(doc), `${m.id}-practice.docx`); setNotice("Word draft downloaded. It was created in your browser.");
     } catch { setNotice("Word export could not finish. Download the text draft or print this page instead."); }
     finally { setExporting(false); }
