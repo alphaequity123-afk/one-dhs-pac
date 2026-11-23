@@ -6,7 +6,7 @@ import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
 import functionalContexts from "@/data/workforce/functional-context.json";
 import { occupationalContext, workFunctionSignals } from "./occupational-context";
-import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, parseRerank, rerankInput, type Citation, type EvidencePassage } from "./compose";
+import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
   answer: string;
@@ -14,6 +14,8 @@ export type AskResult = {
   outcome: "answered" | "no_evidence" | "unavailable";
   /** Resources the knowledge graph connects to the cited ones, ordered for the reader's job family. */
   related: RelatedResource[];
+  /** Two or three questions the person could usefully ask next (owner decision 2026-11-22). */
+  followUps: string[];
   timings: Record<string, number>;
   retrieved: number;
 };
@@ -49,14 +51,14 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length) {
     t = Date.now();
-    const general = await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + attachment, onProgress);
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + attachment, onProgress));
     mark("answer_ms", t);
-    return finish(question, { answer: general, citations: [], outcome: "answered", timings, retrieved: 0, related: [] }, started, [], family);
+    return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: general.followUps }, started, [], family);
   }
   const fromLibrary = (found: RetrievedPassage[]) => answerFromPassages(found.slice(0, 3).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })));
   if (!aiConfigured()) {
     const library = fromLibrary(passages);
-    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [] }, started, passages, family);
+    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }
 
   t = Date.now();
@@ -96,13 +98,14 @@ export async function ask(question: string, history: Array<{ question: string; a
     mark("answer_ms", t);
     const library = fromLibrary(chosen);
     if (!library.text) throw error;
-    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [] }, started, passages, family);
+    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }
   mark("answer_ms", t);
-  const checked = checkCitations(draft, evidence);
+  const split = splitFollowUps(draft);
+  const checked = checkCitations(split.answer, evidence);
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
-  return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [] }, started, passages, family);
+  return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: split.followUps }, started, passages, family);
 }
 
 /** A long attached document takes the model longer to read: 45 seconds, plus about 10 more per 100,000 characters, up to 4 minutes. */
