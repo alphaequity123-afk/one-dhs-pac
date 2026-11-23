@@ -29,15 +29,15 @@ export const STAGES = [
 export type StageId = typeof STAGES[number]["id"];
 
 export const RESPONSIBILITIES = [
-  { id: "emerging", title: "Emerging or informal leader", task: "Choose a bounded decision you can influence. Identify the person who can authorize a change and obtain their agreement before testing it." },
-  { id: "supervisor", title: "Supervisor or team lead", task: "Apply the practice to a team decision. Make time, authority, accessible participation and follow-up explicit." },
-  { id: "program", title: "Manager or program leader", task: "Trace the effects across teams or service steps. Resolve competing responsibilities and resource the agreed test." },
-  { id: "executive", title: "Director or executive", task: "Examine the policy, funding and accountability conditions behind the case. Sponsor a change and review its effects with people affected." },
+  { id: "emerging", title: "Emerging or informal leader", task: "Start with a decision you can influence. Who could help you turn an idea into action?" },
+  { id: "supervisor", title: "Supervisor or team lead", task: "Bring a team decision to the practice. Consider who has a voice, what support people need and how you will follow up." },
+  { id: "program", title: "Manager or program leader", task: "Look at how a decision affects staff, partners and the people who use the service. What would it take to try a better approach?" },
+  { id: "executive", title: "Director or executive", task: "Consider how policy, funding and leadership decisions shape the conditions people work and live in. What can you change, and how will you know it helped?" },
 ] as const;
 
 export const PROGRAM_GUIDANCE = {
-  sequence: "Work through the six stages in order for a full development sequence. Experienced leaders can review the earlier cases and go deeper where their reasoning or practice needs attention. All modules remain open; tenure and job title do not establish mastery.",
-  pace: "Suggested rhythm: one module each week, with 30–45 minutes for teaching and rehearsal plus time for the work application. Each four-module stage ends with a practice review. A 24-week sequence is an example, not an agency requirement; use a pace that leaves time to try and revisit changes.",
+  sequence: "Follow the six stages from the beginning, or start with a decision you are facing now. Wherever you begin, you can return to the earlier modules as your questions change.",
+  pace: "Try one module a week, allowing 30–45 minutes to learn and practice, plus time to apply what you discover. Take the time you need to revisit what happened before moving on.",
   privacy: "You can connect this learning to your IDI experience in whatever way is useful to you. You will not be asked to share your results, debrief or development plan. When you practice with others, use a fictional example or leave out identifying details.",
   partnership: "Equity work is stronger when leaders, equity professionals, staff and the people affected by a decision work together. Bring their perspectives in while there is still room to make changes, and be clear about who can make the decision and what support will be needed.",
   evidence: "After you try something, come back to it. Ask the people affected what worked and what got in their way. Look at who benefited, who may have been left out and what you might need to change next. Finishing a course is a beginning; the difference shows up in the work that follows.",
