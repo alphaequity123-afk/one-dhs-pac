@@ -101,6 +101,13 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
   .home-hero-video[data-visible="true"] { visibility: hidden; }
 }
 
+/* Featured card base (same as One DSD) */
+.home-water { display: grid; gap: 24px; align-items: center; border: 1px solid var(--od-line); border-radius: 24px; overflow: hidden; background: white; }
+.home-water img { width: 100%; height: auto; }
+.home-water > div { padding: 24px; }
+.home-water .pilot-primary { margin-top: 16px; }
+@media (min-width: 760px) { .home-water { grid-template-columns: 1fr 1fr; } }
+
 /* Owner decision 2026-11-22: unified, polished home. One card surface, one section-label pattern,
    one action style (navy + arrow), one row style. The four-color scale appears only in the styles section. */
 .dsd-home { --u-line: #dfe6ee; --u-radius: 20px; --u-radius-sm: 12px; --u-shadow: 0 1px 2px rgba(11,42,74,.04), 0 18px 40px -24px rgba(11,42,74,.22); --u-shadow-sm: 0 1px 2px rgba(11,42,74,.05); --u-navy: #0b2a4a; --u-muted: #5a6b7d; --u-tint: #f3f7fb; --u-accent: #5f9a1a; }
