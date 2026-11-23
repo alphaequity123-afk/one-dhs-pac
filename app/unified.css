@@ -251,7 +251,7 @@ main .moment-plan-label { display: block; margin-bottom: 6px; color: #4a5a6b; }
 @media (min-width: 760px) { .planner-grid { grid-template-columns: 1fr 1fr; } }
 .planner-grid > div, .planner-reminders { padding: 14px 18px; background: #fff; border: 1px solid #dfe6ee; border-radius: 12px; }
 .planner-grid h3, .planner-reminders h3 { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3f7a0e; }
-.planner-grid ul, .planner-reminders ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; line-height: 1.55; }
+.planner-grid ul, .planner-reminders ul { margin: 0; padding-left: 1.2rem; list-style: disc; display: grid; gap: 6px; line-height: 1.55; }
 .planner-reminders { margin-top: 16px; border-left: 4px solid #5f9a1a; }
 .planner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
 @media print { .site-header, .pac-footer, .planner-step, .planner-actions, .crumbs { display: none !important; } .planner-plan { box-shadow: none; border: 0; } body, main { background: #fff !important; } }
