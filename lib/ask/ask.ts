@@ -3,7 +3,8 @@ import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope"
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
 import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyApplications, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
-import { isDisabilityOutreach } from "./outreach";
+import { divisionQuestions, keepDivisionOutreach, outreachScope } from "./outreach";
+import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availability-update";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
@@ -57,7 +58,16 @@ export async function ask(question: string, history: Array<{ question: string; a
     approved: topics.includes("engagement") && stated.approved,
     advisory: topics.includes("roles") && stated.advisory,
   };
-  const verifyBeforeDisplay = topics.some(topic => ["formal", "engagement", "training", "roles"].includes(topic));
+  const outreach = outreachScope(policyContext);
+  const updateDue = expectsAvailabilityUpdate(question);
+  const applyCaseFacts = (text: string) => {
+    const current = outreach === "division" ? keepDivisionOutreach(text) : text;
+    return updateDue && current.trim() ? completeAvailabilityUpdate(current) : current;
+  };
+  const suggestedQuestions = (questions: string[]) => outreach === "division"
+    ? divisionQuestions(questions)
+    : questions;
+  const verifyBeforeDisplay = updateDue || outreach === "division" || topics.some(topic => ["formal", "engagement", "training", "roles"].includes(topic));
   const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
@@ -66,9 +76,10 @@ export async function ask(question: string, history: Array<{ question: string; a
     policyPracticeGuidance(policyContext),
     policy ? scopeGuidance(scope) : "",
     curriculum ? DEVELOPMENT_ASK_GUIDANCE : "",
-    isDisabilityOutreach(policyContext)
-      ? "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites. If another administration adopts the process, revisit its decision owner, the scope and whether the formal analysis conditions apply."
-      : "",
+    outreach ? "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites." : "",
+    outreach === "division" ? "Keep the answer and suggested questions with the DSD decision described. Identify the division staff who can act. The formal procedure comes from the agency policy." : "",
+    outreach === "adoption" ? "Revisit who can authorize adoption in the new administration, its scope and the common policy conditions that apply." : "",
+    updateDue ? "Agree a reliable time for the employee to update the person on availability, including if the arrangement cannot yet be confirmed. Give a negotiable example, such as asking whether an update by 4 p.m. would work if the employee can meet that time. Use the person’s actual timing if provided. No call or appointment is guaranteed." : "",
   ].filter(Boolean).join("\n");
 
   let t = Date.now();
@@ -78,15 +89,20 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length && !policy) {
     t = Date.now();
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment, onProgress));
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment, verifyBeforeDisplay ? undefined : onProgress));
+    general.answer = applyCaseFacts(general.answer);
+    if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
     mark("answer_ms", t);
-    return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: general.followUps }, started, [], family);
+    return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: suggestedQuestions(general.followUps) }, started, [], family);
   }
   const fromLibrary = (found: RetrievedPassage[]) => answerFromPassages(found.slice(0, 3).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })));
   const fromPolicyOrLibrary = (found: RetrievedPassage[]) => {
-    if (!policy) return fromLibrary(found);
+    if (!policy) {
+      const library = fromLibrary(found);
+      return { ...library, text: applyCaseFacts(library.text) };
+    }
     return {
-      text: policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext) + (scope.advisory ? " Confirm who is assigned to complete the analysis before accepting responsibility for it." : ""),
+      text: applyCaseFacts(policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext) + (scope.advisory ? " Confirm who is assigned to complete the analysis before accepting responsibility for it." : "")),
       citations: [{ n: 1, passageId: null, title: policy.title, parentTitle: null, slug: policy.slug, excerpt: policy.content, sourceUrl: policy.sourceUrl }],
     };
   };
@@ -136,12 +152,12 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  const complete = completePolicyAnswer(clarifyPolicyAttribution(policy ? keepStatedScope(split.answer, scope) : split.answer, policy), evidence, topics);
+  const complete = completePolicyAnswer(clarifyPolicyAttribution(applyCaseFacts(policy ? keepStatedScope(split.answer, scope) : split.answer), policy), evidence, topics);
   const checked = checkCitations(complete.answer, complete.evidence);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
-  return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: split.followUps }, started, passages, family);
+  return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: suggestedQuestions(split.followUps) }, started, passages, family);
 }
 
 /** A long attached document takes the model longer to read: 45 seconds, plus about 10 more per 100,000 characters, up to 4 minutes. */

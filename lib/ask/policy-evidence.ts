@@ -1,5 +1,5 @@
 import type { EvidencePassage } from "./compose";
-import { isDisabilityOutreach } from "./outreach";
+import { outreachScope } from "./outreach";
 
 export const DHS_EQUITY_POLICY_URL = "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf";
 export const DHS_EQUITY_POLICY_SLUG = "department-of-human-services-equity-policy-policy-summary";
@@ -17,7 +17,7 @@ type Topic = keyof typeof passages;
 
 // Applications are unnumbered learning advice, separate from the document Ask cites.
 const applications: Record<Topic, string> = {
-  scope: "Check the receiving area's program rules and who owns its decision. A division learning guide cannot authorize adoption elsewhere.",
+  scope: "For DSD disability outreach, identify the DSD decision owner. The agency Equity Policy sets the formal-analysis conditions, and the division guide supports the work.",
   formal: "Coaching questions can help staff prepare. Answering them alone does not establish that the specified instrument accompanies the decision. If a customized tool is selected, include the completed tool with the proposal. Staff can consult the toolkit user guide for help. This guidance is separate from the required instrument.",
   engagement: "Ask what a participant can still change. They might test an invitation in their preferred format or help design a callback process. A meeting after approval cannot establish that people influenced the earlier decision.",
   roles: "Check who can commit staffing or funding. Being asked for equity advice does not by itself establish an operational assignment or a person's job title.",
@@ -26,7 +26,10 @@ const applications: Record<Topic, string> = {
 };
 
 export function policyApplications(question: string): string {
-  return policyTopics(question).map(topic => applications[topic]).join(" ");
+  const adoption = outreachScope(question) === "adoption";
+  return policyTopics(question).map(topic => topic === "scope" && adoption
+    ? "For adoption, confirm the receiving administration’s decision owner and applicable program rules. Check the common policy’s formal-analysis conditions for this new decision."
+    : applications[topic]).join(" ");
 }
 
 export function policyTopics(question: string): Topic[] {
@@ -38,7 +41,7 @@ export function policyTopics(question: string): Topic[] {
     && /\b(?:toolkit|trainings?|courses?|learning|leadership case|decision record|staff commitment)\b/i.test(question)
     && (!/\b(?:licen[cs]ure|continuing education|CLE|CME|academic credits?|college credits?)\b/i.test(question) || /\b(?:DHS|DSD|Equity Analysis Toolkit)\b/i.test(question));
   const assignedWaiver = authority && /\bwaiv\w*\b/i.test(question) && /\b(?:annual|yearly|assigned)\b/i.test(question) && /\b(?:training|assignment|exercise|Toolkit)\b/i.test(question);
-  const outreach = isDisabilityOutreach(question);
+  const outreach = outreachScope(question);
   const engagement = /\b(?:outreach|community (?:partners?|input|members?|engagement)|community-led)\b/i.test(question)
     && /\b(?:process|polic(?:y|ies)|formation|design|decision|adopt\w*|approv\w*|draft\w*|involv\w*)\b/i.test(question);
   const roles = /\bequity (?:professionals?|directors?|consultants?|committees?|advisors?)\b/i.test(question) && (authority || decision || /\bown\w*\b/i.test(question));
@@ -46,7 +49,7 @@ export function policyTopics(question: string): Topic[] {
     && /\b(?:closure rate|closed on time|clos(?:ed|ing) (?:more|inquiries)|service measure|on.time closures|callback wait|(?:median|average) (?:callback )?wait(?:ing)?(?: time)?)\b/i.test(question);
   const topics: Topic[] = [];
   if (credit || assignedWaiver) topics.push("training");
-  const transfer = outreach && /\b(?:(?:another|other|receiving|different|second|additional) (?:administration|division|area|unit)|across (?:administrations|divisions|units))\b/i.test(question);
+  const transfer = outreach === "adoption";
   if ((authority && decision && longTerm) || transfer) topics.push("formal");
   if (outreach) topics.push("scope");
   if (roles) topics.push("roles");

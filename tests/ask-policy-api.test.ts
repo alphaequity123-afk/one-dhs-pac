@@ -27,7 +27,7 @@ async function request(question: string, history: { question: string; answer: st
   if (!stream) return response.json();
   const events = (await response.text()).trim().split("\n").map(line => JSON.parse(line));
   expect(events.at(-1).type).toBe("done");
-  return events.at(-1);
+  return { ...events.at(-1), streamedAnswer: events.filter(event => event.type === "text").map(event => event.delta).join("") };
 }
 
 beforeEach(() => {
@@ -191,4 +191,64 @@ it("retains an optional indicator without assigning agency-wide authority to the
   expect(result.answer).toContain("suggested indicator");
   expect(result.answer).not.toContain("applies agency-wide");
   expect(result.citations[0].slug).toBe("division-measures");
+});
+
+const presentDSD = "I’m supporting a One DSD change to disability outreach. I opened One DHS. Which program should I use, and whose policy applies?";
+const receiving = "If another administration adopts the same process later, whose decision do I need to revisit?";
+const askForCall = "They want a call this evening. What can I promise before I know who is available?";
+const invitationHistory = [{ question: "A person says the written invitation is hard to use. What can I do today?", answer: "Ask which contact format works." }];
+
+it.each([false, true])("corrects both decision scope and suggested questions in the existing learner flow (stream=%s)", async stream => {
+  services.writer.mockImplementationOnce(async ({onDelta}) => {
+    const draft = "Use the One DSD guide. Confirm the actual decision owner and whether the receiving area requires a formal equity analysis. [1]\n\nQuestions to explore next:\n- Does the receiving area require a formal equity analysis for this change?\n- What if another administration adopts the same change?\n- Who owns this DSD outreach decision?";
+    onDelta?.(draft);
+    return draft;
+  });
+  const initial = await request(presentDSD, [], stream);
+  if (stream) expect(initial.streamedAnswer).toBe(initial.answer);
+  expect(initial.answer).not.toMatch(/receiving area/i);
+  expect(initial.answer).toContain("this DSD change meets the DHS Equity Policy");
+  expect(initial.followUps.join(" ")).not.toMatch(/receiving|another administration/i);
+  expect(initial.followUps).toContain("Who owns this DSD outreach decision?");
+  expect(initial.navigation).toEqual([{title:"One DSD disability outreach guide",href:DSD_OUTREACH_GUIDE}, {title:"DHS Equity Policy",href:DHS_EQUITY_POLICY_URL+"#page=1"}]);
+  expect(services.writer.mock.calls[0][0].instructions).not.toMatch(/receiving administration|revisit who can authorize adoption/i);
+  services.writer.mockResolvedValueOnce("Confirm who can decide in the receiving administration. [1]\n\nQuestions to explore next:\n- What can the receiving administration decide?");
+  const next = await request(receiving, [{question:presentDSD,answer:initial.answer}], stream);
+  expect(next.answer).toContain("receiving administration");
+  expect(next.followUps).toContain("What can the receiving administration decide?");
+  expect(next.navigation[1].href).toBe(DHS_EQUITY_POLICY_URL+"#page=3");
+  expect(next.citations[0].sourceUrl).toBe(next.navigation[1].href);
+});
+it.each([false, true])("adds a reliable time to report back in the recorded callback exchange (stream=%s)", async stream => {
+  const draft = "I’ll check whether someone is available this evening and let you know. Only give a specific callback time if you control it or have confirmed it. [1]";
+  services.writer.mockImplementationOnce(async ({onDelta}) => { onDelta?.(draft); return draft; });
+  const response = await request(askForCall,invitationHistory,stream);
+  if (stream) expect(response.streamedAnswer).toBe(response.answer);
+  expect(response.answer).not.toBe(draft);
+  expect(response.answer).toMatch(/\b(?:when|by|time for|time to)\b.{0,110}\b(?:update|confirm|hear back|report back)|\b(?:update|confirm|hear back|report back)\b.{0,75}\b(?:when|by|time)\b/i);
+  expect(response.answer).toContain("Only give a specific callback time");
+});
+
+it("continues to give a time to hear back with no retrieved passage and when the provider is offline", async () => {
+  services.retrieve.mockResolvedValue({ passages: [] });
+  services.writer.mockImplementationOnce(async ({onDelta}) => {
+    const draft = "Check who can make the call before you promise coverage.";
+    onDelta?.(draft);
+    return draft;
+  });
+  const general = await request(askForCall,invitationHistory,true);
+  expect(general.streamedAnswer).toBe(general.answer);
+  expect(general.answer).toContain("Would it work if I update you by 4 p.m.");
+  services.configured.mockReturnValue(false);
+  services.retrieve.mockResolvedValue({passages:[{passageId:301,resourceId:"invitation",slug:"accessible-invitations",title:"Accessible invitations",heading:"Contact options",parentTitle:null,sourceUrl:null,content:"Ask before promising an evening telephone appointment. Check which contact arrangement works for the person."}]});
+  const fallback = await request(askForCall,invitationHistory);
+  expect(fallback.answer).toContain("Would it work if I update you by 4 p.m.");
+  expect(fallback.citations[0].excerpt).not.toContain("Would it work if I update you by 4 p.m.");
+});
+
+it("keeps a DSD decision local when a colleague from another unit only helps arrange outreach", async () => {
+  const q="I opened One DHS to plan disability outreach for DSD. Another unit is helping schedule a meeting. Which guide should I use?";
+  const result=await request(q);
+  expect(result.navigation[1].href).toBe(DHS_EQUITY_POLICY_URL+"#page=1");
+  expect(services.writer.mock.calls[0][0].instructions).not.toMatch(/receiving administration|revisit who can authorize adoption/i);
 });
