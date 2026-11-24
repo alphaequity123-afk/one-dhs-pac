@@ -1,6 +1,7 @@
 import "server-only";
+import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
-import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
+import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyApplications, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
 import { isDisabilityOutreach } from "./outreach";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
@@ -49,6 +50,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   const searchQuestion = history.length ? `${history.slice(-1)[0].question} ${question}` : question;
   const policyContext = policyQuestion(question, history.at(-1)?.question);
   const policy = policyEvidence(policyContext);
+  const topics = policyTopics(policyContext);
+  const verifyBeforeDisplay = topics.some(topic => ["formal", "engagement", "training", "roles"].includes(topic));
   const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
@@ -76,7 +79,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const fromPolicyOrLibrary = (found: RetrievedPassage[]) => {
     if (!policy) return fromLibrary(found);
     return {
-      text: policy.content.split("\n\n").map(section => section + " [1]").join("\n\n"),
+      text: policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext),
       citations: [{ n: 1, passageId: null, title: policy.title, parentTitle: null, slug: policy.slug, excerpt: policy.content, sourceUrl: policy.sourceUrl }],
     };
   };
@@ -114,7 +117,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const evidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
   t = Date.now();
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment, onProgress); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment, verifyBeforeDisplay ? undefined : onProgress); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     if (options.attachment) throw error;
@@ -126,8 +129,9 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  const complete = completePolicyAnswer(split.answer, evidence, policyTopics(policyContext));
+  const complete = completePolicyAnswer(clarifyPolicyAttribution(split.answer, policy), evidence, topics);
   const checked = checkCitations(complete.answer, complete.evidence);
+  if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
   return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: split.followUps }, started, passages, family);

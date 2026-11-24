@@ -1,0 +1,34 @@
+import type { EvidencePassage } from "./compose";
+
+/** An instructional example must not be attributed to the text of the published policy. */
+export function clarifyPolicyAttribution(answer: string, policy: EvidencePassage | undefined): string {
+  if (!policy) return answer;
+  return answer.replace(/[^.!?\n]+[.!?](?:[ \t]*\[\d+\])*/g, sentence => {
+    // The policy covers assigned training. It does not address credit for this program’s voluntary cases.
+    if (/\b(?:the |DHS Equity )policy\s+(?:(?:explicitly|specifically|also)\s+)*(?:separates|distinguishes)\b/i.test(sentence)
+      && /\bvoluntary\b/i.test(sentence) && /\b(?:assigned|annual|required)\s+(?:toolkit )?training\b/i.test(sentence)) {
+      return (sentence.match(/^\s*/)?.[0] ?? "") + "DHS assigns training through the agency learning platform and documents it annually in the staff training record [" + policy.n + "]. Completing a voluntary leadership case alone does not establish credit for that assignment.";
+    }
+    // Preserve accurate statements about implementation or planning in the same sentence.
+    const resourceDuty = /\b(?:and|but)\s+(?:also\s+)?(?:must|is required to|has to)\s+confirm\s+(?:operational\s+)?ownership and resources\b/i;
+    if (/\bmanagement promotes equity in (?:strategic )?planning\b/i.test(sentence) && resourceDuty.test(sentence)) {
+      return sentence.replace(resourceDuty, "[" + policy.n + "]. For this change, ask the decision owner who can authorize staffing or funding and who will carry out the work")
+        .replace(/(carry out the work)\.?[ \t]*(?:\[\d+\][ \t]*)+\.?$/, "$1.");
+    }
+    const claim = /\b(?:the |DHS Equity )policy\s+(?:(?:expressly|specifically|explicitly|also)\s+)*(?:says|states|recognizes|names|lists|identifies|prescribes)\b/i.test(sentence)
+      || /\bpolicy\b[^.!?\n]{0,180}\band\s+(?:(?:specifically|expressly|explicitly)\s+)?(?:recognizes|names|lists|identifies|prescribes)\b/i.test(sentence);
+    if (!claim) return sentence;
+    const prefix = sentence.match(/^\s*/)?.[0] ?? "";
+    const cite = " [" + policy.n + "].";
+    if (/\b(?:coaching|learning[- ]activity|discussion prompts?)\b/i.test(sentence) && /\b(?:questions?|prompts?|instrument)\b/i.test(sentence)) {
+      return prefix + "Page 3 identifies the instruments that must accompany a qualifying proposal" + cite + " Coaching questions can help prepare that work. Answering them alone does not complete the analysis.";
+    }
+    if (/\b(?:callback|invitations?|timing)\b/i.test(sentence) && /\b(?:choices?|implementation|after approval|after another decision)\b/i.test(sentence)) {
+      return prefix + "The policy calls for community engagement during the formation of practices and procedures" + cite + " An invitation, meeting time or callback arrangement is a practical example when that choice remains open.";
+    }
+    if (/\b(?:after approval|after the decision|post[- ]approval)\b/i.test(sentence) && /\b(?:meeting|session)\b/i.test(sentence)) {
+      return prefix + "The policy calls for community engagement during the formation of practices and procedures" + cite + " A meeting after approval cannot show that attendees shaped the earlier decision.";
+    }
+    return sentence;
+  });
+}

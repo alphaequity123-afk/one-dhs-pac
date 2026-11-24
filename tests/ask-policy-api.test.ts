@@ -40,7 +40,7 @@ it.each([false, true])("uses the controlling passage with a stale prior reply in
   const result=await request("My supervisor liked my decision record. Does that establish credit?", [{ question: earlier, answer: stale }], stream);
   const input=services.writer.mock.calls[0][0].input;
   expect(input).not.toContain(stale);
-  expect(input).toContain("electronic agreement");
+  expect(input).toContain("electronically sign their agreement");
   expect(result.citations).toHaveLength(1);
   expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL+"#page=5");
 });
@@ -50,7 +50,10 @@ it.each(["unconfigured", "failed"])("returns supported training guidance when th
   const result=await request(earlier);
   expect(result.answer).not.toContain(stale);
   expect(result.answer).toContain("training record");
-  expect(result.answer).toContain("acknowledgement");
+  expect(result.answer).toContain("annual staff commitment");
+  expect(result.answer).toContain("electronically sign their agreement");
+  expect(result.answer).toContain("**Applying the policy**");
+  expect(result.citations[0].excerpt).not.toContain("manager-approved");
   expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL+"#page=5");
 });
 it.each([false,true])("sends an actionable division handoff along with the primary policy (%s)", async stream => {
@@ -101,4 +104,45 @@ it("separates the governance partnership from an advisor's operational assignmen
   services.writer.mockResolvedValueOnce("The equity director and Equity Committee jointly implement the policy and toolkit. [1]");
   const addressed = await request(question);
   expect(addressed.answer.match(/Equity Committee/g)).toHaveLength(1);
+});
+
+it.each([
+  ["The policy specifically says questions from a learning activity do not replace that required instrument.[1]", "Coaching questions can help prepare"],
+  ["The policy expressly says learning-activity questions do not replace the instrument.[1]", "Coaching questions can help prepare"],
+  ["The DHS Equity Policy says a meeting after approval cannot establish that participants shaped the original decision. [1]", "A meeting after approval cannot show"],
+  ["The DHS Equity Policy supports meaningful engagement while choices remain open and specifically recognizes invitation, timing and callback design as choices that may still be influenced after another decision is approved. [1]", "is a practical example"],
+])("checks the published attribution before showing policy text in the streamed answer: %s", async (claim, repaired) => {
+  services.writer.mockImplementationOnce(async (options: { onDelta?: (s: string) => void }) => {
+    const draft = claim + " Ask who can change the plan.\n\nQuestions to explore next:\n- Who will follow up?";
+    options.onDelta?.(draft);
+    return draft;
+  });
+  const response = await POST(new Request("http://test.local/api/ask", {
+    method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
+    body: JSON.stringify({question: "Our director will approve next year's outreach procedure. What does the equity policy require?"}),
+  }));
+  const events = (await response.text()).trim().split("\n").map(line => JSON.parse(line));
+  const result = events.at(-1);
+  expect(result.type).toBe("done");
+  expect(result.answer).toContain(repaired);
+  expect(result.answer).toContain("Ask who can change the plan.");
+  expect(events.filter(e => e.type === "text").map(e => e.delta).join("")).toBe(result.answer);
+  expect(result.followUps).toEqual(["Who will follow up?"]);
+  expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
+  expect(result.citations[0].excerpt).not.toMatch(/coaching|learning.activity|invitation|callback/i);
+});
+
+it.each([
+  [earlier, "The DHS Equity Policy separates voluntary leadership work from assigned training, which is delivered through the agency learning platform and documented annually in your training record; it does not provide a manager-approved credit exception.[1]", "Completing a voluntary leadership case alone does not establish credit", "#page=5"],
+  ["I’m the equity professional advising on a proposed yearlong service change. The manager asked me to own the fix.", "The area equity director and Equity Committee implement the policy and toolkit together; management promotes equity in planning and must confirm ownership and resources.[1]", "For this change, ask the decision owner", "#page=3"],
+])("keeps local operational advice out of the official credit and role duties (%s)", async (question, claim, correction, page) => {
+  services.writer.mockResolvedValueOnce(claim);
+  const result=await request(question);
+  expect(result.answer).toContain(correction);
+  expect(result.answer).not.toContain(claim);
+  expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL+page);
+  if (page==="#page=3") {
+    expect(result.answer).toContain("Equity Committee implement the policy and toolkit together");
+    expect(result.answer).toContain("management promotes equity in planning");
+  }
 });

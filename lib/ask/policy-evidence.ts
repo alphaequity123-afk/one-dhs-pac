@@ -4,15 +4,30 @@ import { isDisabilityOutreach } from "./outreach";
 export const DHS_EQUITY_POLICY_URL = "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf";
 export const DHS_EQUITY_POLICY_SLUG = "department-of-human-services-equity-policy-policy-summary";
 
+// Numbered Ask evidence contains only a reading of the published policy.
 const passages = {
-  scope: [1, "The published DHS Equity Policy applies to all DHS employees, including Disability Services Division employees. Other program rules may also apply. A division's learning guide does not set department policy."],
-  formal: [3, "An action with prolonged or long-term impact scheduled for approval by a supervisor, manager, director, assistant or deputy commissioner, or the commissioner requires a formal equity analysis. It must be accompanied by the DHS Equity Analysis or Equity Scan within the DHS Equity Analysis Toolkit, or a customized tool developed in consultation with an equity director. Questions from a learning activity do not replace that instrument. For other actions, employees still apply an equity lens in daily work."],
-  engagement: [3, "The policy calls for authentic, meaningful and ongoing community engagement and inclusion during the formation of new or recurring policies, practices and procedures. A meeting after approval cannot establish that people shaped the original decision. The invitation, timing or callback design may still be open to their influence. One practical option before approval is to have people who use the service test an open choice, with the communication support they prefer. Report back on their input and identify any unresolved barriers for the decision owner."],
-  roles: [4, "On request, the business area's equity director advises the employees completing an analysis. Page 1 places implementation of the policy and toolkit with equity directors in partnership with their area's Equity Committee. Management promotes equity in planning and encourages staff to apply an equity lens daily. Being consulted does not establish a person's title, spending authority or responsibility for the operational change. Confirm who can authorize staff time, funding and implementation."],
-  training: [5, "DHS assigns Equity Analysis Toolkit training through the agency learning platform and documents it annually in each employee's training record. Page 4 separately requires the annual staff commitment and electronic agreement to use the Toolkit. A voluntary leadership case, saved work or a supervisor's praise does not establish credit or complete either acknowledgement. Check the official record and ask the contact responsible for the assignment to verify any separate designation. The published policy does not establish a manager-approved credit exception."],
-  outcomes: [2, "Employees communicate how equity impacts are reviewed and what results decisions have. Page 3 calls for measurable outcomes. The policy does not specify a callback indicator. As an evaluation choice, distinguish a count from a rate, establish the denominator and time period, check how participating programs define closure, and hear from the people who still wait. Evaluation methods serve different purposes. Report a median wait in units of time, such as minutes or hours. To show the share served within a target, name the numerator, eligible denominator and observation period. These are examples of measurement choices."],
+  scope: [1, "The DHS Equity Policy applies to all DHS employees, including Disability Services Division employees. Vendors, contractors, grantees and volunteers may have responsibilities through their agreements with DHS."],
+  formal: [3, "Formal equity analysis is required for an action with prolonged or long-term impact scheduled for approval by a supervisor, manager, director, assistant or deputy commissioner, or the commissioner. The action must be accompanied by the DHS Equity Analysis or Equity Scan within the DHS Equity Analysis Toolkit, or by a customized tool developed in consultation with an equity director for relevance to the business area. The policy directs staff to the toolkit user guide."],
+  engagement: [3, "The policy calls for authentic, meaningful and ongoing community engagement and inclusion during the formation of new or recurring policies, practices, procedures, committees and groups. Each administration or area should work with its Equity Director and Equity Committee to create goals with measurable outcomes for these objectives."],
+  roles: [4, "The business area's equity director advises employees who are completing an analysis if requested. Page 1 places implementation of the policy and tool with DHS equity directors in partnership with the administration or area’s Equity Committee. Management promotes equity in strategic planning and encourages staff to apply an equity lens in daily work."],
+  training: [5, "DHS assigns Equity Analysis Toolkit training through its agencywide learning and development platform and documents the training annually on the staff training record. Page 4 requires employees to complete the annual staff commitment for advancing equity and electronically sign their agreement to use the toolkit."],
+  outcomes: [2, "Employees communicate how equity impacts are reviewed and what results the agency's policies, practices, procedures, rules, budgets and decisions have. Page 3 calls for administrations or areas to work with their equity directors and Equity Committees to create goals with measurable outcomes."],
 } as const;
 type Topic = keyof typeof passages;
+
+// Applications are unnumbered learning advice, separate from the document Ask cites.
+const applications: Record<Topic, string> = {
+  scope: "Check the receiving area's program rules and who owns its decision. A division learning guide cannot authorize adoption elsewhere.",
+  formal: "Coaching questions can help staff prepare. Answering them alone does not establish that the specified instrument accompanies the decision. If a customized tool is selected, include it with the proposal.",
+  engagement: "Ask what a participant can still change. They might test an invitation in their preferred format or help design a callback process. A meeting after approval cannot establish that people influenced the earlier decision.",
+  roles: "Check who can commit staffing or funding. Being asked for equity advice does not by itself establish an operational assignment or a person's job title.",
+  training: "Check the official record and ask the authorized training contact about the assignment. The published procedure does not establish a manager-approved credit exception for a voluntary case.",
+  outcomes: "Report median waiting time in minutes or hours and the number of requests still open. A higher count alone cannot demonstrate faster service. Compare like periods, eligibility and rates before claiming that timeliness improved.",
+};
+
+export function policyApplications(question: string): string {
+  return policyTopics(question).map(topic => applications[topic]).join(" ");
+}
 
 export function policyTopics(question: string): Topic[] {
   const named = /\b(?:equity (?:policy|analysis|toolkit|scan)|formal equity review)\b/i.test(question);
@@ -46,11 +61,12 @@ export function policyTopics(question: string): Topic[] {
 export function policyPracticeGuidance(question: string): string {
   const topics = policyTopics(question);
   const guidance: string[] = [];
+  if (topics.length) guidance.push("The numbered policy reading is the authority. The following is unnumbered program guidance for applying it. Attribute only what the published policy actually says to that document. Explain a practical inference in your own voice, naming it as a proposed approach when useful. " + policyApplications(question));
   if (topics.includes("formal") && topics.includes("engagement")) {
     guidance.push("For a proposed public-facing change, tell the learner how to invite a person affected to test a real choice before approval, in a format they choose. Carry the person's concern and any unresolved barrier to the decision owner with the analysis. Identify this as an application of the engagement objective, distinct from the required instrument.");
   }
   if (topics.includes("roles")) {
-    guidance.push("Explain who does which work: the area equity director and Equity Committee implement the policy and toolkit together (page 1); the equity director advises employees doing an analysis on request (page 4); management promotes equity in planning and confirms who owns the operating change and resources. Ask who holds authority in this case. Do not assume the person seeking advice is the designated equity director.");
+    guidance.push("Explain who does which work: the area equity director and Equity Committee implement the policy and toolkit together (page 1); the equity director advises employees doing an analysis on request (page 4); management promotes equity in planning. As practical advice, ask who owns the operating change and controls its resources. The policy does not prescribe an operational ownership or funding confirmation. Ask who holds authority in this case. Do not assume the person seeking advice is the designated equity director.");
   }
   if (topics.includes("outcomes")) {
     guidance.push("Specify the unit for each proposed measure. Report counts as numbers, durations such as a median wait in minutes or hours, and proportions as a numerator over an eligible denominator. State the observation period separately. Use the learner's actual figures or placeholders. Do not instruct the reader to express every measure as a rate. Define the two events used to measure elapsed time and report unresolved requests separately. Verify what a cited toolkit actually lists. Successful service connection and a person's report that they could take the next step are distinct measures; present the latter as a proposed check unless the cited source specifically lists it.");
