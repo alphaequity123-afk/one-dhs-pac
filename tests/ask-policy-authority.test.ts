@@ -262,3 +262,48 @@ it("keeps a superseded policy attribution out of streamed text as well as the fi
   expect(chunks.join("")).toBe(result.answer);
   expect(result.answer).not.toContain("expressly says");
 });
+
+it.each([
+  "Respond by accepting the equity-analysis role without accepting unsupported operational or approval authority:",
+  "Respond by accepting the analysis and advisory work—not unconfirmed operational ownership or approval authority.",
+  "Accept the formal analysis assignment.",
+])("does not assign the learner an analysis role in a heading or sentence: %s", async opening => {
+  const q = "I’m the equity professional advising on a proposed yearlong service change. The manager asked me to own the fix. How should I respond?";
+  const draft = opening + "\n\nI can document the equity concern and offer options. [1]";
+  provider.mockImplementationOnce(async (options: { onDelta?: (delta: string) => void }) => {options.onDelta?.(draft); return draft;});
+  const chunks: string[] = [];
+  const result = await ask(q, [], event => { if (event.type === "text") chunks.push(event.delta); });
+  expect(chunks.join("")).toBe(result.answer);
+  expect(result.answer).toContain("Ask who has been assigned to complete the formal analysis");
+  expect(result.answer).toContain("I can document the equity concern and offer options.");
+  expect(result.answer).not.toContain(opening);
+  expect(result.answer.match(/Equity Committee/g)).toHaveLength(1);
+  expect(result.citations.some(c => c.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=1")).toBe(true);
+  expect(provider.mock.calls.at(-1)![0].instructions).toContain("before suggesting the learner take that work");
+});
+
+it("retains the completed outreach decision and the real invitation and callback choices", async () => {
+  const q = "Our outreach process was approved yesterday. Can Friday’s information session count as community input into the decision?";
+  const draft = "Not unless the underlying decision is still open. Friday’s session can still inform an invitation or callback change. [1]";
+  provider.mockResolvedValueOnce(draft);
+  const result = await ask(q);
+  expect(result.answer).toContain("The session cannot change the decision already approved.");
+  expect(result.answer).toContain("an invitation or callback change.");
+  expect(result.answer).not.toContain("underlying decision");
+  expect(provider.mock.calls.at(-1)![0].instructions).toContain("named decision was approved");
+});
+
+it.each([
+  " and follow the Toolkit user guide.[1]",
+  ", following the Toolkit user guide.[1]",
+])("distinguishes required analysis from additional help in the user guide: %s", async ending => {
+  const q = "For this permanent service change going to the director, what equity analysis does the policy require?";
+  const requirement = "The action must be accompanied by the Equity Analysis, Equity Scan or a customized tool developed in consultation with an equity director";
+  provider.mockResolvedValueOnce(requirement + ending);
+  const result = await ask(q);
+  expect(result.answer).toContain(requirement);
+  expect(result.answer).not.toContain(ending);
+  expect(result.answer).toMatch(/further guidance/i);
+  expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
+  expect(policyEvidence(q)?.content).toContain("offers further guidance on applying an analysis or scan");
+});

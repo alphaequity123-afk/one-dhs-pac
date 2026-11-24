@@ -5,6 +5,12 @@ export function clarifyPolicyAttribution(answer: string, policy: EvidencePassage
   if (!policy) return answer;
   return answer.replace(/[^.!?\n]+[.!?](?:[ \t]*\[\d+\])*/g, sentence => {
     const formal = policy.content.includes("Formal equity analysis is required");
+    if (formal && /\bmust be accompanied by\b/i.test(sentence)) {
+      const extraDuty = /[, ]+(?:and\s+(?:(?:must|should)\s+)?(?:follow|consult)|following|consulting)\s+the\s+(?:(?:DHS Equity Analysis )?Toolkit[’'’]?s?\s*[-–—]?\s*)?User Guide\b/i;
+      if (extraDuty.test(sentence)) {
+        return sentence.replace(extraDuty, ". [" + policy.n + "] The toolkit user guide offers further guidance on applying an analysis or scan");
+      }
+    }
     const treatsPromptsAsException = /\b(?:unless|except (?:if|when)|only if)\b[^.!?\n]{0,100}\b(?:part of|included in|incorporated (?:in|into)|built into|integrated (?:in|into))\b[^.!?\n]{0,75}\b(?:instruments?|tools?|analysis|scan)\b/i.test(sentence);
     if (formal && treatsPromptsAsException && /\b(?:questions?|prompts?|completing them|answering them)\b/i.test(sentence)) {
       return (sentence.match(/^\s*/)?.[0] ?? "") + "Even when coaching questions appear in the tool, complete the applicable instrument and include it with the proposal. [" + policy.n + "]";

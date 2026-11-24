@@ -1,4 +1,5 @@
 import "server-only";
+import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
 import { isDisabilityOutreach } from "./outreach";
@@ -52,6 +53,11 @@ export async function ask(question: string, history: Array<{ question: string; a
   const policyContext = policyQuestion(question, history.at(-1)?.question);
   const policy = policyEvidence(policyContext);
   const topics = policyTopics(policyContext);
+  const stated = coachingScope(policyContext);
+  const scope = {
+    approved: topics.includes("engagement") && stated.approved,
+    advisory: topics.includes("roles") && stated.advisory,
+  };
   const verifyBeforeDisplay = topics.some(topic => topic === "formal" || topic === "engagement" || topic === "roles");
   // Keep the learner's facts while avoiding a previous answer reintroducing a superseded credit exception.
   const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
@@ -62,7 +68,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     ? "For disability outreach, refer to the One DSD disability outreach guide alongside the answer. The DHS Equity Policy applies across the department. Help the learner keep their decision record open while checking the guide, for example by opening the guide in a second tab. " +
       (currentUnit().id === "dsd" ? "Confirm the decision owner and program rules before a different administration adopts division guidance." : "Explain the move to the One DSD site. Working notes stay in the current site.")
     : "";
-  const leadershipGuidance = [curriculum ? DEVELOPMENT_ASK_GUIDANCE : "", outreachGuidance, policyPracticeGuidance(policyContext)].filter(Boolean).join("\n");
+  const leadershipGuidance = [curriculum ? DEVELOPMENT_ASK_GUIDANCE : "", outreachGuidance, policyPracticeGuidance(policyContext), policy ? scopeGuidance(scope) : ""].filter(Boolean).join("\n");
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
@@ -77,7 +83,10 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   const fromLibrary = (found: RetrievedPassage[]) => {
     const library = answerFromPassages(withPolicyEvidence(found.slice(0, 3).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy));
-    if (policy) library.text += "\n\n**Applying the policy**\n\n" + policyApplications(policyContext);
+    if (policy) {
+      library.text += "\n\n**Applying the policy**\n\n" + policyApplications(policyContext);
+      if (scope.advisory) library.text += " Confirm who is assigned to complete the analysis before accepting responsibility for it.";
+    }
     return library;
   };
   if (!aiConfigured()) {
@@ -126,7 +135,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  const complete = completePolicyAnswer(clarifyPolicyAttribution(split.answer, policy), evidence, topics);
+  const complete = completePolicyAnswer(clarifyPolicyAttribution(policy ? keepStatedScope(split.answer, scope) : split.answer, policy), evidence, topics);
   const checked = checkCitations(complete.answer, complete.evidence);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
