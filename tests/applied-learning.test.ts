@@ -39,6 +39,11 @@ describe("feedback returned to work", () => {
     expect(readAskFeedback(JSON.stringify(feedback))).toEqual(feedback);
     expect(askFeedbackKey("practice", "measurement")).not.toContain(feedback.text);
   });
+  it("preserves a reviewed PDF page and rejects an invalid saved page", () => {
+    const source = { n: 1, title: "DHS Equity Policy", slug: "department-of-human-services-equity-policy-policy-summary", policyPage: 3 };
+    expect(readAskFeedback(JSON.stringify({ text: "Review the procedure", sources: [source] }))?.sources[0].policyPage).toBe(3);
+    expect(readAskFeedback(JSON.stringify({ text: "Review", sources: [{ ...source, policyPage: 99 }] }))).toBeNull();
+  });
   it("rejects unsafe links and oversized feedback", () => {
     expect(readAskFeedback(JSON.stringify({ text: "Review", sources: [{ n: 1, title: "Source", slug: "//other.example" }] }))).toBeNull();
     expect(readAskFeedback(JSON.stringify({ text: "x".repeat(12001), sources: [] }))).toBeNull();

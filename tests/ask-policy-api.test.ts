@@ -56,6 +56,28 @@ it.each(["unconfigured", "failed"])("returns supported training guidance when th
 it.each([false,true])("sends an actionable division handoff along with the primary policy (%s)", async stream => {
   services.retrieve.mockResolvedValue({ passages: [] });
   const result=await request("I opened One DHS for a DSD change to disability outreach. Which program should I use?",[],stream);
-  expect(result.navigation).toEqual([{title:"One DSD disability outreach guide",href:DSD_OUTREACH_GUIDE},{title:"DHS Equity Policy",href:DHS_EQUITY_POLICY_URL}]);
+  expect(result.navigation).toEqual([{title:"One DSD disability outreach guide",href:DSD_OUTREACH_GUIDE},{title:"DHS Equity Policy",href:DHS_EQUITY_POLICY_URL+"#page=1"}]);
   expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL+"#page=1");
+});
+
+it.each([false, true])("keeps the formal-analysis citation and the outreach navigation on page 3 for a receiving administration (%s)", async stream => {
+  services.writer.mockResolvedValue("Check the adopting administration's authority and the long-term approval conditions. [1]");
+  const response = await request("If a different administration adopts the same process, who decides?", [
+    { question: "I opened One DHS to plan disability outreach for DSD. Which guide applies?", answer: "The current task is division-specific." },
+  ], stream);
+  expect(response.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
+  expect(response.navigation[1].href).toBe(response.citations[0].sourceUrl);
+});
+
+it.each([
+  ["A director will approve a recurring service invitation for the next year. What needs to accompany the proposal?",
+    ["before approval", "person affected", "decision owner"]],
+  ["I’m an equity consultant advising a manager on a yearlong service change. Who owns the work?",
+    ["Equity Committee", "together", "designated equity director", "resources"]],
+  ["How could we measure service access and the median callback wait?",
+    ["minutes or hours", "eligible denominator", "unresolved requests", "cited toolkit"]],
+])("sends the writer practical guidance for the decision described: %s", async (question, checks) => {
+  await request(question as string);
+  const instructions = services.writer.mock.calls[0][0].instructions as string;
+  for (const phrase of checks as string[]) expect(instructions).toContain(phrase);
 });

@@ -48,7 +48,7 @@ export function AppliedLearning({ title, slug, path, family }: { title: string; 
     <button type="button" className="button secondary" aria-expanded={expanded} aria-controls={`${id}-content`} onClick={() => setExpanded(value => !value)}>Try this in your work</button>
     <div id={`${id}-content`} hidden={!expanded}>
     <p>Consider a task or decision, then review your approach with Ask.</p>
-    {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><p style={{ whiteSpace: "pre-wrap" }}>{feedback.text}</p>{feedback.sources.length ? <ol>{feedback.sources.map(source => <li key={`${source.n}-${source.slug}`} value={source.n}>{source.slug === DHS_EQUITY_POLICY_SLUG ? <a href={DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{source.title} (PDF, new tab)</a> : <Link href={`/r/${source.slug}`}>{source.title}</Link>}</li>)}</ol> : null}</section> : null}
+    {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><p style={{ whiteSpace: "pre-wrap" }}>{feedback.text}</p>{feedback.sources.length ? <ol>{feedback.sources.map(source => <li key={`${source.n}-${source.slug}`} value={source.n}>{source.slug === DHS_EQUITY_POLICY_SLUG ? <a href={source.policyPage ? DHS_EQUITY_POLICY_URL + "#page=" + source.policyPage : DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{source.title} (PDF, new tab)</a> : <Link href={`/r/${source.slug}`}>{source.title}</Link>}</li>)}</ol> : null}</section> : null}
     <div style={{ display: "grid", gap: ".65rem", maxWidth: "45rem" }}>
       <label htmlFor={`${id}-task`}>Your task or decision</label>
       <textarea id={`${id}-task`} rows={3} maxLength={450} value={task} onChange={event => setTask(event.target.value)} />

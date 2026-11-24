@@ -1,5 +1,5 @@
 import "server-only";
-import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyQuestion, withPolicyEvidence } from "./policy-evidence";
+import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyPracticeGuidance, policyQuestion, withPolicyEvidence } from "./policy-evidence";
 import { isDisabilityOutreach } from "./outreach";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
@@ -53,6 +53,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     : history;
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
+    policyPracticeGuidance(policyContext),
     curriculum ? DEVELOPMENT_ASK_GUIDANCE : "",
     isDisabilityOutreach(policyContext)
       ? "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites. If another administration adopts the process, revisit its decision owner, the scope and whether the formal analysis conditions apply."

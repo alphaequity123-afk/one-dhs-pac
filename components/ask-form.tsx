@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL, policyQuestion } from "@/lib/ask/policy-evidence";
-import { DSD_OUTREACH_GUIDE, isDisabilityOutreach } from "@/lib/ask/outreach";
+import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
+import { outreachNavigation } from "@/lib/ask/outreach-navigation";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
@@ -136,7 +136,12 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
   function bringFeedback(turn: Turn) {
     if (!returnTarget) return;
     if (!turn.answer.trim() || turn.answer.length > 12000) { setError("This answer is too long to carry back. Copy the parts you want to use."); return; }
-    const sources = turn.citations.slice(0, 8).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => ({ n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title, slug: citation.slug }));
+    const sources = turn.citations.slice(0, 8).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => {
+      const page = citation.slug === DHS_EQUITY_POLICY_SLUG && citation.sourceUrl?.startsWith(DHS_EQUITY_POLICY_URL + "#page=")
+        ? Number(citation.sourceUrl.slice((DHS_EQUITY_POLICY_URL + "#page=").length)) : undefined;
+      return { n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title,
+        slug: citation.slug, ...(page && Number.isInteger(page) && page >= 1 && page <= 9 ? { policyPage: page } : {}) };
+    });
     try { sessionStorage.setItem(askFeedbackKey(returnTarget.kind, returnTarget.id), JSON.stringify({ text: turn.answer, sources })); }
     catch { setError("This browser could not carry the feedback back. Copy the parts you want to use."); return; }
     window.location.assign(returnTarget.href);
@@ -147,8 +152,8 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
       <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
       {turn.attachmentTitle ? <p className="meta">Attachment reviewed: {turn.attachmentTitle}{turn.attachmentNote ? ` — ${turn.attachmentNote}` : ""}</p> : null}
       <AnswerText text={turn.answer} turn={i} />
-      {turn.outcome !== "writing" && isDisabilityOutreach(policyQuestion(turn.question, turns[i - 1]?.question)) &&
-        <p><a href={DSD_OUTREACH_GUIDE} target="_blank" rel="noopener noreferrer">Open the One DSD disability outreach guide in a new tab</a> · <a href={DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">Read the DHS Equity Policy (PDF, new tab)</a></p>}
+      {turn.outcome !== "writing" && outreachNavigation(turn.question, turns[i - 1]?.question).map(link =>
+        <p key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.title}{link.title === "DHS Equity Policy" ? " (PDF, new tab)" : " (new tab)"}</a></p>)}
       {turn.citations.length ? <div className="sources"><h3>Sources</h3><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
         {c.slug === DHS_EQUITY_POLICY_SLUG
           ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF, new tab)</a>

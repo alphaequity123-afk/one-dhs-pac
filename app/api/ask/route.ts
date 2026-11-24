@@ -1,5 +1,4 @@
-import { DHS_EQUITY_POLICY_URL, policyQuestion } from "@/lib/ask/policy-evidence";
-import { DSD_OUTREACH_GUIDE, isDisabilityOutreach } from "@/lib/ask/outreach";
+import { outreachNavigation } from "@/lib/ask/outreach-navigation";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ask, type AskProgress } from "@/lib/ask/ask";
@@ -50,11 +49,7 @@ export async function POST(request: Request) {
   // The selected family informs source ordering and tentative work context; it does not establish authority.
   const family = familyFromCookieHeader(request.headers.get("cookie"));
   const area = areaFromCookieHeader(request.headers.get("cookie"));
-  const context = policyQuestion(parsed.data.question, parsed.data.history.at(-1)?.question);
-  const navigation = isDisabilityOutreach(context) ? [
-    { title: "One DSD disability outreach guide", href: DSD_OUTREACH_GUIDE },
-    { title: "DHS Equity Policy", href: DHS_EQUITY_POLICY_URL },
-  ] : [];
+  const navigation = outreachNavigation(parsed.data.question, parsed.data.history.at(-1)?.question);
 
   // A page that asks for it gets the answer line by line as it is written; anything else gets one finished reply.
   if (request.headers.get("accept")?.includes(STREAM_TYPE)) {
