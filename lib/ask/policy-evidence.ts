@@ -18,7 +18,7 @@ type Topic = keyof typeof passages;
 // Applications are unnumbered learning advice, separate from the document Ask cites.
 const applications: Record<Topic, string> = {
   scope: "Check the receiving area's program rules and who owns its decision. A division learning guide cannot authorize adoption elsewhere.",
-  formal: "Coaching questions can help staff prepare. Answering them alone does not establish that the specified instrument accompanies the decision. If a customized tool is selected, include it with the proposal.",
+  formal: "Coaching questions can help staff prepare or contribute to a qualifying tool. Even when those questions appear in it, complete the applicable instrument and include it with the proposal. For a customized tool, first develop it in consultation with the area equity director.",
   engagement: "Ask what a participant can still change. They might test an invitation in their preferred format or help design a callback process. A meeting after approval cannot establish that people influenced the earlier decision.",
   roles: "Check who can commit staffing or funding. Being asked for equity advice does not by itself establish an operational assignment or a person's job title.",
   training: "Check the official record and ask the authorized training contact about the assignment. The published procedure does not establish a manager-approved credit exception for a voluntary case.",
@@ -66,7 +66,7 @@ export function policyPracticeGuidance(question: string): string {
     guidance.push("For a proposed public-facing change, tell the learner how to invite a person affected to test a real choice before approval, in a format they choose. Carry the person's concern and any unresolved barrier to the decision owner with the analysis. Identify this as an application of the engagement objective, distinct from the required instrument.");
   }
   if (topics.includes("roles")) {
-    guidance.push("Explain who does which work: the area equity director and Equity Committee implement the policy and toolkit together (page 1); the equity director advises employees doing an analysis on request (page 4); management promotes equity in planning and confirms who owns the operating change and resources. Ask who holds authority in this case. Do not assume the person seeking advice is the designated equity director.");
+    guidance.push("Explain who does which work: the area equity director and Equity Committee implement the policy and toolkit together (page 1); the equity director advises employees doing an analysis on request (page 4); management promotes equity in planning. As practical advice, ask who owns the operating change and resources. Ask who holds authority in this case. Do not assume the person seeking advice is the designated equity director.");
   }
   if (topics.includes("outcomes")) {
     guidance.push("Specify the unit for each proposed measure. Report counts as numbers, durations such as a median wait in minutes or hours, and proportions as a numerator over an eligible denominator. State the observation period separately. Use the learner's actual figures or placeholders. Do not instruct the reader to express every measure as a rate. Define the two events used to measure elapsed time and report unresolved requests separately. Verify what a cited toolkit actually lists. Successful service connection and a person's report that they could take the next step are distinct measures; present the latter as a proposed check unless the cited source specifically lists it.");

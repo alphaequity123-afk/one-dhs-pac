@@ -82,7 +82,7 @@ it.each([
     question: "Our director will approve it. How do we assign responsibility?",
     page: 3,
     expectedEvidence: ["Equity Committee", "customized tool"],
-    expectedGuidance: ["Equity Committee implement the policy and toolkit together", "confirms who owns"],
+    expectedGuidance: ["Equity Committee implement the policy and toolkit together", "who owns the operating change"],
   },
   {
     earlier: "The director will approve a new permanent notice for service users.",
@@ -152,7 +152,10 @@ it("preserves an adequate existing explanation verbatim and can add separate sou
   const roles = "The area equity director partners with the Equity Committee to implement the policy and toolkit.";
   const question = "Who owns implementation, the equity director or the manager?";
   const evidence = [policyEvidence(question)!];
-  expect(completePolicyAnswer(roles, evidence, policyTopics(question))).toEqual({ answer: roles, evidence });
+  const citedRoles = completePolicyAnswer(roles, evidence, policyTopics(question));
+  expect(citedRoles.answer).toBe(roles + " [2]");
+  expect(citedRoles.evidence.at(-1)?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
+  expect(completePolicyAnswer(citedRoles.answer, citedRoles.evidence, policyTopics(question))).toEqual(citedRoles);
   expect(completePolicyAnswer("", evidence, policyTopics(question)).answer).toBe("");
   expect(completePolicyAnswer("Check the schedule.", evidence, policyTopics("How can I arrange a call?")).answer).toBe("Check the schedule.");
   const training = "Does my course count toward required training credit?";
@@ -160,6 +163,39 @@ it("preserves an adequate existing explanation verbatim and can add separate sou
   expect(completed.answer).toContain("annual staff commitment");
   expect(completed.evidence.at(-1)?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=4");
   expect(completePolicyAnswer(completed.answer, completed.evidence, policyTopics(training))).toEqual(completed);
+});
+
+it.each([
+  "The business area's equity director advises employees completing an analysis when requested; management promotes equity in planning, while equity directors and Equity Committees jointly implement the policy and toolkit.[1]",
+  "The equity director works with the Equity Committee. Together they implement the policy and its tools.",
+])("cites an existing implementation partnership in place across singular, plural and two-sentence answers", explanation => {
+  const question = "Our director is approving this yearlong change. As an equity consultant, what should I do?";
+  const evidence = [policyEvidence(question)!];
+  const result = completePolicyAnswer(explanation + " Ask the director about resources.", evidence, policyTopics(question));
+  expect(result.answer).toBe(explanation + " [2] Ask the director about resources.");
+  expect(result.evidence[1].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
+  expect(completePolicyAnswer(result.answer, result.evidence, policyTopics(question))).toEqual(result);
+});
+
+it("distinguishes separate jobs from a stated implementation partnership", () => {
+  const question = "Can our equity director assign work for the yearlong proposal going to the director?";
+  const draft = "The equity director consults on the policy while the Equity Committee implements the toolkit.";
+  const completed = completePolicyAnswer(draft, [policyEvidence(question)!], policyTopics(question));
+  expect(completed.answer).toContain("work together to implement the DHS Equity Policy and toolkit");
+  expect(completed.evidence.at(-1)?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
+});
+
+it.each(["unless they are formally part of the required instrument", "except when the prompts are included in the customized tool"])("does not make questions a substitute for the entire instrument: %s", async exception => {
+  const question = "Our director will approve this permanent change. Does answering four coaching questions meet the formal equity analysis requirement?";
+  const draft = "Coaching questions may help the team prepare, but completing them alone does not satisfy the policy " + exception + ". Check the toolkit user guide. [1]";
+  provider.mockImplementationOnce(async (options: { onDelta?: (delta: string) => void }) => { options.onDelta?.(draft); return draft; });
+  const chunks: string[] = [];
+  const result = await ask(question, [], event => { if (event.type === "text") chunks.push(event.delta); });
+  expect(chunks.join("")).toBe(result.answer);
+  expect(result.answer).toContain("complete the applicable instrument and include it with the proposal");
+  expect(result.answer).not.toContain(exception);
+  expect(result.answer).toContain("Check the toolkit user guide.");
+  expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
 });
 
 it("retains a policy page address in feedback and ignores a forged destination for the same citation", () => {

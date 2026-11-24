@@ -52,7 +52,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const policyContext = policyQuestion(question, history.at(-1)?.question);
   const policy = policyEvidence(policyContext);
   const topics = policyTopics(policyContext);
-  const verifyBeforeDisplay = topics.includes("formal") || topics.includes("engagement");
+  const verifyBeforeDisplay = topics.some(topic => topic === "formal" || topic === "engagement" || topic === "roles");
   // Keep the learner's facts while avoiding a previous answer reintroducing a superseded credit exception.
   const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
