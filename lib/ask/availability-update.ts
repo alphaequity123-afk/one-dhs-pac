@@ -11,10 +11,12 @@ export function expectsAvailabilityUpdate(question: string): boolean {
     && !alreadyArranged.test(text) && !reporting.test(text);
 }
 
-const updateAction = String.raw`(?:let (?:you|them|the person) know|updat(?:e|ing) (?:you|them|the person)|(?:get|getting) back to (?:you|them|the person)|(?:report|reporting|check|checking) back|(?:confirm|confirming) (?:the (?:result|outcome|availability)|availability)|(?:respond|hear (?:back )?from (?:me|us)))`;
+const updateAction = String.raw`(?:let (?:you|them|the person) know|updat(?:e|ing) (?:you|them|the person)|(?:get|getting) back to (?:you|them|the person)|(?:report|reporting|check|checking) back|(?:confirm|confirming) the (?:result|outcome)|(?:respond|hear (?:back )?from (?:me|us)))`;
 const deadline = /^(?:by|at|before|within|no later than)\s+(?:\[[^\]]+\]|\d|(?:(?:a|an|the|our|your|that|this|my|their|agreed|confirmed|specific|set|reliable|realistic|next)\s+){1,3}(?:time|deadline|hour|minute|day)|noon|midday|midnight|close of business|end of (?:the )?day|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i;
 const relativeTime = /^(?:today|tomorrow|this (?:afternoon|evening)|in \d+ (?:minutes?|hours?))\b/i;
-const updateWithDeadline = new RegExp(updateAction + "\\s+(?:again\\s+)?", "gi");
+// Attach a deadline to the update itself, including offers such as "an update from me by four".
+const staffUpdate = String.raw`(?:an? (?:status |staffing |availability )?update from (?:me|us|our team)|(?:provid(?:e|ing)|giv(?:e|ing)|send(?:ing)?|offer(?:ing)?) (?:you |them |the person )?an? (?:status |staffing |availability )?update)`;
+const updateWithDeadline = new RegExp("(?:" + updateAction + "|" + staffUpdate + ")\\s+(?:again\\s+)?", "gi");
 const timeForUpdate = new RegExp("\\b(?:when (?:you|i|we|they)(?:'ll| will| can)?|(?:time|deadline) to)\\s+" + updateAction, "i");
 const updateDeadline = /\b(?:time|deadline) (?:for (?:an?|the|your|my|our) (?:availability )?update|when (?:a |the )?(?:staffing |availability )?update (?:will|can) be (?:given|sent))\b/i;
 

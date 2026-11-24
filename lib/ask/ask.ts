@@ -3,7 +3,7 @@ import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope"
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
 import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyApplications, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
-import { divisionQuestions, keepDivisionOutreach, outreachScope } from "./outreach";
+import { divisionQuestions, explainOutreachNotes, keepDivisionOutreach, outreachScope } from "./outreach";
 import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availability-update";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
@@ -61,7 +61,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const outreach = outreachScope(policyContext);
   const updateDue = expectsAvailabilityUpdate(question);
   const applyCaseFacts = (text: string) => {
-    const current = outreach === "division" ? keepDivisionOutreach(text) : text;
+    const current = outreach === "division" ? explainOutreachNotes(keepDivisionOutreach(text)) : text;
     return updateDue && current.trim() ? completeAvailabilityUpdate(current) : current;
   };
   const suggestedQuestions = (questions: string[]) => outreach === "division"

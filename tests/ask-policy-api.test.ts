@@ -206,6 +206,7 @@ it.each([false, true])("corrects both decision scope and suggested questions in 
   });
   const initial = await request(presentDSD, [], stream);
   if (stream) expect(initial.streamedAnswer).toBe(initial.answer);
+  expect(initial.answer).toContain("Your One DHS notes stay in this tab.");
   expect(initial.answer).not.toMatch(/receiving area/i);
   expect(initial.answer).toContain("this DSD change meets the DHS Equity Policy");
   expect(initial.followUps.join(" ")).not.toMatch(/receiving|another administration/i);
@@ -251,4 +252,16 @@ it("keeps a DSD decision local when a colleague from another unit only helps arr
   const result=await request(q);
   expect(result.navigation[1].href).toBe(DHS_EQUITY_POLICY_URL+"#page=1");
   expect(services.writer.mock.calls[0][0].instructions).not.toMatch(/receiving administration|revisit who can authorize adoption/i);
+});
+
+it.each([
+  "One DHS and One DSD keep notes separate.",
+  "Your progress notes do not transfer between the sites.",
+  "Copy your draft before opening One DSD.",
+  "Your notes stay in this One DHS tab.",
+])("keeps an existing learner-facing note handoff exactly once: %s", async existing => {
+  services.writer.mockResolvedValueOnce("Open the One DSD outreach guide. [1] "+existing);
+  const result=await request(presentDSD);
+  expect(result.answer).toContain(existing);
+  expect(result.answer).not.toContain("Copy any notes you want to take into One DSD.");
 });

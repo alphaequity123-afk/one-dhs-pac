@@ -31,6 +31,11 @@ it.each([
   "Agree on a realistic time to update the person.",
   "Tell them when you’ll report back.",
   "Set a deadline for the availability update.",
+  "Would an update from me by 4 p.m. work?",
+  "Promise only what you control: checking availability and providing an update at a time you can reliably meet.",
+  "I can send you a staffing update by **[time]**, even if the call remains unconfirmed.",
+  "Would an update from our team at noon work for you?",
+  "I’ll give them an update within an hour.",
   "",
 ])("preserves a dependable update already in the answer or an empty answer: %s", answer => {
   expect(completeAvailabilityUpdate(answer)).toBe(answer);
@@ -42,6 +47,12 @@ it.each([
   "I’ll let you know if a callback at 7 p.m. is available.",
   "Ask if an evening call by [time] would work for them.",
   "We can call at a specific time only after a caller confirms.",
+  "Would a call from me by 4 p.m. work? I’ll check and let you know.",
+  "I’ll give you an update if the person scheduled at 4 p.m. confirms.",
+  "We are waiting for an update from the scheduler by 4 p.m. We’ll let you know once we hear.",
+  "Check whether we can confirm availability at 4 p.m. before promising a callback.",
+  "I can provide an update on which staff are available at 4 p.m.",
+  "Would an update from me about a call at 4 p.m. work?",
 ])("adds a staff-controlled update even when a call time is mentioned: %s", answer => {
   const completed = completeAvailabilityUpdate(answer);
   expect(completed).toContain(answer);
