@@ -39,6 +39,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   return <div className="shell learning-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
     <h1>{heading}</h1>
+    {!family && !task && !browsing ? <p><Link href="/learn/tools">Find tools for your work</Link></p> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
     {!family && !task && !browsing ? <><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p>
