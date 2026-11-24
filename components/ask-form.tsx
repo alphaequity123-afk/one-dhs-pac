@@ -14,7 +14,7 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality"; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality" | "organizational-culture-dsd"; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const router = useRouter();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);

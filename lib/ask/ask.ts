@@ -32,7 +32,7 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
-export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality"; attachment?: { title: string; text: string; note?: string } };
+export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality" | "organizational-culture-dsd"; attachment?: { title: string; text: string; note?: string } };
 
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
   const family = options.family ?? null;
