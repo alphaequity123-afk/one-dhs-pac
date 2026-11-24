@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { applyRerank, checkCitations, parseRerank, type EvidencePassage } from "@/lib/ask/compose";
 
-const passages: EvidencePassage[] = [1, 2, 3].map(n => ({ n, passageId: 100 + n, slug: `r${n}`, title: `Resource ${n}`, parentTitle: null, heading: "", content: `Passage ${n} text.`, sourceUrl: null }));
+const passages = [1, 2, 3].map(n => ({ n, passageId: 100 + n, slug: `r${n}`, title: `Resource ${n}`, parentTitle: null, heading: "", content: `Passage ${n} text.`, sourceUrl: null })) satisfies EvidencePassage[];
 
 describe("citations", () => {
   it("drops references to passages the writer was not given and renumbers in order of use", () => {

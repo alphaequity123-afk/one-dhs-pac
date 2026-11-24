@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import type { AskNavigation } from "@/lib/ask/policy-navigation";
+import { askCitationHref, isEquityPolicyCitation } from "@/lib/ask/citation-href";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
@@ -7,7 +9,7 @@ import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Related = { slug: string; title: string };
-type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
+type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; navigation?: AskNavigation[]; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
 
 /** While an answer is being written, the suggested questions at its end are held back; they appear as choices when it is finished. */
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
@@ -62,7 +64,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
     const timeout = setTimeout(() => controller.abort(), 310_000);
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, followUps, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = [], navigation: AskNavigation[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, followUps, navigation, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
     try {
       let material = attachment;
       if (file && !material) {
@@ -90,7 +92,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
+        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -112,7 +114,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
     const answer = turn.answer.replace(/\s*\[(\d+)\]/g, " [$1]").trim();
-    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${window.location.origin}/r/${c.slug}`);
+    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${new URL(askCitationHref(c), window.location.origin).href}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
@@ -150,9 +152,11 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
       <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
       {turn.attachmentTitle ? <p className="meta">Attachment reviewed: {turn.attachmentTitle}{turn.attachmentNote ? ` — ${turn.attachmentNote}` : ""}</p> : null}
       <AnswerText text={turn.answer} turn={i} />
+      {turn.navigation?.length ? <ul aria-label="Guides for this answer">{turn.navigation.map(link =>
+        <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}
       {turn.citations.length ? <div className="sources"><h3>Sources</h3><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
-        <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>
-        {c.sourceUrl ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original source</a></> : null}
+        <Link href={askCitationHref(c)}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>
+        {c.sourceUrl && !isEquityPolicyCitation(c.slug) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original source</a></> : null}
         <blockquote>{c.excerpt}</blockquote>
       </li>)}</ol></div> : null}
       {returnTarget && i === turns.length - 1 && !busy ? <p><button type="button" className="button secondary" onClick={() => bringFeedback(turn)}>Bring feedback back to my work</button></p> : null}
