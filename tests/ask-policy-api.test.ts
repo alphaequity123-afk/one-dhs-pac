@@ -146,3 +146,28 @@ it.each([
     expect(result.answer).toContain("management promotes equity in planning");
   }
 });
+
+it("answers the approval the learner named without introducing a separate decision", async () => {
+  const q = "Our outreach process was approved yesterday. Can Friday’s information session count as community input into the decision?";
+  services.writer.mockResolvedValueOnce("Not unless the underlying decision is still open. Approval of the outreach process does not by itself establish whether Friday’s session can influence the decision. A meeting after a final decision cannot show that participants influenced that earlier decision. [1] Ask which implementation choices are still open.\\n\\n**Focused question:** Was only the outreach process approved yesterday, or was the underlying program decision also finalized?");
+  const result = await request(q, [], true);
+  expect(result.answer).toContain("decision already approved");
+  expect(result.answer).toContain("implementation choices are still open");
+  expect(result.answer).not.toMatch(/underlying|does not by itself establish|Focused question/);
+  expect(services.writer.mock.calls[0][0].instructions).toContain("named decision was approved");
+});
+it("asks who was assigned to analyze the decision and preserves the advisory contribution", async () => {
+  const q = "I’m the equity professional advising on a proposed yearlong service change. The manager asked me to own the fix. How should I respond?";
+  services.writer.mockResolvedValueOnce("Respond by accepting the analysis and advisory work—not unconfirmed operational ownership or approval authority. I can document the equity concern and offer options. [1]");
+  const result = await request(q, [], true);
+  expect(result.answer).toContain("Ask who has been assigned to complete the formal analysis");
+  expect(result.answer).toContain("I can document the equity concern");
+  expect(result.answer).toContain("Equity Committee");
+  expect(result.answer).not.toContain("accepting the analysis");
+  expect(services.writer.mock.calls[0][0].instructions).toContain("before suggesting the learner take that work");
+});
+
+it("keeps the analysis assignment check out of unrelated training questions", async () => {
+  await request("I’m an equity consultant. Does this voluntary course count toward assigned annual Toolkit training?");
+  expect(services.writer.mock.calls[0][0].instructions).not.toContain("before suggesting the learner take that work");
+});

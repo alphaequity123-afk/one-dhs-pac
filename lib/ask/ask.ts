@@ -1,4 +1,5 @@
 import "server-only";
+import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
 import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyApplications, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
@@ -51,6 +52,11 @@ export async function ask(question: string, history: Array<{ question: string; a
   const policyContext = policyQuestion(question, history.at(-1)?.question);
   const policy = policyEvidence(policyContext);
   const topics = policyTopics(policyContext);
+  const stated = coachingScope(policyContext);
+  const scope = {
+    approved: topics.includes("engagement") && stated.approved,
+    advisory: topics.includes("roles") && stated.advisory,
+  };
   const verifyBeforeDisplay = topics.some(topic => ["formal", "engagement", "training", "roles"].includes(topic));
   const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
@@ -58,6 +64,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
     policyPracticeGuidance(policyContext),
+    policy ? scopeGuidance(scope) : "",
     curriculum ? DEVELOPMENT_ASK_GUIDANCE : "",
     isDisabilityOutreach(policyContext)
       ? "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites. If another administration adopts the process, revisit its decision owner, the scope and whether the formal analysis conditions apply."
@@ -79,7 +86,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const fromPolicyOrLibrary = (found: RetrievedPassage[]) => {
     if (!policy) return fromLibrary(found);
     return {
-      text: policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext),
+      text: policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext) + (scope.advisory ? " Confirm who is assigned to complete the analysis before accepting responsibility for it." : ""),
       citations: [{ n: 1, passageId: null, title: policy.title, parentTitle: null, slug: policy.slug, excerpt: policy.content, sourceUrl: policy.sourceUrl }],
     };
   };
@@ -129,7 +136,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  const complete = completePolicyAnswer(clarifyPolicyAttribution(split.answer, policy), evidence, topics);
+  const complete = completePolicyAnswer(clarifyPolicyAttribution(policy ? keepStatedScope(split.answer, scope) : split.answer, policy), evidence, topics);
   const checked = checkCitations(complete.answer, complete.evidence);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
