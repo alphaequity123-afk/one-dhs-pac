@@ -415,7 +415,7 @@
       "level": "intermediate",
       "topic": "designing-programs-services-and-training",
       "competency": "getting-work-done",
-      "skill": "Design a bounded test with access checks, a fallback and measures of unintended burden.",
+      "skill": "Plan a small test that checks access, provides a backup and looks for unintended burdens.",
       "priority": "important",
       "alignment": "aligns",
       "sequence": 16,
@@ -425,7 +425,7 @@
         {
           "to": "leadership-development-partner-with-equity-professionals",
           "kind": "next_step",
-          "note": "Build on bounded test plan in the next practice."
+          "note": "Build on small test plan in the next practice."
         },
         {
           "to": "leadership-development-purpose-and-power",
