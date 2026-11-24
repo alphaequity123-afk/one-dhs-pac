@@ -18,14 +18,17 @@ const items = MODULES.map((m, i) => {
       ...(i > 0 ? [{ to: developmentSlug(MODULES[0].id), kind: "supports", note: "Return to the decision, authority and affected people that ground the sequence." }] : []) ],
   };
 });
+items.push({ id: "intercultural-tone-policing", legacy_id: "leadership:development:tone-policing", kind: "course", title: "Tone policing and whose concerns are heard", level: "intermediate", topic: "intercultural-communication", competency: "leading-others", skill: "Hear a concern and respond to its substance", priority: "important", alignment: "aligns", sequence: 25, all_job_families: true, job_families: [], links: [{to: developmentSlug("feedback-across-difference"), kind: "related", note: "Practice responding to concerns across differences."}] });
 writeFileSync(new URL("data/blocks/inclusive-leadership-practice.json", root), JSON.stringify({ id: "inclusive-leadership-practice", name: PROGRAM_TITLE, kind: "courses", version: 1, owner: null, review_date: null, sort: 77, items }, null, 2) + "\n");
 const tagsFile = new URL("data/workforce/tags.json", root);
 const tags = JSON.parse(readFileSync(tagsFile, "utf8"));
 // The catalog supports three primary competencies; the complete crosswalk remains in the curriculum graph.
 for (const m of MODULES) tags.items[developmentSlug(m.id)] = { competencies: m.competencies.slice(0, 3), written_for: ["supervisors", "managers", "executive"] };
+tags.items["intercultural-tone-policing"] = { competencies: ["leading-others", "inclusion-humility"], written_for: [] };
 writeFileSync(tagsFile, JSON.stringify(tags) + "\n");
 const areasFile = new URL("data/workforce/areas.json", root);
 const areas = JSON.parse(readFileSync(areasFile, "utf8"));
 for (const m of MODULES) areas.items[developmentSlug(m.id)] = [];
+areas.items["intercultural-tone-policing"] = [];
 writeFileSync(areasFile, JSON.stringify(areas) + "\n");
 console.log(`Prepared ${items.length} leadership development resources and workforce mappings.`);
