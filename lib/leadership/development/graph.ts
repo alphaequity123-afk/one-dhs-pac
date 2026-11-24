@@ -36,13 +36,15 @@ export function selectedDevelopmentModules(question: string, moduleId?: string) 
     .filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 2).map(x => x.m);
 }
 
-export function developmentContext(question: string, moduleId?: string) {
+export function developmentContext(question: string, moduleId?: string, learningTopic?: "tone-policing" | "intercultural-communication") {
   const modules = selectedDevelopmentModules(question, moduleId);
-  const frameworkQuestion = /\b(idi|intercultural|orientation|minimization|polarization|adaptation|denial)\b/i.test(question);
-  if (!modules.length && !frameworkQuestion) return "";
+  const frameworkQuestion = learningTopic === "intercultural-communication" || /\b(idi|intercultural|orientation|minimization|polarization|adaptation|denial)\b/i.test(question);
+  const toneQuestion = learningTopic === "tone-policing" || /\b(tone policing|tone polic|told (?:me|her|him|them) to calm down|angry black woman)\b/i.test(question);
+  if (!modules.length && !frameworkQuestion && !toneQuestion) return "";
   return "\n\nLeadership curriculum reference data (original teaching applications, not agency policy or assessment results):\n" + JSON.stringify({
     program: PROGRAM_TITLE, href: PROGRAM_ROOT,
     framework: ORIENTATIONS,
+    ...(toneQuestion ? { communication: { title: "Tone policing and whose concerns are heard", href: `${PROGRAM_ROOT}/tone-policing`, guidance: "When attention to delivery dismisses a concern, return to the concern and its impact. Consider how race, gender, disability, language, power and familiarity might affect interpretation without assigning a communication style to a person. Support someone experiencing tone policing with choices, not a demand to change their manner. Distinguish specific unsafe conduct from emotion or disagreement. Leaders can examine unequal follow-up and workplace norms." } } : {}),
     modules: modules.map(m => ({ id: m.id, title: m.title, href: moduleHref(m.id), content: moduleText(m), relationships: developmentGraph.filter(edge => edge.from === m.id) })),
   });
 }
