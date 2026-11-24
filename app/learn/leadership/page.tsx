@@ -27,6 +27,7 @@ export default function LeadershipHome() {
       <p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself, or <a href="#find-a-style">find a style to explore</a>.</p>
     </header>
 
+    <section className="leadership-card"><h2>Find a tool for your work</h2><p>Choose a practical tool for a decision, conversation, service barrier or change you want to examine.</p><Link href="/learn/tools">Explore tools for staff and leaders</Link></section>
     <section className="leadership-card" aria-labelledby="development-sequence-title">
       <h2 id="development-sequence-title">Develop your inclusive leadership practice</h2>
       <p>Build from foundations to advanced organizational change through six stages and twenty-four applied modules. Connect leadership approaches with intercultural understanding, rehearse decisions, use editable work tools and return to what happened.</p>

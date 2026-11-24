@@ -1,3 +1,4 @@
+import { lessonForTopic, lessonHref } from "@/lib/racism/lessons";
 import { moduleById, moduleHref } from "@/lib/leadership/development/modules";
 import Link from "next/link";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
@@ -15,7 +16,8 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const { q, leadershipModule, learningTopic: rawTopic, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = Object.fromEntries(
     Object.entries(raw).map(([key, value]) => [key, typeof value === 'string' ? value : undefined]),
   ) as Record<string, string | undefined>;
-  const learningTopic = rawTopic === "tone-policing" || rawTopic === "intercultural-communication" || rawTopic === "community-intersectionality" || rawTopic === "organizational-culture-dsd" ? rawTopic : undefined;
+  const racismLesson = lessonForTopic(rawTopic);
+  const learningTopic = racismLesson ? rawTopic : rawTopic === "tone-policing" || rawTopic === "intercultural-communication" || rawTopic === "community-intersectionality" || rawTopic === "organizational-culture-dsd" ? rawTopic : undefined;
   const leadership = moduleById(leadershipModule);
   const path = LEARNING_PATHS.find(item => item.id === learningPath);
   const family = JOB_FAMILIES.find(item => item.id === learningFamily);
@@ -35,7 +37,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const practiceReturn = practice === "equity-toolkit" ? "/equity-review/toolkit" : `/practice/${practice}`;
   const practiceContext = new URLSearchParams({ ...(path ? { learningPath: path.id } : {}), ...(family ? { learningFamily: family.id } : {}) }).toString();
   const resourceContext = new URLSearchParams({ ...(path ? { path: path.id } : {}), ...(family ? { family: family.id } : {}) }).toString();
-  const returnTarget = learningTopic === "organizational-culture-dsd" ? { kind: "practice" as const, id: "dsd-organizational-culture", href: "/learn/leadership/development/organizational-culture-dsd#work-tool" } : leadership ? { kind: "practice" as const, id: `leadership:${leadership.id}`, href: `${moduleHref(leadership.id)}#work-tool` } : practice ? { kind: "practice" as const, id: practice, href: `${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}` }
+  const returnTarget = racismLesson ? { kind: "practice" as const, id: `racism-practice:${racismLesson.id}`, href: `${lessonHref(racismLesson.id)}#practice` } : learningTopic === "organizational-culture-dsd" ? { kind: "practice" as const, id: "dsd-organizational-culture", href: "/learn/leadership/development/organizational-culture-dsd#work-tool" } : leadership ? { kind: "practice" as const, id: `leadership:${leadership.id}`, href: `${moduleHref(leadership.id)}#work-tool` } : practice ? { kind: "practice" as const, id: practice, href: `${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}` }
     : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
     : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
     : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
@@ -49,7 +51,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {legacyResource ? <p><Link href={legacyResource.href}>Return to resource</Link></p> : null}
     {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
-    {learningTopic ? <p>Learning context: <Link href={learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
+    {learningTopic ? <p>Learning context: <Link href={racismLesson ? lessonHref(racismLesson.id) : learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {racismLesson ? racismLesson.title : learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
     <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {q ? <AutoAsk /> : null}
   </div>;

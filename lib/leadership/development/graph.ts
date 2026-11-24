@@ -1,3 +1,4 @@
+import { lessonForTopic, lessonContext, lessonHref, SOURCES as RACISM_SOURCES } from "../../racism/lessons.ts";
 import { MODULES, moduleById, moduleHref, type DevelopmentModule } from "./modules.ts";
 import { ORIENTATIONS, PROGRAM_ROOT, PROGRAM_TITLE, STAGES } from "./framework.ts";
 import { FIRST_TEAM_SESSION } from "./team-session.ts";
@@ -36,14 +37,16 @@ export function selectedDevelopmentModules(question: string, moduleId?: string) 
     .filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 2).map(x => x.m);
 }
 
-export function developmentContext(question: string, moduleId?: string, learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality" | "organizational-culture-dsd") {
+export function developmentContext(question: string, moduleId?: string, learningTopic?: string) {
   const modules = selectedDevelopmentModules(question, moduleId);
+  const racismLesson = lessonForTopic(learningTopic);
   const frameworkQuestion = learningTopic === "intercultural-communication" || learningTopic === "community-intersectionality" || learningTopic === "organizational-culture-dsd" || /\b(idi|intercultural|orientation|minimization|polarization|adaptation|denial)\b/i.test(question);
   const toneQuestion = learningTopic === "tone-policing" || /\b(tone policing|tone polic|told (?:me|her|him|them) to calm down|angry black woman)\b/i.test(question);
-  if (!modules.length && !frameworkQuestion && !toneQuestion) return "";
+  if (!modules.length && !frameworkQuestion && !toneQuestion && !racismLesson) return "";
   return "\n\nLeadership curriculum reference data (original teaching applications, not agency policy or assessment results):\n" + JSON.stringify({
     program: PROGRAM_TITLE, href: PROGRAM_ROOT,
     framework: ORIENTATIONS,
+    ...(racismLesson ? { racismLesson: {title:racismLesson.title,href:lessonHref(racismLesson.id),content:lessonContext(racismLesson),sources:RACISM_SOURCES,guidance:"Answer the question directly; use this lesson and case when relevant. Distinguish a documented disparity from its possible causes, and do not infer an individual orientation. Ask a useful follow-up that advances the learner’s work."} } : {}),
     ...(learningTopic === "organizational-culture-dsd" ? { organizationalCulture: {title:"What do our workplace norms make possible?",href:`${PROGRAM_ROOT}/organizational-culture-dsd`,guidance:"Use Tema Okun's white supremacy culture framework to examine workplace norms, whose knowledge influences decisions, and effects on staff and service users. Distinguish a real urgency from a habitual rush; explain practical choices, duties, participation and follow-up. The framework is a lens developed through organizing and reflection, not proof of motive or an empirical diagnostic instrument. Support people raising concerns and encourage responsible leaders to examine and change the conditions that sustain a barrier."} } : {}),
     ...(learningTopic === "community-intersectionality" ? { communityIntersectionality: {title:"Intersectionality, community and disability",href:`${PROGRAM_ROOT}/community-intersectionality`,guidance:"Examine how disability, culture, language, race, community relationships and service rules interact with power in a person's actual situation. Start with the person's goals, communication preferences and chosen supports; community briefs inform respectful questions, never assumptions about an individual. Consider community strengths and contributions as well as barriers. Leaders should involve affected people in designing and evaluating changes."} } : {}),
     ...(toneQuestion ? { communication: { title: "Tone policing and whose concerns are heard", href: `${PROGRAM_ROOT}/tone-policing`, guidance: "When attention to delivery dismisses a concern, return to the concern and its impact. Consider how race, gender, disability, language, power and familiarity might affect interpretation without assigning a communication style to a person. Support someone experiencing tone policing with choices, not a demand to change their manner. Distinguish specific unsafe conduct from emotion or disagreement. Leaders can examine unequal follow-up and workplace norms." } } : {}),
