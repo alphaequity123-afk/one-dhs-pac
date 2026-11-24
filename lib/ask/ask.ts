@@ -1,5 +1,6 @@
 import "server-only";
-import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyPracticeGuidance, policyQuestion, withPolicyEvidence } from "./policy-evidence";
+import { completePolicyAnswer } from "./policy-answer-notes";
+import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
 import { isDisabilityOutreach } from "./outreach";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
@@ -125,7 +126,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  const checked = checkCitations(split.answer, evidence);
+  const complete = completePolicyAnswer(split.answer, evidence, policyTopics(policyContext));
+  const checked = checkCitations(complete.answer, complete.evidence);
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
   return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: split.followUps }, started, passages, family);

@@ -81,3 +81,24 @@ it.each([
   const instructions = services.writer.mock.calls[0][0].instructions as string;
   for (const phrase of checks as string[]) expect(instructions).toContain(phrase);
 });
+
+it.each([false, true])("retains the separate annual commitment and agreement in the final answer (%s)", async stream => {
+  services.retrieve.mockResolvedValue({ passages: [] });
+  services.writer.mockResolvedValue("Your assigned training is listed in your official record. [1] A made-up rule [2].\n\nQuestions to explore next:\n- How do I check my assignment?");
+  const result = await request(earlier, [], stream);
+  expect(result.answer).toContain("annual staff commitment");
+  expect(result.answer).toContain("electronic agreement");
+  expect(result.answer).not.toContain("A made-up rule [2]");
+  expect(result.citations.map((s: { sourceUrl: string }) => s.sourceUrl)).toEqual([DHS_EQUITY_POLICY_URL + "#page=5", DHS_EQUITY_POLICY_URL + "#page=4"]);
+  expect(result.followUps).toEqual(["How do I check my assignment?"]);
+});
+it("separates the governance partnership from an advisor's operational assignment and only adds it when needed", async () => {
+  const question = "An equity consultant advises my manager on a yearlong service change. Who owns the work?";
+  services.writer.mockResolvedValueOnce("Ask the director to confirm the owner of the operational change. [1]");
+  const result = await request(question);
+  expect(result.answer).toContain("equity director and Equity Committee work together");
+  expect(result.citations.at(-1).sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
+  services.writer.mockResolvedValueOnce("The equity director and Equity Committee jointly implement the policy and toolkit. [1]");
+  const addressed = await request(question);
+  expect(addressed.answer.match(/Equity Committee/g)).toHaveLength(1);
+});
