@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL, policyQuestion } from "@/lib/ask/policy-evidence";
+import { DSD_OUTREACH_GUIDE, isDisabilityOutreach } from "@/lib/ask/outreach";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
@@ -107,7 +109,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
     const answer = turn.answer.replace(/\s*\[(\d+)\]/g, " [$1]").trim();
-    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${window.location.origin}/r/${c.slug}`);
+    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : window.location.origin + "/r/" + c.slug}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
@@ -145,9 +147,13 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
       <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
       {turn.attachmentTitle ? <p className="meta">Attachment reviewed: {turn.attachmentTitle}{turn.attachmentNote ? ` — ${turn.attachmentNote}` : ""}</p> : null}
       <AnswerText text={turn.answer} turn={i} />
+      {turn.outcome !== "writing" && isDisabilityOutreach(policyQuestion(turn.question, turns[i - 1]?.question)) &&
+        <p><a href={DSD_OUTREACH_GUIDE} target="_blank" rel="noopener noreferrer">Open the One DSD disability outreach guide in a new tab</a> · <a href={DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">Read the DHS Equity Policy (PDF, new tab)</a></p>}
       {turn.citations.length ? <div className="sources"><h3>Sources</h3><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
-        <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>
-        {c.sourceUrl ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original source</a></> : null}
+        {c.slug === DHS_EQUITY_POLICY_SLUG
+          ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF, new tab)</a>
+          : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
+        {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original source</a></> : null}
         <blockquote>{c.excerpt}</blockquote>
       </li>)}</ol></div> : null}
       {returnTarget && i === turns.length - 1 && !busy ? <p><button type="button" className="button secondary" onClick={() => bringFeedback(turn)}>Bring feedback back to my work</button></p> : null}

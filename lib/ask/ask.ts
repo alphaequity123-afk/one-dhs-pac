@@ -1,4 +1,6 @@
 import "server-only";
+import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyQuestion, withPolicyEvidence } from "./policy-evidence";
+import { isDisabilityOutreach } from "./outreach";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
@@ -44,30 +46,47 @@ export async function ask(question: string, history: Array<{ question: string; a
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
   const searchQuestion = history.length ? `${history.slice(-1)[0].question} ${question}` : question;
+  const policyContext = policyQuestion(question, history.at(-1)?.question);
+  const policy = policyEvidence(policyContext);
+  const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
+    ? history.map(turn => ({ question: turn.question, answer: "" }))
+    : history;
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
-  const leadershipGuidance = curriculum ? DEVELOPMENT_ASK_GUIDANCE : "";
+  const leadershipGuidance = [
+    curriculum ? DEVELOPMENT_ASK_GUIDANCE : "",
+    isDisabilityOutreach(policyContext)
+      ? "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites. If another administration adopts the process, revisit its decision owner, the scope and whether the formal analysis conditions apply."
+      : "",
+  ].filter(Boolean).join("\n");
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
-  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => found.passages, error => { console.error("search failed; answering without the library", error); return []; });
+  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => filterPolicyPassages(found.passages, policy), error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
-  if (!passages.length) {
+  if (!passages.length && !policy) {
     t = Date.now();
     const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment, onProgress));
     mark("answer_ms", t);
     return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: general.followUps }, started, [], family);
   }
   const fromLibrary = (found: RetrievedPassage[]) => answerFromPassages(found.slice(0, 3).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })));
+  const fromPolicyOrLibrary = (found: RetrievedPassage[]) => {
+    if (!policy) return fromLibrary(found);
+    return {
+      text: policy.content.split("\n\n").map(section => section + " [1]").join("\n\n"),
+      citations: [{ n: 1, passageId: null, title: policy.title, parentTitle: null, slug: policy.slug, excerpt: policy.content, sourceUrl: policy.sourceUrl }],
+    };
+  };
   if (!aiConfigured()) {
-    const library = fromLibrary(passages);
+    const library = fromPolicyOrLibrary(passages);
     return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }
 
   t = Date.now();
   let chosen = passages.slice(0, EVIDENCE_COUNT);
   const budget = rerankBudgetMs();
-  if (budget > 0) {
+  if (budget > 0 && passages.length) {
     try {
       const pool = passages.slice(0, RERANK_POOL);
       const scores = parseRerank(await respond({ model: MODELS.rerank(), instructions: RERANK_INSTRUCTIONS, input: rerankInput(question, pool.map(p => ({ id: p.passageId, title: p.parentTitle ? `${p.parentTitle} › ${p.title}` : p.title, content: p.content }))), json: true, timeoutMs: budget }));
@@ -90,16 +109,16 @@ export async function ask(question: string, history: Array<{ question: string; a
     functionSignals: workFunctionSignals(searchQuestion),
     connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
   };
-  const evidence: EvidencePassage[] = chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl }));
+  const evidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
   t = Date.now();
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, evidence, history, context) + curriculum + attachment, onProgress); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment, onProgress); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     if (options.attachment) throw error;
     console.error("answer writing failed; answering from the library text", error);
     mark("answer_ms", t);
-    const library = fromLibrary(chosen);
+    const library = fromPolicyOrLibrary(chosen);
     if (!library.text) throw error;
     return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }

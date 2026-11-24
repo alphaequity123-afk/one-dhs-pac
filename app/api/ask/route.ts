@@ -1,3 +1,5 @@
+import { DHS_EQUITY_POLICY_URL, policyQuestion } from "@/lib/ask/policy-evidence";
+import { DSD_OUTREACH_GUIDE, isDisabilityOutreach } from "@/lib/ask/outreach";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ask, type AskProgress } from "@/lib/ask/ask";
@@ -48,6 +50,11 @@ export async function POST(request: Request) {
   // The selected family informs source ordering and tentative work context; it does not establish authority.
   const family = familyFromCookieHeader(request.headers.get("cookie"));
   const area = areaFromCookieHeader(request.headers.get("cookie"));
+  const context = policyQuestion(parsed.data.question, parsed.data.history.at(-1)?.question);
+  const navigation = isDisabilityOutreach(context) ? [
+    { title: "One DSD disability outreach guide", href: DSD_OUTREACH_GUIDE },
+    { title: "DHS Equity Policy", href: DHS_EQUITY_POLICY_URL },
+  ] : [];
 
   // A page that asks for it gets the answer line by line as it is written; anything else gets one finished reply.
   if (request.headers.get("accept")?.includes(STREAM_TYPE)) {
@@ -58,7 +65,7 @@ export async function POST(request: Request) {
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
           const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic });
-          send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
+          send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
         } catch (error) {
           console.error("ask failed", error);
           send({ type: "error", error: "An answer could not be completed. Please try again." });
@@ -70,7 +77,7 @@ export async function POST(request: Request) {
 
   try {
     const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic });
-    return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
+    return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
   } catch (error) {
     console.error("ask failed", error);
     return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });
