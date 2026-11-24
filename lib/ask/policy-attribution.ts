@@ -4,6 +4,19 @@ import type { EvidencePassage } from "./compose";
 export function clarifyPolicyAttribution(answer: string, policy: EvidencePassage | undefined): string {
   if (!policy) return answer;
   return answer.replace(/[^.!?\n]+[.!?](?:[ \t]*\[\d+\])*/g, sentence => {
+    // Page 3 requires the instrument; the subsequent sentence offers the guide as a reference.
+    if (/\bmust (?:be accompanied by|include)\b/i.test(sentence)) {
+      const extraDuty = /[\s,–—]+(?:and (?:must )?(?:follow|use|consult)|following|using) (?:the )?(?:DHS )?(?:Equity Analysis )?Toolkit(?:\s*[-–—]\s*| )User Guide\b/i;
+      if (extraDuty.test(sentence)) return sentence.replace(extraDuty, " [" + policy.n + "]. The user guide offers further guidance on applying an analysis or scan");
+    }
+    if (/\b(?:the |DHS Equity )policy (?:also )?(?:requires|mandates) (?:staff|you|employees) to (?:follow|consult|use) (?:the )?(?:DHS )?(?:Equity Analysis )?Toolkit(?:\s*[-–—]\s*| )User Guide\b/i.test(sentence)) {
+      return (sentence.match(/^\s*/)?.[0] ?? "") + "The toolkit user guide offers further guidance on applying an analysis or scan [" + policy.n + "].";
+    }
+    // A divisional practice resource does not establish the scope of the agency policy.
+    if (/\b(?:toolkit (?:from|developed (?:by|in)) (?:DSD|the Disability Services Division)|(?:DSD|Disability Services Division)(?:’s|'s)? (?:equity director )?toolkit)\b/i.test(sentence)) {
+      const agencyScope = /,\s*which applies (?:agency[- ]?wide|across (?:all )?(?:DHS|the agency))(?: (?:where|when) relevant)?\b/i;
+      if (agencyScope.test(sentence)) return sentence.replace(agencyScope, "");
+    }
     // The policy covers assigned training. It does not address credit for this program’s voluntary cases.
     if (/\b(?:the |DHS Equity )policy\s+(?:(?:explicitly|specifically|also)\s+)*(?:separates|distinguishes)\b/i.test(sentence)
       && /\bvoluntary\b/i.test(sentence) && /\b(?:assigned|annual|required)\s+(?:toolkit )?training\b/i.test(sentence)) {

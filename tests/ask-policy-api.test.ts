@@ -171,3 +171,24 @@ it("keeps the analysis assignment check out of unrelated training questions", as
   await request("I’m an equity consultant. Does this voluntary course count toward assigned annual Toolkit training?");
   expect(services.writer.mock.calls[0][0].instructions).not.toContain("before suggesting the learner take that work");
 });
+
+it.each([
+  "The proposal must be accompanied by the DHS Equity Analysis or Equity Scan—or a customized tool developed in consultation with an equity director—and follow the Toolkit user guide.[1]",
+  "It must be accompanied by an Equity Scan or a customized tool developed in consultation with an equity director, following the Toolkit user guide.[1]",
+  "The DHS Equity Policy requires staff to follow the Toolkit user guide.[1]",
+])("keeps the user guide distinct from the required instrument: %s", async claim => {
+  services.writer.mockResolvedValueOnce(claim);
+  const result = await request("Which equity analysis must accompany a yearlong change our director will approve?",[],true);
+  expect(result.answer).toMatch(/user guide offers further guidance on applying an analysis or scan/i);
+  expect(result.answer).not.toMatch(/and follow the toolkit|following the toolkit|requires staff to follow/i);
+  expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL+"#page=3");
+  expect(services.writer.mock.calls[0][0].input).toContain("offers further guidance");
+});
+it("retains an optional indicator without assigning agency-wide authority to the DSD toolkit", async () => {
+  services.retrieve.mockResolvedValue({passages:[{passageId:92,resourceId:"data",slug:"division-measures",title:"Director toolkit",heading:"Indicators",parentTitle:null,sourceUrl:null,content:"Suggested indicators include successful service connection."}]});
+  services.writer.mockResolvedValueOnce("Successful connection is a suggested indicator in the Equity Director toolkit from DSD, which applies agency-wide where relevant.[2]");
+  const result = await request("What should I put beside the pilot closure rate and median callback wait?");
+  expect(result.answer).toContain("suggested indicator");
+  expect(result.answer).not.toContain("applies agency-wide");
+  expect(result.citations[0].slug).toBe("division-measures");
+});

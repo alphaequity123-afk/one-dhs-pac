@@ -35,3 +35,9 @@ it("keeps a specific, confirmed analysis assignment and conditional offers intac
   const sentence = "You can coordinate the required analysis.";
   expect(keepStatedScope(sentence,assigned)).toBe(sentence);
 });
+
+it("checks an unassigned equity-analysis role in a colon-led introduction", () => {
+  const output = keepStatedScope("Respond by accepting the equity-analysis role without accepting unsupported operational or approval authority:\n\n> I can advise the manager.",coachingScope("I am an equity consultant advising the director."));
+  expect(output).toContain("who has been assigned to complete the formal analysis");
+  expect(output).toContain("> I can advise the manager.");
+});
