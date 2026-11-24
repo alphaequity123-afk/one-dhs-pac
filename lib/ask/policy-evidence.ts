@@ -9,7 +9,7 @@ const passages = {
   scope: [1, "The DHS Equity Policy applies to all DHS employees, including Disability Services Division employees. Vendors, contractors, grantees and volunteers may have responsibilities through their agreements with DHS."],
   formal: [3, "Formal equity analysis is required for an action with prolonged or long-term impact scheduled for approval by a supervisor, manager, director, assistant or deputy commissioner, or the commissioner. The action must be accompanied by the DHS Equity Analysis or Equity Scan within the DHS Equity Analysis Toolkit, or by a customized tool developed in consultation with an equity director for relevance to the business area. The toolkit user guide offers further guidance on applying an analysis or scan."],
   engagement: [3, "The policy calls for authentic, meaningful and ongoing community engagement and inclusion during the formation of new or recurring policies, practices, procedures, committees and groups. Each administration or area should work with its Equity Director and Equity Committee to create goals with measurable outcomes for these objectives."],
-  roles: [4, "The business area's equity director advises employees who are completing an analysis if requested. Page 1 places implementation of the policy and tool with DHS equity directors in partnership with the administration or area’s Equity Committee. Management promotes equity in strategic planning and encourages staff to apply an equity lens in daily work."],
+  roles: [4, "The business area's equity director advises employees who are completing an analysis if requested. Management promotes equity in strategic planning and encourages staff to apply an equity lens in daily work."],
   training: [5, "DHS assigns Equity Analysis Toolkit training through its agencywide learning and development platform and documents the training annually on the staff training record. Page 4 requires employees to complete the annual staff commitment for advancing equity and electronically sign their agreement to use the toolkit."],
   outcomes: [2, "Employees communicate how equity impacts are reviewed and what results the agency's policies, practices, procedures, rules, budgets and decisions have. Page 3 calls for administrations or areas to work with their equity directors and Equity Committees to create goals with measurable outcomes."],
 } as const;
@@ -83,7 +83,8 @@ export function policyQuestion(question: string, previousQuestion = ""): string 
   const current = policyTopics(question);
   const previous = policyTopics(previousQuestion);
   const continuation = /\b(?:they|them|those|it|that|this|same|another|earlier|still|rollout|callback|coaching questions?|decision record|present (?:the |that )?disagreement|what can I offer|what should the director clarify|four questions)\b/i.test(question);
-  if (previous.length && (continuation || (current.length && previous.some(topic => current.includes(topic))))) {
+  const approvalUpdate = previous.includes("roles") && /\b(?:approve|decide on|sign off on) (?:the|this|that|our) (?:proposal|service change)\b/i.test(question);
+  if (previous.length && (continuation || approvalUpdate || (current.length && previous.some(topic => current.includes(topic))))) {
     return previousQuestion + " " + question;
   }
   return question;
@@ -93,10 +94,16 @@ export function policyEvidence(question: string): EvidencePassage | undefined {
   const topics = policyTopics(question);
   if (!topics.length) return;
   const firstPage = passages[topics[0]][0];
+  const reading = topics.map(topic => {
+    const section = "Page " + passages[topic][0] + ". " + passages[topic][1];
+    return topic === "roles"
+      ? section + "\n\nPage 1. DHS equity directors and the administration or area’s Equity Committee work together to implement the policy and tool."
+      : section;
+  }).join("\n\n");
   return {
     n: 1, passageId: null, slug: DHS_EQUITY_POLICY_SLUG, title: "DHS Equity Policy", parentTitle: null,
     heading: "Reading of the published DHS Equity Policy, version 2.0, effective August 4, 2023",
-    content: topics.map(topic => `Page ${passages[topic][0]}. ${passages[topic][1]}`).join("\n\n"),
+    content: reading,
     sourceUrl: DHS_EQUITY_POLICY_URL + "#page=" + firstPage,
   };
 }

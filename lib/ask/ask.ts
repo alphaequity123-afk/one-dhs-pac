@@ -1,4 +1,5 @@
 import "server-only";
+import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
 import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
@@ -58,22 +59,25 @@ export async function ask(question: string, history: Array<{ question: string; a
     approved: topics.includes("engagement") && stated.approved,
     advisory: topics.includes("roles") && stated.advisory,
   };
+  const requester = topics.includes("roles") ? ownershipRequest(policyContext) : undefined;
   const outreach = outreachScope(policyContext);
   const updateDue = expectsAvailabilityUpdate(question);
   const applyCaseFacts = (text: string) => {
     const current = outreach === "division" ? explainOutreachNotes(keepDivisionOutreach(text)) : text;
-    return updateDue && current.trim() ? completeAvailabilityUpdate(current) : current;
+    const grounded = requester ? groundOwnership(current, requester, policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=3" ? policy.n : undefined) : current;
+    return updateDue && grounded.trim() ? completeAvailabilityUpdate(grounded) : grounded;
   };
   const suggestedQuestions = (questions: string[]) => outreach === "division"
     ? divisionQuestions(questions)
-    : questions;
+    : requester ? [...new Set(questions.map(q => groundOwnership(q, requester)))] : questions;
   const verifyBeforeDisplay = updateDue || Boolean(policy);
-  const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
+  const answerHistory = requester || policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
     policyPracticeGuidance(policyContext),
+    requester ? ownershipGuidance(requester) : "",
     policy ? scopeGuidance(scope) : "",
     curriculum ? DEVELOPMENT_ASK_GUIDANCE : "",
     outreach ? "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites." : "",
@@ -100,6 +104,18 @@ export async function ask(question: string, history: Array<{ question: string; a
     if (!policy) {
       const library = fromLibrary(found);
       return { ...library, text: applyCaseFacts(library.text) };
+    }
+    if (topics.includes("roles")) {
+      const sections = policy.content.split("\n\n").map((section, i) => {
+        const page = /^Page (\d+)\./.exec(section)?.[1];
+        return { ...policy, n: i + 1, content: section, sourceUrl: page ? DHS_EQUITY_POLICY_URL + "#page=" + page : policy.sourceUrl };
+      });
+      const reading = sections.map(p => p.content + " [" + p.n + "]").join("\n\n");
+      const advice = policyApplications(policyContext);
+      const question = requester ? " Who can approve the proposal, and has that approval been scheduled?" : "";
+      const choice = scope.advisory ? " Confirm who is assigned to complete the analysis before accepting responsibility for it." : "";
+      const checked = checkCitations(reading + "\n\n**Applying the policy**\n\n" + advice + question + choice, sections);
+      return { text: checked.text, citations: checked.citations };
     }
     return {
       text: applyCaseFacts(policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext) + (scope.advisory ? " Confirm who is assigned to complete the analysis before accepting responsibility for it." : "")),

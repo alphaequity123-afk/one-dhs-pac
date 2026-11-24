@@ -276,3 +276,44 @@ it.each([false,true])("preserves the source of optional DSD indicators without p
   expect(result.answer).toContain("DHS Equity Policy applies agency-wide.");
   if(stream) expect(result.streamedAnswer).toBe(result.answer);
 });
+
+
+const scopeRepairQuestion = "I’m the equity professional advising on a proposed yearlong service change. The manager asked me to own the fix. How should I respond?";
+it("grounds the approval and sources from the recorded role-assignment exchange before streaming", async () => {
+  services.retrieve.mockResolvedValue({ passages: [] });
+  const draft = "Respond by accepting a defined advisory contribution—not ownership of an operational fix unless that responsibility and authority are explicitly assigned. You might say:\n\n> “I can document the equity concern, assess evidence, compare options and recommend changes. Before I own implementation, we need to confirm who controls the service decision, staffing and funding; who is assigned to complete or coordinate the formal equity analysis; and who owns operational delivery. I’ll record unresolved barriers and bring them to the decision owner for response.”\n\nBecause the proposed service change lasts a year and is scheduled for manager approval, it must be accompanied by the DHS Equity Analysis, Equity Scan, or a customized tool developed in consultation with an equity director. If a customized tool is used, include the completed tool with the proposal; the Toolkit user guide can help with application.[1] Confirm whether you were formally assigned to complete or coordinate that analysis. If you are the business area’s equity director, the policy identifies an advisory role when employees request help; it does not make you the operational owner.[1]\n\nBefore approval, propose inviting affected people to test a real, changeable part of the service in their preferred format. Carry their concerns and unresolved access barriers into the analysis and decision review. The policy calls for meaningful, ongoing engagement during the formation of new or recurring practices.[1] The manager should then decide, identify operational owners, commit resources or explain constraints, and establish how concerns will receive a response.[2][3]\n\nThe area equity director and Equity Committee work together to implement the DHS Equity Policy and toolkit. [4]" + "\n\nQuestions to explore next:\n- Who can authorize the change?\n- What should the manager approve?";
+  services.writer.mockImplementationOnce(async (options: { onDelta?: (s: string) => void }) => { options.onDelta?.(draft); return draft; });
+  const result = await request(scopeRepairQuestion, [], true);
+  expect(result.answer).not.toMatch(/is scheduled for manager approval|manager should then decide/i);
+  expect(result.answer).toContain("whether that decision is scheduled");
+  expect(result.answer).toContain("customized tool developed in consultation with an equity director");
+  expect(result.answer).toContain("assess evidence, compare options");
+  expect(result.streamedAnswer).toBe(result.answer);
+  expect(result.followUps).toContain("Who can approve the change, and has that decision been scheduled?");
+  const pageFor = (expression: RegExp) => {
+    const n = Number(expression.exec(result.answer)?.[1]);
+    return result.citations.find((s: { n: number }) => s.n === n)?.sourceUrl;
+  };
+  expect(pageFor(/customized tool developed in consultation with an equity director\.\s*\[(\d+)\]/)).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
+  expect(pageFor(/when employees request help[^\n]{0,90}?\[(\d+)\]/)).toBe(DHS_EQUITY_POLICY_URL + "#page=4");
+  expect(result.citations.some((c: { sourceUrl?: string }) => c.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=1")).toBe(true);
+});
+it.each([
+  ["The manager will approve the proposal on Friday.", "The manager will approve the proposal."],
+  ["The director will approve the proposal. What should the director clarify?", "The director will approve the proposal."],
+])("honors the approver identified in the learner's follow-up: %s", async (latest, supported) => {
+  services.writer.mockResolvedValueOnce(supported + " Check the source. [1]");
+  const response = await request(latest,[{ question: scopeRepairQuestion, answer: "The manager should approve."}],true);
+  expect(response.answer).toContain(supported);
+  expect(response.streamedAnswer).toBe(response.answer);
+});
+it.each(["unconfigured","failed"])("preserves conditions and separate primary-source links when the writer is %s", async mode => {
+  if (mode === "unconfigured") services.configured.mockReturnValue(false);
+  else services.writer.mockRejectedValue(new Error("unavailable"));
+  const response = await request(scopeRepairQuestion);
+  expect(response.answer).toContain("has that approval been scheduled?");
+  const citations = response.citations as { excerpt:string;sourceUrl:string }[];
+  expect(citations.find(c => c.excerpt.includes("advises employees"))?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=4");
+  expect(citations.find(c => c.excerpt.includes("Formal equity analysis"))?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
+  expect(citations.find(c => c.excerpt.includes("Equity Committee"))?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
+});
