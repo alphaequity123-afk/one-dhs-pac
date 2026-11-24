@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyRerank, checkCitations, parseRerank, type EvidencePassage } from "@/lib/ask/compose";
+import { ANSWER_INSTRUCTIONS, applyRerank, checkCitations, connectionsBlock, parseRerank, type EvidencePassage } from "@/lib/ask/compose";
 
 const passages = [1, 2, 3].map(n => ({ n, passageId: 100 + n, slug: `r${n}`, title: `Resource ${n}`, parentTitle: null, heading: "", content: `Passage ${n} text.`, sourceUrl: null })) satisfies EvidencePassage[];
 
@@ -28,4 +28,13 @@ describe("rerank", () => {
   it("falls back to search order when the reranker reply is unreadable", () => {
     expect(applyRerank(passages, parseRerank("not json"), 2).map(p => p.passageId)).toEqual([101, 102]);
   });
+});
+
+it("identifies a division resource and its agency learning audience without assigning policy authority", () => {
+  const block = connectionsBlock([{title:"Equity Director toolkit",fromDsd:true,competencies:[],deepFor:[],areas:[],connected:[{title:"Regional support",kind:"related",deepFor:[],fromDsd:false,areas:["aging"]}]}],{family:id=>id,competency:id=>id,area:()=>"Aging"});
+  expect(block).toContain("learning audience: staff across DHS");
+  expect(block).toContain("from DSD");
+  expect(block).toContain("learning audience: Aging");
+  expect(block).not.toContain("agency-wide");
+  expect(ANSWER_INSTRUCTIONS).toContain("do not establish department-wide authority");
 });

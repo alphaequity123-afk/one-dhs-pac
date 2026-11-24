@@ -67,7 +67,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const suggestedQuestions = (questions: string[]) => outreach === "division"
     ? divisionQuestions(questions)
     : questions;
-  const verifyBeforeDisplay = updateDue || outreach === "division" || topics.some(topic => ["formal", "engagement", "training", "roles"].includes(topic));
+  const verifyBeforeDisplay = updateDue || Boolean(policy);
   const answerHistory = policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;

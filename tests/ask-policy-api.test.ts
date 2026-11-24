@@ -265,3 +265,14 @@ it.each([
   expect(result.answer).toContain(existing);
   expect(result.answer).not.toContain("Copy any notes you want to take into One DSD.");
 });
+
+it.each([false,true])("preserves the source of optional DSD indicators without promoting the authoring scope (stream=%s)", async stream => {
+  services.retrieve.mockResolvedValue({passages:[{passageId:92,resourceId:"data",slug:"division-measures",title:"DSD Equity Director toolkit",heading:"Indicators",parentTitle:null,sourceUrl:null,content:"Suggested indicators include processing time and successful service connection."}]});
+  const draft = "The agency-wide Equity Director toolkit from DSD lists processing time and successful service connection as distinct indicators.[2] The DHS Equity Policy applies agency-wide.[1]";
+  services.writer.mockImplementationOnce(async ({onDelta})=>{onDelta?.(draft);return draft;});
+  const result=await request("Our pilot report says more inquiries closed on time. Can we describe that as better access?",[],stream);
+  expect(result.answer).toContain("Equity Director toolkit from DSD lists processing time and successful service connection");
+  expect(result.answer).not.toContain("agency-wide Equity Director toolkit");
+  expect(result.answer).toContain("DHS Equity Policy applies agency-wide.");
+  if(stream) expect(result.streamedAnswer).toBe(result.answer);
+});

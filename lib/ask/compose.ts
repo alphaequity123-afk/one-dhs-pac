@@ -41,8 +41,8 @@ ${SUPPORT_GUIDANCE}
 - Cite the one or two most directly supporting sources for each claim, adding more only when they provide distinct necessary evidence. Do not cite every available source merely because it mentions the topic.
 - Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.
 - When the reader's job family or part of DHS is given, apply the answer to that kind of work and that part of the agency. It tells you the work, not the person: assume nothing else about them.
-- The Connections list shows how the resources behind the answer link across DHS: the job families each serves first, the administration, office or division it belongs to (or agency-wide), and what each connects to. When it helps the person's work, reason across it: point to adjacent work, to how a colleague in another job family, division or administration meets the same issue, or to a connected resource worth reading next, naming it. Do this in a sentence or two, not as a list of everything connected. Use only connections that are listed; never invent one.
-- A resource from the Disability Services Division (DSD) applies across DHS where its subject does; when you name one, say it comes from DSD.`;
+- The Connections list shows how the resources behind the answer link across DHS: the job families each serves first, the intended learning audience, and what each connects to. When it helps the person's work, reason across it: point to adjacent work, to how a colleague in another job family, division or administration meets the same issue, or to a connected resource worth reading next, naming it. Do this in a sentence or two, not as a list of everything connected. Use only connections that are listed; never invent one.
+- Distinguish who can learn from a resource, who produced it, and whose rules control the decision. A DSD learning tool may be useful to another team. Its presence in One DHS and a broad catalog audience do not establish department-wide authority. When a rule applies across DHS, use the official source for that claim.`;
 
 /** Used when the library has nothing on the question: the person still gets a real answer. */
 export const GENERAL_ANSWER_INSTRUCTIONS = `You answer questions for staff of the Minnesota Department of Human Services.
@@ -88,7 +88,7 @@ type GraphNodeLike = { title: string; competencies: string[]; deepFor: string[];
 
 /** The knowledge graph around the evidence, in a few lines the answer can reason over. */
 export function connectionsBlock(nodes: GraphNodeLike[], names: { family: (id: string) => string; competency: (id: string) => string; area?: (id: string) => string }): string {
-  const where = (ids: string[] = []) => ids.length ? `area: ${ids.map(names.area ?? (x => x)).join(", ")}` : "agency-wide";
+  const where = (ids: string[] = []) => ids.length ? `learning audience: ${ids.map(names.area ?? (x => x)).join(", ")}` : "learning audience: staff across DHS";
   const families = (ids: string[]) => ids.length ? `serves first: ${ids.slice(0, 4).map(names.family).join(", ")}` : "";
   const dsd = (from: boolean) => from ? "from DSD" : "";
   return nodes.slice(0, 6).map(node => {

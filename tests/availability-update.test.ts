@@ -59,3 +59,38 @@ it.each([
   expect(completed).toContain("Would it work if I update you by 4 p.m., even if I’m still checking who can call?");
   expect(completeAvailabilityUpdate(completed)).toBe(completed);
 });
+
+it.each([
+  "Would an update by 4 p.m. work, even if I still can’t confirm the call?",
+  "Could we agree on 3 p.m. for your update?",
+  "How about noon for an update?",
+  "Would 3:30 work for a status update?",
+  "Would an update be useful around noon?",
+  "I can send you the requested update by noon.",
+  "By 4 p.m., I’ll update you even without confirmation.",
+  "The scheduler will send me an update at 3 p.m., but I will let you know by 4 p.m.",
+])("recognizes a staff update with the time on either side: %s", answer => {
+  expect(completeAvailabilityUpdate(answer)).toBe(answer);
+});
+
+it.each([
+  "Could we agree on 3 p.m. for the call? I’ll send an update once it’s confirmed.",
+  "The shift starts at noon. I’ll send an update when we know.",
+  "Would an update about the 4 p.m. callback work?",
+  "Would a 4 p.m. call with an update work?",
+  "I’ll check coverage by 4 p.m. and send an update when I hear.",
+  "Can you send me a status update by noon?",
+  "I’ll ask Anna for an update by noon and let you know when I hear.",
+  "Ask Jordan to provide an update by 4 p.m.",
+  "I’ll receive a status update by 4 p.m. and forward it when possible.",
+  "The caller will update you by 4 p.m.",
+  "I cannot promise an update by noon yet.",
+  "I’ll update the staffing roster at 4 p.m., then call once I know.",
+  "The callback was requested for 4 p.m. I’ll send you an update when I hear.",
+  "The scheduler’s status update at noon may help determine coverage.",
+  "I’ll provide an update about the [callback time] after checking coverage.",
+])("keeps a time for a different event or person separate: %s", answer => {
+  const completed = completeAvailabilityUpdate(answer);
+  expect(completed).not.toBe(answer);
+  expect(completeAvailabilityUpdate(completed)).toBe(completed);
+});

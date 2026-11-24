@@ -15,7 +15,10 @@ export function clarifyPolicyAttribution(answer: string, policy: EvidencePassage
     // A divisional practice resource does not establish the scope of the agency policy.
     if (/\b(?:toolkit (?:from|developed (?:by|in)) (?:DSD|the Disability Services Division)|(?:DSD|Disability Services Division)(?:’s|'s)? (?:equity director )?toolkit)\b/i.test(sentence)) {
       const agencyScope = /,\s*which applies (?:agency[- ]?wide|across (?:all )?(?:DHS|the agency))(?: (?:where|when) relevant)?\b/i;
-      if (agencyScope.test(sentence)) return sentence.replace(agencyScope, "");
+      const clarified = sentence
+        .replace(/\b(?:agency[- ]?wide|department[- ]?wide|statewide)\s+(?=(?:DSD(?:['’]s)? )?(?:equity director )?toolkit\b)/gi, "")
+        .replace(agencyScope, "");
+      if (clarified !== sentence) return clarified;
     }
     // The policy covers assigned training. It does not address credit for this program’s voluntary cases.
     if (/\b(?:the |DHS Equity )policy\s+(?:(?:explicitly|specifically|also)\s+)*(?:separates|distinguishes)\b/i.test(sentence)
