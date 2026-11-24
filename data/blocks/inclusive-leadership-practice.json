@@ -666,6 +666,33 @@
           "note": "Practice responding to concerns across differences."
         }
       ]
+    },
+    {
+      "id": "community-intersectionality-disability",
+      "legacy_id": "leadership:development:community-intersectionality",
+      "kind": "course",
+      "title": "Intersectionality, community and disability",
+      "level": "intermediate",
+      "topic": "intersectionality",
+      "competency": "leading-outside",
+      "skill": "Understand the whole person and improve service access",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 26,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "community-somali",
+          "kind": "related",
+          "note": "Explore community history, perspectives and disability access."
+        },
+        {
+          "to": "div-f09-intersectionality",
+          "kind": "related",
+          "note": "Explore intersectionality in everyday decisions."
+        }
+      ]
     }
   ]
 }
