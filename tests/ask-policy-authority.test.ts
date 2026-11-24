@@ -143,6 +143,7 @@ it.each(["application/json", "application/x-ndjson"])("retains one page-specific
   expect(result.answer.match(/Equity Committee/g)).toHaveLength(1);
   expect(result.answer).toContain("work together to implement the DHS Equity Policy and toolkit. [2]");
   expect(result.citations[1]).toMatchObject({ n: 2, sourceUrl: DHS_EQUITY_POLICY_URL + "#page=1" });
+  expect(JSON.stringify(result).split("work together to implement the DHS Equity Policy and toolkit.")).toHaveLength(2);
   expect(result.followUps).toEqual([followUp]);
 });
 
@@ -165,4 +166,14 @@ it("retains a policy page address in feedback and ignores a forged destination f
   const feedback = readAskFeedback(JSON.stringify({ text: "The director and committee share this work. [2]", sources: [source] }))!;
   expect(askCitationHref(feedback.sources[0])).toBe(source.sourceUrl);
   expect(askCitationHref({ ...source, sourceUrl: "https://example.org/#page=1" })).toBe(DHS_EQUITY_POLICY_URL);
+});
+
+it("does not convert an unsupported reference in the original answer into the citation for a policy note", () => {
+  const question = "Who owns this service change, the manager or equity director?";
+  const evidence = [policyEvidence(question)!];
+  const complete = completePolicyAnswer("Unsupported claim [2]. Check the decision owner [1].", evidence, policyTopics(question));
+  const checked = checkCitations(complete.answer, complete.evidence);
+  expect(checked.invalidRefs).toBe(1);
+  expect(checked.text).toContain("Unsupported claim.");
+  expect(checked.citations.at(-1)?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
 });
