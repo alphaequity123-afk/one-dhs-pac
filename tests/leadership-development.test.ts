@@ -50,6 +50,7 @@ describe("inclusive leadership development sequence", () => {
     expect(selectedDevelopmentModules("Could we try a different response?", m.id)).toEqual([m]);
     expect(developmentContext("Could we try a different response?", m.id)).toContain(m.rehearsal);
     expect(developmentContext("Explain the IDI orientations")).toContain("Minimization");
+    expect(developmentContext("How can I respond to tone policing?")).toContain("/tone-policing");
     expect(developmentContext("How do I book a room?")).toBe("");
     expect(developmentContext("How do I book a room?", "bogus")).toBe("");
   });
