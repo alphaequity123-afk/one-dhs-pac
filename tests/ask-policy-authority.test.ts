@@ -1,7 +1,8 @@
 import { expect, it, vi } from "vitest";
 import { readAskFeedback } from "@/lib/learning/applied-learning";
+import { clarifyPolicyAttribution } from "@/lib/ask/policy-attribution";
 import { completePolicyAnswer } from "@/lib/ask/policy-answer-notes";
-import { policyEvidence, policyTopics, withPolicyEvidence } from "@/lib/ask/policy-evidence";
+import { policyEvidence, policyQuestion, policyTopics, withPolicyEvidence } from "@/lib/ask/policy-evidence";
 import { policyNavigation } from "@/lib/ask/policy-navigation";
 import { answerFromPassages, checkCitations } from "@/lib/ask/compose";
 import { DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
@@ -56,8 +57,8 @@ it("carries the learner’s prior question without carrying an earlier answer ab
 it("retains all applicable qualifications when the provider cannot write an answer", () => {
   const credit = policyEvidence("Does this leadership case count for annual training credit?")!;
   const fallback = answerFromPassages([credit]);
-  expect(fallback.text).toContain("Check the official record");
-  expect(fallback.text).toContain("manager-approved credit exception");
+  expect(fallback.text).toContain("staff training record");
+  expect(fallback.text).not.toContain("manager-approved credit exception");
   expect(fallback.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=5");
 });
 
@@ -176,4 +177,52 @@ it("does not convert an unsupported reference in the original answer into the ci
   expect(checked.invalidRefs).toBe(1);
   expect(checked.text).toContain("Unsupported claim.");
   expect(checked.citations.at(-1)?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
+});
+
+it("keeps instructional examples out of every numbered policy reading", () => {
+  const question = policyQuestion("The director will approve next year's disability outreach process. Who should own the change?", "Which policy and scope apply to disability outreach?");
+  const primary = policyEvidence(question)!;
+  expect(primary.content).toContain("customized tool");
+  expect(primary.content).toContain("during the formation");
+  expect(primary.content).not.toMatch(/coaching|learning.activity|invitation|callback|format they prefer/i);
+});
+
+it.each([
+  ["Coaching questions may help prepare the analysis, but the policy expressly says learning-activity questions do not replace the required instrument.[1]", "Coaching questions can help prepare"],
+  ["The DHS Equity Policy says a meeting after approval cannot establish that participants shaped the original decision. [1]", "A meeting after approval cannot show"],
+  ["The DHS Equity Policy supports meaningful engagement while choices remain open and specifically recognizes invitation, timing and callback design as choices that may still be influenced after another decision is approved. [1]", "is a practical example"],
+])("corrects an unsupported attribution observed in production: %s", async (claim, repaired) => {
+  provider.mockClear();
+  provider.mockResolvedValueOnce("Ask who can change the process. " + claim + " Preserve the recipient’s choice.\n\nQuestions to explore next:\n- Who will follow up?");
+  const result = await ask("Our director will approve a permanent outreach procedure. What does the equity policy require?");
+  expect(result.answer).toContain(repaired);
+  expect(result.answer).toContain("Ask who can change the process.");
+  expect(result.answer).toContain("Preserve the recipient’s choice.");
+  expect(result.answer).not.toContain(claim);
+  expect(result.followUps).toEqual(["Who will follow up?"]);
+  expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
+});
+
+it("preserves accurate and negative source statements and leaves unrelated answers untouched", () => {
+  const evidence = policyEvidence("When is formal equity analysis required?")!;
+  for (const text of [
+    "The policy says the action must be accompanied by the Equity Analysis or Equity Scan. [1]",
+    "The policy does not say that coaching questions are sufficient.",
+    "If the invitation is still open, consider testing it with people affected.",
+  ]) expect(clarifyPolicyAttribution(text, evidence)).toBe(text);
+  const other = "Our local policy says the invitation lists callback choices.";
+  expect(clarifyPolicyAttribution(other, undefined)).toBe(other);
+});
+
+it("keeps a superseded policy attribution out of streamed text as well as the final answer", async () => {
+  const claim = "The policy expressly says coaching questions do not replace the instrument.[1]";
+  provider.mockImplementationOnce(async (options: { onDelta?: (delta: string) => void }) => {
+    options.onDelta?.(claim);
+    return claim;
+  });
+  const chunks: string[] = [];
+  const result = await ask("Which equity analysis must accompany a permanent change the director will approve?", [],
+    event => { if (event.type === "text") chunks.push(event.delta); });
+  expect(chunks.join("")).toBe(result.answer);
+  expect(result.answer).not.toContain("expressly says");
 });
