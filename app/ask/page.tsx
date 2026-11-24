@@ -10,8 +10,9 @@ import { AutoAsk } from "@/components/auto-ask";
 
 export const metadata = { title: "Ask" };
 
-export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; leadershipModule?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
-  const { q, leadershipModule, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = await searchParams;
+export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; leadershipModule?: string; learningTopic?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
+  const { q, leadershipModule, learningTopic: rawTopic, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = await searchParams;
+  const learningTopic = rawTopic === "tone-policing" || rawTopic === "intercultural-communication" ? rawTopic : undefined;
   const leadership = moduleById(leadershipModule);
   const path = LEARNING_PATHS.find(item => item.id === learningPath);
   const family = JOB_FAMILIES.find(item => item.id === learningFamily);
@@ -44,7 +45,8 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {legacyResource ? <p><Link href={legacyResource.href}>Return to resource</Link></p> : null}
     {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
-    <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} leadershipModule={leadership?.id} />
+    {learningTopic ? <p>Learning context: <Link href={learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : "/learn/leadership/development/communication"}>Return to {learningTopic === "tone-policing" ? "tone policing" : "intercultural communication"}</Link></p> : null}
+    <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {q ? <AutoAsk /> : null}
   </div>;
 }

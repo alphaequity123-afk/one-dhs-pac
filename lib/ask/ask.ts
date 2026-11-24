@@ -32,7 +32,7 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
-export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; attachment?: { title: string; text: string; note?: string } };
+export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication"; attachment?: { title: string; text: string; note?: string } };
 
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
   const family = options.family ?? null;
@@ -44,7 +44,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
   const searchQuestion = history.length ? `${history.slice(-1)[0].question} ${question}` : question;
-  const curriculum = developmentContext(searchQuestion, options.leadershipModule);
+  const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = curriculum ? DEVELOPMENT_ASK_GUIDANCE : "";
 
   let t = Date.now();

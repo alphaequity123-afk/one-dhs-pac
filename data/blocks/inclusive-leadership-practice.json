@@ -15,7 +15,7 @@
       "level": "foundational",
       "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
       "competency": "leading-self",
-      "skill": "Explain how an everyday leadership decision distributes influence, benefit and burden.",
+      "skill": "See how a leadership decision affects who has a voice, who benefits and who carries the work.",
       "priority": "starting_point",
       "alignment": "aligns",
       "sequence": 1,
@@ -25,7 +25,7 @@
         {
           "to": "leadership-development-observe-before-interpreting",
           "kind": "next_step",
-          "note": "Build on decision and authority brief in the next practice."
+          "note": "Build on plan the decision in the next practice."
         }
       ]
     },
@@ -64,7 +64,7 @@
       "level": "foundational",
       "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
       "competency": "leading-self",
-      "skill": "Explain the five orientations and use them to examine fictional leadership reasoning without labeling people.",
+      "skill": "Explore the five orientations and how they can shape a leadership decision.",
       "priority": "important",
       "alignment": "aligns",
       "sequence": 3,
@@ -642,6 +642,28 @@
           "to": "leadership-development-purpose-and-power",
           "kind": "supports",
           "note": "Return to the decision, authority and affected people that ground the sequence."
+        }
+      ]
+    },
+    {
+      "id": "intercultural-tone-policing",
+      "legacy_id": "leadership:development:tone-policing",
+      "kind": "course",
+      "title": "Tone policing and whose concerns are heard",
+      "level": "intermediate",
+      "topic": "intercultural-communication",
+      "competency": "leading-others",
+      "skill": "Hear a concern and respond to its substance",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 25,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "leadership-development-feedback-across-difference",
+          "kind": "related",
+          "note": "Practice responding to concerns across differences."
         }
       ]
     }
