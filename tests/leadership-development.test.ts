@@ -43,6 +43,9 @@ describe("inclusive leadership development sequence", () => {
       expect(resources[i].body).toContain(m.advanced);
     }
     expect(developmentResourceHref("untrusted")).toBeUndefined();
+    const intersectionality = resources.find(r => r.slug === "community-intersectionality-disability");
+    expect(intersectionality?.links.map(l => l.to_slug)).toContain("community-somali");
+    expect(developmentResourceHref("community-intersectionality-disability")).toBe("/learn/leadership/development/community-intersectionality");
     expect(moduleById("../../admin")).toBeUndefined();
   });
   it("uses explicit learning context without assigning the questioner an orientation", () => {
@@ -51,6 +54,7 @@ describe("inclusive leadership development sequence", () => {
     expect(developmentContext("Could we try a different response?", m.id)).toContain(m.rehearsal);
     expect(developmentContext("Explain the IDI orientations")).toContain("Minimization");
     expect(developmentContext("How can I respond to tone policing?")).toContain("/tone-policing");
+    expect(developmentContext("What should I ask next?", undefined, "community-intersectionality")).toContain("/community-intersectionality");
     expect(developmentContext("How do I book a room?")).toBe("");
     expect(developmentContext("How do I book a room?", "bogus")).toBe("");
   });
