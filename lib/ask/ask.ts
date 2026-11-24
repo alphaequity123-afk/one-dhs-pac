@@ -1,7 +1,7 @@
 import "server-only";
 import { isDisabilityOutreach } from "./outreach";
 import { currentUnit } from "../unit";
-import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyQuestion, withPolicyEvidence } from "./policy-evidence";
+import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyEvidence, policyPracticeGuidance, policyQuestion, withPolicyEvidence } from "./policy-evidence";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
@@ -55,10 +55,10 @@ export async function ask(question: string, history: Array<{ question: string; a
     : history;
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const outreachGuidance = isDisabilityOutreach(policyContext)
-    ? "For disability outreach, refer to the One DSD disability outreach guide alongside the answer. The DHS Equity Policy applies across the department. " +
+    ? "For disability outreach, refer to the One DSD disability outreach guide alongside the answer. The DHS Equity Policy applies across the department. Help the learner keep their decision record open while checking the guide, for example by opening the guide in a second tab. " +
       (currentUnit().id === "dsd" ? "Confirm the decision owner and program rules before a different administration adopts division guidance." : "Explain the move to the One DSD site. Working notes stay in the current site.")
     : "";
-  const leadershipGuidance = [curriculum ? DEVELOPMENT_ASK_GUIDANCE : "", outreachGuidance].filter(Boolean).join("\n");
+  const leadershipGuidance = [curriculum ? DEVELOPMENT_ASK_GUIDANCE : "", outreachGuidance, policyPracticeGuidance(policyContext)].filter(Boolean).join("\n");
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.

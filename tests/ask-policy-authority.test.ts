@@ -7,10 +7,12 @@ import { askCitationHref } from "@/lib/ask/citation-href";
 const policySlug = "department-of-human-services-equity-policy-policy-summary";
 
 vi.mock("server-only",()=>({}));
+vi.mock("@/lib/db", () => ({ databaseConfigured: () => true, sql: vi.fn() }));
 const provider=vi.hoisted(()=>vi.fn());
 vi.mock("@/lib/ask/openai",()=>({MODELS:{answer:()=>"test",rerank:()=>"test"},aiConfigured:()=>true,respond:vi.fn(),respondStream:provider}));
 vi.mock("@/lib/ask/retrieve",()=>({retrieve:async()=>({passages:[]}),graphContext:async()=>[],relatedFor:async()=>[]}));
 import { ask } from "@/lib/ask/ask";
+import { POST } from "@/app/api/ask/route";
 
 it("uses the reviewed policy with a working original-source citation even when the library has no passage",async()=>{
   provider.mockResolvedValueOnce("For this yearlong change, a director's scheduled approval calls for a formal analysis or scan [1].");
@@ -59,6 +61,69 @@ it("retains all applicable qualifications when the provider cannot write an answ
 
 it("keeps disability outreach local to DSD and excludes a subsequent unrelated question", () => {
   const earlier = "I opened One DHS to plan disability outreach. Which guide should I use?";
-  expect(policyNavigation("Can another administration adopt it?", earlier, "dsd").map(link => link.href)).toEqual(["/practice/disability/outreach", DHS_EQUITY_POLICY_URL]);
+  expect(policyNavigation(earlier, undefined, "dsd")[1].href).toBe(DHS_EQUITY_POLICY_URL + "#page=1");
+  expect(policyNavigation("Can another administration adopt it?", earlier, "dsd").map(link => link.href)).toEqual(["/practice/disability/outreach", DHS_EQUITY_POLICY_URL + "#page=3"]);
   expect(policyNavigation("How can I caption a presentation?", earlier, "dsd")).toEqual([]);
+});
+
+it.each([
+  {
+    earlier: "Which guide helps with disability outreach?",
+    question: "If another administration adopts this intake process, who has to approve it?",
+    page: 3,
+    expectedEvidence: ["customized tool", "applies to all DHS employees"],
+    expectedGuidance: ["before approval", "unresolved barrier"],
+  },
+  {
+    earlier: "I advise my manager as an equity consultant on a yearlong service change.",
+    question: "Our director will approve it. How do we assign responsibility?",
+    page: 3,
+    expectedEvidence: ["Equity Committee", "customized tool"],
+    expectedGuidance: ["Equity Committee implement the policy and toolkit together", "confirms who owns"],
+  },
+  {
+    earlier: "The director will approve a new permanent notice for service users.",
+    question: "What belongs with that proposal before it is approved?",
+    page: 3,
+    expectedEvidence: ["customized tool", "during the formation"],
+    expectedGuidance: ["in a format they choose", "before approval"],
+  },
+  {
+    earlier: "The pilot's closure rate has risen.",
+    question: "What should I present along with the median callback wait?",
+    page: 2,
+    expectedEvidence: ["measurable outcomes"],
+    expectedGuidance: ["median wait in minutes or hours", "eligible denominator", "observation period", "report unresolved requests separately", "proposed check"],
+  },
+])("grounds the writer's guidance when the learner asks: $question", async ({
+  earlier, question, page, expectedEvidence, expectedGuidance,
+}) => {
+  provider.mockClear();
+  provider.mockResolvedValueOnce("See the policy [1].");
+  const result = await ask(question, [{ question: earlier, answer: "Let's look at the options." }]);
+  const request = provider.mock.calls[0][0];
+  for (const phrase of expectedEvidence) expect(request.input).toContain(phrase);
+  for (const phrase of expectedGuidance) expect(request.instructions).toContain(phrase);
+  expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=" + page);
+});
+
+it.each(["application/json", "application/x-ndjson"])("returns matching policy citation and navigation anchors for each decision via %s", async accept => {
+  vi.stubEnv("PAC_UNIT", "dsd");
+  try {
+    const initial = "Which guide governs our disability outreach work?";
+    const adoption = "If another division adopts the process, who decides?";
+    for (const [question, page] of [[initial, 1], [adoption, 3]] as const) {
+      provider.mockResolvedValueOnce("Check the policy for this decision [1].");
+      const history = page === 1 ? [] : [{ question: initial, answer: "Use the division guide." }];
+      const response = await POST(new Request("http://localhost/api/ask", {
+        method: "POST", headers: { "content-type": "application/json", accept }, body: JSON.stringify({ question, history }),
+      }));
+      expect(response.status).toBe(200);
+      const payload = accept === "application/json" ? await response.json() : JSON.parse((await response.text()).trim().split("\n").at(-1)!);
+      expect(payload.navigation.map((item: { href: string }) => item.href)).toEqual(["/practice/disability/outreach", DHS_EQUITY_POLICY_URL + "#page=" + page]);
+      expect(payload.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=" + page);
+    }
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
