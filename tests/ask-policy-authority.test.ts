@@ -1,5 +1,7 @@
 import { expect, it, vi } from "vitest";
-import { policyEvidence, withPolicyEvidence } from "@/lib/ask/policy-evidence";
+import { readAskFeedback } from "@/lib/learning/applied-learning";
+import { completePolicyAnswer } from "@/lib/ask/policy-answer-notes";
+import { policyEvidence, policyTopics, withPolicyEvidence } from "@/lib/ask/policy-evidence";
 import { policyNavigation } from "@/lib/ask/policy-navigation";
 import { answerFromPassages, checkCitations } from "@/lib/ask/compose";
 import { DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
@@ -126,4 +128,41 @@ it.each(["application/json", "application/x-ndjson"])("returns matching policy c
   } finally {
     vi.unstubAllEnvs();
   }
+});
+
+it.each(["application/json", "application/x-ndjson"])("retains one page-specific role note with final answer and follow-up questions via %s", async accept => {
+  const question = "As an equity consultant asked to own the change, what should I say to the director?";
+  const answer = "Ask who controls the operating budget [1].";
+  const followUp = "Who can commit staff time?";
+  provider.mockClear();
+  provider.mockResolvedValueOnce(answer + "\n\nQuestions to explore next:\n- " + followUp);
+  const response = await POST(new Request("http://localhost/api/ask", { method: "POST",
+    headers: { "content-type": "application/json", accept }, body: JSON.stringify({ question }) }));
+  const result = accept === "application/json" ? await response.json() : JSON.parse((await response.text()).trim().split("\n").at(-1)!);
+  expect(result.outcome).toBe("answered");
+  expect(result.answer.match(/Equity Committee/g)).toHaveLength(1);
+  expect(result.answer).toContain("work together to implement the DHS Equity Policy and toolkit. [2]");
+  expect(result.citations[1]).toMatchObject({ n: 2, sourceUrl: DHS_EQUITY_POLICY_URL + "#page=1" });
+  expect(result.followUps).toEqual([followUp]);
+});
+
+it("preserves an adequate existing explanation verbatim and can add separate sourced acknowledgements when missing", () => {
+  const roles = "The area equity director partners with the Equity Committee to implement the policy and toolkit.";
+  const question = "Who owns implementation, the equity director or the manager?";
+  const evidence = [policyEvidence(question)!];
+  expect(completePolicyAnswer(roles, evidence, policyTopics(question))).toEqual({ answer: roles, evidence });
+  expect(completePolicyAnswer("", evidence, policyTopics(question)).answer).toBe("");
+  expect(completePolicyAnswer("Check the schedule.", evidence, policyTopics("How can I arrange a call?")).answer).toBe("Check the schedule.");
+  const training = "Does my course count toward required training credit?";
+  const completed = completePolicyAnswer("Check your official training record.", [policyEvidence(training)!], policyTopics(training));
+  expect(completed.answer).toContain("annual staff commitment");
+  expect(completed.evidence.at(-1)?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=4");
+  expect(completePolicyAnswer(completed.answer, completed.evidence, policyTopics(training))).toEqual(completed);
+});
+
+it("retains a policy page address in feedback and ignores a forged destination for the same citation", () => {
+  const source = { n: 2, slug: policySlug, title: "DHS Equity Policy, page 1", sourceUrl: DHS_EQUITY_POLICY_URL + "#page=1" };
+  const feedback = readAskFeedback(JSON.stringify({ text: "The director and committee share this work. [2]", sources: [source] }))!;
+  expect(askCitationHref(feedback.sources[0])).toBe(source.sourceUrl);
+  expect(askCitationHref({ ...source, sourceUrl: "https://example.org/#page=1" })).toBe(DHS_EQUITY_POLICY_URL);
 });

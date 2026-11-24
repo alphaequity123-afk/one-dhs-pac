@@ -5,7 +5,7 @@ import { askCitationHref, isEquityPolicyCitation } from "@/lib/ask/citation-href
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
-import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
+import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Related = { slug: string; title: string };
@@ -141,7 +141,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
   function bringFeedback(turn: Turn) {
     if (!returnTarget) return;
     if (!turn.answer.trim() || turn.answer.length > 12000) { setError("This answer is too long to carry back. Copy the parts you want to use."); return; }
-    const sources = turn.citations.slice(0, 8).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => ({ n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title, slug: citation.slug }));
+    const sources = turn.citations.slice(0, MAX_ASK_FEEDBACK_SOURCES).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => ({ n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title, slug: citation.slug, ...(isEquityPolicyCitation(citation.slug) ? { sourceUrl: askCitationHref(citation) } : {}) }));
     try { sessionStorage.setItem(askFeedbackKey(returnTarget.kind, returnTarget.id), JSON.stringify({ text: turn.answer, sources })); }
     catch { setError("This browser could not carry the feedback back. Copy the parts you want to use."); return; }
     window.location.assign(returnTarget.href);

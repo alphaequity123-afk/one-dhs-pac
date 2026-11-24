@@ -2,7 +2,7 @@
 import { useEffect, useId, useState } from "react";
 import { ASK_REVIEW_DRAFT_KEY, appliedLearningQuestion, askFeedbackKey, readAskFeedback, type AskFeedback } from "@/lib/learning/applied-learning";
 import Link from "next/link";
-import { askCitationHref } from "@/lib/ask/citation-href";
+import { AskFeedbackContent } from "./ask-feedback-content";
 import { resourceAskHref } from "@/lib/learning/ask-links";
 
 export function AppliedLearning({ title, slug, path, family }: { title: string; slug: string; path?: string; family?: string }) {
@@ -48,7 +48,7 @@ export function AppliedLearning({ title, slug, path, family }: { title: string; 
     <button type="button" className="button secondary" aria-expanded={expanded} aria-controls={`${id}-content`} onClick={() => setExpanded(value => !value)}>Try this in your work</button>
     <div id={`${id}-content`} hidden={!expanded}>
     <p>Choose a disability-services task: explain an option, revise guidance, remove an access barrier or improve a workplace decision. Describe who needs to contribute and the next step you want to examine.</p>
-    {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><p style={{ whiteSpace: "pre-wrap" }}>{feedback.text}</p>{feedback.sources.length ? <ol>{feedback.sources.map(source => <li key={`${source.n}-${source.slug}`} value={source.n}><Link href={askCitationHref(source)}>{source.title}</Link></li>)}</ol> : null}</section> : null}
+    {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><AskFeedbackContent feedback={feedback} /></section> : null}
     <div style={{ display: "grid", gap: ".65rem", maxWidth: "45rem" }}>
       <label htmlFor={`${id}-task`}>Your task or decision</label>
       <textarea id={`${id}-task`} rows={3} maxLength={450} value={task} onChange={event => setTask(event.target.value)} />

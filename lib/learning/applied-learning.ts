@@ -28,13 +28,14 @@ export function readAskReviewDraft(raw: string): { question: string; attachment?
   return raw.trim() && raw.length <= 2000 ? { question: raw } : null;
 }
 
-export type AskFeedback = { text: string; sources: Array<{ n: number; title: string; slug: string }> };
+export const MAX_ASK_FEEDBACK_SOURCES = 12;
+export type AskFeedback = { text: string; sources: Array<{ n: number; title: string; slug: string; sourceUrl?: string }> };
 export const askFeedbackKey = (kind: "practice" | "resource" | "community", id: string) => `one-dhs-ask-feedback-v1:${kind}:${id}`;
 export function readAskFeedback(raw: string): AskFeedback | null {
   try {
     const value = JSON.parse(raw) as Partial<AskFeedback>;
-    if (typeof value.text !== "string" || !value.text.trim() || value.text.length > 12000 || !Array.isArray(value.sources) || value.sources.length > 8) return null;
-    if (!value.sources.every(item => item && Number.isInteger(item.n) && item.n > 0 && typeof item.title === "string" && item.title.length <= 600 && typeof item.slug === "string" && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(item.slug))) return null;
+    if (typeof value.text !== "string" || !value.text.trim() || value.text.length > 12000 || !Array.isArray(value.sources) || value.sources.length > MAX_ASK_FEEDBACK_SOURCES) return null;
+    if (!value.sources.every(item => item && Number.isInteger(item.n) && item.n > 0 && typeof item.title === "string" && item.title.length <= 600 && (item.sourceUrl === undefined || (typeof item.sourceUrl === "string" && item.sourceUrl.length <= 2048)) && typeof item.slug === "string" && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(item.slug))) return null;
     return { text: value.text, sources: value.sources };
   } catch { return null; }
 }

@@ -14,7 +14,7 @@ const passages = {
 } as const;
 type Topic = keyof typeof passages;
 
-function policyTopics(question: string): Topic[] {
+export function policyTopics(question: string): Topic[] {
   const named = /\b(?:equity (?:policy|analysis|toolkit|scan)|formal equity review)\b/i.test(question);
   const authority = /\b(?:directors?|supervisors?|managers?|commissioners?|leadership)\b/i.test(question);
   const decision = /\b(?:decid\w*|decision|sign.off|approv\w*|propos\w*|adopt\w*|authoriz\w*|service change)\b/i.test(question);
