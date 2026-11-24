@@ -36,14 +36,15 @@ export function selectedDevelopmentModules(question: string, moduleId?: string) 
     .filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 2).map(x => x.m);
 }
 
-export function developmentContext(question: string, moduleId?: string, learningTopic?: "tone-policing" | "intercultural-communication") {
+export function developmentContext(question: string, moduleId?: string, learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality") {
   const modules = selectedDevelopmentModules(question, moduleId);
-  const frameworkQuestion = learningTopic === "intercultural-communication" || /\b(idi|intercultural|orientation|minimization|polarization|adaptation|denial)\b/i.test(question);
+  const frameworkQuestion = learningTopic === "intercultural-communication" || learningTopic === "community-intersectionality" || /\b(idi|intercultural|orientation|minimization|polarization|adaptation|denial)\b/i.test(question);
   const toneQuestion = learningTopic === "tone-policing" || /\b(tone policing|tone polic|told (?:me|her|him|them) to calm down|angry black woman)\b/i.test(question);
   if (!modules.length && !frameworkQuestion && !toneQuestion) return "";
   return "\n\nLeadership curriculum reference data (original teaching applications, not agency policy or assessment results):\n" + JSON.stringify({
     program: PROGRAM_TITLE, href: PROGRAM_ROOT,
     framework: ORIENTATIONS,
+    ...(learningTopic === "community-intersectionality" ? { communityIntersectionality: {title:"Intersectionality, community and disability",href:`${PROGRAM_ROOT}/community-intersectionality`,guidance:"Examine how disability, culture, language, race, community relationships and service rules interact with power in a person's actual situation. Start with the person's goals, communication preferences and chosen supports; community briefs inform respectful questions, never assumptions about an individual. Consider community strengths and contributions as well as barriers. Leaders should involve affected people in designing and evaluating changes."} } : {}),
     ...(toneQuestion ? { communication: { title: "Tone policing and whose concerns are heard", href: `${PROGRAM_ROOT}/tone-policing`, guidance: "When attention to delivery dismisses a concern, return to the concern and its impact. Consider how race, gender, disability, language, power and familiarity might affect interpretation without assigning a communication style to a person. Support someone experiencing tone policing with choices, not a demand to change their manner. Distinguish specific unsafe conduct from emotion or disagreement. Leaders can examine unequal follow-up and workplace norms." } } : {}),
     modules: modules.map(m => ({ id: m.id, title: m.title, href: moduleHref(m.id), content: moduleText(m), relationships: developmentGraph.filter(edge => edge.from === m.id) })),
   });
