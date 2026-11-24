@@ -23,6 +23,7 @@ export default function DevelopmentHome() {
         <ol>{MODULES.filter(m => m.stage === stage.id).map(m => <li key={m.id}><Link href={moduleHref(m.id)}>{m.title}</Link><p>{m.objective}</p></li>)}</ol>
         <p className="development-check"><strong>Practice review:</strong> {stage.checkpoint}</p></section>)}
     </section>
+    <section><h2>Racism and anti-racism in practice</h2><p>Explore how racism shapes workplace and service decisions, and practice ways to respond and change the conditions people experience.</p><Link href="/learn/racism-and-antiracism">Explore the One DSD collection</Link></section>
     <section><h2>Explore communication and community values</h2><p>How do workplace expectations shape whose concerns are heard? <Link href={`${PROGRAM_ROOT}/communication`}>Explore the collection</Link>, including <Link href={`${PROGRAM_ROOT}/tone-policing`}>tone policing</Link>.</p></section>
     <section><h2>What makes this equity-centered</h2><p>{PROGRAM_GUIDANCE.partnership}</p><p>{PROGRAM_GUIDANCE.evidence}</p><p>{PROGRAM_GUIDANCE.privacy}</p></section>
     <section><h2>Continue with Ask</h2><p>Ask about a leadership decision, a curriculum concept or how to choose a starting point. Suggested follow-up questions help you examine, rehearse and apply the learning.</p><AskForm compact leadershipModule="purpose-and-power" /></section>

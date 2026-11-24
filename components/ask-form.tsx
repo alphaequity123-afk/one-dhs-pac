@@ -14,7 +14,7 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality" | "organizational-culture-dsd"; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const router = useRouter();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -54,7 +54,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
     if (compact) {
       try { sessionStorage.setItem(PENDING, q); }
       catch { setError("This browser could not carry your question to Ask. Copy your question, then open Ask from the navigation."); return; }
-      router.push(leadershipModule ? `/ask?leadershipModule=${encodeURIComponent(leadershipModule)}` : learningTopic ? `/ask?learningTopic=${learningTopic}` : "/ask"); return;
+      router.push(leadershipModule ? `/ask?leadershipModule=${encodeURIComponent(leadershipModule)}` : learningTopic ? `/ask?learningTopic=${encodeURIComponent(learningTopic)}` : "/ask"); return;
     }
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Finding relevant resources and preparing an answer…");
     const earlier = turns;

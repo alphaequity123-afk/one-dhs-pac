@@ -715,6 +715,264 @@
           "note": "Explore the original course and job aid."
         }
       ]
+    },
+    {
+      "id": "dsd-racism-naming-racism",
+      "legacy_id": "leadership:racism-dsd:naming-racism",
+      "kind": "course",
+      "title": "What are we seeing?",
+      "level": "foundational",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Distinguish prejudice, discrimination and racism, and connect an interaction to the conditions around it.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 28,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-history-and-present",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-history-and-present",
+      "legacy_id": "leadership:racism-dsd:history-and-present",
+      "kind": "course",
+      "title": "History leaves a trail",
+      "level": "foundational",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Connect documented Minnesota history to present-day questions without assuming a single cause.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 29,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-workplace-voices",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-workplace-voices",
+      "legacy_id": "leadership:racism-dsd:workplace-voices",
+      "kind": "course",
+      "title": "Whose concern gets heard?",
+      "level": "foundational",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Recognize how credibility, tone and familiarity can shape responses to staff concerns.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 30,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-whole-person",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-whole-person",
+      "legacy_id": "leadership:racism-dsd:whole-person",
+      "kind": "course",
+      "title": "Race, disability and the whole person",
+      "level": "foundational",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Explore how race, disability, language, culture and service rules meet in a person’s life.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 31,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-service-pathway",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-service-pathway",
+      "legacy_id": "leadership:racism-dsd:service-pathway",
+      "kind": "course",
+      "title": "Where does the service pathway lose people?",
+      "level": "intermediate",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Trace a service journey and identify where access or follow-through breaks down.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 32,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-neutral-rules",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-neutral-rules",
+      "legacy_id": "leadership:racism-dsd:neutral-rules",
+      "kind": "course",
+      "title": "When the same rule works differently",
+      "level": "intermediate",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Examine the purpose, constraints and effects of a seemingly neutral requirement.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 33,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-response-and-repair",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-response-and-repair",
+      "legacy_id": "leadership:racism-dsd:response-and-repair",
+      "kind": "course",
+      "title": "Respond, support and repair",
+      "level": "intermediate",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Respond to a concern about racism while honoring appropriate support and reporting processes.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 34,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-community-influence",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-community-influence",
+      "legacy_id": "leadership:racism-dsd:community-influence",
+      "kind": "course",
+      "title": "Invite people while the decision is open",
+      "level": "intermediate",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Plan engagement that offers meaningful influence and accessible participation.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 35,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-evidence-and-uncertainty",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-evidence-and-uncertainty",
+      "legacy_id": "leadership:racism-dsd:evidence-and-uncertainty",
+      "kind": "course",
+      "title": "What does the evidence tell us?",
+      "level": "advanced",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Combine data and lived experience while recognizing uncertainty and alternative explanations.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 36,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-power-and-resources",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-power-and-resources",
+      "legacy_id": "leadership:racism-dsd:power-and-resources",
+      "kind": "course",
+      "title": "Who can change the conditions?",
+      "level": "advanced",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Trace decision authority, resources, participation and accountability.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 37,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-leading-change",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-leading-change",
+      "legacy_id": "leadership:racism-dsd:leading-change",
+      "kind": "course",
+      "title": "Lead a change people can use",
+      "level": "advanced",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Plan and adapt a change amid real constraints, disagreement and unintended effects.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 38,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "dsd-racism-capstone",
+          "kind": "next_step",
+          "note": "Continue the learning sequence."
+        }
+      ]
+    },
+    {
+      "id": "dsd-racism-capstone",
+      "legacy_id": "leadership:racism-dsd:capstone",
+      "kind": "course",
+      "title": "Turn inquiry into accountable action",
+      "level": "advanced",
+      "topic": "equity-equality-and-core-terms",
+      "competency": "leading-organization",
+      "skill": "Use the learning to examine a decision, act within your role and return to its effects.",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 39,
+      "all_job_families": true,
+      "job_families": [],
+      "links": []
     }
   ]
 }

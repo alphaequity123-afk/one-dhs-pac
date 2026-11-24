@@ -1,3 +1,4 @@
+import { LESSONS as RACISM_LESSONS, lessonHref as racismHref, lessonContext as racismText } from "../racism/lessons.ts";
 import type { ImportResource } from "../../scripts/kb/build-import.ts";
 import { MODULES, moduleHref } from "../leadership/development/modules.ts";
 import { moduleText } from "../leadership/development/graph.ts";
@@ -8,6 +9,7 @@ export function developmentResourceHref(slug: string) {
   if (slug === "intercultural-tone-policing") return "/learn/leadership/development/tone-policing";
   if (slug === "community-intersectionality-disability") return "/learn/leadership/development/community-intersectionality";
   if (slug === "dsd-organizational-culture-practice") return "/learn/leadership/development/organizational-culture-dsd";
+  if (slug.startsWith("dsd-racism-")) { const lesson = RACISM_LESSONS.find(m => `dsd-racism-${m.id}` === slug); if (lesson) return racismHref(lesson.id); }
   const module = MODULES.find(m => developmentSlug(m.id) === slug);
   return module ? moduleHref(module.id) : undefined;
 }
@@ -39,5 +41,10 @@ export function developmentResources(): ImportResource[] {
     body: "Tema Okun's white supremacy culture framework names organizational patterns that can shape power and participation. It grew from organizing and reflection; it is a starting point for inquiry, not proof of why a decision happened. Her later work clarifies that the framework is not a rejection of good writing or high standards. Organizers Sendolo Diaminah, Sean Thomas-Breitfeld, Rinku Sen and Lori Villarosa critique uses that discourage deadlines, measurement or disagreement. Consider their arguments alongside Okun's own explanation.\n\nA DSD guidance team faces a deadline and an access concern. Ask what is fixed, what can be tested, whose knowledge is missing, what immediate access option is available, and who has authority and resources for a lasting fix. Other cases explore evidence, disability service choices, a colleague's concern about a visible assignment, and whether referral counts reveal successful connections. Examine alternatives and speak with people affected. Staff can raise a concern and seek support; leaders can ensure meaningful influence, resources and follow-through.\n\nSources: https://www.whitesupremacyculture.info/characteristics.html ; https://forgeorganizing.org/article/how-not-dismantle-white-supremacy/ ; https://pubmed.ncbi.nlm.nih.gov/32041595/ . Research on speaking up can inform practice but does not independently validate every characteristic in the framework.",
     collection_id: "inclusive-leadership-practice", collection_title: PROGRAM_TITLE, parent_slug: null, position: 27, tier: "advanced", outcome_area_id: "team-culture", audience: ["All staff", "Supervisors", "Managers", "Executives"], source_url: null, source_name: null, status: "published" as const,
     links: [{to_slug:"div-a11-white-supremacy-culture",kind:"related"}],
-  }];
+  }, ...RACISM_LESSONS.map((m,i) => ({
+    slug:`dsd-racism-${m.id}`, legacy_id:`leadership:racism-dsd:${m.id}`, legacy_href:racismHref(m.id), kind:"course", title:m.title, summary:m.goal, body:racismText(m),
+    collection_id:"inclusive-leadership-practice", collection_title:PROGRAM_TITLE, parent_slug:null, position:28+i,
+    tier:m.stage === "Foundations" ? "foundational" : m.stage === "Applied practice" ? "intermediate" : "advanced", outcome_area_id:"team-culture", audience:["All staff","Supervisors","Managers","Executives"], source_url:null, source_name:null, status:"published" as const,
+    links:RACISM_LESSONS[i+1] ? [{to_slug:`dsd-racism-${RACISM_LESSONS[i+1].id}`,kind:"next_step"}] : [],
+  }))];
 }

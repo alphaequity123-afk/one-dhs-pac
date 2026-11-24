@@ -1,3 +1,4 @@
+import { lessonForTopic } from "@/lib/racism/lessons";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ask, type AskProgress } from "@/lib/ask/ask";
@@ -13,7 +14,7 @@ export const maxDuration = 300;
 // the program sources and the answer.
 const MAX_ATTACHMENT_CHARACTERS = 4_800_000;
 const Body = z.object({
-  learningTopic: z.enum(["tone-policing", "intercultural-communication", "community-intersectionality", "organizational-culture-dsd"]).optional(),
+  learningTopic: z.string().max(100).refine(value => ["tone-policing", "intercultural-communication", "community-intersectionality", "organizational-culture-dsd"].includes(value) || Boolean(lessonForTopic(value)), "Unknown learning topic").optional(),
   leadershipModule: z.string().max(100).refine(id => Boolean(moduleById(id)), "Unknown leadership module").optional(),
   question: z.string().trim().min(2).max(2000),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
