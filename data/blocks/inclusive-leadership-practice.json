@@ -693,6 +693,28 @@
           "note": "Explore intersectionality in everyday decisions."
         }
       ]
+    },
+    {
+      "id": "dsd-organizational-culture-practice",
+      "legacy_id": "leadership:development:organizational-culture-dsd",
+      "kind": "course",
+      "title": "What do our workplace norms make possible?",
+      "level": "advanced",
+      "topic": "leading-equity-commitment-modeling-and-accountability",
+      "competency": "leading-organization",
+      "skill": "Examine workplace norms and their effects on decisions",
+      "priority": "important",
+      "alignment": "aligns",
+      "sequence": 27,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "div-a11-white-supremacy-culture",
+          "kind": "related",
+          "note": "Explore the original course and job aid."
+        }
+      ]
     }
   ]
 }
