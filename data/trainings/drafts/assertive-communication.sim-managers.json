@@ -1,0 +1,300 @@
+{
+  "intro_by": "C6",
+  "intro": "If you manage a statewide program, your words travel through supervisors to whole teams and counties, and a soft hint from you can be heard as anything from a passing thought to an order. I have learned to say plainly what is required, to question what I am treating as evidence about a person, and to raise a conflict with a peer without turning it into a charge. Here, you practice all three while turning a new legislative requirement into county training.",
+  "cast": [
+    { "role": "implementation-supervisor", "label": "the implementation supervisor", "portrait": "C3" },
+    { "role": "call-line-supervisor", "label": "the call-line supervisor", "portrait": "C4" },
+    { "role": "call-line-team-member", "label": "the call-line team member", "portrait": "C1" },
+    { "role": "other-division-manager", "label": "the manager from the other division", "portrait": "C7" }
+  ],
+  "version": "managers",
+  "level": "intermediate",
+  "title": "The Rollout Plan",
+  "learner_role": "You are a Human Services Manager running a statewide program. You turn legislative requirements into services and guidance, decide how staff time is used and manage two supervisors and their teams. The manager from the other division is your peer.",
+  "background": "The legislature changed a requirement your program carries out, and counties need training before the change starts. The implementation supervisor drafted the county rollout plan. On this project, the program's own plan requires a training session for every county before the start date. The call-line supervisor leads the team that answers county questions. The manager from the other division owns the county data file your team builds the training materials from.",
+  "start": "d1-review-comment",
+  "decisions": [
+    {
+      "id": "d1-review-comment",
+      "recovery": false,
+      "setup": "Last week you reviewed the implementation supervisor's draft rollout plan. It had no county training sessions. In your written comments, you wrote, “It might be worth thinking about the county training piece at some point.” This morning she sent the final plan for sign-off, unchanged on that point. In your one-to-one, she says she read your comment as an idea for a later phase.",
+      "prompt": "What do you say?",
+      "choices": [
+        {
+          "id": "d1-say-it-plainly",
+          "text": "“My comment was softer than it should have been. The county sessions are required in the program's plan, not a later idea. What would you need to add them this week?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "She looks relieved and a little frustrated. She says she would have added them days ago if she had known. She asks whether the sessions can be held online, and you say that part is her call. She will need some time from the call-line team to schedule them, and you agree to raise it in this week's staffing discussion. She will send the revised plan by Friday.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You owned the vague comment, stated the requirement and where it comes from, and left her the choices that are hers. Build on it by writing the next required change in plain words the first time." },
+            { "style": "another-perspective", "text": "To her, a manager's “might be worth thinking about” can sound like a courtesy that leaves the decision with her. The cost of the soft wording landed on her, not on you." },
+            { "style": "feed-forward", "text": "In review comments, try a label at the start: “Required:” for what must change, and “Your call:” for what she decides." }
+          ],
+          "next": "d2-staffing"
+        },
+        {
+          "id": "d1-you-should-know",
+          "text": "“I did flag it. When your manager mentions something in review comments, it's usually safe to assume it needs to be in. Please add the county sessions before Friday.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "She says, “Understood,” and starts to close her notebook. The sessions will go in. She has also learned that your hints are tests she is expected to pass, and she will likely spend more time guessing what your next comment means.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Feeling that you did raise it is understandable, since the words were on the page. The comment did not say what you meant, and the correction put that gap on her." },
+            { "style": "compare-coach", "text": "A stronger move owns the vague wording in one sentence, states the requirement and asks what she needs to add it." },
+            { "style": "another-perspective", "text": "To someone who reports to you, “you should have assumed” can make every future comment feel like a test." }
+          ],
+          "next": "r1-before-she-goes"
+        },
+        {
+          "id": "d1-fix-it-quietly",
+          "text": "Thank her for the plan, sign off on it as it is, and add the county sessions yourself before it goes out, so she does not feel corrected over a misread comment.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "She thanks you and starts gathering her things, believing the plan was fine. You plan to add the sessions tonight. Her name would stay on a plan she did not write that part of, and she would hear about the change from counties asking about sessions she has not scheduled.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Sparing a supervisor an awkward moment is a kind impulse. Changing her work without telling her removes her ownership of it." },
+            { "style": "compare-coach", "text": "A stronger move tells her plainly what is required and lets her decide how to add it." },
+            { "style": "reflective-prompt", "text": "If your own manager changed your plan without telling you, when would you want to find out?" }
+          ],
+          "next": "r1-before-she-goes"
+        },
+        {
+          "id": "d1-hint-again",
+          "text": "“Thanks for this. I wonder whether counties might feel more ready if there were some training along the way. Do you think there's room to look at that again?”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "medium" },
+          "consequence": "She says she will think about it for the next phase. The second hint has landed the same way as the first. She still does not know the sessions are required, and the plan you are about to sign does not include them.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Leaving room for her judgment is a respectful aim, and an observation can be a fine way to open. When something is required, the request itself still needs saying." },
+            { "style": "compare-coach", "text": "A stronger move keeps the warmth and adds the missing piece: the sessions are required, and how she adds them is up to her." },
+            { "style": "feed-forward", "text": "Try pairing the two: “Counties will need training before the start date. It's required in the program's plan. How would you build it in?”" }
+          ],
+          "next": "r1-before-she-goes"
+        }
+      ]
+    },
+    {
+      "id": "r1-before-she-goes",
+      "recovery": true,
+      "setup": "The one-to-one is nearly over, and the implementation supervisor is gathering her notes. The plan in front of you still has no county training sessions. Nothing you have said so far owns that your first comment was unclear, or says exactly what the program's plan requires.",
+      "prompt": "Do you say anything before she leaves?",
+      "choices": [
+        {
+          "id": "r1-be-clearer",
+          "text": "“Before you go, I want to be clearer. My first comment was too vague. The county sessions are required in the program's plan. What would you need to add them?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "She sits back down. She says she would have added them if she had known, and asks for some time from the call-line team to schedule the sessions. You agree to raise it in this week's staffing discussion. It took a second try. She leaves knowing what is required and that the vague comment was yours.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You went back to your own wording, said plainly what is required and asked what she needs. Build on it by checking your next review comments for the same softness." },
+            { "style": "another-perspective", "text": "To her, hearing you own the comment makes it easier to ask you next time what you meant." }
+          ],
+          "next": "d2-staffing"
+        },
+        {
+          "id": "r1-let-her-go",
+          "text": "Let her go. The sessions will end up in the plan either way, and going back over your own wording now would make a small misunderstanding feel bigger than it needs to be.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "She leaves. The sessions will get into the plan one way or another, but she still does not know which of your comments are requirements. The next time you write “might be worth thinking about,” she will have to guess again.",
+          "feedback": [
+            { "style": "compare-coach", "text": "The misunderstanding is small; the pattern behind it is not. A stronger move spends one sentence owning the wording and one stating the requirement." },
+            { "style": "reflective-prompt", "text": "How would she tell, from your next comment, whether it is a requirement or her call?" }
+          ],
+          "next": "d2-staffing"
+        }
+      ]
+    },
+    {
+      "id": "d2-staffing",
+      "recovery": false,
+      "setup": "At the staffing discussion, the call-line supervisor agrees to lend one team member to lead the county training sessions. He recommends against the call-line team member whose written answers to county questions are among the clearest on his team. “He's sharp, but he's too quiet in meetings. He needs to be more assertive before he can lead anything.” He suggests a more vocal colleague instead.",
+      "prompt": "How do you respond?",
+      "choices": [
+        {
+          "id": "d2-ask-what-work-needs",
+          "text": "“Help me see it. What has he done when he's had time to prepare, and what would leading need? I'd also want to ask him whether he wants it.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The call-line supervisor thinks about it. He says the team member's county write-ups are the clearest he gets, and that he does well in small sessions when he has the material in advance. Leading would mean presenting prepared material to small county groups. He agrees that the two of you should ask the team member whether he is interested and what support he would want. Nothing is decided yet. The question is now about the work.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You moved the conversation from how the team member comes across in meetings to what the work needs and what he has shown. Build on it by asking him directly and letting his answer count." },
+            { "style": "another-perspective", "text": "To the call-line team member, being judged by how much he talks in one kind of meeting could mean being passed over for work he already does well." },
+            { "style": "reflective-prompt", "text": "Would the same behavior get the same label if someone else on the team showed it?" }
+          ],
+          "next": "d3-data-file"
+        },
+        {
+          "id": "d2-go-with-it",
+          "text": "Go with the call-line supervisor's suggestion. He knows his team best, the vocal colleague can start right away, and the quieter team member can lead the next round once he gains confidence.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The call-line supervisor starts typing the vocal colleague's name into the staffing plan. Nobody has asked the quieter team member whether he wants the work, or looked at what leading the sessions actually needs. How much he speaks in meetings has become the reason he was not considered.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Trusting a supervisor's read of his own team is usually sound. Here the read rests on one behavior in one setting, and nobody has checked it against the work." },
+            { "style": "compare-coach", "text": "A stronger move asks what the role needs and what the team member has done with time to prepare, then asks him." },
+            { "style": "another-perspective", "text": "To the rest of the call-line team, the choice signals what counts: speaking first, not answering well." }
+          ],
+          "next": "r2-readback"
+        },
+        {
+          "id": "d2-course-first",
+          "text": "“That's fair. Could he take an assertiveness course first, and lead the sessions in the spring? It would build his confidence and give him a clear path to leading next time.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "medium" },
+          "consequence": "The call-line supervisor likes the idea and notes it down. The plan now asks the team member to change how he comes across before his work counts, without anyone asking him what he wants or checking what the role needs. Speaking up in meetings has quietly become the entry test.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Offering development is a generous instinct, and a course can be useful if he wants one. Made a condition, it treats a quiet style as the thing to fix." },
+            { "style": "compare-coach", "text": "A stronger move examines the role and his work first, and asks him what he wants and what support would help." },
+            { "style": "reflective-prompt", "text": "What problem would the course solve, and whose problem is it?" }
+          ],
+          "next": "r2-readback"
+        },
+        {
+          "id": "d2-overrule",
+          "text": "“I disagree. His written work is the best on your team, so I'm assigning him to lead the sessions. Please tell him today so scheduling can start this week.”",
+          "measures": { "learning": "medium", "trust": "low", "engagement": "medium" },
+          "consequence": "The call-line supervisor says, “Your call,” and writes the assignment down. Your reading of the work may be right. But the team member has not been asked whether he wants it, his own supervisor's view has been overruled rather than examined, and “your call” is not agreement.",
+          "feedback": [
+            { "style": "compare-coach", "text": "You looked at the work instead of the delivery, which mattered. The gap is that you decided for the team member and over his supervisor. A stronger move asks both." },
+            { "style": "another-perspective", "text": "To the call-line supervisor, being overruled in a staffing discussion may make him less likely to share his next concern openly." },
+            { "style": "feed-forward", "text": "Try turning your view into a question: “His written work is strong. What would leading need, and does he want it?”" }
+          ],
+          "next": "r2-readback"
+        }
+      ]
+    },
+    {
+      "id": "r2-readback",
+      "recovery": true,
+      "setup": "Before the staffing discussion moves on, the call-line supervisor reads the assignment back for the plan. Nobody has asked the call-line team member whether he wants to lead, or looked at what the county sessions actually require.",
+      "prompt": "Do you say anything before it goes in the plan?",
+      "choices": [
+        {
+          "id": "r2-check-two-things",
+          "text": "“Before that goes in, can we check two things: what leading the sessions actually needs, and whether he wants it? Could we ask him together this week?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The call-line supervisor agrees. He says leading would mean presenting prepared material to small county groups, which the team member already does well in writing. The assignment stays open until you both talk with him. The first answer narrowed the choice. This one put the work and the team member's own answer back in it.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You used the read-back to reopen the choice around the work and the person's own answer. Build on it by asking those two questions before the next assignment is proposed." },
+            { "style": "another-perspective", "text": "To the call-line supervisor, a question in place of a verdict leaves room to change his recommendation without losing face." }
+          ],
+          "next": "d3-data-file"
+        },
+        {
+          "id": "r2-let-it-stand",
+          "text": "Let the assignment stand. Staffing choices have to be made this week, and reopening one now would slow the whole rollout and second-guess a supervisor in front of his peers.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The plan goes forward as read. The call-line team member hears about the sessions later, from the plan. Whatever the right choice was, it was made without his answer and without anyone looking at what the work requires.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Two questions take a few minutes. A stronger move asks them now, before the plan turns a guess about a person into an assignment." },
+            { "style": "reflective-prompt", "text": "What would the call-line team member need to see to believe his work counts as much as how he speaks?" }
+          ],
+          "next": "d3-data-file"
+        }
+      ]
+    },
+    {
+      "id": "d3-data-file",
+      "recovery": false,
+      "setup": "Later that week, you meet the manager from the other division. His team has changed the layout of the county data file twice in three weeks, each time after your team had built the training materials to the last version. Your team lost several days each time. He opens by saying his division is under heavy pressure from the same legislative change.",
+      "prompt": "How do you raise it?",
+      "choices": [
+        {
+          "id": "d3-both-sides",
+          "text": "“I know this change is squeezing your team too. When the layout changed twice after the materials were built, my team lost days each time. Could we agree on a freeze date?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "He nods. He says the second change came from a late clarification he could not hold back. He agrees to a freeze date two weeks before each county session and asks for one contact on your team who can hear about urgent changes before they go out. You suggest the implementation supervisor and agree to check with her first. The next change, if one comes, will not be a surprise.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You named his pressure and yours together, described what happened without a charge and made one specific request. Build on it by confirming the freeze date in writing." },
+            { "style": "another-perspective", "text": "To the other manager, hearing his side of the problem first signaled that you were not there to assign blame. That made it easier for him to explain the late clarification." },
+            { "style": "feed-forward", "text": "The same shape works in writing: their pressure, the specific event and its effect, then the request." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-i-feel-like",
+          "text": "“I'll be honest about how this lands. I feel like your team doesn't respect my team's time, and that you change the file whenever it suits you, without thinking about anyone downstream.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "His face tightens. “That's not fair,” he says. “My team has been scrambling too.” The conversation turns to whether his team respects yours. The two layout changes, and what would prevent a third, are no longer the subject.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Starting with how something lands for you is a good instinct. “I feel like you don't respect” is still a label about him, with a softer opening." },
+            { "style": "compare-coach", "text": "A stronger move describes the two changes and the days lost, names his pressure as well as yours and asks for something specific." },
+            { "style": "another-perspective", "text": "To the other manager, a statement about his motives leaves only one thing to answer: the accusation." }
+          ],
+          "next": "r3-five-minutes"
+        },
+        {
+          "id": "d3-email-after",
+          "text": "Keep the meeting friendly and leave the layout aside, then email him afterward listing both changes and the days lost, copying the program's leadership list so there is a clear record.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The meeting ends on friendly terms. An hour later, he receives your email along with everyone on the leadership list. He replies to all that his team was responding to a legislative clarification. The record now shows a dispute, and the two of you still have not agreed on anything that would prevent a third change.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting a written record is reasonable, and writing things down can help. Saying nothing in person and then copying leadership turns a working problem into a public complaint." },
+            { "style": "compare-coach", "text": "A stronger move raises it in the meeting, then confirms what you agreed in writing, to him." },
+            { "style": "another-perspective", "text": "To the other manager, a friendly meeting followed by a copied email can feel like being set up." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-absorb-it",
+          "text": "Leave the layout changes aside. He is clearly under pressure, the legislative change is hitting everyone, and your team can build in extra time to absorb future changes instead of adding to his load.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The conversation stays friendly. He is about to wrap up without knowing that each change cost your team days. Your team will plan around a problem he does not know he is causing, and the next layout change will land the same way.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Not wanting to add to a colleague's load is considerate. He cannot change something he does not know about." },
+            { "style": "compare-coach", "text": "A stronger move names his pressure and yours together, then asks for one change that would help both teams." },
+            { "style": "another-perspective", "text": "To your own team, the extra time they absorb is a cost they did not choose." }
+          ],
+          "next": "r3-five-minutes"
+        }
+      ]
+    },
+    {
+      "id": "r3-five-minutes",
+      "recovery": true,
+      "setup": "The meeting with the manager from the other division is still going. Neither of you has said what would keep the county data file from changing again after your team has built to it. He checks the time and says he has about five minutes left.",
+      "prompt": "What do you do with the five minutes?",
+      "choices": [
+        {
+          "id": "r3-start-again",
+          "text": "“Let me try that again. Your team is under pressure, and the two late changes cost my team days. Could we set a freeze date before each session?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "He pauses, then agrees. He explains that the second change came from a late clarification he could not hold back. You settle on a freeze date two weeks before each session, with a heads-up to your team for anything urgent. It took a second start, and the meeting ended on the problem you came to solve.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You restarted with both sides' pressure, the specific effect and a clear request. Build on it by confirming the freeze date to him in writing today." },
+            { "style": "another-perspective", "text": "To the other manager, “Let me try that again” made it easier to drop his guard and talk about the file." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "r3-next-month",
+          "text": "Let it go for today. He has only five minutes left, the moment has passed, and you can raise the layout changes properly at next month's cross-division meeting instead.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The meeting ends. Next month's meeting is three weeks and possibly another layout change away. Your team will build the next set of materials without knowing whether the file will hold.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Five minutes is enough for one clear request. A stronger move uses it to name the effect and ask for a freeze date." },
+            { "style": "reflective-prompt", "text": "What would you want to have said if the layout changes again next week?" }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Saying plainly what is required, and owning a comment that was too soft to show it",
+    "Separating a requirement from choices that belong to someone else",
+    "Asking what the work needs and what a person has shown, instead of how confidently they speak in meetings",
+    "Asking a person whether they want an assignment before it is decided for them",
+    "Raising a conflict with a peer by naming both sides' pressure and making one specific request",
+    "Telling an I-message from a label that starts with “I feel like”"
+  ],
+  "this_week": [
+    "Reread your last set of review comments. Mark each one as required or as the other person's call, and label them that way next time.",
+    "The next time someone is described as needing to be more assertive, ask what the work needs and what they have done when they had time to prepare.",
+    "Before your next hard conversation with a peer, write one sentence that names their pressure and yours together.",
+    "Pick one hand-off with another division and agree on the date when changes stop."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-i33-direct-and-indirect-communication--examine-the-meaning-of-gentle-feedback",
+    "dc-i33-direct-and-indirect-communication--clarify-a-professional-concern-without-inventing-a",
+    "dc-t64-feedback-across-power-differences",
+    "dc-t64-feedback-across-power-differences--make-room-for-a-point-rather-than-demand-a-perform",
+    "kubany-1992-accusatory-you-messages",
+    "rogers-howieson-neame-2018-i-language"
+  ]
+}

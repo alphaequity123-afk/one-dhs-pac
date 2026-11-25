@@ -1,0 +1,474 @@
+{
+  "intro_by": "C7",
+  "intro": "If you license, investigate or audit programs, people often speak to you knowing that what you write can matter to them. I have learned that stating clearly what I need, and hearing clearly what someone needs from me, are part of the same job. In this scenario, you make room for a person’s own answers, hear a provider’s frustrated concern and describe it accurately in the record.",
+  "cast": [
+    {
+      "role": "person-receiving-services",
+      "label": "the man who receives services",
+      "portrait": "C6"
+    },
+    {
+      "role": "direct-support-staff-member",
+      "label": "the direct support staff member",
+      "portrait": "C2"
+    },
+    {
+      "role": "provider",
+      "label": "the provider",
+      "portrait": "C5"
+    },
+    {
+      "role": "co-licensor",
+      "label": "the co-licensor",
+      "portrait": "C4"
+    }
+  ],
+  "version": "licensing-integrity",
+  "level": "intermediate",
+  "title": "The Review Visit",
+  "learner_role": "You are a licensor, classified as a Human Services Program Representative. You make licensing visits, talk with people who receive services and with provider staff, and help prepare correction orders. On this review you work alongside a co-licensor, a peer, and your licensing supervisor reviews any draft order and summary.",
+  "background": "This week, you and the co-licensor are reviewing a small licensed provider of home and community-based services for adults with disabilities. As this team does on reviews like this one, you talk with people who receive services, and each person chooses who, if anyone, is with them. The visit ends with an exit conference with the provider. The provider, the records and the notes in this exercise are fictional; what goes into an actual order is decided through the team’s review with your licensing supervisor.",
+  "start": "d1-interview",
+  "decisions": [
+    {
+      "id": "d1-interview",
+      "recovery": false,
+      "setup": "In the afternoon, you sit down with the man who receives services. He uses a speech app on a tablet and takes his time composing answers. The direct support staff member sits beside him. When you ask what a usual day is like, she answers before he has finished typing: “He loves it here. The days are full, and he gets along with everyone. Right?”",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d1-his-words",
+          "text": "Say warmly to the staff member, “Thank you. I’d like to hear his answers in his words.” Then ask him whether he’d like her to stay, and wait while he types.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The staff member says, “Of course,” and sits back. He finishes typing: he likes the program, and she can stay. A minute later, he adds that he would like to be asked which outings he goes on, because staff usually decide. You ask whether he wants that in your review notes. He types yes, and you read back what you wrote.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You thanked the staff member, said plainly what you needed and then let him decide who stayed, at his own pace. Build on it by reading back anything you record, as you did here."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the staff member, being thanked first made the request about the interview, not about her. To him, the wait meant his typed answer counted as much as a spoken one."
+            },
+            {
+              "style": "feed-forward",
+              "text": "A short version works when time is tight: “I’d like to hear from him directly. Is it all right with you if she stays?”"
+            }
+          ],
+          "next": "d2-exit"
+        },
+        {
+          "id": "d1-step-out",
+          "text": "Politely ask the staff member to step out for a few minutes, so he can speak without anyone answering for him, then restart your questions once the two of you are alone.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The staff member leaves, looking a little stung. He types slowly: “She can stay. She helps me.” You invite her back, and the conversation goes on with her listening. He adds that he would like to be asked which outings he goes on. You meant to protect his voice, and the choice about who stayed was his to make.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "You saw that he was being answered for and acted on it, which mattered. The gap is that you decided who stayed. A stronger move asks him."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To him, having a supporter sent away may feel like losing help he chose. To the staff member, it may feel like being judged for trying to help."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "Whose choice is it who sits with him during the interview?"
+            }
+          ],
+          "next": "d2-exit"
+        },
+        {
+          "id": "d1-firm",
+          "text": "Tell the staff member firmly that she is interfering with a licensing interview, that she needs to stop answering for him, and that you’ll note it if it keeps happening.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The staff member goes quiet and stays seated, her face tight. He looks from her to you and stops typing. You stated your need, and the warning turned the room tense. Nobody has yet heard what he wanted to say about his day.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Wanting to protect his voice is the right goal, and stating your need was a step toward it. The warning put the staff member on the defensive and the person you came to hear on edge."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move thanks her, says plainly that you would like his answers in his words and asks him who he wants with him."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To him, a sharp exchange about him, beside him, may feel like the conversation is not his after all."
+            }
+          ],
+          "next": "r1-tablet"
+        },
+        {
+          "id": "d1-move-on",
+          "text": "Write down her answer and go to the next question. He hasn’t objected, the visit is running behind, and pressing the point could make the afternoon tense for him.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The staff member answers the next two questions as well. He keeps typing, then stops. Your notes describe his day in her words. The interview has stayed calm, and you do not yet know what he thinks.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Avoiding tension for someone in their own program is a caring instinct. Silence is not agreement, and he had not finished his answer."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move says plainly that you would like his answers in his words and gives him time, without blaming the staff member."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What did you record, and whose account is it?"
+            }
+          ],
+          "next": "r1-tablet"
+        }
+      ]
+    },
+    {
+      "id": "r1-tablet",
+      "recovery": true,
+      "setup": "A minute later, he turns the tablet toward you. It reads: “Can I say something?” The staff member is still beside him, and your notes so far hold no answers in his own words.",
+      "prompt": "What do you say?",
+      "choices": [
+        {
+          "id": "r1-take-time",
+          "text": "Say, “Yes, please. Take the time you need.” Wait for his full answer, then ask whether he’d like the staff member to stay for the rest of the conversation.",
+          "measures": {
+            "learning": "high",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "He types that he likes the program and would like to be asked which outings he goes on, because staff usually decide. He would like the staff member to stay. You ask whether he wants his point in your review notes, and he types yes. The staff member says quietly that she had not known he felt that way.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You answered his question plainly, gave him the time his way of communicating needs and asked him who stayed. Build on it by doing that from the first question next time."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the staff member, hearing his answer in his own words gave her information she had been filling in for him."
+            }
+          ],
+          "next": "d2-exit"
+        },
+        {
+          "id": "r1-fill-in",
+          "text": "Say, “Of course, go ahead.” Then, while he types, ask the staff member to fill in the schedule details, since she knows the program’s routine much better than he does.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The staff member begins explaining the schedule. He stops typing and puts the tablet down. Your notes now have a detailed schedule and nothing in his words. Whatever he wanted to say has not been heard.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "You said yes to his question, then filled the time he needed with someone else’s answer. A stronger move waits for him to finish."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What does it tell him when the conversation goes on while he is still typing?"
+            }
+          ],
+          "next": "d2-exit"
+        }
+      ]
+    },
+    {
+      "id": "d2-exit",
+      "recovery": false,
+      "setup": "At the exit conference, the co-licensor summarizes what the review will look at, including staff training records that were not in the files today. The provider leans forward and says emphatically, “I sent those training records in March, and again last month. Each time, someone tells me they’re missing. I’m tired of being treated like I’m hiding something.”",
+      "prompt": "How do you respond?",
+      "choices": [
+        {
+          "id": "d2-the-problem",
+          "text": "Say, “You’ve sent them twice and they still show as missing. That’s a real problem. How did you send them, so I can check where they went?”",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The provider sits back. She says she emailed them each time to the address on an older letter. You say you will check whether that address is still in use and tell her by Friday what you find. You add that you cannot promise how it will affect the review, and she says that is fair.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You named her stated problem before reacting to her tone, asked about the barrier and promised only what you can do. Build on it by telling her by Friday what you found, as you said you would."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the provider, hearing her own facts said back showed that her effort had been noticed. It did not suggest the review was settled in her favor."
+            },
+            {
+              "style": "feed-forward",
+              "text": "When a concern arrives with force, try starting with the fact inside it: “You’ve sent this twice.” Then ask what happened."
+            }
+          ],
+          "next": "d3-summary"
+        },
+        {
+          "id": "d2-tone",
+          "text": "Say calmly that you understand she is frustrated, and ask her to keep her tone professional so the conference can stay focused on the review and finish on time.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The provider says, “Fine,” and folds her arms. She has said nothing threatening, and the request about her tone has become the topic. The records she says she sent twice have not been discussed.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Keeping a conference on track is part of your job, and strong feeling in the room can be uncomfortable. Her intensity told you how much the problem mattered to her, not whether it was real."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move names the problem she stated, the records sent twice, and asks how she sent them."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the provider, being asked to calm down after describing a real problem may confirm her sense that she is not being heard."
+            }
+          ],
+          "next": "r2-folded-arms"
+        },
+        {
+          "id": "d2-reassure",
+          "text": "Reassure her that you believe her, that the records were surely sent, and that you’ll make sure they are taken out of the review, so she doesn’t have to send them a third time.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The provider relaxes and thanks you. The co-licensor glances at you; whether the records exist has not been checked, and taking them out of the review is not yours to promise. The provider now expects something you cannot deliver, and nobody has asked how she sent them.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Wanting to ease someone’s frustration is kind. A promise beyond your authority can turn into a second broken promise."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move acknowledges what she said, asks how she sent the records and explains what you can and cannot promise."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What will she expect from you on Friday, and can you give it?"
+            }
+          ],
+          "next": "d3-summary"
+        },
+        {
+          "id": "d2-the-file",
+          "text": "Tell her that the review can only go by what is in the file, so she will need to send the records again, and move to the next item on the agenda.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The provider says, “Fine,” and folds her arms. What you said about the file may be accurate, and it skips the problem she named. If the records went somewhere other than the file twice, a third copy may go there too.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Stating the review’s limits plainly is part of being clear. Here, it answered a question she did not ask and left hers alone."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move keeps the clarity about the review and adds one question: how did she send them?"
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the provider, “send them again” after two tries may sound like being told her effort did not count."
+            }
+          ],
+          "next": "r2-folded-arms"
+        }
+      ]
+    },
+    {
+      "id": "r2-folded-arms",
+      "recovery": true,
+      "setup": "The provider sits back with her arms folded. The co-licensor moves toward the next item. Her point about sending the records twice is still on the table, and nobody has asked how she sent them.",
+      "prompt": "Do you go back to it?",
+      "choices": [
+        {
+          "id": "r2-go-back",
+          "text": "Before the next item, say, “I want to go back to the training records. You’ve sent them twice. How did you send them, so I can check where they went?”",
+          "measures": {
+            "learning": "high",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The provider pauses, then says she emailed them each time to the address on an older letter. You say you will check whether that address is still in use and tell her by Friday what you find, without promising how it affects the review. Her arms stay folded, and she nods.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You returned to the concern she actually named and asked about the barrier. Build on it by starting there the first time a concern arrives with force."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the provider, a question that comes back after a tense moment suggests her point was heard, even if the moment was rough."
+            }
+          ],
+          "next": "d3-summary"
+        },
+        {
+          "id": "r2-let-rest",
+          "text": "Let it rest for now. She said fine, the conference is nearly over, and you can look into the records quietly later without reopening a tense moment in front of her staff.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The conference ends on schedule. The provider leaves without saying how she sent the records. You can look into it later, and you will be guessing at where to start.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Waiting to avoid tension is understandable. One question now would have told you where to look and shown her that her point registered."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What does “fine” with folded arms tell you, and what does it leave unknown?"
+            }
+          ],
+          "next": "d3-summary"
+        }
+      ]
+    },
+    {
+      "id": "d3-summary",
+      "recovery": false,
+      "setup": "Back at the office, the co-licensor shares his draft summary of the exit conference for your review before it goes to your licensing supervisor. It reads: “Provider was hostile and uncooperative regarding training records.” You were there. The provider said emphatically that she had sent the records twice, in March and last month, and was tired of being treated as if she were hiding something. She made no threat.",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d3-her-words",
+          "text": "Tell the co-licensor directly: “I saw it differently. She said she’d sent the records twice. Could the summary quote her words and her concern instead of saying ‘hostile’?”",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The co-licensor rereads his line. He says the moment felt heated to him, and that he had written it quickly. He rewrites the sentence to quote what she said about sending the records twice and her concern that they keep showing as missing. He asks you to look at the revision before it goes to your licensing supervisor.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You raised it with him directly, described what was said rather than labeling the provider or him, and made a specific request. Build on it by reading the revision, as he asked."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the co-licensor, the moment really did feel heated. Your request left his experience intact and changed what the record says about her."
+            },
+            {
+              "style": "feed-forward",
+              "text": "A record that describes the words, the behavior and the stated concern holds up better than one that describes a personality."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-approve",
+          "text": "Approve the summary as written. The co-licensor led the conference, the provider was clearly upset, and a word about tone won’t change what the review finds.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The summary goes to your licensing supervisor with “hostile and uncooperative” in it. The provider’s concern about records sent twice does not appear. Anyone who reads the file later will meet a label, not what she said.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Deferring to a colleague who led the conference is a reasonable habit. A label in a licensing record can shape how the next reader hears this provider."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move asks him to quote her words and her concern, which keeps the record accurate without overruling his experience of the moment."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "If you were the provider, what would you want the record to say?"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-rewrite",
+          "text": "Rewrite the sentence yourself in the shared draft so it quotes the provider’s words, since that is faster than a conversation and the co-licensor will see the change anyway.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The summary now quotes the provider. The co-licensor sees the edit that evening and messages you, “You could have asked.” The record is more accurate, and he does not know why you changed it, so his next summary may use the same kind of label.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "You fixed the record, which matters. The gap is that he learned about it from an edit, not from you. A stronger move tells him what you saw and asks for the change."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the co-licensor, an unexplained change to his summary may feel like a correction made behind his back."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-biased",
+          "text": "Tell the co-licensor the summary is biased, that calling an upset provider hostile is exactly the kind of judgment a review should avoid, and that he needs to rewrite it.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The co-licensor says he was in the room too and knows what he saw. The conversation turns to whether he is biased, and the sentence stays as it is for now. Your concern about the label is real, and it arrived as a label of its own.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Caring about a fair record is exactly the right concern. Calling the summary biased labels your colleague the way his summary labeled the provider."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move describes what she said, says how you saw it and asks for a specific change, without a verdict on him."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Try an I-message: “I saw it differently. She said she’d sent the records twice. Could the summary say that?”"
+            }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Stating plainly that you want a person’s answers in their own words, without blaming the person who answered for them",
+    "Letting a person choose who stays with them, and giving their way of communicating the time it needs",
+    "Naming the problem inside a forceful concern before reacting to its tone",
+    "Promising only what is yours to promise",
+    "Asking a colleague to describe words and behavior in a record instead of a label"
+  ],
+  "this_week": [
+    "In your next interview, if someone answers for the person you came to hear, try: “Thank you. I’d like to hear their answers in their words.” Then ask the person who they want with them.",
+    "When a concern arrives with force, start with the fact inside it, then ask what happened, before responding to the tone.",
+    "Reread one summary you wrote recently. Replace any word that describes a person’s character with what they said or did."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-i72-intercultural-conflict-styles--hear-emotional-expression-and-restraint-without-in",
+    "dc-i72-intercultural-conflict-styles",
+    "kubany-1992-accusatory-you-messages",
+    "community-american--disability-and-access"
+  ]
+}

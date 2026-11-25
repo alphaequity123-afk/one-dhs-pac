@@ -1,0 +1,480 @@
+{
+  "intro_by": "C1",
+  "intro": "If you draft policy, bulletins or guidance, your words travel to people who were not in the room when they were written. I have learned that a gentle comment or a familiar phrase can carry less than I meant, and that a softer word can hide a requirement. In this scenario, you review a colleague’s draft, co-facilitate a county workgroup and disagree with the person who approves the final text.",
+  "cast": [
+    {
+      "role": "lead-author",
+      "label": "the lead author",
+      "portrait": "C7"
+    },
+    {
+      "role": "county-representative",
+      "label": "the county representative",
+      "portrait": "C3"
+    },
+    {
+      "role": "lead-agency-representative",
+      "label": "the lead-agency representative",
+      "portrait": "C8"
+    },
+    {
+      "role": "program-manager",
+      "label": "the program manager",
+      "portrait": "C2"
+    }
+  ],
+  "version": "policy-program",
+  "level": "intermediate",
+  "title": "A Bulletin Every County Can Use",
+  "learner_role": "You are a Human Services Program Consultant. You review and draft bulletins and guidance for counties and lead agencies, and you co-facilitate a stakeholder workgroup. You do not approve guidance yourself. The lead author, a senior consultant, owns this draft, and the program manager approves the final text.",
+  "background": "In this fictional program, a bulletin will give counties and lead agencies updated guidance on handling requests for a service. You reviewed the lead author’s draft last week. On Wednesday, the workgroup of county and lead-agency staff meets by video to go through it. In this program, “the usual review” is longtime shorthand for the exception review that the program manager’s team handles. The table, the shorthand and the timeline in this exercise are the scenario’s own; actual requirements are checked with the person or area responsible.",
+  "start": "d1-comment",
+  "decisions": [
+    {
+      "id": "d1-comment",
+      "recovery": false,
+      "setup": "On Monday, you open the shared draft. Last week you left a comment on a table of average processing times by county size: “The table might benefit from a little more context on its basis.” Your real concern was that the table does not say which months or which requests its figures describe, so counties cannot tell whether it compares like with like. The lead author has resolved your comment with one word: “Style.”",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d1-plain",
+          "text": "Reply to the author: “My comment was vaguer than I meant. The table doesn’t say which months or requests it covers, and that’s more than style. Can you add it?”",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The lead author writes back within the hour. He had read your comment as a note about presentation, since a reviewer who needs a change would usually say so plainly. He explains that the figures cover the last two quarters, only for counties that reported. He adds a sentence saying so and asks whether the gap in reporting counties should go in the approval notes for the program manager. You agree that it should.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You owned the vague first comment, named exactly what was missing and said plainly that it was a concern, not a preference. Build on it by saying who decides readiness if the two of you still disagree."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the lead author, a soft comment from a reviewer read as a suggestion he could take or leave. Your second message let him respond to your reasoning instead of guessing at it."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Next time, you can be gentle and plain at once: “One concern, not a style point: the table doesn’t say what its figures cover.”"
+            }
+          ],
+          "next": "d2-workgroup"
+        },
+        {
+          "id": "d1-gentle",
+          "text": "Reopen the comment with a gentler note so he doesn’t feel second-guessed: “Totally your call, of course. I just wondered whether readers might want a little more on the basis.”",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The lead author replies, “Thanks, I think it reads fine,” and resolves the comment again. Your tone was warm, and the exchange stayed friendly. He still does not know that you see a problem with the figures, because your note described it as his call and a matter of what readers might want.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Softening a comment to protect a senior colleague’s ownership is a common and considerate instinct. Here, the softening carried the whole concern away with it."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger reply keeps the warmth and names the problem: the table does not say which months or requests it covers, and that matters to counties."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When you write “your call,” is that true, or is it a way to avoid sounding like you disagree?"
+            }
+          ],
+          "next": "r1-last-call"
+        },
+        {
+          "id": "d1-manager",
+          "text": "Message the program manager that the table has no stated basis and that the lead author dismissed your comment, so she can decide before the draft reaches the workgroup.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The program manager asks the lead author about the table. He adds a line on the basis that afternoon, then messages you that he wishes you had told him first. He had read your comment as a presentation note. The table is clearer now, and your working relationship with the author is cooler than it was this morning.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Going to the person who approves the text can feel like the efficient route when a comment seems brushed aside. Skipping the author turned a wording gap into a question about his judgment."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move tells the lead author plainly what is missing and why it matters, and names the program manager as the decider only if you still disagree."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the lead author, hearing your concern from his program manager first may feel like being reported for something he did not know was a problem."
+            }
+          ],
+          "next": "d2-workgroup"
+        },
+        {
+          "id": "d1-leave",
+          "text": "Leave it. The lead author owns the draft and knows this data far better than you do, and he may have a good reason the basis doesn’t need to be stated.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The comment stays resolved, and the draft moves toward the workgroup unchanged. The table still does not say which months or requests its figures describe. The lead author believes your note was about style, so nobody has looked at whether the comparison holds.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Deferring to a colleague’s experience is a respectful habit. It works best when they have heard the concern; here, they have only heard a vague version of it."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move states the concern plainly and leaves the lead author free to explain a reason you do not know about."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "If the lead author has a good reason, how would you find out without asking?"
+            }
+          ],
+          "next": "r1-last-call"
+        }
+      ]
+    },
+    {
+      "id": "r1-last-call",
+      "recovery": true,
+      "setup": "On Tuesday afternoon, the lead author messages the reviewers: “Any last comments before this goes to the workgroup tomorrow?” The table still does not say which months or requests its figures describe, and you have not yet said plainly why that matters.",
+      "prompt": "How do you reply?",
+      "choices": [
+        {
+          "id": "r1-say-it",
+          "text": "Reply to him directly: “One, and it’s more than style. The table doesn’t say which months or requests it covers. Could you add that before it goes out?”",
+          "measures": {
+            "learning": "high",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The lead author calls you. He had read your first comment as a presentation note, since a reviewer who needs a change usually says so. He explains that the figures cover two quarters, only for counties that reported, and adds a sentence saying so. He asks you to say it that plainly the first time next round.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You used the last opening to say what you meant in plain words, with the reason and the request together. Build on it by saying it that way in the first comment."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the lead author, a clear concern the day before is far more useful than a vague one he had to guess about."
+            }
+          ],
+          "next": "d2-workgroup"
+        },
+        {
+          "id": "r1-all-good",
+          "text": "Reply “Nothing from me, looks good!” The comment was already resolved once, and raising it again a day before the workgroup could seem like you don’t trust his judgment.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The lead author thanks the reviewers and sends the draft to the workgroup. The table goes out without a stated basis. Your earlier concern is now recorded only as a resolved style comment.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Not wanting to reopen a closed comment is understandable. A concern raised once in vague words has not really been raised yet."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger reply names the gap and the reason in one or two sentences, and leaves the decision with the author."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What would you want a reviewer to do if they saw a problem in your draft the day before it went out?"
+            }
+          ],
+          "next": "d2-workgroup"
+        }
+      ]
+    },
+    {
+      "id": "d2-workgroup",
+      "recovery": false,
+      "setup": "On Wednesday, the workgroup meets by video while the lead author walks through the draft. Page three tells counties to send exception requests “through the usual review.” The county representative, who started her job this fall, writes in the chat: “Sorry if this is obvious. What is the usual review?” Before you answer, the lead-agency representative, who has been in the workgroup for years, says aloud, “It’s the same review as always. Everyone here knows it.”",
+      "prompt": "What do you do in this moment?",
+      "choices": [
+        {
+          "id": "d2-explain",
+          "text": "Say aloud: “Good question. It’s the exception review the program manager’s team handles. Newer staff won’t know that from the phrase, so could the draft spell it out?”",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The lead author nods and notes the edit. The county representative writes “Thank you” in the chat. The lead-agency representative says the phrase has meant that review for as long as she has been in the workgroup, and that spelling it out is fine with her. Two other county staff add that they had wondered too.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You answered the question plainly in the meeting, kept the longtime meaning in view and turned one person’s question into a fix for everyone. Build on it by checking that the edit appears in the next draft."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the county representative, a direct answer in the room says that asking was reasonable, not a sign she was behind."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the lead-agency representative, the shorthand marks years of shared work. Your answer did not call it wrong; it made the meaning available to people who were not there."
+            }
+          ],
+          "next": "d3-wording"
+        },
+        {
+          "id": "d2-private",
+          "text": "Answer the county representative privately in the chat with a full explanation, so she gets what she needs without her question turning into a moment in front of the longtime members.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The county representative thanks you privately. The meeting moves on with page three unchanged. Later, another county’s staff member asks the lead author the same question by email. Your answer helped one person, and the draft still relies on a phrase that only longtime partners can read.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Protecting someone from feeling exposed is a kind instinct. The gap here was in the draft, not in the person who asked."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move answers in the meeting, in plain words, and proposes the edit, so everyone who reads the bulletin gets the same information."
+            },
+            {
+              "style": "feed-forward",
+              "text": "You can do both: answer aloud, then send her a short private note offering more detail if she wants it."
+            }
+          ],
+          "next": "d3-wording"
+        },
+        {
+          "id": "d2-agree",
+          "text": "Say “Right, the standard exception review,” and keep the meeting moving, since the lead-agency representative has already answered and the agenda still has four more pages to cover.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The lead author moves to the next section. The county representative types “Okay, thanks.” Your answer swapped one familiar phrase for another, and she still does not know who handles the review or how to send a request to it.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Keeping a meeting on time matters, and a quick answer can feel like enough. To someone new, “the standard exception review” is still shorthand."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger answer names who handles the review and proposes spelling it out in the draft."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What would she need to know to send her first request tomorrow?"
+            }
+          ],
+          "next": "r2-page-three"
+        },
+        {
+          "id": "d2-sharp",
+          "text": "Say, “Not everyone has been doing this for years, so maybe nobody should assume everyone knows it,” to make sure the county representative’s question isn’t brushed aside.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The lead-agency representative goes quiet and turns off her camera. The county representative writes in the chat, “Didn’t mean to cause trouble.” You defended the question, but nobody has answered it, and two people now feel uncomfortable instead of one.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Wanting to back up a newer colleague is a good impulse. The jab aimed at the longtime member made the moment about her instead of the missing information."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move answers the question itself and proposes the edit. That backs up the person who asked without putting anyone else on the spot."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the lead-agency representative, the phrase was shared history, not a test. Being corrected in front of the group may make her less likely to help newcomers later."
+            }
+          ],
+          "next": "r2-page-three"
+        }
+      ]
+    },
+    {
+      "id": "r2-page-three",
+      "recovery": true,
+      "setup": "A few minutes later, the lead author reaches the end of page three and asks, “Any questions before page four?” The county representative’s question is still in the chat. Page three still says only “through the usual review,” and nobody has explained who handles the review.",
+      "prompt": "Do you say anything before page four?",
+      "choices": [
+        {
+          "id": "r2-return",
+          "text": "Say: “One thing on page three. The usual review is the exception review the program manager’s team handles. Could the draft spell that out for newer staff?”",
+          "measures": {
+            "learning": "high",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The lead author says that makes sense and notes the edit. The county representative writes “Thank you, that helps” in the chat. The lead-agency representative says spelling it out is fine with her. It came a few minutes late, and the draft will now carry the meaning, not just the phrase.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You used the open question to go back and answer plainly, then proposed a fix in the draft. Build on it by answering in the moment the next time someone asks."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the county representative, a question that comes back up a few minutes later is a sign it was heard."
+            }
+          ],
+          "next": "d3-wording"
+        },
+        {
+          "id": "r2-email",
+          "text": "Leave it for now and plan to email the county representative a short explanation after the meeting, since the lead author is ready to move on to page four.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The meeting moves to page four. After it ends, you send the county representative an explanation, and she thanks you. The draft still says “through the usual review,” and the other newer staff in the workgroup have no explanation.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "An email helps one person. A sentence in the meeting, followed by an edit, helps everyone who will read the bulletin."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "Who else in the meeting might have had the same question and not asked?"
+            }
+          ],
+          "next": "d3-wording"
+        }
+      ]
+    },
+    {
+      "id": "d3-wording",
+      "recovery": false,
+      "setup": "On Friday, the program manager goes through the final draft with you. Two partners have told her the timeline section is hard for small counties. She proposes changing “Counties must send the request within the timeline the rule sets” to “Counties are encouraged to send requests promptly.” In this fictional program, the timeline comes from the program’s governing rule, and changing the bulletin’s wording does not change the rule. She approves the final text.",
+      "prompt": "How do you respond?",
+      "choices": [
+        {
+          "id": "d3-concern",
+          "text": "“I’m concerned ‘encouraged’ will read as a choice, and the timeline is still required. Could we keep ‘must’ and take the small counties’ concern to whoever owns the timeline?”",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The program manager pauses. She says she wanted to ease the pressure on small counties, not change what is required. She keeps “must,” adds a plain sentence on who counties can contact with questions about the timeline, and asks you to write up the small counties’ concern so she can raise it with the person or area responsible for the rule.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You named your concern and its reason, kept the decision with the person who holds it and kept the partners’ concern alive instead of dismissing it. Build on it by drafting the write-up she asked for while the details are fresh."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the program manager, your answer separated two problems she had folded together: what the bulletin must say, and whether the timeline itself works for small counties."
+            },
+            {
+              "style": "feed-forward",
+              "text": "When you disagree with the person who decides, try the three parts: “I’m concerned about this wording. It could read as a choice. Could we keep the requirement and raise the concern separately?”"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-go-along",
+          "text": "Agree to the change. She approves the text, partners have raised the concern twice, and softer wording could ease the relationship with small counties while the timeline itself stays the same.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The program manager thanks you and makes the change. The bulletin now reads as if the timeline were up to each county, though the rule has not changed. Counties that act on what the bulletin says may plan around a flexibility that does not exist.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Deferring to the person who approves the text, and wanting to ease a strained relationship, are both reasonable. Softening required information until its meaning disappears does not help the counties decide well."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger response keeps the warmth toward small counties and the requirement, and suggests taking their concern about the timeline to someone who can look at it."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "If a county misses the timeline after reading “encouraged,” what would you want the bulletin to have said?"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-flat",
+          "text": "Tell her flatly that “encouraged” would be misleading, that you won’t put your name on a bulletin that hides a requirement, and that partners need to hear the real rule.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The program manager’s expression tightens. She says she will think about it and ends the meeting early. Your concern about the wording is accurate, and it is now tied to an ultimatum. The small counties’ concern about the timeline has dropped out of the conversation.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Feeling strongly when wording could mislead partners is a sign you care about the people who use the bulletin. The ultimatum made the moment about your name instead of the wording."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move states the same concern as your view, with the reason, and asks a question she can answer, leaving the decision with her."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To the program manager, “I won’t put my name on it” may sound like a judgment of her integrity rather than a point about one word."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-middle",
+          "text": "Suggest a middle option, “Counties should aim to send requests within the timeline,” so the wording sounds softer for small counties while still pointing toward the requirement.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The program manager likes the compromise and uses it. The wording is warmer, and it names the timeline. It also leaves open whether the timeline is a goal or a requirement, and the small counties’ concern about the timeline itself has not gone anywhere.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "You looked for a way to respect both the requirement and the partners, which matters. The gap is that “aim to” can still be read as a choice. A stronger move keeps “must” and moves the concern to someone who can address the timeline."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "Which question is the middle wording answering: what counties must do, or how the bulletin will feel to read?"
+            }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Owning a comment that was vaguer than you meant and restating the concern plainly",
+    "Separating a substantive concern from a style preference without inventing a requirement",
+    "Answering a newcomer’s question about shorthand in the meeting, and fixing the draft, not just the moment",
+    "Making shared context available without dismissing what a phrase means to longtime partners",
+    "Disagreeing with the person who approves the text while leaving the decision with them",
+    "Keeping a requirement clear while carrying a partner’s concern to someone who can act on it"
+  ],
+  "this_week": [
+    "Reread one review comment you left recently. If it holds a real concern, rewrite it so the concern and its reason are stated plainly.",
+    "Find one phrase in a draft or template that only longtime staff would understand, and add a sentence that says what it means.",
+    "When you disagree with someone who decides, try: “I’m concerned about this. Here is why. Could we try this instead?” Then leave the decision with them."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-i33-direct-and-indirect-communication--clarify-a-professional-concern-without-inventing-a",
+    "dc-i32-high-context-and-low-context-communication--make-shared-context-available-to-a-newcomer",
+    "dc-i32-high-context-and-low-context-communication--state-essential-work-information-without-making-a",
+    "dc-t64-feedback-across-power-differences",
+    "rogers-howieson-neame-2018-i-language"
+  ]
+}

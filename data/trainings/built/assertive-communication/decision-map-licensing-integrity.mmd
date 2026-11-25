@@ -1,0 +1,23 @@
+flowchart TD
+  d1-interview["What do you do?"]
+  d1-interview -->|"Say warmly to the staff member, “Thank you. I’d like to hear his answe"| d2-exit
+  d1-interview -->|"Politely ask the staff member to step out for a few minutes, so he can"| d2-exit
+  d1-interview -->|"Tell the staff member firmly that she is interfering with a licensing "| r1-tablet
+  d1-interview -->|"Write down her answer and go to the next question. He hasn’t objected,"| r1-tablet
+  r1-tablet["Second chance: What do you say?"]
+  r1-tablet -->|"Say, “Yes, please. Take the time you need.” Wait for his full answer, "| d2-exit
+  r1-tablet -->|"Say, “Of course, go ahead.” Then, while he types, ask the staff member"| d2-exit
+  d2-exit["How do you respond?"]
+  d2-exit -->|"Say, “You’ve sent them twice and they still show as missing. That’s a "| d3-summary
+  d2-exit -->|"Say calmly that you understand she is frustrated, and ask her to keep "| r2-folded-arms
+  d2-exit -->|"Reassure her that you believe her, that the records were surely sent, "| d3-summary
+  d2-exit -->|"Tell her that the review can only go by what is in the file, so she wi"| r2-folded-arms
+  r2-folded-arms["Second chance: Do you go back to it?"]
+  r2-folded-arms -->|"Before the next item, say, “I want to go back to the training records."| d3-summary
+  r2-folded-arms -->|"Let it rest for now. She said fine, the conference is nearly over, and"| d3-summary
+  d3-summary["What do you do?"]
+  d3-summary -->|"Tell the co-licensor directly: “I saw it differently. She said she’d s"| end_node
+  d3-summary -->|"Approve the summary as written. The co-licensor led the conference, th"| end_node
+  d3-summary -->|"Rewrite the sentence yourself in the shared draft so it quotes the pro"| end_node
+  d3-summary -->|"Tell the co-licensor the summary is biased, that calling an upset prov"| end_node
+  end_node(["Reflection and action plan"])

@@ -1,0 +1,264 @@
+{
+  "intro_by": "C4",
+  "intro": "If you work in HR, appeals, legal services, communications or training, you often keep a process fair while other people make the decision. I have sat in rooms where a confident answer was heard as a strong one, and a pause was heard as a weak one. Here, you practice bringing a hiring panel back to its criteria, checking what a quiet panelist means, and raising a concern about the written record with the person who holds the decision.",
+  "cast": [
+    { "role": "hiring-manager", "label": "the hiring manager", "portrait": "C5" },
+    { "role": "second-panelist", "label": "the second panelist", "portrait": "C2" },
+    { "role": "first-candidate", "label": "the first candidate", "portrait": "C7" },
+    { "role": "second-candidate", "label": "the second candidate", "portrait": "C3" }
+  ],
+  "version": "enterprise-services",
+  "level": "intermediate",
+  "title": "The Panel Notes",
+  "learner_role": "You are an HR specialist. You support hiring panels: you prepare the interview questions and scoring guide, keep the panel on its process and write the panel summary. You do not score candidates or decide who is hired. The hiring manager chairs this panel and makes the hiring recommendation.",
+  "background": "The hiring manager and a second panelist have interviewed two finalists for a fictional program consultant position. This panel's scoring guide rates each answer against four job-related criteria, and each panelist scores on their own before the discussion. The first candidate took a moment of quiet before most answers, then gave detailed examples. The second candidate answered quickly and twice spoke over a panelist's follow-up question. You are facilitating the scoring discussion right after the last interview.",
+  "start": "d1-the-labels",
+  "decisions": [
+    {
+      "id": "d1-the-labels",
+      "recovery": false,
+      "setup": "The hiring manager opens the discussion. “Strong résumé on the first one, but not very assertive. Long pauses, and he didn't push back when I challenged his example. The second one has real presence.” The second panelist nods. Neither panelist has opened the scoring guide yet.",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d1-criteria",
+          "text": "“Before we compare impressions, can we go criterion by criterion? Pausing before an answer isn't one of the four. What did each answer show on the first criterion?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The hiring manager agrees, a little impatiently. Working through the guide, the panel finds the candidates closer than the first impressions suggested, each stronger on two criteria. The hiring manager says the first interview reads stronger in her notes than it did in her memory.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You moved the panel from impressions of delivery to the evidence its scoring guide asks for, without accusing anyone. Build on it by noticing whether the same behavior gets different labels for different candidates." },
+            { "style": "another-perspective", "text": "To the hiring manager, the guide gave her a way to revise her view without having to defend her first impression." },
+            { "style": "feed-forward", "text": "If an impression comes up again, try: “What in the answer showed that?”" }
+          ],
+          "next": "d2-fine"
+        },
+        {
+          "id": "d1-bias",
+          "text": "“I have to say, calling a pause a lack of assertiveness is a biased standard. We shouldn't be rewarding the candidate who talked over the panel.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "The hiring manager stiffens and says she has hired many people and knows what the job needs. The second panelist looks down at her notes. The point about the pause is now on the table, but the discussion has turned to whether the hiring manager is biased, not to what the answers showed.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Noticing that a pause is being treated as weakness is exactly right. Calling it biased made it about her rather than about the standard the panel agreed to use." },
+            { "style": "compare-coach", "text": "A stronger move returns the panel to the scoring guide, which addresses the same concern through criteria everyone agreed on." },
+            { "style": "another-perspective", "text": "To the hiring manager, a label in front of a colleague is hard to step back from, even if she might have changed her mind." }
+          ],
+          "next": "r1-still-talking"
+        },
+        {
+          "id": "d1-coach",
+          "text": "“That's fair about presence. If the first candidate isn't selected, maybe HR could share some feedback on being more assertive in interviews. His examples were strong.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "medium" },
+          "consequence": "The hiring manager says that is a kind idea and goes on comparing the candidates' presence. The strength of the first candidate's examples has come up once, and the standard in use, how confident someone sounds, is now the panel's shared view.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting to help a strong candidate do better next time is generous. The suggestion accepted the idea that he needs to perform confidence for his examples to count." },
+            { "style": "compare-coach", "text": "A stronger move brings the panel back to the criteria, where his examples are the evidence." },
+            { "style": "reflective-prompt", "text": "Which of the four criteria does a pause before answering speak to?" }
+          ],
+          "next": "r1-still-talking"
+        },
+        {
+          "id": "d1-silent",
+          "text": "Stay quiet for now. The panelists score, and you don't; they've only started talking, and impressions usually settle down once they get to the score sheets on their own.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The discussion goes on about presence and energy. Ten minutes in, nobody has opened the scoring guide, and the panel's shared sense is forming around how each candidate sounded.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Respecting the panelists' role is right; you do not score. Keeping the panel on its process is your role, and that is what was needed here." },
+            { "style": "compare-coach", "text": "A stronger move asks the panel to go criterion by criterion, which does not tell anyone how to score." },
+            { "style": "another-perspective", "text": "To the first candidate, the quality of his examples now depends on whether anyone brings them up." }
+          ],
+          "next": "r1-still-talking"
+        }
+      ]
+    },
+    {
+      "id": "r1-still-talking",
+      "recovery": true,
+      "setup": "The discussion is still going. The panel has not opened the scoring guide, and the first candidate's pause before answering is being treated as a measure of how strong he is.",
+      "prompt": "What do you do now?",
+      "choices": [
+        {
+          "id": "r1-guide",
+          "text": "“Can I bring us back to the guide? The four criteria are what the scores rest on. Could we take the first one and look at what each answer showed?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The hiring manager agrees. Working through the guide, the panel finds the candidates closer than the discussion suggested, each stronger on two criteria. The hiring manager says the first interview reads stronger in her notes than in her memory of it.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You returned the panel to its agreed process without arguing about anyone's impression. Build on it by asking for the criteria at the start next time, before impressions settle into a shared view." },
+            { "style": "another-perspective", "text": "To the second panelist, the guide offers a reason to bring up her own scores without contradicting the chair." }
+          ],
+          "next": "d2-fine"
+        },
+        {
+          "id": "r1-note",
+          "text": "Let them talk it through, and make a note to mention in the summary that the panel discussed delivery style, so anyone reviewing the decision can see it came up.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The discussion goes on. Your note will show that delivery style came up, but not that the panel never compared the answers against the criteria. The panel starts to lean toward the second candidate.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Documenting what happened feels responsible, and records matter. A note after the fact does not bring the panel back to its criteria while the decision is still open." },
+            { "style": "compare-coach", "text": "A stronger move asks the panel to take the guide one criterion at a time, now." }
+          ],
+          "next": "d2-fine"
+        }
+      ]
+    },
+    {
+      "id": "d2-fine",
+      "recovery": false,
+      "setup": "Toward the end, the hiring manager says, “I'm leaning toward the second candidate. Everyone comfortable?” The second panelist, who has said little, answers, “I'm fine with whatever the group decides.” Her score sheet, completed before the discussion, rates the first candidate higher on three of the four criteria. The hiring manager starts to say the panel agrees.",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d2-check",
+          "text": "“Before we call it, can I check one thing? Your score sheet rates the first candidate higher on three criteria. What did you see? Writing it down works too.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The second panelist says she did not want to hold things up. She explains that the first candidate's examples showed more of the actual work on three criteria. The hiring manager asks her to walk through one of them. The panel agrees to compare both candidates' totals before anyone makes a recommendation.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You treated “fine with whatever” as a response, not as agreement, and pointed to her own evidence rather than her silence. Build on it by asking each panelist the same question, so no one is singled out." },
+            { "style": "another-perspective", "text": "To the second panelist, the question let her scores speak without her having to contradict the chair on her own." },
+            { "style": "feed-forward", "text": "When the record and the words disagree, ask about the record: “Your notes say this. What did you see?”" }
+          ],
+          "next": "d3-the-summary"
+        },
+        {
+          "id": "d2-consensus",
+          "text": "Note the panel's agreement. The second panelist was asked directly and said she was fine with it, and pressing her further in front of the chair could make her uncomfortable.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The hiring manager says the panel agrees and turns to next steps. The second panelist's score sheet still rates the first candidate higher on three criteria. The decision now rests on a “fine” that nobody checked.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Not wanting to put a colleague on the spot is a respectful instinct. “I'm fine with whatever the group decides” is a response, not agreement, and her own scores say something different." },
+            { "style": "compare-coach", "text": "A stronger move asks about her scores, with a written way to answer, so her view can count without a public debate." },
+            { "style": "reflective-prompt", "text": "What would it take for someone in her position to disagree with the chair out loud?" }
+          ],
+          "next": "r2-next-steps"
+        },
+        {
+          "id": "d2-speakfor",
+          "text": "“I don't think the panel quite agrees. Her scores have the first candidate ahead on three criteria, so the real recommendation should probably be the first candidate.”",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "medium" },
+          "consequence": "The hiring manager turns to the second panelist, who says that is partly right: she rated the first candidate higher, but she is not sure the difference is large. Her scores are now part of the discussion, though you also offered a recommendation, which is not your role here.",
+          "feedback": [
+            { "style": "compare-coach", "text": "You noticed the gap between her words and her scores, which mattered. The gap is that you interpreted her scores for her and suggested a hire, which belongs to the panel." },
+            { "style": "another-perspective", "text": "To the second panelist, having her view explained for her can feel helpful and also a little like being spoken over." },
+            { "style": "feed-forward", "text": "Turn the observation into a question for her: “Your scores rate the first candidate higher on three criteria. What did you see?”" }
+          ],
+          "next": "d3-the-summary"
+        },
+        {
+          "id": "d2-later",
+          "text": "Let the hiring manager close the discussion, then catch the second panelist privately afterward to ask whether she really agrees, so she doesn't have to say it in front of the chair.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The hiring manager says the panel agrees and moves to next steps. Your private conversation may help later. For now, the discussion is closing on an agreement the second panelist did not clearly give, while her score sheet says something different.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Offering a private route is often considerate, and some people prefer it. Here the decision is closing now, so waiting lets the unchecked “fine” become the panel's view." },
+            { "style": "compare-coach", "text": "A stronger move asks one question now, about her scores, and offers a written way to answer as well." }
+          ],
+          "next": "r2-next-steps"
+        }
+      ]
+    },
+    {
+      "id": "r2-next-steps",
+      "recovery": true,
+      "setup": "The hiring manager is turning to next steps, and the discussion has not formally closed. The second panelist's score sheet still rates the first candidate higher on three criteria, and nobody has asked her what she saw.",
+      "prompt": "Do you say anything before it closes?",
+      "choices": [
+        {
+          "id": "r2-ask",
+          "text": "“One thing before next steps. Your score sheet has the first candidate higher on three criteria. Could you tell us what you saw, here or in a note to me?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The second panelist says she did not want to hold things up, then explains what she saw in the first candidate's examples. The hiring manager agrees to compare both candidates' totals before making a recommendation. It came late, and the panel's view now includes her scores.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You used the last open moment to turn an unchecked “fine” into a question, with a written option. Build on it by asking sooner, before the chair sums up." },
+            { "style": "another-perspective", "text": "The hiring manager had heard agreement. Your question gave her the information her own process was meant to produce." }
+          ],
+          "next": "d3-the-summary"
+        },
+        {
+          "id": "r2-close",
+          "text": "Let it close. The second panelist had her chance, her scores are already on file, and anyone reviewing the decision later will be able to see them if they look.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The discussion closes with the panel noted as agreeing on the second candidate. The second panelist's scores sit in the file, unexplained. Nobody has heard what she saw.",
+          "feedback": [
+            { "style": "compare-coach", "text": "An open question to the room is not always an easy opening, especially to disagree with the chair. A stronger move asks her about her own scores." },
+            { "style": "reflective-prompt", "text": "If the decision is reviewed later, what would her scores and the summary say together?" }
+          ],
+          "next": "d3-the-summary"
+        }
+      ]
+    },
+    {
+      "id": "d3-the-summary",
+      "recovery": false,
+      "setup": "After the panel, the hiring manager stops by your desk about the summary you are drafting. “For the first candidate, just put that he lacked confidence and executive presence,” she says. “That's the honest reason.” The summary is meant to show how each candidate's answers met the four criteria. She holds the recommendation; you write the summary.",
+      "prompt": "How do you respond?",
+      "choices": [
+        {
+          "id": "d3-imessage",
+          "text": "“I'm concerned that phrase describes how he sounded, not what his answers showed. Could the summary say how his examples met each criterion? I can draft it for you.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The hiring manager says she had not thought of it that way, and that presence matters in this job. You ask which criterion it fits. She looks at the guide and says it does not fit any of them. She asks you to draft criteria-based wording and says she will review it before it goes in.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You named your concern from your own view, described the wording rather than her judgment, and offered a specific way forward. Build on it by showing her the draft side by side with the criteria." },
+            { "style": "another-perspective", "text": "To the hiring manager, your offer to draft the wording made it easier to change it than to defend it." },
+            { "style": "feed-forward", "text": "When a label comes up, ask where it fits: “Which criterion does that speak to?”" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-astold",
+          "text": "Write it as she asked. She chairs the panel and holds the recommendation, and the summary is meant to reflect the panel's view, which is hers to state as chair.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The summary says the first candidate lacked confidence and executive presence. It says nothing about how his answers met the criteria. Anyone who reads it later will see a judgment of how he came across, with no evidence from the guide behind it.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Deferring to the person who holds the decision is often right, and she does hold it. An accurate summary is your part of the process, so raising this is yours to do." },
+            { "style": "compare-coach", "text": "A stronger move states the concern and offers criteria-based wording, which leaves the recommendation with her." },
+            { "style": "reflective-prompt", "text": "If this summary were the only record of the first candidate's interview, what would it show?" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-refuse",
+          "text": "“I can't write that. It's a subjective judgment, and it would put the agency at risk if the decision were ever challenged. It has to be criteria-based.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "The hiring manager says she is not asking you to put anyone at risk, only to be honest. She asks who decides what the summary can say. The concern is real, but the conversation has become about whether you can refuse her, not about the wording.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Holding the summary to the criteria is the right concern. Leading with a refusal and a warning made it a contest over authority instead of a question about wording." },
+            { "style": "compare-coach", "text": "A stronger move states the concern from your view and offers a criteria-based draft, which fixes the wording without a standoff." },
+            { "style": "another-perspective", "text": "To the hiring manager, a warning about risk may sound like an accusation that she is doing something wrong." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-soften",
+          "text": "Suggest a gentler phrase instead, “communication style may not be the best fit for the team,” which keeps her point without sounding as harsh if the candidate ever reads it.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "medium" },
+          "consequence": "The hiring manager likes the gentler wording and asks you to use it. The summary now says the first candidate's communication style may not fit the team. The judgment is softer, and it still has nothing from the criteria behind it.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Softening harsh wording is a considerate instinct. Here the problem was not the tone of the phrase but that it judged his delivery instead of his answers." },
+            { "style": "compare-coach", "text": "A stronger move asks which criterion the point fits and writes the evidence there." },
+            { "style": "another-perspective", "text": "To the first candidate, “communication style” and “lacked confidence” may read the same: a judgment about how he spoke, not what he said." }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Bringing a group back from impressions of delivery to the criteria it agreed to use",
+    "Treating “I'm fine with whatever” as a response to check, not as agreement",
+    "Asking about a colleague's own evidence instead of explaining her view for her",
+    "Raising a concern about the written record with the person who holds the decision, using an I-message and an offer"
+  ],
+  "this_week": [
+    "In your next panel, review or decision meeting, when an impression of how someone sounded comes up, ask: “What in the answer showed that?”",
+    "When someone says “I'm fine with whatever,” ask one question about what they actually think, and offer a written way to answer.",
+    "Notice one time this week when the same behavior got a different label depending on who did it."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-t64-feedback-across-power-differences",
+    "dc-t64-feedback-across-power-differences--notice-authority-without-turning-it-into-a-persona",
+    "dc-t64-feedback-across-power-differences--make-room-for-a-point-rather-than-demand-a-perform",
+    "dc-i33-direct-and-indirect-communication"
+  ]
+}

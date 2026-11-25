@@ -1,0 +1,23 @@
+flowchart TD
+  d1-the-labels["What do you do?"]
+  d1-the-labels -->|"“Before we compare impressions, can we go criterion by criterion? Paus"| d2-fine
+  d1-the-labels -->|"“I have to say, calling a pause a lack of assertiveness is a biased st"| r1-still-talking
+  d1-the-labels -->|"“That's fair about presence. If the first candidate isn't selected, ma"| r1-still-talking
+  d1-the-labels -->|"Stay quiet for now. The panelists score, and you don't; they've only s"| r1-still-talking
+  r1-still-talking["Second chance: What do you do now?"]
+  r1-still-talking -->|"“Can I bring us back to the guide? The four criteria are what the scor"| d2-fine
+  r1-still-talking -->|"Let them talk it through, and make a note to mention in the summary th"| d2-fine
+  d2-fine["What do you do?"]
+  d2-fine -->|"“Before we call it, can I check one thing? Your score sheet rates the "| d3-the-summary
+  d2-fine -->|"Note the panel's agreement. The second panelist was asked directly and"| r2-next-steps
+  d2-fine -->|"“I don't think the panel quite agrees. Her scores have the first candi"| d3-the-summary
+  d2-fine -->|"Let the hiring manager close the discussion, then catch the second pan"| r2-next-steps
+  r2-next-steps["Second chance: Do you say anything before it closes?"]
+  r2-next-steps -->|"“One thing before next steps. Your score sheet has the first candidate"| d3-the-summary
+  r2-next-steps -->|"Let it close. The second panelist had her chance, her scores are alrea"| d3-the-summary
+  d3-the-summary["How do you respond?"]
+  d3-the-summary -->|"“I'm concerned that phrase describes how he sounded, not what his answ"| end_node
+  d3-the-summary -->|"Write it as she asked. She chairs the panel and holds the recommendati"| end_node
+  d3-the-summary -->|"“I can't write that. It's a subjective judgment, and it would put the "| end_node
+  d3-the-summary -->|"Suggest a gentler phrase instead, “communication style may not be the "| end_node
+  end_node(["Reflection and action plan"])

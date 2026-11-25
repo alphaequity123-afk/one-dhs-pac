@@ -1,0 +1,23 @@
+flowchart TD
+  d1-the-call["What do you say?"]
+  d1-the-call -->|"“You've sent it three times and you're covering payroll yourselves. Th"| d2-accounting
+  d1-the-call -->|"“I understand you're frustrated, but I need you to lower your voice so"| r1-still-on
+  d1-the-call -->|"“I'm so sorry. That should never have happened. Leave it with me, and "| r1-still-on
+  d1-the-call -->|"“I'm sorry to hear that. I'll look into it and get back to you,” then "| r1-still-on
+  r1-still-on["Second chance: What do you say now?"]
+  r1-still-on -->|"“Let me start again. You've sent this three times and you're covering "| d2-accounting
+  r1-still-on -->|"“I hear you. Payments go through accounting, and I don't control their"| d2-accounting
+  d2-accounting["What do you do?"]
+  d2-accounting -->|"Reply: “Thanks. Can you tell me which hold it is, who clears it, and w"| d3-the-requirement
+  d2-accounting -->|"Thank her and call the director: “It's in a standard hold in accountin"| r2-still-unclear
+  d2-accounting -->|"Forward her reply to your supervisor and ask for help getting a straig"| r2-still-unclear
+  d2-accounting -->|"Don't press her. She has handled these payments for years and clearly "| r2-still-unclear
+  r2-still-unclear["Second chance: What do you do now?"]
+  r2-still-unclear -->|"Message the accounting colleague directly: “Can you tell me which hold"| d3-the-requirement
+  r2-still-unclear -->|"Wait for accounting to process it. The colleague said it will move onc"| d3-the-requirement
+  d3-the-requirement["How do you tell him?"]
+  d3-the-requirement -->|"“The agreement requires a signed timesheet summary with each invoice, "| end_node
+  d3-the-requirement -->|"“It's nothing major. There's a small piece of paperwork accounting wou"| end_node
+  d3-the-requirement -->|"“The problem is on your side. The agreement requires a signed timeshee"| end_node
+  d3-the-requirement -->|"Tell him you'll email the agreement section and accounting's note righ"| end_node
+  end_node(["Reflection and action plan"])

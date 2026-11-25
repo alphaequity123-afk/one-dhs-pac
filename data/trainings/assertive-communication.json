@@ -1,0 +1,1676 @@
+{
+ "id": "assertive-communication",
+ "title": "Assertive Communication",
+ "subtitle": "Saying what you need clearly, hearing what others mean, and respecting both",
+ "summary": "Assertive communication respects your needs and the other person's at the same time. It is a skill, not a personality trait, and it does not require one tone or style. This course compares the passive, aggressive, passive-aggressive and assertive styles, then looks at the expectations you bring, including the institutional expectation that people speak up for themselves. You practice questioning your self-talk, building an I-message, setting a boundary, checking what an indirect comment means before acting on it, and repairing a slip. A workplace simulation lets you try these skills in a week when a request will not fit, a meeting reads a concern as agreement, and the person who sets your priorities asks for more.",
+ "minutes": 52,
+ "competencies": [
+  "leading-self",
+  "inclusion-humility",
+  "leading-others"
+ ],
+ "objectives": [
+  "Explain assertive communication as respecting your own needs and the other person's, and distinguish it from passive, aggressive and passive-aggressive communication.",
+  "Recognize how institutional and cultural expectations shape what sounds clear, polite or confident, without inferring anyone's style from a group.",
+  "Make a request or set a boundary using facts and behavior, an I-message with three parts, and a clear limit with a way forward.",
+  "Check what a message means, keeping understanding, practical fit and agreement as separate questions.",
+  "Make disagreement usable across differences in authority, repair a sharp response, and know where a conversation ends and a formal route begins."
+ ],
+ "narrator": {
+  "role": "Course facilitator",
+  "voice_notes": "Warm, plain, steady delivery, colleague to colleague. Give the quoted examples a natural speaking voice, and leave a short pause after each reflection question. Preserve the selected voice identities and the exact wording of policy boundaries."
+ },
+ "hero": {
+  "src": "/images/trainings/assertive-communication.png",
+  "width": 1536,
+  "height": 1024,
+  "alt": "A man in a navy blazer explains a point with open hands across a meeting table while a colleague listens closely."
+ },
+ "hosts": [
+  "C3",
+  "C1"
+ ],
+ "segments": [
+  {
+   "id": "a-skill-not-a-trait",
+   "title": "A skill, not a personality trait",
+   "minutes": 5.0,
+   "scenes": [
+    {
+     "id": "welcome-open",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Assertive Communication. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer with a warm, open expression, hands loosely clasped.",
+     "on_screen": [
+      "Assertive Communication",
+      "Respect for your needs and the other person's",
+      "A skill you can practice"
+     ],
+     "narration": "Welcome to Assertive Communication. Start with an honest observation. Very few people are naturally assertive. When you are tired, rushed or caught off guard, it is easy to fall back on habits. You may go quiet when you meant to speak up. You may push harder than you meant to. Neither habit says much about who you are. Assertiveness is a skill, not a personality trait, and anyone can get better at it from wherever they start. In DHS work, that skill shows up in ordinary places: a request you cannot take on, a meeting where a comment is hard to read, or a conversation with someone who holds more authority than you. This course gives you practical tools for those moments. It also asks you to look at the expectations you bring to them."
+    },
+    {
+     "id": "welcome-both-needs",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Two sets of needs, held equally. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, turned slightly toward the points, one hand open toward them.",
+     "on_screen": [
+      "Two sets of needs, held equally",
+      "What I think, feel and need",
+      "What you think, feel and need"
+     ],
+     "narration": "Psychologists Robert Alberti and Michael Emmons wrote one of the first guides to assertiveness. They describe it as acting in your own interest without denying the rights of others. That definition holds two things as equally important. One is what you think, feel and need. The other is what the other person thinks, feels and needs. An assertive communicator speaks clearly and honestly, and listens just as carefully. They describe what happened in terms of facts and behavior, not labels. They get to the point without being blunt for the sake of it. When it goes well, people leave the conversation feeling respected, even if they did not get their way and even if they still disagree."
+    },
+    {
+     "id": "welcome-right-amount",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: The right amount, used with care. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, holding her hands apart at waist height, as if showing a range.",
+     "on_screen": [
+      "The right amount, used with care",
+      "Too little can hold back results",
+      "Too much can strain relationships"
+     ],
+     "narration": "More assertiveness is not always better. Two researchers, Ames and Flynn, studied how coworkers rate leaders. Across three studies, people seen as very low in assertiveness and people seen as very high were both judged less effective. The researchers describe a trade-off. Too little assertiveness can keep a person from reaching their goals. Too much can damage working relationships. Their research is about how leaders are perceived, so it does not tell you how any one person comes across. It does offer a useful aim for everyone. The goal is not to turn the volume up. It is the right amount for the moment, used with care for the work and for the people involved."
+    },
+    {
+     "id": "welcome-not-one-style",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Not one tone or style. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer, one hand resting lightly on her chest.",
+     "on_screen": [
+      "Not one tone or style",
+      "Same respect, different ways of speaking",
+      "Same behavior, different labels"
+     ],
+     "narration": "Assertiveness asks for respect for your needs and other people's needs. It does not require everyone to use the same tone, pace or way of disagreeing. A plainly stated request and a careful observation followed by a question can both be assertive. Neither is the model everyone must copy. Researchers who review assertiveness training describe it as useful across many problems, and they report evidence that it reduces anxiety. The same review also notes a double bind. Assertive women at work can be judged negatively for breaking expectations about gender, even when they communicate well. Keep that in mind as you go. The same words can receive different labels depending on who says them. Part of this course is noticing when that happens, in your own reactions as well as in others'."
+    },
+    {
+     "id": "welcome-path",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: The path ahead. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, half-turned toward the list, one hand open toward it.",
+     "on_screen": [
+      "The path ahead",
+      "The four styles, and the lens you bring",
+      "Saying it clearly, checking what it means",
+      "Power, conflict and repair"
+     ],
+     "narration": "Here is the path ahead. First, you will compare four communication styles and look at the expectations you bring to them, including the expectation that people should speak up for themselves. Next, you will practice saying something clearly: your self-talk, the I-message and setting a boundary. Then you will practice the other half, which is checking what someone else's message means before you act on it. The last section looks at disagreement across differences in authority, and at repairing a moment that went badly. A workplace simulation lets you try these skills in a busy week. Before you go on, bring to mind one situation at work or at home where you would like to communicate differently. Keep it in view as you go. By the end, you should have at least one thing to try the next time it comes up."
+    }
+   ],
+   "check": {
+    "id": "definition-check",
+    "prompt": "A colleague says that being assertive means always saying exactly what you think, right away, in a firm voice. What does the course's definition add?",
+    "options": [
+     {
+      "id": "both-needs",
+      "text": "It adds that your needs and the other person's needs count equally, so listening and choosing a fitting way to speak are part of it, not extras.",
+      "strong": true,
+      "feedback": [
+       {
+        "style": "affirm-extend",
+        "text": "You kept both halves of the definition in view. Build on it by noticing which half you tend to drop when you are under pressure."
+       },
+       {
+        "style": "feed-forward",
+        "text": "Next time someone equates assertiveness with firmness, try: “It's about respecting both of us. Sometimes that's firm, sometimes it's a question.”"
+       }
+      ]
+     },
+     {
+      "id": "nothing",
+      "text": "Very little, since speaking up firmly and right away is what separates assertive people from passive ones, and hesitating usually means the point gets lost.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "normalize-reframe",
+        "text": "Many people picture assertiveness as firmness, and speaking up promptly can matter. The definition adds the other person's rights, which firmness alone can override."
+       },
+       {
+        "style": "compare-coach",
+        "text": "A stronger answer holds both needs at once. A firm voice that leaves no room to listen can drift toward the aggressive end of the line."
+       }
+      ]
+     },
+     {
+      "id": "personality",
+      "text": "It adds that some people are naturally assertive and others are not, so the goal is to find out which kind of person you are before you try to change.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "compare-coach",
+        "text": "The course treats assertiveness as a skill, not a trait. Anyone can practice it, wherever they start."
+       },
+       {
+        "style": "reflective-prompt",
+        "text": "Where have you seen someone become more assertive with practice, perhaps yourself?"
+       }
+      ]
+     },
+     {
+      "id": "volume",
+      "text": "It adds that more assertiveness is always better for results, so the aim is to be as forceful as you can while staying polite with the people around you.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "compare-coach",
+        "text": "The research on leaders found that too much assertiveness strained relationships, just as too little held back results. The aim is the right amount."
+       },
+       {
+        "style": "another-perspective",
+        "text": "To a colleague on the receiving end, polite force can still feel like being run over. Ask what they need from the exchange too."
+       }
+      ]
+     }
+    ]
+   },
+   "reflection": [
+    "Think of a recent moment when you went quiet or pushed harder than you meant to. What was going on for you?",
+    "Who do you find it easiest to be assertive with, and who is hardest? What makes the difference?",
+    "Have you seen the same behavior called confident in one person and pushy in another?"
+   ],
+   "sources": [
+    "assertive-communication--part-1",
+    "ames-flynn-2007-what-breaks-a-leader",
+    "speed-goldstein-goldfried-2018-assertiveness-training",
+    "assertive-communication--part-2"
+   ]
+  },
+  {
+   "id": "four-styles",
+   "title": "Four styles, side by side",
+   "minutes": 6.0,
+   "scenes": [
+    {
+     "id": "styles-line",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Picture a line. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, facing the viewer, one arm extended to the side as if tracing a line.",
+     "on_screen": [
+      "Picture a line",
+      "Passive at one end, aggressive at the other",
+      "Passive-aggressive off to the side",
+      "Assertive in the middle"
+     ],
+     "narration": "Picture a line. At one end is passive communication. At the other end is aggressive communication. Off to the side is a style that swings between the two: passive-aggressive. In the middle, where you are aiming, is assertive communication. These styles describe what someone does in a moment, not what kind of person they are. Most people use more than one, depending on who they are talking to and how much is at stake. One caution before you begin. Quiet is not the same as passive. Someone may be quiet because they are thinking, unsure, facing a communication barrier or worried about consequences. The style names are for noticing your own habits and the exchange in front of you. They are not labels to place on a colleague or a group."
+    },
+    {
+     "id": "styles-aggressive",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Aggressive. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, standing straight, hands at his sides, expression serious.",
+     "on_screen": [
+      "Aggressive",
+      "One person's needs above everyone else's",
+      "Works in the short term, erodes over time"
+     ],
+     "narration": "Aggressive communication puts one person's needs above everyone else's. It can look like a raised voice, interrupting, blaming, sarcasm aimed at someone, or refusing to let a topic go until the other person gives in. In conflict, the aggressive communicator takes things personally, assumes the worst about other people's motives and treats the disagreement as something to win. It often works in the short term, which is why it continues. People give in to avoid the unpleasantness. Over time, though, others stop sharing ideas, start avoiding the person and the working relationship wears down. The cost shows up later, in information that never reaches the person and in problems nobody wants to raise with them."
+    },
+    {
+     "id": "styles-passive",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Passive. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, hands loosely folded, head tilted slightly, thoughtful.",
+     "on_screen": [
+      "Passive",
+      "Everyone else's needs first",
+      "Unspoken needs do not disappear"
+     ],
+     "narration": "Passive communication is the reverse. The passive communicator puts everyone else's needs first and keeps their own to themselves. They may go along with decisions they disagree with, say yes when they mean no, or stay silent in a meeting when they have something useful to add. Often this comes from a wish to keep the peace or a fear of disappointing people. Those are understandable reasons. The problem is that unspoken needs do not disappear. They can build into resentment. Colleagues never learn what the person actually thinks, which leads to misunderstandings on both sides. A request that seemed fine turns out to have cost evenings, or a plan that seemed agreed turns out to have had a problem nobody mentioned."
+    },
+    {
+     "id": "styles-passive-aggressive",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Passive-aggressive. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, one eyebrow slightly raised, hands at his waist.",
+     "on_screen": [
+      "Passive-aggressive",
+      "Calm on the surface, frustration underneath",
+      "Agree next steps out loud and in writing"
+     ],
+     "narration": "Passive-aggressive communication looks calm on the surface and expresses frustration indirectly. Think of agreeing in the meeting and complaining afterward, a joke with a sting in it followed by “I'm only kidding,” or quietly not following through. It is hard to address because there is always room for denial. Each style suggests a response when you are on the other side of it. With someone who leans passive-aggressive, agree on specific next steps out loud and in writing. With someone who seems to hold back, invite their view directly, and offer another way to give it, such as in writing. With someone who is being aggressive, the I-message later in this course is your best tool. In every case, respond to the behavior in front of you, not to a guess about the person."
+    },
+    {
+     "id": "styles-side-by-side",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: The same request, four ways. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, turned toward the four lines, counting them off on his fingers.",
+     "on_screen": [
+      "The same request, four ways",
+      "“Maybe you should do some of this yourself.”",
+      "Silence, and late nights",
+      "“Sure, no problem!”",
+      "“Which items matter most?”"
+     ],
+     "narration": "Here are the styles side by side. You are working on a team project, and a colleague keeps adding tasks to your list without checking. In a group email, they have just assigned you two more items due Friday. An aggressive reply goes to everyone: “Maybe you should do some of this yourself for once.” A passive response says nothing, works late all week and hopes it does not happen again. A passive-aggressive reply says “Sure, no problem!” and then lets both items slip. An assertive response is a direct message: “I saw the two new items for Friday. I want this project to go well, and with what's already on my list, I can't do all of it well by then. Can we talk about which items matter most, or whether someone else can take one?” It acknowledges the request, states the limit honestly, explains why and offers a way forward."
+    },
+    {
+     "id": "styles-reflect",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A moment to reflect. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, standing still, hands relaxed, looking at the viewer.",
+     "on_screen": [
+      "A moment to reflect",
+      "Do I say so when I disagree?",
+      "Can I say no without over-apologizing?",
+      "Do I listen fully before I respond?"
+     ],
+     "narration": "Before moving on, take a moment. You do not need to write anything down. Just notice your honest answers. When you disagree with someone, do you usually say so? When someone asks for something you cannot manage, can you say no without over-apologizing? When you are frustrated, do you talk to the person directly, or about them to others? Do you listen fully before you respond, or are you preparing your answer while they talk? Most people find that the answer depends on who they are talking to and how much is at stake. That is normal. The aim is to notice your patterns, so you can choose differently when it counts."
+    }
+   ],
+   "check": {
+    "id": "styles-check",
+    "prompt": "In a meeting, a colleague agrees to a plan, then tells two teammates afterward that it will never work and they should not bother. Which response fits the course's advice?",
+    "options": [
+     {
+      "id": "next-steps",
+      "text": "Talk with the colleague directly, say you heard there are doubts about the plan, ask what concerns them, and agree specific next steps that you both confirm in writing.",
+      "strong": true,
+      "feedback": [
+       {
+        "style": "affirm-extend",
+        "text": "You went to the person, described what you heard rather than labeling them, and made the next step concrete. Build on it by asking which part of the plan worries them most."
+       },
+       {
+        "style": "feed-forward",
+        "text": "Try: “I heard you have doubts about the plan. I'd rather hear them now. What concerns you?”"
+       }
+      ]
+     },
+     {
+      "id": "call-out",
+      "text": "Raise it at the next meeting in front of everyone, so the colleague learns that agreeing in the room and objecting afterward will not be tolerated on this team.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "compare-coach",
+        "text": "Naming the pattern publicly can feel fair, but it turns a concern about the plan into a contest. A direct conversation keeps the doubts available as information."
+       },
+       {
+        "style": "another-perspective",
+        "text": "To the colleague, a public call-out may confirm that saying doubts in the room is risky, which is the opposite of what you want."
+       }
+      ]
+     },
+     {
+      "id": "let-go",
+      "text": "Leave it alone, since the colleague did agree in the meeting, and the plan can go ahead on that basis without anyone needing to revisit what was said afterward.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "normalize-reframe",
+        "text": "It is tempting to treat the meeting as the record. The trouble is that the doubts are now real information about the plan, and leaving them unspoken leaves the risk in place."
+       },
+       {
+        "style": "reflective-prompt",
+        "text": "What would you want someone to do if your own quiet doubts were about to become a problem?"
+       }
+      ]
+     }
+    ]
+   },
+   "reflection": [
+    "Which style do you fall back on when you are tired or rushed? What tends to set it off?",
+    "Think of someone you find hard to work with. What behavior, not label, makes it hard?",
+    "When have you said yes and meant no? What would an assertive answer have sounded like?"
+   ],
+   "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-t64-feedback-across-power-differences"
+   ]
+  },
+  {
+   "id": "the-lens-you-bring",
+   "title": "The lens you bring",
+   "minutes": 6.0,
+   "scenes": [
+    {
+     "id": "lens-water",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: What have you learned to treat as normal?. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer, hands loosely clasped, a thoughtful expression.",
+     "on_screen": [
+      "What have you learned to treat as normal?",
+      "Your own culture can feel like reality",
+      "Many kinds of “no” you can read, and some you cannot"
+     ],
+     "narration": "Most training on assertiveness stops at the four styles. This course goes on, because what counts as clear, polite or confident is learned. Start with the question at the heart of “The Water We Swim In”: what have you learned to treat as normal, and what does that make harder to notice? The intercultural researcher Milton Bennett writes that people often experience their own culture as more central to reality than others. He adds that the categories people have for their own culture are far more detailed. If you grew up in Minnesota, you may be able to tell many kinds of Minnesota “no” apart. You may have far fewer ways to read a “no” from someone whose background differs from yours. Seeing your own culture this way is not the same as criticizing it."
+    },
+    {
+     "id": "lens-expectation",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: An expectation built into systems. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, turned slightly toward the points, one hand raised toward the second line.",
+     "on_screen": [
+      "An expectation built into systems",
+      "Name the need, request help, challenge the decision",
+      "A lens in the system, not a description of every American"
+     ],
+     "narration": "The brief on American culture and disability examines a frame built into U.S. laws, programs and professional training. The rights frame was hard won. It also assumes that a person is comfortable naming a disability, requesting something and confronting an institution. That expectation can place a burden on someone who does not know the process, needs communication support, or has reason to doubt that speaking up will help. The brief treats this as a lens built into systems, not a description of every American. Views differ widely by generation, region, race, faith, class and disability experience. The practical advice is direct. Explain rights and options in plain language, and do not read silence as having no need."
+    },
+    {
+     "id": "lens-credibility",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Unstated standards of credibility. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, standing still, hands at her sides, expression serious and open.",
+     "on_screen": [
+      "Unstated standards of credibility",
+      "Whose way of speaking counts as professional?",
+      "A question about practice, not about a group"
+     ],
+     "narration": "In Minnesota human services, staff and leaders also need to examine how historically dominant white cultural expectations can become unstated standards of credibility and professionalism. That is a question about institutional power and practice. It is not a claim that white staff share one style. One way to look for it is to compare reactions. Does the same conduct receive different labels depending on who displays it? A firm question from one colleague may be heard as leadership and from another as attitude. A calm reply may be heard as agreement from one person and as evasion from another. Noticing that pattern in your own first reactions is part of communicating assertively, because it affects whose concerns you take seriously."
+    },
+    {
+     "id": "lens-minnesota-nice",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Minnesota nice is a narrower claim. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, half-turned toward the points, one finger raised as if adding a caution.",
+     "on_screen": [
+      "Minnesota nice is a narrower claim",
+      "Popular commentary is not a finding",
+      "One small student study",
+      "Do not read “it's fine” as agreement"
+     ],
+     "narration": "The Minnesota brief makes a narrower point than the phrase Minnesota nice suggests. Popular commentary describes polite friendliness, understatement and reluctance to make a fuss. Those are observations by writers, not findings. The one study the brief found compared 129 people who named Minnesota as home, mostly introductory psychology students, with people recruited online. The Minnesota group scored higher on trust, and the measures did not support the passive-aggressive description. That group averaged about 21 years old and was about 87 percent white. It did not study disability or asking for help. It cannot establish how most Minnesotans communicate. Use the brief to question your own habits, not to replace one stereotype with another. Its practical caution still applies: someone may say “it's fine” for many reasons."
+    },
+    {
+     "id": "lens-no-performance",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: No one should have to perform confidence. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer, palms turned slightly outward.",
+     "on_screen": [
+      "No one should have to perform confidence",
+      "Explain the options",
+      "Make participation usable",
+      "Check what the person means"
+     ],
+     "narration": "Here is a standard to hold onto. A person should not have to perform confidence, disclose a personal history or know the agency's vocabulary to have a concern taken seriously. That applies to members of the public and to colleagues. The staff task is to explain options, make participation usable and check what the person actually means. Two questions help. Ask yourself, “What am I expecting this person to know or say without my explaining it?” And ask the person, “What would make it easier for you to raise a concern or ask for a change?” Before you describe someone as passive, difficult or disengaged, check your interpretation. Assertiveness is a skill you can offer. It is not a test other people must pass before you listen."
+    },
+    {
+     "id": "lens-patterns",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Patterns are not people. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, one hand resting on the other, calm and steady.",
+     "on_screen": [
+      "Patterns are not people",
+      "Prepare questions with a brief",
+      "Let the person supply the answers"
+     ],
+     "narration": "The community briefs in this course come with their own limits, and those limits are part of the lesson. A cultural brief helps you prepare questions. It does not supply a person's answers. When you read one, look at its scope, its evidence and its dates. Separate a study finding from an author's practice suggestion and from your own inference. A small sample, an account from another setting or a historical report cannot tell you what a Minnesota resident or a coworker believes today. As “The Water We Swim In” puts it, patterns are not people. Use a pattern to ask a better question, then learn from the person in front of you. The same course offers a test. If a framework helps you ask a better question about yourself or your process, it is working. If it helps you predict what a particular coworker or family will do, set it down."
+    }
+   ],
+   "check": {
+    "id": "lens-check",
+    "prompt": "A new colleague rarely speaks in team meetings. Another teammate says, “They just need to be more assertive.” What is the most useful next thought?",
+    "options": [
+     {
+      "id": "check-conditions",
+      "text": "Quiet can mean many things. Ask the colleague what would make it easier to contribute, and check whether they get the material in time to prepare.",
+      "strong": true,
+      "feedback": [
+       {
+        "style": "affirm-extend",
+        "text": "You kept the explanation open and looked at conditions the team controls. Build on it by offering more than one way to contribute, such as written input."
+       },
+       {
+        "style": "another-perspective",
+        "text": "To the new colleague, being asked what would help may feel very different from being told to speak up more."
+       }
+      ]
+     },
+     {
+      "id": "coach-them",
+      "text": "Offer to coach the colleague on speaking up, since a little encouragement and practice could help them get more comfortable sharing ideas in front of the team.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "normalize-reframe",
+        "text": "Wanting to help is a kind instinct. It still assumes the problem is the colleague's style before anyone has asked what is going on or checked the meeting itself."
+       },
+       {
+        "style": "compare-coach",
+        "text": "A stronger first step asks the colleague what would help, and checks whether they had the same preparation as everyone else."
+       }
+      ]
+     },
+     {
+      "id": "culture",
+      "text": "Look up the colleague's cultural background to understand whether quietness in meetings is a common pattern for people like them, then adjust your expectations of them.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "compare-coach",
+        "text": "A group pattern cannot tell you what this person means or needs. Ask the person, and look at what the team's own process makes easy or hard."
+       },
+       {
+        "style": "reflective-prompt",
+        "text": "What would you be assuming about the colleague before they have said anything about themselves?"
+       }
+      ]
+     }
+    ]
+   },
+   "reflection": [
+    "What were you taught about how a respectful person disagrees? Where did you learn it?",
+    "When have you expected someone to know a process or a word without anyone explaining it?",
+    "Think of a time someone's tone shaped how seriously you took their concern. Would you weigh it differently now?"
+   ],
+   "sources": [
+    "assertive-communication--part-2",
+    "the-water-we-swim-in-the-water-we-swim-in-2",
+    "the-water-we-swim-in-the-water-we-swim-in-3",
+    "the-water-we-swim-in-seeing-across-difference-7",
+    "community-american--disability-and-access",
+    "community-minnesota--disability-and-access",
+    "dc-t64-feedback-across-power-differences"
+   ]
+  },
+  {
+   "id": "saying-it-clearly",
+   "title": "Saying it clearly",
+   "minutes": 6.5,
+   "scenes": [
+    {
+     "id": "clear-self-talk",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Start with your self-talk. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, facing the viewer, one hand lightly tapping his temple.",
+     "on_screen": [
+      "Start with your self-talk",
+      "Notice the message",
+      "Question it",
+      "Replace it with something true"
+     ],
+     "narration": "Assertiveness starts on the inside. It is hard to speak up for a need if, privately, you do not believe it matters. Most people carry a running commentary, and much of it is critical. “Don't bother, they won't listen.” “Who are you to say that?” First, notice those messages. Then question them. Is there real evidence for this, or is it an old fear? What would you say to a friend who was thinking it? Is there a more useful way to see the situation? Are you keeping it in proportion? Then replace the thought with something realistic. Not forced positivity, just something true: “This is hard, and I've handled hard things before.” If your inner critic is especially loud, that is worth talking through with a counselor or coach. It is one of the most common things they help with."
+    },
+    {
+     "id": "clear-facts",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Facts and behavior, not labels. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, turned toward the points, one hand open toward the second line.",
+     "on_screen": [
+      "Facts and behavior, not labels",
+      "“The report came in after the deadline.”",
+      "not “You're unreliable.”",
+      "If you don't know why, ask"
+     ],
+     "narration": "A few practical habits help when a conversation matters. Prepare. Even one prepared opening sentence can keep you steady. Stick to facts and behavior. “The report came in after the deadline” lands very differently from “You're unreliable.” Before you speak, take a slow breath, relax your jaw and lower your shoulders. A relaxed face tends to produce a calmer voice. Listen first. Ask questions, reflect back what you heard and acknowledge the other person's view, even if you do not share it. And skip the assumptions. Avoid jumping to conclusions about why someone did something. If you do not know, ask. These habits are tools for your own communication. They are not a standard for judging how steady, calm or confident someone else sounds."
+    },
+    {
+     "id": "clear-i-message-research",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Why the I-message helps. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, standing steady, hands loosely together at his waist.",
+     "on_screen": [
+      "Why the I-message helps",
+      "Accusing you-messages stir antagonism",
+      "Both perspectives, with I-language, open best"
+     ],
+     "narration": "When people are frustrated, what usually comes out starts with you. “You always do this.” “You never listen.” Those messages put people on the defensive. That is more than a hunch. In studies by psychologist Edward Kubany and colleagues, accusing you-messages were rated as more aversive, and drew stronger urges to push back, than assertive messages that start with I. A later study with college students in the Philippines found the same overall pattern. More recently, Stephen Rogers and colleagues asked 253 university students to rate ways of opening a conflict conversation. Both I-language and stating a perspective reduced how hostile an opening seemed. The strongest opening named the speaker's view and the other person's view together, using I-language. These studies rated imagined conversations, so they show how messages tend to land, not what will happen in yours."
+    },
+    {
+     "id": "clear-i-message-parts",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Three parts of an I-message. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, counting on his fingers, expression focused.",
+     "on_screen": [
+      "Three parts of an I-message",
+      "How I feel or what I need",
+      "The specific behavior",
+      "What I'm asking for, and why"
+     ],
+     "narration": "An I-message has three parts. First, how you feel or what you need, from your own perspective. Second, the specific behavior, described factually. Third, a clear request, connected to a shared goal. Instead of “You obviously don't care about this project,” try: “I'm worried about our timeline. The last two drafts came back to me a day late. Could we agree on a check-in the day before each deadline, so we can flag problems early?” Notice that it does not guess at the other person's motives. You do not know what is going on in their week. You are describing what you saw and what you need. One caution. Starting a sentence with the word I does not make it an I-message. “I feel like you're selfish” is still a label about the other person, just with a softer opening."
+    },
+    {
+     "id": "clear-boundaries",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Setting a boundary. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, one hand raised, palm out at chest height, friendly expression.",
+     "on_screen": [
+      "Setting a boundary",
+      "Show you understand the request",
+      "State the limit",
+      "Offer an alternative if there is one"
+     ],
+     "narration": "For many people, the hardest part of assertiveness is saying no, especially when someone pushes back with “But you're so good at this.” Start by asking yourself why a boundary is hard for you. Is it worry about seeming unhelpful, or a habit of over-committing? Then try a sequence. Show you understand the request: “I can see this report matters.” State your limit: “My schedule is full through the end of the month, so I can't take it on.” Offer an alternative if there is one: “I could review a draft next week.” With someone who sets your priorities, one phrase is especially useful: “If I take this on, something else will have to move. Which would you like me to set aside?” It turns a no into a conversation about priorities. And sometimes the clearest boundary is the shortest: “I'm not able to do that.” You do not always owe a long explanation."
+    },
+    {
+     "id": "clear-own-way",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Clear does not mean one style. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, half-turned toward the points, relaxed and open.",
+     "on_screen": [
+      "Clear does not mean one style",
+      "Keep the observation, add the request",
+      "Clarity is shared",
+      "Soft is not the same as clear"
+     ],
+     "narration": "Being clear does not mean dropping a way of speaking you value. One reading follows a person who usually opens with an observation and lets the other person decide what it means. She tries a version that keeps the observation and adds the request, and the other person finally understands what she is asking. That combination works because it supplies the action and keeps the meaning. A person should not have to perform someone else's style to count as cooperative. Clarity is also a shared responsibility. When you hold information someone needs, such as a decision, a deadline or a real constraint, say it plainly and respectfully. Softening important information until its meaning disappears does not help anyone make an informed choice. Kind wording does not create a choice that does not exist."
+    }
+   ],
+   "check": {
+    "id": "i-message-check",
+    "prompt": "A colleague keeps sending you drafts a day late, and you are frustrated. Which opening is the strongest I-message?",
+    "options": [
+     {
+      "id": "three-parts",
+      "text": "“I'm worried about our timeline. The last two drafts reached me a day late. Could we set a check-in the day before each deadline, so problems surface early?”",
+      "strong": true,
+      "feedback": [
+       {
+        "style": "affirm-extend",
+        "text": "You named your concern, described the behavior factually and made a request tied to a shared goal. Build on it by asking what has been getting in the way on their side."
+       },
+       {
+        "style": "another-perspective",
+        "text": "To the colleague, this reads as a problem to solve together. It leaves room for a reason you have not heard yet."
+       }
+      ]
+     },
+     {
+      "id": "i-feel-label",
+      "text": "“I feel like you don't respect my time, because the last two drafts reached me late, and I need you to start taking these deadlines more seriously from now on.”",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "compare-coach",
+        "text": "It starts with I, but “you don't respect my time” is a guess about motive. Describe the late drafts and ask for a specific change instead."
+       },
+       {
+        "style": "feed-forward",
+        "text": "Swap the label for the behavior: “The last two drafts reached me a day late. Could we set a check-in before each deadline?”"
+       }
+      ]
+     },
+     {
+      "id": "soft-hint",
+      "text": "“No pressure at all, and I know everyone's busy, but if there's ever a chance the drafts could come a bit sooner, that might be nice for the team sometime.”",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "normalize-reframe",
+        "text": "Softening a request to protect the relationship is common and well meant. Here it hides the actual problem, so the colleague may not hear that anything needs to change."
+       },
+       {
+        "style": "compare-coach",
+        "text": "A stronger opening keeps the warmth and adds the specifics: what happened, what you need and what you are asking for."
+       }
+      ]
+     }
+    ]
+   },
+   "reflection": [
+    "What does your inner critic say before a hard conversation? What would you say to a friend instead?",
+    "Rewrite one recent complaint you made as an I-message with all three parts.",
+    "Which request at work would be easier to answer if you said, “Which would you like me to set aside?”"
+   ],
+   "sources": [
+    "assertive-communication--part-1",
+    "kubany-1992-accusatory-you-messages",
+    "kubany-1995-labeled-anger-and-blame",
+    "rogers-howieson-neame-2018-i-language",
+    "dc-i33-direct-and-indirect-communication--make-a-request-clearer-while-retaining-choice",
+    "assertive-communication--part-2"
+   ]
+  },
+  {
+   "id": "checking-the-meaning",
+   "title": "Checking what a message means",
+   "minutes": 6.0,
+   "scenes": [
+    {
+     "id": "meaning-two-ideas",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Directness and context are different. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer, holding up two fingers.",
+     "on_screen": [
+      "Directness and context are different",
+      "Directness: how explicitly it is said",
+      "Context: how much depends on what is shared",
+      "Neither tells you intent from a group"
+     ],
+     "narration": "Assertiveness is not only about how you speak. It is also about how you hear. Two ideas help. Directness concerns how explicitly a request or disagreement is expressed. Context concerns how much understanding depends on shared knowledge, relationships, timing and the situation. The philosopher John Searle described how a speaker can convey one purpose by expressing another. “The window light is falling right on the darker print” is an observation. It may also be a request to move the print, but the words alone do not say so. These ideas are related, but they are not interchangeable. Neither tells you a person's intent from their country, race, accent or appearance. The same person may use different forms when making a comment, asking for help or setting a firm limit."
+    },
+    {
+     "id": "meaning-difficult",
+     "figure": "C4",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: “That appointment could be difficult.”. The points appear on the left, one at a time. On the right, the man in the navy polo (C4), playing the person in the practice conversation, stands full length, facing slightly to the side, one hand raised in a measured, explaining gesture.",
+     "on_screen": [
+      "“That appointment could be difficult.”",
+      "A concern has been raised",
+      "Its meaning is not yet known",
+      "Ask, and use the person's way of answering"
+     ],
+     "narration": "In a practice conversation, a person says, “That appointment could be difficult.” You know they have raised a concern. You do not yet know whether they are declining, asking about options or naming an obstacle that can be solved. Replying, “Great, we will see you then,” turns your interpretation into a commitment the person has not made. Instead, ask what is difficult and what would work. “When you say difficult, what part concerns you?” A person may answer through speech, writing, sign language, an interpreter or a communication device. Do not treat spoken fluency or speed as the measure of understanding. Allow time, and use the communication method the person can use. The same check works with a colleague who says a deadline could be tight."
+    },
+    {
+     "id": "meaning-shorthand",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Shorthand leaves someone out. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, turned toward the points, one hand gesturing as if passing a note along.",
+     "on_screen": [
+      "Shorthand leaves someone out",
+      "“Send it through the usual review.”",
+      "Name the route, the role and the stage"
+     ],
+     "narration": "Shared context can work well among people who share it, and leave out anyone who does not. In a practice work case, an experienced colleague tells a new team member, “Send it through the usual review.” The newcomer knows the words but not the local reference: which review, who is responsible and what is needed first. Asking does not show a lack of competence. The experienced colleague can state the actual route, the responsible role and the stage. If shorthand has felt like an expression of team trust, that meaning can be understood too. An explicit route does not make the relationship worthless. The task is to notice who has the context and make enough of it available for the work at hand, without asking anyone to explain their own background in return."
+    },
+    {
+     "id": "meaning-agreement",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: A nod is not agreement. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer, hands loosely clasped, steady expression.",
+     "on_screen": [
+      "A nod is not agreement",
+      "Check your explanation",
+      "Ask whether the plan fits",
+      "Confirm the person's choice"
+     ],
+     "narration": "A smile, a nod or silence does not establish agreement. The Somali, Hmong and Karen briefs all warn staff against making that inference. They do not say that everyone in those communities uses those signals the same way. The question is what this person means, in this conversation. Understanding and agreement are also different. A person may explain the plan accurately and still not want it. First check your explanation: “I want to make sure I explained this clearly. How would you describe the next step?” That is a check on your communication, not an intelligence test. Then ask about fit and choice: “What works for you, what does not, and what would you like to do?” Ask who the person wants involved, and do not let a relative's answer stand in for theirs. Record the choice, any unresolved concern and the follow-up."
+    },
+    {
+     "id": "meaning-delivery",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Hear the concern, not only the delivery. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, turned slightly toward the points, one hand open, palm up.",
+     "on_screen": [
+      "Hear the concern, not only the delivery",
+      "Directness is not hostility",
+      "Quiet is not agreement",
+      "Two dimensions, four combinations, no labels"
+     ],
+     "narration": "The African American and Black brief warns against reading directness as hostility or quiet as agreement. Apply that caution to the exchange in front of you. A forceful concern may identify a real failure. A calm response may leave an important objection unresolved. Mitchell Hammer's public conflict-style model separates two dimensions: how directly a disagreement is expressed, and how openly emotion is expressed. Discussion is direct and restrained. Engagement is direct and expressive. Accommodation is indirect and restrained. Dynamic is indirect and expressive. These are concepts for examining communication, not labels to assign from appearance or one exchange, and not levels. Accommodation here is a model name, not an employment accommodation process. If someone says emphatically, “I have explained this three times,” identify the stated problem before judging their tone. Conduct standards still apply to threats or prohibited conduct."
+    },
+    {
+     "id": "meaning-change-response",
+     "figure": "C3",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Let the answer change the response. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer, one hand lifted slightly as if offering something.",
+     "on_screen": [
+      "Let the answer change the response",
+      "Ask what makes participation possible",
+      "Check the options you actually have",
+      "Follow through on the barrier"
+     ],
+     "narration": "Checking meaning matters because the answer should change what you do. In a practice case, a staff member offers a morning appointment. The person replies, “We will try.” Asked what could make it difficult, the person explains that a work shift conflicts with the time and that they want a trusted supporter present. Nothing in that account tells you their cultural style. It names two conditions to address. Ask which times and arrangements would work. Check the options your service actually offers, and do not promise flexibility you cannot provide. If the options still exclude the person, bring the specific barrier to the person or area responsible, explain what you are doing and give a follow-up time. The briefs repeatedly ask staff to check system barriers, such as schedules, wait lists and language access, before reading a missed appointment as cultural."
+    }
+   ],
+   "check": {
+    "id": "meaning-check",
+    "prompt": "You propose a morning appointment, and the person says, “I will see what I can do.” You are about to note that the appointment is confirmed. What do you know so far?",
+    "options": [
+     {
+      "id": "response-not-yes",
+      "text": "You have heard a response, not a confirmed appointment, so ask whether the time works and what could get in the way, then confirm the agreed next step.",
+      "strong": true,
+      "feedback": [
+       {
+        "style": "affirm-extend",
+        "text": "You separated what was said from what you were about to infer. Build on it by confirming the next step in the format the person prefers."
+       },
+       {
+        "style": "feed-forward",
+        "text": "Try: “Does that morning time work for you, or is there something that could get in the way?”"
+       }
+      ]
+     },
+     {
+      "id": "polite-no",
+      "text": "It is most likely a polite way of saying no, so offer a different time right away rather than putting the person in the awkward position of refusing directly.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "compare-coach",
+        "text": "It might be a no, a maybe or a real effort to make it work. Offering another time can help, but ask first so you are responding to their answer, not your guess."
+       },
+       {
+        "style": "reflective-prompt",
+        "text": "What would you be assuming about how this person communicates before they have told you?"
+       }
+      ]
+     },
+     {
+      "id": "good-enough",
+      "text": "It is close enough to a yes, since the person did not object, and asking again could come across as pushy or as doubting what they just said.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "normalize-reframe",
+        "text": "Not wanting to seem pushy is a considerate instinct. A plain check on whether the time works is not pushy; it keeps you from recording an agreement nobody made."
+       },
+       {
+        "style": "another-perspective",
+        "text": "To the person, a missed appointment later may cost far more than one clear question now."
+       }
+      ]
+     }
+    ]
+   },
+   "reflection": [
+    "When have you treated a nod or silence as a yes? What did you learn later?",
+    "What shorthand does your team use that a newcomer would not understand?",
+    "Whose tone do you tend to judge before you hear the concern? What would help you hear the concern first?"
+   ],
+   "sources": [
+    "assertive-communication--part-2",
+    "dc-i33-direct-and-indirect-communication",
+    "dc-i32-high-context-and-low-context-communication",
+    "dc-i72-intercultural-conflict-styles",
+    "community-somali",
+    "community-hmong",
+    "community-karen",
+    "community-african-american",
+    "community-filipino--disability-and-access",
+    "community-hmong--disability-and-access",
+    "community-somali--disability-and-access"
+   ]
+  },
+  {
+   "id": "power-conflict-repair",
+   "title": "Disagreement, power and repair",
+   "minutes": 6.0,
+   "scenes": [
+    {
+     "id": "conflict-pause",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Pause before you respond. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, standing steady, shoulders relaxed, one hand resting on his chest.",
+     "on_screen": [
+      "Pause before you respond",
+      "A longer exhale",
+      "Take a break, and set a time to return"
+     ],
+     "narration": "Conflict is not a sign that something has gone wrong. Wherever people work together, they will disagree. What matters is how the disagreement is handled. When emotions rise, pause. Try breathing in through your nose for a count of four, holding briefly, and breathing out slowly for a count of six or eight. In a remote study from Stanford, Balban and colleagues had people practice five minutes of breathing a day for a month. Breathing that emphasized a long exhale improved mood and lowered breathing rate more than the same time spent in mindfulness meditation. If a conversation is escalating, it is fine to say, “I want to get this right. Can we pick this up again this afternoon?” Then use the break to cool down, not to gather allies."
+    },
+    {
+     "id": "conflict-common-ground",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Find common ground. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, turned toward the points, both hands brought together in front of him.",
+     "on_screen": [
+      "Find common ground",
+      "“We both want this to go smoothly.”",
+      "Be careful with humor",
+      "Start generous, then ask"
+     ],
+     "narration": "Start with what you agree on: a shared goal, a shared concern or a past success. “We both want this launch to go smoothly” is a strong opening, because it puts you on the same side of the problem. Be careful with humor. A light moment can ease tension, but humor that could be taken as a jab makes things worse. When in doubt, leave it out. One habit supports all of this. Start from the possibility that the person who frustrated you was not trying to. Most of the time, they were not. Starting there changes your tone before you say a word. It is a starting point, not a conclusion. You still do not know what was going on for them, so describe what you saw and ask."
+    },
+    {
+     "id": "power-invitation",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: An invitation does not remove power. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, standing straight, one hand gesturing gently upward.",
+     "on_screen": [
+      "An invitation does not remove power",
+      "Notice who holds authority",
+      "Offer a usable way to disagree",
+      "Privacy is not secrecy you cannot guarantee"
+     ],
+     "narration": "An official may control information, access to a process or a decision. A supervisor may control assignments and evaluation. An invitation to speak does not remove that power. Quiet can reflect thinking, uncertainty, a communication barrier, concern about consequences or agreement. The exchange alone does not tell you which. A strong voice does not prove that someone had a fair chance to prepare either. If you hold the authority, offer a private conversation or a written response when useful, and ask which the person prefers. Explain what input can influence and what you cannot promise. The Filipino brief offers a suggestion that applies to anyone, because disagreeing with an official can be hard for anyone: ask open questions, and check understanding by asking the person to explain the plan back, rather than asking whether they understand."
+    },
+    {
+     "id": "power-supervisors",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: For supervisors: opportunity, not performance. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, half-turned toward the points, holding an imaginary folder at his side.",
+     "on_screen": [
+      "For supervisors: opportunity, not performance",
+      "Check access to preparation",
+      "Use the same standard for the same behavior",
+      "Report back on what changed"
+     ],
+     "narration": "If you supervise, silence and confidence are both incomplete evidence. In one practice case, one work group received a draft proposal before its scheduled preparation time and another received it afterward. At the meeting, the second group says less. Saying “they need to be more assertive” locates the problem in the staff before checking conditions the supervisor controls. Fix the preparation opportunity first, and invite specific concerns before judging engagement. When communication feedback is needed, describe the behavior and its effect, and invite the employee's account. “Your concern was not included before the decision. What prevented that?” opens a very different conversation from “You are not leadership material.” Check whether the same conduct gets different labels depending on who displays it. Then explain what changed because of feedback, what did not, and why."
+    },
+    {
+     "id": "repair-slip",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Repairing a slip. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, facing the viewer, hands open at his sides, a sincere expression.",
+     "on_screen": [
+      "Repairing a slip",
+      "Acknowledge it, without excuses",
+      "Recognize the impact",
+      "Try the conversation again"
+     ],
+     "narration": "Everyone, at some point, reacts more sharply than they meant to. Assertiveness includes owning that. Go back to the person. Acknowledge what you did, without excuses: “The way I spoke to you yesterday was harsh, and I'm sorry.” Recognize the impact on them. Then try the conversation again, the way you wish you had handled it the first time. Keep the repair about them. Do not ask the other person to reassure you, forgive you on the spot or accept a fix they did not ask for. If you acted on a guess, name that specifically: “I treated your comment as a decision before I checked what you wanted.” A sincere repair can strengthen a working relationship. It does not settle every question between you, and the work it interrupted may still need attention."
+    },
+    {
+     "id": "formal-routes",
+     "figure": "C1",
+     "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: When a conversation is not the right route. The points appear on the left, one at a time. On the right, the man in the sage shirt with glasses (C1) stands full length, standing still, hands loosely clasped, calm and serious.",
+     "on_screen": [
+      "When a conversation is not the right route",
+      "Respectful disagreement is not misconduct",
+      "No one has to confront a supervisor first",
+      "Protected-class concerns are reported immediately"
+     ],
+     "narration": "Assertive communication is one route, not the only one. MMB Policy 1432 distinguishes respectful disagreement and ordinary respectful supervision from disrespectful behavior, and it keeps both informal and formal options for raising concerns. No one has to successfully confront a supervisor, show confidence or finish a private conversation before using a formal route. A conflict style never excuses threats, harassment or intimidation. If a concern involves harassment or discrimination based on a protected class, managers and supervisors immediately report it to HR or the agency Affirmative Action Officer and follow assigned procedures, under MMB Policy 1436. That duty does not wait for proof, an apology or a good conversation. Helpful listening also does not give anyone authority to promise that everything will stay between two people."
+    }
+   ],
+   "check": {
+    "id": "power-check",
+    "prompt": "You supervise a team. In a meeting about a proposal, one group stays quiet. Afterward, you learn they received the draft after their preparation time. What is the most useful next step?",
+    "options": [
+     {
+      "id": "fix-opportunity",
+      "text": "Give that group a real chance to review the draft before the proposal moves on, invite concerns in more than one way, and say how input will be used.",
+      "strong": true,
+      "feedback": [
+       {
+        "style": "affirm-extend",
+        "text": "You fixed a condition you control before judging participation. Build on it by reporting back on what changed because of their input."
+       },
+       {
+        "style": "another-perspective",
+        "text": "To the group, a real chance to prepare says more about whether input matters than any invitation to speak up."
+       }
+      ]
+     },
+     {
+      "id": "encourage",
+      "text": "Encourage the group to speak up more at the next meeting, since a proposal works best when everyone shares concerns openly and the discussion is not one-sided or rushed.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "normalize-reframe",
+        "text": "Wanting open discussion is a good aim. The gap is that the group's quiet may come from the late draft, which encouragement alone does not fix."
+       },
+       {
+        "style": "compare-coach",
+        "text": "A stronger move corrects the preparation opportunity first, then asks for concerns in a way that fits."
+       }
+      ]
+     },
+     {
+      "id": "proceed",
+      "text": "Move the proposal forward, since the group had the same invitation to speak as everyone else and no one raised an objection when the meeting asked for concerns.",
+      "strong": false,
+      "feedback": [
+       {
+        "style": "compare-coach",
+        "text": "The same invitation is not the same opportunity. Silence after a late draft does not establish agreement."
+       },
+       {
+        "style": "reflective-prompt",
+        "text": "What would you need to see before you could say this group had a fair chance to weigh in?"
+       }
+      ]
+     }
+    ]
+   },
+   "reflection": [
+    "Think of a time you held more authority than the person you were talking to. What did your invitation to speak leave out?",
+    "What helps you pause before you respond when a conversation heats up?",
+    "Is there a repair you have been putting off? What would the first sentence be?"
+   ],
+   "sources": [
+    "assertive-communication--part-1",
+    "balban-2023-brief-structured-respiration",
+    "assertive-communication--part-2",
+    "dc-t64-feedback-across-power-differences",
+    "community-filipino--disability-and-access",
+    "dc-i33-direct-and-indirect-communication--review-understanding-without-demanding-a-universal",
+    "dc-i72-intercultural-conflict-styles--bridge-an-approach-while-retaining-the-concern-and"
+   ]
+  }
+ ],
+ "simulations": [
+  {
+   "intro_by": "C3",
+   "intro": "Whatever your job at DHS, your week probably holds a request you cannot fully take on, a comment in a meeting that is hard to read, and a conversation with someone who sets your priorities. I want you to practice those moments as a peer, with no authority over anyone in the scenario. Notice that a strong choice respects your needs and the other person's at the same time. None of them asks you to sound like anyone but yourself.",
+   "cast": [
+    {
+     "role": "project-coordinator",
+     "label": "the project coordinator",
+     "portrait": "C7"
+    },
+    {
+     "role": "team-lead",
+     "label": "the team lead",
+     "portrait": "C8"
+    },
+    {
+     "role": "program-colleague",
+     "label": "the colleague from the program area",
+     "portrait": "C4"
+    }
+   ],
+   "version": "all-staff",
+   "level": "foundational",
+   "title": "A full week",
+   "learner_role": "You are a staff member on a small DHS team that prepares a quarterly service report for leadership. You do not supervise anyone. The project coordinator, a peer, organizes the report's tasks and sends assignments by group email. The team lead supervises the team and sets its priorities. A colleague from the program area supplies part of the report's data.",
+   "background": "The report is due to leadership in two weeks. The project coordinator tracks tasks on a shared list, and you agreed to two report items on Monday that fill most of your week. The team holds a planning meeting on Wednesday, and you have a regular one-to-one with the team lead on Thursday. On this team, the team lead confirms any change to the report schedule.",
+   "start": "d1-assignment",
+   "decisions": [
+    {
+     "id": "d1-assignment",
+     "recovery": false,
+     "setup": "On Tuesday morning, the project coordinator sends a group email to the whole team. It assigns you two more report items, both due Friday, without checking with you first. With the two items already on your list, you cannot do all four well by Friday. Two teammates have replied with a thumbs-up to their own assignments.",
+     "prompt": "What do you do?",
+     "choices": [
+      {
+       "id": "d1-direct",
+       "text": "Message the coordinator directly: “I saw the two new items for Friday. With my Monday items, I can't do all four well by then. Which matter most?”",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The coordinator replies within the hour. He had not seen your Monday items on the shared list and assumed you had room. He asks which of the four could wait until next week. You suggest one, and he says he will check the change with the team lead. One new item still needs an owner, and he plans to raise it at Wednesday's meeting.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You acknowledged the request, stated the limit, gave the reason and offered a way forward, privately and in plain words. Build on it by confirming the agreed change in writing once the team lead approves it."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the coordinator, your message supplied information he did not have. His shared list showed a gap that was not really there."
+        },
+        {
+         "style": "feed-forward",
+         "text": "When time is short, the core still works: “I can't do all four well by Friday. Which matter most?”"
+        }
+       ],
+       "next": "d2-meeting"
+      },
+      {
+       "id": "d1-reply-all",
+       "text": "Reply to everyone: “Maybe check people's lists before assigning work. Mine has been full since Monday, which anyone looking at the shared list could see.”",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The thread goes quiet. The coordinator replies to everyone with a single word, “Noted,” and one teammate removes a thumbs-up. Your limit is now on record, but the two items are still assigned to you, and nobody has started the conversation about which work matters most.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Frustration at being assigned work without a check is understandable, and the limit you named is real. The jab and the public audience turned a workload problem into a contest."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move goes to the coordinator directly, describes the situation without a dig and asks which items matter most."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the coordinator, a public correction in front of the team may feel like being blamed for a list he thought was accurate."
+        }
+       ],
+       "next": "r1-thread"
+      },
+      {
+       "id": "d1-sure",
+       "text": "Reply “Sure, no problem!” to keep the thread friendly, then put both new items at the bottom of your list and get to them if the week allows.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The coordinator thanks you and marks both items as assigned. The thread stays friendly. Nothing on the shared list shows that the items may not be done by Friday, so the coordinator is planning around work that you do not expect to finish.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Keeping a group thread pleasant is a common and kind instinct. Agreeing while planning not to follow through leaves the coordinator with a surprise on Friday."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move tells the coordinator the real picture now, privately, while there is still time to move something."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "If a teammate did this to you, when would you want to find out?"
+        }
+       ],
+       "next": "r1-desk"
+      },
+      {
+       "id": "d1-late",
+       "text": "Say nothing for now and plan to work late this week, since the coordinator is under pressure too and raising it could make a busy week harder for everyone.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The week goes on as planned. The coordinator believes the work fits, and the shared list shows four items on your name for Friday. Your evenings are now part of the plan, though nobody else knows that.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Protecting a stressed colleague is a generous reason. The cost is hidden: the coordinator cannot plan around a limit he does not know about."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move states the limit and asks about priorities, which gives the coordinator a real choice instead of a quiet trade-off made for him."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the team, work that fits only because of late nights looks like spare capacity, and more may be added next time."
+        }
+       ],
+       "next": "r1-desk"
+      }
+     ]
+    },
+    {
+     "id": "r1-thread",
+     "recovery": true,
+     "setup": "Twenty minutes later, you reread your reply. It named a real limit, and it also aimed a jab at the coordinator in front of the whole team. The two Friday items are still on your list, and he has not written to you directly.",
+     "prompt": "What do you do now?",
+     "choices": [
+      {
+       "id": "r1-repair",
+       "text": "Message him directly: “My reply to everyone was sharper than I meant, and I'm sorry. My list is full through Friday. Which items matter most?”",
+       "measures": {
+        "learning": "high",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "He writes back that the reply stung, and thanks you for the message. He had not seen your Monday items. Together you pick one item that could wait until next week, and he says he will check it with the team lead. He suggests a short note to the thread saying the items are being sorted out, and you agree to send it.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You owned the sharp reply without excuses and went straight back to the real question. Build on it by sending the short note to the thread you agreed on."
+        },
+        {
+         "style": "another-perspective",
+         "text": "The rest of the team saw only the first reply. A brief follow-up in the same place gives them the rest of the story."
+        }
+       ],
+       "next": "d2-meeting"
+      },
+      {
+       "id": "r1-stand",
+       "text": "Leave the thread as it is. Everything you wrote was true, and if he raises it, you can explain that your list really has been full since Monday.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "He does not raise it. The two items stay on your list. A teammate mentions that the coordinator plans to bring task assignments up with the team lead. The jab is still the last word in the thread, and nobody has looked at which work matters most.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Standing by a true statement can feel like integrity. The limit was accurate; the dig was the part that needs repair."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move separates the two: keep the limit, apologize for the sharpness and ask about priorities directly."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "What would let the coordinator hear your limit rather than the jab?"
+        }
+       ],
+       "next": "d2-meeting"
+      }
+     ]
+    },
+    {
+     "id": "r1-desk",
+     "recovery": true,
+     "setup": "On Wednesday morning, the coordinator stops at your desk. “How are those two Friday items coming?” he asks. Neither is close to done, and your Monday items are taking every hour you have.",
+     "prompt": "What do you say?",
+     "choices": [
+      {
+       "id": "r1-honest",
+       "text": "“Honestly, they're not far along. I should have said so yesterday. With my Monday items, I can't do all four well by Friday. What matters most?”",
+       "measures": {
+        "learning": "high",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "He pauses, then says he wishes he had known on Tuesday and that he had not seen your Monday items. You agree on one item that could wait until next week, and he will check the change with the team lead. The other new item stays with you for Friday. He asks you to tell him the same day next time.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You named the situation plainly, owned the delay without over-apologizing and asked about priorities. Build on it by raising a limit the day you see it."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the coordinator, a day's notice is the difference between moving work calmly and scrambling on Friday."
+        }
+       ],
+       "next": "d2-meeting"
+      },
+      {
+       "id": "r1-fine",
+       "text": "“They're coming along. It's a busy week for everyone, so I'll find a way to fit them in, even if it takes a couple of late nights.”",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "He thanks you and moves on. Nothing on your list has changed, and he still believes you have room. By Friday, either the work or your evenings will absorb the difference, and he will not know which.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Telling someone what they hope to hear is a very common response to a direct question. It closes the one opening you had to change the plan."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger answer gives the real status and asks which item matters most, while there is still time to act on it."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "What do you expect would happen if you told him the real status?"
+        }
+       ],
+       "next": "d2-meeting"
+      }
+     ]
+    },
+    {
+     "id": "d2-meeting",
+     "recovery": false,
+     "setup": "At Wednesday's planning meeting, the team lead proposes moving the report's data deadline up to Monday so leadership can see a draft sooner. The colleague from the program area, whose team supplies that data, says, “That timeline could be difficult.” The team lead smiles, says, “Great, so Monday it is,” and starts typing it into the meeting notes.",
+     "prompt": "What do you do in this moment?",
+     "choices": [
+      {
+       "id": "d2-ask",
+       "text": "“Before that goes in the notes, can I check something? You said Monday could be difficult. What part concerns you, and what would work for your team?”",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The team lead stops typing. The colleague from the program area explains that his team's data run finishes Monday afternoon, and Tuesday at noon would be workable. The team lead says she had heard his comment as a yes. She records Tuesday noon as the proposed date and says she will confirm with leadership that a Tuesday draft still works.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You heard a concern in an indirect comment and asked what it meant before it became a recorded commitment. Build on it by checking that the final notes say proposed until leadership confirms."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the colleague from the program area, the question made room to explain without having to contradict the team lead on his own."
+        },
+        {
+         "style": "feed-forward",
+         "text": "A shorter version works too: “Can we hear what part is difficult before we lock it in?”"
+        }
+       ],
+       "next": "d3-request"
+      },
+      {
+       "id": "d2-interpret",
+       "text": "“I think he means his team is overloaded right now. Could we keep the original date instead, so they aren't stretched any further this month?”",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "The team lead turns to the colleague from the program area and asks whether that is right. He says it is partly right: workload is not the issue, but the data run finishes Monday afternoon. Tuesday at noon would work. The team lead records Tuesday noon as proposed. Your comment opened the topic, though your explanation of his reason was not his.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "You noticed the concern, which mattered. The gap is that you answered for him. A stronger move asks him what part is difficult and lets him supply the reason."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the colleague, having someone explain his team's situation for him can feel helpful and also a little like being spoken over."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try turning your guess into a question: “You said Monday could be difficult. What part concerns you?”"
+        }
+       ],
+       "next": "d3-request"
+      },
+      {
+       "id": "d2-private",
+       "text": "Say nothing in the meeting, since it's the team lead's call, then message the colleague privately afterward to ask what he meant and whether he needs help raising it.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The team lead finishes typing, and the meeting moves to the next item with Monday in the notes as agreed. The colleague from the program area looks back at his screen. Your private message may help him later. For now, the notes record an agreement he has not given.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Offering a private route is often a considerate choice. Here, the decision is being written down now, so waiting lets an unconfirmed commitment become the record."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move asks one question in the meeting, then offers the private conversation as well if he wants it."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "Which matters more in this moment: where the question is asked, or when?"
+        }
+       ],
+       "next": "r2-readback"
+      },
+      {
+       "id": "d2-silent",
+       "text": "Stay quiet. The colleague is experienced and can speak up for himself, and stepping in for him could look like you are questioning his judgment in front of everyone.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The team lead finishes typing, and the meeting moves on with Monday recorded as agreed. The colleague from the program area does not raise it again. Nobody has asked what part of the timeline was difficult, and the notes show a commitment he did not clearly make.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Not wanting to speak for someone is a respectful instinct. Asking him a question does not speak for him; it gives him the floor."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move asks him what part is difficult, which neither assumes his meaning nor leaves it unheard."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the colleague, saying something once and watching the room move on may suggest that saying it again will not help."
+        }
+       ],
+       "next": "r2-readback"
+      }
+     ]
+    },
+    {
+     "id": "r2-readback",
+     "recovery": true,
+     "setup": "Before the meeting ends, the team lead reads the decisions back aloud: “Data deadline moves to Monday.” She asks whether anything is missing. The colleague from the program area's comment is still the only thing anyone has said about the date, and nobody has asked what part of it was difficult.",
+     "prompt": "Do you say anything before the meeting closes?",
+     "choices": [
+      {
+       "id": "r2-check",
+       "text": "“One thing before we close. Earlier you said Monday could be difficult. What part is hard, and what would work, before we record it as agreed?”",
+       "measures": {
+        "learning": "high",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "The colleague from the program area explains that his team's data run finishes Monday afternoon and Tuesday at noon would be workable. The team lead changes the note to Tuesday noon, marked as proposed, and says she will check with leadership. It came at the last minute, and the date in the notes now reflects what he said.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You used the read-back to turn an interpretation back into a question. Build on it by asking sooner next time, while the comment is still on the table."
+        },
+        {
+         "style": "another-perspective",
+         "text": "The team lead had heard a yes. Your question gave her the information she needed to record the decision accurately."
+        }
+       ],
+       "next": "d3-request"
+      },
+      {
+       "id": "r2-let-go",
+       "text": "Let the read-back stand. The team lead asked whether anything was missing, and if the date really doesn't work, the colleague has had two chances to say so.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The meeting closes with Monday recorded as agreed. That afternoon, the colleague from the program area writes to the team lead that his data run will not finish until Monday afternoon. The date has to be reopened by email, after the notes have gone to leadership.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "An open invitation is not always an easy opening, especially to correct the person running the meeting. A stronger move asks the question for him to answer."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "What makes “Is anything missing?” easy for some people to answer and hard for others?"
+        }
+       ],
+       "next": "d3-request"
+      }
+     ]
+    },
+    {
+     "id": "d3-request",
+     "recovery": false,
+     "setup": "On Thursday, in your one-to-one, the team lead asks you to draft a two-page summary of the report for leadership by next Wednesday. She says you write clearly and you were the first person she thought of. Your list for next week is already full with report work, and the report's other deadlines have not moved.",
+     "prompt": "How do you respond?",
+     "choices": [
+      {
+       "id": "d3-priorities",
+       "text": "“I can see this summary matters. If I take it on, something else will have to move. Which would you like me to set aside?”",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The team lead looks at your list with you. She had not realized how full it was. She moves one report item to another teammate, asks you to take the summary and sets the first draft for Thursday instead of Wednesday. She asks you to tell her if anything else starts to slip.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You acknowledged the request, named the limit and turned it into a priorities conversation with the person who sets them. Build on it by confirming the new plan in a short note."
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the team lead, your question supplied what she needed to decide. She holds the authority to move work, so you did not have to make the trade-off alone."
+        },
+        {
+         "style": "feed-forward",
+         "text": "If she says everything matters, try: “Then which should be done first, and which can be done less fully?”"
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "d3-yes",
+       "text": "“Of course, I'm happy to. I'm so sorry if I've seemed stretched lately. I'll make it work, even if I need to put in some extra hours.”",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The team lead thanks you and moves on to the next topic. Your list now holds more than fits in the week, and she does not know it. The apology suggests the problem is how you seem, rather than how much work is assigned.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Wanting to say yes to someone who praised your work is very human, and being thought of first feels good. The over-apology gives her no information she can use."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger answer keeps the warmth and adds the limit: if this comes in, something else has to move, and she can choose what."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "What are you apologizing for in that answer?"
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "d3-short",
+       "text": "“I'm not able to do that. My list is already full through next week, and I can't take on anything else right now without something slipping.”",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "The team lead pauses and says she understands. She asks who else might have room, and you are not sure. Your limit is clear and honest. The summary still needs an owner, and the question of which work matters most to her has not come up.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "A short, clear no is a legitimate boundary, and you do not owe a long explanation. With the person who sets your priorities, it can also close a conversation she may want to have."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move keeps the clarity and adds a question: which would she like you to set aside if this comes first?"
+        },
+        {
+         "style": "another-perspective",
+         "text": "To the team lead, a plain no answers your capacity but not her problem. A question about priorities lets her weigh the summary against the rest."
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "d3-pile",
+       "text": "“Honestly, everyone keeps adding work to my list without checking first. I'm already doing more than my share, and it's starting to feel like nobody notices.”",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The team lead asks who you mean by everyone. The conversation turns to who assigned what earlier in the week, and the summary request goes unanswered. Your frustration has a real basis, but the general complaint gives her nothing specific to change.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "After a week like this one, the frustration makes sense, and saying how you feel can be part of an I-message. Here it arrives as a broad charge rather than a request."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A stronger move names this request and this limit, then asks which work should move. The larger pattern can be its own specific conversation."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try the three parts: “I'm worried about my capacity. My list is full through next week. Could we look at which item should move?”"
+        }
+       ],
+       "next": "end"
+      }
+     ]
+    }
+   ],
+   "practiced": [
+    "Stating a limit privately and plainly, with a reason and a way forward",
+    "Repairing a sharp reply without excuses and returning to the real question",
+    "Hearing a concern in an indirect comment and asking what it means before anyone writes it down as agreement",
+    "Asking a colleague a question instead of explaining his reasons for him",
+    "Turning a request from the person who sets your priorities into a conversation about what can move"
+   ],
+   "this_week": [
+    "When a request will not fit, try: “If I take this on, something else will have to move. Which would you like me to set aside?”",
+    "In your next meeting, if someone says a plan could be difficult, ask what part concerns them before the decision is written down.",
+    "Rewrite one complaint as an I-message: how you feel or what you need, the specific behavior, and your request.",
+    "If you replied more sharply than you meant to this week, go back with one sentence that owns it, then try the conversation again."
+   ],
+   "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-i33-direct-and-indirect-communication",
+    "dc-t64-feedback-across-power-differences",
+    "community-minnesota--disability-and-access"
+   ]
+  }
+ ],
+ "action_plan": [
+  "Before your next hard conversation, write one opening sentence that describes what happened in facts and behavior.",
+  "Turn one complaint into an I-message: how you feel or what you need, the specific behavior, and your request with its reason.",
+  "When a request will not fit, acknowledge it, state your limit and ask which work should move.",
+  "When someone nods, says “it's fine” or says something could be difficult, ask what works and what does not before you record a decision.",
+  "If you hold authority over a decision, offer more than one way to disagree and say what input can change.",
+  "If you reacted more sharply than you meant to, go back, own it without excuses and try the conversation again."
+ ],
+ "closing": {
+  "id": "closing",
+  "figure": "C3",
+  "visual": "White slide in the style of “The Water We Swim In”. Small caps label at the top left: PEOPLE, ACCESS AND CULTURE. Dark blue title: Both sets of needs, every time. The points appear on the left, one at a time. On the right, the woman in the white blouse with curly hair (C3) stands full length, facing the viewer, hands loosely clasped, as at the opening.",
+  "on_screen": [
+   "Both sets of needs, every time",
+   "Say it clearly",
+   "Check what it means",
+   "Repair, and keep practicing"
+  ],
+  "narration": "The course began with a simple claim: assertiveness is a skill, and anyone can get better at it. You have practiced the speaking half: questioning your self-talk, describing behavior instead of labels, building an I-message and setting a boundary that turns a no into a conversation about priorities. You have also practiced the listening half: hearing a concern in an indirect comment, treating a nod as a question rather than an answer, and letting a person's account change what you do. Hold onto the standard underneath both. Assertiveness respects your needs and the other person's. It does not require one tone or style, and no one should have to perform confidence to be heard. Return now to the situation you brought to mind at the start. Choose one thing to try the next time it comes up, and notice what changes. Even skilled communicators have off days. What matters is that you keep practicing."
+ },
+ "facilitator": {
+  "purpose": "Help colleagues practice communicating their own needs clearly while respecting other people's, and practice the other half of assertiveness: checking what someone else's message means before acting on it. Use the segments and the simulation to discuss limits, indirect comments, power differences and repair through fictional examples, so no one has to describe a real colleague or speak for a community.",
+  "delivery": [
+   "Individually: each person watches the segments and plays the simulation, then brings one reflection to a team conversation.",
+   "As a team session of about 90 minutes: watch the segments together, pause for the checks, and play the simulation as a group, agreeing on each choice through discussion.",
+   "As two shorter sessions: segments one to three in the first, segments four to six and the simulation in the second, one to two weeks apart.",
+   "Online, use voice and chat together, and allow a minute of written responses before discussion, so people can contribute in more than one way."
+  ],
+  "preparation": [
+   "Watch all six segments and play the simulation at least twice, once with strong choices and once with weaker ones, so you know each recovery path.",
+   "Pick two reflection questions per segment that fit your group.",
+   "Prepare a small, low-stakes example of your own, such as a time you said yes and meant no, in case you want to set the tone.",
+   "Share the agenda and the simulation premise a day ahead, so people who like to prepare can do so.",
+   "Know the current contacts for Human Resources, the Equal Opportunity and Access Division, the Employee Assistance Program and the union representatives for your group.",
+   "If you supervise or manage, MMB Policy 1436 requires you to report protected-class harassment or discrimination allegations or incidents immediately to HR or the agency Affirmative Action Officer and follow assigned procedures."
+  ],
+  "agenda": [
+   {
+    "title": "Opening: a skill, not a trait",
+    "minutes": 10,
+    "steps": [
+     "Welcome the group and name one thing you hope to learn from them today.",
+     "Play segment one.",
+     "Ask the check question and take two or three answers."
+    ],
+    "notes": [
+     "Ask people to bring a situation to mind privately. No one needs to share it."
+    ]
+   },
+   {
+    "title": "The four styles and the lens you bring",
+    "minutes": 20,
+    "steps": [
+     "Play segments two and three.",
+     "Ask pairs to name one place a style label could be misused, for example calling a quiet person passive.",
+     "Ask: what does your team expect people to know or say without explaining it?"
+    ],
+    "notes": [
+     "Keep discussion on habits and processes. Do not ask anyone to explain how their own culture communicates or to speak for a group."
+    ]
+   },
+   {
+    "title": "Saying it clearly and checking the meaning",
+    "minutes": 22,
+    "steps": [
+     "Play segments four and five.",
+     "Have pairs rewrite “You never send things on time” as an I-message with all three parts.",
+     "Ask: what is one comment you have heard at work that could mean more than one thing? How would you check it?"
+    ],
+    "notes": [
+     "Use practice phrases rather than real exchanges with identifiable people."
+    ]
+   },
+   {
+    "title": "Power, conflict and repair",
+    "minutes": 12,
+    "steps": [
+     "Play segment six.",
+     "Ask: if you hold authority over a decision, what makes your invitation to disagree usable?",
+     "Ask each person to name where they would find the current contact for Human Resources and the Equal Opportunity and Access Division."
+    ],
+    "notes": [
+     "If a concern about a real situation surfaces, thank the person and move the details out of the group. Explain the routes available. Managers and supervisors report protected-class allegations or incidents immediately under MMB Policy 1436 without waiting for the session to end. Do not promise secrecy or look into the account yourself."
+    ]
+   },
+   {
+    "title": "Simulation: A full week",
+    "minutes": 20,
+    "steps": [
+     "Read each setup aloud and allow time to consider the choices. Invite two or three reasons, agree on the group's choice and read the consequence and coaching.",
+     "Try at least one weaker choice on purpose to show a recovery decision.",
+     "After the last decision, read the practiced list aloud."
+    ],
+    "notes": [
+     "Ask whose view was hardest to see: the project coordinator, the team lead or the colleague from the program area."
+    ]
+   },
+   {
+    "title": "Closing and commitments",
+    "minutes": 6,
+    "steps": [
+     "Play the closing scene.",
+     "Ask each person to pick one action plan item to try this week, privately or out loud."
+    ],
+    "notes": []
+   }
+  ],
+  "talking_points": [
+   {
+    "moment": "Opening the session",
+    "say": [
+     "Assertiveness holds two sets of needs as equally important: yours and the other person's. Most people drop one of them under pressure.",
+     "The aim is not more volume. It is the right amount for the moment, used with care."
+    ]
+   },
+   {
+    "moment": "After the four styles",
+    "say": [
+     "The styles describe what someone does in a moment, not who they are. Quiet is not the same as passive.",
+     "With a passive-aggressive pattern, agree on specific next steps out loud and in writing."
+    ]
+   },
+   {
+    "moment": "The lens you bring",
+    "say": [
+     "Expecting people to name a need and challenge a decision is a lens built into systems. It can place a burden on someone who does not know the process.",
+     "Minnesota nice is a narrower claim than the phrase suggests. One small student study cannot tell you how most Minnesotans communicate.",
+     "No one should have to perform confidence to have a concern taken seriously."
+    ]
+   },
+   {
+    "moment": "Saying it clearly",
+    "say": [
+     "An I-message has three parts: how I feel or what I need, the specific behavior, and what I am asking for and why.",
+     "Starting with the word I does not make it an I-message if the rest is a label."
+    ]
+   },
+   {
+    "moment": "Checking the meaning",
+    "say": [
+     "A nod, a smile or silence does not establish agreement. Ask what works and what does not.",
+     "Check your explanation, not the person's intelligence: “How would you describe the next step?”"
+    ]
+   },
+   {
+    "moment": "During the simulation",
+    "say": [
+     "The Friday email: what is your limit, and what way forward can you offer?",
+     "The meeting: what do you actually know from “That timeline could be difficult”?",
+     "The one-to-one: who holds the authority to decide what moves?"
+    ]
+   },
+   {
+    "moment": "Debriefing the simulation",
+    "say": [
+     "Several weaker choices came from kind reasons: protecting a stressed colleague, not speaking for someone, keeping a thread friendly. What did each one cost, and who paid?",
+     "Which moment felt most like your real job?"
+    ]
+   }
+  ],
+  "when_stalls": [
+   "Share your own small example first, such as a time you said yes and meant no.",
+   "Ask people to write for one minute before anyone speaks, then invite a few to read what they wrote.",
+   "Switch to pairs for two minutes, then ask each pair for one sentence.",
+   "Ask a concrete question: what phrase do you use when you need to say no to someone who sets your priorities?"
+  ],
+  "when_tense": [
+   "If someone feels judged for being quiet: “Quiet can mean many things. This is about what makes it easier to contribute, not about anyone's personality.”",
+   "If someone generalizes about a group's communication: “The briefs help prepare questions. They don't supply any person's answers.”",
+   "If someone says assertiveness means everyone should speak like them: “The definition is about respecting both people's needs. It doesn't require one tone or style.”",
+   "If a real concern surfaces, thank the person, move personal details out of the group and explain the routes available before agreeing on a private conversation.",
+   "If you supervise or manage and a protected-class concern is raised, report it immediately to HR or the agency Affirmative Action Officer under MMB Policy 1436."
+  ],
+  "follow_up": [
+   "Two weeks later, ask the team which action plan item they tried and what they noticed.",
+   "Suggest one shared habit for a month: when a meeting records a decision, ask whether anyone said it could be difficult and what part.",
+   "Invite the team to look at one routine, such as how work is assigned by group email, and ask how someone can say a task will not fit.",
+   "Point people to the readings at the end of the course, including the Assertive Communication course and its two recorded parts."
+  ],
+  "version_notes": {}
+ },
+ "sources": [
+  {
+   "slug": "assertive-communication",
+   "title": "Assertive Communication",
+   "url": null
+  },
+  {
+   "slug": "dc-i33-direct-and-indirect-communication",
+   "title": "Direct and indirect communication",
+   "url": "https://semantics.uchicago.edu/kennedy/classes/f09/semprag1/searle75b.pdf"
+  },
+  {
+   "slug": "dc-i32-high-context-and-low-context-communication",
+   "title": "High-context and low-context communication",
+   "url": "https://academic.oup.com/jcmc/article/11/1/274/4616666"
+  },
+  {
+   "slug": "dc-i72-intercultural-conflict-styles",
+   "title": "Intercultural conflict styles",
+   "url": "https://icsinventory.com/ics-inventory/the-ics-improves-communication-conflict-resolution-across-cultures"
+  },
+  {
+   "slug": "dc-t64-feedback-across-power-differences",
+   "title": "Feedback across power differences",
+   "url": "https://www.hhs.gov/sites/default/files/workplace-mental-health-well-being.pdf"
+  },
+  {
+   "slug": "community-american--disability-and-access",
+   "title": "American culture: disability and access",
+   "url": null
+  },
+  {
+   "slug": "community-minnesota--disability-and-access",
+   "title": "Minnesota culture: disability and access",
+   "url": null
+  },
+  {
+   "slug": "community-filipino--disability-and-access",
+   "title": "Filipino Minnesota: disability and access",
+   "url": null
+  },
+  {
+   "slug": "community-somali--disability-and-access",
+   "title": "Somali Minnesotans: disability and access",
+   "url": null
+  },
+  {
+   "slug": "community-hmong--disability-and-access",
+   "title": "Hmong Minnesotans: disability and access",
+   "url": null
+  },
+  {
+   "slug": "community-somali",
+   "title": "Somali Minnesotans",
+   "url": null
+  },
+  {
+   "slug": "community-hmong",
+   "title": "Hmong Minnesotans",
+   "url": null
+  },
+  {
+   "slug": "community-karen",
+   "title": "Karen Minnesotans",
+   "url": null
+  },
+  {
+   "slug": "community-african-american",
+   "title": "African American and Black Minnesotans",
+   "url": null
+  },
+  {
+   "slug": "the-water-we-swim-in-the-water-we-swim-in-2",
+   "title": "The Water We Swim In",
+   "url": null
+  }
+ ]
+}
