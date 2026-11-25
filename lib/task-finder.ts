@@ -4,7 +4,7 @@ import type { Unit } from "@/lib/unit";
 /** Tasks for the home-page finder (owner decision 2026-11-22). Each points to the places that help most. */
 export function finderTasks(unit: Unit): FinderTask[] {
   const leadership = `${unit.short} Leadership`;
-  const practiceHub = unit.id === "dsd" ? "/practice" : "/learn";
+  const practiceHub = unit.id === "dsd" ? "/practice/disability" : "/learn";
   return [
     { id: "meeting", label: "Plan a meeting with a community", picks: [
       { title: "Prepare for a conversation", text: "Get a plan with questions to ask and access arrangements to make.", href: "/minnesota-communities/prepare" },
