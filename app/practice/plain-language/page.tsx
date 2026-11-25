@@ -12,7 +12,7 @@ export function generateMetadata() {
 export default function PlainLanguagePage() {
   const unit = currentUnit();
   return <div className="shell planner-page">
-    <p className="crumbs">{unit.id === "dsd" ? <Link href="/practice/disability">Practice</Link> : <Link href="/learn">Learn</Link>}</p>
+    <p className="crumbs">{unit.id === "dsd" ? <Link href="/practice">Practice</Link> : <Link href="/learn">Learn</Link>}</p>
     <header className="planner-head">
       <p className="eyebrow">Try it</p>
       <h1>Rewrite it in plain language</h1>
