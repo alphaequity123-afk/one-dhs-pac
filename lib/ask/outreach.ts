@@ -44,4 +44,4 @@ export function divisionQuestions(questions: string[]): string[] {
 }
 
 /** This is the division-owned route available from One DHS. Browser drafts belong to each site. */
-export const DSD_OUTREACH_GUIDE = "https://dsd-web-production-3080eb48.up.railway.app/practice/disability/outreach";
+export const DSD_OUTREACH_GUIDE = "https://dsd-web-production-3080eb48.up.railway.app/community-outreach";
