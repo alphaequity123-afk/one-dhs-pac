@@ -124,6 +124,8 @@ export const ACCESS = [
 ];
 
 export const REMINDERS = [
+  "Confirm that staff time, access support and follow-through are available before inviting participation; name unresolved capacity needs honestly.",
+  "Preparation is not consultation. Co-design requires people affected to help develop and revise options with meaningful influence.",
   "A community brief helps you prepare questions. It can't tell you what any one person wants or believes.",
   "Ask about language and communication preferences; don't assume them from someone's background.",
   "Disability access and language access are different needs. Arrange both where needed.",
