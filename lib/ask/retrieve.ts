@@ -2,6 +2,7 @@ import { currentUnit } from "@/lib/unit";
 import { WATER_COURSE_SQL } from "@/lib/kb/staff-visibility";
 import "server-only";
 import { practiceEvidence } from "../dsd-practice/resources";
+import { workplaceEvidence } from "../workplace/evidence";
 import { revisedEvidence } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
@@ -31,12 +32,15 @@ export function vectorLiteral(values: number[] | null): string | null {
 }
 
 /** Keyword and meaning search over published passages, fused by reciprocal rank in the database. */
-export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean }> {
+export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean; timings: { embedding_ms: number; retrieval_db_ms: number } }> {
   const db = sql();
+  const embeddingStarted = performance.now();
   let vector: number[] | null = null;
   if (aiConfigured()) {
     try { [vector] = await embed([question]); } catch (error) { console.error("question embedding failed; keyword search only", error); }
   }
+  const embeddingMs = Math.round(performance.now() - embeddingStarted);
+  const databaseStarted = performance.now();
   const rows = await db<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;
     slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string;
@@ -53,7 +57,8 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     order by s.score desc`;
   return {
     usedEmbedding: Boolean(vector),
-    passages: [...(!options.collections?.length && !options.tiers?.length ? practiceEvidence(question) : []), ...rows.map(row => ({
+    timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
+    passages: [...(!options.collections?.length && !options.tiers?.length ? [...workplaceEvidence(question), ...practiceEvidence(question)] : []), ...rows.map(row => ({
       passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
       collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: row.source_url, heading: row.heading, content: row.content,
       score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
