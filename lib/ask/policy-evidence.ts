@@ -50,7 +50,7 @@ export function policyTopics(question: string): Topic[] {
   const topics: Topic[] = [];
   if (credit || assignedWaiver) topics.push("training");
   const transfer = outreach === "adoption";
-  if ((authority && decision && longTerm) || transfer) topics.push("formal");
+  if ((decision && longTerm && (authority || /\b(?:service|program|policy|procedure|process|budget|contract|staff|workplace)\b/i.test(question))) || transfer) topics.push("formal");
   if (outreach) topics.push("scope");
   if (roles) topics.push("roles");
   const publicFacingChange = /\b(?:invitations?|notices?|outreach|intake|applicants?|participants?|service users?|service delivery|service change|people who use)\b/i.test(question);
