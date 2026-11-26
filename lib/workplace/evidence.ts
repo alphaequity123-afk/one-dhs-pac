@@ -8,7 +8,18 @@ export const WORKPLACE_FEATURES = [
 ] as const;
 
 const overview = { slug: "dsd-workplace-overview", title: "One DSD Workplace", path: "/one-dsd/workplace", summary: "Find resources for everyday workplace experience, connection, employee voice and growth.", detail: WORKPLACE_AREAS.map(area => `${area.title}: ${area.description}`).join("\n\n"), topics: ["workplace-culture", "employee-experience", "staff-learning"] };
-const entries = [overview, ...WORKPLACE_FEATURES];
+const listening = { slug: "dsd-workplace-listening", title: "DSD staff listening sessions: preparation and follow-through", path: "/one-dsd/workplace#employee-voice", summary: "A planning and reflection guide for a voluntary staff listening session; this is not an announcement of a scheduled session or a report of staff findings.", detail: `## Prepare the conversation
+State the question staff can influence, the decisions already settled, the responsible decision-maker and the participation options. Offer a way to contribute without speaking in a group. Confirm access arrangements and explain how notes will be handled. Do not promise anonymity when a person's details could identify them.
+
+## Listen and record themes
+Ask: What helps you do your work? Where does the process create unnecessary effort? What would make the next step more usable? What perspectives are missing? Let people pass. Record themes, questions and proposed changes without unnecessary client, health or personnel details. Separate individual concerns that need the appropriate established process.
+
+## Close the loop
+Use a short record with these fields: theme; evidence and limits; proposed action; responsible person to confirm; decision status; next update date to agree; what staff will be told. Explain what changed, what did not and why. A session is not proof of a representative staff finding or an improvement in culture.
+
+## Connect the resources
+[Employee surveys](/r/employee-viewpoint-and-wellbeing-surveys), [stay and exit interviews](/r/stay-and-exit-interviews), [Amplify Equity](/one-dsd/amplify) and [One DSD Team](/one-dsd/team) offer related learning and participation routes. Confirm actual survey access, current session invitations and any approved results with the responsible DSD team.`, topics: ["employee-voice", "staff-listening", "workplace-engagement", "follow-through"] };
+const entries = [overview, ...WORKPLACE_FEATURES, listening];
 
 /** Program-owned navigation guidance shares the same content as the Workplace page. */
 export function workplaceResource(slug: string): ResourceRow | undefined {
@@ -27,6 +38,7 @@ export function workplaceEvidence(question: string) {
   if (currentUnit().id !== "dsd") return [];
   const selected = /\bamplify(?: equity)?\b/i.test(question) ? [1]
     : /\bone dsd team\b/i.test(question) ? [2]
+    : /\b(?:staff listening|listening session)\b/i.test(question) ? [3]
     : /\bone dsd workplace\b|\bworkplace (?:resources|learning|engagement)\b/i.test(question) ? [0] : [];
   return selected.map(index => {
     const entry = entries[index], resource = workplaceResource(entry.slug)!;

@@ -1,3 +1,4 @@
+import { groupDocumentParts } from "../../lib/kb/document-parts.ts";
 /**
  * Build the import set for the new knowledge base from the One DSD export, the classification and Gary's decisions.
  *
@@ -258,7 +259,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       : { ...resource, title: withoutRetiredLabels(resource.title), summary: withoutRetiredLabels(resource.summary), body: withoutRetiredLabels(resource.body) });
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
-  writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
+  writeFileSync(outPath, groupDocumentParts(resources).map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => resources.filter(pred).length;
   console.log(JSON.stringify({
     resources: resources.length, published: count(r => r.status === "published"), unpublished_folds: count(r => r.status === "unpublished"),

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 const mocks = vi.hoisted(() => ({ configured: vi.fn(), courses: vi.fn() }));
 vi.mock("@/lib/db", () => ({ databaseConfigured: mocks.configured }));
-vi.mock("@/lib/learning/catalog", () => ({ pathwayCourses: mocks.courses }));
+vi.mock("@/lib/workplace/resources", () => ({ workplaceResources: mocks.courses }));
 import WorkplacePage from "../app/one-dsd/workplace/page";
 
 describe("Workplace discovery", () => {
@@ -22,6 +22,7 @@ describe("Workplace discovery", () => {
     const html = renderToStaticMarkup(await WorkplacePage());
     expect(html).toContain("learning catalog is temporarily unavailable");
     expect(html).toContain('href="/one-dsd/amplify"');
-    expect(html).not.toContain('href="/r/');
+    expect(html).not.toContain('href="/r/dc-t');
+    expect(html).toContain('href="/r/dsd-workplace-listening"');
   });
 });

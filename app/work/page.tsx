@@ -64,7 +64,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <section className="work-competencies" aria-labelledby="work-resources-title">
       <h2 id="work-resources-title">Guidance and resources by competency</h2>
       <p>Open a subject to explore selected resources relevant to this role.</p>
-      {byCompetency.map(c => <details className="work-competency" key={c.id}>
+      {byCompetency.map(c => <details className="work-competency" key={c.id} id={`c-${c.id}`}>
         <summary>{c.title}<span className="meta">{c.items.length} resources</span></summary>
         <p className="meta">{c.definition}</p>
         <ul className="list">{c.items.map(r => <li key={r.slug}>

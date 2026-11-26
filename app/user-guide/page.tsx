@@ -80,7 +80,7 @@ export default function UserGuide() {
       </Link></li>)}</ul>
     </section>
 
-    <section aria-labelledby="map-title" className="guide-section">
+    <section id="learn" aria-labelledby="map-title" className="guide-section">
       <p className="eyebrow">Find your way</p>
       <h2 id="map-title">A map of {unit.short}</h2>
       <p className="guide-section-lede">The menu under the banner takes you to each part. The same menu is on every page, so you can always find your way back.</p>
