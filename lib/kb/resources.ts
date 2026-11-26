@@ -1,4 +1,5 @@
 import { repairResourceSources } from "./external-link-repairs";
+import { consolidatedSlug } from "./consolidated-slugs";
 import "server-only";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
@@ -21,7 +22,9 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
   const db = sql();
-  const [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
+  let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
+  const canonical=consolidatedSlug(slug);
+  if(!row&&canonical)[row]=await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${canonical} and r.status = 'published'`;
   return row ? repairResourceSources(row) : row;
 }
 

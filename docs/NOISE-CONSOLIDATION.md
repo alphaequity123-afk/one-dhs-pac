@@ -1,0 +1,15 @@
+# Owner-approved noise reduction, November 26, 2026
+
+Gary Banks authorized judgment-based archival to reduce noise, with additional content or research where useful. The reviewed initial group consists of 204 standalone fragments: 61 pieces of six audio transcripts and 143 sections of seven Water We Swim In pages. Their unique text has value; the surplus independent resource identities create the noise.
+
+`data/editorial/noise-consolidations.json` records source order, original identities, hashes, the first fragment's original text, and the expected complete-text hash. The export's original order is used; numeric slug suffixes and alphabetical ordering are not treated as source order.
+
+The import builder checks every protected recording binding before consolidation, verifies all reviewed fragment hashes, then keeps 13 complete entries and marks 191 surplus records archived in a fresh import. Original bodies remain on archived records. Existing owner edits and publication states continue to take precedence during normal reloads. All 61 protected transcript source hashes must match; only whitespace separating source fragments is added to reconstruct the continuous transcript. Water We Swim In retains original paragraph text and section titles.
+
+For the current database, deploy the access fallback first. Run `node scripts/kb/archive-noise.ts` to check the current records without mutation. Run `node scripts/kb/archive-noise.ts --apply` to prepare complete passage embeddings, recheck locked resource states, retain revisions, update the 13 canonical readings and their indexes, preserve graph and audience relationships, and archive the 191 surplus records in one transaction. A changed source, unavailable embedding service or concurrent edit aborts archival. The command is idempotent after successful completion.
+
+An old fragment URL resolves to its published complete resource, including through resource downloads. An explicitly restored, published original takes precedence over the fallback. Original curriculum pages, audio/video files and voice assignments are untouched. The 72 draft deck catalog records remain because they belong to the slide-deck structure and are already excluded from published search.
+
+After application, verify full-text hashes and fragment coverage, all 191 archive states, the complete passage embeddings, old-link navigation in both applications, representative downloads and targeted Ask retrieval. Then resolve the corresponding owner-queue findings with the actual verification evidence. A first screening report is not proof that archival has happened.
+
+To reverse the consolidation, restore publication states for the archived members and the original canonical text from the retained revision or the manifest snapshot; reindex the restored text. Published originals automatically take precedence over fallback links. Amend or remove the corresponding manifest group before rebuilding a fresh database. Do not delete source files or approved recordings as part of reversal.
