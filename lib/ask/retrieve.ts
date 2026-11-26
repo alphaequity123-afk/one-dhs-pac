@@ -1,3 +1,4 @@
+import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
 import { currentUnit } from "@/lib/unit";
 import { WATER_COURSE_SQL } from "@/lib/kb/staff-visibility";
 import "server-only";
@@ -61,7 +62,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
     passages: [...(!options.collections?.length && !options.tiers?.length ? [...workplaceEvidence(question), ...practiceEvidence(question)] : []), ...rows.map(row => ({
       passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
-      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: row.source_url, heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" · "), content: row.content,
+      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" Â· "), content: repairSourceLinks(row.content),
       score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
     })).map(revisedEvidence)].filter((hit,index,all)=>all.findIndex(other=>other.slug===hit.slug&&other.content===hit.content)===index).slice(0, options.limit ?? 40),
   };
