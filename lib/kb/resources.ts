@@ -1,6 +1,7 @@
 import "server-only";
 import { reviseResource, revisedSummary } from "../dsd-practice/resource-revisions";
 import { practiceResource } from "../dsd-practice/resources";
+import { workplaceResource } from "../workplace/evidence";
 import { staffVisible } from "./staff-visibility";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
@@ -22,7 +23,7 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
   left join resources parent on parent.id = r.parent_id`;
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
-  const local = practiceResource(slug); if (local) return local;
+  const local = practiceResource(slug) ?? workplaceResource(slug); if (local) return local;
   const db = sql();
   const [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
   return row ? reviseResource(row) : row;

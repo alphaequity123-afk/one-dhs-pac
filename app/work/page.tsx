@@ -48,6 +48,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <h2 id="work-start-title">Starting points for all staff</h2>
       <p>You can explore any of these without selecting a role.</p>
       <ul className="cards work-starts">
+        <li className="card"><h3><Link href="/one-dsd/workplace">One DSD Workplace</Link></h3><p>Explore workplace culture, employee voice, connection and growth.</p></li>
         <li className="card"><h3><Link href="/learn?view=task">Explore a learning pathway</Link></h3><p>Find a learning pathway for a decision or responsibility.</p></li>
         <li className="card"><h3><Link href="/library">Find guidance and resources</Link></h3><p>Search the Library or explore its collections.</p></li>
         <li className="card"><h3><Link href="/start">Begin with equity</Link></h3><p>Consider what dignity, access and belonging look like when someone encounters a barrier.</p></li>

@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { databaseConfigured } from "@/lib/db";
+import { pathwayCourses, type LearningCourse } from "@/lib/learning/catalog";
+import { WORKPLACE_AREAS, WORKPLACE_LEADER_COMPANIONS, workplaceSlugs } from "@/lib/workplace/catalog";
+import { WORKPLACE_FEATURES } from "@/lib/workplace/evidence";
+import "./workplace.css";
+
+export const metadata = { title: "One DSD Workplace", description: "Culture, connection, employee voice and growth in everyday work." };
+export const dynamic = "force-dynamic";
+
+export default async function WorkplacePage() {
+  let courses: LearningCourse[] = [];
+  let unavailable = !databaseConfigured();
+  if (!unavailable) {
+    try { courses = await pathwayCourses(workplaceSlugs()); }
+    catch { unavailable = true; }
+  }
+  const bySlug = new Map(courses.map(course => [course.slug, course]));
+  const resourceList = (resources: readonly { slug: string; purpose: string }[]) => {
+    const visible = resources.filter(resource => bySlug.has(resource.slug));
+    return visible.length ? <ul className="workplace-resources">{visible.map(resource => {
+      const course = bySlug.get(resource.slug)!;
+      return <li key={resource.slug}><h3><Link href={`/r/${course.slug}`}>{course.title}</Link></h3><p>{resource.purpose}</p></li>;
+    })}</ul> : <p><Link href="/library">Find related resources in the Library</Link>.</p>;
+  };
+  return <div className="shell workplace-page">
+    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › One DSD Workplace</nav>
+    <header className="workplace-intro"><p className="meta">Working and growing together</p><h1>One DSD Workplace</h1><p className="workplace-lede">Find support for the everyday experience of working here: connecting with colleagues, making room for different perspectives, improving how work gets done and exploring opportunities to grow.</p><p>Start with a question that matters to you. You can learn on your own, practice with colleagues or take part in a conversation.</p></header>
+    <section aria-labelledby="workplace-connect"><h2 id="workplace-connect">Connect and participate</h2><div className="workplace-featured">
+      <article className="workplace-amplify"><p className="meta">Featured</p><h3><Link href="/one-dsd/amplify">Amplify Equity</Link></h3><p>{WORKPLACE_FEATURES[0].summary}</p><p><Link href="/one-dsd/amplify/gatherings">Explore gathering ideas</Link> · <Link href="/one-dsd/amplify/mentoring">Mentoring and peer learning</Link></p></article>
+      <article><h3><Link href="/one-dsd/team">One DSD Team</Link></h3><p>{WORKPLACE_FEATURES[1].summary}</p><p><Link href="/one-dsd/team">Explore the Team</Link></p></article>
+    </div></section>
+    <nav className="workplace-topics" aria-label="Workplace topics"><h2>What would help you at work?</h2><ul>{WORKPLACE_AREAS.map(area => <li key={area.id}><a href={`#${area.id}`}>{area.title}</a></li>)}</ul></nav>
+    {unavailable ? <p role="status" className="workplace-notice">The learning catalog is temporarily unavailable. You can still explore Amplify Equity and One DSD Team above.</p> : null}
+    {WORKPLACE_AREAS.map(area => <section className="workplace-area" key={area.id} aria-labelledby={area.id}><h2 id={area.id}>{area.title}</h2><p className="reading">{area.description}</p>{!unavailable ? resourceList(area.resources) : null}{area.id === "employee-voice" ? <p><Link href="/one-dsd/amplify/materials">Explore ways to carry an agreed question forward and bring back an update</Link>.</p> : null}</section>)}
+    <aside className="workplace-companions" aria-labelledby="workplace-leaders"><h2 id="workplace-leaders">When your role includes leading others</h2><p>These companion resources address leadership responsibilities connected with workplace experience. Staff resources remain available above.</p>{!unavailable ? resourceList(WORKPLACE_LEADER_COMPANIONS) : null}<p><Link href="/learn/leadership">Explore Leadership</Link> · <Link href="/learn?task=hire-fairly">Explore fair hiring decisions</Link></p></aside>
+    <section aria-labelledby="workplace-further"><h2 id="workplace-further">Continue from your question</h2><p><Link href="/library">Search the full Library</Link> · <Link href="/work">Find resources for your role</Link> · <Link href="/learn/equity-toolkit">Use the Equity Analysis Toolkit</Link></p><p className="meta">Learning and reflection here support your work. Official workplace policies, required training and individual concerns follow the appropriate agency processes.</p></section>
+  </div>;
+}
