@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
     return [
+      ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({source,destination:"/one-dsd/workplace/water-we-swim-in",permanent:false})),
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
       // Owner decision 2026-11-22: the leadership films are retired; their addresses open the Leadership page.
       { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },

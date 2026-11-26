@@ -1,3 +1,4 @@
+import { waterReflectionResource } from '../../lib/workplace/water-reflection.ts';
 import { groupDocumentParts } from "../../lib/kb/document-parts.ts";
 import { applyNoiseConsolidations } from "../../lib/kb/noise-consolidation.ts";
 /**
@@ -262,6 +263,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const skipped = built.skipped;
   const consolidationPolicy=JSON.parse(readFileSync(`${root}data/editorial/noise-consolidations.json`,"utf8"));
   const finalized=applyNoiseConsolidations(groupDocumentParts(resources),consolidationPolicy.groups);
+  finalized.push(waterReflectionResource());
   writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;
   console.log(JSON.stringify({
