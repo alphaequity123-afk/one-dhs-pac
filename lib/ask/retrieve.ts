@@ -46,7 +46,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
     left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
-    where r.title !~* 'Water We Swim In' and coalesce(parent.title, '') !~* 'Water We Swim In'
+    where (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection') and coalesce(parent.title, '') !~* 'Water We Swim In'
     order by s.score desc`;
   return {
     usedEmbedding: Boolean(vector),
@@ -71,7 +71,7 @@ export async function relatedFor(resourceIds: string[], family: string | null, e
       -- A lesson's connections are its course's, so cited lessons are traced to their course first.
       from related_resources((select array_agg(distinct coalesce(s.parent_id, s.id)) from resources s where s.id = any(${resourceIds}::uuid[])), ${family}::text, 3) g
       join resources r on r.id = g.resource_id
-      where r.parent_id is null and not (r.slug = any(${exclude}::text[]))
+      where r.status = 'published' and r.parent_id is null and not (r.slug = any(${exclude}::text[]))
       order by r.slug, ord
     ) x order by ord, title limit ${max}`;
 }
@@ -98,7 +98,7 @@ export async function graphContext(resourceIds: string[], family: string | null)
       (select json_agg(json_build_object('title', n.title, 'kind', g.kind, 'origin_unit', n.origin_unit,
                  'deep_for', (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = n.id and j.depth = 'deep'),
                  'areas', (select array_agg(ra.area_id) from resource_areas ra where ra.resource_id = n.id)))
-         from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id) as connected
+         from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id and n.status = 'published') as connected
     from tops t join resources r on r.id = t.id`;
   return rows.map(row => ({
     resourceId: row.resource_id, slug: row.slug, title: row.title, competencies: row.competencies ?? [], deepFor: row.deep_for ?? [], fromDsd: row.origin_unit === "dsd", areas: row.areas ?? [],

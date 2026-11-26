@@ -23,7 +23,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const { q, collection } = await searchParams;
   const query = q?.trim().slice(0, 300);
   const collections = await sql()<Array<{ id: string; title: string; count: number }>>`
-    select c.id, case when c.id = 'curricula-water-we-swim-in-self-directed' then 'Practice for the Moments That Matter' else c.title end as title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null and r.title !~* 'Water We Swim In'
+    select c.id, case when c.id = 'curricula-water-we-swim-in-self-directed' then 'Practice for the Moments That Matter' else c.title end as title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection')
     group by c.id, c.title order by 2`;
   const selected = collections.find(c => c.id === collection);
   // Search uses the same passage search as Ask, so both always agree on what is published.
