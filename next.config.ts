@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },
       { source: "/learn/leadership/courses/feature/:part", destination: "/learn/leadership", permanent: false },
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
-      // Owner decision 2026-11-22: The Water We Swim In is removed entirely, essay included; its addresses open Learn.
-      ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({ source, destination: "/learn", permanent: false })),
+      // Owner decision 2026-11-26: the former course opens its practical reflection replacement.
+      ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({ source, destination: "/one-dsd/workplace/water-we-swim-in", permanent: false })),
       // Owner decision 2026-11-22, consolidation: one place for each kind of thing; old addresses open that place.
       ...(process.env.PAC_UNIT === "dsd" ? ([
         ["/my-work", "/work"],                                        // C: duplicate of Your work

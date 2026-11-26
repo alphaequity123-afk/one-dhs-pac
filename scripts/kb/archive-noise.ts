@@ -13,16 +13,17 @@ try {
   const rows=await db<Row[]>`select id,slug,legacy_id,legacy_href,title,summary,body,kind,status,parent_id from resources where legacy_id=any(${legacyIds}::text[])`;
   if(rows.length!==legacyIds.length)throw new Error('The reviewed resource set is incomplete.');
   const byLegacy=new Map(rows.map(r=>[r.legacy_id,r]));
-  const alreadyApplied=policy.groups.every(g=>bodyHash(byLegacy.get(g.canonicalLegacyId)!.body)===g.mergedBodySha256&&g.members.slice(1).every(m=>byLegacy.get(m.legacyId)?.status==='archived'));
-  if(alreadyApplied){console.log(JSON.stringify({alreadyApplied:true,canonicalResources:policy.groups.length,archivedRecords:legacyIds.length-policy.groups.length}));}
+  const alreadyApplied=policy.groups.every(g=>(!g.archiveCanonical||byLegacy.get(g.canonicalLegacyId)!.status==='archived')&&bodyHash(byLegacy.get(g.canonicalLegacyId)!.body)===g.mergedBodySha256&&g.members.slice(1).every(m=>byLegacy.get(m.legacyId)?.status==='archived'));
+  if(alreadyApplied){console.log(JSON.stringify({alreadyApplied:true,canonicalResources:policy.groups.filter(g=>!g.archiveCanonical).length,archivedRecords:legacyIds.length-policy.groups.filter(g=>!g.archiveCanonical).length}));}
   else {
     const plans=policy.groups.map(g=>{const canonical=byLegacy.get(g.canonicalLegacyId)!;const body=consolidatedBody(g,byLegacy);
       if(g.members.some(m=>byLegacy.get(m.legacyId)?.status!=='published'||byLegacy.get(m.legacyId)?.parent_id))throw new Error('A reviewed resource changed publication or parent status.');
-      return {group:g,canonical,body,members:g.members.map(m=>byLegacy.get(m.legacyId)!),passages:chunkResource({title:g.title,body:[g.summary,body].filter(Boolean).join('\n\n')})};});
-    const archivedIds=plans.flatMap(p=>p.members.slice(1).map(r=>r.id));
+      return {group:g,canonical,body,members:g.members.map(m=>byLegacy.get(m.legacyId)!),passages:g.archiveCanonical?[]:chunkResource({title:g.title,body:[g.summary,body].filter(Boolean).join('\n\n')})};});
+    for(const slug of new Set(policy.groups.map(g=>g.replacementSlug).filter(Boolean))){const [replacement]=await db`select r.id from resources r where r.slug=${slug!} and r.status='published' and exists(select 1 from passages p where p.resource_id=r.id and p.embedding is not null)`;if(!replacement)throw new Error('The published, indexed replacement must be ready before archival.');}
+    const archivedIds=plans.flatMap(p=>p.members.slice(p.group.archiveCanonical?0:1).map(r=>r.id));
     const [children]=await db<Array<{count:number}>>`select count(*)::int as count from resources where parent_id=any(${archivedIds}::uuid[]) and status='published'`;
     if(children.count)throw new Error('An archival candidate has published children; review before proceeding.');
-    const summary={canonicalResources:plans.length,archivedRecords:archivedIds.length,preservedSourceFragments:rows.length,completePassages:plans.reduce((n,p)=>n+p.passages.length,0)};
+    const summary={canonicalResources:plans.filter(p=>!p.group.archiveCanonical).length,archivedCompleteSources:plans.filter(p=>p.group.archiveCanonical).length,archivedRecords:archivedIds.length,preservedSourceFragments:rows.length,completePassages:plans.reduce((n,p)=>n+p.passages.length,0)};
     if(!process.argv.includes('--apply'))console.log(JSON.stringify({dryRun:true,...summary}));
     else {
       const key=process.env.OPENAI_API_KEY;if(!key)throw new Error('Embeddings must be ready before archiving; OPENAI_API_KEY is required.');
@@ -52,9 +53,9 @@ try {
           await tx`insert into resource_job_families(resource_id,job_family_id) select ${id}::uuid,job_family_id from resource_job_families where resource_id=any(${ids}::uuid[]) on conflict do nothing`;
           await tx`insert into resource_competencies(resource_id,competency_id) select ${id}::uuid,competency_id from resource_competencies where resource_id=any(${ids}::uuid[]) on conflict do nothing`;
           await tx`insert into resource_areas(resource_id,area_id) select ${id}::uuid,area_id from resource_areas where resource_id=any(${ids}::uuid[]) on conflict do nothing`;
-          for(const row of plan.members.slice(1)){
+          for(const row of plan.members.slice(plan.group.archiveCanonical?0:1)){
             await tx`update resources set status='archived',archived_at=now(),updated_at=now() where id=${row.id}`;
-            await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'archived','Gary Banks via authorized implementation',${`Archived surplus standalone fragment after complete consolidation into /r/${plan.group.canonicalSlug}. Original text retained for restoration.`})`;
+            await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'archived','Gary Banks via authorized implementation',${`${plan.group.archiveCanonical?'Archived superseded course packaging; complete source retained. Replacement':'Archived surplus transcript fragment; original text retained. Complete transcript'}: /r/${plan.group.replacementSlug||plan.group.canonicalSlug}.`})`;
           }
         }
         await tx`insert into quality_decisions(action,actor,note,evidence) values('noise_archival_applied','Gary Banks via authorized implementation','Owner authorized judgment-based archival. Complete canonical readings and embeddings prepared before archival; original records and revisions retained.',${tx.json(summary)})`;
