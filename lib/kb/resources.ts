@@ -22,7 +22,7 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
   const db = sql();
   const [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
-  return row;
+  return row ? repairResourceSources(row) : row;
 }
 
 export async function getResourceById(id: string): Promise<ResourceRow | undefined> {
