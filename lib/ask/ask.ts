@@ -174,7 +174,7 @@ async function finish(question: string, result: AskResult, started: number, retr
   const sources = retrieved.filter(p => cited.has(p.slug)).map(p => p.resourceId);
   const t = Date.now();
   result.related = await Promise.race([
-    relatedFor(sources.length ? sources : retrieved.slice(0, 3).map(p => p.resourceId), family, [...cited]),
+    relatedFor(sources, family, [...cited]),
     new Promise<RelatedResource[]>(resolve => setTimeout(() => resolve([]), 800)),
   ]).catch(error => { console.error("related resources skipped", error); return []; });
   result.timings.related_ms = Date.now() - t;
