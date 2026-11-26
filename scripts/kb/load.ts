@@ -40,6 +40,8 @@ const changedIds = new Set<string>();
 const preservedOwnerEdits: string[] = [];
 let done = 0;
 for (const r of rows) {
+  // Owner retired this collection; do not recreate it on a fresh import.
+  if (r.collection_id === "equity-director-toolkit" || r.slug === "ref-equity-director-toolkit" || r.legacy_href?.startsWith("/equity-review/director-toolkit")) continue;
   const parentId = r.parent_slug ? idBySlug.get(r.parent_slug) ?? null : null;
   const [row] = await db<Array<{ id: string }>>`
     insert into resources (slug, legacy_id, legacy_href, kind, title, summary, body, collection_id, parent_id, position, tier, outcome_area_id, audience, source_url, source_name, status, published_at)
