@@ -76,7 +76,7 @@ export async function respondStream(options: { model: string; instructions: stri
     if (!line.startsWith("data:")) return;
     const payload = line.slice(5).trim();
     if (!payload || payload === "[DONE]") return;
-    let event: { type?: string; delta?: string; response?: { status?: string; error?: { message?: string } | null } };
+    let event: { type?: string; delta?: string; message?: string; code?: string; response?: { status?: string; error?: { message?: string } | null } };
     try { event = JSON.parse(payload); } catch { return; }
     if (event.type === "response.output_text.delta" && typeof event.delta === "string") { text += event.delta; options.onDelta(event.delta); }
     else if (event.type === "response.completed") {
@@ -84,7 +84,7 @@ export async function respondStream(options: { model: string; instructions: stri
       finished = true;
     }
     else if (event.type === "response.incomplete") throw new Error("OpenAI response exceeded its output budget");
-    else if (event.type === "response.failed" || event.type === "error") throw new Error(`OpenAI stream failed: ${event.response?.error?.message ?? "unknown"}`);
+    else if (event.type === "response.failed" || event.type === "error") throw new Error(`OpenAI stream failed: ${event.response?.error?.message ?? event.message ?? event.code ?? "unknown"}`);
   };
   for await (const chunk of response.body as unknown as AsyncIterable<Uint8Array>) {
     pending += decoder.decode(chunk, { stream: true });
