@@ -43,6 +43,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   if (!databaseConfigured()) return <Unavailable what="This resource" />;
   const loaded = await getPublishedResource((await params).slug);
   if (!loaded) notFound();
+  if(loaded.slug!==(await params).slug)permanentRedirect(`/r/${loaded.slug}`);
   // Owner decision 2026-11-22: community readings show community content only; researchers' notes are left out.
   const community = loaded.slug.startsWith("community-");
   // Owner rule 2026-11-18: retired leader-competency labels never show, even in text loaded before the rule.
