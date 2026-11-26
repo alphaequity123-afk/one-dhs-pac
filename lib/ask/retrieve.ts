@@ -1,3 +1,4 @@
+import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
 import "server-only";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
@@ -51,7 +52,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     usedEmbedding: Boolean(vector),
     passages: rows.map(row => ({
       passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
-      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: row.source_url, heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" · "), content: row.content,
+      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" Â· "), content: repairSourceLinks(row.content),
       score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
     })),
   };

@@ -1,3 +1,4 @@
+import { repairResourceSources } from "./external-link-repairs";
 import "server-only";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
