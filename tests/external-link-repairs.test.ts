@@ -6,7 +6,7 @@ describe("reviewed external source repairs", () => {
     for (const entry of policy.redirects) expect(repairedSourceUrl(entry.from)).toBe(new URL(entry.to).href);
     expect(repairedSourceUrl("https://education.wayne.edu/chw/c3-competencies-checklist.pdf#checklist")).toContain("#checklist");
   });
-  it("retires only confirmed missing destinations", () => {
+  it("retires reviewed missing and owner-selected destinations", () => {
     for (const url of policy.unavailable) expect(repairedSourceUrl(url)).toBeNull();
     expect(repairedSourceUrl("https://example.org/unknown?q=1#here")).toBe("https://example.org/unknown?q=1#here");
   });

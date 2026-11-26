@@ -787,11 +787,49 @@
     }
   ],
   "unavailable": [
+    "http://minnesotaselassie.org/index.php/announcements/60-timket",
+    "https://academic.oup.com/book/32817",
+    "https://academic.oup.com/jcmc/article/11/1/274/4616666",
+    "https://academic.oup.com/jcr/article-abstract/45/3/673/4941950",
+    "https://academic.oup.com/jpart/article/21/4/745/957962",
+    "https://acl.gov/COVID-19",
     "https://blogs.uoregon.edu/iecollaborativelaos/?p=922",
     "https://kscmn.org/seniors-better-connected",
     "https://nflibrary.ca/eg/opac/record/249032",
+    "https://www.eeoc.gov/federal/directives/md715.cfm",
     "https://www.kscmn.org/35th-anniversary",
-    "https://www.rctc.edu/program/hs/highlights",
-    "https://www.eeoc.gov/federal/directives/md715.cfm"
+    "https://www.rctc.edu/program/hs/highlights"
+  ],
+  "ownerRetirements": [
+    {
+      "url": "http://minnesotaselassie.org/index.php/announcements/60-timket",
+      "date": "2026-11-26",
+      "reason": "Owner explicitly requested removal after the automated checker received HTTP 403. This is an access restriction, not a finding that the publication is obsolete."
+    },
+    {
+      "url": "https://academic.oup.com/book/32817",
+      "date": "2026-11-26",
+      "reason": "Owner explicitly requested removal after the automated checker received HTTP 403. This is an access restriction, not a finding that the publication is obsolete."
+    },
+    {
+      "url": "https://academic.oup.com/jcmc/article/11/1/274/4616666",
+      "date": "2026-11-26",
+      "reason": "Owner explicitly requested removal after the automated checker received HTTP 403. This is an access restriction, not a finding that the publication is obsolete."
+    },
+    {
+      "url": "https://academic.oup.com/jcr/article-abstract/45/3/673/4941950",
+      "date": "2026-11-26",
+      "reason": "Owner explicitly requested removal after the automated checker received HTTP 403. This is an access restriction, not a finding that the publication is obsolete."
+    },
+    {
+      "url": "https://academic.oup.com/jpart/article/21/4/745/957962",
+      "date": "2026-11-26",
+      "reason": "Owner explicitly requested removal after the automated checker received HTTP 403. This is an access restriction, not a finding that the publication is obsolete."
+    },
+    {
+      "url": "https://acl.gov/COVID-19",
+      "date": "2026-11-26",
+      "reason": "Owner explicitly requested removal after the automated checker received HTTP 403. This is an access restriction, not a finding that the publication is obsolete."
+    }
   ]
 }
