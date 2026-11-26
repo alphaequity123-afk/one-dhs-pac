@@ -19,3 +19,6 @@ For a small initial effort, record the question, who participated and who was mi
 Participation design reference: [OECD Guidelines for Citizen Participation Processes](https://www.oecd.org/en/publications/oecd-guidelines-for-citizen-participation-processes_f765caf6-en.html). The proposed bounded pilot is an application design recommendation, not a claim that DHS has established or funded such a program.
 
 Sources: [IDC](https://www.idiinventory.com/idc), [DMIS](https://www.idrinstitute.org/dmis/), [CDC quality training guidance](https://www.cdc.gov/training-development/php/qts/index.html). The IDC and DMIS are related but distinct frameworks. These educational applications do not reproduce an assessment or establish an evaluated result.
+
+
+Maintenance owner: Gary Banks, by explicit owner direction on November 26, 2026. The owner will audit and review both applications quarterly and handle all ongoing maintenance. Preserve this responsibility separately from actual completed review dates. See data/editorial/maintenance-policy.json. Do not initiate recurring additions, removals or reminders automatically.
