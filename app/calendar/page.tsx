@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { repairedSourceUrl } from "@/lib/kb/external-link-repairs";
 import { currentUnit } from "@/lib/unit";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 
@@ -15,7 +16,7 @@ export default function Calendar() {
     <ul className="list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`} id={`${entry.id}-${entry.start}`}>
       <h2>{entry.name}</h2>
       <p>{observanceDate(entry.start)}{entry.end !== entry.start ? `–${observanceDate(entry.end)}` : ""}{!entry.confirmed ? " · Date to confirm with the source" : ""}</p>
-      {entry.sources.map(source => <p key={source.href}><a href={source.href}>{source.title}</a></p>)}
+      {entry.sources.map(source => { const href=repairedSourceUrl(source.href); return <p key={source.href}>{href?<a href={href}>{source.title}</a>:source.title}</p>; })}
     </li>)}</ul>
     <p><Link href="/library?collection=cultural-calendar">Explore the full collection of observance readings</Link></p>
   </div>;

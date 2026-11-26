@@ -1,5 +1,5 @@
 /**
- * Load the job family tags into the database: the eleven competencies, the ten job families with their typical
+ * Load the job family tags into the database: the eleven competencies, the eleven job families with their typical
  * roles, each resource's competencies, and its depth for every family (computed from the brief's matrix).
  *   node scripts/workforce/load.ts
  * Runs after scripts/kb/load-blocks.ts, which links block items to resources. Reads data/workforce/tags.json.
@@ -29,7 +29,7 @@ for (const [i, f] of JOB_FAMILIES.entries()) await db`insert into job_families (
 // Block item id -> resource id, the same match load-blocks uses.
 const items = readdirSync(`${root}data/blocks`).filter(f => f.endsWith(".json") && !f.startsWith("_"))
   .flatMap(f => (JSON.parse(readFileSync(`${root}data/blocks/${f}`, "utf8")) as { items: Array<{ id: string; legacy_id?: string; kind: string; level: string }> }).items);
-const rows = await db<Array<{ id: string; slug: string; legacy_id: string | null }>>`select id, slug, legacy_id from resources where parent_id is null`;
+const rows = await db<Array<{ id: string; slug: string; legacy_id: string | null }>>`select id, slug, legacy_id from resources`;
 const bySlug = new Map(rows.map(r => [r.slug, r.id]));
 const byLegacy = new Map(rows.filter(r => r.legacy_id).map(r => [r.legacy_id!, r.id]));
 

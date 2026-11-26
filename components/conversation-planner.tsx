@@ -18,6 +18,7 @@ export function ConversationPlanner() {
     return [
       `Conversation plan: ${purpose.label}${communityName ? ` (${communityName})` : ""}`,
       "",
+      "Preparation is not consultation or co-design. Confirm an open decision, owner, staff time, accessible arrangements, compensation where applicable and follow-through before inviting participation.",
       "Before",
       ...purpose.before.map(x => `- ${x}`),
       ...(communityName ? [`- Read the brief and profile for ${communityName} to prepare thoughtful questions.`] : []),

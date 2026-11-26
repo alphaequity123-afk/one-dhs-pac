@@ -13,7 +13,6 @@ export const AREA_DOORS: Record<string, AreaDoor> = {
     collections: [
       ["disability-services-policies", "Policies that shape disability services."],
       ["equity-data", "Explore service use across groups and years to inform questions about access."],
-      ["equity-director-toolkit", "Find templates and guidance to plan, carry out and review equity work."],
       ["community-outreach", "Find connections with counties, providers and community organizations."],
       ["program-foundation", "The program's purpose, model and plan."],
       ["curricula-water-we-swim-in-self-directed", "Practice for the Moments That Matter: self-directed courses."],

@@ -1,3 +1,5 @@
+import { repairResourceSources } from "./external-link-repairs";
+import { consolidatedSlug } from "./consolidated-slugs";
 import "server-only";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
@@ -20,8 +22,10 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
   const db = sql();
-  const [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
-  return row;
+  let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
+  const canonical=consolidatedSlug(slug);
+  if(!row&&canonical)[row]=await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${canonical} and r.status = 'published'`;
+  return row ? repairResourceSources(row) : row;
 }
 
 export async function getResourceById(id: string): Promise<ResourceRow | undefined> {
@@ -46,7 +50,7 @@ export async function browse(filters: { tier?: string; outcome?: string; collect
       and (${filters.collection ?? null}::text is null or r.collection_id = ${filters.collection ?? null})
       and (${filters.q ?? null}::text is null or r.title ilike ${"%" + (filters.q ?? "") + "%"})
       and (${filters.topLevelOnly ?? true} = false or r.parent_id is null)
-      and r.title !~* 'Water We Swim In' and coalesce(parent.title, '') !~* 'Water We Swim In'
+      and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection') and coalesce(parent.title, '') !~* 'Water We Swim In'
     order by r.title
     limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows);
 }
@@ -55,7 +59,7 @@ export async function catalogCounts() {
   return sql()<Array<{ outcome_area_id: string | null; outcome_title: string | null; tier: string | null; count: number }>>`
     select r.outcome_area_id, o.title as outcome_title, r.tier, count(*)::int as count
     from resources r left join outcome_areas o on o.id = r.outcome_area_id
-    where r.status = 'published' and r.parent_id is null and r.tier is not null and r.title !~* 'Water We Swim In'
+    where r.status = 'published' and r.parent_id is null and r.tier is not null and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection')
     group by 1, 2, 3 order by min(o.sort), 3`;
 }
 

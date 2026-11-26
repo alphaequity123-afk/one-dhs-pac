@@ -243,6 +243,27 @@
      "note": "Covers the same topic."
     }
    ]
+  },
+  {
+   "id": "workplace-water-reflection",
+   "kind": "job_aid",
+   "title": "The Water We Swim In: noticing the assumptions we bring to work",
+   "level": "foundational",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "starting_point",
+   "alignment": "aligns",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t2-culture-is-what-we-do-every-day",
+     "kind": "related",
+     "note": "Connect reflection on assumptions with everyday team culture."
+    }
+   ]
   }
  ]
 }
