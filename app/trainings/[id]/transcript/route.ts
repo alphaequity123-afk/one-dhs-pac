@@ -8,6 +8,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!t) return new Response("Not found", { status: 404 });
   // An unknown version reads as all staff. The file name uses the version actually served, never the raw query
   // value, which could hold characters a header cannot carry.
-  const version = versionFor(t, null, new URL(request.url).searchParams.get("version") ?? "all-staff").version;
+  const version = versionFor(t, null, new URL(request.url).searchParams.get("version") ?? "all-staff")?.version ?? "all-staff";
   return new Response(transcript(t, version), { headers: { "content-type": "text/plain; charset=utf-8", "content-disposition": `inline; filename="${t.id}-${version}-transcript.txt"` } });
 }
