@@ -1,4 +1,5 @@
 import { repairResourceSources } from "./external-link-repairs";
+import { consolidatedSlug } from "./consolidated-slugs";
 import "server-only";
 import { reviseResource, revisedSummary } from "../dsd-practice/resource-revisions";
 import { practiceResource } from "../dsd-practice/resources";
@@ -26,7 +27,9 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
   const local = practiceResource(slug) ?? workplaceResource(slug); if (local) return repairResourceSources(local);
   const db = sql();
-  const [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
+  let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
+  const canonical=consolidatedSlug(slug);
+  if(!row&&canonical)[row]=await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${canonical} and r.status = 'published'`;
   return row ? repairResourceSources(reviseResource(row)) : row;
 }
 
