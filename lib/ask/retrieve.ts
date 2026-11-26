@@ -108,7 +108,7 @@ export async function graphContext(resourceIds: string[], family: string | null)
       (select json_agg(json_build_object('title', n.title, 'kind', g.kind, 'origin_unit', n.origin_unit,
                  'deep_for', (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = n.id and j.depth = 'deep'),
                  'areas', (select array_agg(ra.area_id) from resource_areas ra where ra.resource_id = n.id)))
-         from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id) as connected
+         from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id and n.status = 'published') as connected
     from tops t join resources r on r.id = t.id where r.status = 'published'`;
   return rows.map(row => ({
     resourceId: row.resource_id, slug: row.slug, title: row.title, competencies: row.competencies ?? [], deepFor: row.deep_for ?? [], fromDsd: row.origin_unit === "dsd", areas: row.areas ?? [],

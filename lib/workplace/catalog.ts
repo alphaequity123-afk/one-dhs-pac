@@ -2,6 +2,7 @@ import topicResources from "../../data/workplace/topic-resources.json";
 /** Curated references to the shared catalog, not copies of course content. */
 export const WORKPLACE_AREAS = [
   { id: "culture-safety", title: "Culture, belonging and safety", description: "Explore the habits that shape everyday work, how colleagues respond to questions, and what helps people contribute. Psychological safety supports speaking up; a culture of safety also depends on prevention, reporting and learning through the appropriate workplace processes.", resources: [
+    { slug: "workplace-water-reflection", purpose: "Notice a familiar assumption, ask before assuming and try a practical adjustment." },
     { slug: "dc-t2-culture-is-what-we-do-every-day", purpose: "Notice the everyday practices that shape culture." },
     { slug: "dc-t12-psychological-safety-for-team-members", purpose: "Practice raising a question and making room for a colleague’s concern." },
     { slug: "workforce-equity-and-culture-of-safety", purpose: "Connect speaking up with prevention, reporting, learning and equitable working conditions." },
@@ -25,6 +26,7 @@ export const WORKPLACE_AREAS = [
     { slug: "dc-t91-recognition-that-is-fair-and-meaningful", purpose: "Recognize contributions in ways that are useful and fair." },
   ] },
   { id: "teamwork", title: "Working together", description: "Find practical help for meetings, shared expectations, hybrid work and handoffs between people or teams.", resources: [
+    { slug: "workplace-water-reflection", purpose: "Notice a familiar assumption, ask before assuming and try a practical adjustment." },
     { slug: "dc-t23-writing-a-team-agreement", purpose: "Develop shared expectations that people can discuss and use." },
     { slug: "dc-t43-accessible-meetings-for-all-abilities", purpose: "Prepare meetings with usable materials and ways to participate." },
     { slug: "dc-t51-working-well-on-a-hybrid-team", purpose: "Support colleagues working across locations." },

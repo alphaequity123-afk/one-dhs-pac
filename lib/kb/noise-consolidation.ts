@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-export type ConsolidationGroup={canonicalSlug:string;canonicalLegacyId:string;originalCanonicalBody:string;title:string;summary:string;legacyHref:string;kind:string;mode:string;mergedBodySha256:string;members:Array<{slug:string;legacyId:string;title:string;bodySha256:string}>};
+export type ConsolidationGroup={archiveCanonical?:boolean;replacementSlug?:string;canonicalSlug:string;canonicalLegacyId:string;originalCanonicalBody:string;title:string;summary:string;legacyHref:string;kind:string;mode:string;mergedBodySha256:string;members:Array<{slug:string;legacyId:string;title:string;bodySha256:string}>};
 export type ConsolidationResource={slug:string;legacy_id:string;legacy_href:string;title:string;body:string;kind:string;status:string};
 export const bodyHash=(body:string)=>createHash('sha256').update(body).digest('hex');
 
@@ -27,11 +27,11 @@ export function applyNoiseConsolidations<T extends ConsolidationResource>(rows:T
   for(const group of groups){
     for(const member of group.members){if(seen.has(member.legacyId))throw new Error('A fragment belongs to multiple consolidations.');seen.add(member.legacyId);}
     const canonical=byLegacy.get(group.canonicalLegacyId);
-    const complete=canonical&&bodyHash(canonical.body)===group.mergedBodySha256&&group.members.slice(1).every(m=>byLegacy.get(m.legacyId)?.status==='archived');
+    const complete=canonical&&(!group.archiveCanonical||canonical.status==='archived')&&bodyHash(canonical.body)===group.mergedBodySha256&&group.members.slice(1).every(m=>byLegacy.get(m.legacyId)?.status==='archived');
     if(complete)continue;
     const body=consolidatedBody(group,byLegacy);
     for(const member of group.members){const row=byLegacy.get(member.legacyId)!;
-      updates.set(member.legacyId,member.legacyId===group.canonicalLegacyId?{...row,title:group.title,summary:group.summary,body}:{...row,status:'archived'});
+      updates.set(member.legacyId,member.legacyId===group.canonicalLegacyId?{...row,title:group.title,summary:group.summary,body,...(group.archiveCanonical?{status:'archived'}:{})}:{...row,status:'archived'});
     }
   }
   return rows.map(row=>updates.get(row.legacy_id)??row);
