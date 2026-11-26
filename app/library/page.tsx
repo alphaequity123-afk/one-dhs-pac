@@ -1,3 +1,4 @@
+import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
 import "./library.css";
 import { COLLECTION_DESCRIPTIONS, groupLibraryCollections, collectionTitle } from "@/lib/kb/library-groups";
@@ -85,7 +86,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       </li>)}</ul>
       {pagination}
     </section> : <>
-      <h2 id="library-collections-title">Browse collections</h2>
+      <section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Start with the purpose of your work. Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section><h2 id="library-collections-title">Browse collections</h2>
       <nav className="library-groups-nav" aria-label="Collection groups">{groups.map(group => <a key={group.id} href={`#library-${group.id}`}>{group.title}</a>)}</nav>
       {groups.map(group => <section className="library-group" key={group.id} id={`library-${group.id}`} aria-labelledby={`library-${group.id}-title`}>
         <h3 id={`library-${group.id}-title`}>{group.title}</h3>
