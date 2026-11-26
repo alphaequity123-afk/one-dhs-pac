@@ -1,4 +1,5 @@
 import { currentUnit } from "../unit";
+import { EVERYDAY_PRACTICE } from "./everyday-practice";
 import type { ResourceRow } from "../kb/resources";
 import { WORKPLACE_AREAS } from "./catalog";
 
@@ -19,7 +20,8 @@ Use a short record with these fields: theme; evidence and limits; proposed actio
 
 ## Connect the resources
 [Employee surveys](/r/employee-viewpoint-and-wellbeing-surveys), [stay and exit interviews](/r/stay-and-exit-interviews), [Amplify Equity](/one-dsd/amplify) and [One DSD Team](/one-dsd/team) offer related learning and participation routes. Confirm actual survey access, current session invitations and any approved results with the responsible DSD team.`, topics: ["employee-voice", "staff-listening", "workplace-engagement", "follow-through"] };
-const entries = [overview, ...WORKPLACE_FEATURES, listening];
+const everyday = { slug: "dsd-workplace-everyday-practice", title: "Equity in everyday workplace practice", path: "/one-dsd/workplace/practice", summary: "Use the work in front of you to notice an assumption, understand different perspectives, adapt a practice and review its effect. Staff and leaders can use these supports without a course prerequisite or consultant appointment.", detail: EVERYDAY_PRACTICE.map(s => `## ${s.title}\n${s.moment}\nAssumption to examine: ${s.assumption}\nNotice: ${s.notice}\nAsk: ${s.ask}\nAdapt: ${s.adapt}\nReview: ${s.review}\nLeadership responsibility: ${s.leader}`).join("\n\n"), topics: ["equity-centered-practice", "culturally-responsive-practice", "community-connection", "perspective-taking", "adaptation", "behavioral-follow-through"] };
+const entries = [overview, ...WORKPLACE_FEATURES, listening, everyday];
 
 /** Program-owned navigation guidance shares the same content as the Workplace page. */
 export function workplaceResource(slug: string): ResourceRow | undefined {
@@ -39,6 +41,7 @@ export function workplaceEvidence(question: string) {
   const selected = /\bamplify(?: equity)?\b/i.test(question) ? [1]
     : /\bone dsd team\b/i.test(question) ? [2]
     : /\b(?:staff listening|listening session)\b/i.test(question) ? [3]
+    : /\b(?:equity.centered|everyday workplace practice|acceptance and adaptation)\b/i.test(question) ? [4]
     : /\bone dsd workplace\b|\bworkplace (?:resources|learning|engagement)\b/i.test(question) ? [0] : [];
   return selected.map(index => {
     const entry = entries[index], resource = workplaceResource(entry.slug)!;

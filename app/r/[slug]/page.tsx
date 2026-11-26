@@ -1,3 +1,4 @@
+import { EngagementContext } from "@/components/engagement-context";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { deepCourse } from "@/lib/leadership/deep";
@@ -57,6 +58,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
+  const engagementContext = /community|co.design|engagement|consultation/i.test(resource.title + " " + resource.summary + " " + resource.body) ? <EngagementContext /> : null;
   const pills = <div>
     <span className="pill">{kindLabel(resource.kind)}</span>
     {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
@@ -71,7 +73,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{learningContext}{pills}{downloads}{ownerLink}</>} after={<>{applied}</>} />;
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} after={<>{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
@@ -88,6 +90,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <h1>{resource.title}</h1>
+    {engagementContext}
     {learningContext}
     {pills}
     {downloads}
