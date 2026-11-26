@@ -1,3 +1,4 @@
+import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
 import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
 import { clarifyPolicyAttribution } from "./policy-attribution";
@@ -49,7 +50,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   const timings: Record<string, number> = {};
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
-  const searchQuestion = history.length ? `${history.slice(-1)[0].question} ${question}` : question;
+  const searchQuestion = retrievalQuestion(question, history.at(-1)?.question);
+  const shape = responseShape(question);
   const policyContext = policyQuestion(question, history.at(-1)?.question);
   const policy = policyEvidence(policyContext);
   const topics = policyTopics(policyContext);
@@ -80,7 +82,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length && !policy) {
     t = Date.now();
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment, onProgress));
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment, onProgress, shape.detailed));
     mark("answer_ms", t);
     return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: general.followUps }, started, [], family);
   }
@@ -126,7 +128,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const evidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
   t = Date.now();
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment, verifyBeforeDisplay ? undefined : onProgress); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     if (options.attachment) throw error;
@@ -150,13 +152,13 @@ export async function ask(question: string, history: Array<{ question: string; a
 const answerTimeout = (input: string) => 45_000 + Math.min(195_000, Math.floor(input.length / 10));
 
 /** Write the answer, showing it as it is written; try again and then a second model before giving up. */
-async function write(instructions: string, input: string, onProgress?: (event: AskProgress) => void): Promise<string> {
+async function write(instructions: string, input: string, onProgress?: (event: AskProgress) => void, detailed = false): Promise<string> {
   const attempts = [MODELS.answer(), MODELS.answer(), MODELS.rerank()];
   let last: unknown;
   for (const model of attempts) {
     let shown = false;
     try {
-      const text = (await respondStream({ model, instructions, input, maxOutputTokens: answerTokens(), timeoutMs: answerTimeout(input), onDelta: delta => { shown = true; onProgress?.({ type: "text", delta }); } })).trim();
+      const text = (await respondStream({ model, instructions, input, maxOutputTokens: detailed ? Math.max(3200, answerTokens()) : answerTokens(), timeoutMs: answerTimeout(input), onDelta: delta => { shown = true; onProgress?.({ type: "text", delta }); } })).trim();
       if (text) return text;
       last = new Error("empty answer");
     } catch (error) { last = error; }

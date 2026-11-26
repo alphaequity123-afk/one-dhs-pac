@@ -1,6 +1,6 @@
 /**
  * The job family by competency matrix from "DHS workforce and job competencies" (November 13, 2026), section 6.
- * Ten job families, eleven competencies. Each cell says how strongly a resource on that competency is put in
+ * Eleven job families, eleven competencies. Each cell says how strongly a resource on that competency is put in
  * front of that family: deep (first), practice (recommended) or awareness (available, not pushed).
  * Nothing is hidden by family. The family only sets the order.
  */
@@ -34,12 +34,15 @@ export const JOB_FAMILIES = [
   { id: "finance-contracts", title: "Finance, contracts and grants", typical_roles: "Budget, accounting, contract and grant managers. MAPE." },
   { id: "enterprise-services", title: "Enterprise professional services", typical_roles: "Legal, appeals, HR, equity, communications, training." },
   { id: "admin-support", title: "Administrative and technical support", typical_roles: "Office and Administrative Specialist, Customer Service Specialist. AFSCME." },
+  { id: "technology-partners", title: "Technology partners", typical_roles: "MNIT and other technology partners: software engineering, product, design, accessibility, infrastructure, security and technical support. Partner status does not establish DHS employment or decision authority." },
 ] as const;
 export type JobFamilyId = (typeof JOB_FAMILIES)[number]["id"];
 export const JOB_FAMILY_IDS = JOB_FAMILIES.map(f => f.id) as JobFamilyId[];
 
 /** Rows are job families, columns are COMPETENCY_IDS in order. Copied cell for cell from the brief. */
 const GRID: Record<JobFamilyId, string> = {
+  // Owner-approved family, 2026-11-26. Prioritize delivery, inclusion and accessible technology.
+  "technology-partners": "PPA PD DPDPPP",
   "executive":           "PPDDP DDAAAD",
   "managers":            "PDDPD DDPPPP",
   "supervisors":         "PDPAD DPPPAA",

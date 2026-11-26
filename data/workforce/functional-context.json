@@ -38,5 +38,9 @@
   "admin-support": {
     "functions": "Support administrative workflows, scheduling, communications or customer-facing service.",
     "boundary": "Avoid assuming authority to interpret policy, determine eligibility, decide a case or commit resources."
+  },
+  "technology-partners": {
+    "functions": "Design, build, secure, operate and improve accessible technology with program staff and people who use services.",
+    "boundary": "Distinguish technical recommendations from program, policy, data-access and deployment authority. Do not assume DHS employment, access permissions or a particular technology stack."
   }
 }
