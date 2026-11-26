@@ -1,3 +1,25 @@
+-- Audience labels describe discovery relevance, not access restrictions or individual traits.
+create or replace function catalog_audience_tags(resource uuid, declared text[]) returns text[] language sql stable as $$
+ select coalesce(array_agg(distinct label order by label),array['all-staff']) from (
+ select unnest(case
+ when a in ('All staff','Teams') then array['all-staff']
+ when a='Leaders and managers' then array['executive','managers','supervisors']
+ when a='Supervisors and managers' then array['supervisors','managers']
+ when a in ('Executives','Executive leadership') then array['executive']
+ when a in ('Managers','Managers and directors') then array['managers']
+ when a='Supervisors' then array['supervisors']
+ when a='Policy and program professionals' then array['policy-program']
+ when a='Licensing, investigations and program integrity' then array['licensing-integrity']
+ when a='Eligibility and direct public service' then array['eligibility-public']
+ when a='Data, research and evaluation' then array['data-research']
+ when a='Finance, contracts and grants' then array['finance-contracts']
+ when a='Enterprise professional services' then array['enterprise-services']
+ when a='Administrative and technical support' then array['admin-support']
+ when a='Technology partners' then array['technology-partners']
+ else array['all-staff'] end) as label from unnest(declared) a
+ union select j.job_family_id from resource_job_families j where j.resource_id=resource and j.written_for and coalesce(cardinality(declared),0)=0
+ ) normalized
+$$;
 -- Group imported document-page excerpts under their source; retain every URL, body and passage.
 with changed as (
  update resources child set parent_id=parent.id,position=substring(child.slug from '-pdf-page-([0-9]+)$')::int
@@ -137,7 +159,7 @@ with curated(slug,home) as (values
  when r.competency_id in ('leading-outside','tribes-community') then 'communities-partnerships'
  else 'culture-communication' end) as primary_home,
  array(select distinct x from unnest(array[r.topic_id,r.competency_id] || array(select rc.competency_id from resource_competencies rc where rc.resource_id=r.id)) x where x is not null) as topic_tags,
- case when cardinality(r.audience)>0 then r.audience else array['not-specified'] end as audience_tags,
+ catalog_audience_tags(r.id,r.audience) as audience_tags,
  r.kind as resource_type,
  case when r.kind in ('job_aid','tool','checklist','question_bank') then 'use-a-tool'
  when r.kind in ('practice_note','public_practice') then 'practice-and-reflect'
