@@ -1,5 +1,5 @@
 /**
- * Load the job family tags into the database: the eleven competencies, the ten job families with their typical
+ * Load the job family tags into the database: the eleven competencies, the eleven job families with their typical
  * roles, each resource's competencies, and its depth for every family (computed from the brief's matrix).
  *   node scripts/workforce/load.ts
  * Runs after scripts/kb/load-blocks.ts, which links block items to resources. Reads data/workforce/tags.json.
