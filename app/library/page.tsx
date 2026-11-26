@@ -1,3 +1,4 @@
+import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
 import { databaseConfigured, sql } from "@/lib/db";
 import { browse } from "@/lib/kb/resources";
@@ -55,7 +56,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <div><span className="pill">{kindLabel(item.kind)}</span>{item.tier ? <span className={`pill ${item.tier}`}>{tierLabel(item.tier)}</span> : null}</div>
         <p>{item.summary.slice(0, 240)}</p>
       </li>)}</ul> : <>
-      <h2>Collections</h2>
+      <section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section><h2>Collections</h2>
       <ul className="cards">{collections.map(c => <li className="card" key={c.id}><h3>{c.title}</h3><p>{c.count.toLocaleString("en-US")} resources</p><Link className="more" href={`/library?collection=${c.id}`}>Open {c.title}</Link></li>)}</ul>
     </>}
   </div>;
