@@ -3,8 +3,8 @@ import { COMPETENCY_IDS, JOB_FAMILY_IDS, MATRIX, familyDepths } from "../lib/wor
 import { familyFromCookieHeader, parseFamily } from "../lib/workforce/family";
 
 describe("the job family by competency matrix", () => {
-  it("has ten families and eleven competencies, every cell filled", () => {
-    expect(JOB_FAMILY_IDS).toHaveLength(10);
+  it("has eleven families and eleven competencies, every cell filled", () => {
+    expect(JOB_FAMILY_IDS).toHaveLength(11);
     expect(COMPETENCY_IDS).toHaveLength(11);
     for (const f of JOB_FAMILY_IDS) for (const c of COMPETENCY_IDS) expect(["deep", "practice", "awareness"]).toContain(MATRIX[f][c]);
   });

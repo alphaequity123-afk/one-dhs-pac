@@ -6,6 +6,7 @@ export type LearningPath = { id: string; title: string; summary: string; familie
 // Familiar search terms help readers choose a family. They are not a classification register.
 // Family examples come from data/workforce/dhs-workforce-and-job-competencies.txt.
 export const ROLE_TERMS: Record<JobFamilyId, string[]> = {
+  "technology-partners": ["MNIT", "software engineer", "developer", "product", "UX", "designer", "IT", "security", "infrastructure", "accessibility"],
   executive: ["commissioner", "deputy", "assistant commissioner", "inspector general"],
   managers: ["Human Services Manager", "division director", "program manager"],
   supervisors: ["Human Services Supervisor", "program supervisor", "team supervisor"],
@@ -35,7 +36,7 @@ export const LEARNING_PATHS: LearningPath[] = [
     { slug: "ipe-12-policy-writing-equity-lens", purpose: "Identify the document's purpose, settled obligations and open choices." },
     { slug: "dc-s92-equity-in-policy-writing-and-guidance", purpose: "Compare a complete draft and revision while preserving conditions and responsibilities." },
   ], practice: { href: "/practice/gp-2", title: "Review a form or policy change", purpose: "Apply the learning to an example or an appropriate draft." } },
-  { id: "design-service", title: "Design a program or service", summary: "Design a DSD form, process or service change with people with disabilities; examine choice, communication access and avoidable work for the person.", families: ["policy-program", "eligibility-public", "managers"], steps: [
+  { id: "design-service", title: "Design a program or service", summary: "Design a DSD form, process or service change with people with disabilities; examine choice, communication access and avoidable work for the person.", families: ["technology-partners", "policy-program", "eligibility-public", "managers"], steps: [
     { slug: "ipe-04-person-centered-systems", purpose: "Recognize how systems shape a person's choices and experience." },
     { slug: "ipe-13-program-service-design", purpose: "Identify design decisions, invite relevant experience and examine burdens." },
   ], practice: { href: "/practice?topic=gp-1", title: "Plan a program or service", purpose: "Develop the next design question and identify who needs to contribute." } },
@@ -51,7 +52,7 @@ export const LEARNING_PATHS: LearningPath[] = [
     { slug: "dc-l4-leading-deia-as-systems-change-not-a-one-time-ev", purpose: "Connect learning and everyday decisions with continuing organizational improvement." },
     { slug: "dc-l91-leading-equity-through-organizational-change", purpose: "Follow a change from its purpose through implementation and review." },
   ], practice: { href: "/practice/measurement?area=measurement&task=evaluation-plan", title: "Plan how to learn from results", purpose: "Distinguish activity from outcomes and identify the evidence a next decision needs." } },
-  { id: "communicate-accessibly", title: "Make information and meetings accessible", summary: "Prepare usable DSD letters, guidance, meetings and training with accessible formats, language support and ways to participate.", families: ["admin-support", "enterprise-services", "data-research", "eligibility-public"], steps: [
+  { id: "communicate-accessibly", title: "Make information and meetings accessible", summary: "Prepare usable DSD letters, guidance, meetings and training with accessible formats, language support and ways to participate.", families: ["technology-partners", "admin-support", "enterprise-services", "data-research", "eligibility-public"], steps: [
     { slug: "plain-language-in-human-services", purpose: "Identify the action, timing and help a reader needs." },
     { slug: "dc-s62-accessible-word-documents", purpose: "Build meaningful document structure and examine whether people can use it." },
   ], practice: { href: "/practice?topic=gp-8", title: "Plan a meeting or training", purpose: "Connect usable materials with participation and communication needs." } },
