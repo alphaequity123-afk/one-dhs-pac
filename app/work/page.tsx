@@ -57,6 +57,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <section className="work-context" aria-labelledby="work-context-title">
         <h2 id="work-context-title">Resources for {info.title.toLowerCase()}</h2>
         <p className="meta">{info.typical_roles}</p>
+        {["policy-program", "licensing-integrity", "data-research", "finance-contracts", "managers", "supervisors"].includes(info.id) ? <p>For waiver, rate and program changes, start with the <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> or the <Link href="/practice/analysis-toolkit">analysis toolkit</Link>.</p> : null}
         <a href="#job-family">Change role or choose All staff</a>
       </section>
       <LearningPathways family={family} />
