@@ -1,3 +1,4 @@
+import { projectPracticeResource } from "../workplace/project-practice-evidence";
 import { pilotResource } from "../workplace/pilot-evidence";
 import { repairResourceSources } from "./external-link-repairs";
 import { consolidatedSlug } from "./consolidated-slugs";
@@ -22,7 +23,7 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
   left join resources parent on parent.id = r.parent_id`;
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
-  const local = pilotResource(slug); if (local) return repairResourceSources(local);
+  const local = projectPracticeResource(slug) ?? pilotResource(slug); if (local) return repairResourceSources(local);
   const db = sql();
   let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
   const canonical=consolidatedSlug(slug);
@@ -37,6 +38,7 @@ export async function getResourceById(id: string): Promise<ResourceRow | undefin
 }
 
 export async function publishedChildren(parentId: string) {
+  if (parentId.startsWith("00000000-d5d3-4000-8000-")) return [];
   return sql()<Array<{ slug: string; title: string; summary: string }>>`
     select slug, title, summary from resources where parent_id = ${parentId} and status = 'published' order by position, title`;
 }
