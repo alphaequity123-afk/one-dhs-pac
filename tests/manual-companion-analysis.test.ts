@@ -1,0 +1,28 @@
+import { describe,it,expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { compareAggregates,costRange,csv,parseCsv,protectedRate,readAggregates,representation,riskComparison,scanText,scenarioDifference,scoreCoverage,thresholdValue,wilson } from '@/lib/manual-companion/analysis';
+import { emptyWorkspace,importWorkspace,safeSourceUrl } from '@/lib/manual-companion/workspace';
+import catalog from '@/data/manual-companion/catalog.json';
+describe('companion aggregate analysis',()=>{
+ it('reads quoted commas, escaped quotes, CRLF and quoted newlines',()=>{expect(parseCsv('name,note\r\n"A, B","said ""yes""\nnext"\r\n')).toEqual([['name','note'],['A, B','said "yes"\nnext']]);});
+ it('rejects truncated quoted fields, unexpected columns and extra case information',()=>{expect(()=>parseCsv('a,"x')).toThrow();expect(()=>readAggregates('name,date_of_birth\nA,2000')).toThrow(/template/);expect(()=>readAggregates(catalog.sampleCsv+'extra\n')).toThrow(/columns/);});
+ it('rejects duplicate agency rows rather than inflating agency count',()=>{const lines=catalog.sampleCsv.trim().split('\n');expect(()=>readAggregates(catalog.sampleCsv+lines[1])).toThrow(/one row/);});
+ it('rejects invalid, negative and fractional counts and inconsistent totals',()=>{for(const bad of ['-1','Infinity','2.5'])expect(()=>readAggregates(catalog.sampleCsv.replace('2400,40',bad+',40'))).toThrow(/people served/);expect(()=>readAggregates(catalog.sampleCsv.replace('180,12','10,12'))).toThrow(/exceed/);});
+ it('keeps blank values unknown and allows fractional FTE',()=>{const rows=readAggregates(catalog.sampleCsv.replace('2400,40',',40.5'));expect(compareAggregates(rows,'delivery_model',6)[0].people).toBe('Not provided');});
+ it('groups safely even when a category resembles an object prototype key',()=>{const rows=readAggregates(catalog.sampleCsv.replace('County,County,Metro','County,__proto__,Metro'));expect(compareAggregates(rows,'delivery_model',6).some(r=>r.group==='__proto__')).toBe(true);});
+ it('does not manufacture a pooled median from agency medians',()=>{const rows=compareAggregates(readAggregates(catalog.sampleCsv),'delivery_model',6);expect(rows.find(r=>r.group==='County')?.assignment).toBe('9–21 days (range of agency medians)');});
+ it('hides small numerators, denominators and complements consistently including zero',()=>{for(const [x,n] of [[1,100],[99,100],[0,100],[2,3]])expect(protectedRate(x,n,6)).toMatch(/Hidden/);expect(protectedRate(null,100,6)).toBe('Not provided');expect(protectedRate(0,0,6)).toBe('No events recorded');});
+ it('computes a known Wilson interval and rejects invalid inputs',()=>{const w=wilson(50,100)!;expect(w[1]).toBeCloseTo(.40383,4);expect(w[2]).toBeCloseTo(.59617,4);expect(wilson(11,10)).toBeNull();expect(wilson(0,0)).toBeNull();});
+ it('handles zeros in outcomes explicitly instead of emitting an infinite ratio',()=>{expect(riskComparison('0','100','50','100',6)).toMatch(/Hidden/);expect(()=>riskComparison('101','100','50','100',6)).toThrow(/exceed/);expect(riskComparison('50','100','25','100',6)).toMatch(/Risk ratio 2.00/);});
+ it('validates shares, thresholds and practice amounts',()=>{expect(()=>representation('101','20')).toThrow();expect(representation('0','20')).toContain('0.00');expect(()=>thresholdValue('0')).toThrow();expect(()=>scenarioDifference('-1','10')).toThrow();expect(scenarioDifference('15','10')).toMatch(/^5 above/);});
+ it('withholds totals for incomplete scorecards and uses the full denominator',()=>{expect(scoreCoverage(['a','b'],{a:'5'},{a:'1',b:'1'})).toEqual({completed:1,total:2,percent:null});expect(scoreCoverage(['a','b'],{a:'5',b:'3'},{a:'1',b:'1'}).percent).toBe(80);});
+ it('validates cost order and preserves unknown estimates',()=>{expect(()=>costRange('100','50','200')).toThrow();expect(costRange('','100','')).toBe('Open question / $100 / Open question');});
+ it('escapes CSV fields and formula-leading values',()=>{expect(csv([['=1+1','A,"B"','@sum(A1)']])).toBe('"\'=1+1","A,""B""","\'@sum(A1)"');});
+ it('a word scan reports matches without assigning a review rating',()=>{const result=scanText('Interpreter available. Submit DHS-1234 within 30 days.');expect(result.hits.lang).toBe(1);expect(result.forms).toEqual(['DHS-1234']);expect(result.days).toEqual(['30 days']);expect(result).not.toHaveProperty('ratings');});
+});
+describe('companion workspace boundary',()=>{
+ it('round-trips the current format without altering saved work',()=>{const w=emptyWorkspace();w.fields['scope.question']='A useful question';expect(importWorkspace(JSON.stringify(w))).toEqual(w);});
+ it('rejects old unversioned, malformed and oversized files',()=>{for(const t of ['{}','{','x'.repeat(2_000_001)])expect(()=>importWorkspace(t)).toThrow();});
+ it('rejects imported script links, prototype keys and invalid calculation fields',()=>{const w=emptyWorkspace();w.fields['weight.Quality']='NaN';expect(()=>importWorkspace(JSON.stringify(w))).toThrow();expect(()=>importWorkspace('{"version":1,"fields":{"__proto__":"x"},"done":[],"reviews":[],"issues":[],"positions":[],"costs":[]}')).toThrow();expect(safeSourceUrl('javascript:alert(1)')).toBeNull();expect(safeSourceUrl('https://mn.gov/dhs')).toBe('https://mn.gov/dhs');});
+ it('does not render raw imported HTML or send personal work to a server',()=>{const component=readFileSync('components/manual-companion.tsx','utf8');expect(component).not.toMatch(/dangerouslySetInnerHTML|fetch\(|localStorage|sessionStorage|XMLHttpRequest/);expect(component).toContain('importWorkspace(await file.text())');expect(component).toContain('Download workspace (JSON)');});
+});
