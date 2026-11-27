@@ -1,0 +1,3089 @@
+[
+  {
+    "id": "privilege-class-and-unearned-advantage",
+    "label": "Privilege, Class, and Unearned Advantage",
+    "introduction": "This topic helps staff understand how workplace habits reflect the defaults set by those in power, how social class influences participation, and how to identify and address unearned advantages in processes fairly. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "social class and privilege",
+      "unearned advantage in workplace",
+      "classism and institutional bias",
+      "default norms and power",
+      "class-related participation barriers"
+    ],
+    "terms": [
+      {
+        "term": "Default Norm",
+        "definition": "A default norm is an unspoken expectation or habit in a workplace process that reflects the assumptions and preferences of those who designed it, often benefiting some groups over others.",
+        "example": "A meeting time set during standard work hours assumes all participants have flexible schedules, which may disadvantage those with caregiving responsibilities.",
+        "distinction": "Default norms differ from explicit rules; they are implicit and often unnoticed unless examined for fairness.",
+        "aliases": [],
+        "source_slug": "dc-i9-culture-power-and-privilege"
+      },
+      {
+        "term": "Unearned Advantage",
+        "definition": "Unearned advantage refers to benefits or easier routes in a process that some individuals receive due to their social position or identity, rather than their effort or merit.",
+        "example": "An employee with insider knowledge navigates a promotion process more easily than others who must learn the unwritten rules.",
+        "distinction": "Unearned advantage is not about individual effort but about systemic factors that create unequal opportunities.",
+        "aliases": [],
+        "source_slug": "div-i06-classism"
+      }
+    ],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "dc-i9-culture-power-and-privilege",
+        "title": "Culture, influence and whose default becomes the rule",
+        "href": "/r/dc-i9-culture-power-and-privilege"
+      },
+      {
+        "slug": "ic-c11",
+        "title": "Power in the room",
+        "href": "/r/ic-c11"
+      },
+      {
+        "slug": "div-i06-classism",
+        "title": "Social Class, Classism, and the Myth of a Level Playing Field",
+        "href": "/r/div-i06-classism"
+      }
+    ]
+  },
+  {
+    "id": "race-and-talking-about-race",
+    "label": "Race and Talking About Race",
+    "introduction": "This topic supports staff in recognizing how racial privilege and institutional power shape decisions and practices, and how to assess and advance anti-racism work responsibly within DHS. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "racial equity in workplace",
+      "anti-racism practices",
+      "institutional racial power",
+      "addressing racial privilege",
+      "racial justice in DHS"
+    ],
+    "terms": [
+      {
+        "term": "Tokenism",
+        "definition": "Tokenism is the superficial inclusion of marginalized individuals to signal diversity without granting them meaningful influence, support, or decision-making power.",
+        "example": "Including one person of color on a committee mainly for appearances, without involving them in key decisions.",
+        "distinction": "Tokenism differs from genuine inclusion, which involves shared power and accountability.",
+        "aliases": [],
+        "source_slug": "anti-racism-resource"
+      },
+      {
+        "term": "Anti-Racism Continuum",
+        "definition": "A framework describing stages of institutional response to racism, from exclusion and compliance to affirming, transforming, and full inclusion, used to assess practices rather than people.",
+        "example": "An agency moves from compliance by having policies against discrimination to transforming by restructuring decision-making to share power with communities of color.",
+        "distinction": "The continuum describes institutional characteristics and practices, not individual attitudes or scores.",
+        "aliases": [],
+        "source_slug": "anti-racism-resource"
+      },
+      {
+        "term": "Race",
+        "definition": "A social classification shaped by history and power, often organized around perceived physical characteristics and ancestry. Its social consequences are real even though racial categories do not define fixed biological types.",
+        "example": "A review asks how racial categories and racialized judgments have shaped access to an opportunity.",
+        "distinction": "Race is distinct from ethnicity, nationality and an individual's cultural practices; none can be reliably inferred from appearance.",
+        "aliases": [],
+        "source_slug": "anti-racism-resource"
+      },
+      {
+        "term": "Racism",
+        "definition": "Ideas, practices and institutional arrangements that create or sustain racial hierarchy and unequal power or opportunity. It can operate through interpersonal conduct and through systems.",
+        "example": "A team examines how a repeated selection rule and its administration disadvantage a racial group.",
+        "distinction": "A disparity warrants careful inquiry; it does not by itself establish every cause, an individual motive or a legal finding.",
+        "aliases": [],
+        "source_slug": "anti-racism-resource"
+      },
+      {
+        "term": "Anti-racism",
+        "definition": "Ongoing action to identify and change practices and arrangements that sustain racial inequity, with attention to power, evidence and accountability.",
+        "example": "A responsible team examines a racial barrier in its process, changes a justified feature and reviews the effects.",
+        "distinction": "A stated intention or one training activity is not evidence that inequity has been reduced.",
+        "aliases": [
+          "antiracism"
+        ],
+        "source_slug": "anti-racism-resource"
+      },
+      {
+        "term": "Colorism",
+        "definition": "Bias or unequal treatment associated with skin tone, often privileging lighter skin within or across racial and ethnic groups.",
+        "example": "A review questions why darker skin is repeatedly associated with less professional imagery in a publication.",
+        "distinction": "Colorism relates to racism but specifically concerns skin-tone hierarchy; do not infer a person's experiences from complexion.",
+        "aliases": [
+          "skin-tone bias"
+        ],
+        "source_slug": "div-i05-colorism"
+      }
+    ],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "anti-racism-resource",
+        "title": "Anti-Racism as Ordinary Work",
+        "href": "/r/anti-racism-resource"
+      },
+      {
+        "slug": "div-i05-colorism",
+        "title": "Colorism and Skin-Tone Bias",
+        "href": "/r/div-i05-colorism"
+      },
+      {
+        "slug": "div-a04-epistemic-injustice",
+        "title": "Epistemic Injustice: Whose Knowledge Counts?",
+        "href": "/r/div-a04-epistemic-injustice"
+      }
+    ]
+  },
+  {
+    "id": "protected-classes-and-civil-rights-law",
+    "label": "Protected Classes and Civil Rights Law",
+    "introduction": "This topic helps staff understand protected classes under civil rights law and how equal opportunity functions both as a legal recourse and a proactive lens in workplace decisions, hiring, and services. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "Equal opportunity employment",
+      "Minnesota Human Rights Act protections",
+      "Civil rights protected groups",
+      "Employment discrimination classes"
+    ],
+    "terms": [
+      {
+        "term": "Protected Class",
+        "definition": "A characteristic or status covered by a particular antidiscrimination law or policy in a specified setting. The relevant provision determines the coverage and conditions.",
+        "example": "A staff member checks which provision applies to an employment or public-service concern rather than assuming every setting uses the same list.",
+        "distinction": "Protected classes are about characteristics covered by law, not a list of people who deserve respect or special treatment.",
+        "aliases": [
+          "protected characteristic",
+          "protected status"
+        ],
+        "source_slug": "dc-s7-protected-classes-under-the-minnesota-human-righ"
+      }
+    ],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "equal-opportunity-in-employment",
+        "title": "Equal Opportunity in Employment — the Door and the Lens",
+        "href": "/r/equal-opportunity-in-employment"
+      },
+      {
+        "slug": "dc-s7-protected-classes-under-the-minnesota-human-righ",
+        "title": "Protected classes under the Minnesota Human Rights Act",
+        "href": "/r/dc-s7-protected-classes-under-the-minnesota-human-righ"
+      },
+      {
+        "slug": "covering-the-hidden-assault-on-our-civil-rights",
+        "title": "Covering: The Hidden Assault on Our Civil Rights",
+        "href": "/r/covering-the-hidden-assault-on-our-civil-rights"
+      }
+    ]
+  },
+  {
+    "id": "intersectionality",
+    "label": "Intersectionality",
+    "introduction": "This topic helps staff understand how multiple social identities and systemic conditions interact to shape experiences, enabling more nuanced inquiry and practical responses without assumptions based on identity labels. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "Intersectional analysis",
+      "Disability justice and intersectionality",
+      "Multiple identity interactions",
+      "Complex barriers in equity"
+    ],
+    "terms": [
+      {
+        "term": "Intersectionality",
+        "definition": "A framework for examining how systems of power and inequality interact through social positions such as race, gender, disability and class, shaping experiences that a single-category analysis can miss.",
+        "example": "An analysis examines how racialized expectations, gendered assumptions and an inaccessible process interact, rather than adding separate identity labels.",
+        "distinction": "Intersectionality is not simply counting identities or creating checklists but analyzing how conditions and power interact.",
+        "aliases": [
+          "intersectional framework"
+        ],
+        "source_slug": "dc-l14-disability-justice-and-intersectionality"
+      },
+      {
+        "term": "Intersectional Discrimination",
+        "definition": "Discrimination understood through interacting systems and social positions, where analyzing each category separately can miss the particular pattern of exclusion.",
+        "example": "A workplace policy may unintentionally disadvantage Black women differently than Black men or white women.",
+        "distinction": "This is an analytical concept. A learning example does not establish a legal finding or determine an individual experience.",
+        "aliases": [],
+        "source_slug": "div-a03-intersectional-discrimination"
+      }
+    ],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "dc-l14-disability-justice-and-intersectionality",
+        "title": "Disability justice and intersectionality",
+        "href": "/r/dc-l14-disability-justice-and-intersectionality"
+      },
+      {
+        "slug": "div-a03-intersectional-discrimination",
+        "title": "Intersectional Discrimination: Advanced Case Analysis",
+        "href": "/r/div-a03-intersectional-discrimination"
+      },
+      {
+        "slug": "dc-s9-intersectionality-in-everyday-work",
+        "title": "Intersectionality in everyday work",
+        "href": "/r/dc-s9-intersectionality-in-everyday-work"
+      }
+    ]
+  },
+  {
+    "id": "disability-history-and-the-rights-movement",
+    "label": "Disability History and Rights",
+    "introduction": "This topic helps you understand key moments and laws in disability history, clarifying how past advocacy shapes current organizational duties and questions about inclusion, equity, and accessibility in public human-services work. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "disability rights movement",
+      "disability history overview",
+      "disability civil rights",
+      "disability advocacy history"
+    ],
+    "terms": [
+      {
+        "term": "Americans with Disabilities Act (ADA)",
+        "definition": "A federal disability civil-rights law addressing discrimination and access across several settings. Its titles, definitions and conditions matter when identifying an actual duty.",
+        "example": "The source course distinguishes employment questions from state and local public-service questions and identifies the appropriate responsible office.",
+        "distinction": "This learning definition is not a compliance determination or a complete account of the law.",
+        "aliases": [
+          "ADA",
+          "Americans with Disabilities Act"
+        ],
+        "source_slug": "di-rights-policy-and-organizational-duties"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "di-rights-policy-and-organizational-duties",
+        "title": "Disability Rights, Policy and Organizational Duties",
+        "href": "/r/di-rights-policy-and-organizational-duties"
+      },
+      {
+        "slug": "dc-l13-disability-history-and-the-disability-rights-mov",
+        "title": "Disability history and the disability rights movement",
+        "href": "/r/dc-l13-disability-history-and-the-disability-rights-mov"
+      },
+      {
+        "slug": "dc-s11-disability-history-in-minnesota-and-the-u-s",
+        "title": "Disability history in Minnesota and the U.S.",
+        "href": "/r/dc-s11-disability-history-in-minnesota-and-the-u-s"
+      }
+    ]
+  },
+  {
+    "id": "models-of-disability-and-ableism",
+    "label": "Disability Models and Ableism",
+    "introduction": "Explore medical, social and rights-based perspectives on disability and the questions each brings to health, barriers, agency and participation. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "disability perspectives",
+      "models of disability",
+      "understanding ableism",
+      "disability frameworks"
+    ],
+    "terms": [
+      {
+        "term": "Medical Model of Disability",
+        "definition": "Focuses on an individual’s health condition and treatment needs, emphasizing diagnosis and clinical care as central to understanding disability.",
+        "example": "A health professional assessing pain to determine treatment options.",
+        "distinction": "Its emphasis is health conditions and clinical responses; that emphasis can leave environmental barriers underexamined without making health care and barrier removal incompatible.",
+        "aliases": [],
+        "source_slug": "dc-s12-models-of-disability-medical-social-and-rights-b"
+      },
+      {
+        "term": "Social Model of Disability",
+        "definition": "Views disability as arising from physical, communication, or organizational barriers in the environment that restrict participation, rather than from the individual’s condition alone.",
+        "example": "Identifying inaccessible building entrances as a barrier to participation.",
+        "distinction": "Does not negate the importance of health needs but shifts focus to removing barriers.",
+        "aliases": [],
+        "source_slug": "dc-s12-models-of-disability-medical-social-and-rights-b"
+      },
+      {
+        "term": "Rights-Based Model of Disability",
+        "definition": "Emphasizes dignity, agency, and equal participation as rights holders, focusing on legal duties and respectful inclusion rather than solely on compliance or care.",
+        "example": "Ensuring a person has meaningful input in decisions affecting their services.",
+        "distinction": "This perspective emphasizes rights, agency and duties; it is not a determination of a particular legal entitlement.",
+        "aliases": [],
+        "source_slug": "dc-s12-models-of-disability-medical-social-and-rights-b"
+      },
+      {
+        "term": "Ableism",
+        "definition": "Assumptions, practices and systems that privilege particular bodies or minds and devalue or exclude disabled people.",
+        "example": "A process treats a single way of communicating as proof of competence instead of examining the relevant work.",
+        "distinction": "Ableism is broader than an individual insult or a missing technical feature; identify the actual barrier without assuming a person's needs.",
+        "aliases": [],
+        "source_slug": "ipe-02-disability-culture-justice"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "di-models-and-perspectives",
+        "title": "Disability Models and Perspectives",
+        "href": "/r/di-models-and-perspectives"
+      },
+      {
+        "slug": "ipe-02-disability-culture-justice",
+        "title": "Disability culture and disability justice",
+        "href": "/r/ipe-02-disability-culture-justice"
+      },
+      {
+        "slug": "dc-s12-models-of-disability-medical-social-and-rights-b",
+        "title": "Models of disability: medical, social, and rights-based",
+        "href": "/r/dc-s12-models-of-disability-medical-social-and-rights-b"
+      }
+    ]
+  },
+  {
+    "id": "person-centered-practice-and-informed-choice",
+    "label": "Person-centered practice and informed choice",
+    "introduction": "Explore person-centered planning, informed choice and equitable access. Ask about the person's priorities while keeping actual service, consent and accommodation responsibilities clear. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "individualized support",
+      "access needs inquiry",
+      "supported decision-making",
+      "equitable access",
+      "dignity of risk"
+    ],
+    "terms": [
+      {
+        "term": "Equitable access",
+        "definition": "Providing adjustments or supports so that a person has the same real chance to meet a requirement, recognizing that equal treatment does not always produce equal opportunity.",
+        "example": "Adjusting an intake process to accommodate a person's communication needs without requiring a diagnosis.",
+        "distinction": "Equitable access differs from equal treatment, which applies the same process to everyone regardless of differing needs.",
+        "aliases": [],
+        "source_slug": "di-access-needs-and-individualized-support"
+      },
+      {
+        "term": "Person-centered planning",
+        "definition": "Planning that centers the person's priorities, preferences and participation in decisions about support, while keeping actual roles and applicable requirements clear.",
+        "example": "Asking a participant how they want their helper to participate during a planning conversation.",
+        "distinction": "Person-centered planning and supported decision-making can work together, but are distinct practices.",
+        "aliases": [
+          "person-centred planning"
+        ],
+        "source_slug": "di-access-needs-and-individualized-support"
+      },
+      {
+        "term": "Informed choice",
+        "definition": "A choice made by a person who has usable information, sufficient time, and the freedom to say no, respecting their autonomy and dignity of risk.",
+        "example": "Explain options in a usable way, invite questions, allow time and check whether your explanation was clear without turning the exchange into a test.",
+        "distinction": "Usable information, understanding and freedom from pressure support choice; a brief exchange does not establish every formal consent requirement.",
+        "aliases": [],
+        "source_slug": "di-access-needs-and-individualized-support"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "di-access-needs-and-individualized-support",
+        "title": "Access Needs and Individualized Support",
+        "href": "/r/di-access-needs-and-individualized-support"
+      },
+      {
+        "slug": "dc-s29-culturally-responsive-person-centered-planning",
+        "title": "Culturally responsive person-centered planning",
+        "href": "/r/dc-s29-culturally-responsive-person-centered-planning"
+      },
+      {
+        "slug": "dc-i59-culturally-responsive-person-centered-planning-i",
+        "title": "Culturally responsive person-centered planning in depth",
+        "href": "/r/dc-i59-culturally-responsive-person-centered-planning-i"
+      }
+    ]
+  },
+  {
+    "id": "olmstead-and-integrated-settings",
+    "label": "Olmstead and integrated settings",
+    "introduction": "This topic guides staff to recognize meaningful community integration beyond physical location. It focuses on real opportunities, individual choice, and supports that enable participation in integrated settings aligned with Minnesota’s Olmstead Plan. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "community integration",
+      "HCBS settings rule",
+      "most integrated setting",
+      "community living supports",
+      "disability rights integration"
+    ],
+    "terms": [
+      {
+        "term": "Meaningful community integration",
+        "definition": "Opportunities for a person to participate, contribute, and belong in community settings that reflect their own choices and purposes, not just physical presence.",
+        "example": "A person choosing to attend a neighborhood seed exchange and actively participating in the event.",
+        "distinction": "Being physically present in a community does not guarantee meaningful integration or choice.",
+        "aliases": [],
+        "source_slug": "dc-s24-integrated-settings-and-community-living"
+      },
+      {
+        "term": "HCBS settings rule",
+        "definition": "Federal setting requirements for specified Medicaid home and community-based services, including qualities relating to integration, choice and autonomy. Different provisions have specific scopes and conditions.",
+        "example": "A staff member identifies the applicable setting requirements and refers an unresolved restriction question through the responsible process.",
+        "distinction": "This overview does not authorize a rights modification, approve a setting or replace the full requirements.",
+        "aliases": [],
+        "source_slug": "dc-s24-integrated-settings-and-community-living"
+      },
+      {
+        "term": "Most integrated setting",
+        "definition": "A concept concerning opportunities to interact with people without disabilities and participate in community life. Applying it to an actual arrangement requires attention to the person and the relevant legal and service context.",
+        "example": "Compare real participation opportunities and available supports with the person rather than judging integration from an address alone.",
+        "distinction": "A program label, location or practice comparison alone does not establish legal compliance or authorize an individual placement.",
+        "aliases": [],
+        "source_slug": "dc-l12-leading-toward-the-most-integrated-setting"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "dc-s24-integrated-settings-and-community-living",
+        "title": "Integrated settings and community living",
+        "href": "/r/dc-s24-integrated-settings-and-community-living"
+      },
+      {
+        "slug": "dc-l12-leading-toward-the-most-integrated-setting",
+        "title": "Leading toward the most integrated setting",
+        "href": "/r/dc-l12-leading-toward-the-most-integrated-setting"
+      },
+      {
+        "slug": "dc-s23-minnesota-s-olmstead-plan-for-staff",
+        "title": "Minnesota's Olmstead Plan for staff",
+        "href": "/r/dc-s23-minnesota-s-olmstead-plan-for-staff"
+      }
+    ]
+  },
+  {
+    "id": "equity-equality-and-core-terms",
+    "label": "Equity, Equality, and Core Terms",
+    "introduction": "This topic helps staff understand key distinctions between equality, equity, and fairness to improve how opportunities and resources are offered and accessed, ensuring thoughtful, reasoned decisions in public service work. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equity vs equality",
+      "fairness concepts",
+      "equal opportunity terms",
+      "resource equity",
+      "accessibility distinctions"
+    ],
+    "terms": [
+      {
+        "term": "Equality",
+        "definition": "Equal standing, rights or consideration; in some uses, the same treatment or allocation. The intended meaning matters when comparing options.",
+        "example": "Giving every applicant the same form to apply for a service regardless of their background.",
+        "distinction": "Equal standing does not require every method to be identical; distinguish the goal from the means used to pursue it.",
+        "aliases": [],
+        "source_slug": "div-f10-equality-equity-fairness"
+      },
+      {
+        "term": "Equity",
+        "definition": "Equity considers the barriers individuals face and adjusts supports or methods to create meaningful, usable opportunities, rather than identical treatment for all.",
+        "example": "Providing alternative formats or assistance for completing an application to accommodate different needs.",
+        "distinction": "Equity differs from equality by focusing on usability and access, not identical resources or treatment.",
+        "aliases": [],
+        "source_slug": "dc-s3-equity-vs-equality"
+      },
+      {
+        "term": "Fairness",
+        "definition": "Fairness involves making decisions based on reasons that affected people can examine and understand, balancing competing concerns and preserving dignity without revealing private information.",
+        "example": "Explaining why one service option was chosen over another by describing tradeoffs in access and burden.",
+        "distinction": "Fairness requires transparent, reasoned explanations rather than assumptions or undisclosed motives.",
+        "aliases": [],
+        "source_slug": "div-f10-equality-equity-fairness"
+      }
+    ],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "div-f10-equality-equity-fairness",
+        "title": "Equality, Equity, and Fairness: A Conceptual Introduction",
+        "href": "/r/div-f10-equality-equity-fairness"
+      },
+      {
+        "slug": "dc-s3-equity-vs-equality",
+        "title": "Equity vs. equality",
+        "href": "/r/dc-s3-equity-vs-equality"
+      },
+      {
+        "slug": "dsd-racism-history-and-present",
+        "title": "History leaves a trail",
+        "href": "/learn/racism-and-antiracism/history-and-present"
+      }
+    ]
+  },
+  {
+    "id": "how-systems-and-neutral-rules-create-unequal-outcomes",
+    "label": "Systems and Neutral Rules Impact",
+    "introduction": "This topic helps you understand how institutional habits and neutral rules can unintentionally create unequal outcomes. It guides you to identify, review, and fairly adjust these defaults to improve access and equity in your work. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "neutral rules and inequity",
+      "institutional defaults and fairness",
+      "unequal outcomes from systems",
+      "impact of neutral policies",
+      "equity in institutional rules"
+    ],
+    "terms": [
+      {
+        "term": "Effect versus Intent",
+        "definition": "Effect concerns what a practice does; intent concerns its purpose. Equity inquiry examines effects without assuming motives from outcomes alone.",
+        "example": "A neutral hiring policy may unintentionally exclude certain groups even if no bias was intended.",
+        "distinction": "Neither a stated good intention nor an observed disparity settles every factual or legal question.",
+        "aliases": [],
+        "source_slug": "gc-structural-racism"
+      },
+      {
+        "term": "Equity Analysis Toolkit",
+        "definition": "A structured set of questions and criteria used to review policies or practices for their effects on different groups and to identify justified alternatives.",
+        "example": "Using the toolkit to assess if a scheduling rule disadvantages people with caregiving responsibilities.",
+        "distinction": "The toolkit supports evidence-based review but does not replace legal or civil rights processes.",
+        "aliases": [],
+        "source_slug": "gc-structural-racism"
+      }
+    ],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "dc-i68-whiteness-and-european-american-cultures",
+        "title": "European American cultures and the mainstream default",
+        "href": "/r/dc-i68-whiteness-and-european-american-cultures"
+      },
+      {
+        "slug": "how-it-shows-up-in-minnesota-human-services",
+        "title": "How It Shows Up in Minnesota Human Services",
+        "href": "/r/how-it-shows-up-in-minnesota-human-services"
+      },
+      {
+        "slug": "gc-structural-racism",
+        "title": "How Neutral Rules Can Produce Unequal Results",
+        "href": "/r/gc-structural-racism"
+      }
+    ]
+  },
+  {
+    "id": "your-role-in-equity-and-where-to-get-help",
+    "label": "Your Role in Equity",
+    "introduction": "This topic helps you understand your specific responsibilities as an equity champion, how to contribute effectively without becoming an unpaid educator, and when and where to seek formal support or escalate issues within DHS. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equity champion role",
+      "equity contribution process",
+      "where to get equity help",
+      "equity champion workflow"
+    ],
+    "terms": [],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "equity-champion-contribution-workflow",
+        "title": "Equity Champion Contribution Workflow",
+        "href": "/r/equity-champion-contribution-workflow"
+      },
+      {
+        "slug": "gc-equity-committee-roles",
+        "title": "Equity Committee and Unit Equity Team Roles",
+        "href": "/r/gc-equity-committee-roles"
+      },
+      {
+        "slug": "dc-t7-everyone-shapes-culture-not-just-leaders",
+        "title": "Everyone shapes culture, not just leaders",
+        "href": "/r/dc-t7-everyone-shapes-culture-not-just-leaders"
+      }
+    ]
+  },
+  {
+    "id": "program-purpose-the-dhs-equity-policy-and-executive-order-23-12",
+    "label": "DHS Equity Policy and EO 23-12",
+    "introduction": "This topic helps staff understand Executive Order 23-12 and the DHS Equity Policy, clarifying council roles, agency equity plans, and how staff contribute responsibly within their roles to equity efforts without creating new mandates. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "Executive Order 23-12 overview",
+      "DHS equity policy basics",
+      "One Minnesota Council roles",
+      "Community Council advisory role",
+      "agency equity plan support"
+    ],
+    "terms": [
+      {
+        "term": "Executive Order 23-12",
+        "definition": "The executive order, as issued, continues two statewide councils, supports agency-specific equity plans and assigns reporting responsibilities for equitable, inclusive and effective government.",
+        "example": "The order continues the One Minnesota Council and Community Council with distinct but connected roles.",
+        "distinction": "It sets statewide direction but does not provide a detailed daily checklist for every staff task.",
+        "aliases": [
+          "EO 23-12"
+        ],
+        "source_slug": "dc-s8-executive-order-23-12-for-staff"
+      },
+      {
+        "term": "One Minnesota Council",
+        "definition": "The council continued by Executive Order 23-12 with collaboration, monitoring and advisory roles and responsibility for the annual report described in the order.",
+        "example": "The council reviews agency plans and compiles statewide equity progress for reporting.",
+        "distinction": "Its role is distinct from the Community Council’s advisory and review functions.",
+        "aliases": [],
+        "source_slug": "dc-l3-executive-order-23-12-in-plain-language"
+      },
+      {
+        "term": "Community Council",
+        "definition": "An advisory council continued by EO 23-12 that provides community perspectives, collaborates with the One Minnesota Council, and reviews the annual equity report.",
+        "example": "The course distinguishes community advice and report review from an agency staff decision or an approval process.",
+        "distinction": "It advises and reviews but does not replace agency-specific equity analysis or staff responsibilities.",
+        "aliases": [],
+        "source_slug": "dc-s8-executive-order-23-12-for-staff"
+      }
+    ],
+    "outcome": "shared-understanding",
+    "sources": [
+      {
+        "slug": "dc-s8-executive-order-23-12-for-staff",
+        "title": "Executive Order 23-12 for staff",
+        "href": "/r/dc-s8-executive-order-23-12-for-staff"
+      },
+      {
+        "slug": "dc-l3-executive-order-23-12-in-plain-language",
+        "title": "Executive Order 23-12 in plain language",
+        "href": "/r/dc-l3-executive-order-23-12-in-plain-language"
+      },
+      {
+        "slug": "dc-l1-leading-equity-at-dsd-what-the-dhs-equity-policy",
+        "title": "Leading equity at DSD: what the DHS Equity Policy asks of leaders",
+        "href": "/r/dc-l1-leading-equity-at-dsd-what-the-dhs-equity-policy"
+      }
+    ]
+  },
+  {
+    "id": "disability-language-and-etiquette",
+    "label": "Disability Language and Etiquette",
+    "introduction": "This topic helps staff understand how to coordinate language assistance and disability access effectively, and practice respectful communication and etiquette to support full participation in meetings and services for people with disabilities. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "disability communication",
+      "disability etiquette",
+      "language and disability access",
+      "respectful disability interaction"
+    ],
+    "terms": [
+      {
+        "term": "Respectful Disability Etiquette",
+        "definition": "Respectful adult-to-adult interaction that speaks directly to the person, asks before helping, respects personal space and equipment, and follows the person's communication preferences.",
+        "example": "Asking before helping a person with a mobility device and speaking directly to them rather than their companion.",
+        "distinction": "Courtesy supports interaction but does not replace formal access, accommodation, or service responsibilities.",
+        "aliases": [],
+        "source_slug": "dc-s14-disability-etiquette-for-meetings-and-services"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "disability-and-language",
+        "title": "Disability and Language Together",
+        "href": "/r/disability-and-language"
+      },
+      {
+        "slug": "dc-s14-disability-etiquette-for-meetings-and-services",
+        "title": "Disability etiquette for meetings and services",
+        "href": "/r/dc-s14-disability-etiquette-for-meetings-and-services"
+      },
+      {
+        "slug": "dc-s17-intellectual-and-developmental-disabilities-resp",
+        "title": "Intellectual and developmental disabilities: respectful communication",
+        "href": "/r/dc-s17-intellectual-and-developmental-disabilities-resp"
+      }
+    ]
+  },
+  {
+    "id": "employment-first",
+    "label": "Employment First",
+    "introduction": "This topic helps staff understand how Employment First promotes competitive, integrated work as the primary and expected option for people with disabilities, supporting economic inclusion and informed employment conversations. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "competitive integrated employment",
+      "customized employment",
+      "economic inclusion in employment",
+      "employment expectation",
+      "work first approach"
+    ],
+    "terms": [
+      {
+        "term": "Competitive Integrated Employment",
+        "definition": "An employment concept involving competitive compensation, an integrated work setting and comparable opportunities. The applicable definition includes conditions beyond simply holding a job alongside nondisabled coworkers.",
+        "example": "A staff member examines pay, work setting and advancement opportunities rather than assuming a job title establishes competitive integrated employment.",
+        "distinction": "This learning overview is not an employment eligibility or compliance determination.",
+        "aliases": [
+          "CIE"
+        ],
+        "source_slug": "dsd-05-customized-employment"
+      },
+      {
+        "term": "Customized Employment",
+        "definition": "A tailored job development process that starts with a person's strengths and interests, negotiating job roles and conditions rather than fitting them into existing job descriptions.",
+        "example": "Creating a unique position for a person who excels at organizing inventory but cannot perform all tasks of a standard stock clerk role.",
+        "distinction": "It uses individual discovery and negotiation with an employer; job carving may be one approach and is not a synonym for the whole process.",
+        "aliases": [],
+        "source_slug": "dsd-05-customized-employment"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "dsd-06-benefits-assets-economic",
+        "title": "Benefits, Assets and Economic Stability",
+        "href": "/r/dsd-06-benefits-assets-economic"
+      },
+      {
+        "slug": "dsd-05-customized-employment",
+        "title": "Customized and Competitive Integrated Employment",
+        "href": "/r/dsd-05-customized-employment"
+      },
+      {
+        "slug": "employment-first-and-economic-inclusion",
+        "title": "Employment First and Economic Inclusion",
+        "href": "/r/employment-first-and-economic-inclusion"
+      }
+    ]
+  },
+  {
+    "id": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+    "label": "Non-apparent Disability Communities",
+    "introduction": "Explore varied disability experiences, including non-apparent disabilities, blind and low-vision access, Deaf access and mental health. Individual needs cannot be inferred from a label or appearance. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "invisible disabilities",
+      "brain injury support",
+      "blindness access",
+      "mental health inclusion",
+      "neurodiversity awareness"
+    ],
+    "terms": [],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "dc-s19-blind-and-low-vision-access",
+        "title": "Blind and low vision access",
+        "href": "/r/dc-s19-blind-and-low-vision-access"
+      },
+      {
+        "slug": "brain-injury-and-complex-disability",
+        "title": "Brain Injury and Complex Disability",
+        "href": "/r/brain-injury-and-complex-disability"
+      },
+      {
+        "slug": "dsd-08-brain-injury-practice",
+        "title": "Brain Injury: Practice Essentials",
+        "href": "/r/dsd-08-brain-injury-practice"
+      }
+    ]
+  },
+  {
+    "id": "positive-supports-and-reducing-restrictive-practices",
+    "label": "Positive Supports and Reducing Restrictive Practices",
+    "introduction": "This topic helps staff understand how to recognize and reduce restrictive practices by focusing on person-centered positive supports, clear communication, environmental adjustments, and appropriate documentation to promote safety and respect. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "positive support strategies",
+      "reducing restrictive interventions",
+      "person-centered supports",
+      "restraint alternatives"
+    ],
+    "terms": [
+      {
+        "term": "Emergency Use of Manual Restraint",
+        "definition": "A narrowly regulated emergency intervention addressed in the source course. Its use depends on all applicable legal, program and procedural conditions, not a glossary description.",
+        "example": "A practice case asks staff to identify the responsible procedure and verify its full conditions rather than treating distress as permission to restrain.",
+        "distinction": "This entry provides no operational authorization or technique. Positive supports, actual emergency duties, reporting and review remain distinct responsibilities.",
+        "aliases": [],
+        "source_slug": "dsd-positive-supports"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "di-de-escalation-without-coercion",
+        "title": "De-escalation Without Coercion",
+        "href": "/r/di-de-escalation-without-coercion"
+      },
+      {
+        "slug": "dsd-positive-supports",
+        "title": "Positive Supports and Reducing Restrictive Practices",
+        "href": "/r/dsd-positive-supports"
+      },
+      {
+        "slug": "dc-l18-positive-supports-and-reducing-restrictive-pract",
+        "title": "Positive supports and reducing restrictive practices",
+        "href": "/r/dc-l18-positive-supports-and-reducing-restrictive-pract"
+      }
+    ]
+  },
+  {
+    "id": "rights-of-people-receiving-services",
+    "label": "Rights of People Receiving Services",
+    "introduction": "This topic helps staff understand how to recognize and support the rights of people receiving services, focusing on clear communication, choice, complaint processes, and respecting individual care and privacy within the actual service context. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "service user rights",
+      "client rights in services",
+      "rights and complaints",
+      "person-centered rights"
+    ],
+    "terms": [],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "ipe-32-complaints-incident-learning",
+        "title": "Quality, Complaints and Incident Learning",
+        "href": "/r/ipe-32-complaints-incident-learning"
+      },
+      {
+        "slug": "dc-s30-rights-of-people-receiving-services",
+        "title": "Rights of people receiving services",
+        "href": "/r/dc-s30-rights-of-people-receiving-services"
+      }
+    ]
+  },
+  {
+    "id": "dignity-of-risk-and-supported-decision-making",
+    "label": "Dignity of Risk and Supported Decision-Making",
+    "introduction": "This topic helps staff understand how to respect individuals’ informed choices by balancing support, real risks, and actual responsibilities. It clarifies how to assist decision-making without overriding the person’s autonomy or confusing support with control. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "dignity of risk",
+      "supported decision making",
+      "risk and choice",
+      "decision support",
+      "alternatives to guardianship"
+    ],
+    "terms": [
+      {
+        "term": "Dignity of Risk",
+        "definition": "Respecting a person’s informed choices by acknowledging their right to take reasonable risks while providing appropriate support and maintaining clear responsibilities.",
+        "example": "Supporting Fenn’s choice to attend an evening event despite some travel uncertainties, while ensuring safety measures are considered.",
+        "distinction": "Dignity of risk is not neglect or abandonment; it differs from removing all risks or imposing staff preferences.",
+        "aliases": [],
+        "source_slug": "dc-s27-dignity-of-risk"
+      },
+      {
+        "term": "Supported Decision-Making",
+        "definition": "Assistance chosen by a person to help understand, consider, and communicate decisions without transferring legal authority or overriding the person’s choice.",
+        "example": "Avery asking Mika to explain appointment details and help list questions, without Mika deciding for Avery.",
+        "distinction": "Supported decision-making differs from guardianship or legal authority; it does not grant decision power to the supporter.",
+        "aliases": [],
+        "source_slug": "dc-l20-supported-decision-making-and-alternatives-to-gu"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "dc-s27-dignity-of-risk",
+        "title": "Dignity of risk",
+        "href": "/r/dc-s27-dignity-of-risk"
+      },
+      {
+        "slug": "dc-l19-dignity-of-risk-in-policy-and-program-decisions",
+        "title": "Dignity of risk in policy and program decisions",
+        "href": "/r/dc-l19-dignity-of-risk-in-policy-and-program-decisions"
+      },
+      {
+        "slug": "dc-l20-supported-decision-making-and-alternatives-to-gu",
+        "title": "Supported decision-making and alternatives to guardianship",
+        "href": "/r/dc-l20-supported-decision-making-and-alternatives-to-gu"
+      }
+    ]
+  },
+  {
+    "id": "culture-and-disability-together",
+    "label": "Culture and Disability Perspectives",
+    "introduction": "This topic helps staff understand how cultural meanings shape views of disability and identity. It guides respectful responses that honor each person’s chosen descriptions and support needs without imposing assumptions or labels. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "disability cultural perspectives",
+      "disability identity and culture",
+      "cross-cultural disability understanding",
+      "cultural views on disability",
+      "disability and cultural identity"
+    ],
+    "terms": [],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "dc-i51-cross-cultural-views-of-disability",
+        "title": "Cross-cultural views of disability",
+        "href": "/r/dc-i51-cross-cultural-views-of-disability"
+      },
+      {
+        "slug": "dc-i90-cultural-identity-and-disability-identity-togeth",
+        "title": "Cultural identity and disability identity together",
+        "href": "/r/dc-i90-cultural-identity-and-disability-identity-togeth"
+      },
+      {
+        "slug": "dc-i54-cultural-views-of-caregiving-and-family-responsi",
+        "title": "Cultural views of caregiving and family responsibility",
+        "href": "/r/dc-i54-cultural-views-of-caregiving-and-family-responsi"
+      }
+    ]
+  },
+  {
+    "id": "reasonable-accommodation-and-supporting-a-coworker",
+    "label": "Reasonable Accommodation and Support",
+    "introduction": "This topic helps you understand how to maintain and support reasonable accommodations through job changes and transitions, and how to assist coworkers effectively while respecting privacy and process boundaries. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "accommodation continuity",
+      "supporting coworkers with accommodations",
+      "disability accommodation transitions",
+      "interactive accommodation process"
+    ],
+    "terms": [
+      {
+        "term": "Interactive Process",
+        "definition": "A collaborative process for identifying work barriers and considering effective reasonable accommodations, with the appropriate employee, supervisor and authorized specialists involved.",
+        "example": "A supervisor listens to an employee's headset difficulty, asks about the task challenges, and explores solutions without requesting medical details.",
+        "distinction": "This brief definition does not decide eligibility, documentation requirements or an accommodation outcome; use the applicable process.",
+        "aliases": [
+          "interactive accommodation process"
+        ],
+        "source_slug": "di-accommodations-and-interactive-process"
+      },
+      {
+        "term": "Reasonable Accommodation",
+        "definition": "A change or adjustment considered under the applicable process to address a disability-related barrier to participation or work. The setting and relevant requirements determine the actual duty and response.",
+        "example": "An employee describes a work barrier and works with the responsible people to consider an effective adjustment.",
+        "distinction": "This is a learning overview, not an eligibility decision or guarantee of a particular accommodation.",
+        "aliases": [],
+        "source_slug": "di-accommodations-and-interactive-process"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "gc-accommodation-transitions",
+        "title": "Accommodations Across Transitions and Accessible Leadership Pathways",
+        "href": "/r/gc-accommodation-transitions"
+      },
+      {
+        "slug": "di-accommodations-and-interactive-process",
+        "title": "Accommodations and Interactive Problem-Solving",
+        "href": "/r/di-accommodations-and-interactive-process"
+      },
+      {
+        "slug": "sm-leave-and-return",
+        "title": "Leave and Return to Work",
+        "href": "/r/sm-leave-and-return"
+      }
+    ]
+  },
+  {
+    "id": "generalizations-stereotypes-and-prejudice",
+    "label": "Generalizations, Stereotypes, and Prejudice",
+    "introduction": "This topic helps you understand how group-based patterns can inform or mislead workplace decisions. It guides you to distinguish useful generalizations from limiting stereotypes and to provide fair, specific feedback that supports equity and trust. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "group generalizations",
+      "stereotype awareness",
+      "prejudice in feedback",
+      "intercultural bias",
+      "equity in evaluation"
+    ],
+    "terms": [
+      {
+        "term": "Generalization",
+        "definition": "A generalization is a provisional statement about a group pattern that can guide inquiry but does not determine an individual's traits or preferences.",
+        "example": "Noting that many team members prefer remote work is a generalization that invites checking individual preferences.",
+        "distinction": "Unlike stereotypes, generalizations remain open to exceptions and are used to ask better questions rather than fix expectations.",
+        "aliases": [],
+        "source_slug": "dc-i8-generalizations-vs-stereotypes"
+      },
+      {
+        "term": "Stereotype",
+        "definition": "A stereotype is a fixed, oversimplified belief about a group that ignores individual differences and may persist despite contrary evidence.",
+        "example": "Assuming a staff member is less capable because of their background is a stereotype that restricts fair evaluation.",
+        "distinction": "Stereotypes differ from generalizations by being rigid and often unsupported by evidence, limiting fair consideration of individuals.",
+        "aliases": [],
+        "source_slug": "dc-i8-generalizations-vs-stereotypes"
+      },
+      {
+        "term": "Prejudice",
+        "definition": "A prejudgment or attitude about people based on group membership rather than relevant knowledge of the individual.",
+        "example": "Someone assumes a colleague will be unreliable because of a group stereotype.",
+        "distinction": "Prejudice concerns attitudes; discrimination concerns treatment or practices. They may be related without being identical.",
+        "aliases": [],
+        "source_slug": "dc-i8-generalizations-vs-stereotypes"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "ic-c06",
+        "title": "Common ground, and every group's blind spots",
+        "href": "/r/ic-c06"
+      },
+      {
+        "slug": "dc-i8-generalizations-vs-stereotypes",
+        "title": "Generalizations vs. stereotypes",
+        "href": "/r/dc-i8-generalizations-vs-stereotypes"
+      },
+      {
+        "slug": "div-a09-intergroup-contact",
+        "title": "Intergroup Contact: Conditions, Power, and Unintended Effects",
+        "href": "/r/div-a09-intergroup-contact"
+      }
+    ]
+  },
+  {
+    "id": "intercultural-development-the-continuum-from-denial-to-adaptation",
+    "label": "Intercultural Development Continuum",
+    "introduction": "This topic helps you understand how to recognize and appreciate cultural differences without ranking them, moving from denial toward adaptation. It supports fair, informed decisions and improvements in DHS work by noticing who processes were built for and how to shift practices accordingly. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "Intercultural Development",
+      "Intercultural Continuum",
+      "Acceptance in DHS Work",
+      "Cultural Difference Awareness"
+    ],
+    "terms": [
+      {
+        "term": "Acceptance",
+        "definition": "In the intercultural-development framework, an orientation that recognizes and appreciates cultural differences without treating one perspective as the only valid standard.",
+        "example": "Noticing that a service portal works better for some cultural groups than others, without judging or ranking those groups.",
+        "distinction": "Acceptance does not require agreement with every practice. It differs from adaptation's emphasis on shifting perspective and behavior; one action cannot diagnose an orientation.",
+        "aliases": [],
+        "source_slug": "acceptance-in-dhs-work"
+      },
+      {
+        "term": "Minimization",
+        "definition": "In the intercultural-development framework, an orientation that emphasizes shared humanity or common experience in ways that can obscure important cultural differences and unequal conditions.",
+        "example": "A practice discussion asks what is missed when a uniform process is assumed to work equally well for everyone.",
+        "distinction": "Recognizing similarities is useful; the issue is overlooking consequential differences. This definition is not a diagnosis of a person or the division.",
+        "aliases": [],
+        "source_slug": "acceptance-in-dhs-work"
+      },
+      {
+        "term": "Adaptation",
+        "definition": "In the intercultural-development framework, the capacity to shift perspective and adjust behavior appropriately across cultural contexts while remaining authentic.",
+        "example": "A person learns why a communication approach is not working and develops a different approach with the people involved.",
+        "distinction": "Adaptation is not imitation, assimilation or agreement with every practice. A single behavior cannot establish an assessed orientation.",
+        "aliases": [],
+        "source_slug": "idi-acceptance"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "acceptance-in-dhs-work",
+        "title": "Acceptance in DHS Work",
+        "href": "/r/acceptance-in-dhs-work"
+      },
+      {
+        "slug": "idi-acceptance",
+        "title": "Acceptance: Understanding Difference and Making Sound Judgments",
+        "href": "/r/idi-acceptance"
+      },
+      {
+        "slug": "dc-i16-acceptance-curiosity-about-difference",
+        "title": "Acceptance: curiosity about difference",
+        "href": "/r/dc-i16-acceptance-curiosity-about-difference"
+      }
+    ]
+  },
+  {
+    "id": "what-culture-is-and-your-own-cultural-identity",
+    "label": "Culture and Cultural Identity",
+    "introduction": "This topic helps you understand what culture is, how cultural values shape expectations, and how to recognize your own cultural lens. It supports respectful communication and decision-making by distinguishing preferences from fixed cultural traits. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "cultural identity",
+      "understanding culture",
+      "cultural values",
+      "intercultural awareness"
+    ],
+    "terms": [
+      {
+        "term": "Cultural Value",
+        "definition": "A cultural value is a deeply held belief that influences behaviors and expectations within a culture, shaping what people consider important or appropriate in various situations.",
+        "example": "Valuing reliability may lead a person to prioritize punctuality in meetings.",
+        "distinction": "Cultural values differ from stated preferences, which are specific choices that may reflect underlying values but are not the values themselves.",
+        "aliases": [],
+        "source_slug": "div-f04-cultural-values"
+      },
+      {
+        "term": "Worldview",
+        "definition": "A worldview is the overall perspective through which an individual interprets experiences and information, influenced by cultural values but unique to each person.",
+        "example": "One person may see direct communication as honest, another as rude, depending on their worldview.",
+        "distinction": "Worldview is not a checklist of cultural traits but a lens that shapes interpretation and meaning.",
+        "aliases": [],
+        "source_slug": "div-f04-cultural-values"
+      },
+      {
+        "term": "Culture",
+        "definition": "Learned and changing patterns of meaning, values and practices through which people make sense of experience and relationships. People participate in multiple cultural contexts and do not all interpret them alike.",
+        "example": "Two colleagues describe different learned meanings of direct disagreement.",
+        "distinction": "Culture is not a fixed national personality or a complete explanation of individual behavior.",
+        "aliases": [],
+        "source_slug": "cv-understanding-your-lens"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "div-f04-cultural-values",
+        "title": "Cultural Values and Worldviews",
+        "href": "/r/div-f04-cultural-values"
+      },
+      {
+        "slug": "cv-decisions-and-services",
+        "title": "Cultural Values in Decisions, Services, and Team Practice",
+        "href": "/r/cv-decisions-and-services"
+      },
+      {
+        "slug": "cv-understanding-your-lens",
+        "title": "Cultural Values: Understanding Your Own Lens",
+        "href": "/r/cv-understanding-your-lens"
+      }
+    ]
+  },
+  {
+    "id": "the-minnesota-disability-service-system",
+    "label": "Minnesota Disability Services",
+    "introduction": "Explore selected disability-service questions, including aging, caregiving transitions and health access. The linked resources are starting points, not a complete map of Minnesota's disability service system. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "Minnesota disability services",
+      "disability support Minnesota",
+      "aging with disability MN",
+      "disability health access MN"
+    ],
+    "terms": [
+      {
+        "term": "Diagnostic overshadowing",
+        "definition": "The tendency to attribute new or worsening symptoms to a person's existing disability without proper medical evaluation, which can delay accurate diagnosis and treatment.",
+        "example": "Assuming a change in behavior is due to a person's disability rather than investigating a possible new health issue.",
+        "distinction": "It is not a diagnosis but a bias that can lead to missed or delayed medical care.",
+        "aliases": [],
+        "source_slug": "dsd-09-aging-health-access"
+      }
+    ],
+    "outcome": "disability-inclusion",
+    "sources": [
+      {
+        "slug": "dsd-09-aging-health-access",
+        "title": "Aging, Health and Access",
+        "href": "/r/dsd-09-aging-health-access"
+      },
+      {
+        "slug": "dsd-13-coaching-direct-support",
+        "title": "Coaching and Supervising Direct Support",
+        "href": "/r/dsd-13-coaching-direct-support"
+      },
+      {
+        "slug": "critical-incidents-in-the-work",
+        "title": "Critical Incidents in the Work",
+        "href": "/r/critical-incidents-in-the-work"
+      }
+    ]
+  },
+  {
+    "id": "cultural-humility-and-curiosity",
+    "label": "Cultural Humility and Curiosity",
+    "introduction": "This topic helps you understand cultural humility as an ongoing practice of self-reflection and openness, and how curiosity supports respectful, responsible interactions without assuming or stereotyping individuals or communities. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "cultural humility",
+      "intercultural curiosity",
+      "ongoing cultural learning",
+      "respectful cultural engagement"
+    ],
+    "terms": [
+      {
+        "term": "Cultural Humility",
+        "definition": "An ongoing practice of examining assumptions, learning from others' perspectives, attending to power and remaining accountable for respectful action.",
+        "example": "A staff member reflects on their biases and asks open questions to understand a client's unique cultural experience.",
+        "distinction": "Humility emphasizes ongoing learning and accountability. It need not oppose competence, and neither establishes mastery of another person's culture.",
+        "aliases": [],
+        "source_slug": "dc-i26-cultural-humility-in-depth"
+      },
+      {
+        "term": "Cultural Broker",
+        "definition": "A role that facilitates understanding between a service organization and the people it serves, clarifying cultural context without speaking for an entire community or replacing formal interpreters or complaint processes.",
+        "example": "A cultural broker helps a team understand community concerns during service planning without representing the whole community's views.",
+        "distinction": "Cultural brokering and interpreting are different functions that can overlap in a person's work when explicitly agreed and supported. Neither grants authority to speak for an entire community.",
+        "aliases": [],
+        "source_slug": "cultural-broker-as-a-role"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "cultural-broker-as-a-role",
+        "title": "Cultural Broker as a Role",
+        "href": "/r/cultural-broker-as-a-role"
+      },
+      {
+        "slug": "cultural-humility-vs-checklist",
+        "title": "Cultural Humility vs. a Checklist",
+        "href": "/r/cultural-humility-vs-checklist"
+      },
+      {
+        "slug": "dc-i26-cultural-humility-in-depth",
+        "title": "Cultural humility in depth",
+        "href": "/r/dc-i26-cultural-humility-in-depth"
+      }
+    ]
+  },
+  {
+    "id": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+    "label": "Cultural Value Frameworks",
+    "introduction": "This topic helps staff understand how cultural frameworks shape meanings of family, community, authority, and relationships. It supports respectful responses that preserve personal agency and clarify actual decision roles in diverse situations. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "cultural frameworks",
+      "individualism and power distance",
+      "time orientation in culture",
+      "cultural value dimensions"
+    ],
+    "terms": [],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "dc-i49-comparative-views-of-family-and-community",
+        "title": "Comparative views of family and community",
+        "href": "/r/dc-i49-comparative-views-of-family-and-community"
+      },
+      {
+        "slug": "dc-i50-comparative-views-of-government-and-public-servi",
+        "title": "Comparative views of government and public services",
+        "href": "/r/dc-i50-comparative-views-of-government-and-public-servi"
+      },
+      {
+        "slug": "dc-i47-honor-face-and-dignity",
+        "title": "Honor, face, and dignity",
+        "href": "/r/dc-i47-honor-face-and-dignity"
+      }
+    ]
+  },
+  {
+    "id": "cultural-intelligence-cq",
+    "label": "Cultural Intelligence (CQ)",
+    "introduction": "Cultural intelligence helps you understand and adapt to different cultural meanings in communication and behavior, improving workplace interactions and leadership by focusing on curiosity, context, planning, and authentic responses. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "Intercultural competence",
+      "Cultural adaptability",
+      "Cross-cultural communication",
+      "Cultural awareness",
+      "CQ"
+    ],
+    "terms": [
+      {
+        "term": "Cultural Intelligence",
+        "definition": "A framework for developing capability across cultural contexts through motivation, cultural understanding, reflection and planning, and appropriate action.",
+        "example": "Before an unfamiliar interaction, a person checks assumptions, prepares questions and remains willing to adjust.",
+        "distinction": "This learning summary is not a CQ assessment, a cultural profile or a substitute for attending to power and access.",
+        "aliases": [
+          "CQ"
+        ],
+        "source_slug": "dc-l82-cultural-intelligence-cq-for-leaders"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "dc-i25-cq-action-adapting-behavior",
+        "title": "Adapting communication and behavior",
+        "href": "/r/dc-i25-cq-action-adapting-behavior"
+      },
+      {
+        "slug": "dc-l82-cultural-intelligence-cq-for-leaders",
+        "title": "Cultural intelligence for leaders",
+        "href": "/r/dc-l82-cultural-intelligence-cq-for-leaders"
+      },
+      {
+        "slug": "dc-s88-cultural-intelligence-cq-in-daily-work",
+        "title": "Cultural intelligence in daily work",
+        "href": "/r/dc-s88-cultural-intelligence-cq-in-daily-work"
+      }
+    ]
+  },
+  {
+    "id": "intercultural-communication",
+    "label": "Intercultural Communication",
+    "introduction": "This topic helps staff understand how people adapt and communicate across cultural differences at work, enabling clearer exchanges, shared actions, and respectful collaboration without assuming fixed cultural types or identities. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "cross-cultural communication",
+      "cultural communication at work",
+      "team communication across cultures",
+      "communication styles diversity"
+    ],
+    "terms": [
+      {
+        "term": "Code-switching",
+        "definition": "Shifting language varieties or aspects of self-presentation across contexts. In workplace discussions, the term can also describe adapting speech, appearance or behavior to dominant expectations.",
+        "example": "A person changes speaking style between settings; inquire about context rather than assuming the choice is effortless, dishonest or freely made.",
+        "distinction": "Code-switching has linguistic and broader workplace uses. Adaptation may be chosen or pressured; it is not the same as every communication adjustment.",
+        "aliases": [
+          "code switching"
+        ],
+        "source_slug": "ic-c12"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "ic-c12",
+        "title": "Adapting without losing yourself, and leading as a bridge",
+        "href": "/r/ic-c12"
+      },
+      {
+        "slug": "dc-t31-communication-styles-at-work",
+        "title": "Communication styles at work",
+        "href": "/r/dc-t31-communication-styles-at-work"
+      },
+      {
+        "slug": "dc-t33-cultural-differences-in-team-communication",
+        "title": "Cultural differences in team communication",
+        "href": "/r/dc-t33-cultural-differences-in-team-communication"
+      }
+    ]
+  },
+  {
+    "id": "minnesota-communities",
+    "label": "Minnesota Communities",
+    "introduction": "This topic helps staff understand selected Minnesota community histories and institutions, emphasizing distinctions between shared community headings, individual identities, and actual DHS responsibilities to support culturally informed professional practice. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "Minnesota cultural groups",
+      "Minnesota community histories",
+      "Minnesota population groups",
+      "Minnesota cultural landscape"
+    ],
+    "terms": [],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "dc-i65-asian-american-and-pacific-islander-communities",
+        "title": "Asian American and Pacific Islander communities in Minnesota",
+        "href": "/r/dc-i65-asian-american-and-pacific-islander-communities"
+      },
+      {
+        "slug": "dc-i66-black-minnesotans-history-and-community",
+        "title": "Black Minnesotans: history and community",
+        "href": "/r/dc-i66-black-minnesotans-history-and-community"
+      },
+      {
+        "slug": "dc-i61-how-migration-shaped-minnesota",
+        "title": "How migration shaped Minnesota",
+        "href": "/r/dc-i61-how-migration-shaped-minnesota"
+      }
+    ]
+  },
+  {
+    "id": "conflict-across-cultures",
+    "label": "Conflict Across Cultures",
+    "introduction": "This topic helps you understand how cultural and neurological differences affect conflict resolution. It guides adapting communication and mediation practices to be accessible and fair for diverse cognitive styles, improving workplace interactions. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "intercultural conflict resolution",
+      "cross-cultural conflict",
+      "neurodiversity in conflict",
+      "cultural communication differences",
+      "inclusive conflict mediation"
+    ],
+    "terms": [
+      {
+        "term": "Neurodivergent and Neurotypical",
+        "definition": "Terms used to describe differences from, or alignment with, dominant expectations of neurological functioning. They cover varied experiences and do not predict an individual's communication needs.",
+        "example": "A neurodivergent person may prefer written communication over quick verbal exchanges during conflict resolution.",
+        "distinction": "These broad terms are not diagnoses or fixed personality types. Ask about the actual task and access need.",
+        "aliases": [
+          "neurodivergent",
+          "neurotypical"
+        ],
+        "source_slug": "di-conflict-resolution-and-neurodiversity"
+      },
+      {
+        "term": "Neurodiversity-Affirming Mediation",
+        "definition": "An approach to mediation that attends to neurological differences and access needs while maintaining appropriate neutrality and actual process responsibilities.",
+        "example": "A mediator offers multiple participation formats, such as in-person or written exchanges, to accommodate different needs.",
+        "distinction": "The source offers seven practice principles; that is a course framework, not a universal definition or certification of mediation quality.",
+        "aliases": [],
+        "source_slug": "di-conflict-resolution-and-neurodiversity"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "di-conflict-resolution-and-neurodiversity",
+        "title": "Conflict Resolution That Works for Neurodivergent Staff",
+        "href": "/r/di-conflict-resolution-and-neurodiversity"
+      },
+      {
+        "slug": "conflict-at-work",
+        "title": "Conflict at Work — Resolving Disagreements and Getting Support",
+        "href": "/r/conflict-at-work"
+      },
+      {
+        "slug": "dc-t69-conflict-between-teams-and-units",
+        "title": "Conflict between teams and units",
+        "href": "/r/dc-t69-conflict-between-teams-and-units"
+      }
+    ]
+  },
+  {
+    "id": "immigration-acculturation-and-identity-across-cultures",
+    "label": "Immigration, Acculturation, and Identity",
+    "introduction": "This topic helps staff understand how people learn and adapt through ongoing cultural contact, respecting personal choices and valued connections without assuming fixed adjustment timelines or cultural loyalty. It supports thoughtful reflection on identity and participation in new cultural settings. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "acculturation and identity",
+      "immigrant cultural adaptation",
+      "bicultural identity",
+      "multicultural self-understanding"
+    ],
+    "terms": [
+      {
+        "term": "Acculturation",
+        "definition": "Acculturation is the learning or change process that occurs through sustained contact between cultures, involving new cultural understandings while maintaining valued connections and personal choice.",
+        "example": "A person moves to a new country and gradually learns local customs while keeping their original cultural practices.",
+        "distinction": "Acculturation is not a fixed score or a requirement to abandon previous cultural ties; it varies by individual opportunity and choice.",
+        "aliases": [],
+        "source_slug": "dc-i82-acculturation-and-adapting-to-a-new-culture"
+      },
+      {
+        "term": "Bicultural and Multicultural Identity",
+        "definition": "Bicultural or multicultural identity refers to a person’s connection to more than one culture, expressed through their own meanings and choices without requiring a single loyalty or complete blending.",
+        "example": "Maren identifies as Mexican American and bicultural, sharing cultural practices from both backgrounds without conflict.",
+        "distinction": "This identity is not a complete cultural profile or a developmental ranking, and does not imply conflict or a need to choose one culture over another.",
+        "aliases": [],
+        "source_slug": "dc-i83-bicultural-and-multicultural-identity"
+      }
+    ],
+    "outcome": "intercultural",
+    "sources": [
+      {
+        "slug": "dc-i82-acculturation-and-adapting-to-a-new-culture",
+        "title": "Acculturation and adapting to a new culture",
+        "href": "/r/dc-i82-acculturation-and-adapting-to-a-new-culture"
+      },
+      {
+        "slug": "dc-i83-bicultural-and-multicultural-identity",
+        "title": "Bicultural and multicultural identity",
+        "href": "/r/dc-i83-bicultural-and-multicultural-identity"
+      },
+      {
+        "slug": "div-i04-code-switching",
+        "title": "Code-Switching, Identity Concealment, and Authenticity",
+        "href": "/r/div-i04-code-switching"
+      }
+    ]
+  },
+  {
+    "id": "language-access-interpreters-and-translation",
+    "label": "Language Access and Interpretation",
+    "introduction": "Explore language access planning, qualified interpreting and cultural clarification. Keep language assistance, disability access and decision authority connected but distinct. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "language access plan",
+      "interpreter use",
+      "translation services",
+      "cultural brokering",
+      "limited English proficiency"
+    ],
+    "terms": [
+      {
+        "term": "Language Access Plan",
+        "definition": "A practical, living document that identifies who is served, which languages and vital documents are involved, who books interpreters, and how to handle vendor failures to ensure accessible communication.",
+        "example": "A unit creates a dated plan listing primary languages served, interpreter contacts, and procedures for backup when interpreters are unavailable.",
+        "distinction": "A plan is actionable and current, not just a static binder or theoretical document.",
+        "aliases": [],
+        "source_slug": "language-access-plan"
+      }
+    ],
+    "outcome": "language-access",
+    "sources": [
+      {
+        "slug": "language-access-plan",
+        "title": "A Language Access Plan You Can Walk",
+        "href": "/r/language-access-plan"
+      },
+      {
+        "slug": "dc-i89-interpreters-as-cultural-brokers",
+        "title": "Interpreters as cultural brokers",
+        "href": "/r/dc-i89-interpreters-as-cultural-brokers"
+      },
+      {
+        "slug": "language-access-as-a-design",
+        "title": "Language Access as a Design",
+        "href": "/r/language-access-as-a-design"
+      }
+    ]
+  },
+  {
+    "id": "linguistic-and-accent-bias",
+    "label": "Linguistic and Accent Bias",
+    "introduction": "This topic helps staff recognize how accent and language differences affect communication and credibility judgments. It guides clear, respectful responses that focus on understanding actual content rather than assumptions about language or accent. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "accent bias",
+      "language bias",
+      "linguistic prejudice",
+      "communication bias"
+    ],
+    "terms": [],
+    "outcome": "language-access",
+    "sources": [
+      {
+        "slug": "div-i09-accent-bias",
+        "title": "Accent Bias, Linguistic Prejudice, and Credibility",
+        "href": "/r/div-i09-accent-bias"
+      },
+      {
+        "slug": "dc-t36-communicating-with-colleagues-who-use-english-as",
+        "title": "Communicating with colleagues who use English as an additional language",
+        "href": "/r/dc-t36-communicating-with-colleagues-who-use-english-as"
+      },
+      {
+        "slug": "dc-i88-language-accent-and-dialect-bias",
+        "title": "Language, accent, and dialect bias",
+        "href": "/r/dc-i88-language-accent-and-dialect-bias"
+      }
+    ]
+  },
+  {
+    "id": "plain-language",
+    "label": "Plain language",
+    "introduction": "Explore plain language and Easy Read as different ways to make information understandable and usable while preserving meaning and individual choice. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "easy read",
+      "accessible communication",
+      "simple language",
+      "clear writing"
+    ],
+    "terms": [
+      {
+        "term": "Easy Read",
+        "definition": "A communication format combining simple text and helpful images to support understanding, not suitable for every adult or task but useful for many.",
+        "example": "An Easy Read flyer uses short sentences and pictures to explain a health service.",
+        "distinction": "Easy Read differs from plain text by including images and structured layout to aid comprehension.",
+        "aliases": [],
+        "source_slug": "dc-s57-easy-read-and-accessible-formats"
+      },
+      {
+        "term": "Plain language",
+        "definition": "Communication whose wording, structure and design help its intended audience find, understand and use the information they need.",
+        "example": "A notice uses familiar words, meaningful headings and clear next steps while preserving important conditions.",
+        "distinction": "Plain language is more than short sentences or text alone. Easy Read is a distinct approach that often combines simpler text with supporting images.",
+        "aliases": [
+          "plain-language writing"
+        ],
+        "source_slug": "dc-s57-easy-read-and-accessible-formats"
+      },
+      {
+        "term": "Language access",
+        "definition": "Appropriate language assistance and communication arrangements that help people understand and use information and services across language differences.",
+        "example": "A service identifies language needs and arranges appropriate interpretation or translation through its responsible process.",
+        "distinction": "Language assistance and disability access can interact but are not interchangeable. Plain language alone does not replace either.",
+        "aliases": [],
+        "source_slug": "dc-s57-easy-read-and-accessible-formats"
+      }
+    ],
+    "outcome": "language-access",
+    "sources": [
+      {
+        "slug": "dc-s57-easy-read-and-accessible-formats",
+        "title": "Easy Read and accessible formats",
+        "href": "/r/dc-s57-easy-read-and-accessible-formats"
+      },
+      {
+        "slug": "dc-s58-explaining-acronyms-and-program-terms",
+        "title": "Explaining acronyms and program terms",
+        "href": "/r/dc-s58-explaining-acronyms-and-program-terms"
+      },
+      {
+        "slug": "dc-i39-intercultural-writing-for-public-audiences",
+        "title": "Intercultural writing for public audiences",
+        "href": "/r/dc-i39-intercultural-writing-for-public-audiences"
+      }
+    ]
+  },
+  {
+    "id": "accessible-documents-and-digital-accessibility",
+    "label": "Accessible Documents and Digital Accessibility",
+    "introduction": "Explore document and digital accessibility, relevant standards and responsible review. A glossary or checklist does not certify compliance. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "ADA Title II digital access",
+      "public web accessibility",
+      "accessible digital documents",
+      "digital accessibility compliance"
+    ],
+    "terms": [
+      {
+        "term": "ADA Title II Web Rule",
+        "definition": "A federal rule requiring state and local government web content and mobile apps to meet specific accessibility standards, ensuring effective access to public services digitally.",
+        "example": "A government website must provide screen-reader compatible content and accessible navigation under this rule.",
+        "distinction": "This rule applies to public entities' digital content, distinct from employment accommodations or private sector standards.",
+        "aliases": [],
+        "source_slug": "dc-l64-ada-title-ii-web-and-document-accessibility-for"
+      },
+      {
+        "term": "Accessible Document",
+        "definition": "A document prepared and checked so people with different access needs can use its content and structure, including with assistive technology.",
+        "example": "A document uses real headings, meaningful reading order, useful image descriptions and clear links, followed by appropriate checks.",
+        "distinction": "Tags, selectable text or a particular file format are useful features, not proof that the whole document is accessible.",
+        "aliases": [],
+        "source_slug": "di-accessibility-basics"
+      },
+      {
+        "term": "Accessibility",
+        "definition": "The extent to which people with different disabilities and access needs can perceive, understand, navigate and use environments, information, services and activities.",
+        "example": "A team examines the complete task, including documents, communication and follow-up, for barriers.",
+        "distinction": "Accessibility is broader than one feature or an individual accommodation; a checklist alone does not establish access for everyone.",
+        "aliases": [],
+        "source_slug": "di-accessibility-basics"
+      }
+    ],
+    "outcome": "language-access",
+    "sources": [
+      {
+        "slug": "dc-l64-ada-title-ii-web-and-document-accessibility-for",
+        "title": "ADA Title II web and document accessibility for leaders",
+        "href": "/r/dc-l64-ada-title-ii-web-and-document-accessibility-for"
+      },
+      {
+        "slug": "di-accessibility-auditing-and-barrier-analysis",
+        "title": "Accessibility Auditing and Barrier Analysis",
+        "href": "/r/di-accessibility-auditing-and-barrier-analysis"
+      },
+      {
+        "slug": "di-accessibility-basics",
+        "title": "Accessibility Basics",
+        "href": "/r/di-accessibility-basics"
+      }
+    ]
+  },
+  {
+    "id": "accessible-everyday-communication",
+    "label": "Accessible Everyday Communication",
+    "introduction": "This topic helps staff design and review public communications—like web pages, letters, and emails—so they are clear, accessible, and culturally responsive, enabling all people to understand and act on the information provided. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "plain language communication",
+      "public communication accessibility",
+      "culturally responsive communication",
+      "usability review communication"
+    ],
+    "terms": [
+      {
+        "term": "Usability Review",
+        "definition": "A task-based evaluation where actual users attempt real tasks with a communication resource to determine if it effectively supports their needs and actions.",
+        "example": "Testing a public-facing webpage by observing users trying to find specific information without assistance.",
+        "distinction": "A task-based review provides evidence about the tested users, tasks and conditions. It does not establish universal access or replace standards review.",
+        "aliases": [],
+        "source_slug": "ipe-09-accessible-public-communications"
+      },
+      {
+        "term": "Cultural Responsiveness",
+        "definition": "Designing communication that acknowledges and respects the diverse backgrounds and experiences of readers, avoiding assumptions about their prior knowledge or context.",
+        "example": "Explaining program terms instead of assuming all readers know them, and considering cultural differences in examples used.",
+        "distinction": "Cultural responsiveness goes beyond translation; it involves adapting content to be meaningful and respectful to different communities.",
+        "aliases": [],
+        "source_slug": "ipe-09-accessible-public-communications"
+      }
+    ],
+    "outcome": "language-access",
+    "sources": [
+      {
+        "slug": "ipe-09-accessible-public-communications",
+        "title": "Accessible Public Communications",
+        "href": "/r/ipe-09-accessible-public-communications"
+      },
+      {
+        "slug": "ipe-06-accessible-communication",
+        "title": "Accessible and Respectful Communication",
+        "href": "/r/ipe-06-accessible-communication"
+      },
+      {
+        "slug": "dc-s59-accessible-and-respectful-phone-and-email-commun",
+        "title": "Accessible and respectful phone and email communication",
+        "href": "/r/dc-s59-accessible-and-respectful-phone-and-email-commun"
+      }
+    ]
+  },
+  {
+    "id": "what-an-inclusive-team-culture-is",
+    "label": "Inclusive Team Culture",
+    "introduction": "This topic helps you understand how everyday team habits shape an inclusive culture that supports diverse contributions, shared learning, and respectful service. It guides you to observe patterns, interpret mixed evidence, and choose practical improvements without assigning blame or scores. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "inclusive workplace culture",
+      "team inclusivity",
+      "building inclusive teams",
+      "team culture inclusion",
+      "inclusive team practices"
+    ],
+    "terms": [
+      {
+        "term": "Team Culture",
+        "definition": "Team culture consists of the repeated habits and patterns in daily work that shape how members learn, share information, and treat each other, beyond stated values or policies.",
+        "example": "Noticing how questions are answered repeatedly reveals the team’s actual culture more than a written value statement.",
+        "distinction": "Team culture is about observable routines, not individual motives or formal policies.",
+        "aliases": [],
+        "source_slug": "dc-t2-culture-is-what-we-do-every-day"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t9-assessing-your-team-s-culture",
+        "title": "Assessing your team's culture",
+        "href": "/r/dc-t9-assessing-your-team-s-culture"
+      },
+      {
+        "slug": "dc-t10-connecting-team-culture-to-the-people-dsd-serves",
+        "title": "Connecting team culture to the people DSD serves",
+        "href": "/r/dc-t10-connecting-team-culture-to-the-people-dsd-serves"
+      },
+      {
+        "slug": "dc-t2-culture-is-what-we-do-every-day",
+        "title": "Culture is what we do every day",
+        "href": "/r/dc-t2-culture-is-what-we-do-every-day"
+      }
+    ]
+  },
+  {
+    "id": "belonging",
+    "label": "Belonging at Work",
+    "introduction": "This topic helps staff understand how workplace relationships and opportunities to contribute create a meaningful sense of belonging, support well-being, and improve shared work quality without assuming private feelings or identities. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "workplace belonging",
+      "team inclusion",
+      "staff connection",
+      "belonging experience",
+      "inclusive team culture"
+    ],
+    "terms": [
+      {
+        "term": "Belonging",
+        "definition": "An experience of having a meaningful place among others at work, with room to contribute and remain different, beyond mere attendance or fitting in.",
+        "example": "A staff member feels they can share ideas without needing to hide their background or conform to a single style.",
+        "distinction": "Belonging is distinct from simply being present or having common interests; it involves meaningful inclusion and contribution.",
+        "aliases": [],
+        "source_slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t18-being-the-only-one-on-a-team",
+        "title": "Being the only one on a team",
+        "href": "/r/dc-t18-being-the-only-one-on-a-team"
+      },
+      {
+        "slug": "dc-t17-belonging-across-race-culture-and-language",
+        "title": "Belonging across race, culture, and language",
+        "href": "/r/dc-t17-belonging-across-race-culture-and-language"
+      },
+      {
+        "slug": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters",
+        "title": "Belonging at work: what it is and why it matters",
+        "href": "/r/dc-t3-belonging-at-work-what-it-is-and-why-it-matters"
+      }
+    ]
+  },
+  {
+    "id": "trust-and-psychological-safety",
+    "label": "Trust and Psychological Safety",
+    "introduction": "This topic helps you understand how to build and maintain trust and psychological safety within teams, enabling open communication, respectful challenge, and learning while maintaining accountability and clear decision authority. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "team trust",
+      "psychological safety",
+      "building trust on teams",
+      "creating psychological safety",
+      "team communication safety"
+    ],
+    "terms": [
+      {
+        "term": "Psychological Safety",
+        "definition": "A team-learning concept where members expect that interpersonal risks like questions or concerns will be met without humiliation or inappropriate punishment, fostering useful input and learning.",
+        "example": "A team member feels safe to point out a possible mistake without fear of blame.",
+        "distinction": "Psychological safety is not a clinical diagnosis, confidentiality guarantee, or freedom from accountability.",
+        "aliases": [],
+        "source_slug": "dc-l74-building-psychological-safety-on-teams"
+      },
+      {
+        "term": "Trust",
+        "definition": "A relationship developed through clear commitments, thoughtful questions, appropriate boundaries, and meaningful repair, enabling credible working relationships among colleagues.",
+        "example": "A colleague reliably completes a shared task as promised, building confidence in their dependability.",
+        "distinction": "Trust differs from friendliness, cooperation, or a personal judgment; it is tied to specific work commitments and follow-through.",
+        "aliases": [],
+        "source_slug": "dc-t11-building-trust-on-a-team"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-l74-building-psychological-safety-on-teams",
+        "title": "Building psychological safety on teams",
+        "href": "/r/dc-l74-building-psychological-safety-on-teams"
+      },
+      {
+        "slug": "dc-t11-building-trust-on-a-team",
+        "title": "Building trust on a team",
+        "href": "/r/dc-t11-building-trust-on-a-team"
+      },
+      {
+        "slug": "dc-t13-creating-psychological-safety-as-a-leader",
+        "title": "Creating psychological safety as a leader",
+        "href": "/r/dc-t13-creating-psychological-safety-as-a-leader"
+      }
+    ]
+  },
+  {
+    "id": "accessible-meetings-and-events",
+    "label": "Accessible Meetings and Events",
+    "introduction": "This topic helps you understand how to plan and facilitate meetings and events that everyone can participate in fully, whether in-person, remote, or hybrid. It covers preparing accessible materials, communication, and responding to individual access needs professionally. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "inclusive meetings",
+      "accessible event planning",
+      "hybrid meeting accessibility",
+      "public meeting accessibility"
+    ],
+    "terms": [
+      {
+        "term": "Accommodation Request",
+        "definition": "An expression of a disability-related need for a change or support that should be recognized and handled through the appropriate process, without requiring disclosure to a group.",
+        "example": "A meeting organizer responds to a captioning need and connects any unresolved accommodation question with the responsible office.",
+        "distinction": "General accessibility and individual accommodation are connected but distinct; a request need not use special legal words or begin as a formal written filing.",
+        "aliases": [],
+        "source_slug": "dc-l67-accessibility-in-hybrid-and-remote-work"
+      }
+    ],
+    "outcome": "language-access",
+    "sources": [
+      {
+        "slug": "dc-l67-accessibility-in-hybrid-and-remote-work",
+        "title": "Accessibility in hybrid and remote work",
+        "href": "/r/dc-l67-accessibility-in-hybrid-and-remote-work"
+      },
+      {
+        "slug": "dc-l50-accessible-and-inclusive-public-meetings",
+        "title": "Accessible and inclusive public meetings",
+        "href": "/r/dc-l50-accessible-and-inclusive-public-meetings"
+      },
+      {
+        "slug": "dc-t43-accessible-meetings-for-all-abilities",
+        "title": "Accessible meetings for all abilities",
+        "href": "/r/dc-t43-accessible-meetings-for-all-abilities"
+      }
+    ]
+  },
+  {
+    "id": "microaggressions-and-how-to-respond",
+    "label": "Microaggressions and Response",
+    "introduction": "This topic helps staff recognize subtle identity-based slights, respond appropriately in the moment, support affected individuals without burdening them, and follow through with fair, evidence-based processes to improve workplace culture and equity. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "microaggressions response",
+      "addressing microaggressions",
+      "identity-based slights",
+      "responding to microaggressions",
+      "microaggression recognition"
+    ],
+    "terms": [
+      {
+        "term": "Microaggression",
+        "definition": "An everyday remark, action or environmental message that communicates an identity-related slight, exclusion or devaluation. Intent may be conscious, unconscious or unknown.",
+        "example": "A colleague repeatedly mispronounces a coworker’s name despite corrections, causing discomfort.",
+        "distinction": "The term describes a pattern of communication and experience; it neither excludes overt conduct nor by itself determines a legal violation.",
+        "aliases": [],
+        "source_slug": "div-f02-microaggressions"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-l77-addressing-microaggressions-as-a-leader",
+        "title": "Addressing microaggressions as a leader",
+        "href": "/r/dc-l77-addressing-microaggressions-as-a-leader"
+      },
+      {
+        "slug": "div-f02-microaggressions",
+        "title": "Microaggressions: Recognition, Intent, and Impact",
+        "href": "/r/div-f02-microaggressions"
+      },
+      {
+        "slug": "dc-s73-recognizing-microaggressions",
+        "title": "Recognizing microaggressions",
+        "href": "/r/dc-s73-recognizing-microaggressions"
+      }
+    ]
+  },
+  {
+    "id": "bias-in-everyday-decisions",
+    "label": "Bias in Everyday Decisions",
+    "introduction": "This topic helps you understand how unconscious bias can influence routine decisions, especially under ambiguous conditions. It guides you to recognize, examine, and reduce bias by clarifying criteria, separating evidence from interpretation, and maintaining accountability in decision-making. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "everyday decision bias",
+      "implicit bias in decisions",
+      "reducing bias in service decisions",
+      "ambiguous decision bias"
+    ],
+    "terms": [
+      {
+        "term": "Aversive Racism",
+        "definition": "A research concept describing how racial bias can coexist with an explicit commitment to egalitarian values, with unequal judgments more likely to appear when standards are ambiguous.",
+        "example": "A practice review examines whether an ambiguous hiring standard was applied differently by race, without diagnosing the decision-maker.",
+        "distinction": "This concept is not a synonym for every unconscious bias or a basis for labeling an individual from one decision.",
+        "aliases": [],
+        "source_slug": "div-a01-aversive-racism"
+      },
+      {
+        "term": "Implicit Bias",
+        "definition": "Associations that can influence attention and judgment without deliberate awareness, including learned associations about social groups.",
+        "example": "A reviewer checks whether an initial sense of familiarity is being treated as evidence of job-related competence.",
+        "distinction": "An observed decision or a brief exercise does not establish a person's implicit attitudes, intent or legal liability.",
+        "aliases": [],
+        "source_slug": "div-i02-ambiguous-bias"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "div-a01-aversive-racism",
+        "title": "Aversive Racism and Discrimination Under Ambiguity",
+        "href": "/r/div-a01-aversive-racism"
+      },
+      {
+        "slug": "div-i02-ambiguous-bias",
+        "title": "Bias in Ambiguous Situations: Attribution, Confirmation, and Affinity",
+        "href": "/r/div-i02-ambiguous-bias"
+      },
+      {
+        "slug": "dc-s72-bias-in-everyday-decisions",
+        "title": "Bias in everyday decisions",
+        "href": "/r/dc-s72-bias-in-everyday-decisions"
+      }
+    ]
+  },
+  {
+    "id": "respectful-workplace-harassment-and-retaliation",
+    "label": "Respectful Workplace, Harassment, and Retaliation",
+    "introduction": "This topic helps you understand how to recognize protected-class concerns, respond appropriately to workplace conduct issues, and prevent retaliation, supporting a respectful and safe work environment through clear roles and reporting options. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "workplace harassment and retaliation",
+      "respectful workplace policy",
+      "preventing retaliation",
+      "harassment reporting",
+      "workplace conduct expectations"
+    ],
+    "terms": [
+      {
+        "term": "Retaliation prevention",
+        "definition": "Actions taken to ensure employees can report or participate in protected-class matters without fear of punishment, including careful review of work decisions and communication.",
+        "example": "A leader reviews an employee’s reassignment to confirm it is unrelated to their prior complaint and communicates clearly to avoid intimidation.",
+        "distinction": "Prevention focuses on maintaining open reporting and participation, not guaranteeing immunity from all work decisions.",
+        "aliases": [],
+        "source_slug": "dc-l73-preventing-retaliation"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-s82-discrimination-harassment-and-retaliation-know-y",
+        "title": "Discrimination, harassment, and retaliation: know your rights",
+        "href": "/r/dc-s82-discrimination-harassment-and-retaliation-know-y"
+      },
+      {
+        "slug": "dc-l71-leaders-duties-under-the-respectful-workplace-po",
+        "title": "Leaders' duties under the Respectful Workplace Policy",
+        "href": "/r/dc-l71-leaders-duties-under-the-respectful-workplace-po"
+      },
+      {
+        "slug": "dc-l73-preventing-retaliation",
+        "title": "Preventing retaliation",
+        "href": "/r/dc-l73-preventing-retaliation"
+      }
+    ]
+  },
+  {
+    "id": "harm-apology-and-repair",
+    "label": "Harm, Apology and Repair",
+    "introduction": "This topic helps staff understand how to acknowledge harm, offer specific apologies, and connect repair to actual responsibilities while respecting diverse cultural meanings and maintaining formal duties. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "acknowledging harm",
+      "offering apologies",
+      "intercultural repair"
+    ],
+    "terms": [],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-i78-apology-and-repair-across-cultures",
+        "title": "Apology and repair across cultures",
+        "href": "/r/dc-i78-apology-and-repair-across-cultures"
+      },
+      {
+        "slug": "dc-i40-repairing-intercultural-misunderstandings",
+        "title": "Repairing intercultural misunderstandings",
+        "href": "/r/dc-i40-repairing-intercultural-misunderstandings"
+      },
+      {
+        "slug": "dc-l76-responding-when-someone-says-that-was-harmful",
+        "title": "Responding when someone says \"that was harmful\"",
+        "href": "/r/dc-l76-responding-when-someone-says-that-was-harmful"
+      }
+    ]
+  },
+  {
+    "id": "allyship",
+    "label": "Allyship",
+    "introduction": "Allyship helps you recognize everyday exclusion and ableism, respond constructively, act collaboratively with disabled colleagues, and escalate accessibility concerns appropriately to improve workplace inclusion. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "disability allyship",
+      "accessible workplace ally",
+      "supporting disabled colleagues",
+      "interrupting ableism"
+    ],
+    "terms": [
+      {
+        "term": "Allyship",
+        "definition": "Responsive action that supports people facing exclusion while respecting their agency, sharing responsibility and remaining accountable for the effect of the support.",
+        "example": "A colleague asks what support would help, addresses a barrier within their role and follows through.",
+        "distinction": "Allyship is a practice, not a self-awarded identity, a claim to speak for others or a reason to take over their decisions.",
+        "aliases": [],
+        "source_slug": "dc-s90-being-an-effective-ally"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "di-allyship-and-everyday-action",
+        "title": "Allyship, Accountability and Everyday Action",
+        "href": "/r/di-allyship-and-everyday-action"
+      },
+      {
+        "slug": "dc-s90-being-an-effective-ally",
+        "title": "Being an effective ally",
+        "href": "/r/dc-s90-being-an-effective-ally"
+      },
+      {
+        "slug": "becoming-an-ally-breaking-the-cycle-of-oppression",
+        "title": "Becoming an Ally: Breaking the Cycle of Oppression",
+        "href": "/r/becoming-an-ally-breaking-the-cycle-of-oppression"
+      }
+    ]
+  },
+  {
+    "id": "religious-and-cultural-observance",
+    "label": "Religious and Cultural Observance",
+    "introduction": "This topic helps staff understand how to respectfully recognize and plan for religious and cultural observances in professional settings. It guides distinguishing educational learning opportunities from employment or religious requirements, supporting inclusive and thoughtful engagement. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "faith observance",
+      "cultural celebration",
+      "religious accommodation",
+      "heritage observance",
+      "spiritual practice"
+    ],
+    "terms": [
+      {
+        "term": "Religious Accommodation",
+        "definition": "A change considered through the applicable process to address a conflict involving a person's religious belief or practice, with duties and limits depending on the setting.",
+        "example": "Allowing an employee time off for a religious holiday or providing meal options that meet dietary restrictions during events.",
+        "distinction": "An optional cultural learning event is different from an actual religious accommodation request; use the responsible process for the latter.",
+        "aliases": [],
+        "source_slug": "gc-faith-in-minnesota"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t92-celebrating-cultural-and-heritage-observances-re",
+        "title": "Celebrating cultural and heritage observances respectfully",
+        "href": "/r/dc-t92-celebrating-cultural-and-heritage-observances-re"
+      },
+      {
+        "slug": "gc-faith-in-minnesota",
+        "title": "Faith and Religious Life in Minnesota",
+        "href": "/r/gc-faith-in-minnesota"
+      },
+      {
+        "slug": "ipe-24-religion-spirituality-practice",
+        "title": "Religion, Spirituality, and Cultural Practice",
+        "href": "/r/ipe-24-religion-spirituality-practice"
+      }
+    ]
+  },
+  {
+    "id": "inclusive-language-pronouns-and-lgbtq-inclusion",
+    "label": "Inclusive Language and LGBTQ+ Inclusion",
+    "introduction": "This topic helps staff understand how to use inclusive language and respect pronouns to support LGBTQ+ inclusion, especially in disability services. It guides fair communication, privacy, and recognition of identity without assumptions or outing. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "pronouns and inclusive language",
+      "LGBTQ+ respectful communication",
+      "disability services LGBTQ inclusion",
+      "inclusive workplace language",
+      "pronoun respect at work"
+    ],
+    "terms": [
+      {
+        "term": "Gender double bind",
+        "definition": "A situation where gender stereotypes create conflicting expectations about behavior, causing unfair judgments about competence or warmth. Recognizing these helps avoid biased feedback.",
+        "example": "A woman is seen as too aggressive if assertive, but too weak if not, illustrating a double bind.",
+        "distinction": "Not all emotional expressions are conduct violations; distinguish feelings from performance issues.",
+        "aliases": [],
+        "source_slug": "div-i07-gender-double-binds"
+      },
+      {
+        "term": "Inclusive language",
+        "definition": "Using words that respect individuals’ identities and experiences without assumptions or stereotypes, focusing on actual tasks and meanings rather than labels.",
+        "example": "Using a person’s chosen name and pronouns rather than defaulting to assumptions based on appearance.",
+        "distinction": "Changing words alone doesn’t guarantee inclusion; it must be paired with respectful actions and understanding.",
+        "aliases": [],
+        "source_slug": "dc-s77-inclusive-language-at-work"
+      },
+      {
+        "term": "Gender Identity",
+        "definition": "A person's own understanding of their gender, which may or may not correspond to the sex assigned to them at birth.",
+        "example": "A staff member respects how a person describes their gender without requiring a personal history.",
+        "distinction": "Gender identity is distinct from sexual orientation, appearance and pronouns; do not infer one from another.",
+        "aliases": [],
+        "source_slug": "lgbtq-inclusion-in-disability-services"
+      },
+      {
+        "term": "Pronouns",
+        "definition": "Words used to refer to someone without repeating their name, such as she, he or they. In interpersonal use, respect the pronouns a person asks others to use.",
+        "example": "Use a person's stated pronouns and correct a mistake briefly without demanding explanation.",
+        "distinction": "Pronouns do not establish gender identity, sexual orientation or permission to disclose someone's identity in another setting.",
+        "aliases": [],
+        "source_slug": "lgbtq-inclusion-in-disability-services"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "div-i07-gender-double-binds",
+        "title": "Gender Stereotypes and Double Binds",
+        "href": "/r/div-i07-gender-double-binds"
+      },
+      {
+        "slug": "dc-s77-inclusive-language-at-work",
+        "title": "Inclusive language at work",
+        "href": "/r/dc-s77-inclusive-language-at-work"
+      },
+      {
+        "slug": "lgbtq-inclusion-in-disability-services",
+        "title": "LGBTQ+ Inclusion in Disability Services",
+        "href": "/r/lgbtq-inclusion-in-disability-services"
+      }
+    ]
+  },
+  {
+    "id": "inclusive-meetings-and-shared-decisions",
+    "label": "Inclusive Meetings and Shared Decisions",
+    "introduction": "This topic helps you understand how to foster inclusive meetings where diverse views are heard, assumptions are tested, and decisions are shared transparently. It supports professional collaboration that balances agreement with critical inquiry. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "inclusive decision-making",
+      "collaborative meetings",
+      "shared decision processes",
+      "avoiding groupthink",
+      "meeting inclusivity"
+    ],
+    "terms": [],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t48-avoiding-groupthink",
+        "title": "Avoiding groupthink",
+        "href": "/r/dc-t48-avoiding-groupthink"
+      },
+      {
+        "slug": "dc-t46-being-clear-about-how-a-decision-will-be-made",
+        "title": "Being clear about how a decision will be made",
+        "href": "/r/dc-t46-being-clear-about-how-a-decision-will-be-made"
+      },
+      {
+        "slug": "dc-t47-disagreeing-well-in-meetings",
+        "title": "Disagreeing well in meetings",
+        "href": "/r/dc-t47-disagreeing-well-in-meetings"
+      }
+    ]
+  },
+  {
+    "id": "feedback-across-difference",
+    "label": "Feedback Across Difference",
+    "introduction": "This topic helps you understand how to give and receive feedback effectively across differences in authority, culture, and roles, focusing on clear communication, respect for actual responsibilities, and practical improvement without misjudging intent or style. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "feedback across power differences",
+      "cross-cultural feedback",
+      "feedback in diverse teams",
+      "giving feedback across roles"
+    ],
+    "terms": [],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t64-feedback-across-power-differences",
+        "title": "Feedback across power differences",
+        "href": "/r/dc-t64-feedback-across-power-differences"
+      },
+      {
+        "slug": "lo-c01",
+        "title": "Feedback that changes the next attempt",
+        "href": "/r/lo-c01"
+      },
+      {
+        "slug": "dc-s86-giving-and-receiving-feedback-across-cultures",
+        "title": "Giving and receiving feedback across cultures",
+        "href": "/r/dc-s86-giving-and-receiving-feedback-across-cultures"
+      }
+    ]
+  },
+  {
+    "id": "forming-teams-and-sharing-work-fairly",
+    "label": "Forming Teams and Sharing Work Fairly",
+    "introduction": "This topic helps you understand how to clarify each team member's contributions, roles, and decision responsibilities to ensure work is shared clearly and fairly without guesswork or overlap. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "team roles clarity",
+      "sharing tasks fairly",
+      "teamwork roles",
+      "clarifying team responsibilities"
+    ],
+    "terms": [],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t24-clarifying-roles-and-responsibilities",
+        "title": "Clarifying roles and responsibilities",
+        "href": "/r/dc-t24-clarifying-roles-and-responsibilities"
+      },
+      {
+        "slug": "dc-t30-closing-out-a-project-well",
+        "title": "Closing out a project well",
+        "href": "/r/dc-t30-closing-out-a-project-well"
+      },
+      {
+        "slug": "lo-c10",
+        "title": "Delegating real authority",
+        "href": "/r/lo-c10"
+      }
+    ]
+  },
+  {
+    "id": "hybrid-and-remote-work",
+    "label": "Hybrid and Remote Work",
+    "introduction": "This topic helps staff understand how to build effective connections and equitable practices in hybrid and remote work settings, ensuring all team members can contribute and be heard regardless of location. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "remote work equity",
+      "hybrid team collaboration",
+      "virtual team inclusion",
+      "distributed work practices"
+    ],
+    "terms": [
+      {
+        "term": "Proximity Bias",
+        "definition": "Proximity bias occurs when people favor those physically present, leading to unequal recognition and opportunities for remote team members.",
+        "example": "In meetings, in-room participants may receive more attention than remote colleagues, affecting participation.",
+        "distinction": "Proximity bias differs from general favoritism by specifically relating to physical presence influencing perceptions.",
+        "aliases": [],
+        "source_slug": "gc-remote-hybrid-equity"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t55-building-connection-on-a-hybrid-team",
+        "title": "Building connection on a hybrid team",
+        "href": "/r/dc-t55-building-connection-on-a-hybrid-team"
+      },
+      {
+        "slug": "gc-remote-hybrid-equity",
+        "title": "Equity in Remote and Hybrid Work",
+        "href": "/r/gc-remote-hybrid-equity"
+      },
+      {
+        "slug": "dc-t54-hybrid-meeting-practices",
+        "title": "Hybrid meeting practices",
+        "href": "/r/dc-t54-hybrid-meeting-practices"
+      }
+    ]
+  },
+  {
+    "id": "everyday-team-communication",
+    "label": "Everyday Team Communication",
+    "introduction": "This topic helps you communicate clearly and respectfully with your team by making specific requests for help, offering useful contributions, and agreeing on support that respects each person's responsibility and perspective. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "team communication basics",
+      "asking for help at work",
+      "offering support effectively",
+      "collaborative communication",
+      "workplace communication skills"
+    ],
+    "terms": [],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t40-asking-for-and-offering-help",
+        "title": "Asking for and offering help",
+        "href": "/r/dc-t40-asking-for-and-offering-help"
+      },
+      {
+        "slug": "assertive-communication",
+        "title": "Assertive Communication",
+        "href": "/r/assertive-communication"
+      },
+      {
+        "slug": "dc-t34-clear-and-kind-written-communication",
+        "title": "Clear and kind written communication",
+        "href": "/r/dc-t34-clear-and-kind-written-communication"
+      }
+    ]
+  },
+  {
+    "id": "working-across-units-and-agencies",
+    "label": "Working Across Units and Agencies",
+    "introduction": "This topic helps you understand how to effectively collaborate across different units and agencies by linking distinct contributions to a shared purpose, clarifying responsibilities, and managing handoffs to improve teamwork and service delivery. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "cross-unit collaboration",
+      "interagency coordination",
+      "breaking down silos",
+      "cross-division teamwork"
+    ],
+    "terms": [
+      {
+        "term": "Silo",
+        "definition": "A silo occurs when a useful contribution cannot reach the task that needs it, or when completed work hides unfinished responsibilities, causing gaps in collaboration across units or agencies.",
+        "example": "A report completed by one unit is not shared with another unit that needs it to proceed, delaying the overall process.",
+        "distinction": "A silo is about missing connections between contributions, not about individual performance or intent.",
+        "aliases": [],
+        "source_slug": "dc-t73-breaking-down-silos"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-t73-breaking-down-silos",
+        "title": "Breaking down silos",
+        "href": "/r/dc-t73-breaking-down-silos"
+      },
+      {
+        "slug": "dc-t78-communities-of-practice-at-dsd",
+        "title": "Communities of practice at DSD",
+        "href": "/r/dc-t78-communities-of-practice-at-dsd"
+      },
+      {
+        "slug": "ipe-18-cross-division-coordination",
+        "title": "Cross-Division Coordination",
+        "href": "/r/ipe-18-cross-division-coordination"
+      }
+    ]
+  },
+  {
+    "id": "wellbeing-and-sustainable-workloads",
+    "label": "Wellbeing and Sustainable Workloads",
+    "introduction": "This topic helps staff understand how to balance personal wellbeing with work demands, especially equity work, by distinguishing workplace questions from personal support choices and valuing private understanding without imposing diagnoses or routines. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "workload balance",
+      "staff wellbeing",
+      "equity work self-care",
+      "sustainable work practices"
+    ],
+    "terms": [],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "dc-s100-caring-for-yourself-while-doing-equity-work",
+        "title": "Caring for yourself while doing equity work",
+        "href": "/r/dc-s100-caring-for-yourself-while-doing-equity-work"
+      },
+      {
+        "slug": "employee-viewpoint-and-wellbeing-surveys",
+        "title": "Employee Viewpoint and Well-Being Surveys",
+        "href": "/r/employee-viewpoint-and-wellbeing-surveys"
+      },
+      {
+        "slug": "health-wellness-and-safety",
+        "title": "Health, Wellness, and Safety",
+        "href": "/r/health-wellness-and-safety"
+      }
+    ]
+  },
+  {
+    "id": "trauma-informed-practice",
+    "label": "Trauma-Informed Practice",
+    "introduction": "Trauma-informed practice helps staff understand how trauma, culture, and identity shape service experiences. It guides offering choice, transparency, collaboration, and cultural humility to create respectful, predictable, and inclusive interactions. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "trauma-informed care",
+      "trauma-responsive practice",
+      "culturally responsive trauma practice"
+    ],
+    "terms": [
+      {
+        "term": "Institutional Mistrust",
+        "definition": "Wariness toward institutions that may reflect personal or collective experiences of coercion, discrimination, exclusion or unreliable services.",
+        "example": "A person hesitating to share information during intake because previous services felt invasive or unhelpful.",
+        "distinction": "Consider institutional context without assuming why a particular person is hesitant or asking them to disclose trauma.",
+        "aliases": [],
+        "source_slug": "di-trauma-informed-culturally-responsive-practice"
+      },
+      {
+        "term": "Trauma-Responsive Public Administration",
+        "definition": "A design approach that makes public processes like notices, deadlines, and complaint routes predictable, understandable, and less punitive, without requiring disclosure of trauma histories.",
+        "example": "Revising a notice to clearly explain next steps and provide support contacts, reducing confusion and fear.",
+        "distinction": "Focuses on process design rather than individual clinical care or screening.",
+        "aliases": [],
+        "source_slug": "ipe-25-trauma-responsive-administration"
+      },
+      {
+        "term": "Trauma-informed Practice",
+        "definition": "An approach that considers how trauma and institutional experiences may affect trust and participation, and supports safety, understandable processes, choice and respectful relationships.",
+        "example": "Explain the next step, offer meaningful choices and avoid requiring a trauma history to receive respectful service.",
+        "distinction": "This approach does not diagnose trauma, predict a person's response or replace clinical care or actual safety responsibilities.",
+        "aliases": [],
+        "source_slug": "di-trauma-informed-culturally-responsive-practice"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "di-trauma-informed-culturally-responsive-practice",
+        "title": "Trauma-Informed and Culturally Responsive Disability Practice",
+        "href": "/r/di-trauma-informed-culturally-responsive-practice"
+      },
+      {
+        "slug": "ipe-25-trauma-responsive-administration",
+        "title": "Trauma-Responsive Public Administration",
+        "href": "/r/ipe-25-trauma-responsive-administration"
+      },
+      {
+        "slug": "dc-l93-trauma-informed-leadership",
+        "title": "Trauma-informed leadership",
+        "href": "/r/dc-l93-trauma-informed-leadership"
+      }
+    ]
+  },
+  {
+    "id": "employee-resource-groups",
+    "label": "Employee Resource Groups",
+    "introduction": "Employee resource groups (ERGs) help staff connect, learn, and contribute to workplace culture and inclusion. This topic explains ERG purposes, leadership roles, participation guidelines, and how to support them responsibly within DHS and DSD. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "workplace affinity groups",
+      "staff resource groups",
+      "employee affinity groups",
+      "ERG participation",
+      "ERG leadership"
+    ],
+    "terms": [
+      {
+        "term": "Employee Resource Group (ERG)",
+        "definition": "A voluntary, employee-led group that fosters connection, learning, and community around shared identities or interests, supporting workplace culture and inclusion without serving as a bargaining or grievance body.",
+        "example": "An ERG for employees with disabilities meets monthly to share resources and advise on workplace accessibility.",
+        "distinction": "ERGs differ from informal clubs by following formal guidelines and do not replace official HR or labor processes.",
+        "aliases": [],
+        "source_slug": "gc-employee-resource-groups"
+      }
+    ],
+    "outcome": "team-culture",
+    "sources": [
+      {
+        "slug": "gc-employee-resource-groups",
+        "title": "Employee Resource Groups and Affinity Spaces",
+        "href": "/r/gc-employee-resource-groups"
+      },
+      {
+        "slug": "dc-l60-employee-resource-groups-and-leaders-role",
+        "title": "Employee resource groups and leaders' role",
+        "href": "/r/dc-l60-employee-resource-groups-and-leaders-role"
+      },
+      {
+        "slug": "dc-t93-employee-resource-groups-at-the-state-of-minneso",
+        "title": "Employee resource groups at the State of Minnesota",
+        "href": "/r/dc-t93-employee-resource-groups-at-the-state-of-minneso"
+      }
+    ]
+  },
+  {
+    "id": "hiring-and-selection",
+    "label": "Hiring and Selection",
+    "introduction": "This topic helps you understand how to conduct fair and consistent hiring processes by applying job-related criteria, inclusive recruitment, structured interviews, and proper documentation to support equitable workforce development. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "inclusive hiring",
+      "selection process",
+      "structured interviews",
+      "affirmative action hiring",
+      "fair recruitment"
+    ],
+    "terms": [
+      {
+        "term": "Job-Related Criteria",
+        "definition": "Relevant qualifications and evaluation standards tied to the actual position and established through the approved selection process before comparing candidates.",
+        "example": "Writing four to six criteria from the position description and scoring candidates against these anchors.",
+        "distinction": "Clear criteria support consistency; they do not by themselves prove that a decision is unbiased or lawful.",
+        "aliases": [],
+        "source_slug": "sm-hiring-decisions"
+      },
+      {
+        "term": "Inclusive Interview Panel",
+        "definition": "A group of panel members with relevant expertise who conduct structured interviews using consistent questions and rating anchors to fairly evaluate candidates’ job-related evidence.",
+        "example": "A panel prepares questions linked to job duties and uses rating anchors to compare candidate responses objectively.",
+        "distinction": "An inclusive panel avoids relying on personal familiarity or informal judgments and does not assign members to represent entire identity groups.",
+        "aliases": [],
+        "source_slug": "dc-l54-inclusive-interview-panels-and-structured-interv"
+      },
+      {
+        "term": "Affirmative Action Responsibilities",
+        "definition": "Agency responsibilities under the applicable employment laws, plans and authorized processes to advance equal opportunity in recruitment, selection, development and retention.",
+        "example": "Locating the current agency affirmative action plan and applying it during recruitment and selection processes.",
+        "distinction": "Use the current plan and HR-approved process; this learning definition does not authorize individual preferences, quotas or changes to selection procedures.",
+        "aliases": [],
+        "source_slug": "dc-l51-affirmative-action-in-state-employment"
+      }
+    ],
+    "outcome": "workforce",
+    "sources": [
+      {
+        "slug": "dc-l51-affirmative-action-in-state-employment",
+        "title": "Affirmative action in state employment",
+        "href": "/r/dc-l51-affirmative-action-in-state-employment"
+      },
+      {
+        "slug": "sm-hiring-decisions",
+        "title": "Hiring Decisions: Criteria Before Candidates",
+        "href": "/r/sm-hiring-decisions"
+      },
+      {
+        "slug": "dc-l54-inclusive-interview-panels-and-structured-interv",
+        "title": "Inclusive interview panels and structured interviews",
+        "href": "/r/dc-l54-inclusive-interview-panels-and-structured-interv"
+      }
+    ]
+  },
+  {
+    "id": "onboarding",
+    "label": "Inclusive Employee Onboarding",
+    "introduction": "This topic helps supervisors and team leaders create clear, accessible starts for new employees by preparing useful information, explaining work expectations, building supportive relationships, and providing manageable early assignments. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "new employee onboarding",
+      "inclusive onboarding",
+      "employee orientation",
+      "onboarding process",
+      "first 90 days"
+    ],
+    "terms": [
+      {
+        "term": "Inclusive Onboarding",
+        "definition": "A process that ensures new employees understand their work, access needed resources, and connect with supportive colleagues without guessing expectations or facing barriers.",
+        "example": "Providing clear task instructions and introducing a willing buddy who supports the new employee's role.",
+        "distinction": "Inclusive onboarding goes beyond friendliness to remove barriers and clarify unwritten rules, unlike generic orientation.",
+        "aliases": [],
+        "source_slug": "dc-l55-inclusive-onboarding-for-new-employees"
+      }
+    ],
+    "outcome": "workforce",
+    "sources": [
+      {
+        "slug": "dc-l55-inclusive-onboarding-for-new-employees",
+        "title": "Inclusive onboarding for new employees",
+        "href": "/r/dc-l55-inclusive-onboarding-for-new-employees"
+      },
+      {
+        "slug": "gc-new-supervisor-inclusive-leadership",
+        "title": "New Supervisor Foundations: Inclusive Leadership Basics",
+        "href": "/r/gc-new-supervisor-inclusive-leadership"
+      },
+      {
+        "slug": "onboarding-and-first-90-days",
+        "title": "Onboarding and the First 90 Days",
+        "href": "/r/onboarding-and-first-90-days"
+      }
+    ]
+  },
+  {
+    "id": "performance-assignments-and-promotion",
+    "label": "Performance, Assignments and Promotion",
+    "introduction": "This topic helps supervisors understand how to fairly manage assignments, performance evaluations, and promotions, especially during changes like budget cuts. It guides you to apply consistent criteria, communicate respectfully, and support all employees through transitions. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "assignment fairness",
+      "promotion criteria",
+      "performance management",
+      "reassignment process",
+      "supervisor decisions"
+    ],
+    "terms": [],
+    "outcome": "workforce",
+    "sources": [
+      {
+        "slug": "sm-budget-cuts-separation",
+        "title": "Budget Cuts, Reassignment and Separation",
+        "href": "/r/sm-budget-cuts-separation"
+      },
+      {
+        "slug": "sm-calibration",
+        "title": "Consistency Across Ratings, Discipline and Pay",
+        "href": "/r/sm-calibration"
+      },
+      {
+        "slug": "sm-corrective-action",
+        "title": "Corrective Action and Labor Agreements",
+        "href": "/r/sm-corrective-action"
+      }
+    ]
+  },
+  {
+    "id": "mentoring-career-growth-and-coaching",
+    "label": "Mentoring, Career Growth, and Coaching",
+    "introduction": "This topic helps you understand how mentoring, sponsorship, and career growth conversations support professional development and fair advancement. Learn to distinguish advice from opportunity and how to apply these concepts to workplace decisions responsibly. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "career mentorship and sponsorship",
+      "career coaching and growth",
+      "mentoring and advancement",
+      "career development conversations"
+    ],
+    "terms": [
+      {
+        "term": "Mentorship",
+        "definition": "Mentorship is the offering of advice and guidance to support a colleague’s career development. It is scheduled work and offered voluntarily, not assigned by identity, and helps individuals navigate their roles and growth.",
+        "example": "A supervisor regularly meets with a staff member to discuss career goals and provide advice on skill development.",
+        "distinction": "Mentorship differs from sponsorship because it provides advice rather than direct access to advancement opportunities or decision-making influence.",
+        "aliases": [],
+        "source_slug": "career-mentorship-and-sponsorship"
+      },
+      {
+        "term": "Sponsorship",
+        "definition": "Sponsorship involves actively advocating for a colleague by providing a name in decision-making forums, offering stretch assignments with support, and crediting their work to open advancement gates.",
+        "example": "A manager recommends a team member for a leadership role and supports them during the selection process.",
+        "distinction": "Unlike mentorship, sponsorship directly influences career mobility by opening doors rather than just offering advice.",
+        "aliases": [],
+        "source_slug": "career-mentorship-and-sponsorship"
+      }
+    ],
+    "outcome": "workforce",
+    "sources": [
+      {
+        "slug": "career-mentorship-and-sponsorship",
+        "title": "Career Mentorship and Sponsorship",
+        "href": "/r/career-mentorship-and-sponsorship"
+      },
+      {
+        "slug": "gc-career-pathways-succession",
+        "title": "Career Pathways, Succession and Advancement",
+        "href": "/r/gc-career-pathways-succession"
+      },
+      {
+        "slug": "dc-t95-career-growth-conversations",
+        "title": "Career growth conversations",
+        "href": "/r/dc-t95-career-growth-conversations"
+      }
+    ]
+  },
+  {
+    "id": "retention-age-and-the-employee-life-cycle",
+    "label": "Retention, Age and Employee Life Cycle",
+    "introduction": "This topic helps you understand how age-related assumptions affect retention and workforce practices. It guides you to focus on individual needs and tasks rather than generational stereotypes, supporting equitable and person-centered employment decisions. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "age inclusion in workforce",
+      "generational differences at work",
+      "age and employee retention",
+      "life cycle workforce management"
+    ],
+    "terms": [
+      {
+        "term": "Ageism",
+        "definition": "Ageism involves stereotypes, prejudice, and discrimination based on age, affecting both younger and older individuals in institutional, interpersonal, and self-directed ways.",
+        "example": "Assuming an older employee cannot learn new technology without asking them.",
+        "distinction": "Ageism differs from lawful age-based policies by involving unfair assumptions rather than authorized distinctions.",
+        "aliases": [],
+        "source_slug": "gc-age-inclusion"
+      }
+    ],
+    "outcome": "workforce",
+    "sources": [
+      {
+        "slug": "gc-age-inclusion",
+        "title": "Age Inclusion and Ageism",
+        "href": "/r/gc-age-inclusion"
+      },
+      {
+        "slug": "dc-l89-generational-and-life-stage-differences-at-work",
+        "title": "Generational and life-stage differences at work",
+        "href": "/r/dc-l89-generational-and-life-stage-differences-at-work"
+      },
+      {
+        "slug": "dc-t100-keeping-culture-strong-through-turnover-and-chan",
+        "title": "Keeping culture strong through turnover and change",
+        "href": "/r/dc-t100-keeping-culture-strong-through-turnover-and-chan"
+      }
+    ]
+  },
+  {
+    "id": "leading-multicultural-and-multilingual-teams",
+    "label": "Leading Multicultural and Multilingual Teams",
+    "introduction": "This topic helps supervisors and managers understand how to support diverse teams effectively by using culturally intelligent leadership and inclusive supervision practices. It guides fair decision-making and communication in multicultural, multilingual settings. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "multicultural team leadership",
+      "managing diverse teams",
+      "inclusive multilingual supervision",
+      "culturally intelligent team management"
+    ],
+    "terms": [
+      {
+        "term": "Culturally Intelligent Leadership",
+        "definition": "A leadership approach that integrates cultural understanding into hiring, onboarding, supervision, and development while maintaining clear decisions and responsibilities.",
+        "example": "A leader adapts onboarding practices to respect different cultural expressions of respect and competence.",
+        "distinction": "Focuses on cultural insight to inform leadership choices without changing formal hiring or personnel policies.",
+        "aliases": [],
+        "source_slug": "dc-i30-culturally-intelligent-leadership"
+      },
+      {
+        "term": "Inclusive Supervision",
+        "definition": "Supervisory practices that create a team environment where requests for support are normalized, work is judged fairly, and disability is neither hidden nor stigmatized.",
+        "example": "A supervisor plans meetings with accessible agendas and multiple ways for team members to contribute.",
+        "distinction": "Centers on everyday supervisory habits that remove stigma and promote fairness, distinct from formal accommodation processes.",
+        "aliases": [],
+        "source_slug": "di-inclusive-supervision-and-team-culture"
+      }
+    ],
+    "outcome": "workforce",
+    "sources": [
+      {
+        "slug": "sm-backing-your-supervisors",
+        "title": "Backing Your Supervisors: Conversation Guides",
+        "href": "/r/sm-backing-your-supervisors"
+      },
+      {
+        "slug": "dc-i30-culturally-intelligent-leadership",
+        "title": "Culturally intelligent leadership",
+        "href": "/r/dc-i30-culturally-intelligent-leadership"
+      },
+      {
+        "slug": "di-inclusive-supervision-and-team-culture",
+        "title": "Inclusive Supervision and Team Culture",
+        "href": "/r/di-inclusive-supervision-and-team-culture"
+      }
+    ]
+  },
+  {
+    "id": "equity-lens-and-equity-analysis-of-policy",
+    "label": "Equity Lens and Policy Analysis",
+    "introduction": "This topic helps you understand how to analyze policies through an equity lens by clarifying decisions, weighing who benefits or bears costs, and preparing options briefs that inform equitable decision-making and learning. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equity analysis of policy",
+      "policy equity lens",
+      "equity-focused policy review",
+      "equity impact assessment",
+      "equity decision advising"
+    ],
+    "terms": [
+      {
+        "term": "Equity Analysis",
+        "definition": "A process that examines how a policy or decision affects different groups, especially those historically underserved, by assessing benefits, burdens, access, and missing perspectives to promote fairness.",
+        "example": "Using disaggregated data to identify if a policy change disproportionately impacts a marginalized community.",
+        "distinction": "Equity analysis focuses on fairness and access, not guaranteeing identical outcomes for all individuals.",
+        "aliases": [],
+        "source_slug": "gc-advising-decision-makers"
+      }
+    ],
+    "outcome": "policy-data",
+    "sources": [
+      {
+        "slug": "gc-advising-decision-makers",
+        "title": "Advising the Person Who Decides",
+        "href": "/r/gc-advising-decision-makers"
+      },
+      {
+        "slug": "dc-i91-an-intercultural-lens-for-policy",
+        "title": "An intercultural lens for policy",
+        "href": "/r/dc-i91-an-intercultural-lens-for-policy"
+      },
+      {
+        "slug": "dc-l21-applying-an-equity-analysis-to-policy-changes",
+        "title": "Applying an equity analysis to policy changes",
+        "href": "/r/dc-l21-applying-an-equity-analysis-to-policy-changes"
+      }
+    ]
+  },
+  {
+    "id": "budget-rates-grants-and-contracts",
+    "label": "Budget, Rates, Grants, and Contracts",
+    "introduction": "This topic helps staff understand how to analyze equity in funding opportunities, payment proposals, and service availability. It guides clear distinction of roles, evidence, and outcomes in grants, contracts, rate setting, and provider capacity. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equity in funding",
+      "grant and contract equity",
+      "rate setting equity",
+      "budget equity analysis"
+    ],
+    "terms": [],
+    "outcome": "policy-data",
+    "sources": [
+      {
+        "slug": "dc-l26-equity-in-grants-and-contracting",
+        "title": "Equity in grants and contracting",
+        "href": "/r/dc-l26-equity-in-grants-and-contracting"
+      },
+      {
+        "slug": "dc-l28-equity-in-provider-networks-and-workforce-shorta",
+        "title": "Equity in provider networks and workforce shortages",
+        "href": "/r/dc-l28-equity-in-provider-networks-and-workforce-shorta"
+      },
+      {
+        "slug": "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "title": "Equity in rate setting and budget decisions",
+        "href": "/r/dc-l23-equity-in-rate-setting-and-budget-decisions"
+      }
+    ]
+  },
+  {
+    "id": "fair-oversight-and-program-integrity",
+    "label": "Fair Oversight and Program Integrity",
+    "introduction": "This topic helps staff understand how to conduct program integrity reviews that prevent fraud while protecting people from harm. It covers fair criteria, due process, careful communication, and recognizing bias risks in oversight. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equitable oversight",
+      "program integrity fairness",
+      "fair enforcement design",
+      "bias-aware program review"
+    ],
+    "terms": [],
+    "outcome": "policy-data",
+    "sources": [
+      {
+        "slug": "pi-equitable-oversight-design",
+        "title": "Equitable Oversight Design for Program Integrity Leaders",
+        "href": "/r/pi-equitable-oversight-design"
+      },
+      {
+        "slug": "sm-fair-oversight",
+        "title": "Fair Oversight in Program Integrity",
+        "href": "/r/sm-fair-oversight"
+      },
+      {
+        "slug": "pi-protecting-program-without-harm",
+        "title": "Protecting the Program Without Becoming the Harm",
+        "href": "/r/pi-protecting-program-without-harm"
+      }
+    ]
+  },
+  {
+    "id": "designing-programs-services-and-training",
+    "label": "Designing Programs, Services, and Training",
+    "introduction": "This topic helps you understand how to adapt and design programs, services, and training materials that honor cultural meanings, maintain accurate content, and provide real choices, while meeting language access and equity responsibilities. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "program design adaptation",
+      "service design cultural responsiveness",
+      "training adaptation",
+      "culturally responsive program design"
+    ],
+    "terms": [
+      {
+        "term": "Cultural Adaptation",
+        "definition": "Modifying training or resources to respect specific cultural meanings and provide learners with genuine choices, without altering the core purpose, accurate content, or responsibilities.",
+        "example": "Revising a training activity to remove compulsory personal history sharing while keeping the learning goals intact.",
+        "distinction": "Cultural adaptation changes delivery methods or wording but does not change the essential content or purpose of the training.",
+        "aliases": [],
+        "source_slug": "dc-i94-cultural-adaptation-of-training-and-resources"
+      },
+      {
+        "term": "Culturally Responsive Outreach",
+        "definition": "Creating outreach materials and invitations that clearly explain the offer, reflect diverse meanings of welcome, and distinguish between notice, understanding, and participation.",
+        "example": "Developing an invitation that explains an optional feedback session without implying a guaranteed service or event.",
+        "distinction": "Outreach materials are not the same as actual service delivery or guaranteed participation; they focus on clear communication and invitation.",
+        "aliases": [],
+        "source_slug": "dc-i93-culturally-responsive-outreach-and-materials"
+      }
+    ],
+    "outcome": "policy-data",
+    "sources": [
+      {
+        "slug": "dc-i94-cultural-adaptation-of-training-and-resources",
+        "title": "Cultural adaptation of training and resources",
+        "href": "/r/dc-i94-cultural-adaptation-of-training-and-resources"
+      },
+      {
+        "slug": "dc-i93-culturally-responsive-outreach-and-materials",
+        "title": "Culturally responsive outreach and materials",
+        "href": "/r/dc-i93-culturally-responsive-outreach-and-materials"
+      },
+      {
+        "slug": "ic-c13",
+        "title": "Designing services that adapt",
+        "href": "/r/ic-c13"
+      }
+    ]
+  },
+  {
+    "id": "equity-data-disparities-and-measurement",
+    "label": "Equity Data, Disparities, and Measurement",
+    "introduction": "This topic helps staff understand how to ask clear, responsible questions about data records, distinguish observed disparities from explanations, and communicate findings carefully while respecting actual roles and information limits. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equity data analysis",
+      "disparity measurement",
+      "data equity evaluation",
+      "interpreting equity data",
+      "equity data questions"
+    ],
+    "terms": [
+      {
+        "term": "Racial Disparities",
+        "definition": "Observed differences between racial groups in a defined measure, such as access, treatment or outcomes. A useful account identifies the population, measure, period and relevant limitations.",
+        "example": "Compare service completion rates by race with clear denominators and enough context to interpret the comparison responsibly.",
+        "distinction": "A disparity is a descriptive finding; explaining its causes requires further evidence. Do not treat a group pattern as an individual prediction.",
+        "aliases": [
+          "racial disparity"
+        ],
+        "source_slug": "dc-l39-communicating-disparity-findings-with-care"
+      }
+    ],
+    "outcome": "policy-data",
+    "sources": [
+      {
+        "slug": "dc-l33-asking-better-questions-of-your-data",
+        "title": "Asking better questions of your data",
+        "href": "/r/dc-l33-asking-better-questions-of-your-data"
+      },
+      {
+        "slug": "dc-l39-communicating-disparity-findings-with-care",
+        "title": "Communicating disparity findings with care",
+        "href": "/r/dc-l39-communicating-disparity-findings-with-care"
+      },
+      {
+        "slug": "dc-l35-data-equity-and-responsible-use-of-demographic-d",
+        "title": "Data equity and responsible use of demographic data",
+        "href": "/r/dc-l35-data-equity-and-responsible-use-of-demographic-d"
+      }
+    ]
+  },
+  {
+    "id": "leading-equity-commitment-modeling-and-accountability",
+    "label": "Equity Commitment Accountability",
+    "introduction": "This topic helps you understand how to track and report equity commitments clearly and honestly, focusing on progress and responsibilities without assigning blame. It supports leadership in managing equity improvements within systems and practices. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equity accountability",
+      "tracking equity commitments",
+      "equity progress reporting",
+      "equity leadership accountability"
+    ],
+    "terms": [],
+    "outcome": "leading-change",
+    "sources": [
+      {
+        "slug": "dc-l6-accountability-without-blame-tracking-equity-com",
+        "title": "Accountability without blame: tracking equity commitments",
+        "href": "/r/dc-l6-accountability-without-blame-tracking-equity-com"
+      },
+      {
+        "slug": "equity-inclusion-leadership-and-systems",
+        "title": "Equity and Inclusion: Leadership and Systems",
+        "href": "/r/equity-inclusion-leadership-and-systems"
+      },
+      {
+        "slug": "dc-l10-equity-leadership-self-assessment-and-growth-pla",
+        "title": "Equity leadership self-assessment and growth plan",
+        "href": "/r/dc-l10-equity-leadership-self-assessment-and-growth-pla"
+      }
+    ]
+  },
+  {
+    "id": "building-a-learning-culture",
+    "label": "Building a Learning Culture",
+    "introduction": "This topic helps staff understand how to integrate equity and intercultural learning into everyday work through meaningful questions, accessible practice, and practical feedback, fostering continuous improvement and responsible innovation. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "equity learning culture",
+      "intercultural learning culture",
+      "learning routines",
+      "equity practice culture"
+    ],
+    "terms": [
+      {
+        "term": "Learning Culture",
+        "definition": "A shared environment where inquiry, reflection, and ongoing learning are part of daily work, supported by meaningful questions, accessible participation, and visible follow-through.",
+        "example": "A team regularly reviews service processes, asks equity-focused questions, and applies feedback to improve outcomes.",
+        "distinction": "Learning culture focuses on collective practices, not individual assessment or mandatory training completion.",
+        "aliases": [],
+        "source_slug": "dc-l97-building-an-equity-learning-culture"
+      }
+    ],
+    "outcome": "leading-change",
+    "sources": [
+      {
+        "slug": "dc-l97-building-an-equity-learning-culture",
+        "title": "Building an equity learning culture",
+        "href": "/r/dc-l97-building-an-equity-learning-culture"
+      },
+      {
+        "slug": "dc-i99-building-an-intercultural-learning-culture",
+        "title": "Building an intercultural learning culture",
+        "href": "/r/dc-i99-building-an-intercultural-learning-culture"
+      },
+      {
+        "slug": "ipe-capstone-intercultural-practice",
+        "title": "Capstone: Intercultural Practice in Action",
+        "href": "/r/ipe-capstone-intercultural-practice"
+      }
+    ]
+  },
+  {
+    "id": "leading-change-and-responding-to-resistance",
+    "label": "Leading Change and Responding to Resistance",
+    "introduction": "Explore how to identify barriers, hear concerns, clarify ownership and review a change. Treat resistance as information to understand, not a label for staff. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "change leadership",
+      "managing resistance",
+      "leading organizational change",
+      "change implementation",
+      "responding to resistance"
+    ],
+    "terms": [],
+    "outcome": "leading-change",
+    "sources": [
+      {
+        "slug": "ic-c14",
+        "title": "Capstone: leading intercultural change",
+        "href": "/r/ic-c14"
+      },
+      {
+        "slug": "di-change-management-and-implementation",
+        "title": "Change Management and Implementation",
+        "href": "/r/di-change-management-and-implementation"
+      },
+      {
+        "slug": "change-management-bringing-people-along",
+        "title": "Change Management: Bringing People Along",
+        "href": "/r/change-management-bringing-people-along"
+      }
+    ]
+  },
+  {
+    "id": "community-engagement-and-designing-with-people",
+    "label": "Community Engagement and Designing with People",
+    "introduction": "Explore ways to make decisions more outwardly focused and informed by people who use services. Community engagement capacity is limited; distinguish existing feedback, feasible supported participation and aspirational co-design. Do not imply consultation or shared authority where neither occurred. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "community participation",
+      "designing with lived experience",
+      "engaging people with disabilities",
+      "collaborative decision-making"
+    ],
+    "terms": [
+      {
+        "term": "Community Engagement",
+        "definition": "A purposeful relationship and exchange with people affected by public work, with clear opportunities to inform decisions and an honest account of participation and influence.",
+        "example": "A team identifies an open question, arranges feasible participation support and explains what changed after receiving input.",
+        "distinction": "Information sharing, consultation and co-design involve different influence. Limited capacity must be stated; an invitation does not mean engagement occurred.",
+        "aliases": [],
+        "source_slug": "dc-t87-collaborating-with-community-organizations"
+      },
+      {
+        "term": "Co-design",
+        "definition": "A collaborative approach in which people affected participate in shaping a design and its choices, with agreed influence, responsibilities and support.",
+        "example": "People who use a process work with staff on alternatives while a genuine design choice remains open.",
+        "distinction": "Collecting comments on a finished plan is not co-design. Shared design influence should not imply authority that participants have not actually been given.",
+        "aliases": [
+          "codesign",
+          "co design"
+        ],
+        "source_slug": "dc-l44-centering-people-with-disabilities-in-decision-m"
+      }
+    ],
+    "outcome": "partnership",
+    "sources": [
+      {
+        "slug": "dc-l44-centering-people-with-disabilities-in-decision-m",
+        "title": "Centering people with disabilities in decision-making",
+        "href": "/r/dc-l44-centering-people-with-disabilities-in-decision-m"
+      },
+      {
+        "slug": "dc-t87-collaborating-with-community-organizations",
+        "title": "Collaborating with community organizations",
+        "href": "/r/dc-t87-collaborating-with-community-organizations"
+      },
+      {
+        "slug": "dc-l47-compensating-and-supporting-community-partners-f",
+        "title": "Compensating and supporting community partners fairly",
+        "href": "/r/dc-l47-compensating-and-supporting-community-partners-f"
+      }
+    ]
+  },
+  {
+    "id": "partnership-with-counties-providers-and-other-agencies",
+    "label": "Partnership with Counties and Agencies",
+    "introduction": "This topic helps you understand how to effectively collaborate with counties, providers, and other agencies by clarifying roles, managing contributions, and ensuring clear communication and accountability in joint workgroups and task forces. Definitions are program learning summaries; use the linked resource and its original sources for context and any applicable requirements.",
+    "aliases": [
+      "county partnerships",
+      "agency collaboration",
+      "joint workgroups",
+      "interagency partnerships"
+    ],
+    "terms": [],
+    "outcome": "partnership",
+    "sources": [
+      {
+        "slug": "dc-t89-joint-workgroups-and-task-forces",
+        "title": "Joint workgroups and task forces",
+        "href": "/r/dc-t89-joint-workgroups-and-task-forces"
+      },
+      {
+        "slug": "dc-t90-keeping-partners-informed-and-closing-the-loop",
+        "title": "Keeping partners informed and closing the loop",
+        "href": "/r/dc-t90-keeping-partners-informed-and-closing-the-loop"
+      },
+      {
+        "slug": "dc-t88-managing-power-differences-in-partnerships",
+        "title": "Managing power differences in partnerships",
+        "href": "/r/dc-t88-managing-power-differences-in-partnerships"
+      }
+    ]
+  }
+]
