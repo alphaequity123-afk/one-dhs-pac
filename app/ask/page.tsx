@@ -10,8 +10,9 @@ import { AutoAsk } from "@/components/auto-ask";
 
 export const metadata = { title: "Ask" };
 
-export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; leadershipModule?: string; learningTopic?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
-  const { q, leadershipModule, learningTopic: rawTopic, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = await searchParams;
+export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; draft?: string; leadershipModule?: string; learningTopic?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
+  const { q, draft: rawDraft, leadershipModule, learningTopic: rawTopic, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = await searchParams;
+  const draft = typeof rawDraft === "string" ? rawDraft.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 4000) : undefined;
   const learningTopic = rawTopic === "tone-policing" || rawTopic === "intercultural-communication" || rawTopic === "community-intersectionality" ? rawTopic : undefined;
   const leadership = moduleById(leadershipModule);
   const path = LEARNING_PATHS.find(item => item.id === learningPath);
@@ -46,7 +47,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
     {learningTopic ? <p>Learning context: <Link href={learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : "/learn/leadership/development/communication"}>Return to {learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : "intercultural communication"}</Link></p> : null}
-    <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
-    {q ? <AutoAsk /> : null}
+    <AskForm key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
+    {q && !draft ? <AutoAsk /> : null}
   </div>;
 }

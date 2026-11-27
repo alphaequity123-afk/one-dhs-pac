@@ -1,0 +1,13 @@
+.workplace-explore { max-width: 78rem; }
+.workplace-explore > p, .workplace-explore .explore-tool { max-width: 76ch; }
+.workplace-explore .explore-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-block: 1.5rem 2rem; }
+.workplace-explore .explore-choices a { display: block; border: 1px solid currentColor; border-radius: .6rem; padding: 1.1rem; text-decoration: underline; text-underline-offset: .2em; }
+.workplace-explore .explore-choices span { display: block; margin-top: .6rem; font-size: .95rem; }
+.workplace-explore .explore-tool { margin-block: 3rem; padding-top: 1rem; border-top: 1px solid currentColor; scroll-margin-top: 6rem; }
+.workplace-explore .explore-tool li { margin-block: .65rem; }
+.workplace-explore .explore-tool details { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .4rem; }
+.workplace-explore summary { cursor: pointer; font-weight: 600; }
+.workplace-explore .explore-scenario { border-left: .25rem solid currentColor; padding-left: 1rem; margin-block: 1.5rem; }
+.workplace-explore .explore-books > li { margin-block: 1.5rem; }
+.workplace-explore .explore-books p { margin-block: .5rem; }
+.workplace-explore blockquote { margin-inline: 0; padding-left: 1rem; border-left: .2rem solid currentColor; }

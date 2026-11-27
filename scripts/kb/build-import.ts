@@ -1,3 +1,11 @@
+import {normalizeReviewedSurveyRoleBodies} from '../../lib/kb/workplace-survey-role-editorial.ts';
+import {normalizeReviewedFollowupBodies} from '../../lib/kb/workplace-followup-editorial.ts';
+import { applyWorkplaceEditorial } from "../../lib/kb/workplace-editorial.ts";
+import { applyWorkplaceLessonAudit } from '../../lib/kb/workplace-lesson-audit.ts';
+import { manualCompanionResources } from '../../lib/kb/manual-companion-resources.ts';
+import { waterReflectionResource } from '../../lib/workplace/water-reflection.ts';
+import { groupDocumentParts } from "../../lib/kb/document-parts.ts";
+import { applyNoiseConsolidations } from "../../lib/kb/noise-consolidation.ts";
 /**
  * Build the import set for the new knowledge base from the One DSD export, the classification and Gary's decisions.
  *
@@ -37,7 +45,7 @@ type Classified = { id: string; type: string; href: string; tier: string | null;
 export type ImportResource = {
   slug: string; legacy_id: string; legacy_href: string; kind: string; title: string; summary: string; body: string; collection_id: string; collection_title: string;
   parent_slug: string | null; position: number; tier: string | null; outcome_area_id: string | null; audience: string[]; source_url: string | null; source_name: string | null;
-  status: "published" | "unpublished"; links: Array<{ to_slug: string; kind: string }>;
+  status: "published" | "unpublished" | "archived"; links: Array<{ to_slug: string; kind: string }>;
 };
 type Decisions = { groups?: Record<string, "Keep" | "Eliminate">; items?: Record<string, "Keep" | "Eliminate">; courses?: Record<string, "Keep" | "Fold" | "Eliminate" | "Move to Reference">; tiers?: Record<string, string> };
 
@@ -206,7 +214,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
     usedSlugs.add(resource.slug);
     resources.push(resource);
   }
-  for (const resource of [...leadershipResources(), ...developmentResources()]) {
+  for (const resource of [...leadershipResources(), ...developmentResources(), ...manualCompanionResources()]) {
     if (usedSlugs.has(resource.slug)) throw new Error(`Duplicate leadership course slug: ${resource.slug}`);
     usedSlugs.add(resource.slug);
     resources.push(resource);
@@ -258,10 +266,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       : { ...resource, title: withoutRetiredLabels(resource.title), summary: withoutRetiredLabels(resource.summary), body: withoutRetiredLabels(resource.body) });
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
-  writeFileSync(outPath, resources.map(r => JSON.stringify(r)).join("\n") + "\n");
-  const count = (pred: (r: ImportResource) => boolean) => resources.filter(pred).length;
+  const consolidationPolicy=JSON.parse(readFileSync(`${root}data/editorial/noise-consolidations.json`,"utf8"));
+  const finalized=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(applyNoiseConsolidations(groupDocumentParts(resources),consolidationPolicy.groups)))));
+  finalized.push(waterReflectionResource());
+  writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
+  const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;
   console.log(JSON.stringify({
-    resources: resources.length, published: count(r => r.status === "published"), unpublished_folds: count(r => r.status === "unpublished"),
+    resources: finalized.length, published: count(r => r.status === "published"), archived:count(r=>r.status==='archived'), unpublished_folds: count(r => r.status === "unpublished"),
     courses: count(r => r.kind === "course"), lessons: count(r => r.kind === "lesson"), culture_profiles: count(r => r.kind === "culture_profile"),
     community_briefs: count(r => r.kind === "community_brief"), community_children: count(r => r.kind.startsWith("community_") && r.kind !== "community_brief"),
     skipped, decisions: existsSync(decisionsPath) ? decisionsPath : "none yet (approved strategy applied)",

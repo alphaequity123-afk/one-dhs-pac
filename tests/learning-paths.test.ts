@@ -9,7 +9,7 @@ import review from "../data/workforce/learning-level-review.json";
 
 describe("learning navigation and source coverage", () => {
   const exported = gunzipSync(readFileSync("data/kb/source/one-dsd-export.jsonl.gz")).toString("utf8").trim().split("\n").map(l => JSON.parse(l));
-  it("provides purposeful paths for all ten families without requiring a role", () => {
+  it("provides purposeful paths for all eleven families without requiring a role", () => {
     for (const family of JOB_FAMILY_IDS) expect(pathsForFamily(family).length).toBeGreaterThanOrEqual(2);
     expect(pathsForFamily()).toEqual(LEARNING_PATHS);
     expect(new Set(LEARNING_PATHS.map(p => p.id)).size).toBe(LEARNING_PATHS.length);

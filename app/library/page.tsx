@@ -1,3 +1,4 @@
+import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
 import { databaseConfigured, sql } from "@/lib/db";
 import { browse } from "@/lib/kb/resources";
@@ -22,7 +23,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const { q, collection } = await searchParams;
   const query = q?.trim().slice(0, 300);
   const collections = await sql()<Array<{ id: string; title: string; count: number }>>`
-    select c.id, case when c.id = 'curricula-water-we-swim-in-self-directed' then 'Practice for the Moments That Matter' else c.title end as title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null and r.title !~* 'Water We Swim In'
+    select c.id, case when c.id = 'curricula-water-we-swim-in-self-directed' then 'Practice for the Moments That Matter' else c.title end as title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection')
     group by c.id, c.title order by 2`;
   const selected = collections.find(c => c.id === collection);
   // Search uses the same passage search as Ask, so both always agree on what is published.
@@ -36,6 +37,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</p>
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
+    <p className="meta">This view includes learning resources and published program references. Check each source’s purpose and authority before applying it.</p>
     <form action="/library" role="search" style={{ maxWidth: "40rem" }}>
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
@@ -55,7 +57,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <div><span className="pill">{kindLabel(item.kind)}</span>{item.tier ? <span className={`pill ${item.tier}`}>{tierLabel(item.tier)}</span> : null}</div>
         <p>{item.summary.slice(0, 240)}</p>
       </li>)}</ul> : <>
-      <h2>Collections</h2>
+      <section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section><h2>Collections</h2>
       <ul className="cards">{collections.map(c => <li className="card" key={c.id}><h3>{c.title}</h3><p>{c.count.toLocaleString("en-US")} resources</p><Link className="more" href={`/library?collection=${c.id}`}>Open {c.title}</Link></li>)}</ul>
     </>}
   </div>;

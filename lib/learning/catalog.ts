@@ -8,7 +8,7 @@ export const COURSE_PAGE_SIZE = 24;
 // Family changes relevance, not access.
 export async function learningCatalog(filters: CourseFilters) {
   const db = sql();
-  const predicate = db`r.status = 'published' and r.parent_id is null and r.kind = 'course' and r.title !~* 'Water We Swim In'
+  const predicate = db`r.status = 'published' and r.parent_id is null and r.kind = 'course' and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection')
     and (${filters.tier || null}::text is null or r.tier::text = ${filters.tier || null})
     and (${filters.outcome || null}::text is null or r.outcome_area_id = ${filters.outcome || null})
     and (${filters.q || null}::text is null or concat_ws(' ', r.title, r.summary) ilike ${"%" + (filters.q || "").replace(/[\\%_]/g, "\\$&") + "%"})`;

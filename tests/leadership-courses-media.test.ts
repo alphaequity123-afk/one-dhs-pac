@@ -1,4 +1,7 @@
-import { readFileSync, existsSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { deepCourses, absorbedBy } from "../lib/leadership/deep";
+import CoursePage from "../app/learn/leadership/courses/[slug]/page";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -13,6 +16,11 @@ import {
 describe("Leadership course media", () => {
   it("provides each approved course with a distinct decision and a relevant photograph", () => {
     expect(courses).toHaveLength(73);
+    expect(guidedLessons).toHaveLength(73);
+    for (const podcast of podcasts) {
+      expect(new Set(podcast.turns.map(turn => turn.speaker)).size, podcast.id).toBe(2);
+      expect(podcast.courseIds.every(id => courses.some(course => course.id === id)), podcast.id).toBe(true);
+    }
     expect(courses.filter((c) => c.id.startsWith("lo-"))).toHaveLength(51);
     expect(new Set(courses.map((c) => c.id)).size).toBe(73);
     expect(new Set(courses.map((c) => c.scenario)).size).toBe(73);
@@ -46,54 +54,43 @@ describe("Leadership course media", () => {
       );
     }
   });
-  it("pairs each spoken case and conversation with the written words and timed captions", () => {
-    const textOnly = (s: string) =>
-      s
-        .replace(/<[^>]+>/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-    const getCues = (loc: string) =>
-      readFileSync(loc, "utf8")
-        .split(/\r?\n/)
-        .filter(
-          (l) =>
-            l.trim() &&
-            l !== "WEBVTT" &&
-            !l.includes("-->") &&
-            !/^\d+$/.test(l),
-        )
-        .join(" ");
-    expect(guidedLessons).toHaveLength(73);
-    for (const c of courses) {
-      const dir = join("public/learning-media/leading-others", c.id);
-      expect(existsSync(join(dir, "audio.mp3")), c.id).toBe(true);
-      const words = textOnly(c.scenario + " " + c.decision);
-      expect(
-        textOnly(readFileSync(join(dir, "transcript.txt"), "utf8")),
-        c.id,
-      ).toBe(words);
-      expect(textOnly(getCues(join(dir, "captions.vtt"))), c.id).toBe(words);
-      const lesson = guidedLessons.find((l) => l.id === c.id)!;
-      const spoken = textOnly(lesson.paragraphs.join(" "));
-      expect(existsSync(join(dir, "lesson/audio.mp3")), c.id).toBe(true);
-      expect(
-        textOnly(readFileSync(join(dir, "lesson/transcript.txt"), "utf8")),
-        c.id,
-      ).toBe(spoken);
-      expect(textOnly(getCues(join(dir, "lesson/captions.vtt"))), c.id).toBe(
-        spoken,
-      );
+  it("pairs all current recordings with their exact scripts and timed captions", () => {
+    const normalize = (text: string) => text.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    expect(deepCourses).toHaveLength(36);
+    for (const course of deepCourses) {
+      const directory = join("public/learning-media/leading-others/deep", course.id);
+      expect(statSync(join(directory, "audio.mp3")).size, course.id).toBeGreaterThan(1000);
+      const transcript = readFileSync(join(directory, "transcript.txt"), "utf8");
+      const spoken = course.media.script.map(turn => course.media.kind === "conversation" ? `${turn.role}: ${turn.text}` : turn.text);
+      expect(normalize(transcript), course.id).toBe(normalize([course.title, ...spoken].join(" ")));
+      const captions = readFileSync(join(directory, "captions.vtt"), "utf8");
+      expect(captions.startsWith("WEBVTT"), course.id).toBe(true);
+      expect(captions, course.id).toMatch(/\d{2}:\d{2}:\d{2}\.\d{3} --> \d{2}:\d{2}:\d{2}\.\d{3}/);
+      const words = captions.split(/\r?\n/).filter(line => line.trim() && line !== "WEBVTT" && !line.includes("-->") && !/^\d+$/.test(line)).join(" ");
+      expect(normalize(words), course.id).toBe(normalize(course.media.script.map(turn => turn.text).join(" ")));
     }
-    for (const p of podcasts) {
-      const base = join("public/learning-media/leading-others/podcasts", p.id);
-      expect(existsSync(base + ".mp3"), p.id).toBe(true);
-      expect(textOnly(getCues(base + ".vtt")), p.id).toBe(
-        textOnly(p.turns.map((t) => t.text).join(" ")),
-      );
-      expect(new Set(p.turns.map((t) => t.speaker)).size).toBe(2);
-      expect(p.courseIds.every((id) => courses.some((c) => c.id === id))).toBe(
-        true,
-      );
+  });
+  it("keeps legacy bookmarks connected to the current approved course", async () => {
+    const replaced = courses.filter(course => absorbedBy(course.id));
+    expect(replaced).toHaveLength(68);
+    for (const course of replaced) {
+      try { await CoursePage({params: Promise.resolve({slug: course.id})}); throw new Error("Expected redirect"); }
+      catch (error) { expect((error as {digest?:string}).digest, course.id).toContain(`/learn/leadership/courses/${absorbedBy(course.id)!.id}`); }
+    }
+  });
+  it("retains the written practice and conversation on each remaining legacy course", async () => {
+    const retained = courses.filter(course => !absorbedBy(course.id));
+    expect(retained).toHaveLength(5);
+    for (const course of retained) {
+      const html = renderToStaticMarkup(await CoursePage({params: Promise.resolve({slug:course.id})}));
+      expect(html, course.id).toContain(renderToStaticMarkup(course.scenario));
+      for (const teaching of course.teaching) for (const paragraph of teaching.text.split(/\n\s*\n|\n/).filter(Boolean)) {
+        expect(html, course.id).toContain(renderToStaticMarkup(paragraph));
+      }
+      for (const turn of podcasts.find(podcast => podcast.courseIds.includes(course.id))?.turns ?? []) {
+        expect(html, course.id).toContain(renderToStaticMarkup(turn.text));
+      }
+      expect(guidedLessons.find(lesson => lesson.id === course.id)?.paragraphs.length, course.id).toBeGreaterThan(0);
     }
   });
 });

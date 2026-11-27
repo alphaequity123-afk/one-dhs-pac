@@ -22,7 +22,7 @@ export function resolvePublishedLegacyLinks(paths: string[], resources: LegacyLi
   for (const path of paths) {
     const canonical = canonicalLegacyPath(path);
     if (!canonical) continue;
-    const matches = resources.filter(resource => resource.status === "published" && resource.legacy_href === canonical);
+    const matches = resources.filter(resource => resource.status === "published" && (resource.legacy_href === canonical || canonical === `/r/${encodeURIComponent(resource.slug)}`));
     if (matches.length === 1) links[path] = `/r/${encodeURIComponent(matches[0].slug)}`;
   }
   return links;

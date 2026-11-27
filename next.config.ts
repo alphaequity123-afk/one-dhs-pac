@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
     return [
+      // Reviewed course introductions use current catalog wording; original interactive lessons remain available.
+      ...["stay-and-exit-interviews", "employee-viewpoint-and-wellbeing-surveys", "employee-life-cycle-as-a-system", "dc-t12-psychological-safety-for-team-members", "dc-t75-handoffs-that-work"].map(slug => ({ source: `/courses/${slug}`, destination: `/r/${slug}`, permanent: false })),
+      ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({source,destination:"/one-dsd/workplace/water-we-swim-in",permanent:false})),
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
       // Owner decision 2026-11-22: the leadership films are retired; their addresses open the Leadership page.
       { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },

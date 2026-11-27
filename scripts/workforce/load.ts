@@ -1,11 +1,12 @@
 /**
- * Load the job family tags into the database: the eleven competencies, the ten job families with their typical
+ * Load the job family tags into the database: the eleven competencies, the eleven job families with their typical
  * roles, each resource's competencies, and its depth for every family (computed from the brief's matrix).
  *   node scripts/workforce/load.ts
  * Runs after scripts/kb/load-blocks.ts, which links block items to resources. Reads data/workforce/tags.json.
  */
 import { fileURLToPath } from "node:url";
 import "./check.ts";
+import { ORIGIN_RECONCILIATION_SQL, GENERATED_AREAS_DELETE_SQL } from "./metadata-policy.ts";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import postgres from "postgres";
 import { COMPETENCIES, JOB_FAMILIES, familyDepths, type CompetencyId, type JobFamilyId } from "../../lib/workforce/matrix.ts";
@@ -29,7 +30,7 @@ for (const [i, f] of JOB_FAMILIES.entries()) await db`insert into job_families (
 // Block item id -> resource id, the same match load-blocks uses.
 const items = readdirSync(`${root}data/blocks`).filter(f => f.endsWith(".json") && !f.startsWith("_"))
   .flatMap(f => (JSON.parse(readFileSync(`${root}data/blocks/${f}`, "utf8")) as { items: Array<{ id: string; legacy_id?: string; kind: string; level: string }> }).items);
-const rows = await db<Array<{ id: string; slug: string; legacy_id: string | null }>>`select id, slug, legacy_id from resources where parent_id is null`;
+const rows = await db<Array<{ id: string; slug: string; legacy_id: string | null }>>`select id, slug, legacy_id from resources`;
 const bySlug = new Map(rows.map(r => [r.slug, r.id]));
 const byLegacy = new Map(rows.filter(r => r.legacy_id).map(r => [r.legacy_id!, r.id]));
 
@@ -70,18 +71,9 @@ await db.begin(async tx => {
 });
 // MMB's Leading with DEAI is held aside until the owner has reviewed it (2026-11-15): its old label is not used.
 await db`update resources set competency_id = null where competency_id = 'leading-with-deai'`;
-// From DSD: in a division collection, or naming the division in its title. (A summary that only mentions DSD,
-// such as a community page, does not make a resource the division's own.)
-const DSD_TITLE = "(\\mDSD\\M|Disability Services Division)";
-await db`update resources set origin_unit = null where origin_unit = 'dsd'`;
-const [{ dsd }] = await db<Array<{ dsd: number }>>`with marked as (
-    update resources set origin_unit = 'dsd'
-    where parent_id is null and (
-      collection_id in ('disability-services-policies', 'program-foundation', 'equity-director-toolkit')
-      or title ~* ${DSD_TITLE})
-    returning 1)
-  select count(*)::int as dsd from marked`;
-await db`update resources c set origin_unit = p.origin_unit from resources p where c.parent_id = p.id`;
+// Explicit resource ownership survives each generated workforce reload.
+await db.unsafe(ORIGIN_RECONCILIATION_SQL);
+const [{ dsd }] = await db<Array<{dsd:number}>>`select count(*)::int as dsd from resources where origin_unit='dsd' and parent_id is null`;
 // Administrations, offices and divisions, and which resources are specifically about each.
 const orderedAreas = [...AREAS.filter(a => !a.parent), ...AREAS.filter(a => a.parent)];
 for (const [i, a] of orderedAreas.entries())
@@ -98,10 +90,10 @@ if (existsSync(areasPath)) {
     for (const area of areaTags[item.id] ?? []) pairs.push([id, area]);
   }
   await db.begin(async tx => {
-    await tx`delete from resource_areas`;
+    await tx.unsafe(GENERATED_AREAS_DELETE_SQL);
     for (let i = 0; i < pairs.length; i += 3000) {
       const part = pairs.slice(i, i + 3000);
-      await tx`insert into resource_areas (resource_id, area_id) select * from unnest(${part.map(p => p[0])}::uuid[], ${part.map(p => p[1])}::text[]) on conflict do nothing`;
+      await tx`insert into resource_areas (resource_id, area_id, mapping_source) select resource_id,area_id,'generated' from unnest(${part.map(p => p[0])}::uuid[], ${part.map(p => p[1])}::text[]) as mapped(resource_id,area_id) on conflict do nothing`;
     }
   });
   areaRows = pairs.length;

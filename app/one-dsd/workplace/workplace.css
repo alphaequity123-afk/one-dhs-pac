@@ -1,0 +1,19 @@
+.workplace-page { padding-top: 1.5rem; padding-bottom: 3rem; }
+.workplace-intro { max-width: 54rem; margin: 2rem 0; }
+.workplace-lede { font-size: 1.25rem; }
+.workplace-featured { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; }
+.workplace-featured article { padding: 1.5rem; border: 1px solid #c8d5df; border-radius: 10px; background: #f5f7fa; }
+.workplace-featured .workplace-amplify { border-top: 5px solid #003865; background: #edf4f8; }
+.workplace-featured h3 { font-size: 1.5rem; }
+.workplace-topics { margin-block: 2.5rem; padding: 1rem 1.5rem; background: #f5f5f3; border-radius: 10px; }
+.workplace-topics h2 { margin-top: .5rem; }
+.workplace-topics ul { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 2rem; padding-left: 1.25rem; }
+.workplace-area { border-top: 1px solid #ccd7df; padding-bottom: 1.5rem; }
+.workplace-area h2 { scroll-margin-top: 1.5rem; }
+.workplace-resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.workplace-resources li { border: 1px solid #d2dce3; border-radius: 8px; padding: 1.2rem; overflow-wrap: anywhere; }
+.workplace-resources p { margin-bottom: 0; }
+.workplace-companions { padding: 1.5rem; background: #f2f4f7; border-radius: 10px; margin-block: 2rem; }
+.workplace-companions h2 { margin-top: 0; }
+.workplace-notice { border-left: 4px solid #003865; padding: 1rem; background: #edf4f8; }
+@media (max-width: 650px) { .workplace-featured, .workplace-topics ul { grid-template-columns: 1fr; } .workplace-featured article, .workplace-companions { padding: 1.1rem; } }
