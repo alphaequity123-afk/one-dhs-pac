@@ -1,0 +1,375 @@
+{
+  "title": "Books into everyday practice: first pilot",
+  "date": "2026-11-26",
+  "status": "Original pilot drafts for editorial integration; not deployed or tested with staff",
+  "collection_count": 304,
+  "selected_book_count": 15,
+  "source_scope": "Available program-authored summaries were read for all 15 selections. Seven publisher records/listings were checked; no full book was read for this pass. Publisher verification establishes identity and broad scope, not verification of every supplied-summary claim.",
+  "educational_position": "Research, conceptual scholarship, practitioner frameworks, memoir, essays and other valid educational forms can all contribute. Distinguish their claims and perspectives without ranking every educational experience as if it were an intervention trial. Ambiguity can support learning; unsupported certainty cannot.",
+  "pilots": [
+    {
+      "id": "interpret-before-concluding",
+      "title": "Pause before deciding what someone means",
+      "gap": "Cross-cultural interpretation and communication",
+      "gap_status": "Priority practice hypothesis selected from owner goals and collection themes; not a finding that no related resource exists. Reconcile with existing courses before adding another resource.",
+      "minutes": 7,
+      "purpose": "Help staff notice their own cultural expectations and remain curious when a message or response is ambiguous.",
+      "scenario": "In a project meeting, a colleague says, “That may be difficult,” then becomes quiet. The group records agreement and moves on. Later the colleague explains that an important concern was never addressed.",
+      "ambiguity": [
+        "The phrase could have been an indirect objection, a request for time, or a literal warning about workload.",
+        "Silence could reflect reflection, hierarchy, access barriers, fatigue, disagreement, or a preference for another channel.",
+        "Race, language, disability, personality, role and the meeting’s power dynamics may interact. None tells us what this individual meant."
+      ],
+      "practice": [
+        "Write what you observed without adding a motive: the actual words, the pause and the decision that followed.",
+        "Name your first interpretation and at least two alternatives. Include a process explanation, not only a cultural explanation.",
+        "Ask without testing someone’s cultural identity: “When you said it might be difficult, what did you want us to consider?” Offer speaking, writing or later follow-up.",
+        "Reflect back what you heard and ask whether you understood. Check needed access or communication arrangements without assuming them.",
+        "Agree on one adjustment—such as a written response window—and return to the unresolved decision."
+      ],
+      "words_to_try": "“I may have moved too quickly. We recorded agreement, but I am not sure that reflected your view. What should we revisit?”",
+      "professional_reflection": "Which communication style gets treated as competent or cooperative in my team? Who has to do the adapting?",
+      "personal_reflection": "Where did I learn what respectful disagreement looks like? When has someone misread my own silence?",
+      "follow_up": "At the next two meetings, notice whether people have more than one way to question a decision. Record the process change and any voluntarily offered feedback, not a cultural score for individuals.",
+      "limits": "Curiosity does not require agreement. A person may decline to explain. A cultural brief can suggest questions; it cannot tell you why this colleague behaved this way.",
+      "tags": [
+        "cross-cultural-communication",
+        "cultural-humility",
+        "dominant-cultural-norms",
+        "reflection",
+        "everyday-practice"
+      ],
+      "ask_prompts": [
+        "What are several plausible interpretations of this interaction, and what can I ask without stereotyping?",
+        "Help me separate what I observed from what I assumed."
+      ],
+      "brief_connection": "A communication or community brief should link here as a way to test assumptions, and this reflection should link back to relevant histories and perspectives without inferring a person’s identity.",
+      "topic_ids": [
+        "intercultural-communication",
+        "cultural-humility-and-curiosity"
+      ],
+      "books": [
+        {
+          "id": "reading-129",
+          "title": "Communicating Across Cultures",
+          "authors": "Stella Ting-Toomey (second edition with Tenzin Dorjee)",
+          "source_url": "https://openlibrary.org/works/OL1996240W",
+          "program_reading_path": "/learn/readings/reading-129",
+          "educational_contribution": "Conceptual framework",
+          "selection_reason_and_scope": "Communication, identity and mindful interpretation; use patterns as questions rather than predictions about individuals.",
+          "primary_bibliography_url": "https://cms.guilford.com/books/Communicating-Across-Cultures/Ting-Toomey-Dorjee/9781462536474",
+          "verification_note": "Guilford Press; second edition, Stella Ting-Toomey and Tenzin Dorjee; paperback publication October 8, 2018. Bibliography and publisher description checked; full text not reviewed.",
+          "checked_date": "2026-11-26",
+          "full_book_read": false,
+          "resource_slug": "book-reading-129"
+        },
+        {
+          "id": "reading-132",
+          "title": "Cultural Humility: Engaging Diverse Identities in Therapy",
+          "authors": "Joshua N. Hook, Don Davis, Jesse Owen, and Cirleen DeBlaere",
+          "source_url": "https://openlibrary.org/works/OL20499568W",
+          "program_reading_path": "/learn/readings/reading-132",
+          "educational_contribution": "Practice framework with research",
+          "selection_reason_and_scope": "Cultural humility and repair; transfer from therapy to public service is an educational adaptation, not a tested DHS intervention.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-132"
+        },
+        {
+          "id": "reading-136",
+          "title": "American Cultural Patterns: A Cross-Cultural Perspective",
+          "authors": "Edward C. Stewart (revised edition with Milton J. Bennett)",
+          "source_url": "https://openlibrary.org/works/OL4615633W",
+          "program_reading_path": "/learn/readings/reading-136",
+          "educational_contribution": "Historical comparative framework",
+          "selection_reason_and_scope": "Make dominant US norms visible; dated, broad cultural patterns require context and counterexamples.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-136"
+        },
+        {
+          "id": "reading-159",
+          "title": "The Latehomecomer: A Hmong Family Memoir",
+          "authors": "Kao Kalia Yang",
+          "source_url": "https://openlibrary.org/works/OL9849489W",
+          "program_reading_path": "/learn/readings/reading-159",
+          "educational_contribution": "Memoir",
+          "selection_reason_and_scope": "A particular Hmong American family perspective on language, belonging and Minnesota; not a template for all Hmong people.",
+          "primary_bibliography_url": "https://coffeehousepress.org/pages/reading-guides",
+          "verification_note": "Coffee House Press lists The Latehomecomer by Kao Kalia Yang among its reading guides. Publisher listing checked; edition details not independently verified in this pass.",
+          "checked_date": "2026-11-26",
+          "full_book_read": false,
+          "resource_slug": "book-reading-159"
+        },
+        {
+          "id": "reading-160",
+          "title": "A Good Time for the Truth: Race in Minnesota",
+          "authors": "Sun Yung Shin (editor)",
+          "source_url": "https://openlibrary.org/works/OL21821472W",
+          "program_reading_path": "/learn/readings/reading-160",
+          "educational_contribution": "Essay collection",
+          "selection_reason_and_scope": "Multiple Minnesota perspectives on race, belonging and everyday exclusion; not a representative community survey.",
+          "primary_bibliography_url": "https://shop.mnhs.org/products/good-time-truth",
+          "verification_note": "Minnesota Historical Society Press; edited by Sun Yung Shin; April 2016. Bibliography and publisher description checked; full text not reviewed.",
+          "checked_date": "2026-11-26",
+          "full_book_read": false,
+          "resource_slug": "book-reading-160"
+        }
+      ]
+    },
+    {
+      "id": "make-the-next-step-usable",
+      "title": "Make the next service step usable for this person",
+      "gap": "Culturally responsive disability service decisions",
+      "gap_status": "Priority application gap hypothesis: connecting cultural awareness to the ordinary administrative step. Existing materials may already cover pieces; pilot should strengthen those connections.",
+      "minutes": 10,
+      "purpose": "Help staff examine an everyday service step through access, cultural context, power and the person’s own priorities.",
+      "scenario": "A person has not returned a service-planning form. A colleague describes them as disengaged. The form assumes online access, asks for sensitive information and requires the person to choose among unfamiliar options. A family member offers to decide for them.",
+      "ambiguity": [
+        "The barrier may be the format, language, time, cost, uncertainty about the request, distrust shaped by experience, or a different priority. More than one can be true.",
+        "Family involvement might be wanted support, unwanted pressure, or both in different decisions. Do not assume either from cultural background.",
+        "The person may disagree with the service options. Access to an explanation does not obligate acceptance."
+      ],
+      "practice": [
+        "Clarify what is actually required and what is a local habit. Confirm any uncertainty with the responsible program contact rather than inventing flexibility.",
+        "Ask the person what would make the next step workable and how they prefer to receive information. Offer available language and accessibility support through the appropriate process.",
+        "Explore the task’s learning effort, practical effort and emotional burden. Ask only what is useful; do not require a personal history to justify help.",
+        "Ask whom the person wants involved and how they want their own preferences heard. Confirm applicable decision-making authority separately when needed.",
+        "Make one feasible adjustment within your role, name anything you cannot change, and give a clear next contact or follow-up date."
+      ],
+      "words_to_try": "“Before we send this again, what about this step is difficult or unclear? We can look at available ways to explain it and support you in expressing what you want.”",
+      "professional_reflection": "What does our process assume about time, language, technology, trust, disability and family involvement? Which assumption can I change or raise with someone who can?",
+      "personal_reflection": "When have I needed help understanding a decision without wanting someone else to take it over?",
+      "follow_up": "Review one adjusted step with the person if they wish. Did it become clearer or more usable? Preserve disagreement and unmet needs in the review. One successful interaction does not demonstrate reduced disparities.",
+      "limits": "This is a reflection and process-improvement aid, not a substitute for current eligibility, consent, privacy or decision-making requirements. Staff review is not community co-design. If no community participation has occurred, say so.",
+      "tags": [
+        "culturally-responsive-services",
+        "disability",
+        "administrative-burden",
+        "supported-choice",
+        "intersectionality",
+        "everyday-practice"
+      ],
+      "ask_prompts": [
+        "Help me examine this service step for cultural and access assumptions without making assumptions about the person.",
+        "Which parts of this proposal are staff process improvements, and what would require community input or shared authority?"
+      ],
+      "brief_connection": "Connect cultural briefs to service-process questions and disability perspectives. Keep the person’s expressed preferences above any group-level pattern in a brief.",
+      "topic_ids": [
+        "person-centered-practice-and-informed-choice",
+        "culture-and-disability-together"
+      ],
+      "books": [
+        {
+          "id": "reading-082",
+          "title": "Disability Visibility: First-Person Stories from the Twenty-First Century",
+          "authors": "Alice Wong (editor)",
+          "source_url": "https://openlibrary.org/works/OL20801210W",
+          "program_reading_path": "/learn/readings/reading-082",
+          "educational_contribution": "First-person anthology",
+          "selection_reason_and_scope": "Disabled people’s varied priorities and agency; voices differ and do not represent all people with disabilities.",
+          "primary_bibliography_url": "https://www.penguinrandomhouse.com/books/617802/disability-visibility-by-alice-wong/9781984899422/",
+          "verification_note": "Vintage; edited by Alice Wong; adult edition June 30, 2020. Bibliography and publisher description checked; full text not reviewed.",
+          "checked_date": "2026-11-26",
+          "full_book_read": false,
+          "resource_slug": "book-reading-082"
+        },
+        {
+          "id": "reading-118",
+          "title": "Black Disability Politics",
+          "authors": "Sami Schalk",
+          "source_url": "https://openlibrary.org/works/OL26350578W",
+          "program_reading_path": "/learn/readings/reading-118",
+          "educational_contribution": "Historical and interpretive scholarship",
+          "selection_reason_and_scope": "Connect race and disability rather than treating them as separate concerns; historical analysis is not an individual service prediction.",
+          "primary_bibliography_url": "https://dukeupress.edu/black-disability-politics",
+          "verification_note": "Duke University Press; Sami Schalk; 2022. Publisher bibliography and table of contents checked; full text not reviewed.",
+          "checked_date": "2026-11-26",
+          "full_book_read": false,
+          "resource_slug": "book-reading-118"
+        },
+        {
+          "id": "reading-196",
+          "title": "Administrative Burden: Policymaking by Other Means",
+          "authors": "Pamela Herd and Donald P. Moynihan",
+          "source_url": "https://openlibrary.org/works/OL20180999W",
+          "program_reading_path": "/learn/readings/reading-196",
+          "educational_contribution": "Public policy scholarship",
+          "selection_reason_and_scope": "Examine effort required to access a service; do not infer deliberate exclusion from every difficult process.",
+          "primary_bibliography_url": "https://www.russellsage.org/publications/book/administrative-burden",
+          "verification_note": "Russell Sage Foundation; Pamela Herd and Donald P. Moynihan; December 2018. Bibliography and publisher description checked; full text not reviewed.",
+          "checked_date": "2026-11-26",
+          "full_book_read": false,
+          "resource_slug": "book-reading-196"
+        },
+        {
+          "id": "reading-281",
+          "title": "Supported Decision-Making: Theory, Research, and Practice to Enhance Self-Determination and Quality of Life",
+          "authors": "Karrie A. Shogren, Michael L. Wehmeyer, Jonathan Martinis, and Peter Blanck",
+          "source_url": "https://openlibrary.org/works/OL21189638W",
+          "program_reading_path": "/learn/readings/reading-281",
+          "educational_contribution": "Research and practice framework",
+          "selection_reason_and_scope": "Explore supports for choice; check current applicable authority separately before making legal claims.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-281"
+        },
+        {
+          "id": "reading-066",
+          "title": "Design Justice: Community-Led Practices to Build the Worlds We Need",
+          "authors": "Sasha Costanza-Chock",
+          "source_url": "https://openlibrary.org/works/OL20742905W",
+          "program_reading_path": "/learn/readings/reading-066",
+          "educational_contribution": "Critical design framework",
+          "selection_reason_and_scope": "Examine who has influence in design; distinguish staff improvement, consultation and actual shared authority.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-066"
+        }
+      ]
+    },
+    {
+      "id": "respond-and-follow-through",
+      "title": "Respond to a concern and follow through",
+      "gap": "Voice, repair and belonging in everyday workplace life",
+      "gap_status": "Priority practice hypothesis: moving beyond awareness to a useful response and a visible next step. Check overlap with existing psychological-safety and conversation resources.",
+      "minutes": 8,
+      "purpose": "Help colleagues and leaders respond when someone names an exclusionary effect without rushing to a verdict, demanding disclosure or ending with an apology alone.",
+      "scenario": "After a meeting, a coworker says, “When my suggestion was repeated by someone else, it was finally taken seriously.” You chaired the discussion and do not remember the sequence clearly.",
+      "ambiguity": [
+        "You may have missed the original suggestion; authority, race, gender, disability, communication style or familiarity may have affected whose words carried weight.",
+        "The coworker may be describing one event or a pattern. You cannot know the full pattern from this exchange alone.",
+        "Uncertainty about intention or sequence does not prevent listening, checking the record or correcting attribution."
+      ],
+      "practice": [
+        "Thank the person for raising it. Ask whether they want to talk now or use another route; do not promise confidentiality you cannot provide.",
+        "Separate what you know from what you need to check. Invite their account without making them prove a broad claim about their group.",
+        "Ask what response would be useful while keeping responsibility for your own follow-through. Do not require them to educate the whole team.",
+        "Take a proportionate step: correct attribution, review how ideas are recorded, or use the appropriate reporting route if the concern requires it. A conversation does not replace that route.",
+        "Set a specific follow-up you can keep. If your understanding changes, explain what you learned and what you will do."
+      ],
+      "words_to_try": "“Thank you for telling me. I may have missed that, and I want to understand. I can review the notes and correct the attribution. Would a private follow-up be useful?”",
+      "professional_reflection": "What happens after someone challenges my view? Do my responses make future concerns easier or harder to raise?",
+      "personal_reflection": "What do I feel when my intentions and another person’s experience differ? How can I stay present without needing immediate reassurance?",
+      "follow_up": "Check whether the promised action happened. Ask for feedback without seeking forgiveness or a positive rating. Look for repeated process concerns, not labels of who is culturally advanced.",
+      "limits": "This exercise does not determine misconduct. Do not demand reconciliation, assign shared blame to someone reporting harm or use “different cultures” to excuse harmful conduct. Respect the person’s choice to use another reporting channel.",
+      "tags": [
+        "workplace-belonging",
+        "psychological-safety",
+        "repair",
+        "power",
+        "cross-cultural-dialogue",
+        "everyday-practice"
+      ],
+      "ask_prompts": [
+        "Help me respond to this concern while acknowledging uncertainty and taking responsibility for a next step.",
+        "Help me write a brief follow-up that names what changed without claiming the problem is fully resolved."
+      ],
+      "brief_connection": "Pair with workplace and cultural briefs about communication, power and belonging. A brief may deepen understanding, but should not replace the coworker’s account.",
+      "topic_ids": [
+        "feedback-across-difference",
+        "what-an-inclusive-team-culture-is"
+      ],
+      "books": [
+        {
+          "id": "reading-015",
+          "title": "Subtle Acts of Exclusion: How to Understand, Identify, and Stop Microaggressions",
+          "authors": "Tiffany Jana and Michael Baran",
+          "source_url": "https://openlibrary.org/works/OL20757098W",
+          "program_reading_path": "/learn/readings/reading-015",
+          "educational_contribution": "Workplace practice framework",
+          "selection_reason_and_scope": "Recognize exclusion and consider response and repair; do not turn an ambiguous interaction into an automatic disciplinary finding.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-015"
+        },
+        {
+          "id": "reading-037",
+          "title": "Inclusive Conversations: Fostering Equity, Empathy, and Belonging across Differences",
+          "authors": "Mary-Frances Winters",
+          "source_url": "https://openlibrary.org/works/OL21886772W",
+          "program_reading_path": "/learn/readings/reading-037",
+          "educational_contribution": "Practitioner educational framework",
+          "selection_reason_and_scope": "Consider power, readiness and follow-through in dialogue; do not require personal disclosure or forgiveness.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-037"
+        },
+        {
+          "id": "reading-042",
+          "title": "Say the Right Thing: How to Talk about Identity, Diversity, and Justice",
+          "authors": "Kenji Yoshino and David Glasgow",
+          "source_url": "https://openlibrary.org/works/OL28427584W",
+          "program_reading_path": "/learn/readings/reading-042",
+          "educational_contribution": "Conversation practice framework",
+          "selection_reason_and_scope": "Support learning and repair in identity conversations; effectiveness of this pilot remains to be evaluated.",
+          "primary_bibliography_url": "https://www.simonandschuster.net/books/Say-the-Right-Thing/Kenji-Yoshino/9781982181383",
+          "verification_note": "Simon & Schuster; Kenji Yoshino and David Glasgow; February 7, 2023. Bibliography and publisher description checked; full text not reviewed.",
+          "checked_date": "2026-11-26",
+          "full_book_read": false,
+          "resource_slug": "book-reading-042"
+        },
+        {
+          "id": "reading-043",
+          "title": "The Fearless Organization: Creating Psychological Safety in the Workplace for Learning, Innovation, and Growth",
+          "authors": "Amy C. Edmondson",
+          "source_url": "https://openlibrary.org/works/OL20185510W",
+          "program_reading_path": "/learn/readings/reading-043",
+          "educational_contribution": "Research-informed practitioner synthesis",
+          "selection_reason_and_scope": "Invite concerns and respond constructively while retaining standards; do not promise that safety alone creates good outcomes.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-043"
+        },
+        {
+          "id": "reading-182",
+          "title": "Difficult Conversations: How to Discuss What Matters Most",
+          "authors": "Douglas Stone, Bruce Patton, and Sheila Heen",
+          "source_url": "https://openlibrary.org/works/OL13513526W",
+          "program_reading_path": "/learn/readings/reading-182",
+          "educational_contribution": "Negotiation practice framework",
+          "selection_reason_and_scope": "Separate observation and interpretation and listen; do not assign shared blame to someone reporting harm.",
+          "primary_bibliography_url": null,
+          "verification_note": "Available program-authored overview and detailed summary read. Primary bibliography and full text not independently checked in this pilot.",
+          "checked_date": null,
+          "full_book_read": false,
+          "resource_slug": "book-reading-182"
+        }
+      ]
+    }
+  ],
+  "living_brief_plan": [
+    "Preserve a stable brief ID and a visible revision history; label historical context, personal narrative, group-level patterns, current requirements and program reflection distinctly.",
+    "Maintain source-to-idea links and source-access status. Quote only when checked against the original; label these pilot activities as original program adaptations.",
+    "Connect each brief to a topic, glossary terms, practical resources and Ask prompts using shared stable tags. Permit multiple cultural and professional contexts rather than forcing one family or one identity.",
+    "Ask should retrieve the relevant brief and supporting source passages, distinguish what the source says from the suggested application, invite context and acknowledge alternatives. Do not infer an individual’s traits from group identity.",
+    "Invite optional corrections and suggestions without collecting unnecessary personal or service details. Route them into editorial review, not automatic factual changes.",
+    "Keep an explicit participation statement: staff-authored, informed by published perspectives, consulted with named participants by permission, or co-designed with actual shared authority. Do not imply consultation occurred when it did not.",
+    "Quarterly owner review should consider new perspectives, usefulness, links and changes in circumstances. Earlier review is warranted when a material error or community concern is identified."
+  ],
+  "pilot_evaluation": {
+    "proposal": "Use each aid in one ordinary work situation or a fictional scenario, then revisit within two weeks. Participation and personal reflection should not be scored.",
+    "questions": [
+      "Was the next action understandable and feasible?",
+      "Did it help surface an assumption or a perspective previously missed?",
+      "What remained ambiguous, and was that ambiguity handled honestly?",
+      "Was an agreed adjustment made and followed through?",
+      "What wording felt reductive, exclusionary or unrealistic?"
+    ],
+    "evidence_limit": "These are usefulness and practice signals, not proof of individual orientation, cultural transformation or causal impact on service outcomes."
+  }
+}
