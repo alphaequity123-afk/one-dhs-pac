@@ -6,6 +6,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
   dhs: {
     explore: [
       { href: "/learn", label: "Learn" },
+      { href: "/one-dsd/workplace", label: "One DSD Workplace" },
       { href: "/learn/leadership", label: "Leadership" },
       { href: "/areas", label: "Across DHS" },
       { href: "/library", label: "Library" },
@@ -23,6 +24,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
   dsd: {
     explore: [
       { href: "/learn", label: "Learn" },
+      { href: "/one-dsd/workplace", label: "One DSD Workplace" },
       { href: "/learn/leadership", label: "Leadership" },
       { href: "/library", label: "Library" },
   { href: "/topics", label: "Topics A–Z" },

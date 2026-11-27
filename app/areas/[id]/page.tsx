@@ -40,6 +40,7 @@ export default async function AreaPage({ params, searchParams }: {
     <p className="crumbs"><Link href="/areas">Across DHS</Link>{parent ? <> › <Link href={`/areas/${parent.id}`}>{parent.title}</Link></> : null}</p>
     <h1>{area.title}</h1>
     <p className="reading">{area.about}</p>
+    {area.id === "dsd" ? <section><h2>One DSD Workplace</h2><p>Explore the division’s workplace learning, employee experience, reflection and practical tools within One DHS.</p><p><Link href="/one-dsd/workplace">Explore One DSD Workplace</Link></p></section> : null}
     {children.length ? <p className="meta">Includes {children.map((c, i) => <span key={c.id}>{i ? ", " : ""}<Link href={`/areas/${c.id}`}>{c.title}</Link></span>)}</p> : null}
     {ordered.length ? <><h2>Collections</h2>
       <ul className="cards">{ordered.map(c => <li className="card" key={c.id}>
