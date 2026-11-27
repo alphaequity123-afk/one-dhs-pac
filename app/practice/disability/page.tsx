@@ -21,6 +21,7 @@ export default function PracticeIndex() {
     <div className="practice-groups">{groups.map((group, i) => <section key={group.title} aria-labelledby={`practice-group-${i}`}><h2 id={`practice-group-${i}`}>{group.title}</h2><ul>{group.ids.flatMap(id => { const g = byId.get(id); return g ? [<li key={g.id}><Link href={`/practice/disability/${g.id}`}>{g.title}</Link></li>] : []; })}</ul></section>)}</div>
     <section className="practice-try" aria-labelledby="practice-try"><h2 id="practice-try">Try it</h2><ul>
       <li><Link href="/practice/manual-companion">Use the Practice Companion</Link><span>Find a CBSM job aid, related training or support for a policy question.</span></li>
+      <li><Link href="/practice/analysis-toolkit">Analyze a policy or program</Link><span>Needs, stakeholders, equity impact, costs, implementation and evaluation tools.</span></li>
       <li><Link href="/practice/plain-language">Rewrite it in plain language</Link><span>Turn dense notice language into words people can act on.</span></li>
       <li><Link href="/minnesota-communities/prepare">Prepare for a conversation</Link><span>A plan with questions to ask and access arrangements to make.</span></li>
       <li><Link href="/minnesota-communities/assumptions">Check your assumptions</Link><span>Twelve common assumptions, and what tends to be true instead.</span></li>
