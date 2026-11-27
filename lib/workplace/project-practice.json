@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "introduction": "Turn a project or daily-work question into a clear decision note: what needs attention, what the evidence shows, what remains unknown and who can take the next step. Use a fictional case or an appropriate work example; writing or submitting a note is optional.",
+  "reuse_review_loop": {
+    "purpose": "Let practical experience improve the resources people use, without creating a new reporting task.",
+    "steps": [
+      "Choose an existing tool that fits your question. Use its fictional case or an appropriate work example without entering confidential information.",
+      "Try one useful question or adjustment within your role. If another person must decide, make the question clear for them.",
+      "If you wish, use the page feedback control to choose the available category that describes your experience. You do not need to submit a reflection, names or case details.",
+      "Feedback can inform the resource owner\u2019s review alongside current sources and other evidence. It does not automatically change the resource. The owner can make a focused revision and explain what changed, keeping remaining limits visible."
+    ],
+    "participation": "Use is voluntary and individual. No shared assignment, reflection submission or employee score is required. Actual duties and required agency processes continue to apply. A revised resource or positive comment does not establish service or cultural change."
+  },
+  "tools": [
+    {
+      "id": "define-access-problem",
+      "title": "Define the access problem before choosing a fix",
+      "purpose": "Prepare a short decision note that defines an access question, separates evidence from missing information, compares a feasible option and identifies its owner.",
+      "scenario": "Fictional practice: a team preparing guidance for disability-waiver services notices repeated questions about the next step. One suggestion is to resend the same notice. Another is to add a training course. The notice contains unfamiliar terms, offers one response route and does not explain who can clarify an unresolved question.",
+      "steps": [
+        "Name the step and the evidence. Repeated questions show that questions were raised; they do not establish how many people are affected or why others did not respond.",
+        "Consider more than one explanation: wording, format, language, timing, technology, an unclear handoff or disagreement with the available options. Ask which assumption the current process makes.",
+        "Separate the requirement from the delivery method. Check the applicable guidance and who can approve a change before proposing another route.",
+        "Choose one bounded improvement, such as clarifying the next contact or testing an explanation. Identify the staff time and available access support it would need; do not promise resources that are not arranged.",
+        "Decide what would help you judge the change. A clearer draft is one result; whether people can use it needs appropriate feedback. Name what remains unknown."
+      ],
+      "reflection": [
+        "What feels obvious to me because I know the system?",
+        "Which work becomes invisible when we count completed notices but not clarification or repeated contact?",
+        "Whose experience would help test my interpretation, and do we have a feasible way to hear it?"
+      ],
+      "follow_up": [
+        "Optional decision note: question to resolve | evidence and what is missing | option and likely burden | responsible role | next review or follow-through. Use a fictional example or keep an appropriate work note in its usual approved location.",
+        "Consider whether the improvement clarified the step or moved effort elsewhere. Share optional resource feedback without personal or case details."
+      ],
+      "limits": [
+        "These are original practice steps, not a formal equity-analysis submission or official toolkit sequence.",
+        "Staff review and cultural briefs can prepare questions; they do not establish community participation or predict an individual's needs.",
+        "No new data collection, workload measurement or policy change is required by this exercise."
+      ],
+      "sources": [
+        {
+          "title": "DHS Equity Policy",
+          "url": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
+          "note": "Agency policy incorporates the National CLAS Standards into everyday responsibilities and identifies the DHS Equity Analysis Toolkit on InfoLink. Use the current agency process for actual work; these original practice steps are not official toolkit stages."
+        },
+        {
+          "title": "State of Minnesota Equity Analysis Tool",
+          "url": "https://mn.gov/oeob/resources/equity-analysis-toolkit/",
+          "note": "Public statewide guidance for examining impacts and engagement. It is distinct from the DHS InfoLink toolkit; these exercises do not complete or replace a required agency analysis."
+        },
+        {
+          "title": "National CLAS Standards",
+          "url": "https://thinkculturalhealth.hhs.gov/clas/standards",
+          "note": "The DHS Equity Policy incorporates the National CLAS Standards into everyday responsibilities. These original practice exercises support that work and do not replace current agency processes or create new requirements."
+        }
+      ],
+      "topic_ids": [
+        "equity-lens-and-equity-analysis-of-policy",
+        "cultural-humility-and-curiosity"
+      ],
+      "ask_prompts": [
+        "Help me separate the observed access problem, possible explanations and a feasible next step in this fictional case. Do not assume new staff or community engagement capacity.",
+        "Review my proposed improvement for hidden burdens and missing perspectives. Distinguish source guidance from your suggestions."
+      ]
+    },
+    {
+      "id": "follow-concern-through-handoff",
+      "title": "Keep a concern connected to someone who can respond",
+      "purpose": "Prepare a usable handoff note: the unresolved concern, evidence already available, next responsible role and how follow-through will be confirmed.",
+      "scenario": "Fictional practice: a person receiving waiver services asks about an unresolved support concern after a case-management change. A record shows that information was sent, but the person does not know whom to contact next. The staff member reviewing the issue is unsure whether the next action belongs to the sending or receiving team.",
+      "steps": [
+        "Describe the unresolved concern and what is known about the handoff. Sending information does not establish that the person received a useful response.",
+        "Identify the relevant roles and current program guidance. Distinguish who can clarify the concern, who can make the decision and who should communicate the next step.",
+        "Ask a person-centered question: 'What do you need help with next, and how would you like the response explained?' Do not require a personal history to clarify a process problem.",
+        "Propose a handoff that names the next responsible role and checks that it can receive the issue. Preserve the applicable grievance, appeal, safety or other formal route rather than treating all concerns alike.",
+        "Make the next step understandable. Explain what is known, what needs checking and how the person can reach the appropriate contact; avoid commitments outside your authority."
+      ],
+      "reflection": [
+        "Am I treating a completed record as proof that the person's concern was addressed?",
+        "Could the route be harder to use because of language, disability access, unfamiliar terminology or fear of consequences? What evidence would help me understand?",
+        "Where can I clarify responsibility without taking over another role's work?"
+      ],
+      "follow_up": [
+        "Optional handoff note: concern | known facts and gaps | applicable route | sending and receiving roles | next contact and confirmation. For real work, use the authorized process and information handling.",
+        "If the tool missed a common handoff problem, offer optional feedback about the process. Do not submit identifying details."
+      ],
+      "limits": [
+        "This fictional exercise establishes no new response deadline or information-sharing permission.",
+        "Follow applicable agency procedures for urgent concerns and formal processes; this tool does not replace them.",
+        "A low number of recorded complaints cannot by itself show that the concern route works well."
+      ],
+      "sources": [
+        {
+          "title": "CBSM: Waiver, AC and ECS case management",
+          "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=id_000821",
+          "note": "Official case-management guidance, updated July 24, 2026 when checked. Program-specific responsibilities differ. Consult the current applicable section for a real situation; fictional cases make no policy or eligibility determination."
+        },
+        {
+          "title": "National CLAS Standards",
+          "url": "https://thinkculturalhealth.hhs.gov/clas/standards",
+          "note": "The DHS Equity Policy incorporates the National CLAS Standards into everyday responsibilities. These original practice exercises support that work and do not replace current agency processes or create new requirements."
+        }
+      ],
+      "topic_ids": [
+        "person-centered-practice-and-informed-choice",
+        "feedback-across-difference"
+      ],
+      "ask_prompts": [
+        "In this fictional handoff, help me identify unclear responsibility and draft a useful next-step explanation without inventing a deadline or policy.",
+        "What evidence would distinguish sending a concern from resolving it? Keep suggestions practical and within the stated role."
+      ]
+    },
+    {
+      "id": "make-choice-understandable",
+      "title": "Make room for an informed choice",
+      "purpose": "Prepare a clear choice explanation that separates available options, the person\u2019s expressed priorities, unresolved questions and the next responsible step.",
+      "scenario": "Fictional practice: during a conversation about waiver-service options, a person says 'that sounds fine.' Later they ask a question suggesting they did not realize another option could be discussed. A staff member initially interprets the earlier agreement as a settled preference.",
+      "steps": [
+        "Keep the observation separate from the conclusion: the person agreed to something, but the scope of that agreement may be unclear.",
+        "Check which options and constraints actually apply with the responsible role. Do not invent an available service or promise that preference removes a program limit.",
+        "Invite the person's priorities and preferred way of receiving information. Ask whom they want involved without assuming family involvement is either wanted or unwanted.",
+        "Explain the relevant options in usable language and invite correction: 'I want to check how clearly I explained this. What feels clear, and what should we go over differently?' Make room for disagreement or more time where the actual process allows.",
+        "Reflect back the person's stated preference and clarify the next step. If an option is unavailable or something remains unresolved, explain that honestly and identify who can address the question."
+      ],
+      "reflection": [
+        "What have I learned to interpret as agreement, competence or cooperation?",
+        "Have I left room for a different priority instead of persuading the person toward my preferred answer?",
+        "How could I adjust the explanation while keeping the actual requirements accurate?"
+      ],
+      "follow_up": [
+        "Optional explanation outline: question | verified options and limits | expressed preference or remaining uncertainty | next responsible role | how understanding and follow-through can be checked. Use the usual approved process for actual records.",
+        "Keep a helpful wording change for future use only after checking its accuracy. Offer optional feedback if this practice example needs improvement."
+      ],
+      "limits": [
+        "Cultural patterns can suggest questions; they cannot tell you what this person meant.",
+        "This tool is not an eligibility, consent or decision-making-capacity assessment and does not change formal responsibilities.",
+        "Private reflection is optional. Do not record an inferred cultural orientation or score the person or staff member."
+      ],
+      "sources": [
+        {
+          "title": "CBSM: Waiver, AC and ECS case management",
+          "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=id_000821",
+          "note": "Official case-management guidance, updated July 24, 2026 when checked. Program-specific responsibilities differ. Consult the current applicable section for a real situation; fictional cases make no policy or eligibility determination."
+        },
+        {
+          "title": "National CLAS Standards",
+          "url": "https://thinkculturalhealth.hhs.gov/clas/standards",
+          "note": "The DHS Equity Policy incorporates the National CLAS Standards into everyday responsibilities. These original practice exercises support that work and do not replace current agency processes or create new requirements."
+        },
+        {
+          "title": "State of Minnesota Equity Analysis Tool",
+          "url": "https://mn.gov/oeob/resources/equity-analysis-toolkit/",
+          "note": "Public statewide guidance for examining impacts and engagement. It is distinct from the DHS InfoLink toolkit; these exercises do not complete or replace a required agency analysis."
+        }
+      ],
+      "topic_ids": [
+        "person-centered-practice-and-informed-choice",
+        "cultural-humility-and-curiosity"
+      ],
+      "ask_prompts": [
+        "Help me revise this fictional explanation so it supports the person's own priorities and makes uncertainty clear. Do not infer preferences from cultural background.",
+        "What questions could I ask to clarify meaning without turning the conversation into a test of the person?"
+      ]
+    }
+  ]
+}

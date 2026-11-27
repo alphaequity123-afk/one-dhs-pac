@@ -16,7 +16,7 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const router = useRouter();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -31,6 +31,12 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
   // A question carried over from another page is asked once, then forgotten.
   useEffect(() => {
     if (compact) return;
+    if (reviewBeforeSend) {
+      // A deliberate new draft supersedes old carried-over questions and review drafts.
+      try { sessionStorage.removeItem(PENDING); sessionStorage.removeItem(ASK_REVIEW_DRAFT_KEY); } catch { /* storage is optional */ }
+      pendingSubmit.current = null;
+      return;
+    }
     let pending: string | null = null; let reviewDraft: string | null = null;
     try { reviewDraft = sessionStorage.getItem(ASK_REVIEW_DRAFT_KEY); sessionStorage.removeItem(ASK_REVIEW_DRAFT_KEY); pending = sessionStorage.getItem(PENDING); sessionStorage.removeItem(PENDING); } catch { /* nothing carried over */ }
     if (reviewDraft) {
@@ -38,7 +44,7 @@ export function AskForm({ compact = false, initialQuestion = "", returnTarget, l
       if (draft) { setQuestion(draft.question); if (draft.attachment) setAttachment(draft.attachment); }
       else setError("The review draft could not be opened. Return to your work and try again.");
     } else if (pending) { pendingSubmit.current = pending; setQuestion(pending); }
-  }, [compact]);
+  }, [compact, reviewBeforeSend]);
   useEffect(() => {
     if (pendingSubmit.current && question === pendingSubmit.current) {
       pendingSubmit.current = null;
