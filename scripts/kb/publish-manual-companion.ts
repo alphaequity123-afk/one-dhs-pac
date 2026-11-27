@@ -32,6 +32,7 @@ try{
     await tx`insert into resource_job_families(resource_id,job_family_id,depth,written_for) select ${id}::uuid,id,'practice',id=any(${MANUAL_AUDIENCE.filter(x=>x!=='all-staff')}) from job_families on conflict do nothing`;
     await tx`insert into resource_competencies(resource_id,competency_id,rank) values(${id}::uuid,'inclusion-humility',1),(${id}::uuid,'getting-work-done',2) on conflict do nothing`;
    }
+   for(const r of rows)for(const link of r.links)await tx`insert into resource_links(from_id,to_id,kind) values(${ids.get(r.slug)!}::uuid,${ids.get(link.to_slug)!}::uuid,${link.kind}) on conflict do nothing`;
   });
   for(const r of rows){
    const result=await reindexResource(db,ids.get(r.slug)!,async texts=>{
