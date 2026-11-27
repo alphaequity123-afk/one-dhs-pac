@@ -39,7 +39,7 @@ describe("voluntary individual workplace practice", () => {
     expect(page).toContain('id={tool.id}');
     expect(page).toContain("Full books were not read for this pass");
     expect(page).toContain("new URLSearchParams({ q:");
-    expect(page).toContain("fictional practice situation");
+    expect(page).toContain("practice scenario");
     expect(page).toContain('workplace practice tool "${tool.title}"');
     expect(page).toContain("leave out identifying personnel or client details");
   });

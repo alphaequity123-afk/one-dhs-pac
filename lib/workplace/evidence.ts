@@ -25,19 +25,19 @@ const entries = [overview, ...WORKPLACE_FEATURES, listening, everyday];
 
 /** Program-owned navigation guidance shares the same content as the Workplace page. */
 export function workplaceResource(slug: string): ResourceRow | undefined {
-  if (currentUnit().id !== "dsd") return;
   const index = entries.findIndex(entry => entry.slug === slug);
   if (index < 0) return;
   const entry = entries[index];
+  const bodyPath = entry.path;
   return { id: `00000000-d5d1-4000-8000-${String(index + 1).padStart(12, "0")}`, slug: entry.slug, kind: "program_guide", title: entry.title, summary: entry.summary,
-    body: `${entry.summary}\n\n${entry.detail}\n\n## Find the resources\n\n[Open ${entry.title}](${entry.path})\n\nThis is One DSD program guidance, not a replacement for official workplace policies, required training or individual concern processes.`,
+    body: `${entry.summary}\n\n${entry.detail}\n\n## Find the resources\n\n[Open ${entry.title}](${bodyPath})\n\nThis is One DSD program guidance, not a replacement for official workplace policies, required training or individual concern processes.`,
     collection_id: null, collection_title: "One DSD Workplace", parent_id: null, parent_slug: null, parent_title: null, tier: null, outcome_area_id: null, outcome_title: null,
     audience: ["all-staff"], source_url: `https://dsd-web-production-3080eb48.up.railway.app${entry.path}`, source_name: "One DSD People, Access and Culture", status: "published", updated_at: new Date("2026-11-26T12:00:00Z"), legacy_id: null, legacy_href: entry.path, origin_unit: "dsd" };
 }
 
 /** Exact program navigation is local; broader questions retain the database's keyword/vector search. */
 export function workplaceEvidence(question: string) {
-  if (currentUnit().id !== "dsd") return [];
+  if (currentUnit().id === "dhs" && !/\b(?:dsd|amplify equity)\b/i.test(question)) return [];
   const selected = /\bamplify(?: equity)?\b/i.test(question) ? [1]
     : /\bone dsd team\b/i.test(question) ? [2]
     : /\b(?:staff listening|listening session)\b/i.test(question) ? [3]

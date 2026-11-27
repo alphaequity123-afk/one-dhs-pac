@@ -10,7 +10,7 @@ export type TopicResource={slug:string;title:string;summary:string;kind:string;s
 export async function topicResources(id:string,format:string,page:number){
  const topic=topicById(id);if(!topic)return {resources:[],total:0,page:1,pages:1};
  const db=sql();const mediaIdentities=mediaCourses.map(course=>`training:${course}:%`);const extra=id==='what-an-inclusive-team-culture-is'?['workplace-water-reflection']:[];
- const predicate=db`r.status='published' and r.parent_id is null and (r.topic_id=${id} or r.slug=any(${extra}::text[]))
+ const predicate=db`r.status='published' and r.parent_id is null and (r.topic_id=${id} or r.slug=any(${extra}::text[]) or exists (select 1 from resource_catalog_classification classification where classification.resource_id=r.id and ${id}=any(classification.topic_tags)))
  and (r.title !~* 'Water We Swim In' or r.slug='workplace-water-reflection')
  and (${format}='all' or (${format}='courses' and r.kind in ('course','curriculum','learning_lesson'))
  or (${format}='practice' and r.kind in ('reflection','job_aid','practice_note','public_practice','tool','checklist'))

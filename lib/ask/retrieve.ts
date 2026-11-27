@@ -1,9 +1,9 @@
-import { projectPracticeEvidence } from "../workplace/project-practice-evidence";
+import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
 import { discoverySearchText } from "../discovery/catalog";
-import { pilotEvidence } from "../workplace/pilot-evidence";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
 import "server-only";
+import { workplaceEvidence } from "../workplace/evidence";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
 import { embed, aiConfigured } from "./openai";
@@ -32,10 +32,13 @@ export function vectorLiteral(values: number[] | null): string | null {
 }
 
 /** Keyword and meaning search over published passages, fused by reciprocal rank in the database. */
-export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean }> {
-  const local = !options.collections?.length && !options.tiers?.length ? [...projectPracticeEvidence(question), ...pilotEvidence(question)] : [];
-  if (local.length) return { passages: local, usedEmbedding: false };
+export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean; timings?: { embedding_ms: number; retrieval_db_ms: number } }> {
   const db = sql();
+  if (!options.collections?.length && !options.tiers?.length) {
+    const namedStarted = performance.now();
+    const named = await namedPracticeEvidence(db, question);
+    if (named !== null) return { passages: named, usedEmbedding: false, timings: { embedding_ms: 0, retrieval_db_ms: Math.round(performance.now() - namedStarted) } };
+  }
   if(!options.collections?.length&&!options.tiers?.length){const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false};}
   let vector: number[] | null = null;
   if (aiConfigured()) {
@@ -53,15 +56,15 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
     left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
-    where (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection') and coalesce(parent.title, '') !~* 'Water We Swim In'
+    where r.status = 'published' and (r.parent_id is null or parent.status = 'published') and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection') and coalesce(parent.title, '') !~* 'Water We Swim In'
     order by s.score desc`;
   return {
     usedEmbedding: Boolean(vector),
-    passages: rows.map(row => ({
+    passages: [...(!options.collections?.length && !options.tiers?.length ? workplaceEvidence(question) : []), ...rows.map(row => ({
       passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
       collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" Â· "), content: repairSourceLinks(row.content),
       score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
-    })),
+    }))],
   };
 }
 
