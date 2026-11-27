@@ -19,9 +19,9 @@ try {
     await tx`insert into blocks(id,name,kind,owner,sort) values(${block},'Project questions into everyday practice','reference','Gary Banks',75) on conflict do nothing`;
     for (const r of rows) {
       await tx`insert into resources(id,slug,legacy_href,kind,title,summary,body,collection_id,tier,audience,source_name,status,published_at,block_id,topic_id,competency_id,skill,priority,alignment,sequence,all_job_families,origin_unit)
-        values(${r.id}::uuid,${r.slug},${`/one-dsd/workplace/project-practice#${r.tool.id}`},'job_aid',${r.tool.title},${r.tool.purpose},${r.body},'staff-library','intermediate',${['all-staff']},'Original program practice informed by the listed sources','published',now(),${block},${r.tool.topic_ids[0]},'leading-with-deai',${r.tool.topic_ids.join('; ')},'important','practice',${rows.indexOf(r)+1},true,'dsd') on conflict(slug) do nothing`;
+        values(${r.id}::uuid,${r.slug},${`/one-dsd/workplace/project-practice#${r.tool.id}`},'job_aid',${r.tool.title},${r.tool.purpose},${r.body},'staff-library','intermediate',${['all-staff']},'Original program practice informed by the listed sources','published',now(),${block},${r.tool.topic_ids[0]},'equity-analysis',${r.tool.topic_ids.join('; ')},'important','practice',${rows.indexOf(r)+1},true,'dsd') on conflict(slug) do nothing`;
       await tx`insert into resource_job_families(resource_id,job_family_id,depth,written_for) select ${r.id}::uuid,id,'practice',false from job_families on conflict do nothing`;
-      await tx`insert into resource_competencies(resource_id,competency_id,rank) values(${r.id}::uuid,'leading-with-deai',1),(${r.id}::uuid,'getting-work-done',2) on conflict do nothing`;
+      await tx`insert into resource_competencies(resource_id,competency_id,rank) values(${r.id}::uuid,'equity-analysis',1),(${r.id}::uuid,'getting-work-done',2) on conflict do nothing`;
     }
     for (const r of rows) for (const other of rows) if (other.id !== r.id) {
       await tx`insert into resource_links(from_id,to_id,kind,note,block_id) values(${r.id}::uuid,${other.id}::uuid,'related','Another practical way to clarify a work question and follow through.',${block}) on conflict do nothing`;
