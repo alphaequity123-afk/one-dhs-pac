@@ -1,0 +1,233 @@
+/*
+ * Owner decision 2026-11-27: the recovered One DHS build is the visual reference for the whole application.
+ * Its shape (agency strip, white brand bar, navy menu with a green active line, square surfaces with a green
+ * top edge, soft section bands) and its navy-and-green palette, set in Google Sans Flex with a calm, roomy
+ * type scale. Loaded last so it settles earlier layers. The landing page keeps its own layout (home.css);
+ * it picks up the typeface, colors and shared header and footer from here.
+ */
+
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("/fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("/fonts/google-sans-flex/google-sans-flex-latin-ext-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Recovered palette */
+  --r-navy: #003865;
+  --r-navy-deep: #00263e;
+  --r-blue: #005a8b;
+  --r-green: #78be20;
+  --r-green-text: #436e12;
+  --r-ink: #183247;
+  --r-muted: #52697b;
+  --r-line: #c9d6df;
+  --r-field: #6b7f8f;
+  --r-soft: #f2f6f8;
+  --r-softblue: #e8f1f6;
+  --r-shadow: 0 3px 12px rgba(0, 38, 62, .05);
+  --r-shadow-hover: 0 10px 30px rgba(0, 38, 62, .10);
+  --r-site: 1180px;
+
+  /* Type scale: Google Sans Flex, 1.5+ line height, no negative tracking anywhere. */
+  --r-font: "Google Sans Flex", Aptos, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --r-h1: clamp(2.125rem, 3.6vw, 2.625rem);
+  --r-h2: clamp(1.5rem, 2.4vw, 1.75rem);
+  --r-h3: 1.1875rem;
+  --r-body: 1.0625rem;
+  --r-small: .9375rem;
+  --r-label: .75rem;
+
+  /* Earlier layers read these names; point them at the recovered palette. */
+  --blue: var(--r-navy);
+  --blue-dark: var(--r-navy-deep);
+  --blue-mid: var(--r-blue);
+  --green-strong: var(--r-navy);
+  --line: var(--r-line);
+  --ink: var(--r-ink);
+  --muted: var(--r-muted);
+  --panel: var(--r-soft);
+  --sans: var(--r-font);
+  --maxw: var(--r-site);
+  --u-page: var(--r-soft);
+  --u-line: var(--r-line);
+  --u-row-line: #e1e9ee;
+  --u-radius: 0px;
+  --u-radius-md: 0px;
+  --u-radius-sm: 0px;
+  --u-shadow: var(--r-shadow);
+  --u-shadow-hover: var(--r-shadow-hover);
+  --u-shadow-sm: none;
+  --u-navy: var(--r-navy);
+  --u-muted: var(--r-muted);
+  --u-tint: var(--r-softblue);
+  --u-accent: var(--r-green-text);
+}
+
+/* ---------- Typography ---------- */
+html { font-family: var(--r-font); font-optical-sizing: auto; color: var(--r-ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html body { font-size: var(--r-body); line-height: 1.6; letter-spacing: 0; background: var(--r-soft); color: var(--r-ink); }
+html :is(button, input, select, textarea) { font-family: inherit; letter-spacing: 0; }
+html :is(h1, h2, h3, h4) { font-family: var(--r-font); letter-spacing: 0; color: var(--r-navy); }
+html h1 { font-size: var(--r-h1); line-height: 1.2; font-weight: 600; margin: 0 0 1rem; }
+html h2 { font-size: var(--r-h2); line-height: 1.3; font-weight: 600; margin: 2.75rem 0 1rem; }
+html h3 { font-size: var(--r-h3); line-height: 1.4; font-weight: 600; margin: 0 0 .5rem; }
+html main :is(h1, h2, h3) { color: var(--r-navy); letter-spacing: 0; }
+html p, html li { line-height: 1.6; }
+html .meta, html .crumbs { font-size: var(--r-small); line-height: 1.5; color: var(--r-muted); }
+html .crumbs { margin: 1.75rem 0 .75rem; }
+html a { color: var(--r-blue); text-underline-offset: .2em; }
+html a:hover { color: var(--r-navy); }
+html :focus-visible { outline: 3px solid var(--r-blue); outline-offset: 2px; }
+html main :is(strong, b, dt, th, legend, summary, label, h4, h5, h6) { color: var(--r-navy); }
+
+/* Small uppercase labels, as in the recovered build */
+html .eyebrow, html .ask-followups h3 { font-size: var(--r-label); line-height: 1.4; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--r-green-text); }
+
+/* Long reading keeps its comfortable measure */
+html .article-layout p, html .article-layout li { font-size: 1.125rem; line-height: 1.7; }
+html .article-head h1 { font-size: clamp(2.125rem, 4vw, 2.75rem); line-height: 1.2; letter-spacing: 0; }
+html .article-lede { line-height: 1.6 !important; color: var(--r-ink); }
+
+/* ---------- Page width and breathing room ---------- */
+html .shell { max-width: var(--r-site); padding-inline: 24px; box-sizing: border-box; }
+html main { background: var(--r-soft); padding-bottom: 4.5rem; }
+html .hero { background: transparent; padding: 3rem 0 2rem; }
+html .hero p.lede, html .learning-lede, html .lede-text { color: var(--r-ink); line-height: 1.6; }
+html main .cards { gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); margin-block: 1.25rem 2rem; }
+
+/* ---------- Agency strip, brand bar and menu ---------- */
+.agency-strip { background: var(--r-navy-deep); color: #fff; font-size: .8125rem; line-height: 1.4; }
+.agency-strip .shell { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; }
+@media (max-width: 760px) { .agency-strip .shell > span:last-child { display: none; } }
+
+html .site-header { background: #fff; color: var(--r-navy); border-bottom: 0; }
+html .site-header .shell { max-width: var(--r-site); padding-inline: 24px; }
+html .site-header .brand-row { min-height: 96px; padding-block: 16px; }
+html .brand { color: var(--r-navy); gap: 24px; }
+html .brand .agency-logo { background: transparent; padding: 0; width: 190px; }
+html .brand .brand-name { color: var(--r-navy); border-left-color: var(--r-line); padding-left: 24px; }
+html .brand strong { font-size: 1.625rem; font-weight: 650; letter-spacing: 0; color: var(--r-navy); }
+html .brand span { color: var(--r-muted); font-size: .875rem; }
+html .utilities { gap: .6rem; }
+html .site-header .tool { border-radius: 0; border: 2px solid var(--r-navy); background: #fff; color: var(--r-navy); font-weight: 650; padding: .5rem 1.1rem; min-height: 44px; font-size: .9375rem; }
+html .site-header .tool:hover, html .site-header .tool[aria-current="page"] { background: var(--r-softblue); color: var(--r-navy); }
+html .site-header .tool[href="/library"], html .site-header .tool[href="/search"] { background: var(--r-green); border-color: var(--r-green); color: #09273b; }
+html .site-header .tool[href="/library"]:hover, html .site-header .tool[href="/search"]:hover { background: #8fd23a; border-color: #8fd23a; }
+html .site-header :is(a, button):focus-visible { outline: 3px solid var(--r-blue); outline-offset: 3px; }
+
+html .nav { background: var(--r-navy); border-top: 0; }
+html .nav ul { max-width: var(--r-site); padding-inline: 24px; gap: 2px; box-sizing: border-box; }
+html .nav a { color: #fff; font-size: .9375rem; font-weight: 500; padding: .85rem .8rem; border-bottom: 4px solid transparent; box-shadow: none; }
+html .nav a:hover, html .nav a[aria-current="page"] { background: rgba(255, 255, 255, .08); box-shadow: none; border-bottom-color: var(--r-green); }
+html .nav a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+/* ---------- Surfaces: square, quiet borders, green top edge ---------- */
+html main .card {
+  border: 1px solid var(--r-line);
+  border-top: 4px solid var(--r-green);
+  border-radius: 0;
+  background: #fff;
+  padding: 1.35rem 1.4rem 1.4rem;
+  box-shadow: var(--r-shadow);
+  transition: box-shadow .18s ease;
+}
+html main .card:has(a):hover { transform: none; box-shadow: var(--r-shadow-hover); }
+html main .card p { color: var(--r-muted); }
+html main .card h3, html main .card h2 { margin-top: 0; }
+html main .learning-cards .card { border-top: 4px solid var(--r-green); }
+
+html main .list { border: 1px solid var(--r-line); border-radius: 0; box-shadow: var(--r-shadow); }
+html main .list > li { padding: 16px 44px 16px 20px; }
+html main .list > li + li { border-top: 1px solid #e1e9ee; }
+html main .list > li:has(a):hover { background: var(--r-softblue); }
+
+html :is(.learning-search, .learning-library, .learning-levels, .learning-steps > li, .lesson-practice, .slide, .ask-followups ul, .discovery-controls, .discovery-card, .discovery-related, .discovery-empty, .workplace-featured article, .workplace-topics, .workplace-resources li, .workplace-companions, .development-card, .development-stage, .style-cards .leadership-card, .leadership-why, .style-tile, .planner-step, .planner-plan, .planner-option, .planner-check, main .moment, main .moment-situation, main .moment-choice, main .moment-result, main .style-page, .ask-page form, .ask-page .answer > h2, main .learn-find > h2, main .learn-explore a, .lo-sim-feedback) {
+  border-radius: 0;
+}
+html main :is(.learning-search, .discovery-controls, .ask-page form) { background: #fff; border: 1px solid var(--r-line); border-top: 4px solid var(--r-navy); box-shadow: var(--r-shadow); padding: 1.4rem; }
+html main :is(.discovery-card, .development-card, .style-cards .leadership-card, .workplace-featured article) { border-color: var(--r-line); border-top: 4px solid var(--r-green); box-shadow: var(--r-shadow); }
+html main .learn-explore a { border: 1px solid var(--r-line); border-top: 4px solid var(--r-green); box-shadow: var(--r-shadow); }
+html main .learn-explore a:hover { transform: none; box-shadow: var(--r-shadow-hover); }
+html :is(.learning-context, .notice) { border-radius: 0; }
+html .learning-context { background: var(--r-softblue); border-left: 5px solid var(--r-navy); padding: 1.1rem 1.25rem; }
+
+/* ---------- Actions ---------- */
+html .button, html main .button {
+  border-radius: 0;
+  border: 2px solid var(--r-navy);
+  background: var(--r-navy);
+  color: #fff;
+  font-weight: 650;
+  padding: .65rem 1.2rem;
+  min-height: 44px;
+  box-shadow: none;
+  line-height: 1.3;
+}
+html .button:hover, html main .button:hover { background: var(--r-navy-deep); border-color: var(--r-navy-deep); color: #fff; }
+html .button.secondary, html main .button.secondary { background: #fff; color: var(--r-navy); border: 2px solid var(--r-navy); }
+html .button.secondary:hover, html main .button.secondary:hover { background: var(--r-softblue); color: var(--r-navy); }
+html main a.button[href]:not(.secondary) { color: #fff; }
+html .button.danger, html main .button.danger { background: var(--red-strong); border-color: var(--red-strong); }
+
+html :is(.tool, .chip-button, .choice, .versions a, .sim-choice, .pill, .article-tag, .lo-depth-tabs [role="tab"], .discovery-alphabet a, .discovery-alphabet span, .discovery-kind) { border-radius: 0; }
+html main :is(.chip-button, .choice) { border: 1.5px solid var(--r-navy); color: var(--r-navy); }
+html main :is(.chip-button:hover, .chip-button:focus-visible, .choice[aria-pressed="true"]) { background: var(--r-navy); color: #fff; }
+html .pill { background: var(--r-softblue); border-color: var(--r-line); color: var(--r-navy); font-weight: 600; }
+
+/* ---------- Form fields ---------- */
+html :is(input[type=text], input[type=search], input[type=password], input[type=url], input[type=email], textarea, select) {
+  border: 1px solid var(--r-field);
+  border-radius: 0;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  color: var(--r-ink);
+}
+html textarea { min-height: 7rem; }
+html :is(input, textarea, select):focus-visible { outline: 3px solid var(--r-blue); outline-offset: 1px; border-color: var(--r-navy); }
+html label { font-weight: 600; color: var(--r-navy); }
+
+/* ---------- Tables and reading ---------- */
+html .reading-table thead { background: var(--r-softblue); }
+html .reading-table :is(th, td) { border-color: var(--r-line); }
+html .chapter.is-current { background: var(--r-softblue); box-shadow: inset 4px 0 0 var(--r-green); }
+html .player-media video, html .training-hero { border-radius: 0; }
+html .staff-question { border-left-color: var(--r-green); }
+
+/* ---------- Footer ---------- */
+html .pac-footer { background: var(--r-navy-deep); border-top: 4px solid var(--r-green); font-family: var(--r-font); }
+html .pac-footer-inner, html .pac-footer-base p { max-width: var(--r-site); padding-inline: 24px; }
+html .pac-footer-inner { padding-block: 56px 36px; }
+html .pac-footer h2 { font-size: var(--r-label); letter-spacing: .08em; font-weight: 700; color: #b6e779; }
+html .pac-footer a { font-size: var(--r-small); }
+html .pac-footer a:hover, html .pac-footer a:focus-visible { text-decoration-color: var(--r-green); }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 800px) {
+  html .site-header .brand-row { min-height: 0; padding-block: 14px; }
+  html .brand .agency-logo { width: 160px; }
+  html .brand strong { font-size: 1.375rem; }
+  html .shell, html .site-header .shell, html .nav ul { padding-inline: 16px; }
+  html h2 { margin-top: 2.25rem; }
+  html main .card { padding: 1.15rem 1.15rem 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html main .card, html main .list > li { transition: none; } }
+@media (forced-colors: active) { html main .card { border-top-color: CanvasText; } }
+
+/* Equity scale labels wrap on phones instead of running off the screen. */
+@media (max-width: 560px) {
+  html .equity-scale span { white-space: normal; max-width: 48%; line-height: 1.3; }
+  html .equity-scale span:last-child { text-align: right; }
+}
