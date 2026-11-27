@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "introduction": "Turn a project or daily-work question into a clear decision note: what needs attention, what the evidence shows, what remains unknown and who can take the next step. Use a fictional case or an appropriate work example; writing or submitting a note is optional.",
+  "introduction": "Turn a project or daily-work question into a clear decision note: what needs attention, what the evidence shows, what remains unknown and who can take the next step. Use a practice scenario or an appropriate work example; writing or submitting a note is optional.",
   "reuse_review_loop": {
     "purpose": "Let practical experience improve the resources people use, without creating a new reporting task.",
     "steps": [
-      "Choose an existing tool that fits your question. Use its fictional case or an appropriate work example without entering confidential information.",
+      "Choose an existing tool that fits your question. Use its practice scenario or an appropriate work example without entering confidential information.",
       "Try one useful question or adjustment within your role. If another person must decide, make the question clear for them.",
       "If you wish, use the page feedback control to choose the available category that describes your experience. You do not need to submit a reflection, names or case details.",
       "Feedback can inform the resource owner’s review alongside current sources and other evidence. It does not automatically change the resource. The owner can make a focused revision and explain what changed, keeping remaining limits visible."
@@ -16,7 +16,7 @@
       "id": "define-access-problem",
       "title": "Define the access problem before choosing a fix",
       "purpose": "Prepare a short decision note that defines an access question, separates evidence from missing information, compares a feasible option and identifies its owner.",
-      "scenario": "Fictional practice: a team preparing guidance for disability-waiver services notices repeated questions about the next step. One suggestion is to resend the same notice. Another is to add a training course. The notice contains unfamiliar terms, offers one response route and does not explain who can clarify an unresolved question.",
+      "scenario": "A team preparing guidance for disability-waiver services notices repeated questions about the next step. One suggestion is to resend the same notice. Another is to add a training course. The notice contains unfamiliar terms, offers one response route and does not explain who can clarify an unresolved question.",
       "steps": [
         "Name the step and the evidence. Repeated questions show that questions were raised; they do not establish how many people are affected or why others did not respond.",
         "Consider more than one explanation: wording, format, language, timing, technology, an unclear handoff or disagreement with the available options. Ask which assumption the current process makes.",
@@ -30,7 +30,7 @@
         "Whose experience would help test my interpretation, and do we have a feasible way to hear it?"
       ],
       "follow_up": [
-        "Optional decision note: question to resolve | evidence and what is missing | option and likely burden | responsible role | next review or follow-through. Use a fictional example or keep an appropriate work note in its usual approved location.",
+        "Optional decision note: question to resolve | evidence and what is missing | option and likely burden | responsible role | next review or follow-through. Use a practice scenario or keep an appropriate work note in its usual approved location.",
         "Consider whether the improvement clarified the step or moved effort elsewhere. Share optional resource feedback without personal or case details."
       ],
       "limits": [
@@ -60,7 +60,7 @@
         "cultural-humility-and-curiosity"
       ],
       "ask_prompts": [
-        "Help me separate the observed access problem, possible explanations and a feasible next step in this fictional case. Do not assume new staff or community engagement capacity.",
+        "Help me separate the observed access problem, possible explanations and a feasible next step in this practice scenario. Do not assume new staff or community engagement capacity.",
         "Review my proposed improvement for hidden burdens and missing perspectives. Distinguish source guidance from your suggestions."
       ]
     },
@@ -68,7 +68,7 @@
       "id": "follow-concern-through-handoff",
       "title": "Keep a concern connected to someone who can respond",
       "purpose": "Prepare a usable handoff note: the unresolved concern, evidence already available, next responsible role and how follow-through will be confirmed.",
-      "scenario": "Fictional practice: a person receiving waiver services asks about an unresolved support concern after a case-management change. A record shows that information was sent, but the person does not know whom to contact next. The staff member reviewing the issue is unsure whether the next action belongs to the sending or receiving team.",
+      "scenario": "A person receiving waiver services asks about an unresolved support concern after a case-management change. A record shows that information was sent, but the person does not know whom to contact next. The staff member reviewing the issue is unsure whether the next action belongs to the sending or receiving team.",
       "steps": [
         "Describe the unresolved concern and what is known about the handoff. Sending information does not establish that the person received a useful response.",
         "Identify the relevant roles and current program guidance. Distinguish who can clarify the concern, who can make the decision and who should communicate the next step.",
@@ -94,7 +94,7 @@
         {
           "title": "CBSM: Waiver, AC and ECS case management",
           "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=id_000821",
-          "note": "Official case-management guidance, updated July 24, 2026 when checked. Program-specific responsibilities differ. Consult the current applicable section for a real situation; fictional cases make no policy or eligibility determination."
+          "note": "Official case-management guidance, updated July 24, 2026 when checked. Program-specific responsibilities differ. Consult the current applicable section for a real situation; practice scenarios make no policy or eligibility determination."
         },
         {
           "title": "National CLAS Standards",
@@ -112,7 +112,7 @@
         "feedback-across-difference"
       ],
       "ask_prompts": [
-        "In this fictional handoff, help me identify unclear responsibility and draft a useful next-step explanation without inventing a deadline or policy.",
+        "In this practice handoff, help me identify unclear responsibility and draft a useful next-step explanation without inventing a deadline or policy.",
         "What evidence would distinguish sending a concern from resolving it? Keep suggestions practical and within the stated role."
       ]
     },
@@ -146,7 +146,7 @@
         {
           "title": "CBSM: Waiver, AC and ECS case management",
           "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=id_000821",
-          "note": "Official case-management guidance, updated July 24, 2026 when checked. Program-specific responsibilities differ. Consult the current applicable section for a real situation; fictional cases make no policy or eligibility determination."
+          "note": "Official case-management guidance, updated July 24, 2026 when checked. Program-specific responsibilities differ. Consult the current applicable section for a real situation; practice scenarios make no policy or eligibility determination."
         },
         {
           "title": "National CLAS Standards",
@@ -169,7 +169,7 @@
         "cultural-humility-and-curiosity"
       ],
       "ask_prompts": [
-        "Help me revise this fictional explanation so it supports the person's own priorities and makes uncertainty clear. Do not infer preferences from cultural background.",
+        "Help me revise this practice explanation so it supports the person's own priorities and makes uncertainty clear. Do not infer preferences from cultural background.",
         "What questions could I ask to clarify meaning without turning the conversation into a test of the person?"
       ]
     }

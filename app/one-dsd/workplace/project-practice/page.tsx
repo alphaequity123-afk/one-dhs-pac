@@ -19,13 +19,13 @@ export default function ProjectPracticePage() {
     </nav>
     {practice.tools.map(tool => <section className="explore-tool" id={tool.id} key={tool.id} aria-labelledby={`${tool.id}-title`}>
       <h2 id={`${tool.id}-title`}>{tool.title}</h2><p>{tool.purpose}</p>
-      <div className="explore-scenario"><h3>A fictional situation</h3><p>{tool.scenario}</p></div>
+      <div className="explore-scenario"><h3>Practice scenario</h3><p className="meta">An illustrative example created for learning.</p><p>{tool.scenario}</p></div>
       <h3>Work through the question</h3><ol>{tool.steps.map(text => <li key={text}>{text}</li>)}</ol>
       <details><summary>Reflect if it helps</summary><p>Consider a prompt without entering or submitting an answer.</p><ul>{tool.reflection.map(text => <li key={text}>{text}</li>)}</ul></details>
       <h3>Follow through</h3><ul>{tool.follow_up.map(text => <li key={text}>{text}</li>)}</ul>
       <details><summary>Keep the scope clear</summary><ul>{tool.limits.map(text => <li key={text}>{text}</li>)}</ul></details>
       <ResourceSources references={projectPracticeSources(tool)} />
-      <details><summary>Prepare a question for Ask</summary><p>These links open an editable draft using the fictional example. Review it before sending; leave out identifying case or personnel details.</p><ul>{tool.ask_prompts.map(prompt => <li key={prompt}><Link href={projectPracticeAskHref(tool, prompt)}>{prompt}</Link></li>)}</ul></details>
+      <details><summary>Prepare a question for Ask</summary><p>These links open an editable draft using the practice scenario. Review it before sending; leave out identifying case or personnel details.</p><ul>{tool.ask_prompts.map(prompt => <li key={prompt}><Link href={projectPracticeAskHref(tool, prompt)}>{prompt}</Link></li>)}</ul></details>
       <ResourceDownloads slug={projectPracticeSlug(tool.id)} title={tool.title} noun="resource" />
       <p><Link href={`/r/${projectPracticeSlug(tool.id)}`}>Open the reading and its sources</Link> · <a href="#choose-practice">Choose another tool</a></p>
     </section>)}

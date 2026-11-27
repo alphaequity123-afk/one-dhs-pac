@@ -6,7 +6,7 @@ export const projectPracticeContent = practice;
 export function projectPracticeBody(tool: typeof practice.tools[number]): string {
   return [tool.purpose,
     "Original program practice. Participation is voluntary; reflection does not require entered notes or a submission.",
-    "## Fictional situation", tool.scenario,
+    "## Practice scenario", "An illustrative example created for learning.", tool.scenario,
     "## Try a practical step", ...tool.steps.map((step, i) => `${i + 1}. ${step}`),
     "## Optional reflection", ...tool.reflection,
     "## Follow through", ...tool.follow_up,
