@@ -7,6 +7,7 @@ describe('reviewed manual companion publication',()=>{
   const rows=manualCompanionResources();expect(rows).toHaveLength(9);
   expect(new Set(rows.map(r=>r.slug)).size).toBe(9);
   for(const [index,row] of rows.entries()){
+   expect(row.links.length).toBeGreaterThan(0);for(const link of row.links)expect(rows.some(other=>other.slug===link.to_slug&&other.slug!==row.slug)).toBe(true);
    expect(row.body).toBe(manualBody(reviewedManualPages[index]));
    expect(row.source_url).toBe(reviewedManualPages[index].sourceUrl);
    expect(row.outcome_area_id).toBe('disability-inclusion');expect(row.kind).toBe('job_aid');expect(row.body).toContain('## Sources');
