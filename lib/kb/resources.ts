@@ -1,3 +1,4 @@
+import { pilotResource } from "../workplace/pilot-evidence";
 import { repairResourceSources } from "./external-link-repairs";
 import { consolidatedSlug } from "./consolidated-slugs";
 import "server-only";
@@ -21,6 +22,7 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
   left join resources parent on parent.id = r.parent_id`;
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
+  const local = pilotResource(slug); if (local) return repairResourceSources(local);
   const db = sql();
   let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
   const canonical=consolidatedSlug(slug);

@@ -1,3 +1,5 @@
+import { resourceReferences, type ResourceReference } from "@/lib/kb/resource-references";
+import { ResourceSources } from "@/components/resource-sources";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { AddedCourse, AddedPart } from "@/lib/kb/added-courses";
@@ -18,8 +20,8 @@ export function playerParts(course: AddedCourse, manifest: MediaManifest | undef
  * A course written after the export, or one of its parts. The video sits directly under the title so it is in view
  * without scrolling; everything else on the page works without the media.
  */
-export function AddedCourseView({ course, part, title, summary, header, after, manifest = mediaFor(course.slug) }: {
-  course: AddedCourse; part: AddedPart | null; title?: string; summary?: string; header?: ReactNode; after?: ReactNode; manifest?: MediaManifest;
+export function AddedCourseView({ course, part, title, summary, header, after, references = resourceReferences({}, course.sources), manifest = mediaFor(course.slug) }: {
+  course: AddedCourse; part: AddedPart | null; title?: string; summary?: string; header?: ReactNode; after?: ReactNode; manifest?: MediaManifest; references?: ResourceReference[];
 }) {
   const media = playerParts(course, manifest, part);
   const parts = part ? [part] : course.parts;
@@ -30,6 +32,7 @@ export function AddedCourseView({ course, part, title, summary, header, after, m
     {media.length ? <CoursePlayer parts={media} /> : null}
     {header}
     <p className="reading lede-text">{summary || (part ? part.summary : course.summary)}</p>
+    <ResourceSources id="sources" references={references} />
     {parts.map(p => <section key={p.slug} id={`part-${p.number}`} className="course-part" aria-labelledby={`part-${p.number}-title`}>
       {part
         ? <h2 id={`part-${p.number}-title`}>Lesson overview</h2>
@@ -54,9 +57,6 @@ export function AddedCourseView({ course, part, title, summary, header, after, m
     {after}
     {part
       ? <p>{course.parts.filter(p => p.slug !== part.slug).map(p => <span key={p.slug}><Link href={`/r/${p.slug}`}>Part {p.number}. {p.title}</Link>. </span>)}<Link href={`/r/${course.slug}#sources`}>Sources</Link> are on the course page.</p>
-      : course.sources.length ? <section id="sources" aria-labelledby="sources-title">
-          <h2 id="sources-title">Sources</h2>
-          <ul className="source-list">{course.sources.map(s => <li key={s}>{s}</li>)}</ul>
-        </section> : null}
+      : null}
   </div>;
 }
