@@ -1,0 +1,15 @@
+import {it,expect,vi,beforeEach} from 'vitest';
+import {NextRequest} from 'next/server';
+const state=vi.hoisted(()=>({configured:true,row:undefined as Record<string,unknown>|undefined,fail:false,renderFail:false}));
+vi.mock('server-only',()=>({}));vi.mock('@/lib/db',()=>({databaseConfigured:()=>state.configured}));vi.mock('@/lib/kb/resources',()=>({getPublishedResource:async()=>{if(state.fail)throw Error('unavailable');return state.row;}}));
+vi.mock('@/lib/downloads/exporters/docx',()=>({renderDocx:async(d:unknown)=>{if(state.renderFail)throw Error('renderer');return Buffer.from(JSON.stringify(d));}}));
+import {GET}from '../app/api/downloads/manual-companion/[id]/route';
+import {manualPages,manualBody,manualSlug}from '../lib/manual-companion/content';
+const page=manualPages.find(p=>p.id==='cm')!;
+const run=(format='txt',id='cm')=>GET(new NextRequest(`https://example.test/api/downloads/manual-companion/${id}?format=${format}`),{params:Promise.resolve({id})});
+beforeEach(()=>{state.configured=true;state.fail=false;state.renderFail=false;state.row={id:'1',slug:manualSlug(page),title:page.title,body:manualBody(page),summary:page.plain,source_url:page.sourceUrl,kind:'guide',status:'published',updated_at:new Date(),audience:[],parent_id:null};});
+it('rejects unknown format, unknown id, and queued guide',async()=>{expect((await run('bad')).status).toBe(400);expect((await run('txt','absent')).status).toBe(404);expect((await run('txt','appeals')).status).toBe(404);});
+it('fails closed for database absence, failure, and unpublished guide',async()=>{state.configured=false;expect((await run()).status).toBe(503);state.configured=true;state.fail=true;expect((await run()).status).toBe(503);state.fail=false;state.row=undefined;expect((await run()).status).toBe(404);});
+it('returns source-owned content for unchanged records',async()=>{const r=await run();expect(r.status).toBe(200);expect(await r.text()).toContain(page.plain);expect(r.headers.get('cache-control')).toBe('private, no-store');});
+it('exports owner-edited body instead of obsolete seeded text',async()=>{state.row={...state.row,title:'Owner changed this guide',body:'Current owner body for the guide.',summary:'Current owner summary.'};const r=await run();const t=await r.text();expect(t).toContain('Current owner body');expect(t).not.toContain(page.plain);expect(r.headers.get('content-disposition')).toContain('owner-changed-this-guide.txt');});
+it('honestly marks an HTML fallback and changes its file extension',async()=>{state.renderFail=true;const r=await run('docx');expect(r.headers.get('x-download-fallback')).toBe('html');expect(r.headers.get('content-disposition')).toContain('.html');expect(r.headers.get('content-type')).toContain('text/html');});
