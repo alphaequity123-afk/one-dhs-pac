@@ -1,11 +1,13 @@
 /** Publish only the three owner-authorized practice aids, preserving any later owner edits. */
 import postgres from 'postgres';
+import { WORKPLACE_METADATA, writeAuthoredMetadata, validateWorkplaceMetadata } from './workplace-metadata.ts';
 import { projectPracticeContent, projectPracticeBody } from '../../lib/workplace/project-practice-body.ts';
 import { reindexResource } from '../../lib/kb/reindex.ts';
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL required');
 const db = postgres(url, { max: 1, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : 'require' });
+validateWorkplaceMetadata();
 const block = 'workplace-project-practice';
 const rows = projectPracticeContent.tools.map((tool, index) => ({ tool, slug: `workplace-project-${tool.id}`, id: `00000000-d5d3-4000-8000-${String(index + 1).padStart(12, '0')}`, body: projectPracticeBody(tool) }));
 try {
@@ -20,6 +22,7 @@ try {
     for (const r of rows) {
       await tx`insert into resources(id,slug,legacy_href,kind,title,summary,body,collection_id,tier,audience,source_name,status,published_at,block_id,topic_id,competency_id,skill,priority,alignment,sequence,all_job_families,origin_unit)
         values(${r.id}::uuid,${r.slug},${`/one-dsd/workplace/project-practice#${r.tool.id}`},'job_aid',${r.tool.title},${r.tool.purpose},${r.body},'staff-library','intermediate',${['all-staff']},'Original program practice informed by the listed sources','published',now(),${block},${r.tool.topic_ids[0]},'equity-analysis',${r.tool.topic_ids.join('; ')},'important','practice',${rows.indexOf(r)+1},true,'dsd') on conflict(slug) do nothing`;
+      await writeAuthoredMetadata(tx, r.id, WORKPLACE_METADATA.find(m=>m.slug===r.slug)!);
       await tx`insert into resource_job_families(resource_id,job_family_id,depth,written_for) select ${r.id}::uuid,id,'practice',false from job_families on conflict do nothing`;
       await tx`insert into resource_competencies(resource_id,competency_id,rank) values(${r.id}::uuid,'equity-analysis',1),(${r.id}::uuid,'getting-work-done',2) on conflict do nothing`;
     }
