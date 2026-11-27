@@ -7,7 +7,7 @@ const page = readFileSync("app/one-dsd/workplace/explore/page.tsx", "utf8");
 describe("voluntary individual workplace practice", () => {
   it("offers three independent tools and 15 existing book resources", () => {
     expect(pilot.pilots).toHaveLength(3);
-    const ids = new Set(books.items.map(book => book.id));
+    const ids = new Set(books.items.map(book => book.legacy_id));
     const selections = pilot.pilots.flatMap(tool => tool.books);
     expect(selections).toHaveLength(15);
     expect(new Set(selections.map(book => book.resource_slug)).size).toBe(15);
@@ -18,8 +18,9 @@ describe("voluntary individual workplace practice", () => {
       expect(tool.practice.length).toBeGreaterThan(0);
       expect(tool.ask_prompts.length).toBeGreaterThan(0);
       for (const book of tool.books) {
-        expect(ids.has(book.resource_slug)).toBe(true);
-        expect(book.resource_slug).toBe(`book-${book.id}`);
+        expect(ids.has(`program-reading-${book.id}`)).toBe(true);
+        expect(book.resource_slug).not.toBe(`book-${book.id}`);
+        expect(book.resource_slug).toMatch(/^[a-z0-9-]+$/);
         expect(book.full_book_read).toBe(false);
         expect(book.verification_note).toBeTruthy();
       }
