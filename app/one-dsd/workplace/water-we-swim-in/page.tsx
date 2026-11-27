@@ -1,8 +1,16 @@
+import { getPublishedResource } from '@/lib/kb/resources';
+import { notFound, redirect } from 'next/navigation';
+import { Unavailable } from '@/components/unavailable';
 import Link from 'next/link';
-import { WATER_TITLE, WATER_SUMMARY, WATER_SECTIONS, WATER_PROMPTS, WATER_DISCUSSION, WATER_SOURCES, WATER_SLUG } from '@/lib/workplace/water-reflection';
+import { WATER_TITLE, WATER_SUMMARY, WATER_SECTIONS, WATER_PROMPTS, WATER_DISCUSSION, WATER_SOURCES, WATER_SLUG, waterBody } from '@/lib/workplace/water-reflection';
 import '../workplace.css';
 export const metadata = {title:WATER_TITLE,description:WATER_SUMMARY};
-export default function WaterReflection() {
+export const dynamic='force-dynamic';
+export default async function WaterReflection() {
+  let resource;
+  try { resource=await getPublishedResource(WATER_SLUG); } catch { return <Unavailable what="This reflection"/>; }
+  if(!resource)notFound();
+  if(resource.body!==waterBody()||resource.title!==WATER_TITLE||resource.summary!==WATER_SUMMARY)redirect(`/r/${WATER_SLUG}`);
   return <div className="shell workplace-page" style={{maxWidth:'80ch'}}>
     <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Reflection</nav>
     <header><p className="meta">Reflection and everyday practice · Staff and leaders</p><h1>{WATER_TITLE}</h1><p className="reading">{WATER_SUMMARY}</p><p>Read at your own pace, use the prompts on their own, or bring one example to a team conversation. No course sequence or submission is required.</p></header>

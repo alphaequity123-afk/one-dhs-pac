@@ -39,7 +39,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string }> }) {
   const requestedSlug = (await params).slug;
   if (requestedSlug.startsWith("dsd-practice-")) { const { guides } = await import("@/lib/dsd-practice/guides"); const guide = guides.find(g => `dsd-practice-${g.id}` === requestedSlug); if(guide) permanentRedirect(`/practice/disability/${guide.id}`); }
-  if ((await params).slug === "workplace-water-reflection") permanentRedirect("/one-dsd/workplace/water-we-swim-in");
   // A research-based leadership course has its own page; Ask's links to it land there.
   const developmentHref = developmentResourceHref((await params).slug);
   if (developmentHref) permanentRedirect(developmentHref);
@@ -62,7 +61,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
-  const engagementContext = /community|co.design|engagement|consultation/i.test(resource.title + " " + resource.summary + " " + resource.body) ? <EngagementContext /> : null;
+  const engagementContext = /community|co.design|engagement|consultation/i.test(resource.title + " " + resource.summary + " " + resource.body) ? <EngagementContext compact /> : null;
   const pills = <div>
     <span className="pill">{kindLabel(resource.kind)}</span>
     {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
@@ -94,17 +93,17 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <h1>{resource.title}</h1>
+    {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
     {engagementContext}
     {learningContext}
     {pills}
     {downloads}
     {ownerLink}
-    {resource.summary ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
     <ResourceSources references={resourceReferences(resource)} />
     {hero ? <Image src={hero.src} alt={hero.alt} width={1536} height={1024} sizes="(max-width: 760px) 100vw, 736px" style={{ width: "100%", maxWidth: "46rem", height: "auto", borderRadius: "1rem", marginBlock: "1.5rem" }} /> : null}
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
-      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{child.title}</strong></Link><p>{child.summary.slice(0, 220)}</p></li>)}</ol>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{child.title}</strong></Link><p>{child.summary.slice(0, 220)}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
     </> : null}
     {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>

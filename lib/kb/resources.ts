@@ -1,5 +1,3 @@
-import { projectPracticeResource } from "../workplace/project-practice-evidence";
-import { pilotResource } from "../workplace/pilot-evidence";
 import { repairResourceSources } from "./external-link-repairs";
 import { consolidatedSlug } from "./consolidated-slugs";
 import "server-only";
@@ -27,11 +25,11 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
   left join resources parent on parent.id = r.parent_id`;
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
-  const local = projectPracticeResource(slug) ?? pilotResource(slug) ?? practiceResource(slug) ?? workplaceResource(slug); if (local) return repairResourceSources(local);
+  const local = practiceResource(slug) ?? workplaceResource(slug); if (local) return repairResourceSources(local);
   const db = sql();
-  let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
+  let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published' and (r.parent_id is null or parent.status = 'published')`;
   const canonical=consolidatedSlug(slug);
-  if(!row&&canonical)[row]=await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${canonical} and r.status = 'published'`;
+  if(!row&&canonical)[row]=await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${canonical} and r.status = 'published' and (r.parent_id is null or parent.status = 'published')`;
   return row ? repairResourceSources(reviseResource(row)) : row;
 }
 
@@ -43,11 +41,11 @@ export async function getResourceById(id: string): Promise<ResourceRow | undefin
 
 export async function publishedChildren(parentId: string) {
   if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
-  return sql()<Array<{ slug: string; title: string; summary: string }>>`
-    select slug, title, summary from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
+  return sql()<Array<{ slug: string; title: string; summary: string; legacy_href: string | null; kind: string }>>`
+    select slug, title, summary, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
-export async function browse(filters: { staffFacing?: boolean; tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
+export async function browse(filters: { staffFacing?: boolean; includeReferences?: boolean; tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
   const db = sql();
   const status = filters.status ?? "published";
   return db<Array<ResourceRow & { children: number }>>`
@@ -58,7 +56,7 @@ export async function browse(filters: { staffFacing?: boolean; tier?: string; ou
       and (${filters.collection ?? null}::text is null or r.collection_id = ${filters.collection ?? null})
       and (${filters.q ?? null}::text is null or r.title ilike ${"%" + (filters.q ?? "") + "%"})
       and (${filters.topLevelOnly ?? true} = false or r.parent_id is null)
-      and ${filters.staffFacing ? staffVisible(db) : db`true`}
+      and ${filters.staffFacing ? staffVisible(db, "r", filters.includeReferences) : db`true`}
     order by r.title, r.id
     limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows);
 }

@@ -6,7 +6,7 @@ import { staffVisible } from "./staff-visibility";
 import { aiConfigured, embed } from "@/lib/ask/openai";
 
 /** Filter before ranking and limiting, so background material cannot crowd out visible results. */
-export async function searchLibrary(question: string, collection?: string) {
+export async function searchLibrary(question: string, collection?: string, includeReferences = false) {
   const db = sql();
   let vector: number[] | null = null;
   if (aiConfigured()) {
@@ -17,7 +17,7 @@ export async function searchLibrary(question: string, collection?: string) {
     with visible as (
       select r.id from resources r left join resources parent on parent.id = r.parent_id
       where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
-        and ${staffVisible(db)} and (${collection ?? null}::text is null or r.collection_id = ${collection ?? null})
+        and ${staffVisible(db, "r", includeReferences)} and (${collection ?? null}::text is null or r.collection_id = ${collection ?? null})
     ), keywords as (
       select p.id, row_number() over (order by ts_rank_cd(p.fts, to_tsquery('english', ${keywordQuery(question)}), 1) desc, p.id) as rank
       from passages p join visible v on v.id = p.resource_id

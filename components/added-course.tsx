@@ -30,8 +30,8 @@ export function AddedCourseView({ course, part, title, summary, header, after, r
     <p className="crumbs"><Link href="/learn">Courses</Link>{part ? <> › <Link href={`/r/${course.slug}`}>{course.title}</Link></> : null}</p>
     <h1>{title || (part ? `Part ${part.number}. ${part.title}` : course.title)}</h1>
     {media.length ? <CoursePlayer parts={media} /> : null}
-    {header}
     <p className="reading lede-text">{summary || (part ? part.summary : course.summary)}</p>
+    {header}
     <ResourceSources id="sources" references={references} />
     {parts.map(p => <section key={p.slug} id={`part-${p.number}`} className="course-part" aria-labelledby={`part-${p.number}-title`}>
       {part

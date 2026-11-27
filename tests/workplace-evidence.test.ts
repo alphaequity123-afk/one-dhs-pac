@@ -15,6 +15,7 @@ describe("Workplace source context", () => {
     vi.stubEnv("PAC_UNIT", "dsd");
     expect(workplaceEvidence("How do I calculate a budget variance?")).toEqual([]);
     vi.stubEnv("PAC_UNIT", "dhs");
-    expect(workplaceEvidence("One DSD Workplace")).toEqual([]);
+    expect(workplaceEvidence("One DSD Workplace")[0].slug).toBe("dsd-workplace-overview");
+    expect(workplaceEvidence("staff listening session")).toEqual([]);
   });
 });
