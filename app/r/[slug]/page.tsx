@@ -97,6 +97,8 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {pills}
     {downloads}
     {ownerLink}
+    {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <p><Link href="/courses/stay-and-exit-interviews/se-how">Open the interactive lesson and listen to the practice example</Link></p> : null}
+    {resource.legacy_id?.startsWith('manual-companion:') ? <p><Link href={`/practice/manual-companion?section=manual&page=${encodeURIComponent(resource.legacy_id.slice('manual-companion:'.length))}`}>Open this job aid in the Practice Companion</Link></p> : null}
     <ResourceSources references={resourceReferences(resource)} />
     {hero ? <Image src={hero.src} alt={hero.alt} width={1536} height={1024} sizes="(max-width: 760px) 100vw, 736px" style={{ width: "100%", maxWidth: "46rem", height: "auto", borderRadius: "1rem", marginBlock: "1.5rem" }} /> : null}
     {children.length ? <>

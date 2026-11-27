@@ -1,0 +1,19 @@
+.companion {max-width:78rem;margin:auto;padding:1rem;color:var(--ink,#203547);overflow-wrap:anywhere}
+.companion h2 {margin-top:1.5rem}.companion h3 {margin-top:1rem}
+.companion p {max-width:78ch;line-height:1.6}
+.nav {display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.companion button,.companion select,.companion input:not([type=checkbox]) {min-height:44px}
+.companion button {padding:.6rem .85rem;border:1px solid #536b77;border-radius:.4rem;background:#fff;color:#17364b;cursor:pointer;font:inherit}
+.companion button[aria-pressed=true] {background:#17364b;color:white}
+.companion :is(button,input,textarea,select,a,summary):focus-visible {outline:3px solid #06628c;outline-offset:3px}
+.companion a {text-decoration:underline}.companion summary {cursor:pointer;padding:.6rem 0;font-weight:600;min-height:44px}
+.panel {padding:1rem;border:1px solid #b7c5ca;border-radius:.55rem;margin:1rem 0;background:var(--surface,#fff)}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;align-items:start}
+.field {display:flex;flex-direction:column;gap:.35rem;min-width:0;margin:.6rem 0}
+.field input,.field textarea,.field select {width:100%;max-width:100%;padding:.6rem;border:1px solid #73858f;border-radius:.3rem;background:white;color:#203547;font:inherit;box-sizing:border-box}
+.field textarea {min-height:7rem;resize:vertical}
+.note {color:#3e5361;font-size:.95rem}.error {color:#8b1720;font-weight:600}
+.check {display:flex;gap:.6rem;align-items:flex-start;margin:.7rem 0;min-height:44px}.check input {width:1.25rem;height:1.25rem;flex-shrink:0}
+.scroll {overflow-x:auto;max-width:100%;margin:1rem 0}.companion table {border-collapse:collapse;width:100%;font-size:.95rem}.companion th,.companion td {border-bottom:1px solid #c0cbd0;padding:.7rem;text-align:left;vertical-align:top}.companion th {background:#eff4f5}
+.output {white-space:pre-wrap;max-height:34rem;overflow:auto;padding:1rem;border:1px solid #b7c5ca;line-height:1.6}
+@media print {.nav,.actions,.field {display:none}.companion {max-width:none;padding:0}.panel {break-inside:avoid}.output {max-height:none;overflow:visible}}
