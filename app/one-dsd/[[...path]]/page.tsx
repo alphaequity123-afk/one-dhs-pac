@@ -1,2 +1,5 @@
 import { redirect } from "next/navigation";
-export default function FormerProgramPage() { redirect("/start"); }
+export default async function FormerProgramPage({params}:{params:Promise<{path?:string[]}>}) {
+ const {path=[]}=await params;
+ redirect(path.length ? "/start" : "/one-dsd/workplace");
+}

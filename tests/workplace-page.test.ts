@@ -32,9 +32,9 @@ describe("Workplace discovery", () => {
     const html = renderToStaticMarkup(await WorkplacePage());
     expect(html).toContain('href="/areas/dsd"');
     expect(html).toContain('href="/one-dsd/workplace/project-practice"');
-    expect(html).toContain('href="https://dsd-web-production-3080eb48.up.railway.app/one-dsd/amplify"');
+    expect(html).toContain('href="/one-dsd/amplify"');
     expect(html).toContain("part of DHS");
-    expect(html).not.toContain('href="/one-dsd/amplify"');
+    expect(html).not.toContain('href="https://dsd-web-production-3080eb48.up.railway.app/one-dsd/amplify"');
   });
 
 });

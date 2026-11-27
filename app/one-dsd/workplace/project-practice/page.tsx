@@ -1,3 +1,6 @@
+import { practiceCards } from "@/lib/workplace/practice-cards";
+import { projectPracticeBody } from "@/lib/workplace/project-practice-body";
+import { CurrentPracticeReading } from "@/components/current-practice-reading";
 import bookPractice from "@/lib/workplace/practice-pilot.json";
 import Link from "next/link";
 import practice from "@/lib/workplace/project-practice.json";
@@ -7,17 +10,20 @@ import { ResourceDownloads } from "@/components/resource-downloads";
 import "../explore/explore.css";
 
 export const metadata = { title: "From project questions to everyday practice | One DSD Workplace" };
-export default function ProjectPracticePage() {
+export const dynamic = "force-dynamic";
+export default async function ProjectPracticePage() {
+  const {cards,unavailable}=await practiceCards(practice.tools, tool=>projectPracticeSlug(tool.id), projectPracticeBody);
   return <div className="shell workplace-explore">
     <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Project questions and practice</nav>
     <p className="kicker">Use a question. Try a practice. Learn from the result.</p>
     <h1>Bring learning into the next decision</h1>
     <p className="lede-text">{practice.introduction}</p>
     <p>Choose a tool that fits your question. Participation is voluntary; there is no required sequence, completion score or reflection submission.</p>
+    {unavailable ? <p role="status">The practice resources are temporarily unavailable. Please try again later.</p> : !cards.length ? <p>No practice tools are currently published here.</p> : null}
     <nav id="choose-practice" className="explore-choices" aria-label="Choose a project practice">
-      {practice.tools.map(tool => <a href={`#${tool.id}`} key={tool.id}><strong>{tool.title}</strong><span>{tool.purpose}</span></a>)}
+      {cards.map(({item:tool,resource}) => <a href={`#${tool.id}`} key={tool.id}><strong>{resource.title}</strong><span>{resource.summary}</span></a>)}
     </nav>
-    {practice.tools.map(tool => <section className="explore-tool" id={tool.id} key={tool.id} aria-labelledby={`${tool.id}-title`}>
+    {cards.map(({item:tool,resource,unchanged}) => !unchanged ? <CurrentPracticeReading key={tool.id} id={tool.id} resource={resource}/> : <section className="explore-tool" id={tool.id} key={tool.id} aria-labelledby={`${tool.id}-title`}>
       <h2 id={`${tool.id}-title`}>{tool.title}</h2><p>{tool.purpose}</p>
       <div className="explore-scenario"><h3>Practice scenario</h3><p className="meta">An illustrative example created for learning.</p><p>{tool.scenario}</p></div>
       <h3>Work through the question</h3><ol>{tool.steps.map(text => <li key={text}>{text}</li>)}</ol>

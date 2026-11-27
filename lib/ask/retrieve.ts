@@ -1,6 +1,5 @@
-import { projectPracticeEvidence } from "../workplace/project-practice-evidence";
+import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
 import { discoverySearchText } from "../discovery/catalog";
-import { pilotEvidence } from "../workplace/pilot-evidence";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
 import { currentUnit } from "@/lib/unit";
@@ -38,9 +37,12 @@ export function vectorLiteral(values: number[] | null): string | null {
 
 /** Keyword and meaning search over published passages, fused by reciprocal rank in the database. */
 export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean; timings: { embedding_ms: number; retrieval_db_ms: number } }> {
-  const local = !options.collections?.length && !options.tiers?.length ? [...projectPracticeEvidence(question), ...pilotEvidence(question)] : [];
-  if (local.length) return { passages: local, usedEmbedding: false, timings: { embedding_ms: 0, retrieval_db_ms: 0 } };
   const db = sql();
+  if (!options.collections?.length && !options.tiers?.length) {
+    const namedStarted = performance.now();
+    const named = await namedPracticeEvidence(db, question);
+    if (named !== null) return { passages: named, usedEmbedding: false, timings: { embedding_ms: 0, retrieval_db_ms: Math.round(performance.now() - namedStarted) } };
+  }
   if(!options.collections?.length&&!options.tiers?.length){const namedStarted=performance.now();const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false,timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};}
   const embeddingStarted = performance.now();
   let vector: number[] | null = null;

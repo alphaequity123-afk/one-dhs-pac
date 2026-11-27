@@ -10,18 +10,19 @@ import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { LeadershipSearchResults } from "@/components/leadership-search-results";
 
-type LibraryQuery = { q?: string | string[]; collection?: string | string[]; page?: string | string[] };
+type LibraryQuery = { q?: string | string[]; collection?: string | string[]; page?: string | string[]; scope?: string | string[] };
 const single = (value: string | string[] | undefined) => typeof value === "string" ? value : "";
 const PAGE_SIZE = 24;
-const collectionPageHref = (collection: string, page: number) => `/library?${new URLSearchParams({ collection, page: String(page) })}#collection-results`;
+const collectionPageHref = (collection: string, page: number, includeReferences = false) => `/library?${new URLSearchParams({ collection, page: String(page), ...(includeReferences ? {scope:"all"} : {}) })}#collection-results`;
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<LibraryQuery> }) {
   const params = await searchParams;
+  const includeReferences = single(params.scope) === "all";
   const q = single(params.q);
   const collection = single(params.collection);
   if (q?.trim()) return { title: `Search results for “${q.trim().slice(0,100)}” — Library` };
   if (collection && databaseConfigured()) {
-    const rows = await sql()<Array<{ title: string }>>`select c.title from collections c where c.id = ${collection} and exists (select 1 from resources r where r.collection_id=c.id and r.status='published' and ${staffVisible(sql())}) limit 1`;
+    const rows = await sql()<Array<{ title: string }>>`select c.title from collections c where c.id = ${collection} and exists (select 1 from resources r where r.collection_id=c.id and r.status='published' and ${staffVisible(sql(), "r", includeReferences)}) limit 1`;
     if (rows[0]) return { title: `${collectionTitle(collection, rows[0].title)} — Library` };
   }
   return { title: "Library" };
@@ -31,24 +32,25 @@ export const dynamic = "force-dynamic";
 export default async function LibraryPage({ searchParams }: { searchParams: Promise<LibraryQuery> }) {
   if (!databaseConfigured()) return <Unavailable what="The Library" />;
   const params = await searchParams;
+  const includeReferences = single(params.scope) === "all";
   const q = single(params.q);
   const collection = single(params.collection);
   const query = q?.trim().slice(0, 300);
   const collections = await sql()<Array<{ id: string; title: string; count: number }>>`
     select c.id, c.title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null
-    where ${staffVisible(sql())}
+    where ${staffVisible(sql(), "r", includeReferences)}
     group by c.id, c.title order by c.title`.then(list => list.map(c => ({ ...c, title: collectionTitle(c.id, c.title) })));
   const selected = collections.find(c => c.id === collection);
-  const results = query ? await searchLibrary(query, selected?.id) : [];
+  const results = query ? await searchLibrary(query, selected?.id, includeReferences) : [];
   const pages = Math.max(1, Math.ceil((selected?.count ?? 0) / PAGE_SIZE));
   const requestedPage = /^\d{1,9}$/.test(single(params.page)) ? Number(params.page) : 1;
   const page = Math.min(Math.max(1, requestedPage), pages);
   const offset = (page - 1) * PAGE_SIZE;
-  const listing = !query && selected ? await browse({ staffFacing: true, collection: selected.id, limit: PAGE_SIZE, offset }) : [];
+  const listing = !query && selected ? await browse({ staffFacing: true, includeReferences, collection: selected.id, limit: PAGE_SIZE, offset }) : [];
   const pagination = selected && !query && pages > 1 ? <nav className="library-pagination" aria-label="Collection pages">
-    {page > 1 ? <Link href={collectionPageHref(selected.id, page - 1)} rel="prev">Previous</Link> : <span />}
+    {page > 1 ? <Link href={collectionPageHref(selected.id, page - 1, includeReferences)} rel="prev">Previous</Link> : <span />}
     <span>Page {page} of {pages}</span>
-    {page < pages ? <Link href={collectionPageHref(selected.id, page + 1)} rel="next">Next</Link> : <span />}
+    {page < pages ? <Link href={collectionPageHref(selected.id, page + 1, includeReferences)} rel="next">Next</Link> : <span />}
   </nav> : null;
 
   const landing = !query && !selected;
@@ -58,8 +60,10 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">{landing ? "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." : <>Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</>}</p>
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
+    <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>
       {landing ? <><h2>Search the Library</h2><p id="library-search-help">Search for a question, a subject or a resource you want to return to.</p></> : null}
+      {includeReferences ? <input type="hidden" name="scope" value="all" /> : null}
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? "Try Connect 700, employment, access or person-centered practice" : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
@@ -91,7 +95,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       {groups.map(group => <section className="library-group" key={group.id} id={`library-${group.id}`} aria-labelledby={`library-${group.id}-title`}>
         <h3 id={`library-${group.id}-title`}>{group.title}</h3>
         <ul className="cards">{group.collections.map(c => <li className="card library-collection" key={c.id}>
-          <h4><Link href={`/library?collection=${c.id}`}>{c.title}</Link></h4>
+          <h4><Link href={`/library?${new URLSearchParams({collection:c.id,...(includeReferences ? {scope:"all"} : {})})}`}>{c.title}</Link></h4>
           {COLLECTION_DESCRIPTIONS[c.id] ? <p>{COLLECTION_DESCRIPTIONS[c.id]}</p> : null}
           <p className="meta">{c.count.toLocaleString("en-US")} resources</p>
         </li>)}</ul>

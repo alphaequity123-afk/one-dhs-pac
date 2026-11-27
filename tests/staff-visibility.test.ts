@@ -19,6 +19,8 @@ describe("staff discovery keeps DSD program knowledge in the background", () => 
       const fragment = staffVisible({ unsafe: (s: string) => s } as unknown as postgres.Sql);
       const result = await db.query<{ id: number }>(`select r.id from resources r where ${fragment} order by id`);
       expect(result.rows.map(r => r.id)).toEqual([3,6]);
+      const references = staffVisible({ unsafe: (s: string) => s } as unknown as postgres.Sql, "r", true);
+      expect((await db.query<{id:number}>(`select r.id from resources r where ${references} order by id`)).rows.map(r=>r.id)).toEqual([1,2,3,4,5,6]);
       // All source rows remain present for Ask. This policy performs no mutation.
       expect((await db.query<{ n: number }>('select count(*)::int n from resources')).rows[0].n).toBe(6);
     } finally { await db.close(); vi.unstubAllEnvs(); }
