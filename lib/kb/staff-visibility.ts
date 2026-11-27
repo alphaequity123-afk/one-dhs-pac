@@ -15,10 +15,10 @@ export function staffVisible(db: postgres.Sql, alias = "r", includeReferences = 
   return db.unsafe(`not exists (
     select 1 from resources staff_source
     where staff_source.id = coalesce(${alias}.parent_id, ${alias}.id)
-      and (staff_source.collection_id in ('disability-services-policies','program-foundation','equity-data','community-outreach')
+      and ((staff_source.collection_id is distinct from 'manual-practice-companion' and (staff_source.collection_id in ('disability-services-policies','program-foundation','equity-data','community-outreach')
         or staff_source.block_id = 'disability-services'
         or staff_source.title ~* '\\mDSD\\M|Disability Services Division|\\m(waiver|HCBS|MnCHOICES|EIDBI|CFSS|DWRS)\\M'
-        or staff_source.slug = 'dc-l31-understanding-disparities-in-disability-services'
+        or staff_source.slug = 'dc-l31-understanding-disparities-in-disability-services'))
         or (staff_source.title ~* 'Water We Swim In' and staff_source.slug <> 'workplace-water-reflection'))
   )`);
 }

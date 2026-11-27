@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import practiceNotice from '../data/editorial/workplace-practice-notice-revisions.json';
 
 // These labels come from the source-field reading builders, not a guess based on sentence length.
 const SECTION_LABELS = new Set([
@@ -54,6 +55,10 @@ export function ResourceReading({ paragraphs, internalLinks = {}, resourceSlug }
   const output: ReactNode[] = [];
   for (let index = 0; index < paragraphs.length; index++) {
     const paragraph = paragraphs[index], key = index;
+    if (paragraph.trim() === practiceNotice.notice) {
+      output.push(<details key={key}><summary>About this practice</summary><p>{paragraph}</p></details>);
+      continue;
+    }
     if (pipeLines(paragraph)) {
       const blocks = [paragraph];
       while (index + 1 < paragraphs.length && pipeLines(paragraphs[index + 1])) blocks.push(paragraphs[++index]);
