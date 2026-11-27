@@ -9,7 +9,7 @@ describe('reviewed manual companion publication',()=>{
   for(const [index,row] of rows.entries()){
    expect(row.body).toBe(manualBody(reviewedManualPages[index]));
    expect(row.source_url).toBe(reviewedManualPages[index].sourceUrl);
-   expect(row.kind).toBe('job_aid');expect(row.body).toContain('## Sources');
+   expect(row.outcome_area_id).toBe('disability-inclusion');expect(row.kind).toBe('job_aid');expect(row.body).toContain('## Sources');
   }
   for(const p of manualPages.filter(p=>p.status!=='reviewed'))expect(rows.some(r=>r.legacy_id===`manual-companion:${p.id}`)).toBe(false);
  });
