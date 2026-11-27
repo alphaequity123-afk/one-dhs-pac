@@ -11,11 +11,12 @@ import { AutoAsk } from "@/components/auto-ask";
 
 export const metadata = { title: "Ask" };
 
-export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; leadershipModule?: string; learningTopic?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
+export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string; draft?: string; leadershipModule?: string; learningTopic?: string; learningPath?: string; learningFamily?: string; resource?: string; community?: string; communityPart?: string; path?: string; legacyKind?: string; legacyId?: string }> }) {
   const raw = await searchParams;
-  const { q, leadershipModule, learningTopic: rawTopic, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = Object.fromEntries(
+  const { q, draft: rawDraft, leadershipModule, learningTopic: rawTopic, learningPath, learningFamily, resource, community, communityPart, path: practicePath, legacyKind, legacyId } = Object.fromEntries(
     Object.entries(raw).map(([key, value]) => [key, typeof value === 'string' ? value : undefined]),
   ) as Record<string, string | undefined>;
+  const draft = rawDraft?.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 4000);
   const racismLesson = lessonForTopic(rawTopic);
   const learningTopic = racismLesson ? rawTopic : rawTopic === "tone-policing" || rawTopic === "intercultural-communication" || rawTopic === "community-intersectionality" || rawTopic === "organizational-culture-dsd" ? rawTopic : undefined;
   const leadership = moduleById(leadershipModule);
@@ -52,7 +53,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
     {learningTopic ? <p>Learning context: <Link href={racismLesson ? lessonHref(racismLesson.id) : learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {racismLesson ? racismLesson.title : learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
-    <AskForm initialQuestion={q ?? suggested ?? ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
-    {q ? <AutoAsk /> : null}
+    <AskForm key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
+    {q && !draft ? <AutoAsk /> : null}
   </div>;
 }

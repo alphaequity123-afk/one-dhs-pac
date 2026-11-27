@@ -1,7 +1,10 @@
+import projectPractice from "../workplace/project-practice.json";
 import data from '../../data/discovery/topics.json';
 export type GlossaryTerm={term:string;definition:string;example:string;distinction:string;aliases:string[];source_slug:string};
 export type Topic={id:string;label:string;introduction:string;aliases:string[];outcome:string;terms:GlossaryTerm[];sources:Array<{slug:string;title:string;href:string}>};
-export const topics=(data as Topic[]).slice().sort((a,b)=>a.label.localeCompare(b.label));
+export const topics=(data as Topic[]).map(topic => ({ ...topic, sources: [...topic.sources,
+ ...projectPractice.tools.filter(tool => tool.topic_ids.includes(topic.id)).map(tool => ({ slug: `workplace-project-${tool.id}`, title: tool.title, href: `/one-dsd/workplace/project-practice#${tool.id}` }))
+]})).sort((a,b)=>a.label.localeCompare(b.label));
 export const termId=(term:string)=>term.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 export const glossary=Array.from(new Map(topics.flatMap(topic=>topic.terms.map(term=>[termId(term.term),{...term,id:termId(term.term),topicId:topic.id,topicLabel:topic.label,source:topic.sources.find(s=>s.slug===term.source_slug)!}] as const))).values()).sort((a,b)=>a.term.localeCompare(b.term));
 export const topicById=(id:string)=>topics.find(t=>t.id===id);
