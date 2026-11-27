@@ -14,8 +14,8 @@ const SECTION_LABELS = new Set([
 function linkedText(text: string, internalLinks: Record<string, string>): ReactNode[] {
   const nodes: ReactNode[] = [];
   let cursor = 0;
-  for (const match of text.matchAll(/https?:\/\/[^\s<>"']+|(?<![\w:/])\/[a-zA-Z0-9][^\s<>"']*/g)) {
-    let href = match[0].replace(/[.,;!]+$/, "");
+  for (const match of text.matchAll(/\[([^\]\n]+)\]\((https?:\/\/[^\s<>"')]+|\/[a-zA-Z0-9][^\s<>"')]+)\)|https?:\/\/[^\s<>"']+|(?<![\w:/])\/[a-zA-Z0-9][^\s<>"']*/g)) {
+    let href = (match[2] ?? match[0]).replace(/[.,;!]+$/, "");
     for (const [open, close] of [["(", ")"], ["[", "]"]]) {
       const count = (character: string) => href.split(character).length - 1;
       while (href.endsWith(close) && count(close) > count(open)) href = href.slice(0, -1);
@@ -26,9 +26,9 @@ function linkedText(text: string, internalLinks: Record<string, string>): ReactN
     nodes.push(text.slice(cursor, match.index));
     const destination = external ? href : internalLinks[href];
     nodes.push(destination && (external || destination.startsWith("/r/"))
-      ? <a key={match.index} href={destination} rel={external ? "noreferrer" : undefined}>{href}</a>
-      : href);
-    cursor = match.index + href.length;
+      ? <a key={match.index} href={destination} rel={external ? "noreferrer" : undefined}>{match[1] ?? href}</a>
+      : match[1] ? `${match[1]} (${href})` : href);
+    cursor = match.index + (match[1] ? match[0].length : href.length);
   }
   nodes.push(text.slice(cursor));
   return nodes;
@@ -77,6 +77,12 @@ export function ResourceReading({ paragraphs, internalLinks = {}, resourceSlug }
             </table></div>);
         } else output.push(<p key={key}>{linkedText(blocks.join("\n\n"), internalLinks)}</p>);
       } else output.push(<p key={key} style={{ whiteSpace: "pre-line" }}>{linkedText(blocks.join("\n\n"), internalLinks)}</p>);
+      continue;
+    }
+    const heading = /^(#{1,4})\s+([^\n]+)$/.exec(paragraph.trim());
+    if (heading) {
+      const Heading = `h${Math.max(2, heading[1].length)}` as "h2" | "h3" | "h4";
+      output.push(<Heading key={key}>{linkedText(heading[2], internalLinks)}</Heading>);
       continue;
     }
     if (SECTION_LABELS.has(paragraph.trim())) { output.push(<h2 key={key}>{paragraph}</h2>); continue; }

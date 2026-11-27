@@ -12,6 +12,13 @@ describe("published legacy source links", () => {
       { legacy_href: "/courses/example/lesson-one", slug: "example-lesson-one-2", status: "published" },
     ])).toEqual({ "/c/example": "/r/example", "/courses/example/lesson-one": "/r/example-lesson-one-2" });
   });
+  it("resolves current resource links only while their canonical record is published", () => {
+    const paths = extractLegacyPaths("Use the [course](/r/current-course) and [old draft](/r/draft).");
+    expect(resolvePublishedLegacyLinks(paths, [
+      { legacy_href: "/courses/current-course", slug: "current-course", status: "published" },
+      { legacy_href: "/courses/draft", slug: "draft", status: "unpublished" },
+    ])).toEqual({"/r/current-course":"/r/current-course"});
+  });
   it("does not guess missing, unpublished or ambiguous destinations", () => {
     expect(resolvePublishedLegacyLinks(["/courses/missing", "/courses/draft", "/minnesota-communities/example"], [
       { legacy_href: "/courses/draft", slug: "draft", status: "unpublished" },
