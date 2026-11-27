@@ -5,6 +5,8 @@ const EXPLORE = [
   { href: "/learn", label: "Learn" },
   { href: "/learn/leadership", label: "Leadership" },
   { href: "/library", label: "Library" },
+  { href: "/topics", label: "Topics A–Z" },
+  { href: "/glossary", label: "Glossary" },
   { href: "/minnesota-communities", label: "Communities" },
   { href: "/calendar", label: "Culture Calendar" },
   { href: "/audio-library", label: "Audio library" },
