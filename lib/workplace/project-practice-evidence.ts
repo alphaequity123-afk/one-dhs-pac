@@ -6,7 +6,7 @@ import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repair
 export const projectPracticeSlug = (id: string) => `workplace-project-${id}`;
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 export function projectPracticeAskHref(tool: typeof practice.tools[number], prompt: string) {
-  return `/ask?${new URLSearchParams({ resource: projectPracticeSlug(tool.id), draft: `${prompt} Use the program practice tool "${tool.title}" and this fictional situation: ${tool.scenario} Distinguish verified requirements, suggested practice and what remains unknown. Do not infer a person's identity or authority.` })}`;
+  return `/ask?${new URLSearchParams({ resource: projectPracticeSlug(tool.id), draft: `${prompt} Use the program practice tool "${tool.title}" and this practice scenario (an illustrative example created for learning): ${tool.scenario} Distinguish verified requirements, suggested practice and what remains unknown. Do not infer a person's identity or authority.` })}`;
 }
 
 export function projectPracticeResource(slug: string): ResourceRow | undefined {
