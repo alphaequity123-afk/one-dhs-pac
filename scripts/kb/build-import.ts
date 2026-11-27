@@ -1,4 +1,8 @@
+import {normalizeReviewedSurveyRoleBodies} from '../../lib/kb/workplace-survey-role-editorial.ts';
+import {normalizeReviewedFollowupBodies} from '../../lib/kb/workplace-followup-editorial.ts';
 import { applyWorkplaceEditorial } from "../../lib/kb/workplace-editorial.ts";
+import { applyWorkplaceLessonAudit } from '../../lib/kb/workplace-lesson-audit.ts';
+import { manualCompanionResources } from '../../lib/kb/manual-companion-resources.ts';
 import { waterReflectionResource } from '../../lib/workplace/water-reflection.ts';
 import { groupDocumentParts } from "../../lib/kb/document-parts.ts";
 import { applyNoiseConsolidations } from "../../lib/kb/noise-consolidation.ts";
@@ -210,7 +214,7 @@ export function buildImport(docs: ExportDoc[], classified: Classified[], decisio
     usedSlugs.add(resource.slug);
     resources.push(resource);
   }
-  for (const resource of [...leadershipResources(), ...developmentResources()]) {
+  for (const resource of [...leadershipResources(), ...developmentResources(), ...manualCompanionResources()]) {
     if (usedSlugs.has(resource.slug)) throw new Error(`Duplicate leadership course slug: ${resource.slug}`);
     usedSlugs.add(resource.slug);
     resources.push(resource);
@@ -263,7 +267,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
   const consolidationPolicy=JSON.parse(readFileSync(`${root}data/editorial/noise-consolidations.json`,"utf8"));
-  const finalized=applyWorkplaceEditorial(applyNoiseConsolidations(groupDocumentParts(resources),consolidationPolicy.groups));
+  const finalized=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(applyNoiseConsolidations(groupDocumentParts(resources),consolidationPolicy.groups)))));
   finalized.push(waterReflectionResource());
   writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;

@@ -4,6 +4,24 @@ import { chunkResource } from "./chunk.ts";
 
 export type Embedder = (texts: string[]) => Promise<number[][]>;
 
+/** Called inside the owner's edit transaction: wording and keyword index commit together. */
+export async function refreshPassageText(tx: postgres.TransactionSql, resourceId: string): Promise<number> {
+  const [resource] = await tx<Array<{ title: string; summary: string; body: string; parent_title: string | null }>>`
+    select r.title, r.summary, r.body, parent.title as parent_title from resources r
+    left join resources parent on parent.id = r.parent_id where r.id = ${resourceId} for update of r`;
+  if (!resource) throw new Error('Resource not found.');
+  const body = [resource.summary && !resource.body.startsWith(resource.summary) ? resource.summary : '', resource.body].filter(Boolean).join('\n\n');
+  const passages = chunkResource({ title: resource.title, context: resource.parent_title ?? undefined, body });
+  await tx`delete from passages where resource_id = ${resourceId} and ordinal >= ${passages.length}`;
+  for (const p of passages) await tx`
+    insert into passages (resource_id, ordinal, heading, content, content_hash, token_estimate, embedding)
+    values (${resourceId}, ${p.ordinal}, ${p.heading}, ${p.content}, ${p.contentHash}, ${p.tokenEstimate}, null)
+    on conflict (resource_id, ordinal) do update set heading = excluded.heading, content = excluded.content,
+      content_hash = excluded.content_hash, token_estimate = excluded.token_estimate,
+      embedding = case when passages.content_hash = excluded.content_hash then passages.embedding else null end`;
+  return passages.length;
+}
+
 export async function reindexResource(db: postgres.Sql, resourceId: string, embedder?: Embedder, options: { allowEmbeddingRetry?: boolean } = {}): Promise<{ passages: number; embedded: number; embeddingPending?: boolean }> {
   const [resource] = await db<Array<{ title: string; summary: string; body: string; parent_title: string | null }>>`
     select r.title, r.summary, r.body, parent.title as parent_title from resources r left join resources parent on parent.id = r.parent_id where r.id = ${resourceId}`;
