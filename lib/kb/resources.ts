@@ -1,6 +1,9 @@
+import { repairResourceSources } from "./external-link-repairs";
+import { consolidatedSlug } from "./consolidated-slugs";
 import "server-only";
 import { reviseResource, revisedSummary } from "../dsd-practice/resource-revisions";
 import { practiceResource } from "../dsd-practice/resources";
+import { workplaceResource } from "../workplace/evidence";
 import { staffVisible } from "./staff-visibility";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
@@ -21,11 +24,23 @@ const SELECT = (db: ReturnType<typeof sql>) => db`
   left join outcome_areas o on o.id = r.outcome_area_id
   left join resources parent on parent.id = r.parent_id`;
 
+/** What a Library or Manage listing shows. It leaves out the resource body, which listings never display. */
+export type ResourceListRow = Omit<ResourceRow, "body">;
+const LIST_SELECT = (db: ReturnType<typeof sql>) => db`
+  select r.id, r.slug, r.kind, r.title, r.summary, r.collection_id, c.title as collection_title, r.parent_id, parent.slug as parent_slug, parent.title as parent_title,
+         r.tier, r.outcome_area_id, o.title as outcome_title, r.audience, r.source_url, r.source_name, r.status, r.updated_at, r.legacy_id, r.legacy_href, r.origin_unit
+  from resources r
+  left join collections c on c.id = r.collection_id
+  left join outcome_areas o on o.id = r.outcome_area_id
+  left join resources parent on parent.id = r.parent_id`;
+
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
-  const local = practiceResource(slug); if (local) return local;
+  const local = practiceResource(slug) ?? workplaceResource(slug); if (local) return repairResourceSources(local);
   const db = sql();
-  const [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published'`;
-  return row ? reviseResource(row) : row;
+  let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published' and (r.parent_id is null or parent.status = 'published')`;
+  const canonical=consolidatedSlug(slug);
+  if(!row&&canonical)[row]=await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${canonical} and r.status = 'published' and (r.parent_id is null or parent.status = 'published')`;
+  return row ? repairResourceSources(reviseResource(row)) : row;
 }
 
 export async function getResourceById(id: string): Promise<ResourceRow | undefined> {
@@ -35,23 +50,23 @@ export async function getResourceById(id: string): Promise<ResourceRow | undefin
 }
 
 export async function publishedChildren(parentId: string) {
-  if(parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
-  return sql()<Array<{ slug: string; title: string; summary: string }>>`
-    select slug, title, summary from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
+  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
+  return sql()<Array<{ slug: string; title: string; summary: string; legacy_href: string | null; kind: string }>>`
+    select slug, title, summary, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
-export async function browse(filters: { staffFacing?: boolean; tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
+export async function browse(filters: { staffFacing?: boolean; includeReferences?: boolean; tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
   const db = sql();
   const status = filters.status ?? "published";
-  return db<Array<ResourceRow & { children: number }>>`
-    ${SELECT(db)}
+  return db<Array<ResourceListRow & { children: number }>>`
+    ${LIST_SELECT(db)}
     where (${status} = 'any' or r.status = ${status === "any" ? "published" : status}::resource_status)
       and (${filters.tier ?? null}::resource_tier is null or r.tier = ${filters.tier ?? null}::resource_tier)
       and (${filters.outcome ?? null}::text is null or r.outcome_area_id = ${filters.outcome ?? null})
       and (${filters.collection ?? null}::text is null or r.collection_id = ${filters.collection ?? null})
       and (${filters.q ?? null}::text is null or r.title ilike ${"%" + (filters.q ?? "") + "%"})
       and (${filters.topLevelOnly ?? true} = false or r.parent_id is null)
-      and ${filters.staffFacing ? staffVisible(db) : db`true`}
+      and ${filters.staffFacing ? staffVisible(db, "r", filters.includeReferences) : db`true`}
     order by r.title, r.id
     limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows);
 }

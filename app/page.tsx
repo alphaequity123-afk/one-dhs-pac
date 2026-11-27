@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroMotion } from "@/components/hero-motion";
+import { HeroMotion, type HeroSource } from "@/components/hero-motion";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
@@ -21,13 +21,22 @@ const pathways = [
   { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: "/minnesota-communities", action: "Open Communities" },
 ] as const;
 
+// The same five-second animation at four sizes (2026-11-27). The smaller files are re-encodings of
+// the approved 4K original (SSIM 0.99 at their size); the original still serves the largest screens.
+const heroSources: readonly HeroSource[] = [
+  { src: "/videos/people-access-culture-hero-720.mp4", width: 1280 },
+  { src: "/videos/people-access-culture-hero-1080.mp4", width: 1920 },
+  { src: "/videos/people-access-culture-hero-1440.mp4", width: 2560 },
+  { src: "/videos/people-access-culture-hero.mp4", width: 3840 },
+];
+
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
   const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
   return <div className="dsd-home od">
     <section className="home-hero" aria-labelledby="home-title">
-      <HeroMotion src="/videos/people-access-culture-hero.mp4">{heroImage}</HeroMotion>
+      <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
         <p>People with disabilities should have a meaningful say in their lives and opportunities to belong, contribute and grow. Together, we can make our services and our workplace more responsive to the people who rely on them.</p>
@@ -80,6 +89,7 @@ export default function HomePage() {
             </Link>
           </li>)}</ul>
           <ul className="pilot-list">
+            <li><Link href="/one-dsd/workplace/explore"><strong>Explore at your own pace</strong><span>Choose a reflection for your work or personal growth. Participation is optional; start wherever it helps.</span></Link></li>
             <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
             <li><Link href="/minnesota-communities/prepare"><strong>Prepare for a conversation</strong><span>Plan a community meeting or a conversation about services, with questions and access arrangements ready.</span></Link></li>
             <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>

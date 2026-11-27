@@ -1,3 +1,4 @@
+import { resourceReferences } from "@/lib/kb/resource-references";
 import "server-only";
 import type { ResourceRow } from "@/lib/kb/resources";
 import type { AddedCourse, AddedPart } from "@/lib/kb/added-courses";
@@ -12,7 +13,7 @@ export function textBlocks(body: string): DocumentBlock[] {
     const head = /^#{1,4}\s+(.+)$/.exec(lines[0] ?? "");
     if (head) { blocks.push(heading(head[1], 3)); lines.shift(); }
     if (!lines.length) continue;
-    if (lines.every(l => /^[-*•]\s+/.test(l))) blocks.push(bullets(lines.map(l => l.replace(/^[-*•]\s+/, ""))));
+    if (lines.every(l => /^[-*â€¢]\s+/.test(l))) blocks.push(bullets(lines.map(l => l.replace(/^[-*â€¢]\s+/, ""))));
     else if (lines.every(l => /^\d+[.)]\s+/.test(l))) blocks.push(bullets(lines.map(l => l.replace(/^\d+[.)]\s+/, "")), true));
     else blocks.push(paragraph(lines.join(" ")));
   }
@@ -48,11 +49,10 @@ export function resourceDocument(resource: ResourceRow, children: { title: strin
     { label: "Page", value: pageUrl },
   ];
   let sections: DocumentSection[];
-  let sources: { title: string; href?: string }[] = [];
+  const sources = resourceReferences(resource, added?.course.sources ?? []).map(source => ({ ...source, ...(source.href?.startsWith("/") ? { href: new URL(source.href, pageUrl).href } : {}) }));
   if (added) {
     const parts = added.part ? [added.part] : added.course.parts;
     sections = parts.flatMap(p => partSections(p, !added.part));
-    sources = added.course.sources.map(title => ({ title }));
   } else {
     const blocks = textBlocks(resource.body);
     if (blocks[0]?.kind === "paragraph" && resource.summary && blocks[0].runs.map(r => r.text).join("").trim() === resource.summary.trim()) blocks.shift();
@@ -60,7 +60,6 @@ export function resourceDocument(resource: ResourceRow, children: { title: strin
       section(undefined, blocks),
       section(resource.kind === "course" ? "Lessons" : "In this resource", children.length ? [bullets(children.map(c => c.summary ? `${c.title}: ${c.summary.slice(0, 220)}` : c.title))] : []),
     ];
-    if (resource.source_url) sources = [{ title: resource.source_name || resource.source_url, href: resource.source_url }];
   }
   return {
     kicker: unit.name,

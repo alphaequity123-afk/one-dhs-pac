@@ -19,13 +19,13 @@ describe("Library collection navigation", () => {
     expect(html).toContain("Showing 1–24 of 926 resources");
     expect(html).toContain('href="/library?collection=community-organizations&amp;page=2#collection-results"');
     expect(html).not.toContain('rel="prev"');
-    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, collection: "community-organizations", limit: 24, offset: 0 });
+    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, includeReferences: false, collection: "community-organizations", limit: 24, offset: 0 });
     expect(mocks.searchLibrary).not.toHaveBeenCalled();
   });
   it("reaches resources past the former 300 item limit", async () => {
     const html = await render({ collection: "community-organizations", page: "14" });
     expect(html).toContain("Showing 313–336 of 926 resources");
-    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, collection: "community-organizations", limit: 24, offset: 312 });
+    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, includeReferences: false, collection: "community-organizations", limit: 24, offset: 312 });
     expect(html).toContain("page=13#collection-results");
     expect(html).toContain("page=15#collection-results");
   });
@@ -44,6 +44,6 @@ describe("Library collection navigation", () => {
     expect(html).toContain("Searching within:");
     expect(html).not.toContain('aria-label="Collection pages"');
     expect(mocks.browse).not.toHaveBeenCalled();
-    expect(mocks.searchLibrary).toHaveBeenCalledWith("access & meetings", "community-organizations");
+    expect(mocks.searchLibrary).toHaveBeenCalledWith("access & meetings", "community-organizations", false);
   });
 });

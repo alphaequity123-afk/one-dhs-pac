@@ -14,7 +14,7 @@ const values = [
 export default function EquityIntroduction() {
   return <div className="equity-introduction">
     <div className="shell"><p className="crumbs"><Link href="/">One DSD</Link> › Begin with equity</p></div>
-    <header className="equity-intro-hero shell">
+    <header className="equity-intro-hero shell" id="new-to-dsd">
       <div><p className="equity-eyebrow">A starting point for everyone</p><h1>Equity begins in everyday practice.</h1><p className="equity-lede">In the Disability Services Division, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. Start with five values, then practise applying them to the lives and choices of people with disabilities.</p><a className="button" href="#understand-equity">Begin the introduction</a><p className="meta">Read at your own pace. The reflection is optional.</p></div>
       <Image src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} sizes="(min-width: 850px) 48vw, 100vw" priority alt="Colleagues sharing perspectives around a conference table." />
     </header>

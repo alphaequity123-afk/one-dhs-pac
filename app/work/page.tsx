@@ -48,6 +48,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <h2 id="work-start-title">Starting points for all staff</h2>
       <p>You can explore any of these without selecting a role.</p>
       <ul className="cards work-starts">
+        <li className="card"><h3><Link href="/one-dsd/workplace">One DSD Workplace</Link></h3><p>Explore workplace culture, employee voice, connection and growth.</p></li>
         <li className="card"><h3><Link href="/learn?view=task">Explore a learning pathway</Link></h3><p>Find a learning pathway for a decision or responsibility.</p></li>
         <li className="card"><h3><Link href="/library">Find guidance and resources</Link></h3><p>Search the Library or explore its collections.</p></li>
         <li className="card"><h3><Link href="/start">Begin with equity</Link></h3><p>Consider what dignity, access and belonging look like when someone encounters a barrier.</p></li>
@@ -56,6 +57,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <section className="work-context" aria-labelledby="work-context-title">
         <h2 id="work-context-title">Resources for {info.title.toLowerCase()}</h2>
         <p className="meta">{info.typical_roles}</p>
+        {["policy-program", "licensing-integrity", "data-research", "finance-contracts", "managers", "supervisors"].includes(info.id) ? <p>For waiver, rate and program changes, start with the <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> or the <Link href="/practice/analysis-toolkit">analysis toolkit</Link>.</p> : null}
         <a href="#job-family">Change role or choose All staff</a>
       </section>
       <LearningPathways family={family} />
@@ -63,7 +65,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <section className="work-competencies" aria-labelledby="work-resources-title">
       <h2 id="work-resources-title">Guidance and resources by competency</h2>
       <p>Open a subject to explore selected resources relevant to this role.</p>
-      {byCompetency.map(c => <details className="work-competency" key={c.id}>
+      {byCompetency.map(c => <details className="work-competency" key={c.id} id={`c-${c.id}`}>
         <summary>{c.title}<span className="meta">{c.items.length} resources</span></summary>
         <p className="meta">{c.definition}</p>
         <ul className="list">{c.items.map(r => <li key={r.slug}>

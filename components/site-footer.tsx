@@ -3,13 +3,17 @@ import Link from "next/link";
 /** Owner decision 2026-11-22: navy footer with a thin DHS-green top line on every page. Same markup and links as the original app's DsdProgramFooter. */
 const EXPLORE = [
   { href: "/learn", label: "Learn" },
+      { href: "/one-dsd/workplace", label: "One DSD Workplace" },
   { href: "/learn/leadership", label: "Leadership" },
   { href: "/library", label: "Library" },
+  { href: "/topics", label: "Topics A–Z" },
+  { href: "/glossary", label: "Glossary" },
   { href: "/minnesota-communities", label: "Communities" },
   { href: "/calendar", label: "Culture Calendar" },
   { href: "/audio-library", label: "Audio library" },
 ];
 const HELP = [
+  { href: "/equity-centered-practice", label: "Equity-centered practice" },
   { href: "/start", label: "Begin with equity" },
   { href: "/user-guide", label: "How to use this site" },
   { href: "/support", label: "Support" },

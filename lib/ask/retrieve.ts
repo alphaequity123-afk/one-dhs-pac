@@ -1,7 +1,12 @@
+import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
+import { discoverySearchText } from "../discovery/catalog";
+import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
+import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
 import { currentUnit } from "@/lib/unit";
 import { WATER_COURSE_SQL } from "@/lib/kb/staff-visibility";
 import "server-only";
 import { practiceEvidence } from "../dsd-practice/resources";
+import { workplaceEvidence } from "../workplace/evidence";
 import { revisedEvidence } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
@@ -31,31 +36,42 @@ export function vectorLiteral(values: number[] | null): string | null {
 }
 
 /** Keyword and meaning search over published passages, fused by reciprocal rank in the database. */
-export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean }> {
+export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean; timings: { embedding_ms: number; retrieval_db_ms: number } }> {
   const db = sql();
+  if (!options.collections?.length && !options.tiers?.length) {
+    const namedStarted = performance.now();
+    const named = await namedPracticeEvidence(db, question);
+    if (named !== null) return { passages: named, usedEmbedding: false, timings: { embedding_ms: 0, retrieval_db_ms: Math.round(performance.now() - namedStarted) } };
+  }
+  if(!options.collections?.length&&!options.tiers?.length){const namedStarted=performance.now();const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false,timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};}
+  const embeddingStarted = performance.now();
   let vector: number[] | null = null;
   if (aiConfigured()) {
     try { [vector] = await embed([question]); } catch (error) { console.error("question embedding failed; keyword search only", error); }
   }
+  const embeddingMs = Math.round(performance.now() - embeddingStarted);
+  const databaseStarted = performance.now();
   const rows = await db<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;
-    slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string;
+    slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string; primary_home: string | null; topic_tags: string[] | null; provenance_type: string | null;
   }>>`
     select s.passage_id, s.resource_id, s.score, s.keyword_rank, s.semantic_rank,
-           r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url, p.heading, p.content
-    from search_passages(${keywordQuery(question)}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
+           r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
+    from search_passages(${keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
                          ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text) s
     join passages p on p.id = s.passage_id
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
+    left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
     where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
       and ${db.unsafe(`not (${WATER_COURSE_SQL})`)}
     order by s.score desc`;
   return {
     usedEmbedding: Boolean(vector),
-    passages: [...(!options.collections?.length && !options.tiers?.length ? practiceEvidence(question) : []), ...rows.map(row => ({
+    timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
+    passages: [...(!options.collections?.length && !options.tiers?.length ? [...workplaceEvidence(question), ...practiceEvidence(question)] : []), ...rows.map(row => ({
       passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
-      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: row.source_url, heading: row.heading, content: row.content,
+      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" Â· "), content: repairSourceLinks(row.content),
       score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
     })).map(revisedEvidence)].filter((hit,index,all)=>all.findIndex(other=>other.slug===hit.slug&&other.content===hit.content)===index).slice(0, options.limit ?? 40),
   };
@@ -101,7 +117,7 @@ export async function graphContext(resourceIds: string[], family: string | null)
       (select json_agg(json_build_object('title', n.title, 'kind', g.kind, 'origin_unit', n.origin_unit,
                  'deep_for', (select array_agg(j.job_family_id) from resource_job_families j where j.resource_id = n.id and j.depth = 'deep'),
                  'areas', (select array_agg(ra.area_id) from resource_areas ra where ra.resource_id = n.id)))
-         from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id) as connected
+         from related_resources(array[r.id], ${family}::text, 2) g join resources n on n.id = g.resource_id and n.status = 'published') as connected
     from tops t join resources r on r.id = t.id where r.status = 'published'`;
   return rows.map(row => ({
     resourceId: row.resource_id, slug: row.slug, title: row.title, competencies: row.competencies ?? [], deepFor: row.deep_for ?? [], fromDsd: row.origin_unit === "dsd", areas: row.areas ?? [],

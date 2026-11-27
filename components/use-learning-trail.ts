@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
+import { JOB_FAMILY_IDS } from "../lib/workforce/matrix";
 import { usePathname, useSearchParams } from "next/navigation";
 
 const KEY = "one-dhs-learning-trail-v1";
-const families = new Set(["executive", "managers", "supervisors", "policy-program", "licensing-integrity", "eligibility-public", "data-research", "finance-contracts", "enterprise-services", "admin-support"]);
+const families = new Set<string>(JOB_FAMILY_IDS);
 export type LearningTrail = { path: string; family?: string };
 export function validTrail(value: unknown, titles: Record<string, string>): LearningTrail | null {
   if (!value || typeof value !== "object") return null;

@@ -307,3 +307,8 @@ it.each([
   expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
   expect(policyEvidence(q)?.content).toContain("offers further guidance on applying an analysis or scan");
 });
+
+it("retrieves conditional policy requirements for a long-term service approval without requiring a job title in the question",()=>{
+ expect(policyEvidence("What should I consider before approving a long-term service change?")?.sourceUrl).toBe(DHS_EQUITY_POLICY_URL + "#page=3");
+ expect(policyEvidence("Should I approve a long-term vacation plan?")).toBeUndefined();
+});

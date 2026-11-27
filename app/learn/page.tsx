@@ -43,7 +43,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   return <div className={`shell learning-page${landing ? " learn-landing" : ""}`}>
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
     <h1>{heading}</h1>
-    {!family && !task && !browsing ? <p><Link href="/learn/tools">Find tools for your work</Link> · <Link href="/learn/racism-and-antiracism">Racism and anti-racism in practice</Link></p> : null}
+    {!family && !task && !browsing ? <p><Link href="/one-dsd/workplace">Explore One DSD Workplace</Link> · <Link href="/learn/tools">Find tools for your work</Link> · <Link href="/learn/racism-and-antiracism">Racism and anti-racism in practice</Link></p> : null}
     {!family && !task && !browsing ? <p><Link href="/learn/leadership/development/community-connection">Community Connection</Link> · <Link href="/learn/leadership/development/communication">Explore intercultural communication and community values</Link></p> : null}
     {!landing ? <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} /> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}

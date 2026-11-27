@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { currentOwner } from "@/lib/auth";
+import { sql, databaseConfigured } from "@/lib/db";
+import { Unavailable } from "@/components/unavailable";
+import { decideFinding, importEvaluation, recordOwnerReview, reviewEvaluation, runChecks, setAutomation } from "./actions";
+import { FEEDBACK_CATEGORIES } from "@/lib/quality/model";
+
+export const dynamic='force-dynamic';
+export const maxDuration=300;
+export const metadata={title:'Quality and improvement'};
+const date=(value:Date|string|null)=>value?new Date(value).toISOString().slice(0,16).replace('T',' ')+' UTC':'Not yet recorded';
+
+export default async function QualityPage({searchParams}:{searchParams:Promise<{state?:string;message?:string}>}) {
+  if(!await currentOwner())redirect('/manage/login');
+  if(!databaseConfigured())return <Unavailable what="Quality review" />;
+  const params=await searchParams;const state=['open','accepted','resolved','dismissed'].includes(params.state??'')?params.state!:'open';const db=sql();
+  const [settings,findings,counts,runs,feedback,sources,evaluations,reviews,history,sourceReview]=await Promise.all([
+    db`select enabled,lease_until,next_run_at from quality_settings where id=true`,
+    db`select f.*,r.slug,r.title as resource_title from quality_findings f left join resources r on r.id=f.resource_id where f.state=${state} order by f.priority,f.last_seen desc limit 100`,
+    db`select state,count(*)::int as count from quality_findings group by state`,
+    db`select * from quality_runs order by started_at desc limit 8`,
+    db`select unit,context,target,category,sum(submissions)::int as submissions from quality_feedback where day>=current_date-30 group by 1,2,3,4 order by sum(submissions) desc limit 30`,
+    db`select classification,count(*)::int as count from quality_sources where active group by classification order by classification`,
+    db`select * from quality_evaluations order by created_at desc limit 5`,
+    db`select * from quality_owner_reviews order by completed_at desc limit 5`,
+    db`select action,actor,note,created_at from quality_decisions order by created_at desc limit 12`,
+    db`select url,classification,status_code,checked_at,details from quality_sources where active and classification in ('blocked','unverified','transient','missing') order by checked_at desc limit 48`,
+  ]);
+  const enabled=settings[0]?.enabled===true;
+  return <div className="shell">
+    <p className="crumbs"><Link href="/manage">Manage resources</Link> › Quality and improvement</p>
+    <h1>Quality and improvement</h1>
+    <p>Review evidence from both applications, choose useful improvements, and record what changed. Gary Banks owns content maintenance and the quarterly review.</p>
+    {params.message?<p role="status">{params.message.slice(0,500)}</p>:null}
+    <section aria-labelledby="quality-checks"><h2 id="quality-checks">Automatic checks</h2>
+      <p>{enabled?'Enabled':'Paused'}. Checks inspect catalog health, possible overlap and a small batch of publisher sources. They prepare findings without changing published content. No paid AI calls are made by these checks.</p>
+      {process.env.QUALITY_AUTOMATION==='off'?<p>Background scheduling is disabled in the deployment configuration. Owner-triggered checks remain available.</p>:null}
+      <p className="meta">Next eligible run: {date(settings[0]?.next_run_at??null)}. Source checks rotate through the registered sources; an untested source has not been verified. Inspecting content does not establish accessibility conformance or community endorsement.</p>
+      <form action={setAutomation}><input type="hidden" name="enabled" value={String(!enabled)} /><button className="button secondary">{enabled?'Pause future checks':'Resume checks'}</button></form>
+      <form action={runChecks} style={{marginTop:'.7rem'}}><button className="button" disabled={!enabled}>Run checks now</button><span className="meta"> Allow up to three minutes. Existing inspections are not duplicated.</span></form>
+      <ul>{sources.map((row,i)=><li key={i}>{row.classification??'Not yet checked'}: {row.count}</li>)}</ul>
+      <p className="meta">Available means the check received readable content or a supported document response. It does not certify that the source supports every claim in an application resource.</p>
+      <details><summary>Sources needing a separate review</summary><ul>{sourceReview.map(row=><li key={row.url} style={{overflowWrap:'anywhere',marginBottom:'.8rem'}}><a href={row.url} rel="noreferrer">{row.url}</a><br/>{row.classification}{row.status_code?` (HTTP ${row.status_code})`:''} · {date(row.checked_at)}{row.details.note?<p>{row.details.note}</p>:null}</li>)}</ul>{!sourceReview.length?<p>No checked sources in this review list yet.</p>:null}</details>
+    </section>
+    <section aria-labelledby="quality-queue"><h2 id="quality-queue">Improvement queue</h2>
+      <p>Acceptance records work to do. It does not publish, merge or remove a resource. When resolving a finding, describe what was changed and how it was verified.</p>
+      <nav aria-label="Finding status">{['open','accepted','resolved','dismissed'].map(value=><Link className="tool" key={value} href={`/manage/quality?state=${value}`} aria-current={value===state?'page':undefined} style={{marginRight:'.6rem'}}>{value[0].toUpperCase()+value.slice(1)} ({counts.find(row=>row.state===value)?.count??0})</Link>)}</nav>
+      {!findings.length?<p>No {state} findings recorded. This does not certify that all resources have been checked.</p>:null}
+      {findings.map(row=><details key={row.id} style={{margin:'1rem 0',border:'1px solid #b9c7d1',padding:'1rem'}}>
+        <summary>{row.title} — priority {row.priority}</summary>
+        <p>{row.recommendation}</p>
+        {row.slug?<p><Link href={`/r/${row.slug}`}>Open resource</Link> · <Link href={`/manage/${row.resource_id}`}>Review or edit resource</Link></p>:null}
+        <p className="meta">First observed: {date(row.first_seen)}. Last observed: {date(row.last_seen)}.</p>
+        <pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}} aria-label="Finding evidence">{JSON.stringify(row.evidence,null,2)}</pre>
+        {row.decision_note?<p>Last decision: {row.decision_note}</p>:null}
+        <form action={decideFinding}>
+          <input type="hidden" name="id" value={row.id}/><input type="hidden" name="evidenceHash" value={row.evidence_hash}/>
+          <label htmlFor={`state-${row.id}`}>Decision</label><select id={`state-${row.id}`} name="state"><option value="accepted">Accept for work</option><option value="resolved">Mark resolved after verification</option><option value="dismissed">Dismiss with a reason</option></select>
+          <label htmlFor={`note-${row.id}`}>Reason, changes and verification</label><textarea id={`note-${row.id}`} name="note" required minLength={12} maxLength={2000} rows={3}/>
+          <button className="button secondary">Record decision</button>
+        </form>
+      </details>)}
+      {findings.length===100?<p>Showing the 100 highest-priority findings for this status.</p>:null}
+    </section>
+    <section aria-labelledby="quality-feedback"><h2 id="quality-feedback">Staff feedback</h2>
+      <p>Voluntary category submissions from the last 30 days. Counts represent submissions, not unique people or employee performance. Questions, answers, attachments and names are not collected with feedback.</p>
+      {!feedback.length?<p>No feedback has been submitted yet.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Submitted feedback categories</caption><thead><tr><th scope="col">Application and page</th><th scope="col">Feedback</th><th scope="col">Submissions</th></tr></thead><tbody>{feedback.map((row,i)=><tr key={i}><td>{row.unit.toUpperCase()} · {row.target}</td><td>{FEEDBACK_CATEGORIES[row.category as keyof typeof FEEDBACK_CATEGORIES]}</td><td>{row.submissions}</td></tr>)}</tbody></table></div>}
+    </section>
+    <section aria-labelledby="quality-evaluations"><h2 id="quality-evaluations">Candidate Ask evaluations</h2>
+      <p>Compare a candidate with the current application on synthetic questions across all eleven job families. Automated structure and response-time checks need a separate review of factual support, usefulness, cultural responsiveness, access and honest participation claims.</p>
+      <form action={importEvaluation}><label htmlFor="evaluation-report">Import a completed synthetic evaluation report</label><input id="evaluation-report" type="file" name="report" accept="application/json,.json" required style={{maxWidth:'100%'}}/><p className="meta">Only the fixed synthetic benchmark is accepted. Comparisons are recalculated from the recorded answers and timings.</p><button className="button secondary">Import for review</button></form>
+      {!evaluations.length?<p>No paired evaluations recorded yet.</p>:evaluations.map(row=><details key={row.id}><summary>{date(row.created_at)} — {row.review_state}</summary><p>Current: {row.baseline}<br/>Candidate: {row.candidate}</p><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(row.summary,null,2)}</pre><details><summary>Questions and answers</summary><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(row.results,null,2)}</pre></details>
+        {row.review_state==='pending'?<form action={reviewEvaluation}><input type="hidden" name="id" value={row.id}/><label htmlFor={`evaluation-${row.id}`}>Review decision</label><select id={`evaluation-${row.id}`} name="state"><option value="approved">Approve evidence for a release decision</option><option value="rejected">Request further improvement</option></select><label htmlFor={`evaluation-note-${row.id}`}>Factual, equity, accessibility and usability review</label><textarea id={`evaluation-note-${row.id}`} name="note" minLength={30} maxLength={3000} required rows={3}/><button className="button secondary">Record evaluation review</button></form>:<p>{row.review_note}</p>}
+      </details>)}
+    </section>
+    <section aria-labelledby="quarterly-review"><h2 id="quarterly-review">Quarterly owner review</h2>
+      <p>Record a review only after completing it. Automatic checks and content age do not establish that a resource is stale or that an owner review has taken place.</p>
+      <form action={recordOwnerReview}><label htmlFor="review-scope">Completed review scope</label><select id="review-scope" name="scope"><option value="both">Both applications</option><option value="dsd">One DSD</option><option value="dhs">One DHS</option></select><label htmlFor="review-note">What you reviewed, found, changed and still need to address</label><textarea id="review-note" name="note" required minLength={30} maxLength={3000} rows={4}/><button className="button secondary">Record completed review</button></form>
+      <ul>{reviews.map(row=><li key={row.id}>{row.scope}: completed {date(row.completed_at)}; next review due {String(row.next_review_due).slice(0,10)}. {row.note}</li>)}</ul>
+    </section>
+    <details><summary>Recent inspection runs</summary><ul>{runs.map(row=><li key={row.id}>{date(row.started_at)}: {row.status}<pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(row.summary,null,2)}</pre></li>)}</ul></details>
+    <details><summary>Recent owner decisions</summary><ul>{history.map((row,i)=><li key={i}>{date(row.created_at)} · {row.actor}: {row.action}. {row.note}</li>)}</ul></details>
+  </div>;
+}

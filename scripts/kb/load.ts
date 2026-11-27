@@ -1,3 +1,8 @@
+import {normalizeReviewedSurveyRoleBodies} from '../../lib/kb/workplace-survey-role-editorial.ts';
+import {normalizeReviewedFollowupBodies} from '../../lib/kb/workplace-followup-editorial.ts';
+import { applyWorkplaceEditorial } from "../../lib/kb/workplace-editorial.ts";
+import { applyWorkplaceLessonAudit } from '../../lib/kb/workplace-lesson-audit.ts';
+import { manualCompanionResources } from '../../lib/kb/manual-companion-resources.ts';
 /**
  * Load data/kb/resources.jsonl into the database, then split every resource into passages.
  *   node scripts/kb/load.ts [--embed|--no-embed]   (with OPENAI_API_KEY set, the meaning index is built automatically)
@@ -27,7 +32,8 @@ const embedder: Embedder | undefined = withEmbeddings ? async texts => {
   }
 } : undefined;
 
-const rows: ImportResource[] = readFileSync(new URL("../../data/kb/resources.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
+const imported: ImportResource[] = readFileSync(new URL("../../data/kb/resources.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
+const rows: ImportResource[] = applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies([...imported,...manualCompanionResources().filter(r=>!imported.some(old=>old.slug===r.slug))]))));
 const collections = new Map(rows.map(r => [r.collection_id, r.collection_title]));
 for (const [id, title] of collections) await db`insert into collections (id, title) values (${id}, ${title}) on conflict (id) do update set title = excluded.title`;
 
@@ -40,6 +46,8 @@ const changedIds = new Set<string>();
 const preservedOwnerEdits: string[] = [];
 let done = 0;
 for (const r of rows) {
+  // Owner retired this collection; do not recreate it on a fresh import.
+  if (r.collection_id === "equity-director-toolkit" || r.slug === "ref-equity-director-toolkit" || r.legacy_href?.startsWith("/equity-review/director-toolkit")) continue;
   const parentId = r.parent_slug ? idBySlug.get(r.parent_slug) ?? null : null;
   const [row] = await db<Array<{ id: string }>>`
     insert into resources (slug, legacy_id, legacy_href, kind, title, summary, body, collection_id, parent_id, position, tier, outcome_area_id, audience, source_url, source_name, status, published_at)
