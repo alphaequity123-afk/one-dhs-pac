@@ -5,7 +5,14 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { LearningReturn } from "./learning-return";
 
-const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"], ["Ask", "/ask"]];
+const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
+function navigation(short: string) {
+  return SECTIONS.map(([label, href]) => {
+    if (short === "One DSD" && href === "/areas") return ["Begin with equity", "/start"];
+    if (short !== "One DSD" && href === "/minnesota-communities") return [label, "/library?collection=minnesota-communities"];
+    return [label, href];
+  });
+}
 
 export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, Access and Culture" }: { owner?: string; short?: string; name?: string }) {
   const pathname = usePathname();
@@ -23,7 +30,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
       </div>
     </div>
     <nav id="site-nav" aria-label="Program" className="nav">
-      <ul className="shell">{(short === "One DSD" ? SECTIONS.flatMap(item => item[1] === "/areas" ? [["Begin with equity", "/start"]] : item[1] === "/learn" ? [item, ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"]] : item[1] === "/ask" ? [] : [item]) : SECTIONS).map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
+      <ul className="shell">{navigation(short).map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
     </nav>
   </header><Suspense fallback={null}><LearningReturn /></Suspense></>;
 }
