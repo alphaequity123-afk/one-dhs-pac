@@ -40,8 +40,8 @@ export default async function ExploreWorkplacePractice() {
       <h3>If you choose to try it</h3><p>{tool.follow_up}</p>
       <p><strong>Keep in mind:</strong> {tool.limits}</p>
       <details><summary>Explore this situation with Ask</summary>
-        <p>These prompts start from the fictional situation above. If you add context in Ask, leave out identifying personnel or client details.</p>
-        <ul>{tool.ask_prompts.map(prompt => <li key={prompt}><Link href={`/ask?${new URLSearchParams({ q: `${prompt} Use the workplace practice tool "${tool.title}". Use this fictional practice situation: ${tool.scenario} Offer practical options without inferring anyone's identity, needs or authority.` }).toString()}`}>{prompt}</Link></li>)}</ul>
+        <p>These prompts start from the practice scenario above, an illustrative example created for learning. If you add context in Ask, leave out identifying personnel or client details.</p>
+        <ul>{tool.ask_prompts.map(prompt => <li key={prompt}><Link href={`/ask?${new URLSearchParams({ q: `${prompt} Use the workplace practice tool "${tool.title}". Use this practice scenario: ${tool.scenario} Offer practical options without inferring anyone's identity, needs or authority.` }).toString()}`}>{prompt}</Link></li>)}</ul>
       </details>
       <details><summary>Books and perspectives behind this tool ({tool.books.length})</summary>
         <p>These links open program-authored reading summaries, not the full books. The notes distinguish a publication's contribution from our suggested workplace application.</p>
