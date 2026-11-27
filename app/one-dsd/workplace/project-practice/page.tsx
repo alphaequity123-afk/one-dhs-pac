@@ -20,6 +20,7 @@ export default async function ProjectPracticePage() {
     <p className="lede-text">{practice.introduction}</p>
     <p>Choose a tool that fits your question. Participation is voluntary; there is no required sequence, completion score or reflection submission.</p>
     {unavailable ? <p role="status">The practice resources are temporarily unavailable. Please try again later.</p> : !cards.length ? <p>No practice tools are currently published here.</p> : null}
+    <p><Link href="/one-dsd/workplace/project-practice/policy-tools"><strong>HCBS policy and program analysis tools</strong></Link>: six tools for waiver, rate and program changes, with a brief and clarity workbench. They work alongside the Equity Analysis Toolkit and CLAS planning.</p>
     <nav id="choose-practice" className="explore-choices" aria-label="Choose a project practice">
       {cards.map(({item:tool,resource}) => <a href={`#${tool.id}`} key={tool.id}><strong>{resource.title}</strong><span>{resource.summary}</span></a>)}
     </nav>
@@ -40,6 +41,6 @@ export default async function ProjectPracticePage() {
       <p>Proposed resource changes go to the application owner for review. Using a tool does not automatically change published content or establish that an approach worked.</p>
     </section>
     <section className="explore-tool"><h2>Keep exploring</h2><p>These program-authored book summaries offer additional perspectives; they are not the full books.</p><ul>{bookPractice.pilots.map(item => item.books[0]).map(book => <li key={book.id}><Link href={`/r/${book.resource_slug}`}>{book.title}</Link> — {book.authors}</li>)}</ul></section>
-    <p><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> · <Link href="/one-dsd/workplace/explore">Books into everyday practice</Link> · <Link href="/one-dsd/workplace/practice">More workplace practices</Link> · <Link href="/topics">Browse topics</Link></p>
+    <p><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> · <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> · <Link href="/one-dsd/workplace/explore">Books into everyday practice</Link> · <Link href="/one-dsd/workplace/practice">More workplace practices</Link> · <Link href="/topics">Browse topics</Link></p>
   </div>;
 }

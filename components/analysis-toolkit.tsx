@@ -33,7 +33,7 @@ export function AnalysisToolkit({ initialStage, initialTool }: { initialStage?: 
       <p className={styles.note}>Disability Services Division · Practice Companion</p>
       <h1 ref={!tool ? heading : undefined} tabIndex={-1}>Analysis toolkit</h1>
       <p>Twenty-one policy, program and data tools, arranged by the stage of the work where they help most. Each one keeps your notes together and produces a summary you can download and share. Use aggregate information only, never a person’s records.</p>
-      <p><Link href="/practice/manual-companion?section=policy">Return to policy planning in the Practice Companion</Link></p>
+      <p><Link href="/practice/manual-companion?section=policy">Return to policy planning in the Practice Companion</Link> · <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link></p>
     </header>
     <nav aria-label="Stages of the work" className={styles.nav}>{STAGES.map((s, i) => <button key={s} aria-pressed={stage === i && !tool} onClick={() => pickStage(i)}>{s}</button>)}</nav>
     <div aria-live="polite" className={styles.status}>{status}{error && <span className={styles.error}>{error}</span>}</div>
