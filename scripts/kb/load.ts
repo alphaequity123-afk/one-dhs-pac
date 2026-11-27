@@ -1,3 +1,4 @@
+import { applyWorkplaceEditorial } from "../../lib/kb/workplace-editorial.ts";
 /**
  * Load data/kb/resources.jsonl into the database, then split every resource into passages.
  *   node scripts/kb/load.ts [--embed|--no-embed]   (with OPENAI_API_KEY set, the meaning index is built automatically)
@@ -27,7 +28,7 @@ const embedder: Embedder | undefined = withEmbeddings ? async texts => {
   }
 } : undefined;
 
-const rows: ImportResource[] = readFileSync(new URL("../../data/kb/resources.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
+const rows: ImportResource[] = applyWorkplaceEditorial(readFileSync(new URL("../../data/kb/resources.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l)));
 const collections = new Map(rows.map(r => [r.collection_id, r.collection_title]));
 for (const [id, title] of collections) await db`insert into collections (id, title) values (${id}, ${title}) on conflict (id) do update set title = excluded.title`;
 

@@ -31,7 +31,7 @@ export async function writeAuthoredMetadata(db:Pick<postgres.Sql,"unsafe">, id:s
   if(old.origin_unit!==row.origin||old.primary_home!==row.home||!same(old.topic_ids,row.topics)||!same(old.intended_audience,row.audience))throw Error(`Review authored metadata before replacing ${row.slug}`);
  }else{
   await db.unsafe(`insert into resource_authored_metadata(resource_id,origin_unit,primary_home,topic_ids,intended_audience)
-   values($1::uuid,$2,$3,array(select jsonb_array_elements_text($4::jsonb)),array(select jsonb_array_elements_text($5::jsonb)))`,[id,row.origin,row.home,JSON.stringify(row.topics),JSON.stringify(row.audience)]);
+   values($1::uuid,$2,$3,array(select jsonb_array_elements_text(($4::text)::jsonb)),array(select jsonb_array_elements_text(($5::text)::jsonb)))`,[id,row.origin,row.home,JSON.stringify(row.topics),JSON.stringify(row.audience)]);
  }
  if(row.origin)await db.unsafe("update resources set origin_unit=$2 where id=$1::uuid",[id,row.origin]);
  for(const area of row.areas)await db.unsafe("insert into resource_areas(resource_id,area_id,mapping_source) values($1::uuid,$2,'authored') on conflict(resource_id,area_id) do update set mapping_source='authored'",[id,area]);
