@@ -3,6 +3,7 @@ import Link from "next/link";
 /** Owner decision 2026-11-22: navy footer with a thin DHS-green top line on every page. Same markup and links as the original app's DsdProgramFooter. */
 const EXPLORE = [
   { href: "/learn", label: "Learn" },
+      { href: "/one-dsd/workplace", label: "One DSD Workplace" },
   { href: "/learn/leadership", label: "Leadership" },
   { href: "/library", label: "Library" },
   { href: "/topics", label: "Topics A–Z" },
