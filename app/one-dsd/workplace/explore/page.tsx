@@ -1,10 +1,15 @@
+import { practiceCards } from "@/lib/workplace/practice-cards";
+import { pilotBody, pilotSlug } from "@/lib/workplace/pilot-content";
+import { CurrentPracticeReading } from "@/components/current-practice-reading";
 import Link from "next/link";
 import pilot from "@/lib/workplace/practice-pilot.json";
 import "./explore.css";
 
 export const metadata = { title: "Explore an everyday practice | One DSD Workplace" };
 
-export default function ExploreWorkplacePractice() {
+export const dynamic = "force-dynamic";
+export default async function ExploreWorkplacePractice() {
+  const {cards,unavailable}=await practiceCards(pilot.pilots, pilotSlug, pilotBody);
   return <div className="shell workplace-explore">
     <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Explore a practice</nav>
     <p className="kicker">Books into everyday practice</p>
@@ -12,15 +17,16 @@ export default function ExploreWorkplacePractice() {
     <p><Link href="/one-dsd/workplace/project-practice">Working through a project decision? Explore practical tools and follow-through.</Link></p>
     <p className="lede-text">Choose a situation that feels useful to you. Each short tool stands on its own: notice an assumption, consider another perspective and try a thoughtful next step.</p>
     <p>Participation is voluntary and individual. Use any tool, in any order, or leave it for another time. There are no completion requirements or reflection submissions on this page. You do not need to read the books first.</p>
+    {unavailable ? <p role="status">The practice resources are temporarily unavailable. Please try again later.</p> : !cards.length ? <p>No practice tools are currently published here.</p> : null}
     <nav id="top-of-practices" className="explore-choices" aria-label="Choose a practice">
-      {pilot.pilots.map(tool => <a key={tool.id} href={`#${tool.id}`}><strong>{tool.title}</strong><span>About {tool.minutes} minutes · {tool.gap}</span></a>)}
+      {cards.map(({item:tool,resource}) => <a key={tool.id} href={`#${tool.id}`}><strong>{resource.title}</strong><span>About {tool.minutes} minutes · {tool.gap}</span></a>)}
     </nav>
     <p className="meta">These are original program practice tools informed by published perspectives. They are not book excerpts, assessments or interventions validated for this workplace.</p>
-    {pilot.pilots.map(tool => <section id={tool.id} key={tool.id} aria-labelledby={`${tool.id}-title`} className="explore-tool">
+    {cards.map(({item:tool,resource,unchanged}) => !unchanged ? <CurrentPracticeReading key={tool.id} id={tool.id} resource={resource}/> : <section id={tool.id} key={tool.id} aria-labelledby={`${tool.id}-title`} className="explore-tool">
       <p className="meta">About {tool.minutes} minutes · Use independently</p>
       <h2 id={`${tool.id}-title`}>{tool.title}</h2>
       <p>{tool.purpose}</p>
-      <div className="explore-scenario"><h3>A fictional situation</h3><p>{tool.scenario}</p></div>
+      <div className="explore-scenario"><h3>Practice scenario</h3><p className="meta">An illustrative example created for learning.</p><p>{tool.scenario}</p></div>
       <h3>Leave room for more than one explanation</h3>
       <ul>{tool.ambiguity.map(text => <li key={text}>{text}</li>)}</ul>
       <h3>Try a next step</h3>

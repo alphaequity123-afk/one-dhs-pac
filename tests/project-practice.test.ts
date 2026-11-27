@@ -1,6 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/db", () => ({ databaseConfigured: () => false, sql: vi.fn(() => { throw new Error("Unexpected database access for a named local tool"); }) }));
+const fixture=vi.hoisted(()=>({rows:new Map<string,any>()}));
+vi.mock("@/lib/db", () => ({ databaseConfigured: () => true, sql: () => async (parts:TemplateStringsArray,...values:unknown[]) => {
+ const text=parts.join('');
+ if(text.includes('r.slug=any'))return (values[0] as string[]).flatMap(slug=>fixture.rows.has(slug)?[fixture.rows.get(slug)]:[]);
+ if(text.includes('where r.slug'))return fixture.rows.has(String(values[1]))?[fixture.rows.get(String(values[1]))]:[];
+ return [];
+} }));
 import practice from "@/lib/workplace/project-practice.json";
 import { projectPracticeBody } from "@/lib/workplace/project-practice-body";
 import { projectPracticeResource, projectPracticeEvidence, projectPracticeSlug, projectPracticeAskHref } from "@/lib/workplace/project-practice-evidence";
@@ -12,6 +18,8 @@ import { documentToPlainText } from "@/lib/downloads/exporters/text";
 import AskPage from "@/app/ask/page";
 import { AskForm } from "@/components/ask-form";
 import { AutoAsk } from "@/components/auto-ask";
+
+beforeEach(()=>{fixture.rows.clear();for(const tool of practice.tools){const r=projectPracticeResource(projectPracticeSlug(tool.id))!;fixture.rows.set(r.slug,r);}});
 
 describe("project practice: publication, discovery and Ask", () => {
   it("connects all authored tools to the same citable reading, export and topic destinations", async () => {
@@ -34,7 +42,7 @@ describe("project practice: publication, discovery and Ask", () => {
       }
     }
   });
-  it("retrieves named tools without database or embedding calls and preserves evidence limits", async () => {
+  it("retrieves named tools from current catalog records without embedding calls and preserves evidence limits", async () => {
     for (const tool of practice.tools) {
       const result = await retrieve(`Help me use ${tool.title} in a fictional situation.`);
       expect(result.usedEmbedding).toBe(false);
