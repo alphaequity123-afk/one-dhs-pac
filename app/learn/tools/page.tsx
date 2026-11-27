@@ -1,6 +1,7 @@
 import Link from "next/link";
 export const metadata={title:"Tools for your work"};
 const tools=[
+ {question:"I am working on an HCBS policy, waiver or program change",title:"HCBS policy and program tools",href:"/one-dsd/workplace/project-practice/policy-tools",description:"Six tools for scope and options, continuity, administrative burden, service pathways, partner readiness and accountability, plus a brief and clarity workbench."},
  {question:"I need to analyze a policy or program",title:"Analysis toolkit",href:"/practice/analysis-toolkit",description:"Twenty-one tools, from needs and root causes to cost-benefit, logic models and an equity data dashboard, arranged by stage."},
  {question:"I am using the Community-Based Services Manual",title:"Practice Companion",href:"/practice/manual-companion",description:"Find a clear job aid, related training or a question to explore with the policy owner."},
  {question:"I want to understand a concern before I respond",title:"Observation and interpretation check",href:"/learn/leadership/development/observe-before-interpreting#work-tool",description:"Separate what you noticed from the meaning you added, then choose a useful question."},
