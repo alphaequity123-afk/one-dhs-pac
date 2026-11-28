@@ -4,6 +4,7 @@ import { retiredAreaSlugs } from "./lib/leadership/areas";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,
   images: { qualities: [75, 90] },
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.

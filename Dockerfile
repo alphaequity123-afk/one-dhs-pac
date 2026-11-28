@@ -17,6 +17,11 @@ RUN npm run build
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0
+# Pages made on each request read these when the container runs, so they are carried over from the build.
+ARG DHS_DSD_ZONE_ORIGIN
+ENV DHS_DSD_ZONE_ORIGIN=$DHS_DSD_ZONE_ORIGIN
+ARG PAC_UNIT=dhs
+ENV PAC_UNIT=$PAC_UNIT
 COPY --from=build --chown=node:node /app ./
 USER node
 CMD ["node", ".next/standalone/server.js"]

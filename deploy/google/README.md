@@ -1,93 +1,152 @@
 # Google Cloud: setup, step by step
 
 Railway stays as it is. Google Cloud gets its own copies, its own database and its own files.
-**Nothing below has been run yet.** Commands are run together, one step at a time, in Google's Cloud
-Shell (a terminal inside the Google Cloud website, so nothing needs installing on the laptop).
+**Nothing below has been run yet.** Commands are run together, one at a time, in Google's Cloud Shell
+(a terminal inside the Google Cloud website, so nothing needs installing).
 
-Steps marked **$** start costing money. Each needs a yes at the time.
+Steps marked **$** cost money. Each needs a yes at the time.
 
-## 0. Only Gary
+## What runs on Google
 
-1. Create the Google Cloud project and turn on billing.
-2. Create a budget with email alerts. It warns; it does not stop charges.
+| Service | From | Who can open it |
+| --- | --- | --- |
+| `one-dhs-pac-web` | this repository, `main` | Gary only, Google sign-in (IAP) |
+| `one-dsd-pac-web` | this repository, `dsd/approved-20261121` | Gary only, Google sign-in (IAP) |
+| `one-dsd-pac-zone` | `one-dsd-people-access-culture` (the original app) | Nobody directly; only the two above |
 
-## 1. Switch on the services
+**Database:** the two front doors share one database, as they do on Railway (`scripts/db/migrate.ts`).
+The original app has its own. Both live on one Cloud SQL server.
+
+## Already in place
+
+The billing account `01389D-C0E529-E4C9A7` is prepaid and in good standing (Google email, 2026-11-28).
+The $300 trial credit **does not cover Gemini use** (Google's welcome email), so AI calls are charged.
+
+## 1. Project, services, accounts
 
 ```bash
+gcloud projects list                 # note the project ID
 gcloud config set project PROJECT_ID
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com \
   secretmanager.googleapis.com aiplatform.googleapis.com sqladmin.googleapis.com storage.googleapis.com \
   compute.googleapis.com servicenetworking.googleapis.com iap.googleapis.com
 gcloud artifacts repositories create pac --repository-format=docker --location=us-central1
 gcloud iam service-accounts create pac-run --display-name="PAC applications"
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member=serviceAccount:pac-run@PROJECT_ID.iam.gserviceaccount.com --role=roles/aiplatform.user
+for role in roles/aiplatform.user roles/secretmanager.secretAccessor; do
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+    --member=serviceAccount:pac-run@PROJECT_ID.iam.gserviceaccount.com --role=$role
+done
 ```
 
-## 2. Database **$**
+The account Cloud Build runs as also needs `roles/run.developer`, `roles/artifactregistry.writer`,
+`roles/logging.logWriter`, and `roles/iam.serviceAccountUser` on `pac-run`.
 
-Cloud SQL for PostgreSQL with the `vector` extension, one database per application, private address
-only. The instance size is chosen at the time, with its monthly price shown.
+Set a budget with email alerts now. It warns; it does not stop charges.
 
-The Google database starts as **a copy of the Railway database**, so edits made on Railway come along.
-Then the search numbers made by OpenAI are cleared **in the Google copy only**, and the database step
-in section 5 makes new ones with Google's model:
+## 2. Private network
+
+```bash
+gcloud compute networks create pac --subnet-mode=custom
+gcloud compute networks subnets create pac-us-central1 --network=pac --region=us-central1 \
+  --range=10.10.0.0/24 --enable-private-ip-google-access
+gcloud compute addresses create pac-sql-range --global --purpose=VPC_PEERING --prefix-length=20 --network=pac
+gcloud services vpc-peerings connect --service=servicenetworking.googleapis.com --ranges=pac-sql-range --network=pac
+gcloud compute routers create pac-router --network=pac --region=us-central1
+gcloud compute routers nats create pac-nat --router=pac-router --region=us-central1 \
+  --auto-allocate-nat-external-ips --nat-all-subnet-ip-ranges                      # $ outside web access
+```
+
+## 3. Database **$**
+
+Cloud SQL for PostgreSQL, private address only, same major version as Railway or newer. The size and
+monthly price are chosen together before creating it. `vector` and `pg_trgm` are supported.
+
+Copy each Railway database with `pg_dump -Fc --no-owner --no-acl`, upload the file to a private bucket,
+and load it with `gcloud sql import`. Cloud Shell cannot reach a private database directly, so SQL is
+run in **Cloud SQL Studio** on the Google website.
+
+Then, **in the Google database only, never Railway**, clear the OpenAI search numbers and rebuild the
+index afterwards:
 
 ```sql
--- Run in the Google (Cloud SQL) database. Never in Railway.
 update passages set embedding = null;
+-- after the database job in section 6 has filled them again:
+reindex index passages_embedding_idx;
 ```
 
-## 3. Files **$**
+If this is skipped, Google questions are compared against OpenAI numbers and search quietly goes wrong.
+Do not run the `publish-*`, `apply-*`, `archive-noise` or `workforce` scripts against the Google
+database: they still use OpenAI and would mix the two kinds of numbers.
 
-A private Cloud Storage bucket, copied from the Railway bucket and checked by checksum. The
-application's existing storage code works with it through Google's S3-compatible access keys.
+## 4. Files **$**
 
-## 4. Settings
+A private Cloud Storage bucket, copied from the Railway bucket and checked by checksum. Google's
+S3-compatible access keys let the existing storage code use it unchanged.
 
-Keys go in Secret Manager, never in a file: `DATABASE_URL`, `OWNER_PASSWORD`, `SESSION_SECRET`,
-`MEDIA_BUCKET_ACCESS_KEY_ID`, `MEDIA_BUCKET_SECRET_ACCESS_KEY`. Use new passwords and a new session
-secret, not Railway's.
+## 5. Settings
 
-Plain settings:
+**Secrets** (Secret Manager, never in a file; new passwords, not Railway's): `DATABASE_URL`,
+`OWNER_PASSWORD`, `SESSION_SECRET`, `MEDIA_BUCKET_ACCESS_KEY_ID`, `MEDIA_BUCKET_SECRET_ACCESS_KEY`.
+The database URL uses the private IP; no other change is needed for its encryption.
 
-| Setting | Value |
+| Plain setting | Value |
 | --- | --- |
-| `AI_PROVIDER` | `vertex` |
+| `AI_PROVIDER` | `vertex` (or `gemini` with a `GEMINI_API_KEY` secret, for use outside Google Cloud) |
 | `VERTEX_PROJECT` | the project ID |
-| `VERTEX_LOCATION` | `global` |
-| `VERTEX_EMBEDDING_LOCATION` | `us-central1` |
-| `VERTEX_ASK_MODEL` | optional; defaults to `gemini-3.8-flash` |
-| `VERTEX_RERANK_MODEL` | optional; defaults to `gemini-3.5-flash-lite` |
+| `VERTEX_LOCATION` / `VERTEX_EMBEDDING_LOCATION` | `global` / `us-central1` |
+| `VERTEX_THINKING_LEVEL` | optional, `LOW` |
+| `ASK_MODEL` settings | `VERTEX_ASK_MODEL`, `VERTEX_RERANK_MODEL` optional |
 | `QUALITY_AUTOMATION` | `off` (it would otherwise call the AI every 15 minutes) |
 | `PAC_UNIT` | `dhs` or `dsd` |
-| `DHS_DSD_ZONE_ORIGIN` | the Google copy of the original One DSD app |
-| `MEDIA_BUCKET_ENDPOINT` | `https://storage.googleapis.com` |
+| `ZONE_AUTH` | `google` |
+| `DHS_DSD_ZONE_ORIGIN` | the `one-dsd-pac-zone` address |
+| `DSD_FRONT_DOOR_ORIGIN` | the `one-dsd-pac-web` address |
+| `MEDIA_BUCKET_ENDPOINT` / `REGION` / `URL_STYLE` | `https://storage.googleapis.com` / `auto` / `path` |
 | `MEDIA_BUCKET_NAME` | the bucket |
-| `MEDIA_BUCKET_REGION` | `auto` |
-| `MEDIA_BUCKET_URL_STYLE` | `path` |
 
 No `OPENAI_API_KEY` on Google.
 
-## 5. Deploy **$**
+## 6. Create the services **$**
 
-1. Connect the GitHub repository to Cloud Build and create the two triggers named in `cloudbuild.yaml`.
-2. Create each service **private** (`--no-allow-unauthenticated`) with the `pac-run` service account.
-3. Run the database step once, as a Cloud Run job using the same image and settings:
-   `npm run deploy:prepare`. It applies database changes, loads content, and builds search for any
-   passage that has none. This is the first real Vertex use; show the estimate before running it.
-4. Turn on Google sign-in for Gary only (Identity-Aware Proxy).
+Each service is created once with all of its settings **before** connecting the GitHub trigger, or the
+first automatic deploy would create it with the wrong account and no settings.
 
-## 6. Compare before relying on it
+```bash
+COMMON="--region=us-central1 --service-account=pac-run@PROJECT_ID.iam.gserviceaccount.com \
+  --network=pac --subnet=pac-us-central1 --no-allow-unauthenticated --memory=2Gi --max-instances=2 --timeout=300"
+# Zone: reachable only from inside the network.
+gcloud run deploy one-dsd-pac-zone --image=IMAGE --ingress=internal --min-instances=1 $COMMON
+# Front doors: send all traffic through the network so they can reach the zone.
+gcloud run deploy one-dhs-pac-web --image=IMAGE --vpc-egress=all-traffic $COMMON
+gcloud run services add-iam-policy-binding one-dsd-pac-zone --region=us-central1 \
+  --member=serviceAccount:pac-run@PROJECT_ID.iam.gserviceaccount.com --role=roles/run.invoker
+```
+
+Database step, run once per deploy that changes content, as a Cloud Run job on the same image,
+network and secrets: `npm run deploy:prepare`, with `--task-timeout=3600s --max-retries=0 --memory=2Gi`.
+**This is the first paid AI use**; the estimate is shown before running it.
+
+Then connect GitHub and create the triggers named in `cloudbuild.yaml`.
+
+## 7. Sign-in for Gary only
+
+Turn on Identity-Aware Proxy on the two front doors (not the zone). A personal Google account needs an
+OAuth consent screen and a custom OAuth client first. Give Google's IAP account
+`roles/run.invoker` on each front door, and Gary `roles/iap.httpsResourceAccessor`.
+
+## 8. Compare before relying on it
 
 Run the same questions on Railway and Google (`npm run ask:eval`, then `npm run quality:compare`), and
 Gary reads the answers side by side. Ask on Google is not trusted until he has.
 
+## Known limits on Google, today
+
+- **Attachments** in Ask are read by the original app, whose file, image and audio reading is not
+  available with Vertex yet.
+- The original app's research and consultant tools are switched off on Google.
+- The quality dashboard's duplicate check was tuned for OpenAI numbers; its findings need retuning.
+
 ## To be proven on the first real run
 
-- The Gemini request addresses (`lib/ask/vertex.ts`).
-- Whether one embedding request may carry several texts. The code sends one.
-- The original One DSD app stays private while the two front doors can still reach it: internal-only
-  access, with the front doors routing through the private network. Confirm this before loading content.
-- Google sign-in for a personal account may need a consent screen set up first.
-- The original One DSD app does not have the Vertex option yet; that is the next piece of work.
+The Gemini thinking setting and allowance, the embedding field names, the sign-in setup for a personal
+account, and that the front doors reach the private zone.

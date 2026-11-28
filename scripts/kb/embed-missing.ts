@@ -38,7 +38,7 @@ async function vertexBatch(input: string[]): Promise<Batch> {
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set.");
-if (vertexSelected() ? !vertexConfigured() : !process.env.OPENAI_API_KEY) throw new Error(`${vertexSelected() ? "VERTEX_PROJECT" : "OPENAI_API_KEY"} is required to prepare Ask's meaning index.`);
+if (vertexSelected() ? !vertexConfigured() : !process.env.OPENAI_API_KEY) throw new Error(`${vertexSelected() ? "VERTEX_PROJECT or GEMINI_API_KEY" : "OPENAI_API_KEY"} is required to prepare Ask's meaning index.`);
 const db = postgres(url, { max: 2, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : "require" });
 let embedded = 0;
 try {

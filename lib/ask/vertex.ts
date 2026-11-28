@@ -12,8 +12,11 @@
  */
 export const EMBEDDING_DIMENSIONS = 1536; // matches the passages.embedding column
 
-export const vertexSelected = () => process.env.AI_PROVIDER === "vertex";
-export const vertexConfigured = () => Boolean(process.env.VERTEX_PROJECT);
+// AI_PROVIDER=gemini uses the same Google models through the Gemini API with a key (GEMINI_API_KEY),
+// for use outside Google Cloud. On Cloud Run, "vertex" needs no key.
+const geminiKey = () => process.env.AI_PROVIDER === "gemini";
+export const vertexSelected = () => process.env.AI_PROVIDER === "vertex" || geminiKey();
+export const vertexConfigured = () => Boolean(geminiKey() ? process.env.GEMINI_API_KEY : process.env.VERTEX_PROJECT);
 
 export const VERTEX_MODELS = {
   // Google's stated replacement for its 2.5 models; change by setting after side-by-side review.
@@ -23,6 +26,7 @@ export const VERTEX_MODELS = {
 };
 
 function modelUrl(model: string, method: string, location: string): string {
+  if (geminiKey()) return `https://generativelanguage.googleapis.com/v1beta/models/${model}:${method}`;
   const project = process.env.VERTEX_PROJECT;
   if (!project) throw new Error("VERTEX_PROJECT is not set.");
   const host = location === "global" ? "aiplatform.googleapis.com" : `${location}-aiplatform.googleapis.com`;
@@ -51,7 +55,7 @@ async function accessToken(): Promise<string> {
 async function call(url: string, body: unknown, timeoutMs: number): Promise<Response> {
   const response = await fetch(url, {
     method: "POST",
-    headers: { authorization: `Bearer ${await accessToken()}`, "content-type": "application/json" },
+    headers: { ...(geminiKey() ? { "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" } : { authorization: `Bearer ${await accessToken()}` }), "content-type": "application/json" },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -74,16 +78,32 @@ export function normalize(values: number[]): number[] {
  */
 export async function vertexEmbed(texts: string[], kind: "query" | "document" = "document"): Promise<number[][]> {
   if (!texts.length) return [];
-  const url = modelUrl(VERTEX_MODELS.embedding(), "predict", embeddingLocation());
+  const model = VERTEX_MODELS.embedding();
+  const url = modelUrl(model, geminiKey() ? "embedContent" : "predict", embeddingLocation());
+  const taskType = kind === "query" ? "RETRIEVAL_QUERY" : "RETRIEVAL_DOCUMENT";
+  const request = (text: string) => geminiKey()
+    ? { model: `models/${model}`, content: { parts: [{ text }] }, embedContentConfig: { taskType, outputDimensionality: EMBEDDING_DIMENSIONS, autoTruncate: true } }
+    : { instances: [{ content: text, task_type: taskType }], parameters: { autoTruncate: true, outputDimensionality: EMBEDDING_DIMENSIONS } };
+  // A person is waiting on a question; stored passages are background work and can wait longer.
+  const timeoutMs = kind === "query" ? 15_000 : 60_000;
+  const attempts = kind === "query" ? 2 : 5;
   const one = async (text: string) => {
-    const response = await call(url, {
-      instances: [{ content: text.slice(0, 8_000), task_type: kind === "query" ? "RETRIEVAL_QUERY" : "RETRIEVAL_DOCUMENT" }],
-      parameters: { autoTruncate: true, outputDimensionality: EMBEDDING_DIMENSIONS },
-    }, 60_000);
-    const reply = await response.json() as { predictions?: Array<{ embeddings?: { values?: number[] } }> };
-    const values = reply.predictions?.[0]?.embeddings?.values;
-    if (!values || values.length !== EMBEDDING_DIMENSIONS || values.some(v => !Number.isFinite(v))) throw new Error("Invalid Vertex embedding response.");
-    return normalize(values);
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const response = await call(url, request(text.slice(0, 8_000)), timeoutMs);
+        const reply = await response.json() as { predictions?: Array<{ embeddings?: { values?: number[] } }>; embedding?: { values?: number[] } };
+        const values = reply.predictions?.[0]?.embeddings?.values ?? reply.embedding?.values;
+        if (!values || values.length !== EMBEDDING_DIMENSIONS || values.some(v => !Number.isFinite(v))) throw new Error("Invalid Vertex embedding response.");
+        return normalize(values);
+      } catch (error) {
+        // Retry only this text, so one busy moment does not re-send (and re-bill) its neighbours.
+        // No status means the network or a timeout; 429 and 5xx mean try again shortly.
+        const status = (error as { status?: number }).status;
+        const again = status === undefined ? !/Invalid Vertex/.test(String(error)) : status === 429 || status >= 500;
+        if (!again || attempt + 1 >= attempts) throw error;
+        await new Promise(resolve => setTimeout(resolve, 1500 * (attempt + 1)));
+      }
+    }
   };
   const results: number[][] = new Array(texts.length);
   let next = 0;
@@ -101,13 +121,23 @@ type Reply = {
 const replyText = (reply: Reply) => (reply.candidates?.[0]?.content?.parts ?? []).filter(part => !part.thought).map(part => part.text ?? "").join("");
 const finishReason = (reply: Reply) => reply.candidates?.[0]?.finishReason?.replace(/^FINISH_REASON_/, "");
 
+/**
+ * Gemini counts its own reasoning inside the output limit, where the limits in this application were
+ * sized for the visible answer alone. Without room for it, an answer starts, is cut off and restarts.
+ * So reasoning is kept low and given its own allowance on top of the answer's.
+ * VERIFY ON FIRST REAL CALL: the thinkingConfig field name and the allowance size.
+ */
+const thinkingLevel = () => process.env.VERTEX_THINKING_LEVEL || "LOW";
+const thinkingAllowance = () => Number(process.env.VERTEX_THINKING_TOKENS || 3000);
+
 function body(options: { instructions: string; input: string; json?: boolean; maxOutputTokens?: number }) {
   return {
     systemInstruction: { parts: [{ text: options.instructions }] },
     contents: [{ role: "user", parts: [{ text: options.input }] }],
     generationConfig: {
-      ...(options.maxOutputTokens ? { maxOutputTokens: options.maxOutputTokens } : {}),
+      ...(options.maxOutputTokens ? { maxOutputTokens: options.maxOutputTokens + thinkingAllowance() } : {}),
       ...(options.json ? { responseMimeType: "application/json" } : {}),
+      ...(thinkingLevel() === "off" ? {} : { thinkingConfig: { thinkingLevel: thinkingLevel() } }),
     },
   };
 }
@@ -127,8 +157,9 @@ export async function vertexRespondStream(options: { model: string; instructions
   let pending = "", text = "", finished = false;
   const handle = (line: string) => {
     if (!line.startsWith("data:")) return;
-    let reply: Reply;
+    let reply: Reply & { error?: { message?: string; code?: number } };
     try { reply = JSON.parse(line.slice(5).trim()); } catch { return; }
+    if (reply.error) throw new Error(`Vertex AI stream failed: ${reply.error.code ?? ""} ${reply.error.message ?? "unknown"}`.trim());
     if (reply.promptFeedback?.blockReason) throw new Error(`Vertex AI blocked the request: ${reply.promptFeedback.blockReason}`);
     const delta = replyText(reply);
     if (delta) { text += delta; options.onDelta(delta); }
