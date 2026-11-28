@@ -1,4 +1,5 @@
 import { currentUnit } from "../unit.ts";
+import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
 
 /** Pure prompt building and citation checking for Ask. No network, so it is fully testable. */
 
@@ -31,6 +32,7 @@ Rules:
 ${SUPPORT_GUIDANCE}
 - Always respond helpfully to the question. Build the answer on the numbered passages wherever they apply. Where they do not cover the question, use sound general professional knowledge when appropriate and make that distinction clear. If essential facts or requirements are not established, say what remains uncertain and offer a useful way to verify or proceed; never invent an answer or imply an unsupported requirement.
 - Put a citation like [2] at the end of each sentence that draws a fact, rule, step or example from a passage. Never put a citation on a sentence that comes from general knowledge. Choose the passage that most directly supports that sentence. Add a second citation only when it supplies distinct evidence or a necessary qualification.
+- Navigation supplied with a passage identifies the resource the Sources link opens. If an applicationPath is supplied, the resource has an in-application reading address: do not claim its link is unavailable or guess a different route. Cite the resource with [n] so the reader can open it under Sources. An originalSourceUrl identifies a separate source publication, not the application's reading page. Do not invent a destination when neither is supplied.
 - A source about a related topic is not evidence for the requested fact. Separate general-knowledge claims from source-backed claims into different sentences; never attach a citation to a mixed sentence unless it supports every factual clause. If no source directly supports the answer, answer without citations rather than decorating it with loosely related references.
 - Keep every condition, exception, limit and qualifier that the passage attaches to a rule ("only if", "unless", "except", "within 10 days", "when the employee requests it"). Never state a rule without its conditions.
 - Keep names exact. Do not merge different organizations, programs or laws that share a name or acronym; if passages use the same name for different things, say so.
@@ -71,7 +73,23 @@ export function answerFromPassages(passages: EvidencePassage[], keep = 3): { tex
 }
 
 export function evidenceBlock(passages: EvidencePassage[]): string {
-  return passages.map(p => `[${p.n}] ${p.parentTitle ? `${p.parentTitle} › ` : ""}${p.title}${p.heading && !p.heading.endsWith(p.title) ? ` (${p.heading})` : ""}\n${p.content}`).join("\n\n");
+  return passages.map(p => {
+    // Match Sources: the policy opens its PDF; ordinary published resources open /r/.
+    // Negative IDs are current program guidance with real /r/ resolvers; null IDs are synthetic evidence.
+    const applicationPath = p.passageId !== null && p.slug !== DHS_EQUITY_POLICY_SLUG && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(p.slug)
+      ? "/r/" + p.slug : undefined;
+    const suppliedSource = p.slug === DHS_EQUITY_POLICY_SLUG ? p.sourceUrl || DHS_EQUITY_POLICY_URL : p.sourceUrl;
+    let originalSourceUrl: string | undefined;
+    if (suppliedSource) {
+      try {
+        const url = new URL(suppliedSource);
+        if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) originalSourceUrl = suppliedSource;
+      } catch { /* Do not infer an address from a malformed URL. */ }
+    }
+    const navigation = applicationPath || originalSourceUrl ? "\nNavigation: " + JSON.stringify({ applicationPath, originalSourceUrl }) : "";
+    return "[" + p.n + "] " + (p.parentTitle ? p.parentTitle + " › " : "") + p.title
+      + (p.heading && !p.heading.endsWith(p.title) ? " (" + p.heading + ")" : "") + navigation + "\n" + p.content;
+  }).join("\n\n");
 }
 
 export type AnswerContext = { family?: { title: string; roles: string } | null; area?: string | null; connections?: string; functionalContext?: { functions: string; boundary: string } | null; occupationalContext?: string; functionSignals?: string };
