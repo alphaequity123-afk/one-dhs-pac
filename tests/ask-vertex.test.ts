@@ -25,7 +25,7 @@ describe("Vertex AI provider", () => {
     expect(await vertexRespond({ model: "m", instructions: "be brief", input: "hello", json: true, maxOutputTokens: 50 })).toBe('{"a":1}');
     expect(calls[0].url).toBe("https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/google/models/m:generateContent");
     expect(calls[0].body.systemInstruction.parts[0].text).toBe("be brief");
-    expect(calls[0].body.generationConfig).toEqual({ maxOutputTokens: 50, responseMimeType: "application/json" });
+    expect(calls[0].body.generationConfig).toEqual({ maxOutputTokens: 3050, responseMimeType: "application/json", thinkingConfig: { thinkingLevel: "LOW" } });
     expect(calls[0].headers.authorization).toBe("Bearer test-token");
   });
 
@@ -59,7 +59,31 @@ describe("Vertex AI provider", () => {
   it("rejects a vector of the wrong size and reports the status of a failure", async () => {
     reply = json({ predictions: [{ embeddings: { values: [1, 2, 3] } }] });
     await expect(vertexEmbed(["x"])).rejects.toThrow(/Invalid Vertex embedding/);
-    reply = json({ error: "busy" }, 429);
-    await expect(vertexEmbed(["x"])).rejects.toMatchObject({ status: 429 });
+    reply = json({ error: "denied" }, 403);
+    await expect(vertexEmbed(["x"])).rejects.toMatchObject({ status: 403 });
+  });
+
+  it("leaves room for reasoning on top of the answer's own limit", async () => {
+    reply = json(candidate("ok"));
+    await vertexRespond({ model: "m", instructions: "", input: "q", maxOutputTokens: 1600 });
+    expect(calls[0].body.generationConfig).toEqual({ maxOutputTokens: 4600, thinkingConfig: { thinkingLevel: "LOW" } });
+  });
+
+  it("can use the Gemini API with a key instead of the service identity", async () => {
+    vi.stubEnv("AI_PROVIDER", "gemini");
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    reply = json({ embedding: { values: Array(EMBEDDING_DIMENSIONS).fill(1) } });
+    expect((await vertexEmbed(["x"], "query"))[0]).toHaveLength(EMBEDDING_DIMENSIONS);
+    expect(calls[0].url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent");
+    expect(calls[0].headers["x-goog-api-key"]).toBe("test-key");
+    expect(calls[0].headers.authorization).toBeUndefined();
+    expect(calls[0].body.embedContentConfig.taskType).toBe("RETRIEVAL_QUERY");
+  });
+
+  it("surfaces an error sent inside a stream", async () => {
+    reply = () => new Response(`data: ${JSON.stringify({ error: { code: 503, message: "overloaded" } })}
+
+`);
+    await expect(vertexRespondStream({ model: "m", instructions: "", input: "q", onDelta: () => {} })).rejects.toThrow(/overloaded/);
   });
 });

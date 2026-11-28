@@ -18,13 +18,14 @@ substitutions:
 
 options:
   logging: CLOUD_LOGGING_ONLY
+  automapSubstitutions: true
   machineType: E2_HIGHCPU_8
 
 steps:
   - id: require-zone
     name: bash
     script: |
-      case "${_ZONE_ORIGIN}" in
+      case "$_ZONE_ORIGIN" in
         "") echo "Set _ZONE_ORIGIN to the Google copy of the original One DSD app."; exit 1 ;;
         *railway*) echo "_ZONE_ORIGIN must not point at Railway: the two sites stay separate."; exit 1 ;;
       esac
