@@ -4,7 +4,7 @@ import {applyWorkplaceCommunicationSummaries} from '../lib/kb/workplace-communic
 import {applyWorkplaceEditorial} from '../lib/kb/workplace-editorial';
 import {applyWorkplaceLessonEditorial} from '../lib/kb/workplace-lesson-editorial';
 import {applyWorkplacePracticeNotice,workplacePracticeNoticeReview as review} from '../lib/kb/workplace-practice-notice';
-const source=()=>applyWorkplaceLessonEditorial(applyWorkplaceEditorial(readFileSync(new URL('../data/kb/resources.jsonl',import.meta.url),'utf8').trim().split('\n').map(line=>JSON.parse(line))));
+const source=()=>applyWorkplaceLessonEditorial(applyWorkplaceEditorial(readFileSync(new URL('../data/kb/resources.before-workplace-review.jsonl',import.meta.url),'utf8').trim().split('\n').map(line=>JSON.parse(line))));
 describe('shared optional practice guidance',()=>{
  it('consolidates all606 exact repeated guidance blocks without changing other prose',()=>{
   const before=applyWorkplaceCommunicationSummaries(source()),after=applyWorkplacePracticeNotice(before);expect(review.edits).toHaveLength(606);
