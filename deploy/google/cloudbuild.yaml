@@ -1,0 +1,54 @@
+# Build this repository's Dockerfile, store the image, and put it on Cloud Run.
+# Used for both front doors: _SERVICE and _PAC_UNIT say which one. Settings and secrets are set once on
+# the service (README.md beside this file); a deploy keeps them.
+#
+# Connect it to GitHub with one Cloud Build trigger per service:
+#   one-dhs-pac-web  branch main                  _PAC_UNIT=dhs
+#   one-dsd-pac-web  branch dsd/approved-20261121 _PAC_UNIT=dsd
+#
+# NOT YET RUN. Written before a Google Cloud project existed.
+substitutions:
+  _REGION: us-central1
+  _REPOSITORY: pac
+  _SERVICE: one-dhs-pac-web
+  _PAC_UNIT: dhs
+  # The address of the Google copy of the original One DSD app. Built into the page routing, so it
+  # must be known at build time. Never a Railway address.
+  _ZONE_ORIGIN: ""
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+
+steps:
+  - id: require-zone
+    name: bash
+    script: |
+      case "${_ZONE_ORIGIN}" in
+        "") echo "Set _ZONE_ORIGIN to the Google copy of the original One DSD app."; exit 1 ;;
+        *railway*) echo "_ZONE_ORIGIN must not point at Railway: the two sites stay separate."; exit 1 ;;
+      esac
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg=DHS_DSD_ZONE_ORIGIN=${_ZONE_ORIGIN}
+      - --build-arg=PAC_UNIT=${_PAC_UNIT}
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$BUILD_ID
+      - .
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: [push, "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$BUILD_ID"]
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$BUILD_ID
+      - --region=${_REGION}
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$BUILD_ID
