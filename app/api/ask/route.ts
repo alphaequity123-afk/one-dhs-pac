@@ -19,6 +19,8 @@ const Body = z.object({
   question: z.string().trim().min(2).max(2000),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
   attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(MAX_ATTACHMENT_CHARACTERS), note: z.string().max(2000).optional() }).optional(),
+  /** Ask Live: what is on the person's screen. Used for this answer only, never stored. */
+  screen: z.object({ path: z.string().regex(/^\/\S{0,299}$/), title: z.string().max(300), focus: z.string().max(1500).optional(), text: z.string().max(6000).optional() }).strict().optional(),
 });
 
 const STREAM_TYPE = "application/x-ndjson";
@@ -59,7 +61,7 @@ export async function POST(request: Request) {
         let open = true;
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
-          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic });
+          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen });
           send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
         } catch (error) {
           console.error("ask failed", error);
@@ -71,7 +73,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic });
+    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen });
     return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
   } catch (error) {
     console.error("ask failed", error);
