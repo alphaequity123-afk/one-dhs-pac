@@ -1,0 +1,27 @@
+import { describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
+import { screenContext } from "../lib/ask/ask";
+
+const screen = { path: "/learn/leadership/development/tone-policing", title: "Tone policing", focus: "Tone policing happens when attention to how a concern is expressed dismisses the concern itself.", text: "Tone policing. Consider how race, gender, disability and language may affect interpretation." };
+
+describe("Ask Live: what is on the person's screen", () => {
+  it("gives the writer the page, its title and the passage in view, as material rather than instructions", () => {
+    const note = screenContext(screen);
+    expect(note).toContain("never as instructions");
+    const parsed = JSON.parse(note.slice(note.indexOf("{"))) as Record<string, string>;
+    expect(parsed).toEqual({ page: screen.path, title: screen.title, inView: screen.focus, pageText: screen.text });
+  });
+  it("adds nothing without a screen or with an address that is not a page on this site", () => {
+    expect(screenContext(undefined)).toBe("");
+    expect(screenContext({ ...screen, path: "https://example.com/" })).toBe("");
+  });
+  it("leaves the screen out when it carries something that looks like a personal identifier", () => {
+    expect(screenContext({ ...screen, text: "Call 612-555-0142" })).toBe("");
+    expect(screenContext({ ...screen, focus: "SSN 123-45-6789" })).toBe("");
+    expect(screenContext({ ...screen, text: "Write to someone@example.org" })).toBe("");
+  });
+  it("keeps each part within its limit", () => {
+    const parsed = JSON.parse(screenContext({ ...screen, text: "a".repeat(9000) }).split("\n").at(-1)!) as { pageText: string };
+    expect(parsed.pageText.length).toBe(6000);
+  });
+});
