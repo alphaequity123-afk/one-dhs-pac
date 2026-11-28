@@ -1,9 +1,44 @@
 /** Fill missing passage vectors in bounded batches; preserve existing vectors and concurrent edits. */
 import postgres from "postgres";
+import { vertexConfigured, vertexEmbed, vertexSelected } from "../../lib/ask/vertex.ts";
+
+type Batch = { data: Array<{ index: number; embedding: number[] }> };
+
+const pause = (attempt: number) => new Promise(resolve => setTimeout(resolve, 2000 * (attempt + 1)));
+const retryable = (status: number) => status === 429 || status >= 500;
+
+async function openAiBatch(input: string[]): Promise<Batch> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const response = await fetch("https://api.openai.com/v1/embeddings", {
+      method: "POST",
+      headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ model: process.env.EMBEDDING_MODEL || "text-embedding-3-small", input }),
+      signal: AbortSignal.timeout(90_000),
+    });
+    if (response.ok) return await response.json() as Batch;
+    const status = response.status;
+    await response.body?.cancel();
+    if (attempt === 4 || !retryable(status)) throw new Error(`Passage embedding failed (${status}).`);
+    await pause(attempt);
+  }
+  throw new Error("Passage embedding failed.");
+}
+
+async function vertexBatch(input: string[]): Promise<Batch> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return { data: (await vertexEmbed(input, "document")).map((embedding, index) => ({ index, embedding })) };
+    } catch (error) {
+      const status = (error as { status?: number }).status ?? 0;
+      if (attempt === 4 || !retryable(status)) throw error;
+      await pause(attempt * 3);
+    }
+  }
+}
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set.");
-if (!process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is required to prepare Ask's meaning index.");
+if (vertexSelected() ? !vertexConfigured() : !process.env.OPENAI_API_KEY) throw new Error(`${vertexSelected() ? "VERTEX_PROJECT" : "OPENAI_API_KEY"} is required to prepare Ask's meaning index.`);
 const db = postgres(url, { max: 2, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : "require" });
 let embedded = 0;
 try {
@@ -17,22 +52,7 @@ try {
       select id, heading, content, content_hash from passages where embedding is null and id > ${cursor} order by id limit 64`;
     if (!rows.length) break;
     const input = rows.map(row => `${row.heading}\n${row.content}`);
-    let response: Response | undefined;
-    for (let attempt = 0; attempt < 5; attempt++) {
-      response = await fetch("https://api.openai.com/v1/embeddings", {
-        method: "POST",
-        headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "content-type": "application/json" },
-        body: JSON.stringify({ model: process.env.EMBEDDING_MODEL || "text-embedding-3-small", input }),
-        signal: AbortSignal.timeout(90_000),
-      });
-      if (response.ok) break;
-      const status = response.status;
-      await response.body?.cancel();
-      if (attempt === 4 || (status !== 429 && status < 500)) throw new Error(`Passage embedding failed (${status}).`);
-      await new Promise(resolve => setTimeout(resolve, 2000 * (attempt + 1)));
-    }
-    if (!response?.ok) throw new Error("Passage embedding failed.");
-    const result = await response.json() as { data: Array<{ index: number; embedding: number[] }> };
+    const result = vertexSelected() ? await vertexBatch(input) : await openAiBatch(input);
     if (result.data.length !== rows.length) throw new Error("Embedding response did not cover every requested passage.");
     const indexes = new Set<number>();
     for (const item of result.data) {
