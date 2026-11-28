@@ -64,8 +64,9 @@ function headingBefore(element: Element, main: Element): string {
 /* The Ask panel covers the page while it is open, so the passage the person was reading is remembered
    as they scroll and just before they open Ask. Kept in this page only. */
 let remembered: { path: string; focus: string } | undefined;
+/** Only the header's Ask panel covers the page; an Ask form built into a page leaves the page in view. */
 function askPanelOpen() {
-  const panel = document.querySelector(ASK_PANEL) as HTMLElement | null;
+  const panel = document.getElementById("dsd-ask-panel");
   return !!panel && !panel.hidden && panel.offsetHeight > 0;
 }
 function remember() {
