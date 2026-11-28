@@ -1,4 +1,5 @@
 "use client";
+import "@/lib/ask/screen-context";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -18,6 +19,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
   const pathname = usePathname();
   return <><header className="site-header">
     <a className="skip" href="#main">Skip to main content</a>
+    <div className="agency-strip"><div className="shell"><span>Minnesota Department of Human Services</span><span>Staff learning and practice resource</span></div></div>
     <div className="shell brand-row">
       <Link href="/" className="brand" aria-label={`${name} home`}>
         <Image className="agency-logo" src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" priority />

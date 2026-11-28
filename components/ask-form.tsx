@@ -5,6 +5,7 @@ import { outreachNavigation } from "@/lib/ask/outreach-navigation";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
+import { captureScreen, keepForAskPage } from "@/lib/ask/screen-context";
 import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
@@ -60,7 +61,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     if (!q) { setError("Type your question first, then choose Ask."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
-    if (compact) { try { sessionStorage.setItem(PENDING, q); } catch { setError("Your browser could not carry the question to Ask. Copy it and open Ask from the navigation."); return; } router.push(leadershipModule ? `/ask?leadershipModule=${encodeURIComponent(leadershipModule)}` : learningTopic ? `/ask?learningTopic=${learningTopic}` : "/ask"); return; }
+    if (compact) { keepForAskPage(); try { sessionStorage.setItem(PENDING, q); } catch { setError("Your browser could not carry the question to Ask. Copy it and open Ask from the navigation."); return; } router.push(leadershipModule ? `/ask?leadershipModule=${encodeURIComponent(leadershipModule)}` : learningTopic ? `/ask?learningTopic=${learningTopic}` : "/ask"); return; }
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Finding relevant resources and preparing an answer…");
     const earlier = turns;
     let currentAttachment = attachment;
@@ -79,8 +80,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         currentAttachment = material;
         setStatus("Attachment read. Preparing your answer…");
       }
+      const screen = captureScreen();
       const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}) }) });
+        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
@@ -153,7 +155,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     window.location.assign(returnTarget.href);
   }
 
-  return <div>
+  // data-ask-panel keeps the conversation itself out of what Ask reads from the page.
+  return <div data-ask-panel>
     {turns.map((turn, i) => <article className="answer" key={i} aria-labelledby={`answer-${i}`} aria-busy={busy && i === turns.length - 1}>
       <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
       {turn.attachmentTitle ? <p className="meta">Attachment reviewed: {turn.attachmentTitle}{turn.attachmentNote ? ` — ${turn.attachmentNote}` : ""}</p> : null}
