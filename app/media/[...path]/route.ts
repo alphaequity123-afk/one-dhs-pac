@@ -16,9 +16,17 @@ export async function GET(_request: Request, ctx: { params: Promise<{ path: stri
   if (!TEXT_TYPES[ext]) {
     return NextResponse.redirect(signed, { status: 302, headers: { "Cache-Control": "private, max-age=300" } });
   }
-  const upstream = await fetch(signed, { cache: "no-store" });
-  if (!upstream.ok) return new NextResponse("Not found", { status: upstream.status === 404 ? 404 : 502 });
-  return new NextResponse(await upstream.text(), {
+  // A storage outage or timeout answers 502 like any other upstream failure, not an unhandled server error.
+  let text: string;
+  try {
+    const upstream = await fetch(signed, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+    if (!upstream.ok) return new NextResponse("Not found", { status: upstream.status === 404 ? 404 : 502 });
+    text = await upstream.text();
+  } catch (error) {
+    console.error("media_fetch_failed", { key, message: error instanceof Error ? error.message.slice(0, 200) : String(error).slice(0, 200) });
+    return new NextResponse("Media is temporarily unavailable.", { status: 502 });
+  }
+  return new NextResponse(text, {
     headers: { "Content-Type": TEXT_TYPES[ext], "Cache-Control": "public, max-age=300" },
   });
 }
