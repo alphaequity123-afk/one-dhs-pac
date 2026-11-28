@@ -81,7 +81,7 @@ function remember() {
 const LAST_SCREEN = "ask-last-screen";
 const LAST_SCREEN_MINUTES = 20;
 const onAskPage = (path: string) => /^\/(ask|embedded-tools\/ask)(\/|$)/.test(path);
-function keepForAskPage() {
+export function keepForAskPage() {
   const screen = currentScreen();
   if (!screen) return;
   try { window.sessionStorage.setItem(LAST_SCREEN, JSON.stringify({ at: Date.now(), screen })); } catch { /* storage is optional */ }
