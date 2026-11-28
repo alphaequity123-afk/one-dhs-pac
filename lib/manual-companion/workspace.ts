@@ -12,7 +12,7 @@ const fields=z.record(key,z.string().max(500000)).refine(o=>Object.keys(o).lengt
   }catch{ctx.addIssue({code:'custom',message:'Unsupported field value',path:[k]});}
 });
 export const issueStatuses=['Open','Ready to discuss','Follow-up needed','Closed'] as const;
-const issue=z.object({id:z.string().max(100),page:text,area:text,question:text,finding:text,owner:text,status:z.enum(issueStatuses),note:text}).strict();
+const issue=z.object({id:z.string().max(100),page:text,area:text,question:text,finding:text,owner:text,status:z.enum(issueStatuses),note:text,due:z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/,'Use a date in the form YYYY-MM-DD').optional()}).strict();
 const review=z.object({id:z.string().max(100),title:text,url:z.string().max(2000).refine(s=>!s||/^https?:\/\//i.test(s),'Use a public http or https link'),date:z.string().max(30),owner:text,ratings:fields,findings:fields,questions:fields}).strict();
 export const workspaceSchema=z.object({version:z.literal(1),fields,done:z.array(z.string().max(100)).max(500),reviews:z.array(review).max(100),issues:z.array(issue).max(500),positions:z.array(z.object({category:text,position:text,reason:text}).strict()).max(100),costs:z.array(z.object({option:text,low:z.string().max(40),mid:z.string().max(40),high:z.string().max(40),payer:text}).strict()).max(100)}).strict();
 export type Workspace=z.infer<typeof workspaceSchema>;
