@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
     return [
+      // Lesson addresses from before the toolkit course was rebuilt open the course.
+      { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
       // Reviewed course introductions use current catalog wording; original interactive lessons remain available.
       ...["stay-and-exit-interviews", "employee-viewpoint-and-wellbeing-surveys", "employee-life-cycle-as-a-system", "dc-t12-psychological-safety-for-team-members", "dc-t75-handoffs-that-work"].map(slug => ({ source: `/courses/${slug}`, destination: `/r/${slug}`, permanent: false })),
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
