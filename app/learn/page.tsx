@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { guides } from "@/lib/dsd-practice/guides";
@@ -42,14 +43,12 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   const heading = task?.title || (browsing ? area?.title || "Browse courses" : family?.title || "Learning that supports choice and belonging");
   return <div className={`shell learning-page${landing ? " learn-landing" : ""}`}>
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
-    <h1>{heading}</h1>
+    {!family && !task && !browsing ? <PageBand title={heading} lead="Start with a question that matters to you, at your own pace." image="/images/water/01.webp"><p className="reading">A conversation about employment, a service change or a colleague’s request for support can raise questions worth exploring. These pathways connect disability rights, culture and access with situations DSD staff and leaders encounter. Begin with a question that matters to you, and take the learning at your own pace.</p></PageBand> : <h1>{heading}</h1>}
     {!family && !task && !browsing ? <p><Link href="/one-dsd/workplace">Explore One DSD Workplace</Link> · <Link href="/learn/tools">Find tools for your work</Link> · <Link href="/learn/racism-and-antiracism">Racism and anti-racism in practice</Link></p> : null}
     {!family && !task && !browsing ? <p><Link href="/learn/leadership/development/community-connection">Community Connection</Link> · <Link href="/learn/leadership/development/communication">Explore intercultural communication and community values</Link></p> : null}
     {!landing ? <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} /> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
-    {!family && !task && !browsing ? <><p className="reading">A conversation about employment, a service change or a colleague’s request for support can raise questions worth exploring. These pathways connect disability rights, culture and access with situations DSD staff and leaders encounter. Begin with a question that matters to you, and take the learning at your own pace.</p>
-</> : null}
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn?view=role#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
     {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
     {task ? <section className="learning-path" aria-label="Suggested learning sequence">
