@@ -22,6 +22,8 @@ const TASKS: Task[] = [
     when: "A new legislative mandate or waiver rule needs a workable way to carry it out, with exceptions that keep people safe.",
     resources: [
       { label: "Policy options and tradeoffs (HCBS analysis tools)", href: TOOLS },
+      { label: "Waiver service limits starting in 2027", href: "/community-outreach/policies/waiver-service-limits-2027" },
+      { label: "Early intensive intervention: oversight and 2027 limits", href: "/community-outreach/policies/early-intensive-intervention-oversight-2025-2027" },
       { label: "Laws 2026, chapter 121: Human Services Policy and Finance Act", href: "/community-outreach/policies/laws-2026-ch121-human-services-policy-and-finance-act" },
       { label: "Equity in waiver and HCBS program design", href: "/courses/dc-l22-equity-in-waiver-and-hcbs-program-design" },
       { label: "Equity in transitions and implementation timelines", href: "/courses/dc-l29-equity-in-transitions-and-implementation-timelin" },
@@ -35,6 +37,7 @@ const TASKS: Task[] = [
     when: "The group compares county, Tribal, managed care and contracted models and needs a fair, documented process.",
     resources: [
       { label: "Plan a legislatively required working group", href: "/equity-review/working-group-plan" },
+      { label: "Waiver case management working group and rate evaluation", href: "/community-outreach/policies/waiver-case-management-working-group-2026" },
       { label: "Delivery model, accountability and shared-voice mapper (HCBS analysis tools)", href: TOOLS },
       { label: "Waiver case management", href: "/community-outreach/policies/waiver-case-management" },
       { label: "Requirements crosswalk", href: "/practice/requirements" },
@@ -59,6 +62,7 @@ const TASKS: Task[] = [
     when: "A moratorium, revalidation, payment withhold or service cap could interrupt someone's support.",
     resources: [
       { label: "Program integrity and continuity safeguard screen (HCBS analysis tools)", href: TOOLS },
+      { label: "High-risk provider revalidation and the federal enrollment freeze", href: "/community-outreach/policies/provider-revalidation-and-enrollment-freeze-2026" },
       { label: "Protecting the program without becoming the harm", href: "/courses/pi-protecting-program-without-harm" },
       { label: "What fraud enforcement actually costs", href: "/courses/pi-what-fraud-enforcement-costs" },
       { label: "245D licensing moratorium, 2026 to 2027", href: "/community-outreach/policies/245d-licensing-moratorium-2026-2027" },
@@ -85,6 +89,7 @@ const TASKS: Task[] = [
     when: "People and agencies are changing to Community First Services and Supports and need clear, timely help.",
     resources: [
       { label: "CFSS replaces PCA and CSG", href: "/community-outreach/policies/cfss-transition-from-pca-and-csg" },
+      { label: "Collective bargaining for individual providers of self-directed services", href: "/community-outreach/policies/self-directed-workforce-bargaining-agreement" },
       { label: "CFSS policy manual", href: "/community-outreach/policies/community-first-services-and-supports-policy-manual" },
       { label: "Administrative burden and trust check (HCBS analysis tools)", href: TOOLS },
       { label: "Self-direction and independent living", href: "/courses/dsd-03-self-direction-independent-living" },
@@ -97,6 +102,7 @@ const TASKS: Task[] = [
     when: "MnCHOICES assessments, support plans and informed choice need to work for every person.",
     resources: [
       { label: "MnCHOICES", href: "/community-outreach/policies/cbsm-mnchoices" },
+      { label: "Public guardianship and supported decision-making", href: "/community-outreach/policies/public-guardianship-252a" },
       { label: "MnCHOICES interpreter guide", href: "/community-outreach/policies/mnchoices-interpreter-guide-dhs-6791t" },
       { label: "Person-centered, informed choice and transition protocol", href: "/community-outreach/policies/person-centered-informed-choice-and-transition-protocol" },
       { label: "Culturally responsive person-centered planning", href: "/courses/dc-s29-culturally-responsive-person-centered-planning" },
@@ -109,6 +115,7 @@ const TASKS: Task[] = [
     when: "People on waivers reach early job services but fewer reach ongoing support and real income.",
     resources: [
       { label: "Employment First: leading for competitive integrated employment", href: "/courses/dc-l17-employment-first-leading-for-competitive-integra" },
+      { label: "Disability Hub MN and Disability Benefits 101", href: "/community-outreach/policies/disability-hub-mn" },
       { label: "Customized and competitive integrated employment", href: "/courses/dsd-05-customized-employment" },
       { label: "Positive supports and reducing restrictive practices", href: "/courses/dc-l18-positive-supports-and-reducing-restrictive-pract" },
       { label: "Minnesota Employment First policy", href: "/community-outreach/policies/minnesota-employment-first-policy-2014" },
