@@ -69,7 +69,7 @@ export default function HomePage() {
       {/* Owner decision 2026-11-22: One DHS features Leadership the same way as One DSD: the feature and the styles as one panel. */}
       <section className="pilot-section home-feature-lead" aria-labelledby="featured-title">
         <div className="home-water home-featured">
-          <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
+          <Image src="/images/home/featured-leadership-v2.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
           <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">{`${unit.short} Leadership`}</h2>
             <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
             <Link className="pilot-primary" href="/learn/leadership">{`Explore ${unit.short} Leadership`}</Link>
