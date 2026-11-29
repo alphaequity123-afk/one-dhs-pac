@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
 import { databaseConfigured } from "@/lib/db";
@@ -28,7 +29,7 @@ export default async function WorkplacePage() {
   };
   return <div className="shell workplace-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link>{agency ? <> › <Link href="/areas/dsd">Disability Services Division</Link></> : null} › One DSD Workplace</nav>
-    <header className="workplace-intro"><p className="meta">Working and growing together</p><h1>One DSD Workplace</h1>{agency ? <p className="reading">Resources from the Disability Services Division, part of DHS. Explore the division’s learning and participation guidance here. DSD-specific arrangements remain clearly identified.</p> : null}<p className="workplace-lede">Find support for the everyday experience of working here: connecting with colleagues, making room for different perspectives, improving how work gets done and exploring opportunities to grow.</p><p>Start with a question that matters to you. You can learn on your own, practice with colleagues or take part in a conversation.</p></header>
+    <PageBand title={"One DSD Workplace"} lead="Support for the everyday experience of working here." image="/images/water/02.webp">{agency ? <p className="reading">Resources from the Disability Services Division, part of DHS. Explore the division’s learning and participation guidance here. DSD-specific arrangements remain clearly identified.</p> : null}<p className="workplace-lede">Find support for the everyday experience of working here: connecting with colleagues, making room for different perspectives, improving how work gets done and exploring opportunities to grow.</p><p>Start with a question that matters to you. You can learn on your own, practice with colleagues or take part in a conversation.</p></PageBand>
     <section aria-labelledby="workplace-connect"><h2 id="workplace-connect">Connect and participate</h2><div className="workplace-featured">
       <article className="workplace-amplify"><p className="meta">Featured</p><h3><Link href={divisionHref("/one-dsd/amplify")}>Amplify Equity</Link></h3><p>{WORKPLACE_FEATURES[0].summary}</p><p><Link href={divisionHref("/one-dsd/amplify/gatherings")}>Explore gathering ideas</Link> · <Link href={divisionHref("/one-dsd/amplify/mentoring")}>Mentoring and peer learning</Link></p></article>
       <article><h3><Link href={divisionHref("/one-dsd/team")}>One DSD Team</Link></h3><p>{WORKPLACE_FEATURES[1].summary}</p><p><Link href={divisionHref("/one-dsd/team")}>Explore the Team</Link></p></article>

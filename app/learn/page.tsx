@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { databaseConfigured } from "@/lib/db";
 import { outcomeAreas } from "@/lib/kb/resources";
@@ -38,11 +39,11 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   const heading = task?.title || (browsing ? area?.title || "Browse courses" : family?.title || "Learning for the work you do");
   return <div className="shell learning-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
-    <h1>{heading}</h1>
+    {!family && !task && !browsing ? <PageBand title={heading} lead="Start with a question that matters to you, at your own pace." image="/images/water/01.webp"><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p></PageBand> : <h1>{heading}</h1>}
     {!family && !task && !browsing ? <p><Link href="/learn/tools">Find tools for your work</Link></p> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
-    {!family && !task && !browsing ? <><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p>
+    {!family && !task && !browsing ? <>
       <nav className="learning-doors" aria-label="Ways to find learning"><a className="button" href="#roles">Find my role</a><a className="button secondary" href="#tasks">Explore learning pathways</a><Link href="/learn?browse=all">Browse all courses</Link><Link href="/learn/leadership/development/community-connection">Community Connection</Link><Link href="/learn/leadership/development/communication">Intercultural communication and community values</Link><Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link></nav></> : null}
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
     {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
