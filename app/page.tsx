@@ -1,3 +1,4 @@
+import { IntroductionVideo } from "@/components/introduction-video";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroMotion, type HeroSource } from "@/components/hero-motion";
@@ -40,11 +41,14 @@ export default function HomePage() {
       <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
+        <p className="home-tagline">A place to learn, plan and act.</p>
         <p>People with disabilities should have a meaningful say in their lives and opportunities to belong, contribute and grow. Together, we can make our services and our workplace more responsive to the people who rely on them.</p>
         <p><Link className="home-guide-link" href="/start">Begin with equity in practice</Link></p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
     </section>
+
+      <IntroductionVideo />
 
     <div className="pilot-wrap">
       <TaskFinder tasks={finderTasks(unit)} />
