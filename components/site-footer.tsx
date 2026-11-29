@@ -25,7 +25,7 @@ const HELP = [
 export function SiteFooter({ name, description }: { name: string; description: string }) {
   return <footer className="pac-footer">
     <div className="pac-footer-inner">
-      <div className="pac-footer-brand"><strong>{name}</strong><p>{description}</p></div>
+      <div className="pac-footer-brand"><strong>{name}</strong><p className="pac-footer-tagline">A place to learn, plan and act.</p><p>{description}</p></div>
       <nav aria-label="Explore"><h2>Explore</h2><ul>{EXPLORE.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
       <nav aria-label="Help and program information"><h2>Help and information</h2><ul>{HELP.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
     </div>
