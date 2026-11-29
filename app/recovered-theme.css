@@ -506,3 +506,9 @@ html body:not(#x) main .discovery-hero { border: 0 !important; box-shadow: none 
 html body:not(#x) main .learning-doors { display: flex; flex-wrap: wrap; gap: 10px; }
 html body:not(#x) main .learning-doors > a:not(.button) { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; font-weight: 600; color: #003865; background: #fff; border: 1.5px solid #c3d0dd; border-radius: 999px !important; text-decoration: none; box-shadow: 0 8px 16px -10px rgba(11, 42, 74, .55); }
 html body:not(#x) main .learning-doors > a:not(.button):hover { background: #003865; color: #fff; }
+
+/* Owner choice 2026-11-29: the header beside the picture is white, so pages do not feel heavy. */
+html body:not(#x):not(#y) main .pac-band { background: #fff !important; }
+html body:not(#x):not(#y) main .pac-band :is(h1, h1 *) { color: #003865 !important; }
+html body:not(#x):not(#y) main .pac-band :is(p, .pac-band-text > p) { color: #43566a !important; }
+html body:not(#x):not(#y) main .pac-band-text::before { content: ""; display: block; width: 64px; height: 7px; border-radius: 9px; background: #78BE21; margin-bottom: 18px; }
