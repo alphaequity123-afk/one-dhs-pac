@@ -247,3 +247,37 @@ html .pac-footer a:hover, html .pac-footer a:focus-visible { text-decoration-col
 html body main :is(section, article, aside, form, fieldset, details, summary, div, ul, ol, li, p, label, nav, h2, h3, img, figure, video, textarea, input, select, a, button, span):not(.dsd-home, .dsd-home *, .rounded-full, .equity-node, [class*="avatar"], [class*="portrait"], [class*="dot"], [class*="number"], [class*="Number"], .rewrite-step, .water-path-stage-name span) {
   border-radius: 0 !important;
 }
+
+/* Banner (owner approved design, applied to the live sites 2026-11-29): navy, logo left, program name in white,
+   Ask and Search as matching circles on the right, a Menu circle on narrow screens, green line underneath. */
+html body .site-header { background: #003865; color: #fff; border-bottom: 3px solid #78BE21; }
+html body .site-header .brand-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 20px; max-width: 1040px; margin-inline: auto; padding: 20px; min-height: 100px; box-sizing: border-box; }
+html body .site-header .brand { display: flex; flex-direction: row; align-items: center; gap: 26px; min-width: 0; color: #fff; text-decoration: none; }
+html body .site-header .agency-logo { width: 182px; height: auto; flex: none; background: #fff; padding: 8px 10px; box-sizing: border-box; }
+html body .site-header .brand-name { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid #8fa8bd; padding-left: 26px; color: #fff; line-height: 1.3; }
+html body .site-header .brand-name strong { color: #fff; font-size: 25px; font-weight: 600; letter-spacing: -.02em; }
+html body .site-header .brand-name > span { display: block; color: #fff; font-size: 14px; margin-top: 4px; }
+html body .site-header .utilities { display: flex; flex: none; align-items: center; gap: 8px; }
+html body .site-header .utilities .tool { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 64px; height: 64px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 1px solid #b9cddd; border-radius: 50% !important; background: transparent; color: #fff; font: inherit; font-size: .9rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; }
+html body .site-header .utilities .tool:hover, html body .site-header .utilities .menu-button[aria-expanded="true"] { background: #fff; border-color: #fff; color: #003865; }
+html body .site-header .utilities .menu-button { display: none; }
+html body .site-header :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+html body .site-header .nav { background: transparent; border-top: 0; }
+html body .site-header .nav ul { max-width: 1040px; margin-inline: auto; padding-inline: 20px; box-sizing: border-box; }
+@media (max-width: 600px) {
+  html body .site-header .brand-row { gap: 8px; padding: 14px 12px; }
+  html body .site-header .brand { gap: 6px; }
+  html body .site-header .agency-logo { width: 82px; padding: 5px; }
+  html body .site-header .brand-name { padding-left: 6px; }
+  html body .site-header .brand-name strong { font-size: .9rem; }
+  html body .site-header .brand-name > span { font-size: .7rem; margin-top: 2px; }
+  html body .site-header .utilities { gap: 4px; }
+  html body .site-header .utilities .tool { width: 54px; height: 54px; font-size: .78rem; }
+  html body .site-header .utilities .menu-button { display: inline-flex; }
+  html body .site-header .nav { display: none; }
+  html body .site-header .nav.is-open { display: block; }
+  html body .site-header .nav ul { flex-direction: column; flex-wrap: nowrap; overflow: visible; gap: 0; padding: 4px 12px 10px; }
+  html body .site-header .nav a { white-space: normal; font-size: 1rem; padding: 12px 4px; }
+}
+/* Tagline sized as in the approved design. */
+html body .dsd-home.od .home-title p.home-tagline { color: var(--od-muted); font-size: 1.12rem; }
