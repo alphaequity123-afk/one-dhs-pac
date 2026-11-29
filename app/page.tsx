@@ -15,7 +15,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * Preserve the approved landing imagery. Owner clarification 2026-11-16:
- * show the navigation beneath the agency banner, then the hero image immediately.
+ * show the navigation beneath the agency banner.
+ * Owner approved design 2026-11-29: title and tagline first, then the table picture, then the introduction.
  */
 const pathways = [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
@@ -39,13 +40,13 @@ export default function HomePage() {
   const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
   return <div className="dsd-home od">
     <section className="home-hero" aria-labelledby="home-title">
-      <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
         <p className="home-tagline">A place to learn, plan and act.</p>
         <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
+      <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
     </section>
 
       <IntroductionVideo />
