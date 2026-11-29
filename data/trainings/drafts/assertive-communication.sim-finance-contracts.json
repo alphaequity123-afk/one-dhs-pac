@@ -1,0 +1,262 @@
+{
+  "intro_by": "C1",
+  "intro": "If you manage grants or contracts, much of your work sits between a small organization's urgent need and a payment process you do not fully control. I have caught myself reacting to someone's tone before I heard their problem, and passing on shorthand I did not understand. Here, you practice hearing a frustrated grantee, asking a colleague for the plain route, and stating a real requirement without softening it away.",
+  "cast": [
+    { "role": "grantee-director", "label": "the grantee's director", "portrait": "C6" },
+    { "role": "accounting-colleague", "label": "the accounting colleague", "portrait": "C3" },
+    { "role": "supervisor", "label": "your supervisor", "portrait": "C2" }
+  ],
+  "version": "finance-contracts",
+  "level": "intermediate",
+  "title": "The Third Invoice",
+  "learner_role": "You are a grant manager at DHS. You oversee grants to small community organizations: you answer grantees' questions, review their invoices against the grant agreement and send approved invoices to accounting. You do not approve payments. The accounting colleague processes payments for your area, and your supervisor oversees the grants team.",
+  "background": "A small community organization runs a fictional youth mentoring program under a grant you oversee. Its director has submitted the same quarterly invoice three times, and it has not been paid. Your records show that each submission went on to accounting. This grant's agreement requires a signed timesheet summary with each invoice. Payment timing belongs to accounting, so you cannot promise a payment date.",
+  "start": "d1-the-call",
+  "decisions": [
+    {
+      "id": "d1-the-call",
+      "recovery": false,
+      "setup": "On Monday morning, the grantee's director calls. Before you finish your greeting, he says, loudly and fast, “I have sent this invoice three times. Three. We made payroll out of our own pockets last month. Does anyone over there actually read what we send?” You do not yet know why the invoice is held.",
+      "prompt": "What do you say?",
+      "choices": [
+        {
+          "id": "d1-hear",
+          "text": "“You've sent it three times and you're covering payroll yourselves. That's a serious problem. I'll find out today where it's held and call you by four with what I learn.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The grantee's director is quiet for a moment, then says more slowly that all three submissions went to the same address. He asks whether something is wrong with the invoice itself. You say you do not know yet, and that you will tell him plainly when you do.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You named the problem he stated, the repeated effort and the payroll strain, before responding to his tone, and you gave a specific next step and time. Build on it by keeping that time, even if your news is not complete." },
+            { "style": "another-perspective", "text": "To the director, three unanswered submissions may feel like being ignored. Hearing the problem said back is the first sign that this time is different." },
+            { "style": "feed-forward", "text": "When a call opens hot, try starting with the stated problem: “You've sent this three times.” The tone can wait." }
+          ],
+          "next": "d2-accounting"
+        },
+        {
+          "id": "d1-calm",
+          "text": "“I understand you're frustrated, but I need you to lower your voice so we can have a productive conversation. Once we're both calm, I can look into the invoice.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "There is a pause. The director says, more quietly and more coldly, that he has been calm three times already, in writing. He asks who your supervisor is. The invoice has not come up again, and the conversation is now about how he spoke.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Being spoken to loudly is unpleasant, and wanting the temperature lower is understandable. Making calm a condition for help put his delivery ahead of his problem." },
+            { "style": "compare-coach", "text": "A stronger move names the stated problem first, three submissions and a payroll gap, and gives a next step. Conduct standards still apply to threats or abuse; frustration about an unpaid invoice is not that." },
+            { "style": "another-perspective", "text": "To the director, being asked to calm down may sound like the fourth time his message was not heard." }
+          ],
+          "next": "r1-still-on"
+        },
+        {
+          "id": "d1-promise",
+          "text": "“I'm so sorry. That should never have happened. Leave it with me, and I'll make sure the payment goes out by Friday, even if I have to walk it over myself.”",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "low" },
+          "consequence": "The director thanks you, and his voice drops. He says he will tell his staff to expect payment Friday. You do not yet know why the invoice is held, and payment timing belongs to accounting. Your promise now has his payroll attached to it.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting to fix it fast for someone under real pressure is a generous reaction. A promise you cannot keep turns relief now into a bigger problem on Friday." },
+            { "style": "compare-coach", "text": "A stronger move makes a commitment you control: find out where it is held, and call back at a set time with what you learn." },
+            { "style": "reflective-prompt", "text": "What can you actually promise from where you sit?" }
+          ],
+          "next": "r1-still-on"
+        },
+        {
+          "id": "d1-lookinto",
+          "text": "“I'm sorry to hear that. I'll look into it and get back to you,” then wrap up the call politely so you can start checking the invoice history right away.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The director says, “That's what I was told last time.” There is a silence on the line. Nothing you said shows that you heard the payroll problem, and he has no time to expect your call.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Getting off a hard call to start the real work is a common move. Without a specific next step, “I'll look into it” can sound exactly like the last two answers." },
+            { "style": "compare-coach", "text": "A stronger move says back what he told you and gives a time you will call." },
+            { "style": "another-perspective", "text": "To the director, a general promise after three submissions is evidence that nothing has changed." }
+          ],
+          "next": "r1-still-on"
+        }
+      ]
+    },
+    {
+      "id": "r1-still-on",
+      "recovery": true,
+      "setup": "The grantee's director is still on the line. You can still say back the problem he called about and give him a next step you can actually keep. You still do not know why the invoice is held.",
+      "prompt": "What do you say now?",
+      "choices": [
+        {
+          "id": "r1-restart",
+          "text": "“Let me start again. You've sent this three times and you're covering payroll. I can't promise a payment date, but I'll find out where it's held and call by four.”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The director is quiet for a moment, then says that is the first time anyone has said the payroll part back to him. He tells you all three submissions went to the same address. He will wait for your call at four.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You went back to the problem he called about and replaced a risky or empty answer with a commitment you control. Build on it by calling at four even if you have only part of the answer." },
+            { "style": "another-perspective", "text": "To the director, a restart that names his problem is worth more than an apology that does not." }
+          ],
+          "next": "d2-accounting"
+        },
+        {
+          "id": "r1-limits",
+          "text": "“I hear you. Payments go through accounting, and I don't control their timing. If you want to file a complaint about the delays, I can tell you who to contact for that.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The director says he does not want to file a complaint; he wants to be paid. He says he will wait to hear something and ends the call. Your limits are accurate, but he still has no next step from you and no time to expect one.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Being honest about what you do not control is part of assertive communication. Here the limits arrived without anything you could do." },
+            { "style": "compare-coach", "text": "A stronger move keeps the honest limit and adds what is in your control: finding out where the invoice is held and calling back at a set time." }
+          ],
+          "next": "d2-accounting"
+        }
+      ]
+    },
+    {
+      "id": "d2-accounting",
+      "recovery": false,
+      "setup": "Late Monday morning, you message the accounting colleague, who has processed this area's payments for years. She replies, “That one's sitting in the usual hold. It'll move once it clears.” You do not know which hold she means, who clears it or what it needs. The grantee's director is waiting to hear from you.",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d2-ask",
+          "text": "Reply: “Thanks. Can you tell me which hold it is, who clears it, and whether anything is missing? I want to tell the grantee exactly what's needed.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The accounting colleague writes back that it is a documentation hold: the agreement requires a signed timesheet summary, and none of the three submissions included one. She clears the hold herself once the summary arrives. She adds that she had assumed the grant manager already told the grantee.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You asked for the actual route, the responsible role and what is needed, without apologizing for not knowing. Build on it by passing the answer on in words the grantee can use without knowing accounting's terms." },
+            { "style": "another-perspective", "text": "To the accounting colleague, “the usual hold” was complete information; she has used the phrase for years. Your question showed her where the shorthand stopped working." },
+            { "style": "feed-forward", "text": "Asking for the route is not a sign of inexperience. Try: “Which step is it, and what does it need?”" }
+          ],
+          "next": "d3-the-requirement"
+        },
+        {
+          "id": "d2-relay",
+          "text": "Thank her and call the director: “It's in a standard hold in accounting and should move once it clears.” Accounting knows its process, and the grantee wants news fast.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The director asks what the hold is for and what he can do about it. You do not know. He says that is the same answer he got last time, in different words. The call ends with nothing for him to act on.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Passing on news quickly is a caring instinct, and trusting a colleague's process is usually right. Shorthand that works inside accounting carries no meaning for someone outside it." },
+            { "style": "compare-coach", "text": "A stronger move asks the colleague which hold, who clears it and what is needed, then calls with an answer the director can use." },
+            { "style": "reflective-prompt", "text": "What would the director need to know to do something about it?" }
+          ],
+          "next": "r2-still-unclear"
+        },
+        {
+          "id": "d2-escalate",
+          "text": "Forward her reply to your supervisor and ask for help getting a straight answer, since three submissions without payment suggests accounting has a problem it needs to fix.",
+          "measures": { "learning": "medium", "trust": "low", "engagement": "medium" },
+          "consequence": "Your supervisor replies within minutes and asks whether you have asked accounting what the hold is. You have not. The accounting colleague learns that her message went up the line before anyone asked her a question about it.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Wanting help with a stuck payment is reasonable. The gap is that the colleague had not yet been asked a direct question, and the forward assumed accounting was at fault." },
+            { "style": "another-perspective", "text": "To the accounting colleague, having a short reply sent to your supervisor can feel like an accusation over a question nobody asked." }
+          ],
+          "next": "r2-still-unclear"
+        },
+        {
+          "id": "d2-leave",
+          "text": "Don't press her. She has handled these payments for years and clearly knows the process, so asking what “the usual hold” means might sound like you're questioning her work.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "You leave it there. The invoice stays where it is, and you still cannot say what it needs. The director is waiting for news, and the only news you have is a phrase you do not understand.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Respecting a colleague's experience is a good instinct. Asking what a phrase means does not question her work; it makes her knowledge usable to you and to the grantee." },
+            { "style": "compare-coach", "text": "A stronger move asks which hold it is, who clears it and what is needed." },
+            { "style": "another-perspective", "text": "To the accounting colleague, a specific question is easy to answer. Silence leaves her assuming you already know." }
+          ],
+          "next": "r2-still-unclear"
+        }
+      ]
+    },
+    {
+      "id": "r2-still-unclear",
+      "recovery": true,
+      "setup": "It is still late Monday morning. You still do not know which hold the invoice is in, who clears it or what it needs, and the grantee's director is waiting for something he can act on.",
+      "prompt": "What do you do now?",
+      "choices": [
+        {
+          "id": "r2-ask",
+          "text": "Message the accounting colleague directly: “Can you tell me which hold this is, who clears it, and what's missing? I want to give the grantee something specific.”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "She replies that it is a documentation hold: the agreement requires a signed timesheet summary, and none of the three submissions had one. She clears the hold herself when the summary arrives. She says she had assumed the grantee already knew.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You went back to the person who knew and asked for the route, the role and the need. Build on it by asking that way first next time, before relaying or escalating." },
+            { "style": "another-perspective", "text": "To the colleague, a direct question was easy to answer. It gave her the chance to share what she knew instead of defending a short reply." }
+          ],
+          "next": "d3-the-requirement"
+        },
+        {
+          "id": "r2-wait",
+          "text": "Wait for accounting to process it. The colleague said it will move once it clears, and pressing a busy team for details on one invoice could slow everything else down.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "You go back to other work. Early that afternoon, accounting sends a standard note on the invoice: it is held for a missing signed timesheet summary. The information was there all along, and the director has spent the morning without it.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Not wanting to add to a busy team's load is considerate. One clear question usually costs less than the confusion of waiting." },
+            { "style": "compare-coach", "text": "A stronger move asks which hold it is and what is needed, so the grantee can act today." }
+          ],
+          "next": "d3-the-requirement"
+        }
+      ]
+    },
+    {
+      "id": "d3-the-requirement",
+      "recovery": false,
+      "setup": "That afternoon, you know why the invoice is held. The grant agreement requires a signed timesheet summary with each invoice, none of the three submissions had one, and accounting clears the hold once the summary arrives. You call the grantee's director. He sounds tired. “Just tell me what's wrong,” he says.",
+      "prompt": "How do you tell him?",
+      "choices": [
+        {
+          "id": "d3-plain",
+          "text": "“The agreement requires a signed timesheet summary with each invoice, and none of the three had one. Once it arrives, accounting can clear the hold. Would a sample help?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The director says nobody had told him the summary was part of the invoice; he thought it went with the year-end report. He asks for the sample by email and says he can send the signed summary tomorrow. You tell him you will confirm with accounting once it arrives, and that you still cannot promise a payment date.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You gave him the actual requirement plainly, said what happens next and offered practical help, without blame. Build on it by confirming what you said in a short email he can share with his staff." },
+            { "style": "another-perspective", "text": "To the director, a plain answer after three tries is a form of respect. It treats him as someone who can act on real information." },
+            { "style": "feed-forward", "text": "When the news is a requirement, say the requirement first, then the help: “It needs this. Here's how I can help.”" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-soft",
+          "text": "“It's nothing major. There's a small piece of paperwork accounting would like, if you get a chance. No rush on your end, and I'll send details when I can this week.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The director sounds relieved and says he will look for your email. He does not know that payment cannot move without the summary. With no reason to hurry, the paperwork goes to the bottom of a busy week, and the invoice stays held.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Softening hard news for someone who is already stretched is a kind impulse. Here the softening removed the one fact he needed: nothing moves without the summary." },
+            { "style": "compare-coach", "text": "A stronger answer is warm and plain at once: what is required, why it matters and how you can help." },
+            { "style": "reflective-prompt", "text": "What choice did “no rush” suggest he had, and did he really have it?" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-blame",
+          "text": "“The problem is on your side. The agreement requires a signed timesheet summary with every invoice, and it's been missing all three times. That's why nothing has been paid yet.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "There is a long pause. The director says that three submissions over two months could have been answered with one sentence. He says he will send the summary. The requirement is clear now, and so is his sense that the delay was handled as his fault alone.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Relief at finally having an answer can come out as “it was you all along.” The requirement is accurate; the framing leaves out that nobody told him for months." },
+            { "style": "compare-coach", "text": "A stronger answer states the requirement without assigning blame, and acknowledges that he could have heard it sooner." },
+            { "style": "another-perspective", "text": "To the director, the fact and the blame arrived together, and the blame is what he will remember." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-document",
+          "text": "Tell him you'll email the agreement section and accounting's note right now, so he has the exact requirement in writing, and offer to talk once he has read them.",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "low" },
+          "consequence": "The director says, “I asked you what's wrong.” He opens the email while you wait. The agreement section uses terms he has to read twice, and he finds the timesheet requirement on his own. The writing helped, but it did not replace the plain sentence he asked for.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Putting a requirement in writing is good practice. He asked a direct question, though, and the document answered it in the agreement's language rather than yours." },
+            { "style": "feed-forward", "text": "Say it plainly first, then send it in writing: “It needs a signed timesheet summary. I'll email you the section and a sample.”" }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Hearing the problem in a frustrated call before responding to its tone",
+    "Making a commitment you control instead of a promise you cannot keep",
+    "Asking a colleague for the actual route, the responsible role and what is needed",
+    "Stating a real requirement plainly, without blame and without softening it away"
+  ],
+  "this_week": [
+    "When a call opens hot, say back the stated problem first, then give one next step and a time.",
+    "The next time someone uses shorthand you don't understand, ask: “Which step is it, who handles it and what does it need?”",
+    "Before you soften a piece of news, check whether the softer version still says what the person needs to act on."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-i72-intercultural-conflict-styles--hear-emotional-expression-and-restraint-without-in",
+    "dc-i32-high-context-and-low-context-communication--locate-the-information-a-message-relies-on",
+    "dc-i32-high-context-and-low-context-communication--make-shared-context-available-to-a-newcomer",
+    "dc-i33-direct-and-indirect-communication"
+  ]
+}

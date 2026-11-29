@@ -1,0 +1,23 @@
+flowchart TD
+  d1-prebriefing["What do you say?"]
+  d1-prebriefing -->|"“I'm not confident in July yet. The county readiness survey isn't back"| d2-forum
+  d1-prebriefing -->|"Say July looks achievable, to avoid questioning him in front of his st"| r1-readback
+  d1-prebriefing -->|"“Respectfully, July isn't realistic, and putting it in testimony would"| d2-forum
+  d1-prebriefing -->|"Hold back for now, since the survey may still come back fine, and rais"| r1-readback
+  r1-readback["Second chance: Do you say anything before the draft is final?"]
+  r1-readback -->|"“One change before it's final. I should have said this earlier: the co"| d2-forum
+  r1-readback -->|"Let the read-back stand. The draft can still be corrected next week if"| d2-forum
+  d2-forum["How do you respond?"]
+  d2-forum -->|"“You've raised this three times, and you shouldn't have had to. Which "| d3-hallway
+  d2-forum -->|"“I can hear how frustrated you are, and I want to keep this a producti"| r2-still-standing
+  d2-forum -->|"“DHS takes accessibility very seriously. The application went through "| r2-still-standing
+  d2-forum -->|"“You're right, and I'm sorry. I'll make sure the application is fully "| d3-hallway
+  r2-still-standing["Second chance: What do you say now?"]
+  r2-still-standing -->|"“That's a fair question, and I should have asked it first. Which steps"| d3-hallway
+  r2-still-standing -->|"Thank him for his passion, note that time is short, and invite anyone "| d3-hallway
+  d3-hallway["What do you do?"]
+  d3-hallway -->|"Go to her office: “What I said in the hallway was sharp and unfair, an"| end_node
+  d3-hallway -->|"“Sorry about yesterday. The commissioner had been pressing me all week"| end_node
+  d3-hallway -->|"Leave it. She knows how much pressure the July date carries, the comme"| end_node
+  d3-hallway -->|"Send her team a short email saying the survey delay was nobody's fault"| end_node
+  end_node(["Reflection and action plan"])

@@ -1,0 +1,23 @@
+flowchart TD
+  d1-the-counter["What do you do?"]
+  d1-the-counter -->|"Turn to the visitor: “Take your time. I'd like to hear from you about "| d2-the-favor
+  d1-the-counter -->|"Book nine o'clock. The relative clearly knows her schedule, the visito"| r1-still-at-counter
+  d1-the-counter -->|"To save time, ask the visitor a quick yes-or-no question she can answe"| r1-still-at-counter
+  d1-the-counter -->|"Ask the relative to step back for a moment: “I need to hear directly f"| r1-still-at-counter
+  r1-still-at-counter["Second chance: What do you do now?"]
+  r1-still-at-counter -->|"“I'd like to check this with you before you go. What time works for yo"| d2-the-favor
+  r1-still-at-counter -->|"Ask the relative to double-check with her on the way out and call the "| d2-the-favor
+  d2-the-favor["How do you respond?"]
+  d2-the-favor -->|"“I can see this meeting matters. That interpreter is booked for anothe"| d3-the-snap
+  d2-the-favor -->|"“Of course. I'll move them over and let the Room 4 appointment know we"| r2-before-eleven
+  d2-the-favor -->|"“Let me see what I can do,” to keep things friendly, then leave the bo"| r2-before-eleven
+  d2-the-favor -->|"“That's not how bookings work here. Interpreters stay with the appoint"| d3-the-snap
+  r2-before-eleven["Second chance: What do you do now?"]
+  r2-before-eleven -->|"Call him back: “I spoke too quickly. That interpreter belongs to anoth"| d3-the-snap
+  r2-before-eleven -->|"Leave it for now. If there's a problem at eleven, the two appointments"| d3-the-snap
+  d3-the-snap["What do you say?"]
+  d3-the-snap -->|"“I snapped at you at noon, and I'm sorry. You asked for ten minutes an"| end_node
+  d3-the-snap -->|"“Sorry about earlier. It was a really rough morning, the line was out "| end_node
+  d3-the-snap -->|"“I'm so sorry about noon. I hate that I spoke to you like that. Are we"| end_node
+  d3-the-snap -->|"Say nothing about noon. It was one short moment on a hard day, your te"| end_node
+  end_node(["Reflection and action plan"])

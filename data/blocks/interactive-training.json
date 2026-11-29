@@ -8,6 +8,293 @@
   "sort": 76,
   "items": [
     {
+      "id": "training-assertive-communication-all-staff",
+      "legacy_id": "training:assertive-communication:all-staff",
+      "kind": "course",
+      "title": "Assertive Communication: all-staff",
+      "level": "foundational",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "training-assertive-communication-admin-support",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-data-research",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-eligibility-public",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-enterprise-services",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-executive",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-finance-contracts",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-licensing-integrity",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-managers",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-policy-program",
+          "kind": "related"
+        },
+        {
+          "to": "training-assertive-communication-supervisors",
+          "kind": "related"
+        }
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "training-assertive-communication-admin-support",
+      "legacy_id": "training:assertive-communication:admin-support",
+      "kind": "course",
+      "title": "Assertive Communication: admin-support",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "admin-support"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 2
+    },
+    {
+      "id": "training-assertive-communication-data-research",
+      "legacy_id": "training:assertive-communication:data-research",
+      "kind": "course",
+      "title": "Assertive Communication: data-research",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "data-research"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 3
+    },
+    {
+      "id": "training-assertive-communication-eligibility-public",
+      "legacy_id": "training:assertive-communication:eligibility-public",
+      "kind": "course",
+      "title": "Assertive Communication: eligibility-public",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "eligibility-public"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 4
+    },
+    {
+      "id": "training-assertive-communication-enterprise-services",
+      "legacy_id": "training:assertive-communication:enterprise-services",
+      "kind": "course",
+      "title": "Assertive Communication: enterprise-services",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "enterprise-services"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 5
+    },
+    {
+      "id": "training-assertive-communication-executive",
+      "legacy_id": "training:assertive-communication:executive",
+      "kind": "course",
+      "title": "Assertive Communication: executive",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "executive"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 6
+    },
+    {
+      "id": "training-assertive-communication-finance-contracts",
+      "legacy_id": "training:assertive-communication:finance-contracts",
+      "kind": "course",
+      "title": "Assertive Communication: finance-contracts",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "finance-contracts"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 7
+    },
+    {
+      "id": "training-assertive-communication-licensing-integrity",
+      "legacy_id": "training:assertive-communication:licensing-integrity",
+      "kind": "course",
+      "title": "Assertive Communication: licensing-integrity",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "licensing-integrity"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 8
+    },
+    {
+      "id": "training-assertive-communication-managers",
+      "legacy_id": "training:assertive-communication:managers",
+      "kind": "course",
+      "title": "Assertive Communication: managers",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "managers"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 9
+    },
+    {
+      "id": "training-assertive-communication-policy-program",
+      "legacy_id": "training:assertive-communication:policy-program",
+      "kind": "course",
+      "title": "Assertive Communication: policy-program",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "policy-program"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 10
+    },
+    {
+      "id": "training-assertive-communication-supervisors",
+      "legacy_id": "training:assertive-communication:supervisors",
+      "kind": "course",
+      "title": "Assertive Communication: supervisors",
+      "level": "intermediate",
+      "topic": "everyday-team-communication",
+      "competency": "leading-self",
+      "skill": "assertive communication",
+      "priority": "important",
+      "alignment": "aligns",
+      "all_job_families": false,
+      "job_families": [
+        "supervisors"
+      ],
+      "links": [
+        {
+          "to": "training-assertive-communication-all-staff",
+          "kind": "role_variant_of"
+        }
+      ],
+      "sequence": 11
+    },
+    {
       "id": "training-cultural-humility-all-staff",
       "legacy_id": "training:cultural-humility:all-staff",
       "kind": "course",
@@ -62,7 +349,7 @@
           "kind": "related"
         }
       ],
-      "sequence": 1
+      "sequence": 12
     },
     {
       "id": "training-cultural-humility-admin-support",
@@ -85,7 +372,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 2
+      "sequence": 13
     },
     {
       "id": "training-cultural-humility-data-research",
@@ -108,7 +395,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 3
+      "sequence": 14
     },
     {
       "id": "training-cultural-humility-eligibility-public",
@@ -131,7 +418,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 4
+      "sequence": 15
     },
     {
       "id": "training-cultural-humility-enterprise-services",
@@ -154,7 +441,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 5
+      "sequence": 16
     },
     {
       "id": "training-cultural-humility-executive",
@@ -177,7 +464,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 6
+      "sequence": 17
     },
     {
       "id": "training-cultural-humility-finance-contracts",
@@ -200,7 +487,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 7
+      "sequence": 18
     },
     {
       "id": "training-cultural-humility-licensing-integrity",
@@ -223,7 +510,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 8
+      "sequence": 19
     },
     {
       "id": "training-cultural-humility-managers",
@@ -246,7 +533,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 9
+      "sequence": 20
     },
     {
       "id": "training-cultural-humility-policy-program",
@@ -269,7 +556,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 10
+      "sequence": 21
     },
     {
       "id": "training-cultural-humility-supervisors",
@@ -292,7 +579,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 11
+      "sequence": 22
     },
     {
       "id": "training-psychological-safety-all-staff",
@@ -349,7 +636,7 @@
           "kind": "related"
         }
       ],
-      "sequence": 12
+      "sequence": 23
     },
     {
       "id": "training-psychological-safety-admin-support",
@@ -372,7 +659,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 13
+      "sequence": 24
     },
     {
       "id": "training-psychological-safety-data-research",
@@ -395,7 +682,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 14
+      "sequence": 25
     },
     {
       "id": "training-psychological-safety-eligibility-public",
@@ -418,7 +705,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 15
+      "sequence": 26
     },
     {
       "id": "training-psychological-safety-enterprise-services",
@@ -441,7 +728,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 16
+      "sequence": 27
     },
     {
       "id": "training-psychological-safety-executive",
@@ -464,7 +751,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 17
+      "sequence": 28
     },
     {
       "id": "training-psychological-safety-finance-contracts",
@@ -487,7 +774,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 18
+      "sequence": 29
     },
     {
       "id": "training-psychological-safety-licensing-integrity",
@@ -510,7 +797,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 19
+      "sequence": 30
     },
     {
       "id": "training-psychological-safety-managers",
@@ -533,7 +820,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 20
+      "sequence": 31
     },
     {
       "id": "training-psychological-safety-policy-program",
@@ -556,7 +843,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 21
+      "sequence": 32
     },
     {
       "id": "training-psychological-safety-supervisors",
@@ -579,7 +866,7 @@
           "kind": "role_variant_of"
         }
       ],
-      "sequence": 22
+      "sequence": 33
     }
   ]
 }
