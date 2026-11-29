@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
 import "./work.css";
@@ -32,8 +33,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
     });
 
   return <div className="shell work-page">
-    <h1>Your work</h1>
-    <p className="reading">People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold.</p>
+    <PageBand title={"Your work"} lead="Find learning connected to the role you hold." image="/images/leadership-development/leadership-working-session.png"><p className="reading">People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold.</p></PageBand>
     <section className="work-selection" aria-labelledby="work-selection-title">
       <h2 id="work-selection-title">Explore from your role</h2>
       <p className="meta">These choices are remembered in this browser. They do not define your duties or authority.</p>
