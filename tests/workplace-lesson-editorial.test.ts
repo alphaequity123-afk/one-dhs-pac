@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {applyWorkplaceEditorial} from '../lib/kb/workplace-editorial';
 import {applyWorkplaceLessonEditorial, workplaceLessonEditorialReview as review} from '../lib/kb/workplace-lesson-editorial';
-const source=()=>applyWorkplaceEditorial(readFileSync(new URL('../data/kb/resources.jsonl',import.meta.url),'utf8').trim().split('\n').map(line=>JSON.parse(line)));
+const source=()=>applyWorkplaceEditorial(readFileSync(new URL('../data/kb/resources.before-workplace-review.jsonl',import.meta.url),'utf8').trim().split('\n').map(line=>JSON.parse(line)));
 describe('reviewed voluntary lesson guidance',()=>{
  it('applies 21 exact revisions idempotently and leaves other resources unchanged',()=>{
   const before=source(),after=applyWorkplaceLessonEditorial(before),slugs=new Set(review.edits.map(e=>e.slug));

@@ -11,6 +11,7 @@
     "build": "npm run media:check && next build && node scripts/postbuild.mjs",
     "start": "node .next/standalone/server.js",
     "typecheck": "tsc --noEmit",
+    "pretest": "npm run kb:build",
     "test": "vitest run",
     "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/leadership/development-manifest.ts && node scripts/kb/build-import.ts",
     "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",

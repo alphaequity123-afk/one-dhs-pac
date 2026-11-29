@@ -267,7 +267,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   assertRecordedResourceFidelity(resources, recordedBindings);
   const skipped = built.skipped;
   const consolidationPolicy=JSON.parse(readFileSync(`${root}data/editorial/noise-consolidations.json`,"utf8"));
-  const finalized=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(applyNoiseConsolidations(groupDocumentParts(resources),consolidationPolicy.groups)))));
+  const beforeWorkplaceReview=applyNoiseConsolidations(groupDocumentParts(resources),consolidationPolicy.groups);
+  // The reviewed Workplace changes are checked against the text they were written for. Tests need that
+  // text as it stood before the changes, so it is kept beside the finished file (also not committed).
+  if(!args.get("out"))writeFileSync(`${root}data/kb/resources.before-workplace-review.jsonl`,beforeWorkplaceReview.map(r=>JSON.stringify(r)).join("\n")+"\n");
+  const finalized=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(beforeWorkplaceReview))));
   finalized.push(waterReflectionResource());
   writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;

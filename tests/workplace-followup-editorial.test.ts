@@ -5,7 +5,7 @@ import {applyWorkplaceLessonEditorial} from '../lib/kb/workplace-lesson-editoria
 import {applyWorkplaceCommunicationSummaries} from '../lib/kb/workplace-communication-summaries';
 import {applyWorkplacePracticeNotice} from '../lib/kb/workplace-practice-notice';
 import {applyWorkplaceFollowupEditorial,normalizeReviewedFollowupBodies,workplaceFollowupEditorialReview as review} from '../lib/kb/workplace-followup-editorial';
-const raw=()=>readFileSync(new URL('../data/kb/resources.jsonl',import.meta.url),'utf8').trim().split('\n').map(line=>JSON.parse(line));
+const raw=()=>readFileSync(new URL('../data/kb/resources.before-workplace-review.jsonl',import.meta.url),'utf8').trim().split('\n').map(line=>JSON.parse(line));
 const prior=(rows:ReturnType<typeof raw>)=>applyWorkplacePracticeNotice(applyWorkplaceCommunicationSummaries(applyWorkplaceLessonEditorial(applyWorkplaceEditorial(rows))));
 const pipeline=(rows:ReturnType<typeof raw>)=>applyWorkplaceFollowupEditorial(prior(normalizeReviewedFollowupBodies(rows)));
 describe('narrow authored practice wording',()=>{

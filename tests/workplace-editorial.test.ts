@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { applyWorkplaceEditorial, workplaceEditorialReview as review } from "../lib/kb/workplace-editorial";
 import { consolidatedSlug } from "../lib/kb/consolidated-slugs";
-const rows = () => readFileSync(new URL("../data/kb/resources.jsonl",import.meta.url),"utf8").trim().split("\n").map(line=>JSON.parse(line));
+const rows = () => readFileSync(new URL("../data/kb/resources.before-workplace-review.jsonl",import.meta.url),"utf8").trim().split("\n").map(line=>JSON.parse(line));
 describe("reviewed Workplace editorial changes",()=>{
  it("applies the reviewed corpus once and remains idempotent",()=>{
   const source=rows();const result=applyWorkplaceEditorial(source);
