@@ -15,6 +15,8 @@ substitutions:
   # The address of the Google copy of the original One DSD app. Built into the page routing, so it
   # must be known at build time. Never a Railway address.
   _ZONE_ORIGIN: ""
+  # The Google address of the standalone One DSD site, so pages never link to Railway.
+  _DSD_ORIGIN: ""
 
 options:
   logging: CLOUD_LOGGING_ONLY
@@ -29,12 +31,17 @@ steps:
         "") echo "Set _ZONE_ORIGIN to the Google copy of the original One DSD app."; exit 1 ;;
         *railway*) echo "_ZONE_ORIGIN must not point at Railway: the two sites stay separate."; exit 1 ;;
       esac
+      case "$_DSD_ORIGIN" in
+        "") echo "Set _DSD_ORIGIN to the Google address of the One DSD site."; exit 1 ;;
+        *railway*) echo "_DSD_ORIGIN must not point at Railway: the two sites stay separate."; exit 1 ;;
+      esac
   - id: build
     name: gcr.io/cloud-builders/docker
     args:
       - build
       - --build-arg=DHS_DSD_ZONE_ORIGIN=${_ZONE_ORIGIN}
       - --build-arg=PAC_UNIT=${_PAC_UNIT}
+      - --build-arg=DSD_FRONT_DOOR_ORIGIN=${_DSD_ORIGIN}
       - -t
       - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$BUILD_ID
       - .
