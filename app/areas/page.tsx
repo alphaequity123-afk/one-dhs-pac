@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
 import { redirect } from "next/navigation";
@@ -19,8 +20,7 @@ export default async function AreasPage() {
     ["Agency offices", AREAS.filter(a => a.kind === "office")],
   ];
   return <div className="shell">
-    <h1>Across DHS</h1>
-    <p className="reading">Explore resources connected to the programs and responsibilities of each administration and office. Many resources are useful across DHS, so you can also explore other areas when their work relates to yours.</p>
+    <PageBand title={"Across DHS"} lead="Explore the programs and offices across the department." image="/images/home/people-access-culture-hero.webp"><p className="reading">Explore resources connected to the programs and responsibilities of each administration and office. Many resources are useful across DHS, so you can also explore other areas when their work relates to yours.</p></PageBand>
     {groups.map(([title, areas]) => <section key={title}>
       <h2>{title}</h2>
       <ul className="cards">{areas.map(a => <li className="card" key={a.id}>
