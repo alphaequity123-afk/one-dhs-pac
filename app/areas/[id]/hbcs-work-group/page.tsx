@@ -102,6 +102,7 @@ const TASKS: Task[] = [
     when: "MnCHOICES assessments, support plans and informed choice need to work for every person.",
     resources: [
       { label: "MnCHOICES", href: "/community-outreach/policies/cbsm-mnchoices" },
+      { label: "Charting the LifeCourse", href: "/community-outreach/policies/charting-the-lifecourse" },
       { label: "Public guardianship and supported decision-making", href: "/community-outreach/policies/public-guardianship-252a" },
       { label: "MnCHOICES interpreter guide", href: "/community-outreach/policies/mnchoices-interpreter-guide-dhs-6791t" },
       { label: "Person-centered, informed choice and transition protocol", href: "/community-outreach/policies/person-centered-informed-choice-and-transition-protocol" },
