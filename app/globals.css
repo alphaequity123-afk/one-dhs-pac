@@ -318,3 +318,5 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 .pac-footer-base { border-top: 1px solid rgba(255,255,255,.16); }
 .pac-footer-base p { max-width: 1040px; margin: 0 auto; padding: 16px 20px 22px; font-size: .82rem; color: #b9cddd; }
 
+/* Program tagline (owner, 2026-11-28): quiet in the footer, larger under the program name. */
+.pac-footer-brand p.pac-footer-tagline{color:#fff;font-weight:600}

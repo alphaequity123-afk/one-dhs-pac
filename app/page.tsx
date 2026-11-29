@@ -1,3 +1,4 @@
+import { IntroductionVideo } from "@/components/introduction-video";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroMotion, type HeroSource } from "@/components/hero-motion";
@@ -20,6 +21,7 @@ const pathways = [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
   { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: `${DSD_SITE}/practice`, action: "Open Practice" },
   { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: "/library?collection=minnesota-communities", action: "Open Communities" },
+  { image: "research", alt: "Five colleagues around a table sorting colored note cards beside a laptop, with the State Capitol outside the window.", title: "Research", description: "Find studies, data, laws and community background, and see what kind of evidence each one is.", href: "/research-and-evidence", action: "Open Research" },
 ] as const;
 
 // The same five-second animation at four sizes (2026-11-27). The smaller files are re-encodings of
@@ -40,10 +42,13 @@ export default function HomePage() {
       <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
       <div className="pilot-wrap home-title">
         <h1 id="home-title">People, Access and Culture</h1>
+        <p className="home-tagline">A place to learn, plan and act.</p>
         <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
         <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
       </div>
     </section>
+
+      <IntroductionVideo />
 
     <div className="pilot-wrap">
       <TaskFinder tasks={finderTasks(unit)} />
@@ -54,9 +59,9 @@ export default function HomePage() {
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
-        <h2 id="pilot-pathways">Explore learning, tools and communities</h2>
+        <h2 id="pilot-pathways">Explore learning, tools, communities and research</h2>
         <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
-          <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 760px) 33vw, 100vw" />
+          <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 1100px) 25vw, (min-width: 760px) 50vw, 100vw" />
           <div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
@@ -68,7 +73,7 @@ export default function HomePage() {
       {/* Owner decision 2026-11-22: One DHS features Leadership the same way as One DSD: the feature and the styles as one panel. */}
       <section className="pilot-section home-feature-lead" aria-labelledby="featured-title">
         <div className="home-water home-featured">
-          <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
+          <Image src="/images/home/featured-leadership-v2.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows." width={3840} height={2560} sizes="(min-width: 760px) 560px, 100vw" />
           <div><p className="home-featured-kicker">Featured</p><h2 id="featured-title">{`${unit.short} Leadership`}</h2>
             <p>Leadership shapes whether people get service that is fair, respectful and easy to understand. Explore leadership styles, how each one affects the people you lead, and what to try next.</p>
             <Link className="pilot-primary" href="/learn/leadership">{`Explore ${unit.short} Leadership`}</Link>
