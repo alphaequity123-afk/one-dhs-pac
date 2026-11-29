@@ -9,15 +9,22 @@ import { zoneIdentityToken } from "./lib/zone-identity";
 export async function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set("x-one-dsd-front-door", "1");
+  // The friendly .web.app address forwards only the __session cookie, so choices travel inside it.
+  const kept = new URLSearchParams(request.cookies.get("__session")?.value ?? "");
+  const restored = [...kept].filter(([name]) => !request.cookies.has(name)).map(([name, value]) => `${name}=${encodeURIComponent(value)}`);
+  if (restored.length) headers.set("cookie", [headers.get("cookie"), ...restored].filter(Boolean).join("; "));
+  const welcomed = request.cookies.has("pac_welcomed") || Number(kept.get("welcomed") ?? 0) > Date.now() - 12 * 3600_000;
   // A person arriving at the bare address sees the welcome page first (owner, 2026-11-29). "Open" there remembers
   // the visit for this browser session, so Home then shows the landing page. Automated checks are not redirected.
   if (request.nextUrl.pathname === "/" && request.method === "GET") {
     if (request.nextUrl.searchParams.has("enter")) {
       const response = NextResponse.redirect(new URL("/", publicBase(request)), 303);
       response.cookies.set("pac_welcomed", "1", { path: "/", sameSite: "lax" });
+      kept.set("welcomed", String(Date.now()));
+      response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
-    if (!request.cookies.has("pac_welcomed") && request.headers.get("accept")?.includes("text/html")) {
+    if (!welcomed && request.headers.get("accept")?.includes("text/html")) {
       return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
   }

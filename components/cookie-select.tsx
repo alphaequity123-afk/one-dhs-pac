@@ -17,6 +17,11 @@ export function CookieSelect({ id, label, empty, options, current, cookie, help,
         else url.searchParams.delete(queryKey);
         router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
       }
+      // Also keep the choice in __session, the one cookie the friendly .web.app address passes on.
+      const session = document.cookie.split("; ").find(part => part.startsWith("__session="))?.slice("__session=".length) ?? "";
+      const kept = new URLSearchParams(decodeURIComponent(session));
+      if (value) kept.set(cookie, value); else kept.delete(cookie);
+      document.cookie = `__session=${encodeURIComponent(kept.toString())}; path=/; max-age=31536000; samesite=lax`;
       router.refresh();
     }}>
       <option value="">{empty}</option>
