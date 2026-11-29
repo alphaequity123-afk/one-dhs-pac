@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
       { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
       // The division's practice hub belongs to One DSD; One DHS opens its page about the division.
       { source: "/practice/disability", destination: "/areas/dsd", permanent: false },
+      // Collections open in the Library (owner 2026-11-29: no page-not-found).
+      { source: "/collections/:id", destination: "/library?collection=:id", permanent: false },
       // Reviewed course introductions use current catalog wording; original interactive lessons remain available.
       ...["stay-and-exit-interviews", "employee-viewpoint-and-wellbeing-surveys", "employee-life-cycle-as-a-system", "dc-t12-psychological-safety-for-team-members", "dc-t75-handoffs-that-work"].map(slug => ({ source: `/courses/${slug}`, destination: `/r/${slug}`, permanent: false })),
       ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({source,destination:"/one-dsd/workplace/water-we-swim-in",permanent:false})),
