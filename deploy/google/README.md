@@ -1,8 +1,18 @@
 # Google Cloud: setup, step by step
 
 Railway stays as it is. Google Cloud gets its own copies, its own database and its own files.
-**Nothing below has been run yet.** Commands are run together, one at a time, in Google's Cloud Shell
+Commands are run together, one at a time, in Google's Cloud Shell
 (a terminal inside the Google Cloud website, so nothing needs installing).
+
+**Done on 2026-11-28** (project `project-a2308cbb-5248-45d0-9aa`): the services in section 1 are on;
+the `pac` image repository exists in `us-central1` with vulnerability scanning off; `pac-run` exists
+with `roles/aiplatform.user` only (the console calls it "Agent Platform User"); the budget
+"PAC monthly alerts" emails at $50, $90 and $100 of cost before credits; network `pac` and subnet
+`pac-us-central1` exist (no NAT yet). All three apps build. Cloud SQL `pac-db` (PostgreSQL 18, `db-g1-small`, private address only) holds a
+verified copy of the front doors' database in `pac`. With `DB_AUTH=google` the front doors sign in to it as
+`pac-run` (Cloud SQL IAM authentication): no database password is stored anywhere.
+Grant `roles/secretmanager.secretAccessor` to `pac-run` **on each secret** as it is created, not on
+the whole project as the loop below shows for the first role.
 
 Steps marked **$** cost money. Each needs a yes at the time.
 
@@ -32,10 +42,11 @@ gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregi
   compute.googleapis.com servicenetworking.googleapis.com iap.googleapis.com
 gcloud artifacts repositories create pac --repository-format=docker --location=us-central1
 gcloud iam service-accounts create pac-run --display-name="PAC applications"
-for role in roles/aiplatform.user roles/secretmanager.secretAccessor; do
-  gcloud projects add-iam-policy-binding PROJECT_ID \
-    --member=serviceAccount:pac-run@PROJECT_ID.iam.gserviceaccount.com --role=$role
-done
+gcloud projects add-iam-policy-binding PROJECT_ID \
+  --member=serviceAccount:pac-run@PROJECT_ID.iam.gserviceaccount.com --role=roles/aiplatform.user
+# Once for each secret, after it is created:
+gcloud secrets add-iam-policy-binding SECRET_NAME \
+  --member=serviceAccount:pac-run@PROJECT_ID.iam.gserviceaccount.com --role=roles/secretmanager.secretAccessor
 ```
 
 The account Cloud Build runs as also needs `roles/run.developer`, `roles/artifactregistry.writer`,
