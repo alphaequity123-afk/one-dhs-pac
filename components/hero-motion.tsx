@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** The hero animation plays once for five seconds when the page opens, then holds on its last frame. */
+/** The hero animation plays once for five seconds when it comes into view, then holds on its last frame. */
 const PLAY_SECONDS = 5;
 
 /** One encoding of the same animation, and the widest display, in device pixels, it is meant for. */
@@ -25,6 +25,7 @@ export function HeroMotion({ children, sources }: { children: ReactNode; sources
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,10 +49,22 @@ export function HeroMotion({ children, sources }: { children: ReactNode; sources
   }, [sources]);
 
   useEffect(() => {
+    // The five seconds begin when the picture is on screen. On a narrow window it starts below the title,
+    // so playing as the page opened would finish before anyone saw it.
+    const node = frame.current;
+    if (!node || typeof IntersectionObserver === "undefined") { setSeen(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.4) { setSeen(true); observer.disconnect(); }
+    }, { threshold: 0.4 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const player = video.current;
-    if (!enabled || !src || !player) return;
+    if (!seen || !enabled || !src || !player) return;
     void player.play().catch(() => setVisible(false));
-  }, [enabled, src]);
+  }, [seen, enabled, src]);
 
   return (
     <div className="home-hero-motion">
@@ -59,7 +72,7 @@ export function HeroMotion({ children, sources }: { children: ReactNode; sources
         {children}
         {enabled && src && !failed && (
           <video ref={video} className="home-hero-video" data-visible={visible}
-            src={src} muted playsInline autoPlay preload="auto" aria-hidden="true"
+            src={src} muted playsInline preload="auto" aria-hidden="true"
             onPlaying={() => setVisible(true)}
             onTimeUpdate={(e) => { if (e.currentTarget.currentTime >= PLAY_SECONDS) e.currentTarget.pause(); }}
             onError={() => { setVisible(false); setFailed(true); }}
