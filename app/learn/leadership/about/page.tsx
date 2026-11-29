@@ -18,7 +18,7 @@ export default function LeadershipAbout() {
       <h1>Why leadership matters here</h1>
       <p className="article-lede">Leadership shapes whether {dsd ? "Minnesotans with disabilities and their families" : "every person the department serves"} get service that is fair, respectful and easy to understand.</p>
       <figure className="article-figure">
-        <Image src="/images/home/featured-leadership.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows; one team member uses a wheelchair." width={3840} height={2560} sizes="(max-width:720px) 94vw, 736px" priority />
+        <Image src="/images/home/featured-leadership-v2.4k.webp" alt="A supervisor listens as a colleague explains an idea to a small team gathered by tall office windows." width={3840} height={2560} sizes="(max-width:720px) 94vw, 736px" priority />
       </figure>
     </header>
     <p>{unit.name} exists so that {dsd ? "the people the Disability Services Division serves" : "every person the Minnesota Department of Human Services serves"} receive fair, respectful and understandable service. How staff listen, explain and decide shapes whether those people can actually reach the help the law promises them.</p>
