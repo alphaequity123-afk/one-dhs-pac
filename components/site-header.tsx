@@ -3,7 +3,7 @@ import "@/lib/ask/screen-context";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { LearningReturn } from "./learning-return";
 
 const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
@@ -17,9 +17,11 @@ function navigation(short: string) {
 
 export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, Access and Culture" }: { owner?: string; short?: string; name?: string }) {
   const pathname = usePathname();
+  // The menu remembers the page it was opened on, so moving to another page closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
   return <><header className="site-header">
     <a className="skip" href="#main">Skip to main content</a>
-    <div className="agency-strip"><div className="shell"><span>Minnesota Department of Human Services</span><span>Staff learning and practice resource</span></div></div>
     <div className="shell brand-row">
       <Link href="/" className="brand" aria-label={`${name} home`}>
         <Image className="agency-logo" src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" priority />
@@ -29,9 +31,10 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
         <Link className="tool" href="/ask" aria-current={pathname === "/ask" ? "page" : undefined}>Ask</Link>
         <Link className="tool" href="/library" aria-current={pathname === "/library" ? "page" : undefined}>Search</Link>
         {owner ? <Link className="tool" href="/manage">Manage</Link> : null}
+        <button type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpenOn(open ? null : pathname)}>Menu</button>
       </div>
     </div>
-    <nav id="site-nav" aria-label="Program" className="nav">
+    <nav id="site-nav" aria-label="Program" className={open ? "nav is-open" : "nav"}>
       <ul className="shell">{navigation(short).map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
     </nav>
   </header><Suspense fallback={null}><LearningReturn /></Suspense></>;
