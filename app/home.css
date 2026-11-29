@@ -177,4 +177,9 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .dsd-home .pilot-date > span { display: block; margin-bottom: 2px; padding: 2px 0; background: var(--u-navy); color: #fff; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
 .dsd-home .pilot-date strong { color: var(--u-navy); }
 @media (prefers-reduced-motion: reduce) { .dsd-home .pilot-pathways li, .home-zone li a, .dsd-home .pilot-list a::after { transition: none; } }
+.od .home-title p.home-tagline{color:var(--od-ink,#003865);font-size:1.4rem;font-weight:600;margin:0 0 10px}
 
+/* Introduction video under the landing picture. */
+.home-intro{max-width:960px;margin:28px auto;padding:0 20px}
+.home-intro h2{color:#003865;font-size:1.4rem;margin:0 0 12px}
+.home-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f5f8;border:1px solid #cdd7e2;border-radius:8px}
