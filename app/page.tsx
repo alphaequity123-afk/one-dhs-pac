@@ -20,6 +20,7 @@ const pathways = [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
   { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: `${DSD_SITE}/practice`, action: "Open Practice" },
   { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: "/library?collection=minnesota-communities", action: "Open Communities" },
+  { image: "research", alt: "Five colleagues around a table sorting colored note cards beside a laptop, with the State Capitol outside the window.", title: "Research", description: "Find studies, data, laws and community background, and see what kind of evidence each one is.", href: "/research-and-evidence", action: "Open Research" },
 ] as const;
 
 // The same five-second animation at four sizes (2026-11-27). The smaller files are re-encodings of
@@ -54,9 +55,9 @@ export default function HomePage() {
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
-        <h2 id="pilot-pathways">Explore learning, tools and communities</h2>
+        <h2 id="pilot-pathways">Explore learning, tools, communities and research</h2>
         <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
-          <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 760px) 33vw, 100vw" />
+          <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 1100px) 25vw, (min-width: 760px) 50vw, 100vw" />
           <div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
