@@ -242,11 +242,6 @@ html .pac-footer a:hover, html .pac-footer a:focus-visible { text-decoration-col
   html .site-header .brand-row { gap: 12px; }
 }
 
-/* Square corners throughout, as in the recovered build. Earlier layers set many different radii at high
-   specificity, so this one rule settles them. The landing page keeps its own shapes; round markers stay round. */
-html body main :is(section, article, aside, form, fieldset, details, summary, div, ul, ol, li, p, label, nav, h2, h3, img, figure, video, textarea, input, select, a, button, span):not(.dsd-home, .dsd-home *, .rounded-full, .equity-node, [class*="avatar"], [class*="portrait"], [class*="dot"], [class*="number"], [class*="Number"], .rewrite-step, .water-path-stage-name span) {
-  border-radius: 0 !important;
-}
 
 /* Banner (owner approved design, applied to the live sites 2026-11-29): navy, logo left, program name in white,
    Ask and Search as matching circles on the right, a Menu circle on narrow screens, green line underneath. */
@@ -281,3 +276,225 @@ html body .site-header .nav ul { max-width: 1040px; margin-inline: auto; padding
 }
 /* Tagline sized as in the approved design. */
 html body .dsd-home.od .home-title p.home-tagline { color: var(--od-muted); font-size: 1.12rem; }
+
+/* ---------- Landing look on every page (owner, 2026-11-29: the landing page is the design reference) ---------- */
+:root { --u-radius: 20px; --u-radius-md: 16px; --u-radius-sm: 12px; --landing-navy: #003865; --landing-line: #dfe6ee;
+  --landing-shadow: 0 1px 2px rgba(11,42,74,.05), 0 18px 40px -24px rgba(11,42,74,.28);
+  --landing-lift: 0 1px 2px rgba(11,42,74,.07), 0 24px 44px -22px rgba(11,42,74,.36);
+  --landing-press: 0 1px 2px rgba(11,42,74,.12), 0 9px 18px -10px rgba(11,42,74,.5); }
+
+html body:not(:has([class*="rise-"])) main .card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .list:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learning-search:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-controls:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-related:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-empty:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .development-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .development-stage:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .leadership-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .style-tile:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .style-page:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .workplace-featured article:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .workplace-resources li:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .planner-step:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .planner-plan:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .planner-option:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .moment:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .moment-situation:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .moment-result:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learning-context:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .notice:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .ask-page form:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .lesson-practice:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .leadership-why:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .slide:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .family-picker:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main article[class*='card' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='card' i]:is(section, article, li, a, div):not([class*='cards' i]):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main aside[class*='panel' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='Panel']:is(section, aside, div):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='tile' i]:is(li, a, article, div):not([class*='tiles' i]):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main form[class*='search' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main section[class*='featured' i]:not(.dsd-home *, .dsd-home, .sr-only) {
+  border: 1px solid var(--landing-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--landing-shadow) !important;
+}
+html body:not(:has([class*="rise-"])) main .card:not(.dsd-home *, .dsd-home, .sr-only):has(a):hover,
+html body:not(:has([class*="rise-"])) main .discovery-card:not(.dsd-home *, .dsd-home, .sr-only):has(a):hover,
+html body:not(:has([class*="rise-"])) main .development-card:not(.dsd-home *, .dsd-home, .sr-only):has(a):hover,
+html body:not(:has([class*="rise-"])) main .leadership-card:not(.dsd-home *, .dsd-home, .sr-only):has(a):hover,
+html body:not(:has([class*="rise-"])) main .style-tile:not(.dsd-home *, .dsd-home, .sr-only):has(a):hover,
+html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only):has(a):hover,
+html body:not(:has([class*="rise-"])) main [class*='card' i]:is(article, li, a, div):not([class*='cards' i]):not(.dsd-home *, .dsd-home, .sr-only):has(a):hover,
+html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only):hover { transform: translateY(-2px); box-shadow: var(--landing-lift) !important; }
+html body:not(:has([class*="rise-"])) main .card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .development-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .leadership-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only) { background-color: #fff; transition: transform .18s ease, box-shadow .18s ease; }
+html body:not(:has([class*="rise-"])) main .list:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .workplace-resources:not(.dsd-home *, .dsd-home, .sr-only) { overflow: hidden; }
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff; padding-inline: 16px; overflow: hidden; }
+html body:not(:has([class*="rise-"])) main summary:not(.dsd-home *, .dsd-home, .sr-only) { min-height: 44px; display: list-item; align-content: center; padding-block: 10px; }
+
+/* Buttons: rounded, with the soft raised shadow of the landing page. */
+html body:not(:has([class*="rise-"])) main .button:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main button:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main .chip-button:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main .choice:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main .tool:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main a[class*='button' i]:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main a[class*='Button']:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main .versions a:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main .lo-depth-tabs [role='tab']:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary),
+html body:not(:has([class*="rise-"])) main .discovery-alphabet a:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary) {
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--landing-navy) 26%, #fff) !important;
+  box-shadow: var(--landing-press) !important;
+  min-height: 44px;
+  padding-inline: 20px;
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+html body:not(:has([class*="rise-"])) main .button:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main button:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main .chip-button:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main .choice:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main .tool:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main a[class*='button' i]:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main a[class*='Button']:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main .versions a:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main .lo-depth-tabs [role='tab']:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
+html body:not(:has([class*="rise-"])) main .discovery-alphabet a:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled) { transform: translateY(-1px); }
+html body:not(:has([class*="rise-"])) main .button:not(.secondary, .danger):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main button[type='submit']:not(.secondary, .danger, .linklike):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main button[class*='submit' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main button.button:not(.secondary, .danger):not(.dsd-home *, .dsd-home, .sr-only) {
+  background: var(--landing-navy) !important; border-color: var(--landing-navy) !important; color: #fff !important;
+}
+html body:not(:has([class*="rise-"])) main .button.secondary:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main a.button.secondary:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff !important; color: var(--landing-navy) !important; }
+html body:not(:has([class*="rise-"])) main .button.secondary:not(.dsd-home *, .dsd-home, .sr-only):hover, html body:not(:has([class*="rise-"])) main [class*='actions' i] button:not([type='submit']):not(.dsd-home *, .dsd-home, .sr-only):hover { background: var(--landing-navy) !important; color: #fff !important; }
+html body:not(:has([class*="rise-"])) main .button[aria-disabled='true']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main button:disabled:not(.dsd-home *, .dsd-home, .sr-only) { box-shadow: none !important; transform: none; }
+
+/* Fields and chips. */
+html body:not(:has([class*="rise-"])) main input[type='text']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input[type='search']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input[type='email']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input[type='url']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input[type='password']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input:not([type]):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main select:not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 999px !important; padding-inline: 18px; }
+html body:not(:has([class*="rise-"])) main textarea:not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 16px !important; }
+html body:not(:has([class*="rise-"])) main .pill:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .article-tag:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-kind:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='badge' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='chip' i]:is(span, li):not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 999px !important; }
+html body:not(:has([class*="rise-"])) main figure img:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main img[class*='cover' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main video:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .training-hero:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='cover' i] img:not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 16px !important; }
+html body:not(:has([class*="rise-"])) main .hero[class*='research' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main header[class*='hero' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='intro' i]:is(header, div)[class*='panel' i]:not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 20px !important; }
+html body:not(:has([class*="rise-"])) main table:not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 16px !important; overflow: hidden; }
+
+/* Section headings carry the landing page's short green accent instead of boxes with coloured lids. */
+html body:not(:has([class*="rise-"])) main .card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-controls:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learning-search:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .development-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .workplace-featured article:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .ask-page form:not(.dsd-home *, .dsd-home, .sr-only) { border-top-width: 1px !important; }
+
+@media (prefers-reduced-motion: reduce) { html body:not(:has([class*="rise-"])) main .button:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main button:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .chip-button:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .choice:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .tool:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main a[class*='button' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main a[class*='Button']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .versions a:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .lo-depth-tabs [role='tab']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-alphabet a:not(.dsd-home *, .dsd-home, .sr-only), html body:not(:has([class*="rise-"])) main .card:not(.dsd-home *, .dsd-home, .sr-only) { transition: none; transform: none; } }
+@media (forced-colors: active) { html body:not(:has([class*="rise-"])) main .card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .list:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learning-search:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-controls:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-related:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-empty:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .development-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .development-stage:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .leadership-card:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .style-tile:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .style-page:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .workplace-featured article:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .workplace-resources li:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .planner-step:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .planner-plan:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .planner-option:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .moment:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .moment-situation:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .moment-result:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .learning-context:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .notice:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .ask-page form:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .lesson-practice:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .leadership-why:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .slide:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .family-picker:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main article[class*='card' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='card' i]:is(section, article, li, a, div):not([class*='cards' i]):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main aside[class*='panel' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='Panel']:is(section, aside, div):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main [class*='tile' i]:is(li, a, article, div):not([class*='tiles' i]):not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main form[class*='search' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main section[class*='featured' i]:not(.dsd-home *, .dsd-home, .sr-only), html body:not(:has([class*="rise-"])) main .button:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main button:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .chip-button:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .choice:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .tool:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main a[class*='button' i]:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main a[class*='Button']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .versions a:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .lo-depth-tabs [role='tab']:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main .discovery-alphabet a:not(.dsd-home *, .dsd-home, .sr-only) { border: 1px solid CanvasText !important; } }
+
+/* ---------- Design B: photo header, white page, raised cards (owner, 2026-11-29) ---------- */
+html body main:has(.pac-band) { background: #fff; }
+html body main .pac-band { display: grid; grid-template-columns: 1.05fr .95fr; margin: 0 calc(50% - 50vw) 32px; background: #003865; border-bottom: 6px solid #78BE21; border-radius: 0 !important; }
+html body main .pac-band-text { align-self: center; padding: 48px 40px 48px max(24px, calc((100vw - 1040px) / 2)); }
+html body main .pac-band h1 { color: #fff; margin: 0 0 14px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.15; font-weight: 650; max-width: 18ch; }
+html body main .pac-band p { color: #e3eef8; margin: 0; font-size: 1.15rem; line-height: 1.5; max-width: 40ch; }
+html body main .pac-band-picture { width: 100%; height: 100%; min-height: 240px; max-height: 340px; object-fit: cover; border-radius: 0 !important; }
+html body main .pac-more { margin: 0 0 28px; max-width: 70ch; }
+html body main .pac-more summary { cursor: pointer; font-weight: 650; color: #003865; }
+@media (max-width: 800px) {
+  html body main .pac-band { grid-template-columns: minmax(0, 1fr); }
+  html body main .pac-band-text { padding: 28px 20px; }
+  html body main .pac-band-picture { order: -1; min-height: 0; max-height: 200px; }
+}
+
+/* Learn: pictures on the three ways in, and the link rows as rounded buttons. */
+html body main .learn-explore a::before { content: ""; display: block; aspect-ratio: 3 / 2; margin: -4px -4px 14px; border-radius: 16px; background: center / cover no-repeat url("/images/home/featured-leadership-v2.4k.webp"); }
+html body main .learn-explore > :nth-child(2) a::before, html body main .learn-explore a:nth-child(2)::before { background-image: url("/images/home/research.jpg"); }
+html body main .learn-explore > :nth-child(3) a::before, html body main .learn-explore a:nth-child(3)::before { background-image: url("/images/water/01.webp"); }
+html body main .learning-page > p:has(> a) { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0; margin-block: 0 14px; }
+html body main .learning-page > p:has(> a) > a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; font-size: 1rem; font-weight: 600; color: #003865; background: #fff; border: 1.5px solid #c3d0dd; border-radius: 999px !important; text-decoration: none; box-shadow: 0 8px 16px -10px rgba(11, 42, 74, .55); }
+html body main .learning-page > p:has(> a) > a:hover { background: #003865; color: #fff; }

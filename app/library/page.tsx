@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/page-band";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
 import { databaseConfigured, sql } from "@/lib/db";
@@ -34,8 +35,8 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
 
   return <div className="shell">
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
-    <h1>{selected ? selected.title : "Library"}</h1>
-    <p className="reading">Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</p>
+    {!selected && !query ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
+    <p className="reading">Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.</p></>}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
     <p className="meta">This view includes learning resources and published program references. Check each source’s purpose and authority before applying it.</p>
     <form action="/library" role="search" style={{ maxWidth: "40rem" }}>
