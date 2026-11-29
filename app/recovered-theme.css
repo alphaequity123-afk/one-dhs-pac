@@ -542,7 +542,7 @@ html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"
   color: #43566a !important; font-size: clamp(1.1rem, 1.6vw, 1.3rem) !important; line-height: 1.5 !important;
 }
 /* Titles that sit straight in the page (no header block): the green rule goes under the line. */
-html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main :not(header, .page-intro .wrap) > h1 + p:not(.article-meta, .crumbs) {
+html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main h1 + p:not(.article-meta, .crumbs):not(header *):not(.page-intro *) {
   padding-bottom: 28px; margin-bottom: 32px !important; border-bottom: 6px solid #78BE21;
 }
 
@@ -551,7 +551,7 @@ html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"
 html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main :is(.crumbs, nav[aria-label="Breadcrumb"]) a { color: #005793; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Rounded raised white cards. */
-html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main :is(.panel, .reading-panel, .dsd-resource-list article, .dsd-work-card, .action-list, .notice:not(.notice--warn):not(.notice--stop), section.rounded-xl, article.rounded-xl, div.rounded-xl.border, .community-story, aside) {
+html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main :is(.panel, .reading-panel, .dsd-resource-list article, .dsd-work-card, .action-list, .notice:not(.notice--warn):not(.notice--stop), section.rounded-xl, article.rounded-xl, div.rounded-xl.border, .community-story) {
   background: #fff !important; border: 1px solid #dfe6ee !important; border-radius: 20px !important;
   box-shadow: 0 1px 2px rgba(11,42,74,.05), 0 18px 40px -24px rgba(11,42,74,.28) !important;
 }
