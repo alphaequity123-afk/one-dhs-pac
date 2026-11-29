@@ -498,3 +498,7 @@ html body main .learn-explore > :nth-child(3) a::before, html body main .learn-e
 html body main .learning-page > p:has(> a) { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0; margin-block: 0 14px; }
 html body main .learning-page > p:has(> a) > a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; font-size: 1rem; font-weight: 600; color: #003865; background: #fff; border: 1.5px solid #c3d0dd; border-radius: 999px !important; text-decoration: none; box-shadow: 0 8px 16px -10px rgba(11, 42, 74, .55); }
 html body main .learning-page > p:has(> a) > a:hover { background: #003865; color: #fff; }
+
+html body:has(.pac-band) { background: #fff; }
+html body main:has(.pac-band) .crumbs { margin-block: 12px; }
+html body main:has(> .pac-band:first-child), html body main:has(.pac-band) { padding-top: 0; }
