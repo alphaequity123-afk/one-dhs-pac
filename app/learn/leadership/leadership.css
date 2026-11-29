@@ -198,3 +198,7 @@
 .equity-bar[data-palette] .equity-chip a:hover::before, .equity-bar[data-palette] .equity-chip a:focus-visible::before { background: #fff; box-shadow: none; }
 .equity-bar[data-palette] .equity-chip a:hover::after, .equity-bar[data-palette] .equity-chip a:focus-visible::after { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .equity-bar[data-palette] .equity-chip a { transition: none; } }
+
+.equity-courses { margin: .5rem 0 1rem; padding-left: 1.6rem; columns: 16rem; }
+.equity-courses li { break-inside: avoid; }
+.equity-courses a { display: inline-block; min-height: 44px; padding: .6rem 0; }

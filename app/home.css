@@ -84,7 +84,9 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .dsd-home .home-guide { margin: 8px 0 0; }
 .dsd-home .home-guide-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--od-link); font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 640px) { .dsd-home .pilot-task-fields { grid-template-columns: 1fr auto; } }
-@media (min-width: 760px) { .dsd-home .pilot-pathways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Four tiles: two across, then all four on wide screens. */
+@media (min-width: 760px) { .dsd-home .pilot-pathways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .dsd-home .pilot-pathways { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .od.dsd-home{margin-top:0;background:#f3f5f8!important;--collection-surface:#e5edf6;--collection-border:#cdd7e2;--collection-accent:#a9bbce;--od-line:#cdd7e2;--od-soft:#e5edf6;--od-muted:#43566a}
 .od .home-hero{background:inherit}
@@ -194,3 +196,9 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .dsd-home .pilot-date > span { display: block; margin-bottom: 2px; padding: 2px 0; background: var(--u-navy); color: #fff; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
 .dsd-home .pilot-date strong { color: var(--u-navy); }
 @media (prefers-reduced-motion: reduce) { .dsd-home .pilot-pathways li, .home-zone li a, .dsd-home .pilot-list a::after { transition: none; } }
+.od .home-title p.home-tagline{color:var(--od-ink,#003865);font-size:1.4rem;font-weight:600;margin:0 0 10px}
+
+/* Introduction video under the landing picture. */
+.home-intro{max-width:960px;margin:28px auto;padding:0 20px}
+.home-intro h2{color:#003865;font-size:1.4rem;margin:0 0 12px}
+.home-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f5f8;border:1px solid #cdd7e2;border-radius:8px}
