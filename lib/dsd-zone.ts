@@ -8,6 +8,8 @@ export function dsdZoneRewrites(origin?: string) {
   const base = url.origin;
   return {
     beforeFiles: [
+      // These Amplify Equity pages live in the division program; without this the agency's Amplify route answers "not found".
+      ...['ideas', 'co-leads', 'well-being'].map(page => ({ source: `/one-dsd/amplify/${page}`, destination: `${base}/one-dsd/amplify/${page}` })),
       { source: '/dsd-static/:path*', destination: `${base}/dsd-static/:path*` },
       { source: '/dsd-api/ask', destination: `${base}/api/ask` },
       // The Equity Analysis Toolkit links to these two planning tools, which the original app supplies; this app's own
