@@ -10,3 +10,10 @@ export const EQUITY_ZONES: EquityZone[] = [
   { id: "foundation", label: "Strong foundation, used with care", note: "Builds equity when its blind spot is watched.", styles: ["transformational", "adaptive-situational", "empowering", "shared", "servant", "coaching", "ethical"] },
   { id: "advances", label: "Most directly advances equity", note: "Changes systems and daily experience.", styles: ["transformative", "inclusive"] },
 ];
+
+/** One video course per style, numbered in the order of the scale. The course pages come from the program application. */
+const COURSE_ORDER = EQUITY_ZONES.flatMap(zone => zone.styles);
+export function styleCourseHref(slug: string) {
+  const position = COURSE_ORDER.indexOf(slug);
+  return position < 0 ? null : `/courses/ls-${String(position + 1).padStart(2, "0")}-${slug}`;
+}
