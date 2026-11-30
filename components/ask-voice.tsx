@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./ask-voice.css";
+import { captureScreen } from "@/lib/ask/screen-context";
 
 /**
  * Spoken Ask (owner, 2026-11-30): a live conversation with the program's guide. People can talk or type,
@@ -110,6 +111,7 @@ export function AskVoice() {
 
     const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/ask/live`);
     socket.current = ws;
+    ws.onopen = () => { let screen; try { screen = captureScreen(); } catch { screen = undefined; } ws.send(JSON.stringify({ type: "start", screen: screen ?? null })); };
     ws.onmessage = event => {
       let m: { type: string; text?: string; data?: string; speaker?: string; items?: { title: string; href: string }[]; status?: string; reason?: string };
       try { m = JSON.parse(String(event.data)); } catch { return; }
