@@ -47,6 +47,12 @@ export function AskVoice() {
   const [holding, setHolding] = useState(false);
   const modeRef = useRef<"hands-free" | "hold">("hands-free");
   const holdingRef = useRef(false);
+  // Take turns (owner, 2026-11-30): the microphone pauses while the guide answers, then opens again.
+  const [guideSpeaking, setGuideSpeaking] = useState(false);
+  const guideSpeakingRef = useRef(false);
+  const playingRef = useRef(false);
+  const reopenAt = useRef(0);
+  const micOpen = () => modeRef.current === "hold" ? holdingRef.current : !guideSpeakingRef.current && !playingRef.current && Date.now() > reopenAt.current;
   const socket = useRef<WebSocket | null>(null);
   const mic = useRef<{ stream: MediaStream; context: AudioContext } | null>(null);
   const player = useRef<{ context: AudioContext; node: AudioWorkletNode } | null>(null);
@@ -91,7 +97,11 @@ export function AskVoice() {
       await playback.audioWorklet.addModule("/ask-voice/playback-worklet.js");
       const node = new AudioWorkletNode(playback, "ask-playback");
       node.connect(playback.destination);
-      node.port.onmessage = event => setStatus(current => (current === "listening" || current === "responding") ? (event.data === "playing" ? "responding" : "listening") : current);
+      node.port.onmessage = event => {
+        playingRef.current = event.data === "playing";
+        if (!playingRef.current) reopenAt.current = Math.max(reopenAt.current, Date.now() + 700);
+        setStatus(current => (current === "listening" || current === "responding") ? (event.data === "playing" || guideSpeakingRef.current ? "responding" : "listening") : current);
+      };
       player.current = { context: playback, node };
     } catch {
       setNotice("Spoken answers are not supported in this browser. Please use Chrome or Edge, or type your question below.");
@@ -104,7 +114,7 @@ export function AskVoice() {
       const context = new AudioContext();
       await context.audioWorklet.addModule("/ask-voice/capture-worklet.js");
       const capture = new AudioWorkletNode(context, "ask-capture");
-      capture.port.onmessage = event => { if (!mutedRef.current && (modeRef.current !== "hold" || holdingRef.current)) send({ type: "audio", data: toBase64(event.data as ArrayBuffer) }); };
+      capture.port.onmessage = event => { if (!mutedRef.current && micOpen()) send({ type: "audio", data: toBase64(event.data as ArrayBuffer) }); };
       context.createMediaStreamSource(stream).connect(capture);
       mic.current = { stream, context };
       haveMic = true;
@@ -117,10 +127,15 @@ export function AskVoice() {
     socket.current = ws;
     ws.onopen = () => { let screen; try { screen = captureScreen(); } catch { screen = undefined; } ws.send(JSON.stringify({ type: "start", mode: modeRef.current, screen: screen ?? null })); };
     ws.onmessage = event => {
-      let m: { type: string; text?: string; data?: string; speaker?: string; spoken?: boolean; items?: { title: string; href: string }[]; status?: string; reason?: string };
+      let m: { type: string; speaking?: boolean; text?: string; data?: string; speaker?: string; spoken?: boolean; items?: { title: string; href: string }[]; status?: string; reason?: string };
       try { m = JSON.parse(String(event.data)); } catch { return; }
       if (m.type === "ready") { if (m.speaker) setSpeaker(m.speaker); setStatus("listening"); if (!haveMic) typeBox.current?.focus(); if (m.spoken === false) setNotice("Answers appear in writing for now; spoken answers start once the program's voice is connected."); }
       else if (m.type === "audio" && m.data) player.current?.node.port.postMessage(toFloat32(m.data));
+      else if (m.type === "turn") {
+        guideSpeakingRef.current = Boolean(m.speaking); setGuideSpeaking(Boolean(m.speaking));
+        if (m.speaking) setStatus(current => current === "listening" ? "responding" : current);
+        else { reopenAt.current = Date.now() + 800; if (!playingRef.current) setStatus(current => current === "responding" ? "listening" : current); }
+      }
       else if (m.type === "interrupted") { player.current?.node.port.postMessage("clear"); lastWho.current = null; }
       else if (m.type === "you" && m.text) add("you", m.text);
       else if (m.type === "guide" && m.text) add("guide", m.text);
@@ -141,6 +156,11 @@ export function AskVoice() {
     holdingRef.current = true; setHolding(true);
     player.current?.node.port.postMessage("clear"); lastWho.current = null;
     send({ type: "talkStart" });
+  }
+  function stopSpeaking() {
+    player.current?.node.port.postMessage("clear"); lastWho.current = null;
+    guideSpeakingRef.current = false; setGuideSpeaking(false); playingRef.current = false; reopenAt.current = Date.now() + 300;
+    send({ type: "stopSpeaking" }); setStatus(current => current === "responding" ? "listening" : current);
   }
   function talkEnd() {
     if (!holdingRef.current) return;
@@ -184,7 +204,7 @@ export function AskVoice() {
 
     {!active ? <fieldset className="ask-voice-mode">
       <legend>How should it listen?</legend>
-      <label><input type="radio" name="ask-voice-mode" checked={mode === "hands-free"} onChange={() => chooseMode("hands-free")} /> Wait until I finish. Pause for about two seconds when you are done, and it will answer.</label>
+      <label><input type="radio" name="ask-voice-mode" checked={mode === "hands-free"} onChange={() => chooseMode("hands-free")} /> Take turns. Say everything you want to say, then pause. It answers in full, and listens again when it has finished speaking.</label>
       <label><input type="radio" name="ask-voice-mode" checked={mode === "hold"} onChange={() => chooseMode("hold")} /> Hold to talk. It listens only while you hold the talk button or the space bar.</label>
     </fieldset> : null}
 
@@ -198,10 +218,11 @@ export function AskVoice() {
           onContextMenu={event => event.preventDefault()}>{holding ? "Listening — release when done" : "Hold to talk"}</button> : null}
         {micAvailable && mode !== "hold" ? <button type="button" onClick={toggleMute} aria-pressed={muted}>{muted ? "Unmute" : "Mute"}</button> : null}
         {micAvailable ? <button type="button" onClick={switchToTyping}>Switch to typing</button> : null}
+        {guideSpeaking || status === "responding" ? <button type="button" onClick={stopSpeaking}>Stop speaking</button> : null}
         <button type="button" onClick={end}>End conversation</button>
       </>}
       {lines.length ? <button type="button" onClick={clear}>Clear conversation</button> : null}
-      <span className="ask-voice-status" role="status">{status === "listening" && muted ? "Muted" : status === "listening" && mode === "hold" && !holding ? "Ready — hold the button to talk" : STATUS_TEXT[status]}</span>
+      <span className="ask-voice-status" role="status">{status === "listening" && muted ? "Muted" : status === "listening" && mode === "hold" && !holding ? "Ready — hold the button to talk" : status === "responding" && mode !== "hold" ? "Answering — your microphone is paused" : STATUS_TEXT[status]}</span>
     </div>
     {notice ? <p className="ask-voice-notice" role="alert">{notice}</p> : null}
 
