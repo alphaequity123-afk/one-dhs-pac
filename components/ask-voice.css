@@ -36,3 +36,22 @@
 .ask-voice-mode input { margin-top: .3rem; flex: none; width: 1.1rem; height: 1.1rem; }
 .ask-voice-hold { touch-action: none; user-select: none; -webkit-user-select: none; min-width: 12rem; }
 .ask-voice-hold[aria-pressed="true"] { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Compact, modern controls (owner, 2026-11-30). Text stays at the site's 16px; targets stay at least 36px. */
+.ask-voice .ask-voice-controls { gap: 8px; }
+.ask-voice button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; height: 36px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid #c5cfda; background: #fff; color: #1f2d3d; font-weight: 500; line-height: 1;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .06); transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+.ask-voice button:hover { background: #f4f7fa; border-color: #9fb0c2; }
+.ask-voice button:active { box-shadow: none; }
+.ask-voice button[aria-pressed="true"] { background: #e8eef5; color: #003865; border-color: #003865; }
+.ask-voice .ask-voice-primary { background: #003865; border-color: #003865; color: #fff; }
+.ask-voice .ask-voice-primary:hover { background: #0b4a80; border-color: #0b4a80; }
+.ask-voice .ask-voice-hold { min-width: 0; padding: 0 18px; }
+.ask-voice .ask-voice-hold[aria-pressed="true"] { background: #78BE21; border-color: #5e9a17; color: #10230a; outline: none; box-shadow: 0 0 0 3px rgba(120, 190, 33, .3); }
+.ask-voice button svg { width: 16px; height: 16px; }
+.ask-voice-status { color: #4a5a6b; margin-left: 4px; }
+@media (prefers-reduced-motion: reduce) { .ask-voice button { transition: none; } }
