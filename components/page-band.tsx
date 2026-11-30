@@ -17,3 +17,22 @@ export function PageBand({ title, lead, image, children }: { title: ReactNode; l
     {children ? <details className="pac-more"><summary>Read more</summary>{children}</details> : null}
   </>;
 }
+
+const PICTURES = ["/images/home/learn.jpg", "/images/home/research.jpg", "/images/home/communities.jpg", "/images/home/apply-a-tool.jpg", "/images/home/water-we-swim-in.jpg", "/images/water/01.webp", "/images/water/02.webp"];
+
+/** A steady picture for a page with none of its own: the same page always gets the same picture. */
+export function bandPicture(seed: string) {
+  let n = 0;
+  for (const c of seed) n = (n * 31 + c.charCodeAt(0)) >>> 0;
+  return PICTURES[n % PICTURES.length];
+}
+
+/** One short line for under the title; the rest of the introduction goes under "Read more". */
+export function splitLead(text: string | null | undefined): { lead: string; rest: string } {
+  const clean = (text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= 170) return { lead: clean, rest: "" };
+  const m = clean.match(/^(.{25,170}?[.!?])\s+(.+)$/);
+  if (m) return { lead: m[1], rest: m[2] };
+  const cut = clean.slice(0, 150).replace(/\s+\S*$/, "");
+  return { lead: cut + "…", rest: clean };
+}

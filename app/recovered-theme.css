@@ -512,3 +512,30 @@ html body:not(#x):not(#y) main .pac-band { background: #fff !important; }
 html body:not(#x):not(#y) main .pac-band :is(h1, h1 *) { color: #003865 !important; }
 html body:not(#x):not(#y) main .pac-band :is(p, .pac-band-text > p) { color: #43566a !important; }
 html body:not(#x):not(#y) main .pac-band-text::before { content: ""; display: block; width: 64px; height: 7px; border-radius: 9px; background: #78BE21; margin-bottom: 18px; }
+
+
+/* ---------- Hover descriptions and clean cards on inner pages (owner, 2026-11-29) ---------- */
+/* A described link keeps only its name on the page; the description stays readable to screen readers. */
+html body main a[data-hint-kind="own"] > :is(span, p, small):not(.discovery-kind),
+html body main :is(li, article):has(> :is(h2, h3, h4, strong) > a[data-hint-kind="card"], > a[data-hint-kind="card"]:first-child) > p:not(:has(a, button, input, select, textarea)) {
+  position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+  overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+}
+html body main a[data-hint] { text-decoration-thickness: from-font; }
+#link-hint { position: fixed; z-index: 1000; max-width: min(22rem, calc(100vw - 24px)); background: #fff; color: #1d2b3a;
+  border-radius: 14px; border-top: 4px solid #78BE21; padding: .8rem 1rem .9rem; font-size: .95rem; line-height: 1.45; font-weight: 400;
+  box-shadow: 0 1px 2px rgba(11,42,74,.08), 0 18px 40px -16px rgba(11,42,74,.45); pointer-events: none; }
+#link-hint[hidden] { display: none; }
+#link-hint .hint-tap { display: block; margin-top: .45rem; font-size: .85rem; font-weight: 700; color: #003865; }
+
+/* Choice cards on the workplace practice pages: rounded and raised, no box lines. */
+html body main .workplace-explore .explore-choices a { border: 0 !important; border-radius: 20px; background: #fff; color: #003865; font-weight: 700;
+  text-decoration: none; padding: 1.15rem 1.3rem; box-shadow: var(--landing-shadow); transition: box-shadow .15s ease, transform .15s ease; }
+html body main .workplace-explore .explore-choices a:hover, html body main .workplace-explore .explore-choices a:focus-visible { box-shadow: var(--landing-lift); transform: translateY(-2px); }
+html body main .workplace-explore .explore-tool { border-top: 0 !important; background: #fff; border-radius: 20px; padding: 1.4rem 1.5rem; box-shadow: var(--landing-shadow); }
+html body main .workplace-explore .explore-scenario { border-left-color: #78BE21; }
+html body main .pac-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+
+/* Topic pages: titles only on the resource cards. */
+html body main .discovery-card h3 { margin-block: .35rem 0; }
+html body main .discovery-card .discovery-kind { font-size: .8rem; letter-spacing: .02em; color: #43566a; }
