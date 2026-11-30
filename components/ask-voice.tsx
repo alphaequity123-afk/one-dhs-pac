@@ -113,9 +113,9 @@ export function AskVoice() {
     socket.current = ws;
     ws.onopen = () => { let screen; try { screen = captureScreen(); } catch { screen = undefined; } ws.send(JSON.stringify({ type: "start", screen: screen ?? null })); };
     ws.onmessage = event => {
-      let m: { type: string; text?: string; data?: string; speaker?: string; items?: { title: string; href: string }[]; status?: string; reason?: string };
+      let m: { type: string; text?: string; data?: string; speaker?: string; spoken?: boolean; items?: { title: string; href: string }[]; status?: string; reason?: string };
       try { m = JSON.parse(String(event.data)); } catch { return; }
-      if (m.type === "ready") { if (m.speaker) setSpeaker(m.speaker); setStatus("listening"); if (!haveMic) typeBox.current?.focus(); }
+      if (m.type === "ready") { if (m.speaker) setSpeaker(m.speaker); setStatus("listening"); if (!haveMic) typeBox.current?.focus(); if (m.spoken === false) setNotice("Answers appear in writing for now; spoken answers start once the program's voice is connected."); }
       else if (m.type === "audio" && m.data) player.current?.node.port.postMessage(toFloat32(m.data));
       else if (m.type === "interrupted") { player.current?.node.port.postMessage("clear"); lastWho.current = null; }
       else if (m.type === "you" && m.text) add("you", m.text);
@@ -123,6 +123,7 @@ export function AskVoice() {
       else if (m.type === "turnComplete") lastWho.current = null;
       else if (m.type === "links" && m.items) setLinks(current => [...current, ...m.items!.filter(item => !current.some(c => c.href === item.href))].slice(-12));
       else if (m.type === "status" && m.status === "reconnecting") setStatus("reconnecting");
+      else if (m.type === "voiceUnavailable") setNotice("The voice could not finish this answer. The written answer is in the conversation below.");
       else if (m.type === "ended") setNotice(m.reason === "limit" ? "This conversation reached its 15-minute limit. You can start a new one at any time." : "The conversation stopped unexpectedly. Please start it again, or type your question below.");
     };
     ws.onclose = () => { setStatus(current => current === "idle" ? current : "ended"); teardown(); };
