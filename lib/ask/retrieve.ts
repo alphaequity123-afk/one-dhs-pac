@@ -10,7 +10,7 @@ import { workplaceEvidence } from "../workplace/evidence";
 import { revisedEvidence } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
-import { embed, aiConfigured } from "./openai";
+import { embed, semanticSearchConfigured } from "./openai";
 
 export type RetrievedPassage = {
   passageId: number;
@@ -46,7 +46,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   if(!options.collections?.length&&!options.tiers?.length){const namedStarted=performance.now();const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false,timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};}
   const embeddingStarted = performance.now();
   let vector: number[] | null = null;
-  if (aiConfigured()) {
+  if (semanticSearchConfigured()) {
     try { [vector] = await embed([question]); } catch (error) { console.error("question embedding failed; keyword search only", error); }
   }
   const embeddingMs = Math.round(performance.now() - embeddingStarted);

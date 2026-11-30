@@ -8,6 +8,8 @@ import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource } from "@/lib/kb/resources";
 import { AskForm } from "@/components/ask-form";
 import { AutoAsk } from "@/components/auto-ask";
+import { AskLiveGemini } from "@/components/ask-live-gemini";
+import { askLiveEnabled } from "@/lib/ask/live";
 
 export const metadata = { title: "Ask" };
 
@@ -55,5 +57,6 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {learningTopic ? <p>Learning context: <Link href={racismLesson ? lessonHref(racismLesson.id) : learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {racismLesson ? racismLesson.title : learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
     <AskForm key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {q && !draft ? <AutoAsk /> : null}
+    {askLiveEnabled() ? <AskLiveGemini /> : null}
   </div>;
 }

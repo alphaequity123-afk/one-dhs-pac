@@ -3,13 +3,13 @@ import { revisedSearchHit } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "./text";
 import { staffVisible } from "./staff-visibility";
-import { aiConfigured, embed } from "@/lib/ask/openai";
+import { semanticSearchConfigured, embed } from "@/lib/ask/openai";
 
 /** Filter before ranking and limiting, so background material cannot crowd out visible results. */
 export async function searchLibrary(question: string, collection?: string, includeReferences = false) {
   const db = sql();
   let vector: number[] | null = null;
-  if (aiConfigured()) {
+  if (semanticSearchConfigured()) {
     try { [vector] = await embed([question]); } catch (error) { console.error("library search: meaning-based search unavailable, using keyword search", error instanceof Error ? error.message : error); }
   }
   const embedding = vector ? `[${vector.join(",")}]` : null;

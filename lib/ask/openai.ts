@@ -1,6 +1,22 @@
 import "server-only";
+import { GEMINI_MODELS, geminiConfigured, geminiEmbed, geminiIndexReady, geminiRespond, geminiRespondStream } from "./gemini";
 
 const BASE = "https://api.openai.com/v1";
+
+/**
+ * One setting moves all of Ask to one company: AI_PROVIDER=openai (default) or AI_PROVIDER=gemini. In Gemini mode
+ * no OpenAI call is made at all: answers, reranking, search and voice all use Gemini. Search uses meaning-based
+ * matching only once the knowledge base has a Gemini index (GEMINI_INDEX_READY=true); until then it uses keywords.
+ */
+export function askProvider(): "openai" | "gemini" {
+  const choice = process.env.AI_PROVIDER || process.env.ASK_PROVIDER;
+  return choice === "gemini" && geminiConfigured() ? "gemini" : "openai";
+}
+
+/** Whether a question can be matched by meaning against the stored index with the current company's embeddings. */
+export function semanticSearchConfigured(): boolean {
+  return askProvider() === "gemini" ? geminiIndexReady() : Boolean(process.env.OPENAI_API_KEY);
+}
 
 function key(): string {
   const k = process.env.OPENAI_API_KEY;
@@ -9,14 +25,14 @@ function key(): string {
 }
 
 export function aiConfigured(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY);
+  return askProvider() === "gemini" ? geminiConfigured() : Boolean(process.env.OPENAI_API_KEY);
 }
 
 export const MODELS = {
   embedding: () => process.env.EMBEDDING_MODEL || "text-embedding-3-small",
   // The same current model the One DSD program uses; it reads about 1,050,000 tokens in one request.
-  answer: () => process.env.ASK_MODEL || "gpt-5.6-sol",
-  rerank: () => process.env.RERANK_MODEL || "gpt-4.1-mini",
+  answer: () => askProvider() === "gemini" ? GEMINI_MODELS.answer() : process.env.ASK_MODEL || "gpt-5.6-sol",
+  rerank: () => askProvider() === "gemini" ? GEMINI_MODELS.rerank() : process.env.RERANK_MODEL || "gpt-4.1-mini",
 };
 
 async function post<T>(path: string, body: unknown, timeoutMs: number): Promise<T> {
@@ -35,6 +51,11 @@ async function post<T>(path: string, body: unknown, timeoutMs: number): Promise<
 
 export async function embed(texts: string[]): Promise<number[][]> {
   if (!texts.length) return [];
+  if (askProvider() === "gemini") {
+    // Never write or compare Gemini vectors against an index built by another company.
+    if (!geminiIndexReady()) throw new Error("The knowledge base has no Gemini index yet; keyword search only.");
+    return geminiEmbed(texts);
+  }
   const result = await post<{ data: Array<{ index: number; embedding: number[] }> }>("/embeddings", { model: MODELS.embedding(), input: texts.map(t => t.slice(0, 24_000)) }, 60_000);
   return result.data.sort((a, b) => a.index - b.index).map(row => row.embedding);
 }
@@ -47,6 +68,7 @@ function replyText(reply: ResponsesReply): string {
 }
 
 export async function respond(options: { model: string; instructions: string; input: string; json?: boolean; maxOutputTokens?: number; timeoutMs?: number }): Promise<string> {
+  if (askProvider() === "gemini") return geminiRespond(options);
   const reply = await post<ResponsesReply>("/responses", {
     model: options.model,
     instructions: options.instructions,
@@ -63,6 +85,7 @@ export async function respond(options: { model: string; instructions: string; in
  * `onStart` fires once, before the first words, each time an attempt begins producing text.
  */
 export async function respondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; onDelta: (text: string) => void }): Promise<string> {
+  if (askProvider() === "gemini") return geminiRespondStream(options);
   const response = await fetch(`${BASE}/responses`, {
     method: "POST",
     headers: { authorization: `Bearer ${key()}`, "content-type": "application/json" },
