@@ -32,7 +32,7 @@ export const WATER_SECTIONS = [
   { id: 'follow-through', title: 'Try one change and return to it', paragraphs: [
     'Choose one recurring moment this week. You might answer the direct question before adding reassurance, explain a decision before inviting input, or ask what a good outcome means before opening a template. Notice what you assumed, what you learned and which adjustment is within your responsibility.',
     'Return after using the adjustment. Was the next step clearer? Could someone raise a concern or express a preference? Did their input change anything? What remains uncertain? Seek feedback without pressing someone to educate you or disclose personal information. Keep identifying client and personnel details out of learning notes.',
-    'This is voluntary reflection, not an assessment of anyone’s cultural orientation. Reading it or completing an activity does not prove behavior changed. Progress is in the work: clearer explanations, meaningful choices, barriers addressed and follow-through that people can actually experience.'
+    'This is reflection, not an assessment of anyone’s cultural orientation. Reading it or completing an activity does not prove behavior changed. Progress is in the work: clearer explanations, meaningful choices, barriers addressed and follow-through that people can actually experience.'
   ]},
 ] as const;
 export const WATER_PROMPTS = [

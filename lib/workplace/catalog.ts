@@ -32,7 +32,7 @@ export const WORKPLACE_AREAS = [
     { slug: "dc-t51-working-well-on-a-hybrid-team", purpose: "Support colleagues working across locations." },
     { slug: "dc-t75-handoffs-that-work", purpose: "Clarify the next task and check that a handoff is understood." },
   ] },
-  { id: "feedback-repair", title: "Feedback, disagreement and repair", description: "Work through differences, consider impact and choose a useful next conversation. Voluntary learning and repair do not replace formal workplace processes.", resources: [
+  { id: "feedback-repair", title: "Feedback, disagreement and repair", description: "Work through differences, consider impact and choose a useful next conversation. Formal workplace processes still apply when they are needed.", resources: [
     { slug: "dc-t63-peer-to-peer-feedback", purpose: "Practice giving and receiving feedback with colleagues." },
     { slug: "dc-t64-feedback-across-power-differences", purpose: "Consider how authority affects both offering and receiving feedback." },
     { slug: "dc-t68-when-to-seek-outside-help", purpose: "Recognize when a concern needs support beyond a team conversation." },

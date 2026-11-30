@@ -18,7 +18,7 @@ export default async function ProjectPracticePage() {
     <p className="kicker">Use a question. Try a practice. Learn from the result.</p>
     <h1>Bring learning into the next decision</h1>
     <p className="lede-text">{practice.introduction}</p>
-    <p>Choose a tool that fits your question. Participation is voluntary; there is no required sequence, completion score or reflection submission.</p>
+    <p>Choose a tool that fits your question.</p>
     {unavailable ? <p role="status">The practice resources are temporarily unavailable. Please try again later.</p> : !cards.length ? <p>No practice tools are currently published here.</p> : null}
     <p><Link href="/one-dsd/workplace/project-practice/policy-tools"><strong>HCBS policy and program analysis tools</strong></Link>: six tools for waiver, rate and program changes, with a brief and clarity workbench. They work alongside the Equity Analysis Toolkit and CLAS planning.</p>
     <nav id="choose-practice" className="explore-choices" aria-label="Choose a project practice">

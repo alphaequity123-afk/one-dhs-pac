@@ -69,7 +69,7 @@ export function HcbsTools({ initialTool, initialSection }: { initialTool?: strin
     <header>
       <p className={styles.note}>One DSD Workplace · Project questions and practice</p>
       <h1>HCBS policy and program analysis tools</h1>
-      <p>Six tools for the decisions HCBS colleagues carry every week, plus a workbench that turns a statute, draft or set of notes into a structured brief, a clarity check and a slide outline. They work alongside the Equity Analysis Toolkit and CLAS planning. Participation is voluntary, with no required sequence, score or submission.</p>
+      <p>Six tools for the decisions HCBS colleagues carry every week, plus a workbench that turns a statute, draft or set of notes into a structured brief, a clarity check and a slide outline. They work alongside the Equity Analysis Toolkit and CLAS planning.</p>
       <p className={styles.note}>Your notes stay in this open tab until you download them. Leave out names, PMI numbers and any case, health or personnel details.</p>
       <div className={styles.field}><label htmlFor="role-lens">Perspective</label>
         <select id="role-lens" value={role.id} onChange={e => set('role', e.target.value)}>{ROLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}</select></div>

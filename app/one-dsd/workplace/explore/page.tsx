@@ -16,7 +16,7 @@ export default async function ExploreWorkplacePractice() {
     <h1>A useful pause in the work you do</h1>
     <p><Link href="/one-dsd/workplace/project-practice">Working through a project decision? Explore practical tools and follow-through.</Link></p>
     <p className="lede-text">Choose a situation that feels useful to you. Each short tool stands on its own: notice an assumption, consider another perspective and try a thoughtful next step.</p>
-    <p>Participation is voluntary and individual. Use any tool, in any order, or leave it for another time. There are no completion requirements or reflection submissions on this page. You do not need to read the books first.</p>
+    <p>Use any tool, in any order, whenever it helps.</p>
     {unavailable ? <p role="status">The practice resources are temporarily unavailable. Please try again later.</p> : !cards.length ? <p>No practice tools are currently published here.</p> : null}
     <nav id="top-of-practices" className="explore-choices" aria-label="Choose a practice">
       {cards.map(({item:tool,resource}) => <a key={tool.id} href={`#${tool.id}`}><strong>{resource.title}</strong><span>About {tool.minutes} minutes · {tool.gap}</span></a>)}

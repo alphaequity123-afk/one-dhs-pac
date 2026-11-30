@@ -91,7 +91,7 @@ export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
       </select>
       <div aria-live="polite">{role && <p>{scenario.roles[role]}</p>}</div>
       <ul className="leadership-links" id="reflection-prompts">{scenario.reflection.map(prompt => <li key={prompt}>{prompt}</li>)}</ul>
-      <p id="notes-guidance">Writing is optional. Use a fictional or de-identified example. Your notes stay on this page until you leave or reload it. Download a copy if you want to return to them.</p>
+      <p id="notes-guidance">Use a fictional example or one without names. Download a copy if you want to return to them.</p>
       <div className="leadership-form-row"><label htmlFor="reflection-note">My reflection</label>
         <textarea disabled={!ready} id="reflection-note" aria-describedby="notes-guidance reflection-prompts" value={notes.reflection} onChange={e => changeNote("reflection", e.target.value)} /></div>
     </section>

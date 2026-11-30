@@ -527,7 +527,7 @@ export function downloadDraftFile(
     format === "doc"
       ? new Blob(
           [
-            `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#142230;margin:36pt;}h1{color:#003865;font-size:17pt;border-bottom:2pt solid #78BE21;padding-bottom:6pt;}pre{white-space:pre-wrap;font-family:Calibri,Arial,sans-serif;}</style></head><body><h1>${title}</h1><p><em>${unitShort} People, Access and Culture — Voluntary Preparation Draft (Property of Gary Banks)</em></p><pre>${escaped}</pre></body></html>`,
+            `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#142230;margin:36pt;}h1{color:#003865;font-size:17pt;border-bottom:2pt solid #78BE21;padding-bottom:6pt;}pre{white-space:pre-wrap;font-family:Calibri,Arial,sans-serif;}</style></head><body><h1>${title}</h1><p><em>${unitShort} People, Access and Culture — Working draft</em></p><pre>${escaped}</pre></body></html>`,
           ],
           { type: "application/msword;charset=utf-8" }
         )

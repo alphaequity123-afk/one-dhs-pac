@@ -56,7 +56,7 @@ export function AppliedLearning({ title, slug, path, family }: { title: string; 
       <textarea id={`${id}-perspectives`} rows={3} maxLength={450} value={perspectives} onChange={event => setPerspectives(event.target.value)} />
       <label htmlFor={`${id}-action`}>What would you do next?</label>
       <textarea id={`${id}-action`} rows={3} maxLength={450} value={action} onChange={event => setAction(event.target.value)} />
-      <p className="meta">Your notes stay in this browser tab when you open Ask. Leave out names, case details and other confidential information.</p>
+      <p className="meta">Leave out names and case details.</p>
       {error ? <p role="alert">{error}</p> : null}
       <div><button className="button secondary" type="button" onClick={review}>Review with Ask</button></div>
     </div>
