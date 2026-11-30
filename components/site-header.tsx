@@ -6,10 +6,11 @@ import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
 import { LearningReturn } from "./learning-return";
 
-const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Communities", "/minnesota-communities"]];
+// Owner, 2026-11-30: "Your work" and "Begin with equity" / "Across DHS" are starting points, so they sit on the
+// home page beside the task finder rather than in the menu.
+const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Communities", "/minnesota-communities"]];
 function navigation(short: string) {
   return SECTIONS.map(([label, href]) => {
-    if (short === "One DSD" && href === "/areas") return ["Begin with equity", "/start"];
     if (short !== "One DSD" && href === "/minnesota-communities") return [label, "/library?collection=minnesota-communities"];
     return [label, href];
   });
