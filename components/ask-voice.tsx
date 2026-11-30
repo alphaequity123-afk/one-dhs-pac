@@ -216,13 +216,13 @@ export function AskVoice() {
         <div>
           <input id="ask-voice-typed" ref={typeBox} value={typed} onChange={event => setTyped(event.target.value)} maxLength={2000} autoComplete="off" />
           <button type="submit">Send</button>
-          <input ref={fileInput} type="file" id="ask-voice-file" accept=".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.png,.jpg,.jpeg,.webp" className="ask-voice-hidden" tabIndex={-1} onChange={event => attach(event.target.files?.[0])} />
+          <input ref={fileInput} type="file" id="ask-voice-file" accept=".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" className="ask-voice-hidden" tabIndex={-1} onChange={event => attach(event.target.files?.[0])} />
           <button type="button" onClick={() => fileInput.current?.click()} disabled={attaching} aria-describedby="ask-voice-file-help">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg>
             {attaching ? " Reading…" : " Attach a document"}
           </button>
         </div>
-        <p className="ask-voice-help" id="ask-voice-file-help">Attach a public or de-identified document (up to 20 MB) to talk it through.</p>
+        <p className="ask-voice-help" id="ask-voice-file-help">Attach a Word, PowerPoint, Excel, PDF or text file (up to 20 MB) to talk it through. Please use only public or de-identified material.</p>
       </form> : null}
     </div> : null}
   </section>;
