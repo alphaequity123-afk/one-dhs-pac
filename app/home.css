@@ -211,3 +211,9 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .home-intro-head h2{margin:0;font-size:1.2rem;color:#003865}
 .home-intro-close{min-height:40px;padding:0 16px;border:1px solid #003865;border-radius:999px;background:#fff;color:#003865;font-weight:600;cursor:pointer}
 .home-intro-dialog video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 9rem);background:#000;border-radius:6px}
+
+/* Alignment and dialog fixes (2026-11-30): the opening view shares the page's 1040px column, and the
+   introduction dialog sits in the center of the screen. */
+.od .home-open{max-width:1040px;padding:14px 20px 4px;gap:28px}
+.od .home-open-text h1{font-size:clamp(2rem,3vw,2.5rem)}
+.home-intro-dialog{position:fixed !important;inset:0 !important;margin:auto !important;height:fit-content;max-height:calc(100svh - 1rem)}
