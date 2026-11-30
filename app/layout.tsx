@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { currentOwner } from "@/lib/auth";
 import { currentUnit } from "@/lib/unit";
 import { QualityFeedback } from "@/components/quality-feedback";
+import { LinkHints } from "@/components/link-hints";
 
 export function generateMetadata(): Metadata {
   const unit = currentUnit();
@@ -21,6 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
       <main id="main" tabIndex={-1}>{children}</main>
       <QualityFeedback />
+      <LinkHints />
       <SiteFooter name={unit.name} description={unit.description} />
     </body>
   </html>;
