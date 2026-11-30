@@ -563,3 +563,47 @@ html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"
   html body main h1::before { background: CanvasText !important; }
 }
 html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main h1::after { display: none !important; }
+
+/* ---------- Typography on every page (owner, 2026-11-29, non-negotiable) ----------
+   Reference: One_DSD_Everyday_Bias_Manual.html. Google Sans Flex everywhere; general text 16px with 1.55 line height,
+   paragraph spacing .8rem above and 1.2rem below, lines up to about 84 characters; the line under a title about 19px at 1.5;
+   bold navy headings with tight line height. Buttons, labels, tags, small print and headings inside cards keep their own
+   sizes (common sense). Id-weighted so it wins over older page styles in every part of both applications. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5),
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(button, input, select, textarea) {
+  font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing: 0; font-optical-sizing: auto;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { font-size: 16px; line-height: 1.5; }
+
+/* General text. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(p, li, dd, dt, td, th, blockquote, figcaption):not(:is(header, nav, footer, button, .button, [role="button"], small, code, pre, label) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], [class*="pill"], [class*="tag"], [class*="badge"], [class*="chip"], .crumbs, small) {
+  font-size: 1rem !important; line-height: 1.55 !important; letter-spacing: 0 !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) p:not(:is(header, nav, footer, button, .button, [role="button"], [class*="card"], [class*="tile"], li, td, th) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], .crumbs) {
+  margin-top: .8rem; margin-bottom: 1.2rem; max-width: 84ch;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(ul, ol):not(nav *) > li { margin-block: .45rem; }
+
+/* The line under a title. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic)
+  :is(h1 + p:not(.article-meta, .crumbs, [class*="meta"]), .article-lede, .planner-lede, .equity-lede, .community-opening, .lede-text, .lead, .lede, .page-intro .wrap > p.text-lg, .pac-band p) {
+  font-size: 1.18rem !important; line-height: 1.5 !important;
+}
+
+/* Headings: bold navy, tight line height. Headings inside cards, tiles and list items keep their sizes. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(h1, h2, h3) {
+  font-weight: 700 !important; letter-spacing: 0 !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) h1 {
+  font-size: clamp(2rem, 3.3vw, 2.97rem) !important; line-height: 1.1 !important; margin-bottom: 20px !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) h2:not(:is([class*="card"], [class*="tile"], li, header) *) {
+  font-size: clamp(1.6rem, 2.2vw, 2rem) !important; line-height: 1.14 !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) h3:not(:is([class*="card"], [class*="tile"], li) *) {
+  font-size: 1.3rem !important; line-height: 1.2 !important; margin-top: 18px;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(h2, h3):is([class*="card"] *, [class*="tile"] *, li *) {
+  line-height: 1.2 !important;
+}
