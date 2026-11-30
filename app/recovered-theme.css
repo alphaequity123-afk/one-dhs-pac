@@ -596,3 +596,10 @@ html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :is(h5, h6):not(
 html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .utilities .tool {
   width: 4.25rem !important; height: 4.25rem !important; min-width: 4.25rem !important; white-space: nowrap !important;
 }
+
+/* Introduction video fits the screen (owner, 2026-11-30): on a laptop or desktop the whole picture and its captions
+   are visible at once, with no scrolling inside the video. When it starts playing it centers itself on screen. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .home-intro video {
+  width: auto !important; max-width: 100% !important; height: auto !important;
+  max-height: calc(100svh - 6rem) !important; margin-inline: auto !important; scroll-margin: 3rem;
+}
