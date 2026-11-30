@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
 import { LearningReturn } from "./learning-return";
 
-const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
+const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Practice tracks", "/practice-tracks"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
 function navigation(short: string) {
   return SECTIONS.map(([label, href]) => {
     if (short === "One DSD" && href === "/areas") return ["Begin with equity", "/start"];

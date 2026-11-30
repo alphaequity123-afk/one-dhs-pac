@@ -20,6 +20,8 @@ export default function UserGuide() {
     <p><Link href="/learn">Learn</Link> offers courses and guided pathways connected to roles, tasks and topics. Follow a suggested sequence or choose an individual course that addresses your needs. The Cultural Humility and Psychological Safety trainings include an all-staff version and situations for different job families, so you can examine how the same principles apply in different responsibilities.</p>
     <h2>Explore the DSD example</h2>
     <p>The <Link href="/areas/dsd">Disability Services Division</Link> sits within Aging and Disability Services. Its program provides a developed example that leaders in other areas can examine and adapt to their own responsibilities.</p>
-    <GuideDemonstrations />
+        <h2>Follow the guided practice tracks</h2>
+    <p>When you want a clear path rather than a catalog, open <Link href="/practice-tracks">Guided practice tracks</Link>. Start at whichever of the four voluntary levels fits your work today—from noticing everyday assumptions and practicing 12 Minnesota intercultural scenarios to redesigning routines and stewarding culture with equity committees and teams. Use <Link href="/work-packets">Work packets</Link> to leave with an editable Word or text draft, and use the Human Consultation Handoff when a situation calls for live human judgment.</p>
+<GuideDemonstrations />
   </div>;
 }

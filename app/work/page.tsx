@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -60,5 +61,16 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       </section> : null}
       </details>
     </>}
-  </div>;
+      <HubConsultativeStrip
+      eyebrow="From role context to daily action"
+      title="Turn your role responsibilities into a steady next step"
+      guidance="Knowing what applies to your job family is the starting point. When a real meeting, notice, or policy question is in front of you, step into a guided track or build a working draft you can use today."
+      actions={[
+        { label: "Open Four-Level Practice Tracks", href: "/practice-tracks", note: "Start at Grounding, Real Encounters, Operational Practice, or Culture Stewardship at your own pace." },
+        { label: "Build a Work Packet (8 drafts)", href: "/work-packets", note: "Create a downloadable Word or text draft—including the Intercultural Encounter Prep Sheet." },
+        { label: "Prepare a Human Consultation Handoff", href: "/practice-tracks#handoff", note: "Package your de-identified 80% prep before bringing a high-stakes question to an equity professional." },
+      ]}
+      guardrailNote="Participation is voluntary, private to your browser, and non-credit. Keep client names and private case identifiers out of working drafts."
+    />
+</div>;
 }

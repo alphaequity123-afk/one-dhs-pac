@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { databaseConfigured } from "@/lib/db";
@@ -74,5 +75,16 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
     </section> : !task ? <>{family ? <LearningPathways family={family.id} /> : <><LearningRoleFinder /><LearningPathways /></>}
       <section aria-labelledby="topics-title"><h2 id="topics-title">Browse courses by topic</h2><p>Explore the full collection by subject or level. You can follow a pathway or choose an individual course that addresses your current needs.</p><ul className="cards learning-cards">{areas.filter(a => counts.some(c => c.outcome_area_id === a.id && c.count)).map(a => <li className="card" key={a.id}><h3><Link href={learningHref({ outcome: a.id, family: family?.id })}>{a.title}</Link></h3><p>{a.description}</p><span className="meta">{counts.find(c => c.outcome_area_id === a.id)?.count} courses</span></li>)}</ul><p><Link href={learningHref({ family: family?.id, browse: "all" })}>Browse all courses</Link></p></section>
     </> : null}
-  </div>;
+      <HubConsultativeStrip
+      eyebrow="Practice what you read"
+      title="Pair self-directed courses with guided practice tracks"
+      guidance="Courses build strong foundations, and real culture change happens when you test those ideas inside everyday human services moments. Use the guided tracks and 12 Minnesota scenarios to bridge reading into Tuesday-morning habits."
+      actions={[
+        { label: "Four-Level Practice Tracks", href: "/practice-tracks", note: "Move voluntarily from noticing assumptions to steadier conversations, fairer routines, and culture stewardship." },
+        { label: "12 Intercultural Practice Scenarios", href: "/practice-tracks#scenarios", note: "Test four plausible interpretations of realistic Minnesota situations with zero scores or tracking." },
+        { label: "Intercultural Encounter Prep Sheet", href: "/work-packets?packet=intercultural-encounter", note: "Spend five minutes checking assumptions, power dynamics, and clarifying questions before a key meeting." },
+      ]}
+      guardrailNote="Cultural Humility Floor: Society-level patterns are hypotheses to check with curiosity, never labels for individuals."
+    />
+</div>;
 }

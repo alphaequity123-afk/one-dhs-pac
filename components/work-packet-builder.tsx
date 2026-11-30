@@ -1,0 +1,327 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  FOLIO_STORAGE_KEY,
+  FolioEntry,
+  WORK_PACKETS,
+  WorkPacketId,
+  buildWorkPacketDraft,
+  detectPersonalIdentifier,
+  downloadDraftFile,
+  mentionsTribalContext,
+  readFolioEntries,
+  saveFolioEntry,
+} from "@/lib/consultative/work-packets";
+import "./consultative-styles.css";
+
+function isValidPacketId(value: string | null): value is WorkPacketId {
+  return WORK_PACKETS.some((p) => p.id === value);
+}
+
+export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
+  const searchParams = useSearchParams();
+  const initialParam = searchParams.get("packet");
+  const contextParam = searchParams.get("context") ?? "";
+
+  const [tab, setTab] = useState<"builder" | "folio">("builder");
+  const [selectedId, setSelectedId] = useState<WorkPacketId>(
+    isValidPacketId(initialParam) ? initialParam : "meeting-access"
+  );
+  const [values, setValues] = useState<Record<string, string>>(() => {
+    if (!contextParam) return {};
+    const pkt =
+      WORK_PACKETS.find((p) => p.id === (isValidPacketId(initialParam) ? initialParam : "meeting-access")) ??
+      WORK_PACKETS[0];
+    const firstKey = pkt.fields[0]?.key;
+    return firstKey ? { [firstKey]: contextParam } : {};
+  });
+  const [draft, setDraft] = useState<string>(() => {
+    const startId = isValidPacketId(initialParam) ? initialParam : "meeting-access";
+    const pkt = WORK_PACKETS.find((p) => p.id === startId) ?? WORK_PACKETS[0];
+    const firstKey = pkt.fields[0]?.key;
+    const seed = contextParam && firstKey ? { [firstKey]: contextParam } : {};
+    return buildWorkPacketDraft(startId, unitShort, seed);
+  });
+  const [statusMessage, setStatusMessage] = useState<string>("");
+  const [folio, setFolio] = useState<FolioEntry[]>([]);
+
+  useEffect(() => {
+    setFolio(readFolioEntries());
+  }, []);
+
+  const packet = WORK_PACKETS.find((p) => p.id === selectedId) ?? WORK_PACKETS[0];
+  const combinedInput = `${Object.values(values).join(" ")} ${draft}`;
+  const piiWarning = detectPersonalIdentifier(combinedInput);
+  const hasTribalContext = mentionsTribalContext(combinedInput);
+
+  function selectPacket(id: WorkPacketId) {
+    setSelectedId(id);
+    const nextPacket = WORK_PACKETS.find((p) => p.id === id) ?? WORK_PACKETS[0];
+    const firstKey = nextPacket.fields[0]?.key;
+    const seed = contextParam && firstKey ? { [firstKey]: contextParam } : {};
+    setValues(seed);
+    setDraft(buildWorkPacketDraft(id, unitShort, seed));
+    setStatusMessage("");
+  }
+
+  function updateField(key: string, nextValue: string) {
+    const nextValues = { ...values, [key]: nextValue };
+    setValues(nextValues);
+    setDraft(buildWorkPacketDraft(selectedId, unitShort, nextValues));
+    setStatusMessage("");
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setStatusMessage("Draft copied to your clipboard.");
+    } catch {
+      setStatusMessage("Copy is unavailable in this browser. Use Download Word or Download text.");
+    }
+  }
+
+  function handleSaveFolio() {
+    const next = saveFolioEntry({
+      title: packet.title,
+      packetId: packet.id,
+      unit: unitShort,
+      draft,
+    });
+    setFolio(next);
+    setStatusMessage("Saved to My Work Folio in this browser only.");
+  }
+
+  function updateReflection(entryId: string, reflection: string) {
+    const next = folio.map((item) => (item.id === entryId ? { ...item, reflection } : item));
+    setFolio(next);
+    try {
+      window.localStorage.setItem(FOLIO_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Browser storage is optional
+    }
+  }
+
+  function deleteFolioEntry(entryId: string) {
+    const next = folio.filter((item) => item.id !== entryId);
+    setFolio(next);
+    try {
+      window.localStorage.setItem(FOLIO_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Browser storage is optional
+    }
+  }
+
+  return (
+    <div className="pac-consult-section">
+      <div className="pac-btn-row" role="tablist" aria-label="Work Packets workspace">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "builder"}
+          className={tab === "builder" ? "pac-btn-primary" : "pac-btn-secondary"}
+          onClick={() => setTab("builder")}
+        >
+          Build a working draft ({WORK_PACKETS.length} packets)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "folio"}
+          className={tab === "folio" ? "pac-btn-primary" : "pac-btn-secondary"}
+          onClick={() => {
+            setFolio(readFolioEntries());
+            setTab("folio");
+          }}
+        >
+          My Work Folio ({folio.length})
+        </button>
+      </div>
+
+      {tab === "builder" ? (
+        <>
+          <div className="pac-action-cards" role="group" aria-label="Choose a work packet">
+            {WORK_PACKETS.map((item) => {
+              const isSelected = item.id === selectedId;
+              return (
+                <div
+                  key={item.id}
+                  className="pac-action-card"
+                  data-active={isSelected ? "true" : "false"}
+                >
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.moment}</p>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      className={isSelected ? "pac-btn-primary" : "pac-btn-secondary"}
+                      aria-pressed={isSelected}
+                      onClick={() => selectPacket(item.id)}
+                    >
+                      {isSelected ? "Selected" : "Choose this packet"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <section className="pac-draft-panel" aria-labelledby="active-packet-heading">
+            <h2 id="active-packet-heading" style={{ marginTop: 0, color: "#003865" }}>
+              {packet.title}
+            </h2>
+            <p>{packet.guardrail}</p>
+
+            <div className="pac-draft-grid">
+              {packet.fields.map((field) => (
+                <div key={field.key} className="pac-field">
+                  <label htmlFor={`wp-${packet.id}-${field.key}`}>{field.label}</label>
+                  <input
+                    id={`wp-${packet.id}-${field.key}`}
+                    type="text"
+                    value={values[field.key] ?? ""}
+                    placeholder={field.placeholder}
+                    onChange={(e) => updateField(field.key, e.target.value)}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {piiWarning ? (
+              <div className="pac-pii-warning" role="alert">
+                <strong>Privacy check:</strong> {piiWarning}. Remove client names, email addresses,
+                or case identifiers before downloading or saving.
+              </div>
+            ) : null}
+
+            {hasTribalContext ? (
+              <div className="pac-pii-warning" role="status">
+                <strong>Tribal sovereignty referral:</strong> Any Tribal Nation consultation,
+                observance practice, or sovereignty question routes directly to the ADSA Tribal
+                Collective or DHS Office of Indian Policy.
+              </div>
+            ) : null}
+
+            <div className="pac-field">
+              <label htmlFor="wp-editable-draft">Editable working draft</label>
+              <textarea
+                id="wp-editable-draft"
+                className="pac-draft-textarea"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+              />
+            </div>
+
+            <div className="pac-btn-row">
+              <button
+                type="button"
+                className="pac-btn-primary"
+                onClick={() => downloadDraftFile(packet.title, draft, unitShort, "doc")}
+              >
+                Download Word (.doc)
+              </button>
+              <button
+                type="button"
+                className="pac-btn-secondary"
+                onClick={() => downloadDraftFile(packet.title, draft, unitShort, "txt")}
+              >
+                Download text (.txt)
+              </button>
+              <button type="button" className="pac-btn-secondary" onClick={handleCopy}>
+                Copy draft
+              </button>
+              <button type="button" className="pac-btn-secondary" onClick={handleSaveFolio}>
+                Save to My Work Folio
+              </button>
+              <Link
+                className="pac-btn-secondary"
+                href={`/ask?q=${encodeURIComponent(`Help me think through a ${packet.title.toLowerCase()} for my work.`)}`}
+              >
+                Continue in Ask
+              </Link>
+            </div>
+            {statusMessage ? <p className="pac-status-note">{statusMessage}</p> : null}
+          </section>
+        </>
+      ) : (
+        <section className="pac-draft-panel" aria-labelledby="folio-heading">
+          <h2 id="folio-heading" style={{ marginTop: 0, color: "#003865" }}>
+            My Work Folio
+          </h2>
+          <p>
+            Saved drafts stay strictly in this browser on your device—nothing is uploaded to a
+            server or tracked for training credit. Return here after you try a draft to note what
+            worked and what you would adjust next time.
+          </p>
+
+          {folio.length === 0 ? (
+            <p>
+              You have no saved drafts yet. Build any work packet and choose{" "}
+              <strong>Save to My Work Folio</strong> to keep a private copy here.
+            </p>
+          ) : (
+            folio.map((entry) => (
+              <article key={entry.id} className="pac-folio-card">
+                <h3 style={{ marginTop: 0, color: "#003865" }}>{entry.title}</h3>
+                <p style={{ fontSize: "0.9rem", color: "#2c4154" }}>
+                  Saved {entry.savedAt} · {entry.unit} · Status: {entry.status}
+                </p>
+                <pre
+                  style={{
+                    whiteSpace: "pre-wrap",
+                    fontFamily: "inherit",
+                    fontSize: "0.93rem",
+                    background: "#f4f6f9",
+                    padding: "0.85rem",
+                    borderRadius: "4px",
+                  }}
+                >
+                  {entry.draft}
+                </pre>
+                <div className="pac-field" style={{ marginTop: "0.85rem" }}>
+                  <label htmlFor={`reflect-${entry.id}`}>
+                    What happened when you tried this? (optional private note)
+                  </label>
+                  <textarea
+                    id={`reflect-${entry.id}`}
+                    rows={2}
+                    value={entry.reflection}
+                    placeholder="Note what helped, what barrier showed up, or what to try next time..."
+                    onChange={(e) => updateReflection(entry.id, e.target.value)}
+                  />
+                </div>
+                <div className="pac-btn-row">
+                  <button
+                    type="button"
+                    className="pac-btn-primary"
+                    onClick={() => downloadDraftFile(entry.title, entry.draft, entry.unit, "doc")}
+                  >
+                    Download Word (.doc)
+                  </button>
+                  <button
+                    type="button"
+                    className="pac-btn-secondary"
+                    onClick={() => downloadDraftFile(entry.title, entry.draft, entry.unit, "txt")}
+                  >
+                    Download text (.txt)
+                  </button>
+                  <button
+                    type="button"
+                    className="pac-btn-secondary"
+                    onClick={() => deleteFolioEntry(entry.id)}
+                  >
+                    Remove from this browser
+                  </button>
+                </div>
+              </article>
+            ))
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

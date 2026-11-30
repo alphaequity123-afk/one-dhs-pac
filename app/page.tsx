@@ -54,6 +54,21 @@ export default function HomePage() {
     <div className="pilot-wrap">
       <TaskFinder tasks={finderTasks(unit)} />
 
+      <section className="pilot-section" aria-labelledby="pilot-guided-tracks">
+        <div style={{ background: "#f4f6f9", border: "1px solid #d5dee8", borderLeft: "4px solid #78be21", borderRadius: "6px", padding: "1.5rem 1.75rem" }}>
+          <h2 id="pilot-guided-tracks" style={{ marginTop: 0 }}>Guided practice tracks</h2>
+          <p style={{ maxWidth: "68ch", lineHeight: 1.55 }}>
+            Start where you are and build practical judgment one step at a time—from noticing everyday cultural assumptions to navigating real encounters, redesigning routines, and stewarding culture across equity committees and teams. Voluntary, private, and non-scored.
+          </p>
+          <ul className="pilot-list" style={{ marginBottom: "1rem" }}>
+            <li><Link href="/practice-tracks"><strong>Four-Level Practice Tracks</strong><span>Grounding, real encounters, operational practice, and culture stewardship at your own pace.</span></Link></li>
+            <li><Link href="/practice-tracks#scenarios"><strong>12 Minnesota Intercultural Practice Scenarios</strong><span>Five-minute self-practice or a ready-to-run 15-minute facilitation guide for equity committees and teams.</span></Link></li>
+            <li><Link href="/work-packets"><strong>Work Packets &amp; Human Consultation Handoff</strong><span>Eight downloadable working draft builders—including the Intercultural Encounter Prep Sheet—plus non-PII handoff briefs.</span></Link></li>
+          </ul>
+          <Link className="pilot-primary" href="/practice-tracks">Open guided practice tracks</Link>
+        </div>
+      </section>
+
       <section className="pilot-section" aria-labelledby="pilot-explore">
         <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
         <p>People, programs and partnerships across the Department of Human Services.</p>

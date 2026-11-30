@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import { PageBand } from "@/components/page-band";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
@@ -61,5 +62,15 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section><h2>Collections</h2>
       <ul className="cards">{collections.map(c => <li className="card" key={c.id}><h3>{c.title}</h3><p>{c.count.toLocaleString("en-US")} resources</p><Link className="more" href={`/library?collection=${c.id}`}>Open {c.title}</Link></li>)}</ul>
     </>}
-  </div>;
+      <HubConsultativeStrip
+      eyebrow="From reference library to working practice"
+      title="Do not stop at looking it up—turn it into a draft"
+      guidance="The Library is the vetted knowledge base underneath the program. Once you find the guidance or community context you need, bring it into a working draft or scenario practice so it actually shapes the work."
+      actions={[
+        { label: "Open Work Packets (8 builders)", href: "/work-packets", note: "Turn policy guidance, plain-language standards, or community briefs into editable Word or text drafts." },
+        { label: "Guided Practice Tracks", href: "/practice-tracks", note: "Follow a calm four-level path that pulls only the readings you need for the moment in front of you." },
+        { label: "Human Consultation Handoff", href: "/practice-tracks#handoff", note: "Prepare a clean, de-identified handoff brief when human judgment or facilitation is needed." },
+      ]}
+    />
+</div>;
 }
