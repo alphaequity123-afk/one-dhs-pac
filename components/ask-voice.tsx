@@ -43,6 +43,10 @@ export function AskVoice() {
   const [typed, setTyped] = useState("");
   const [speaker, setSpeaker] = useState("One DHS");
   const [attaching, setAttaching] = useState(false);
+  const [mode, setMode] = useState<"hands-free" | "hold">("hands-free");
+  const [holding, setHolding] = useState(false);
+  const modeRef = useRef<"hands-free" | "hold">("hands-free");
+  const holdingRef = useRef(false);
   const socket = useRef<WebSocket | null>(null);
   const mic = useRef<{ stream: MediaStream; context: AudioContext } | null>(null);
   const player = useRef<{ context: AudioContext; node: AudioWorkletNode } | null>(null);
@@ -100,7 +104,7 @@ export function AskVoice() {
       const context = new AudioContext();
       await context.audioWorklet.addModule("/ask-voice/capture-worklet.js");
       const capture = new AudioWorkletNode(context, "ask-capture");
-      capture.port.onmessage = event => { if (!mutedRef.current) send({ type: "audio", data: toBase64(event.data as ArrayBuffer) }); };
+      capture.port.onmessage = event => { if (!mutedRef.current && (modeRef.current !== "hold" || holdingRef.current)) send({ type: "audio", data: toBase64(event.data as ArrayBuffer) }); };
       context.createMediaStreamSource(stream).connect(capture);
       mic.current = { stream, context };
       haveMic = true;
@@ -111,7 +115,7 @@ export function AskVoice() {
 
     const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/ask/live`);
     socket.current = ws;
-    ws.onopen = () => { let screen; try { screen = captureScreen(); } catch { screen = undefined; } ws.send(JSON.stringify({ type: "start", screen: screen ?? null })); };
+    ws.onopen = () => { let screen; try { screen = captureScreen(); } catch { screen = undefined; } ws.send(JSON.stringify({ type: "start", mode: modeRef.current, screen: screen ?? null })); };
     ws.onmessage = event => {
       let m: { type: string; text?: string; data?: string; speaker?: string; spoken?: boolean; items?: { title: string; href: string }[]; status?: string; reason?: string };
       try { m = JSON.parse(String(event.data)); } catch { return; }
@@ -130,7 +134,19 @@ export function AskVoice() {
     ws.onerror = () => setNotice("The conversation could not connect. Please try again, or type your question below.");
   }
 
-  function end() { send({ type: "end" }); setStatus("ended"); teardown(); }
+  function end() { holdingRef.current = false; setHolding(false); send({ type: "end" }); setStatus("ended"); teardown(); }
+  function chooseMode(next: "hands-free" | "hold") { setMode(next); modeRef.current = next; }
+  function talkStart() {
+    if (holdingRef.current || !active) return;
+    holdingRef.current = true; setHolding(true);
+    player.current?.node.port.postMessage("clear"); lastWho.current = null;
+    send({ type: "talkStart" });
+  }
+  function talkEnd() {
+    if (!holdingRef.current) return;
+    holdingRef.current = false; setHolding(false);
+    send({ type: "talkEnd" });
+  }
   function toggleMute() {
     const next = !muted; setMuted(next); mutedRef.current = next;
     mic.current?.stream.getAudioTracks().forEach(track => { track.enabled = !next; });
@@ -163,17 +179,29 @@ export function AskVoice() {
 
   return <section className="ask-voice" aria-labelledby="ask-voice-title">
     <h2 id="ask-voice-title">Talk through a question</h2>
-    <p>Have a spoken conversation, the way you would with a colleague. You can interrupt at any time, and every word appears as text below.</p>
+    <p>Have a spoken conversation, the way you would with a colleague. Every word appears as text below.</p>
     <p className="ask-voice-privacy">No sign-in required. Please do not share client names, case numbers, or private personal information.</p>
+
+    {!active ? <fieldset className="ask-voice-mode">
+      <legend>How should it listen?</legend>
+      <label><input type="radio" name="ask-voice-mode" checked={mode === "hands-free"} onChange={() => chooseMode("hands-free")} /> Wait until I finish. Pause for about two seconds when you are done, and it will answer.</label>
+      <label><input type="radio" name="ask-voice-mode" checked={mode === "hold"} onChange={() => chooseMode("hold")} /> Hold to talk. It listens only while you hold the talk button or the space bar.</label>
+    </fieldset> : null}
 
     <div className="ask-voice-controls">
       {!active ? <button type="button" className="ask-voice-primary" onClick={start}>{status === "ended" ? "Start a new voice conversation" : "Start voice conversation"}</button> : <>
-        {micAvailable ? <button type="button" onClick={toggleMute} aria-pressed={muted}>{muted ? "Unmute" : "Mute"}</button> : null}
+        {micAvailable && mode === "hold" ? <button type="button" className="ask-voice-primary ask-voice-hold" aria-pressed={holding}
+          onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); talkStart(); }}
+          onPointerUp={talkEnd} onPointerCancel={talkEnd} onLostPointerCapture={talkEnd}
+          onKeyDown={event => { if ((event.key === " " || event.key === "Enter") && !event.repeat) { event.preventDefault(); talkStart(); } }}
+          onKeyUp={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); talkEnd(); } }}
+          onContextMenu={event => event.preventDefault()}>{holding ? "Listening — release when done" : "Hold to talk"}</button> : null}
+        {micAvailable && mode !== "hold" ? <button type="button" onClick={toggleMute} aria-pressed={muted}>{muted ? "Unmute" : "Mute"}</button> : null}
         {micAvailable ? <button type="button" onClick={switchToTyping}>Switch to typing</button> : null}
         <button type="button" onClick={end}>End conversation</button>
       </>}
       {lines.length ? <button type="button" onClick={clear}>Clear conversation</button> : null}
-      <span className="ask-voice-status" role="status">{status === "listening" && muted ? "Muted" : STATUS_TEXT[status]}</span>
+      <span className="ask-voice-status" role="status">{status === "listening" && muted ? "Muted" : status === "listening" && mode === "hold" && !holding ? "Ready — hold the button to talk" : STATUS_TEXT[status]}</span>
     </div>
     {notice ? <p className="ask-voice-notice" role="alert">{notice}</p> : null}
 

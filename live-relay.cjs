@@ -95,7 +95,7 @@ function sameOrigin(req) {
 
 function session(client, req) {
   active++;
-  let screen = null, started = false;
+  let screen = null, started = false, mode = "hands-free", nowSaying = "", overHeard = "";
   const voice = ownVoice();
   let spoken = "", sayQueue = [], saying = false, sayAbort = null, sayEpoch = 0;
   let upstream = null, closed = false, ready = false, withSearch = true, triedPlain = false, resumeHandle = null, reconnects = 0, speaker = "One DHS";
@@ -110,7 +110,13 @@ function session(client, req) {
   };
   const timer = setTimeout(() => end("limit"), LIMIT_MS);
 
-  function stopVoice() { sayEpoch++; sayQueue = []; spoken = ""; try { sayAbort?.abort(); } catch { /* done */ } sayAbort = null; }
+  function echoOnly(text) {
+    if (!(saying || sayQueue.length)) return false;
+    const words = text.toLowerCase().match(/[a-z']{2,}/g) || [];
+    const own = new Set((nowSaying.toLowerCase().match(/[a-z']{2,}/g) || []));
+    return words.length > 0 && words.every(word => own.has(word));
+  }
+  function stopVoice() { sayEpoch++; sayQueue = []; spoken = ""; overHeard = ""; nowSaying = ""; try { sayAbort?.abort(); } catch { /* done */ } sayAbort = null; }
   function addWords(text) {
     spoken += text; let match;
     while ((match = spoken.match(/^([\s\S]*?[.!?])(\s+)([\s\S]*)$/))) { sayQueue.push(match[1].trim()); spoken = match[3]; }
@@ -123,6 +129,7 @@ function session(client, req) {
     const epoch = sayEpoch, control = new AbortController(); sayAbort = control;
     let text = ""; while (sayQueue.length && (text + " " + sayQueue[0]).length < 600) text = `${text} ${sayQueue.shift()}`.trim();
     if (!text) text = sayQueue.shift();
+    nowSaying = `${nowSaying} ${text}`.slice(-4000); overHeard = "";
     try {
       let reply = await fetch(voice.url, { method: "POST", headers: { ...(await voice.headers()), "content-type": "application/json" }, body: JSON.stringify({ text }), signal: control.signal, redirect: "manual" });
       for (let hops = 0; reply.status === 303 && hops < 3; hops++) {
@@ -150,14 +157,16 @@ function session(client, req) {
     } finally {
       if (sayAbort === control) sayAbort = null;
       saying = false;
-      if (epoch === sayEpoch) say();
+      if (epoch === sayEpoch) { say(); if (!saying && !sayQueue.length) { nowSaying = ""; overHeard = ""; } }
     }
   }
 
   function forward(m) {
     if (voice && (m.type === "text" || m.type === "document")) stopVoice();
     if (m.type === "audio" && typeof m.data === "string" && m.data.length < 400_000) up({ realtimeInput: { audio: { data: m.data, mimeType: "audio/pcm;rate=16000" } } });
-    else if (m.type === "audioEnd") up({ realtimeInput: { audioStreamEnd: true } });
+    else if (m.type === "audioEnd") { if (mode !== "hold") up({ realtimeInput: { audioStreamEnd: true } }); }
+    else if (m.type === "talkStart" && mode === "hold") { if (voice) stopVoice(); send({ type: "interrupted" }); up({ realtimeInput: { activityStart: {} } }); }
+    else if (m.type === "talkEnd" && mode === "hold") up({ realtimeInput: { activityEnd: {} } });
     else if (m.type === "text" && typeof m.text === "string" && m.text.trim()) up({ clientContent: { turns: [{ role: "user", parts: [{ text: m.text.trim().slice(0, 4000) }] }], turnComplete: true } });
     else if (m.type === "document" && typeof m.text === "string" && m.text.trim()) {
       const title = typeof m.title === "string" ? m.title.replace(/[\u0000-\u001f\u007f"]/g, " ").slice(0, 200) : "a document";
@@ -189,9 +198,17 @@ function session(client, req) {
     if (content) {
       if (content.interrupted) { if (voice) stopVoice(); send({ type: "interrupted" }); }
       if (content.inputTranscription?.text) {
-        // With the program's own voice, the person speaking over it stops it at once.
-        if (voice && (saying || sayQueue.length) && /\w\w/.test(content.inputTranscription.text)) { stopVoice(); send({ type: "interrupted" }); }
-        send({ type: "you", text: content.inputTranscription.text });
+        const heard = content.inputTranscription.text;
+        // Hands-free: the person can still talk over the voice, but it takes a few clear words that are not the
+        // voice's own words coming back through the speakers. Holding the talk button always stops it at once.
+        if (voice && mode !== "hold" && (saying || sayQueue.length)) {
+          overHeard = `${overHeard} ${heard}`;
+          const words = overHeard.toLowerCase().match(/[a-z']{2,}/g) || [];
+          const ownWords = new Set((nowSaying.toLowerCase().match(/[a-z']{2,}/g) || []));
+          const fresh = words.filter(word => !ownWords.has(word));
+          if (words.length >= 4 && fresh.length >= Math.ceil(words.length / 2)) { stopVoice(); send({ type: "interrupted" }); }
+        }
+        if (!echoOnly(heard)) send({ type: "you", text: heard });
       }
       if (content.outputTranscription?.text) { send({ type: "guide", text: content.outputTranscription.text }); if (voice) addWords(content.outputTranscription.text); }
       // Google's own voice is never played (owner, 2026-11-30); only the program's own voice speaks.
@@ -204,7 +221,7 @@ function session(client, req) {
 
   async function connect() {
     const project = await projectId();
-    const config = await internal({ op: "setup", cookie: req.headers.cookie || "", project, search: withSearch, screen });
+    const config = await internal({ op: "setup", cookie: req.headers.cookie || "", project, search: withSearch, screen, mode });
     speaker = config.speaker || speaker;
     const setup = { ...config.setup, ...(resumeHandle ? { sessionResumption: { handle: resumeHandle } } : {}) };
     const socket = new WebSocket(config.url, { headers: { Authorization: `Bearer ${await accessToken()}` } });
@@ -228,6 +245,7 @@ function session(client, req) {
     if (m.type === "end") return end();
     if (m.type === "start") {
       if (started) return; started = true;
+      mode = m.mode === "hold" ? "hold" : "hands-free";
       if (m.screen && typeof m.screen === "object") screen = { path: String(m.screen.path || "").slice(0, 300), title: String(m.screen.title || "").slice(0, 300), focus: String(m.screen.focus || "").slice(0, 1500), text: String(m.screen.text || "").slice(0, 6000) };
       if (voice) voice.headers().then((headers) => fetch(voice.url.replace(/\/speech$/, "/health"), { headers, signal: AbortSignal.timeout(170_000) })).catch(() => {});
       return void connect().catch(fail);

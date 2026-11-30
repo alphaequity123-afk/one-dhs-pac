@@ -68,7 +68,19 @@ const TOOLS = [
   },
 ];
 
-export function liveSetup(context: { family: string | null; area: string | null }, project: string, withSearch: boolean, screen: Screen = null) {
+/**
+ * How the guide listens (owner, 2026-11-30): it waits for the person to finish before it answers.
+ * "hands-free": the guide decides when the person has finished, after about two seconds of silence, and is
+ * slow to treat noise or its own voice as speech. "hold": the person holds a button while talking.
+ */
+export type ListenMode = "hands-free" | "hold";
+function listening(mode: ListenMode) {
+  return mode === "hold"
+    ? { automaticActivityDetection: { disabled: true } }
+    : { automaticActivityDetection: { startOfSpeechSensitivity: "START_SENSITIVITY_LOW", endOfSpeechSensitivity: "END_SENSITIVITY_LOW", prefixPaddingMs: 300, silenceDurationMs: 2000 } };
+}
+
+export function liveSetup(context: { family: string | null; area: string | null }, project: string, withSearch: boolean, screen: Screen = null, mode: ListenMode = "hands-free") {
   const location = LIVE_LOCATION();
   return {
     url: `wss://${location}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1beta1.LlmBidiService/BidiGenerateContent`,
@@ -78,6 +90,7 @@ export function liveSetup(context: { family: string | null; area: string | null 
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: LIVE_VOICE() } } } },
       systemInstruction: { parts: [{ text: instructions(context, screen) }] },
       tools: [{ functionDeclarations: TOOLS }, ...(withSearch ? [{ googleSearch: {} }] : [])],
+      realtimeInputConfig: listening(mode),
       inputAudioTranscription: {},
       outputAudioTranscription: {},
       sessionResumption: {},
