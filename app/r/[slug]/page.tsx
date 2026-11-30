@@ -27,6 +27,7 @@ import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
+import { WorkPacketDrawer } from "@/components/work-packet-drawer";
 
 export const dynamic = "force-dynamic";
 
@@ -74,9 +75,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
   const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
+  const workBridge = <WorkPacketDrawer sourceTitle={resource.title} sourceSummary={resource.summary} />;
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{applied}</>} />;
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{workBridge}{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
@@ -112,6 +114,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {/* A reading with a Brief opens on it here too, so the short version is in view under the list of parts. */}
       <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>
     </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div> : null}
+    {workBridge}
     {applied}
   </div>;
 }

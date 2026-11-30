@@ -26,6 +26,8 @@ const MAP = [
   { title: "Learn", href: "/learn", what: "Every course, learning path and series, with search and three ways to explore." },
   { title: "Leadership", href: "/learn/leadership", what: "The sixteen leadership styles, leadership courses, simulations and areas of practice." },
   { title: "Library", href: "/library", what: "Guidance, readings and tools, ready to read online or download." },
+  { title: "Guided practice tracks", href: "/practice-tracks", what: "Four levels of practice, twelve Minnesota scenarios and short guides for a team discussion." },
+  { title: "Work packets", href: "/work-packets", what: "Build a working draft for a meeting, a notice, a hard conversation or a policy question." },
   { title: "Communities", href: "/minnesota-communities", what: "Minnesota community briefs and profiles, community outreach and the Culture Calendar." },
   { title: "Ask and Search", href: "/ask", what: "In the blue banner on every page. Ask for guidance on your work, or search everything at once." },
   { title: "At the bottom of every page", href: "/site-map", what: "The site map, the Audio library, the Culture Calendar, Support and more." },

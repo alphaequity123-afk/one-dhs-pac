@@ -13,6 +13,7 @@ const EXPLORE = [
   { href: "/audio-library", label: "Audio library" },
 ];
 const HELP = [
+  { href: "/work-packets", label: "Work packets" },
   { href: "/equity-centered-practice", label: "Equity-centered practice" },
   { href: "/start", label: "Begin with equity" },
   { href: "/user-guide", label: "How to use this site" },

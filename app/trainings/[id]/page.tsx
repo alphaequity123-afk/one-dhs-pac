@@ -11,6 +11,7 @@ import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { WorkPacketDrawer } from "@/components/work-packet-drawer";
 
 export const dynamic = "force-dynamic";
 
@@ -87,6 +88,8 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       <ul>{t.action_plan.map(a => <li key={a}>{a}</li>)}</ul>
       <p>{t.closing.narration}</p>
     </section>
+
+    <WorkPacketDrawer sourceTitle={t.title} sourceSummary={t.subtitle} />
 
     <section className="reading">
       <h2>Sources</h2>

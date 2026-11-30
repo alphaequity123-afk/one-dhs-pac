@@ -1,3 +1,4 @@
+import { HubConsultativeStrip } from "@/components/hub-consultative-strip";
 import { PageBand } from "@/components/page-band";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
@@ -107,5 +108,15 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <Link href="/learn">Explore Learn</Link>
       </section>
     </>}
-  </div>;
+      <HubConsultativeStrip
+      eyebrow="From reference library to working practice"
+      title="Do not stop at looking it up—turn it into a draft"
+      guidance="The Library is the vetted knowledge base underneath the program. Once you find the guidance or community context you need, bring it into a working draft or scenario practice so it actually shapes the work."
+      actions={[
+        { label: "Open Work Packets (8 builders)", href: "/work-packets", note: "Turn policy guidance, plain-language standards, or community briefs into editable Word or text drafts." },
+        { label: "Guided Practice Tracks", href: "/practice-tracks", note: "Follow a calm four-level path that pulls only the readings you need for the moment in front of you." },
+        { label: "Human Consultation Handoff", href: "/practice-tracks#handoff", note: "Prepare a clean, de-identified handoff brief when human judgment or facilitation is needed." },
+      ]}
+    />
+</div>;
 }
