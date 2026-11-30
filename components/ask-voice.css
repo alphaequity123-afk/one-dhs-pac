@@ -28,3 +28,11 @@
 .ask-voice-help { color: #52697b; margin-top: 6px; }
 .ask-voice-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 @media (forced-colors: active) { .ask-voice button[aria-pressed="true"], .ask-voice .ask-voice-primary { border: 2px solid ButtonText; } }
+
+/* Listening choice and hold-to-talk (owner, 2026-11-30). */
+.ask-voice-mode { border: 0; margin: 0 0 1rem; padding: 0; display: grid; gap: .5rem; }
+.ask-voice-mode legend { font-weight: 600; margin-bottom: .4rem; padding: 0; }
+.ask-voice-mode label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+.ask-voice-mode input { margin-top: .3rem; flex: none; width: 1.1rem; height: 1.1rem; }
+.ask-voice-hold { touch-action: none; user-select: none; -webkit-user-select: none; min-width: 12rem; }
+.ask-voice-hold[aria-pressed="true"] { outline: 3px solid currentColor; outline-offset: 2px; }
