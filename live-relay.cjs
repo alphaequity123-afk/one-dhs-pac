@@ -95,7 +95,7 @@ function sameOrigin(req) {
 
 function session(client, req) {
   active++;
-  let screen = null, started = false, mode = "hands-free", nowSaying = "", overHeard = "";
+  let screen = null, started = false, mode = "hands-free", nowSaying = "", overHeard = "", guideTurn = false, turnDone = false;
   const voice = ownVoice();
   let spoken = "", sayQueue = [], saying = false, sayAbort = null, sayEpoch = 0;
   let upstream = null, closed = false, ready = false, withSearch = true, triedPlain = false, resumeHandle = null, reconnects = 0, speaker = "One DHS";
@@ -116,6 +116,7 @@ function session(client, req) {
     const own = new Set((nowSaying.toLowerCase().match(/[a-z']{2,}/g) || []));
     return words.length > 0 && words.every(word => own.has(word));
   }
+  function endTurn() { if (guideTurn || turnDone) { guideTurn = false; turnDone = false; send({ type: "turn", speaking: false }); } }
   function stopVoice() { sayEpoch++; sayQueue = []; spoken = ""; overHeard = ""; nowSaying = ""; try { sayAbort?.abort(); } catch { /* done */ } sayAbort = null; }
   function addWords(text) {
     spoken += text; let match;
@@ -153,11 +154,11 @@ function session(client, req) {
         }
       }
     } catch (error) {
-      if (epoch === sayEpoch && !control.signal.aborted) { console.error("own voice failed", error.message); sayQueue = []; send({ type: "voiceUnavailable" }); }
+      if (epoch === sayEpoch && !control.signal.aborted) { console.error("own voice failed", error.message); sayQueue = []; send({ type: "voiceUnavailable" }); endTurn(); }
     } finally {
       if (sayAbort === control) sayAbort = null;
       saying = false;
-      if (epoch === sayEpoch) { say(); if (!saying && !sayQueue.length) { nowSaying = ""; overHeard = ""; } }
+      if (epoch === sayEpoch) { say(); if (!saying && !sayQueue.length) { nowSaying = ""; overHeard = ""; if (turnDone) endTurn(); } }
     }
   }
 
@@ -165,6 +166,7 @@ function session(client, req) {
     if (voice && (m.type === "text" || m.type === "document")) stopVoice();
     if (m.type === "audio" && typeof m.data === "string" && m.data.length < 400_000) up({ realtimeInput: { audio: { data: m.data, mimeType: "audio/pcm;rate=16000" } } });
     else if (m.type === "audioEnd") { if (mode !== "hold") up({ realtimeInput: { audioStreamEnd: true } }); }
+    else if (m.type === "stopSpeaking") { if (voice) stopVoice(); send({ type: "interrupted" }); endTurn(); }
     else if (m.type === "talkStart" && mode === "hold") { if (voice) stopVoice(); send({ type: "interrupted" }); up({ realtimeInput: { activityStart: {} } }); }
     else if (m.type === "talkEnd" && mode === "hold") up({ realtimeInput: { activityEnd: {} } });
     else if (m.type === "text" && typeof m.text === "string" && m.text.trim()) up({ clientContent: { turns: [{ role: "user", parts: [{ text: m.text.trim().slice(0, 4000) }] }], turnComplete: true } });
@@ -196,23 +198,22 @@ function session(client, req) {
     }
     const content = m.serverContent;
     if (content) {
-      if (content.interrupted) { if (voice) stopVoice(); send({ type: "interrupted" }); }
+      if (content.interrupted) { if (voice) stopVoice(); send({ type: "interrupted" }); endTurn(); }
       if (content.inputTranscription?.text) {
         const heard = content.inputTranscription.text;
-        // Hands-free: the person can still talk over the voice, but it takes a few clear words that are not the
-        // voice's own words coming back through the speakers. Holding the talk button always stops it at once.
-        if (voice && mode !== "hold" && (saying || sayQueue.length)) {
-          overHeard = `${overHeard} ${heard}`;
-          const words = overHeard.toLowerCase().match(/[a-z']{2,}/g) || [];
-          const ownWords = new Set((nowSaying.toLowerCase().match(/[a-z']{2,}/g) || []));
-          const fresh = words.filter(word => !ownWords.has(word));
-          if (words.length >= 4 && fresh.length >= Math.ceil(words.length / 2)) { stopVoice(); send({ type: "interrupted" }); }
-        }
+        // Turn-taking (owner, 2026-11-30): the person speaks, then the guide answers in full. Talking does not cut the
+        // voice off; the page pauses the microphone while the guide speaks and offers a Stop button instead.
         if (!echoOnly(heard)) send({ type: "you", text: heard });
       }
-      if (content.outputTranscription?.text) { send({ type: "guide", text: content.outputTranscription.text }); if (voice) addWords(content.outputTranscription.text); }
+      if (content.outputTranscription?.text) {
+        if (!guideTurn) { guideTurn = true; turnDone = false; send({ type: "turn", speaking: true }); }
+        send({ type: "guide", text: content.outputTranscription.text }); if (voice) addWords(content.outputTranscription.text);
+      }
       // Google's own voice is never played (owner, 2026-11-30); only the program's own voice speaks.
-      if (content.turnComplete) { if (voice) finishWords(); send({ type: "turnComplete" }); }
+      if (content.turnComplete) {
+        send({ type: "turnComplete" });
+        if (voice && guideTurn) { turnDone = true; finishWords(); if (!saying && !sayQueue.length) endTurn(); } else endTurn();
+      }
     }
     if (m.toolCall) tools(m.toolCall).catch(error => console.error("live lookups failed", error.message));
     if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) resumeHandle = m.sessionResumptionUpdate.newHandle;
