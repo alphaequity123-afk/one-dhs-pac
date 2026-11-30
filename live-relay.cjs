@@ -170,7 +170,7 @@ function session(client, req) {
     else if (m.type === "text" && typeof m.text === "string" && m.text.trim()) up({ clientContent: { turns: [{ role: "user", parts: [{ text: m.text.trim().slice(0, 4000) }] }], turnComplete: true } });
     else if (m.type === "document" && typeof m.text === "string" && m.text.trim()) {
       const title = typeof m.title === "string" ? m.title.replace(/[\u0000-\u001f\u007f"]/g, " ").slice(0, 200) : "a document";
-      up({ clientContent: { turns: [{ role: "user", parts: [{ text: `I attached a public or de-identified document titled "${title}" so we can talk it through. Read it, then briefly say you have it and ask what I would like to look at.\n\n${m.text.slice(0, MAX_DOCUMENT)}` }] }], turnComplete: true } });
+      up({ clientContent: { turns: [{ role: "user", parts: [{ text: `I attached a public or de-identified document titled "${title}" so we can talk it through. Read all of it. Then, in your own words and without quoting or reading it back, tell me what it is, what it is trying to accomplish, the few ideas that matter most, and what it could mean for my work. Close by offering two or three ways we could use it.\n\n${m.text.slice(0, MAX_DOCUMENT)}` }] }], turnComplete: true } });
     }
   }
 
