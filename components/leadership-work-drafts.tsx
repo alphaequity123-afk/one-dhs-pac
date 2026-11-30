@@ -287,16 +287,16 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
           quick check to spot when a style helps and where its equity blind spot usually appears.
         </p>
         <div style={{ overflowX: "auto", marginTop: "0.85rem" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", background: "#ffffff" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr>
-                <th style={{ textAlign: "left", padding: "0.65rem", borderBottom: "2px solid #003865", color: "#003865" }}>
+                <th style={{ textAlign: "left", padding: "0.65rem", borderBottom: "2px solid #003865" }}>
                   Style
                 </th>
-                <th style={{ textAlign: "left", padding: "0.65rem", borderBottom: "2px solid #003865", color: "#003865" }}>
+                <th style={{ textAlign: "left", padding: "0.65rem", borderBottom: "2px solid #003865" }}>
                   When it helps
                 </th>
-                <th style={{ textAlign: "left", padding: "0.65rem", borderBottom: "2px solid #003865", color: "#003865" }}>
+                <th style={{ textAlign: "left", padding: "0.65rem", borderBottom: "2px solid #003865" }}>
                   Equity blind spot to watch
                 </th>
               </tr>
@@ -304,7 +304,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
             <tbody>
               {STYLE_TRADEOFFS.map((row) => (
                 <tr key={row.name}>
-                  <td style={{ padding: "0.65rem", borderBottom: "1px solid #d7e0ea", fontWeight: 600, color: "#003865" }}>
+                  <td style={{ padding: "0.65rem", borderBottom: "1px solid #d7e0ea", fontWeight: 600 }}>
                     {row.name}
                   </td>
                   <td style={{ padding: "0.65rem", borderBottom: "1px solid #d7e0ea" }}>{row.whenItHelps}</td>

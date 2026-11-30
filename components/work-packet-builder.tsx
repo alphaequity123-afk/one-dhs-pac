@@ -172,7 +172,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
           </div>
 
           <section className="pac-draft-panel" aria-labelledby="active-packet-heading">
-            <h2 id="active-packet-heading" style={{ marginTop: 0, color: "#003865" }}>
+            <h2 id="active-packet-heading" style={{ marginTop: 0 }}>
               {packet.title}
             </h2>
             <p>{packet.guardrail}</p>
@@ -253,7 +253,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
         </>
       ) : (
         <section className="pac-draft-panel" aria-labelledby="folio-heading">
-          <h2 id="folio-heading" style={{ marginTop: 0, color: "#003865" }}>
+          <h2 id="folio-heading" style={{ marginTop: 0 }}>
             My Work Folio
           </h2>
           <p>
@@ -270,19 +270,11 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
           ) : (
             folio.map((entry) => (
               <article key={entry.id} className="pac-folio-card">
-                <h3 style={{ marginTop: 0, color: "#003865" }}>{entry.title}</h3>
-                <p style={{ fontSize: "0.9rem", color: "#2c4154" }}>
+                <h3 style={{ marginTop: 0 }}>{entry.title}</h3>
+                <p>
                   Saved {entry.savedAt} · {entry.unit} · Status: {entry.status}
                 </p>
-                <pre
-                  style={{
-                    whiteSpace: "pre-wrap",
-                    fontFamily: "inherit",
-                    fontSize: "0.93rem",
-                    background: "#f4f6f9",
-                    padding: "0.85rem",
-                    borderRadius: "4px",
-                  }}
+                <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", padding: "0.85rem", borderRadius: "4px" }}
                 >
                   {entry.draft}
                 </pre>

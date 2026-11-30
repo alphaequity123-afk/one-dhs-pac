@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { PageBand } from "@/components/page-band";
+import Link from "next/link";
 import { WorkPacketBuilder } from "@/components/work-packet-builder";
 import { currentUnit } from "@/lib/unit";
 
@@ -7,27 +7,26 @@ export function generateMetadata() {
   return {
     title: `Work packets · ${currentUnit().short}`,
     description:
-      "Voluntary preparation drafts for accessible meetings, plain-language notices, hard conversations, policy walk-throughs, community listening, and 15-minute team learning labs.",
+      "Working drafts for accessible meetings, plain-language notices, hard conversations, policy walk-throughs, community listening and team learning.",
   };
 }
 
+/** Same page pattern as the live inner pages (Design B): breadcrumb, eyebrow, title, one line under it. No photo banner. */
 export default function WorkPacketsPage() {
   const unit = currentUnit();
 
   return (
-    <div className="shell">
-      <PageBand
-        title="Work packets"
-        image="/images/leadership-development/leadership-working-session.png"
-        lead="Turn equity and access principles into a working draft you can edit, download, and use today."
-      >
-        <p>
-          Choose the work moment in front of you, add a few de-identified details, and leave with a
-          Word or text draft tailored to {unit.short}. Participation is voluntary and non-credit;
-          saved drafts stay strictly in your own browser.
+    <div className="shell planner-page">
+      <p className="crumbs"><Link href="/learn">Learn</Link></p>
+      <header className="planner-head">
+        <p className="eyebrow">Try it</p>
+        <h1>Work packets</h1>
+        <p className="planner-lede">
+          Choose the moment in front of you, add a few details without names, and leave with a draft for your work
+          in {unit.short} that you can edit, download and use today.
         </p>
-      </PageBand>
-      <Suspense fallback={<p>Loading work packets...</p>}>
+      </header>
+      <Suspense fallback={<p>Loading the work packets…</p>}>
         <WorkPacketBuilder unitShort={unit.short} />
       </Suspense>
     </div>

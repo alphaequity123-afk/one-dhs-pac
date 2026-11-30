@@ -48,7 +48,7 @@ export function WorkPacketDrawer({
           your actual work. Choose whether you want a tailored preparation sheet or a focused
           think it through in Ask.
         </p>
-        <p style={{ fontSize: "0.94rem", color: "#2c4154" }}>
+        <p>
           Voluntary preparation only—no tracking, scores, or training credit. Please leave out
           client names and private case details.
         </p>
