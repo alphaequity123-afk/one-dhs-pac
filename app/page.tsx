@@ -5,8 +5,6 @@ import { HeroMotion, type HeroSource } from "@/components/hero-motion";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
-import { getStyle, styleHref } from "@/lib/leadership/styles";
-import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 import { TaskFinder } from "@/components/task-finder";
 import { finderTasks } from "@/lib/task-finder";
 
@@ -15,7 +13,8 @@ export const dynamic = "force-dynamic";
 /**
  * Preserve the approved landing imagery. Owner clarification 2026-11-16:
  * show the navigation beneath the agency banner.
- * Owner approved design 2026-11-29: title and tagline first, then the table picture, then the introduction.
+ * Owner, 2026-11-30: the opening view holds what matters most on a laptop screen: title, tagline, short
+ * introduction and picture side by side, then the task finder beside Learn and Ask. Everything else sits below.
  */
 const pathways = [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
@@ -36,22 +35,26 @@ const heroSources: readonly HeroSource[] = [
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
-  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
+  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(min-width: 900px) 50vw, 100vw" />;
   return <div className="dsd-home od">
-    <section className="home-hero" aria-labelledby="home-title">
-      <div className="pilot-wrap home-title">
+    <section className="home-hero home-open" aria-labelledby="home-title">
+      <div className="home-open-text">
         <h1 id="home-title">People, Access and Culture</h1>
         <p className="home-tagline">A place to learn, plan and act.</p>
         <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
-        <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
+        <div className="home-open-actions"><IntroductionVideo /><Link className="home-guide-link" href="/user-guide">How to use this site</Link></div>
       </div>
-      <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
+      <div className="home-open-picture"><HeroMotion sources={heroSources}>{heroImage}</HeroMotion></div>
     </section>
 
-      <IntroductionVideo />
-
     <div className="pilot-wrap">
-      <TaskFinder tasks={finderTasks(unit)} />
+      <div className="home-first">
+        <TaskFinder tasks={finderTasks(unit)} />
+        <ul className="home-doors">
+          <li><Link href="/learn"><strong>Learn</strong><span>Courses, readings and podcasts for your work.</span></Link></li>
+          <li><Link href="/ask"><strong>Ask</strong><span>Talk through a question and weigh your options.</span></Link></li>
+        </ul>
+      </div>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools, communities and research</h2>
@@ -74,18 +77,10 @@ export default function HomePage() {
             <Link className="pilot-primary" href="/learn/leadership">Explore One DSD Leadership</Link>
           </div>
         </div>
-        <div className="home-equity-bar" aria-labelledby="home-equity-title">
-          <h3 id="home-equity-title">How the styles relate to advancing equity</h3>
-          <div className="home-equity-scale" aria-hidden="true"><span>Works against equity</span><span>Most directly advances equity</span></div>
-          <ol>{EQUITY_ZONES.map(zone => <li key={zone.id} className={`home-zone home-zone-${zone.id}`}>
-            <strong>{zone.label}</strong>
-            <ul>{zone.styles.map(slug => { const style = getStyle(slug)!; return <li key={slug}><Link href={styleHref(slug)}>{style.name.replace(/ leadership$/, "")}</Link></li>; })}</ul>
-          </li>)}</ol>
-        </div>
       </section>
 
       <section className="pilot-section" aria-labelledby="pilot-more">
-        <div className="pilot-section-heading"><h2 id="pilot-more">Coming up and keep learning</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
+        <div className="pilot-section-heading"><h2 id="pilot-more">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
         <div className="home-row">
           <ul className="pilot-list">{upcoming.slice(0, 3).map(entry => <li key={`${entry.id}-${entry.start}`}>
             <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
@@ -93,13 +88,6 @@ export default function HomePage() {
               <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
             </Link>
           </li>)}</ul>
-          <ul className="pilot-list">
-            <li><Link href="/one-dsd/workplace/explore"><strong>Explore at your own pace</strong><span>Choose a reflection for your work or personal growth. Participation is optional; start wherever it helps.</span></Link></li>
-            <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
-            <li><Link href="/minnesota-communities/prepare"><strong>Prepare for a conversation</strong><span>Plan a community meeting or a conversation about services, with questions and access arrangements ready.</span></Link></li>
-            <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
-            <li><Link href="/learning/self-directed/index.html?course=F09"><strong>Disability, Rights, Identity, and Belonging</strong><span>See disability as part of a person&apos;s identity and culture.</span></Link></li>
-          </ul>
         </div>
       </section>
 
