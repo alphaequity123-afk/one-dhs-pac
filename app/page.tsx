@@ -52,15 +52,12 @@ export default function HomePage() {
       <div className="home-first">
         <TaskFinder tasks={finderTasks(unit)} />
         <ul className="home-doors">
-          <li><Link href="/learn"><strong>Learn</strong><span>Courses, readings and podcasts for your work.</span></Link></li>
-          <li><Link href="/ask"><strong>Ask</strong><span>Talk through a question and weigh your options.</span></Link></li>
+          <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
+          {unit.id === "dsd"
+            ? <li><Link href="/start"><strong>Begin with equity</strong><span>A starting point for equity in everyday practice.</span></Link></li>
+            : <li><Link href="/areas"><strong>Across DHS</strong><span>People, programs and partnerships across the agency.</span></Link></li>}
         </ul>
       </div>
-
-      <section className="pilot-section" aria-labelledby="pilot-explore">
-        <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
-        <p>People, programs and partnerships across the Department of Human Services.</p>
-      </section>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools, communities and research</h2>
