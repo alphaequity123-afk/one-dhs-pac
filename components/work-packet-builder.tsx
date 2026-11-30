@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import {
   FOLIO_STORAGE_KEY,
   FolioEntry,
+  PACKET_TOOLS,
   WORK_PACKETS,
   WorkPacketId,
   buildWorkPacketDraft,
@@ -175,6 +176,9 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
               {packet.title}
             </h2>
             <p>{packet.guardrail}</p>
+            <p>
+              Goes with: <Link href={PACKET_TOOLS[packet.id].href}>{PACKET_TOOLS[packet.id].title}</Link>
+            </p>
 
             <div className="pac-draft-grid">
               {packet.fields.map((field) => (

@@ -38,6 +38,8 @@ export type DevelopmentalLevel = {
   interculturalAnchor: string;
   practicalTakeaway: string;
   stepForwardPrompt: string;
+  /** What a transformational and inclusive leader does at this step: the program's leadership spine. */
+  leadershipMove: string;
   recommendedPacketIds: WorkPacketId[];
   primaryDomain: ScenarioDomainId;
   knowledgePulls: Array<{
@@ -89,7 +91,7 @@ export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeC
     id: "one-dhs",
     short: "One DHS",
     fullName: "One DHS People, Access and Culture",
-    roleTitle: "Shared Department Backbone",
+    roleTitle: "Minnesota Department of Human Services",
     focusSummary:
       "Connects staff, supervisors, and equity committees and teams across the Minnesota Department of Human Services to one developmental learning spine, realistic intercultural practice, and working draft tools.",
     agencyBoundaryNote:
@@ -106,14 +108,14 @@ export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeC
     id: "one-dsd",
     short: "One DSD",
     fullName: "One DSD People, Access and Culture",
-    roleTitle: "Disability Services Division Flagship Practitioner Node",
+    roleTitle: "Disability Services Division",
     focusSummary:
-      "Rooted in Disability Services Division practice—HCBS waivers, 245D, MnCHOICES, DWRS, Olmstead, and person-centered planning—while plugged into the shared One DHS backbone.",
+      "Rooted in Disability Services Division practice—HCBS waivers, 245D, MnCHOICES, DWRS, Olmstead, and person-centered planning—and shared with the rest of DHS.",
     agencyBoundaryNote:
       "Keep DSD waiver, licensing, and lead-agency responsibilities distinct from DCYF child and family programs and DCT direct-care operations, and route Tribal lead agency questions through formal Tribal consultation channels.",
-    consultRouteLabel: "One DSD Consult & DSD Equity Team handoff",
+    consultRouteLabel: "Talk it through with a colleague",
     consultRouteGuidance:
-      "Bring this non-PII handoff summary to the Equity and Inclusion Operations Consultant (One DSD Consult), the DSD Equity Team, or the ADSA Equity Committee when human judgment, live facilitation, or leadership coaching is needed.",
+      "When a situation needs a person, not a page, reach out the way you would to any colleague: by email or chat, to the DSD Equity Team or the person or area responsible. Bring this summary if it helps; leave out names and case details.",
     equityBodiesLabel: "the DSD Equity Team and ADSA Equity Committee",
     learnHref: "/learn",
     workPacketsHref: "/work-packets",
@@ -158,7 +160,7 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
   {
     id: "level-1",
     number: 1,
-    label: "Level 1 · Grounding",
+    label: "Grounding",
     title: "Seeing What We Usually Take for Granted",
     subtitle: "Noticing our own learned habits around time, directness, family, and professionalism.",
     startingPosture:
@@ -170,18 +172,32 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     practicalTakeaway:
       "Pause once this week before drawing a conclusion: write down what you observed, name one alternative explanation, and ask one curious clarifying question.",
     stepForwardPrompt:
-      "When you can catch your first assumption without getting defensive, you are ready to practice inside real encounters at Level 2.",
+      "When you can catch your first assumption without getting defensive, you are ready to practice inside real encounters.",
+    leadershipMove:
+      "A transformational and inclusive leader goes first: names one assumption of their own out loud, so others can do the same without losing face.",
     recommendedPacketIds: ["intercultural-encounter", "meeting-access"],
     primaryDomain: "person-centered",
     knowledgePulls: [
       {
+        title: "Equity vs. equality",
+        note: "Why the same treatment can produce unequal results, and what fair access asks of everyday work.",
+        dhsHref: "/courses/dc-s3-equity-vs-equality",
+        dsdHref: "/courses/dc-s3-equity-vs-equality",
+      },
+      {
         title: "Cultural Humility in Everyday Public Service",
         note: "Receiving correction with steadiness and treating community background as preparation, never a personal profile.",
         dhsHref: "/trainings/cultural-humility",
-        dsdHref: "/learn",
+        dsdHref: "/learning/self-directed/index.html?course=F02",
       },
       {
-        title: "Minnesota Communities Briefs",
+        title: "Disability, Rights, Identity, and Belonging",
+        note: "Disability as part of a person's identity and culture, not only a need to be managed.",
+        dhsHref: "/learning/self-directed/index.html?course=F09",
+        dsdHref: "/learning/self-directed/index.html?course=F09",
+      },
+      {
+        title: "Minnesota Communities",
         note: "Use historical and community context to ask better questions—never to predict an individual.",
         dhsHref: "/library?collection=minnesota-communities",
         dsdHref: "/minnesota-communities",
@@ -191,7 +207,7 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
   {
     id: "level-2",
     number: 2,
-    label: "Level 2 · Real Encounters",
+    label: "Real encounters",
     title: "Holding Difference Without Losing the Person",
     subtitle: "Practicing steady, respectful communication across families, interpreters, providers, and colleagues.",
     startingPosture:
@@ -203,28 +219,42 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     practicalTakeaway:
       "Complete one Intercultural Practice Scenario and use the 5-minute Intercultural Encounter & Communication Prep Sheet before your next important meeting.",
     stepForwardPrompt:
-      "When one-on-one conversations feel steadier and you start noticing the same barriers built into forms or workflows, step into Level 3.",
+      "When one-on-one conversations feel steadier and you start noticing the same barriers built into forms or workflows, move to changing routines.",
+    leadershipMove:
+      "A transformational and inclusive leader makes room before the meeting: interpreters booked, materials readable, and the quietest voice asked first.",
     recommendedPacketIds: ["intercultural-encounter", "hard-conversation", "plain-language-notice"],
     primaryDomain: "language-trust",
     knowledgePulls: [
       {
-        title: "Intercultural Practice Scenarios (12 Minnesota Cases)",
-        note: "Test four plausible interpretations of everyday human services moments with zero scores or tracking.",
-        dhsHref: "/practice-tracks#scenarios",
-        dsdHref: "/practice-tracks#scenarios",
+        title: "Language Access and the Foundations of CLAS",
+        note: "Interpreters, translated materials and the National CLAS Standards in everyday DSD work.",
+        dhsHref: "/learning/self-directed/index.html?course=F15",
+        dsdHref: "/learning/self-directed/index.html?course=F15",
       },
       {
-        title: "Prepare for a Community or Service Conversation",
-        note: "Plan language access, plain explanations, and respectful questions ahead of time.",
+        title: "Community Engagement: Listening with Purpose and Respect",
+        note: "Listening while a decision is still open, and reporting back what changed.",
+        dhsHref: "/learning/self-directed/index.html?course=F13",
+        dsdHref: "/learning/self-directed/index.html?course=F13",
+      },
+      {
+        title: "The first conversation",
+        note: "Raising a concern with a colleague early, plainly and respectfully, before it becomes formal.",
+        dhsHref: "/courses/bf-02-the-first-conversation",
+        dsdHref: "/courses/bf-02-the-first-conversation",
+      },
+      {
+        title: "Prepare for a conversation",
+        note: "Plan language access, plain explanations and respectful questions ahead of time.",
         dhsHref: "/minnesota-communities/prepare",
-        dsdHref: "/practice",
+        dsdHref: "/minnesota-communities/prepare",
       },
     ],
   },
   {
     id: "level-3",
     number: 3,
-    label: "Level 3 · Operational Practice",
+    label: "Changing routines",
     title: "Changing the Routine, Not Just the Conversation",
     subtitle: "Redesigning notices, waiver procedures, hiring steps, and handoffs where barriers repeat.",
     startingPosture:
@@ -236,7 +266,9 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     practicalTakeaway:
       "Build one working draft in Work Packets—a Policy Walk-Through, Legislative Bill Brief, Plain-Language Notice Rewrite, or Community Listening Plan—and save it to My Work Folio.",
     stepForwardPrompt:
-      "When you are helping a unit, leadership team, or equity committee make these practices stick over time, move to Level 4.",
+      "When you are helping a unit, leadership team, or equity committee make these practices stick over time, move to stewarding culture.",
+    leadershipMove:
+      "A transformational and inclusive leader fixes the routine, not just the moment: sponsors the rewrite of the notice or step, and credits the people who found the barrier.",
     recommendedPacketIds: [
       "policy-walkthrough",
       "legislative-bill-analysis",
@@ -246,23 +278,35 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     primaryDomain: "policy-subcultures",
     knowledgePulls: [
       {
-        title: "Work Packets & My Work Folio (8 Working Draft Builders)",
-        note: "Generate downloadable Word or text drafts with built-in privacy checks and Tribal routing.",
-        dhsHref: "/work-packets",
-        dsdHref: "/work-packets",
+        title: "An Equity Lens for Ordinary Decisions",
+        note: "Five questions to ask of any routine decision before it reaches the public.",
+        dhsHref: "/learning/self-directed/index.html?course=F21",
+        dsdHref: "/learning/self-directed/index.html?course=F21",
       },
       {
-        title: "Equity Review and Analysis Tools",
-        note: "Trace decisions from rule design through county, Tribal, and provider implementation.",
-        dhsHref: "/equity-review",
-        dsdHref: "/equity-review",
+        title: "Equity Analysis Toolkit",
+        note: "The course, then the tool: walk a real decision step by step, from the people it affects to the options.",
+        dhsHref: "/courses/dhs-equity-analysis-toolkit",
+        dsdHref: "/courses/dhs-equity-analysis-toolkit",
+      },
+      {
+        title: "Plain Language as an Equity Practice",
+        note: "Notices and letters people can act on, then practice it on real DSD sentences.",
+        dhsHref: "/learning/self-directed/index.html?course=F16",
+        dsdHref: "/learning/self-directed/index.html?course=F16",
+      },
+      {
+        title: "Person-Centered Thinking in Public Decisions",
+        note: "Keeping the person's goals ahead of the default service when rules and forms are designed.",
+        dhsHref: "/learning/self-directed/index.html?course=F11",
+        dsdHref: "/learning/self-directed/index.html?course=F11",
       },
     ],
   },
   {
     id: "level-4",
     number: 4,
-    label: "Level 4 · Culture Stewardship",
+    label: "Stewarding culture",
     title: "Stewarding Culture Across the Organization",
     subtitle: "Bridging subcultures, leading fairly, and equipping equity committees and teams so progress lasts.",
     startingPosture:
@@ -274,21 +318,41 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     practicalTakeaway:
       "Run one 15-minute Intercultural Practice Scenario discussion with your unit or equity committee/team, and map one concrete 90-day practice habit.",
     stepForwardPrompt:
-      "Culture stewardship is ongoing: revisit earlier levels whenever a new program, partner, or team reality calls for fresh curiosity.",
+      "Culture stewardship is ongoing: revisit earlier steps whenever a new program, partner, or team reality calls for fresh curiosity.",
+    leadershipMove:
+      "A transformational and inclusive leader builds the habit into the team: a standing fifteen minutes, shared ownership, and a way for anyone to raise a concern without risk.",
     recommendedPacketIds: ["learning-lab-kit", "policy-walkthrough", "hard-conversation"],
     primaryDomain: "workplace-supervision",
     knowledgePulls: [
       {
-        title: "Leadership Styles & Equity Impact",
-        note: "Examine how your everyday leadership style widens or narrows voice, fairness, and trust.",
-        dhsHref: "/learn/leadership",
-        dsdHref: "/leading",
+        title: "Transformational leadership",
+        note: "Leading by purpose and growth, and where it helps or costs equity on a real team.",
+        dhsHref: "/learn/leadership/styles/transformational",
+        dsdHref: "/learn/leadership/styles/transformational",
       },
       {
-        title: "15-Minute Facilitation Guide for Equity Committees and Teams",
-        note: "Turn any of the 12 Minnesota scenarios into a calm, structured team learning habit.",
-        dhsHref: "/practice-tracks#facilitation",
-        dsdHref: "/practice-tracks#facilitation",
+        title: "Inclusive leadership",
+        note: "Making sure every voice shapes the work, with the team kit to practice it together.",
+        dhsHref: "/learn/leadership/styles/inclusive",
+        dsdHref: "/learn/leadership/styles/inclusive",
+      },
+      {
+        title: "Psychological Safety",
+        note: "The signature training on speaking up, with a version for each job family.",
+        dhsHref: "/trainings/psychological-safety",
+        dsdHref: "/trainings/psychological-safety",
+      },
+      {
+        title: "Inclusive Supervision: A Supportive Starting Point",
+        note: "Everyday supervision habits that widen opportunity and trust.",
+        dhsHref: "/learning/self-directed/index.html?course=F20",
+        dsdHref: "/learning/self-directed/index.html?course=F20",
+      },
+      {
+        title: "Team discussion kits",
+        note: "Ready-to-run team sessions, one for each leadership style.",
+        dhsHref: "/learn/leadership/team-kits",
+        dsdHref: "/learn/leadership/team-kits",
       },
     ],
   },

@@ -39,7 +39,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   const [showFacilitation, setShowFacilitation] = useState<boolean>(false);
   const [scenarioStatus, setScenarioStatus] = useState<string>("");
 
-  const [handoffLevel, setHandoffLevel] = useState<string>("Level 2 · Real Encounters");
+  const [handoffLevel, setHandoffLevel] = useState<string>("Real encounters — Holding Difference Without Losing the Person");
   const [handoffMoment, setHandoffMoment] = useState<string>("");
   const [handoffTried, setHandoffTried] = useState<string>("");
   const [handoffStuck, setHandoffStuck] = useState<string>("");
@@ -130,7 +130,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
           className={activeTab === "tracks" ? "pac-btn-primary" : "pac-btn-secondary"}
           onClick={() => setActiveTab("tracks")}
         >
-          Four-Level Practice Tracks
+          Practice tracks
         </button>
         <button
           type="button"
@@ -196,7 +196,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                         setReflectionStatus("");
                       }}
                     >
-                      {active ? "Viewing this level" : `Open Level ${level.number}`}
+                      {active ? "Open now" : "Open this step"}
                     </button>
                   </div>
                 </div>
@@ -217,10 +217,13 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
             <p>
               <strong>Practical takeaway this week:</strong> {currentLevel.practicalTakeaway}
             </p>
+            <p>
+              <strong>Leading at this step:</strong> {currentLevel.leadershipMove}
+            </p>
 
             <div className="pac-two-col">
               <div className="pac-subcard">
-                <h4>Targeted knowledge pulls</h4>
+                <h4>Courses and tools for this step</h4>
                 <ul className="pac-clean-list">
                   {currentLevel.knowledgePulls.map((pull) => (
                     <li key={pull.title}>
@@ -234,7 +237,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
               </div>
 
               <div className="pac-subcard">
-                <h4>Working drafts for this level</h4>
+                <h4>Working drafts for this step</h4>
                 <ul className="pac-clean-list">
                   {currentLevel.recommendedPacketIds.map((pid) => {
                     const pkt = WORK_PACKETS.find((p) => p.id === pid);
@@ -506,7 +509,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
           <div className="pac-two-col">
             <div className="pac-subcard">
               <label htmlFor="handoff-level" className="pac-label">
-                Practice level or context
+                Practice step or context
               </label>
               <select
                 id="handoff-level"
@@ -635,7 +638,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
 
       {activeTab === "ecosystem" ? (
         <section aria-labelledby="ecosystem-heading" className="pac-panel">
-          <h2 id="ecosystem-heading">Shared One DHS Backbone and Division Practitioner Nodes</h2>
+          <h2 id="ecosystem-heading">One DHS and its divisions</h2>
           <p className="pac-lead">
             One DHS People, Access and Culture provides the shared developmental spine, intercultural
             foundations, and working draft tools. Each division—starting with One DSD—plugs in its

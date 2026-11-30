@@ -38,6 +38,21 @@ export type FolioEntry = {
 
 export const FOLIO_STORAGE_KEY = "pac.workingFolio.v1";
 
+/**
+ * Each packet leads into the existing tool that does the same job, so a draft and the tool are one path,
+ * not two separate places. Every address here was checked on the live One DSD site on 2026-11-30.
+ */
+export const PACKET_TOOLS: Record<WorkPacketId, { title: string; href: string }> = {
+  "meeting-access": { title: "Prepare for a conversation", href: "/minnesota-communities/prepare" },
+  "plain-language-notice": { title: "Plain-language practice", href: "/practice/plain-language" },
+  "hard-conversation": { title: "The first conversation", href: "/courses/bf-02-the-first-conversation" },
+  "policy-walkthrough": { title: "Equity Analysis Toolkit", href: "/equity-review/toolkit" },
+  "legislative-bill-analysis": { title: "Analyze a document", href: "/equity-review/analyze" },
+  "community-listening": { title: "Plan community engagement", href: "/community-outreach/plan" },
+  "learning-lab-kit": { title: "Team discussion kits", href: "/learn/leadership/team-kits" },
+  "intercultural-encounter": { title: "Assumption cards", href: "/minnesota-communities/assumptions" },
+};
+
 export const WORK_PACKETS: WorkPacketDef[] = [
   {
     id: "meeting-access",
