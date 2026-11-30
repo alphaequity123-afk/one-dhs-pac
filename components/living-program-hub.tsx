@@ -11,7 +11,6 @@ import {
   ProgramReflection,
   SCENARIO_DOMAINS,
   ScenarioDomainId,
-  buildConsultationHandoff,
   buildTeamFacilitationGuide,
   getPractitionerNode,
   readProgramReflections,
@@ -20,7 +19,7 @@ import {
 import { WORK_PACKETS, downloadDraftFile } from "@/lib/consultative/work-packets";
 import "./consultative-styles.css";
 
-type HubTab = "tracks" | "scenarios" | "handoff" | "ecosystem";
+type HubTab = "tracks" | "scenarios" | "ecosystem";
 
 export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   const node = getPractitionerNode(unitShort);
@@ -39,13 +38,6 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   const [showFacilitation, setShowFacilitation] = useState<boolean>(false);
   const [scenarioStatus, setScenarioStatus] = useState<string>("");
 
-  const [handoffLevel, setHandoffLevel] = useState<string>("Real encounters — Holding Difference Without Losing the Person");
-  const [handoffMoment, setHandoffMoment] = useState<string>("");
-  const [handoffTried, setHandoffTried] = useState<string>("");
-  const [handoffStuck, setHandoffStuck] = useState<string>("");
-  const [handoffUrgency, setHandoffUrgency] = useState<string>("");
-  const [handoffStatus, setHandoffStatus] = useState<string>("");
-
   useEffect(() => {
     setReflections(readProgramReflections());
     try {
@@ -55,7 +47,6 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
         setActiveTab("scenarios");
         setShowFacilitation(true);
       }
-      if (hash === "#handoff") setActiveTab("handoff");
     } catch {
       // Optional hash navigation
     }
@@ -84,15 +75,6 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
     activeScenario.options.find((opt) => opt.id === chosenOptionId) ?? null;
 
   const facilitationGuide = buildTeamFacilitationGuide(activeScenario, node.short);
-
-  const handoffResult = buildConsultationHandoff({
-    unitShort: node.short,
-    levelLabel: handoffLevel,
-    workMoment: handoffMoment,
-    whatTried: handoffTried,
-    whereStuck: handoffStuck,
-    urgency: handoffUrgency,
-  });
 
   function handleSaveReflection(note: string, feelingSteady: boolean) {
     const next = saveProgramReflection(currentLevel.id, note, feelingSteady);
@@ -141,15 +123,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
         >
           Intercultural Practice Scenarios (12)
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "handoff"}
-          className={activeTab === "handoff" ? "pac-btn-primary" : "pac-btn-secondary"}
-          onClick={() => setActiveTab("handoff")}
-        >
-          Human Consultation Handoff
-        </button>
+        
         <button
           type="button"
           role="tab"
@@ -498,151 +472,13 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
         </section>
       ) : null}
 
-      {activeTab === "handoff" ? (
-        <section id="handoff" aria-labelledby="handoff-heading" className="pac-panel">
-          <h2 id="handoff-heading">{node.consultRouteLabel}</h2>
-          <p className="pac-lead">
-            Use this tool to prepare the first 80% on your own, then hand off a clean, de-identified
-            summary when human judgment, live facilitation, or leadership coaching is needed.
-          </p>
-
-          <div className="pac-two-col">
-            <div className="pac-subcard">
-              <label htmlFor="handoff-level" className="pac-label">
-                Practice step or context
-              </label>
-              <select
-                id="handoff-level"
-                className="pac-input"
-                value={handoffLevel}
-                onChange={(e) => setHandoffLevel(e.target.value)}
-              >
-                {DEVELOPMENTAL_LEVELS.map((lvl) => (
-                  <option key={lvl.id} value={`${lvl.label} — ${lvl.title}`}>
-                    {lvl.label} — {lvl.title}
-                  </option>
-                ))}
-              </select>
-
-              <label htmlFor="handoff-moment" className="pac-label">
-                1. De-identified situation (roles and process only—no names or case IDs)
-              </label>
-              <textarea
-                id="handoff-moment"
-                className="pac-textarea"
-                rows={3}
-                value={handoffMoment}
-                onChange={(e) => setHandoffMoment(e.target.value)}
-                placeholder="For example: Preparing a waiver policy update that affects rural and culturally specific providers"
-              />
-
-              <label htmlFor="handoff-tried" className="pac-label">
-                2. Preparation already completed (the first 80%)
-              </label>
-              <textarea
-                id="handoff-tried"
-                className="pac-textarea"
-                rows={3}
-                value={handoffTried}
-                onChange={(e) => setHandoffTried(e.target.value)}
-                placeholder="For example: Completed a Policy Walk-Through draft and reviewed two Intercultural Practice Scenarios"
-              />
-
-              <label htmlFor="handoff-stuck" className="pac-label">
-                3. Where human consultation or facilitation would help (the essential 20%)
-              </label>
-              <textarea
-                id="handoff-stuck"
-                className="pac-textarea"
-                rows={3}
-                value={handoffStuck}
-                onChange={(e) => setHandoffStuck(e.target.value)}
-                placeholder="For example: Aligning compliance and frontline teams before bringing options to leadership"
-              />
-
-              <label htmlFor="handoff-urgency" className="pac-label">
-                4. Target meeting or decision date
-              </label>
-              <input
-                id="handoff-urgency"
-                type="text"
-                className="pac-input"
-                value={handoffUrgency}
-                onChange={(e) => setHandoffUrgency(e.target.value)}
-                placeholder="For example: Within 10 business days"
-              />
-            </div>
-
-            <div className="pac-subcard">
-              <h4>Prepared handoff brief</h4>
-              {handoffResult.piiWarning ? (
-                <div className="pac-warning-box" role="alert">
-                  <strong>Privacy check:</strong> {handoffResult.piiWarning}. Remove client names,
-                  PMI numbers, SSNs, or personal email addresses before sharing.
-                </div>
-              ) : null}
-              {handoffResult.hasTribalContext ? (
-                <div className="pac-tribal-box" role="note">
-                  <strong>Mandatory Tribal sovereignty route:</strong> Because this note mentions
-                  Tribal Nations or sovereignty context, route early through the ADSA Tribal
-                  Collective and the DHS Office of Indian Policy (and your DHS Tribal Liaison).
-                </div>
-              ) : null}
-              <pre className="pac-preview-pre">{handoffResult.summary}</pre>
-              <div className="pac-btn-row" style={{ marginTop: "0.75rem" }}>
-                <button
-                  type="button"
-                  className="pac-btn-primary"
-                  onClick={() =>
-                    downloadDraftFile(
-                      `${node.short} Human Consultation Handoff Summary`,
-                      handoffResult.summary,
-                      node.short,
-                      "doc"
-                    )
-                  }
-                >
-                  Download Word (.doc)
-                </button>
-                <button
-                  type="button"
-                  className="pac-btn-secondary"
-                  onClick={() =>
-                    downloadDraftFile(
-                      `${node.short} Human Consultation Handoff Summary`,
-                      handoffResult.summary,
-                      node.short,
-                      "txt"
-                    )
-                  }
-                >
-                  Download text (.txt)
-                </button>
-                <button
-                  type="button"
-                  className="pac-btn-secondary"
-                  onClick={() => copyText(handoffResult.summary, setHandoffStatus)}
-                >
-                  Copy summary
-                </button>
-              </div>
-              {handoffStatus ? (
-                <p role="status" className="pac-status">
-                  {handoffStatus}
-                </p>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
       {activeTab === "ecosystem" ? (
         <section aria-labelledby="ecosystem-heading" className="pac-panel">
           <h2 id="ecosystem-heading">One DHS and its divisions</h2>
           <p className="pac-lead">
             One DHS People, Access and Culture provides the shared developmental spine, intercultural
             foundations, and working draft tools. Each division—starting with One DSD—plugs in its
-            own program reality, equity committees and teams, and human consultation pathway.
+            own program reality and its equity committees and teams.
           </p>
 
           <div className="pac-two-col">
@@ -651,10 +487,6 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                 <p className="pac-kicker">{item.roleTitle}</p>
                 <h3>{item.fullName}</h3>
                 <p>{item.focusSummary}</p>
-                <p>
-                  <strong>Human consultation &amp; equity bodies:</strong>{" "}
-                  {item.consultRouteGuidance}
-                </p>
                 <p>
                   <strong>Agency boundaries:</strong> {item.agencyBoundaryNote}
                 </p>
@@ -672,8 +504,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
               </li>
               <li>
                 <strong>Add division-specific reality:</strong> Contribute 3 to 5 de-identified
-                scenarios from your programs, name your equity committees and teams, and set your
-                human consultation route.
+                scenarios from your programs and name your equity committees and teams.
               </li>
               <li>
                 <strong>Honor three-way state agency boundaries:</strong> Keep DHS, DCYF, and DCT

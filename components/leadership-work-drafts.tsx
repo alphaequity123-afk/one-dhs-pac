@@ -100,7 +100,7 @@ const STYLE_TRADEOFFS: Array<{
   {
     name: "Democratic",
     whenItHelps: "Surfacing diverse operational realities while a decision is genuinely open.",
-    equityBlindSpot: "Produces consultation fatigue when input is gathered without clear authority or report-back.",
+    equityBlindSpot: "Wears people out when input is gathered without clear authority or report-back.",
   },
   {
     name: "Coaching",

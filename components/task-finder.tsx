@@ -115,7 +115,7 @@ export function TaskFinder({ tasks }: { tasks: FinderTask[] }) {
                 Build a working draft
               </Link>
               <Link className="pac-btn-secondary" href={askHref}>
-                Start consultation in Ask
+                Think it through in Ask
               </Link>
             </div>
           </div>

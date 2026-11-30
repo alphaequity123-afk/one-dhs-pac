@@ -46,7 +46,7 @@ export function WorkPacketDrawer({
         <p style={{ marginTop: 0 }}>
           Keep the completed learning material right as it is, and carry one practical piece into
           your actual work. Choose whether you want a tailored preparation sheet or a focused
-          consultation in Ask.
+          think it through in Ask.
         </p>
         <p style={{ fontSize: "0.94rem", color: "#2c4154" }}>
           Voluntary preparation only—no tracking, scores, or training credit. Please leave out

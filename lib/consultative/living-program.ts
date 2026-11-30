@@ -19,8 +19,6 @@ export type PractitionerNodeConfig = {
   roleTitle: string;
   focusSummary: string;
   agencyBoundaryNote: string;
-  consultRouteLabel: string;
-  consultRouteGuidance: string;
   equityBodiesLabel: string;
   learnHref: string;
   workPacketsHref: string;
@@ -96,9 +94,6 @@ export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeC
       "Connects staff, supervisors, and equity committees and teams across the Minnesota Department of Human Services to one developmental learning spine, realistic intercultural practice, and working draft tools.",
     agencyBoundaryNote:
       "Where work crosses agency lines, confirm operational boundaries clearly across DHS, the Department of Children, Youth, and Families (DCYF), and Direct Care and Treatment (DCT).",
-    consultRouteLabel: "Human consultation & equity committee/team handoff",
-    consultRouteGuidance:
-      "Bring this non-PII handoff summary to your division equity professional, your equity committee or equity team lead, or the Equal Opportunity and Access Division (EOAD) when formal civil rights or ADA review applies.",
     equityBodiesLabel: "division equity committees and equity teams",
     learnHref: "/learn",
     workPacketsHref: "/work-packets",
@@ -113,9 +108,6 @@ export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeC
       "Rooted in Disability Services Division practice—HCBS waivers, 245D, MnCHOICES, DWRS, Olmstead, and person-centered planning—and shared with the rest of DHS.",
     agencyBoundaryNote:
       "Keep DSD waiver, licensing, and lead-agency responsibilities distinct from DCYF child and family programs and DCT direct-care operations, and route Tribal lead agency questions through formal Tribal consultation channels.",
-    consultRouteLabel: "Talk it through with a colleague",
-    consultRouteGuidance:
-      "When a situation needs a person, not a page, reach out the way you would to any colleague: by email or chat, to the DSD Equity Team or the person or area responsible. Bring this summary if it helps; leave out names and case details.",
     equityBodiesLabel: "the DSD Equity Team and ADSA Equity Committee",
     learnHref: "/learn",
     workPacketsHref: "/work-packets",
@@ -1111,71 +1103,11 @@ export function buildTeamFacilitationGuide(
     `- Related deeper reading: ${scenario.relatedCourseTitle}`,
     `- One team habit to test for two weeks: Agree on one small meeting, intake, notice, or handoff adjustment and check back in 3 minutes at the next meeting.`,
     "",
-    "BOUNDARIES & HUMAN CONSULTATION",
-    `- ${node.consultRouteGuidance}`,
     `- ${node.agencyBoundaryNote}`,
   ]
     .filter((line) => line !== undefined)
     .join("\n")
     .trim();
-}
-
-export type ConsultationHandoffInput = {
-  unitShort: string;
-  levelLabel: string;
-  workMoment: string;
-  whatTried: string;
-  whereStuck: string;
-  urgency: string;
-};
-
-export function buildConsultationHandoff(input: ConsultationHandoffInput): {
-  summary: string;
-  piiWarning: string | null;
-  hasTribalContext: boolean;
-} {
-  const node = getPractitionerNode(input.unitShort);
-  const combined = `${input.workMoment} ${input.whatTried} ${input.whereStuck}`;
-  const piiWarning = detectPersonalIdentifier(combined);
-  const hasTribalContext = mentionsTribalContext(combined);
-
-  const tribalSection = hasTribalContext
-    ? [
-        "",
-        "MANDATORY TRIBAL SOVEREIGNTY ROUTING",
-        "- This situation touches Tribal Nations, Tribal lead agencies, or American Indian community sovereignty.",
-        "- Route early through the ADSA Tribal Collective and the DHS Office of Indian Policy (and your DHS Tribal Liaison) before drafting policy, notices, or engagement plans.",
-        "- Formal government-to-government Tribal consultation (EO 19-24) is distinct from general stakeholder listening sessions.",
-      ].join("\n")
-    : "";
-
-  const summary = [
-    `${node.short.toUpperCase()} — HUMAN CONSULTATION HANDOFF SUMMARY (NON-PII)`,
-    "Voluntary preparation brief (the 80% prep step before human consultation)",
-    "",
-    `Program node: ${node.fullName}`,
-    `Practice level context: ${input.levelLabel || "General consultation"}`,
-    `Timeline / urgency: ${input.urgency || "Confirm target decision or meeting date"}`,
-    "",
-    "1. DE-IDENTIFIED SITUATION (ROLES AND PROCESS ONLY — NO NAMES OR CASE NUMBERS)",
-    input.workMoment || "Describe the meeting, policy, service handoff, or workplace question.",
-    "",
-    "2. PREPARATION ALREADY COMPLETED (THE FIRST 80%)",
-    input.whatTried || "Note any scenarios reviewed, working drafts started, or assumptions already checked.",
-    "",
-    "3. WHERE HUMAN JUDGMENT OR FACILITATION IS NEEDED (THE ESSENTIAL 20%)",
-    input.whereStuck || "Name the tradeoff, subculture tension, leadership question, or facilitation support needed.",
-    "",
-    "4. RECOMMENDED ROUTING",
-    `- Primary human route: ${node.consultRouteGuidance}`,
-    `- Interagency check: ${node.agencyBoundaryNote}`,
-    "- Formal HR, harassment, retaliation, or ADA workplace accommodation matters continue through DHS HR, EOAD, the ADA Coordinator, and Statewide Policies #1432, #1433, and #1436.",
-    tribalSection,
-  ]
-    .join("\n")
-    .trim();
-
-  return { summary, piiWarning, hasTribalContext };
 }
 
 export function readProgramReflections(): Record<string, ProgramReflection> {

@@ -115,7 +115,6 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       actions={[
         { label: "Open Work Packets (8 builders)", href: "/work-packets", note: "Turn policy guidance, plain-language standards, or community briefs into editable Word or text drafts." },
         { label: "Guided Practice Tracks", href: "/practice-tracks", note: "Follow a calm four-level path that pulls only the readings you need for the moment in front of you." },
-        { label: "Human Consultation Handoff", href: "/practice-tracks#handoff", note: "Prepare a clean, de-identified handoff brief when human judgment or facilitation is needed." },
       ]}
     />
 </div>;

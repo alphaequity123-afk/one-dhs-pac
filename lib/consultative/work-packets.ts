@@ -482,7 +482,7 @@ export function buildWorkPacketDraft(
       '- If someone says "that sounds fine": Check the actual next step gently—"Would you like to compare one more option, or take a few days to think it over?"',
       '- If I make a misstep: Keep repair brief and steady—"Thank you for flagging that. I jumped ahead—let me back up and hear how you see it."',
       "",
-      "4. BOUNDARIES & HUMAN CONSULTATION",
+      "4. BOUNDARIES AND THE PERSON OR AREA RESPONSIBLE",
       "- Keep client names, PMI numbers, and private case details out of voluntary working notes.",
       "- Where work crosses agency lines, keep DHS, DCYF, and DCT responsibilities distinct.",
       tribalBlock,

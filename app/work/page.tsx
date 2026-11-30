@@ -96,7 +96,6 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       actions={[
         { label: "Open Four-Level Practice Tracks", href: "/practice-tracks", note: "Start at Grounding, Real Encounters, Operational Practice, or Culture Stewardship at your own pace." },
         { label: "Build a Work Packet (8 drafts)", href: "/work-packets", note: "Create a downloadable Word or text draft—including the Intercultural Encounter Prep Sheet." },
-        { label: "Prepare a Human Consultation Handoff", href: "/practice-tracks#handoff", note: "Package your de-identified 80% prep before bringing a high-stakes question to an equity professional." },
       ]}
     />
   </div>;

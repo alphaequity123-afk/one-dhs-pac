@@ -7,7 +7,7 @@ export function generateMetadata() {
   return {
     title: `Practice tracks · ${currentUnit().short}`,
     description:
-      "Voluntary four-level developmental practice tracks, 12 Minnesota intercultural scenarios, 15-minute facilitation guides for equity committees and teams, and non-PII human consultation handoffs.",
+      "Voluntary four-level developmental practice tracks, 12 Minnesota intercultural scenarios, 15-minute facilitation guides for equity committees and teams.",
   };
 }
 

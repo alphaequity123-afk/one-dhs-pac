@@ -63,7 +63,7 @@ export default function HomePage() {
           <ul className="pilot-list" style={{ marginBottom: "1rem" }}>
             <li><Link href="/practice-tracks"><strong>Four-Level Practice Tracks</strong><span>Grounding, real encounters, operational practice, and culture stewardship at your own pace.</span></Link></li>
             <li><Link href="/practice-tracks#scenarios"><strong>12 Minnesota Intercultural Practice Scenarios</strong><span>Five-minute self-practice or a ready-to-run 15-minute facilitation guide for equity committees and teams.</span></Link></li>
-            <li><Link href="/work-packets"><strong>Work Packets &amp; Human Consultation Handoff</strong><span>Eight downloadable working draft builders—including the Intercultural Encounter Prep Sheet—plus non-PII handoff briefs.</span></Link></li>
+            <li><Link href="/work-packets"><strong>Work packets</strong><span>Eight working drafts you can fill in, download and use, from a meeting access sheet to a plain-language notice.</span></Link></li>
           </ul>
           <Link className="pilot-primary" href="/practice-tracks">Open guided practice tracks</Link>
         </div>

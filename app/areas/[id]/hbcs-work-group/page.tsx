@@ -8,7 +8,7 @@ export const metadata = { title: "HBCS Work Group" };
  * Community-Based Services (HCBS) Services and Standards unit. It is another door into the application: each task
  * the unit carries routes to the existing resources most likely to help, so staff do not have to search for them.
  * Links only; the application stays the source. The unit's manager leads; the Equity and Inclusion Operations
- * Consultant supports the group as it needs. No staff names on the page.
+ * No staff names on the page.
  */
 type Resource = { label: string; href: string };
 type Task = { id: string; title: string; when: string; resources: Resource[]; ask: string };
@@ -186,7 +186,6 @@ export default async function HbcsWorkGroupPage({ params }: { params: Promise<{ 
     <ul>
       <li><strong>The HBCS manager leads the work group.</strong> The manager sets direction, chooses what the group takes on and keeps the work tied to the unit&apos;s priorities.</li>
       <li><strong>HBCS staff shape the work.</strong> You bring knowledge of the programs, the people served and how the work actually gets done. The questions you raise become the group&apos;s agenda.</li>
-      <li><strong>The Equity and Inclusion Operations Consultant supports the group.</strong> Research, analysis, legislative background, learning resources and guidance, as the group needs them. Responsibility for decisions stays with the people who hold it.</li>
     </ul>
 
     <h2>Start from the work in front of you</h2>
@@ -206,7 +205,6 @@ export default async function HbcsWorkGroupPage({ params }: { params: Promise<{ 
       <li><strong>Bring a question</strong> to the manager or to a group session.</li>
       <li><strong>Work through something on your own</strong> with the tasks above, at your own pace.</li>
       <li><strong>Work it through with colleagues</strong> in a group session or a practice activity together.</li>
-      <li><strong>Get deeper support</strong> from the consultant: research, analysis or guidance.</li>
     </ul>
 
     <h2>A first session to try</h2>
