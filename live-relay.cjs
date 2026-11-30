@@ -26,11 +26,24 @@ let active = 0;
 // The program's own voice (owner, 2026-11-30): the guide's words are spoken only through the hosted Qwen voice.
 // Google's voice is never played. Without the voice settings, or if the voice fails, answers stay in writing;
 // it never switches to another voice.
+const KELLY_VOICE_URL = "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech";
+// The Kelly voice accepts only this app's own Google service identity, so no shared keys are stored.
 function ownVoice() {
-  const url = process.env.LIVE_VOICE_URL || process.env.PAC_HOSTED_VOICE_URL;
-  const key = process.env.LIVE_VOICE_KEY || process.env.PAC_HOSTED_VOICE_KEY;
-  const secret = process.env.LIVE_VOICE_SECRET || process.env.PAC_HOSTED_VOICE_SECRET;
-  return url && key && secret ? { url, headers: { "Modal-Key": key, "Modal-Secret": secret } } : null;
+  const url = process.env.LIVE_VOICE_URL || KELLY_VOICE_URL;
+  const key = process.env.LIVE_VOICE_KEY, secret = process.env.LIVE_VOICE_SECRET;
+  if (key && secret) return { url, headers: async () => ({ "Modal-Key": key, "Modal-Secret": secret }) };
+  const audience = new URL(url).origin;
+  return { url, headers: () => identityHeader(audience) };
+}
+let identity = null;
+async function identityHeader(audience) {
+  if (!identity || identity.audience !== audience || identity.expires < Date.now()) {
+    const reply = await fetch("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?format=full&audience=" + encodeURIComponent(audience),
+      { headers: { "Metadata-Flavor": "Google" }, signal: AbortSignal.timeout(5000) });
+    if (!reply.ok) throw new Error("Service identity unavailable");
+    identity = { audience, token: (await reply.text()).trim(), expires: Date.now() + 45 * 60_000 };
+  }
+  return { Authorization: "Bearer " + identity.token };
 }
 /** 16-bit PCM from a WAV file: the bytes of its "data" chunk. */
 function wavToPcm(wav) {
@@ -111,10 +124,10 @@ function session(client, req) {
     let text = ""; while (sayQueue.length && (text + " " + sayQueue[0]).length < 600) text = `${text} ${sayQueue.shift()}`.trim();
     if (!text) text = sayQueue.shift();
     try {
-      let reply = await fetch(voice.url, { method: "POST", headers: { ...voice.headers, "content-type": "application/json" }, body: JSON.stringify({ text }), signal: control.signal, redirect: "manual" });
+      let reply = await fetch(voice.url, { method: "POST", headers: { ...(await voice.headers()), "content-type": "application/json" }, body: JSON.stringify({ text }), signal: control.signal, redirect: "manual" });
       for (let hops = 0; reply.status === 303 && hops < 3; hops++) {
         const next = reply.headers.get("location"); if (!next) break;
-        reply = await fetch(new URL(next, voice.url), { headers: voice.headers, signal: control.signal, redirect: "manual" });
+        reply = await fetch(new URL(next, voice.url), { headers: await voice.headers(), signal: control.signal, redirect: "manual" });
       }
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder(); let buffer = "";
@@ -216,7 +229,7 @@ function session(client, req) {
     if (m.type === "start") {
       if (started) return; started = true;
       if (m.screen && typeof m.screen === "object") screen = { path: String(m.screen.path || "").slice(0, 300), title: String(m.screen.title || "").slice(0, 300), focus: String(m.screen.focus || "").slice(0, 1500), text: String(m.screen.text || "").slice(0, 6000) };
-      if (voice) fetch(voice.url.replace(/\/speech$/, "/health"), { headers: voice.headers, signal: AbortSignal.timeout(170_000) }).catch(() => {});
+      if (voice) voice.headers().then((headers) => fetch(voice.url.replace(/\/speech$/, "/health"), { headers, signal: AbortSignal.timeout(170_000) })).catch(() => {});
       return void connect().catch(fail);
     }
     if (!ready) { if (pending.length < 400) pending.push(m); return; }
