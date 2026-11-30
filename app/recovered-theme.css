@@ -539,3 +539,60 @@ html body main .pac-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin
 /* Topic pages: titles only on the resource cards. */
 html body main .discovery-card h3 { margin-block: .35rem 0; }
 html body main .discovery-card .discovery-kind { font-size: .8rem; letter-spacing: .02em; color: #43566a; }
+
+/* ---------- Typography everywhere, no exceptions (owner, 2026-11-30) ----------
+   One standard across both applications, wherever there is text: page bodies, site headers, navigation, footers,
+   cards, tiles, panels, buttons, form fields, labels, tags, tables, dialogs and small print.
+   Google Sans Flex; text 16px at 1.55 line height; no letter-spacing; paragraphs .8rem above and 1.2rem below,
+   lines up to about 84 characters. Headings stay bold and larger with tight line height.
+   Excluded only: the e-learning course player (.rise), which waits for its rebuild.
+   Weighted with six ids so it wins over every older page, component and section style. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :not(svg, svg *, .rise, .rise *),
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :not(.rise, .rise *)::before,
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :not(.rise, .rise *)::after,
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :not(.rise, .rise *)::placeholder,
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :not(.rise, .rise *)::marker {
+  font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing: 0 !important; font-optical-sizing: auto;
+}
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) {
+  font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif !important;
+  font-size: 16px !important; line-height: 1.55 !important; letter-spacing: 0 !important;
+}
+
+/* All text that is not a heading: 16px at 1.55, wherever it sits. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6)
+  :not(svg, svg *, .rise, .rise *, h1, h2, h3, h4, h5, h6, [role="heading"], :is(h1, h2, h3, h4, h5, h6, [role="heading"]) *,
+       :is([class*="title"], [class*="heading"], [class*="lede"], .lead):not(:has(p, li, div, section, article, h1, h2, h3, h4)),
+       :is([class*="title"], [class*="heading"], [class*="lede"], .lead):not(:has(p, li, div, section, article, h1, h2, h3, h4)) *, .page-intro .wrap > p.text-lg, .pac-band p,
+       h1 + p, :is(h1 + p, .page-intro .wrap > p.text-lg, .pac-band p) *, br, hr, img, video, audio, canvas, iframe, picture, source) {
+  font-size: 1rem !important; line-height: 1.55 !important;
+}
+
+/* The line under a title. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6)
+  :is(h1 + p, [class*="lede"], .lead, .page-intro .wrap > p.text-lg, .pac-band p):not(.rise, .rise *, [class*="meta"], .crumbs) {
+  font-size: 1.18rem !important; line-height: 1.5 !important;
+}
+
+/* Paragraph spacing and line length everywhere; the first and last paragraph in a box sit flush with its edges. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) p:not(.rise, .rise *) {
+  margin-top: .8rem !important; margin-bottom: 1.2rem !important; max-width: 84ch;
+}
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) p:not(.rise, .rise *):first-child { margin-top: 0 !important; }
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) p:not(.rise, .rise *):last-child { margin-bottom: 0 !important; }
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :is(ul, ol):not(.rise, .rise *, nav *, [role="list"][class]) > li { margin-block: .45rem; }
+
+/* Headings everywhere: bold navy weight, tight line height, Google Sans Flex. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :is(h1, h2, h3, h4, h5, h6, [role="heading"]):not(.rise, .rise *) {
+  font-weight: 600 !important; letter-spacing: 0 !important;
+}
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) h1:not(.rise, .rise *) { line-height: 1.1 !important; }
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :is(h2, h3):not(.rise, .rise *) { line-height: 1.2 !important; }
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) h4:not(.rise, .rise *) { font-size: 1.1rem !important; line-height: 1.3 !important; }
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) :is(h5, h6):not(.rise, .rise *) { font-size: 1rem !important; line-height: 1.35 !important; }
+
+/* Round header tools (Ask, Search, Menu) grow to fit their 16px labels on one line. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .utilities .tool {
+  width: 4.25rem !important; height: 4.25rem !important; min-width: 4.25rem !important; white-space: nowrap !important;
+}

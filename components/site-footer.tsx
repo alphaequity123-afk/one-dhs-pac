@@ -6,7 +6,7 @@ const EXPLORE = [
       { href: "/one-dsd/workplace", label: "One DSD Workplace" },
   { href: "/learn/leadership", label: "Leadership" },
   { href: "/library", label: "Library" },
-  { href: "/topics", label: "Topics A–Z" },
+  { href: "/topics", label: "Browse topics" },
   { href: "/glossary", label: "Glossary" },
   { href: "/minnesota-communities", label: "Communities" },
   { href: "/calendar", label: "Culture Calendar" },
