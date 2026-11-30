@@ -86,14 +86,14 @@ function session(client, req) {
 
   async function tools(call) {
     const calls = Array.isArray(call.functionCalls) ? call.functionCalls : [];
-    const functionResponses = [];
-    for (const fc of calls.slice(0, 4)) {
+    // Several lookups in one turn run side by side.
+    const functionResponses = await Promise.all(calls.slice(0, 6).map(async fc => {
       let result;
       try { result = await internal({ op: "tool", cookie: req.headers.cookie || "", name: String(fc.name || ""), args: fc.args || {} }); }
       catch (error) { console.error("live lookup failed", error.message); result = { response: { error: "The library could not be searched just now." }, links: [] }; }
       if (Array.isArray(result.links) && result.links.length) send({ type: "links", items: result.links.slice(0, 6) });
-      functionResponses.push({ id: fc.id, name: fc.name, response: result.response || {} });
-    }
+      return { id: fc.id, name: fc.name, response: result.response || {} };
+    }));
     if (functionResponses.length) up({ toolResponse: { functionResponses } });
   }
 
