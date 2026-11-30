@@ -5,6 +5,8 @@ import { outreachNavigation } from "@/lib/ask/outreach-navigation";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
+import "./ask-chat.css";
+import { KellySpeaker, Listener, readySentences, speechRecognitionAvailable } from "./ask-speech";
 import { captureScreen, keepForAskPage } from "@/lib/ask/screen-context";
 import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
@@ -24,6 +26,36 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  // One conversation for typing and talking (owner, 2026-11-30). Talking turns on spoken answers in the Kelly voice.
+  const [voiceOn, setVoiceOn] = useState(false);
+  const [hearing, setHearing] = useState("");
+  const [speaking, setSpeaking] = useState(false);
+  const [canTalk, setCanTalk] = useState(false);
+  const voiceOnRef = useRef(false);
+  const busyRef = useRef(false);
+  const speaker = useRef<KellySpeaker | null>(null);
+  const listener = useRef<Listener | null>(null);
+  const log = useRef<HTMLDivElement>(null);
+  useEffect(() => { setCanTalk(speechRecognitionAvailable()); }, []);
+  useEffect(() => () => { speaker.current?.stop(); listener.current?.pause(); }, []);
+  useEffect(() => { const el = log.current; if (el) el.scrollTop = el.scrollHeight; }, [turns, busy, hearing]);
+  function listenAgain() {
+    if (!voiceOnRef.current || busyRef.current) return;
+    setHearing("");
+    listener.current?.start();
+  }
+  function ensureVoice() {
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { setSpeaking(on); if (!on) setTimeout(listenAgain, 600); }, () => setError("The voice couldn't finish this answer. The written answer is above."));
+    if (!listener.current) listener.current = new Listener(text => setHearing(text), text => { setHearing(""); pendingSubmit.current = text; setQuestion(text); }, message => { setError(message); setVoiceOn(false); voiceOnRef.current = false; });
+  }
+  function toggleTalk() {
+    ensureVoice();
+    if (voiceOnRef.current) { voiceOnRef.current = false; setVoiceOn(false); listener.current?.pause(); speaker.current?.stop(); setHearing(""); return; }
+    speaker.current!.unlock(); setError("");
+    voiceOnRef.current = true; setVoiceOn(true);
+    if (!busyRef.current) listener.current!.start();
+  }
+  function stopSpeaking() { speaker.current?.stop(); }
   const form = useRef<HTMLFormElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -58,11 +90,19 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     event.preventDefault();
     const q = question.trim();
     if (busy) return;
-    if (!q) { setError("Type your question first, then choose Ask."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
+    if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
     if (compact) { keepForAskPage(); try { sessionStorage.setItem(PENDING, q); } catch { setError("Your browser could not carry the question to Ask. Copy it and open Ask from the navigation."); return; } router.push(leadershipModule ? `/ask?leadershipModule=${encodeURIComponent(leadershipModule)}` : learningTopic ? `/ask?learningTopic=${learningTopic}` : "/ask"); return; }
-    setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Finding relevant resources and preparing an answer…");
+    setBusy(true); busyRef.current = true; setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
+    listener.current?.pause(); speaker.current?.stop();
+    const speak = voiceOnRef.current; let spokenUpTo = 0;
+    const speakMore = (text: string, final = false) => {
+      if (!speak || !speaker.current) return;
+      const fresh = text.slice(spokenUpTo);
+      const { ready } = final ? { ready: fresh } : readySentences(fresh);
+      if (ready.trim().length >= (final ? 1 : 40)) { speaker.current.say(ready); spokenUpTo += ready.length; }
+    };
     const earlier = turns;
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
@@ -93,9 +133,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       const handle = (line: string) => {
         if (!line.trim()) return;
         const event = JSON.parse(line);
-        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
-        else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
+        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); speakMore(visibleWhileWriting(written)); }
+        else if (event.type === "restart") { written = ""; show(""); speaker.current?.stop(); spokenUpTo = 0; }
+        else if (event.type === "done") { finished = true; if (speak) { speakMore(spokenUpTo ? visibleWhileWriting(written) : visibleWhileWriting(String(event.answer ?? "")), true); speaker.current?.done(); } show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -108,9 +148,12 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       if (pending.trim()) handle(pending);
       if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
-      setStatus("Your answer is ready. Use Read latest answer to review it and its sources.");
-    } catch (e) { setTurns(earlier); setStatus(""); setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
-    finally { setBusy(false); }
+      setStatus("Answer ready.");
+    } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
+    finally {
+      setBusy(false); busyRef.current = false;
+      if (speak) speaker.current?.done(); else setTimeout(listenAgain, 300);
+    }
   }
 
   const [actionNote, setActionNote] = useState<{ turn: number; text: string } | null>(null);
@@ -121,8 +164,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
-    try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Copied. You can paste the answer and its sources wherever you need them." }); }
-    catch { setActionNote({ turn: i, text: "This browser didn't allow copying. You can select the answer text and copy it instead." }); }
+    try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Copied" }); }
+    catch { setActionNote({ turn: i, text: "Copy isn't available here" }); }
   }
   async function shareAnswer(turn: Turn, i: number) {
     const text = answerAsText(turn);
@@ -130,8 +173,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       try { await navigator.share({ title: turn.question, text }); setActionNote(null); return; }
       catch (e) { if (e instanceof DOMException && e.name === "AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(text); setActionNote({ turn: i, text: "Copied, so you can paste it into an email, a chat or a document to share it." }); }
-    catch { setActionNote({ turn: i, text: "This browser didn't allow sharing. You can select the answer text and copy it instead." }); }
+    try { await navigator.clipboard.writeText(text); setActionNote({ turn: i, text: "Copied" }); }
+    catch { setActionNote({ turn: i, text: "Share isn't available here" }); }
   }
 
   /** Choosing a suggested question asks it straight away, keeping the conversation. */
@@ -156,50 +199,69 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   }
 
   // data-ask-panel keeps the conversation itself out of what Ask reads from the page.
-  return <div data-ask-panel>
-    {turns.map((turn, i) => <article className="answer" key={i} aria-labelledby={`answer-${i}`} aria-busy={busy && i === turns.length - 1}>
-      <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
-      {turn.attachmentTitle ? <p className="meta">Attachment reviewed: {turn.attachmentTitle}{turn.attachmentNote ? ` — ${turn.attachmentNote}` : ""}</p> : null}
-      <AnswerText text={turn.answer} turn={i} />
-      {turn.outcome !== "writing" && outreachNavigation(turn.question, turns[i - 1]?.question).map(link =>
-        <p key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.title}{link.title === "DHS Equity Policy" ? " (PDF, new tab)" : " (new tab)"}</a></p>)}
-      {turn.citations.length ? <div className="sources"><h3>Sources</h3><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
-        {c.slug === DHS_EQUITY_POLICY_SLUG
-          ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF, new tab)</a>
-          : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
-        {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original source</a></> : null}
-        <blockquote>{c.excerpt}</blockquote>
-      </li>)}</ol></div> : null}
-      {returnTarget && i === turns.length - 1 && !busy ? <p><button type="button" className="button secondary" onClick={() => bringFeedback(turn)}>Bring feedback back to my work</button></p> : null}
-      {turn.outcome !== "writing" && !(busy && i === turns.length - 1) ? <div className="answer-actions">
-        <button type="button" className="button secondary" onClick={() => void copyAnswer(turn, i)}>Copy answer</button>
-        <button type="button" className="button secondary" onClick={() => void shareAnswer(turn, i)}>Share</button>
-        <p className="meta" role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</p>
-      </div> : null}
-      {turn.followUps?.length && i === turns.length - 1 && !busy ? <div className="ask-followups"><h3>You might also ask</h3><ul>{turn.followUps.map(f => <li key={f}><button type="button" onClick={() => askNext(f)}>{f}</button></li>)}</ul></div> : null}
-      {turn.related?.length ? <div className="related"><h3>Read next</h3><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></div> : null}
-    </article>)}
-    <form ref={form} onSubmit={submit} style={{ marginTop: "1.25rem", maxWidth: "48rem" }}>
-      <label htmlFor="ask-question">{turns.length ? "Ask a follow-up" : "Ask a question"}</label>
-      <div className="ask-box">
-        <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000}
-          required aria-describedby={`ask-help ask-keyboard${error ? " ask-error" : ""}`} aria-invalid={error && !question.trim() ? true : undefined}
-          placeholder="For example: How does an employee request a reasonable accommodation?"
-          onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
-        <button className="button" type="submit" aria-disabled={busy}>{busy ? "Working…" : "Ask"}</button>
+  const clip = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg>;
+  const fileButton = <>
+    <input ref={fileInput} type="file" id="ask-attachment" aria-label="Attach a file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" className="ask-hidden-input" tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
+    <button type="button" className="ask-icon" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach" disabled={busy}>{clip}</button>
+  </>;
+
+  if (compact) return <form ref={form} onSubmit={submit} data-ask-panel style={{ marginTop: "1.25rem", maxWidth: "48rem" }}>
+    <label htmlFor="ask-question">Ask a question</label>
+    <div className="ask-box">
+      <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} required aria-invalid={error && !question.trim() ? true : undefined}
+        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
+      <button className="button" type="submit">Ask</button>
+    </div>
+    {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
+  </form>;
+
+  const last = turns.length - 1;
+  return <div data-ask-panel className="ask-chat">
+    <div className="ask-chat-log" ref={log} role="log" aria-label="Conversation" aria-live="polite" aria-busy={busy}>
+      {!turns.length && !hearing ? <p className="ask-chat-empty">How can I help?</p> : null}
+      {turns.map((turn, i) => {
+        const writing = busy && i === last;
+        return <article className="ask-turn" key={i} aria-labelledby={`answer-${i}`}>
+          <p className="ask-you" id={`answer-${i}`} tabIndex={-1}>{turn.question}{turn.attachmentTitle ? <span className="ask-attached">{clip} {turn.attachmentTitle}</span> : null}</p>
+          <div className="ask-reply">
+            {turn.answer ? <AnswerText text={turn.answer} turn={i} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
+            {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
+            {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
+              <button type="button" onClick={() => void copyAnswer(turn, i)}>Copy</button>
+              <button type="button" onClick={() => void shareAnswer(turn, i)}>Share</button>
+              {returnTarget && i === last ? <button type="button" onClick={() => bringFeedback(turn)}>Use in my work</button> : null}
+              <span role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</span>
+            </div> : null}
+            {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
+              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommended</span> : null}{f}</button>)}</div> : null}
+            {turn.outcome !== "writing" ? (() => { const guides = outreachNavigation(turn.question, turns[i - 1]?.question); return guides.length ? <ul className="ask-links" aria-label="Guides">{guides.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.title}</a></li>)}</ul> : null; })() : null}
+            {turn.citations.length ? <details className="ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
+              {c.slug === DHS_EQUITY_POLICY_SLUG
+                ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF)</a>
+                : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
+              {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
+              <blockquote>{c.excerpt}</blockquote>
+            </li>)}</ol></details> : null}
+            {turn.related?.length ? <details className="ask-sources"><summary>Read next</summary><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></details> : null}
+          </div>
+        </article>;
+      })}
+      {hearing ? <p className="ask-you ask-hearing" aria-live="off">{hearing}</p> : null}
+    </div>
+    <form ref={form} onSubmit={submit} className="ask-composer">
+      {file || attachment ? <p className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></p> : null}
+      <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
+      <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
+        aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
+        placeholder={voiceOn ? (speaking ? "Speaking…" : "Listening…") : "Ask anything. Leave out names and case details."}
+        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
+      <div className="ask-composer-row">
+        {fileButton}
+        {canTalk ? <button type="button" className={voiceOn ? "ask-talk ask-talk-on" : "ask-talk"} aria-pressed={voiceOn} onClick={toggleTalk}>{voiceOn ? "Stop talking" : "Talk"}</button> : null}
+        {speaking ? <button type="button" onClick={stopSpeaking}>Stop</button> : null}
+        <span className="ask-sr" role="status" aria-live="polite" aria-atomic="true">{status}</span>
+        <button className="ask-send" type="submit" aria-disabled={busy}>{busy ? "Working…" : "Send"}</button>
       </div>
-      {!compact ? <div style={{ marginTop: ".75rem" }}>
-        <input ref={fileInput} type="file" id="ask-attachment" aria-label="Choose a file to attach" accept=".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
-        <button type="button" className="button" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach a file" aria-describedby="ask-attachment-help" disabled={busy}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle" }}><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg></button>
-        {file || attachment ? <span> {file?.name ?? attachment?.title} <button type="button" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>Remove attachment</button></span> : null}
-        {!file && attachment ? <details className="transcript" open><summary>Review your working notes</summary><label htmlFor="ask-working-notes">Notes for Ask to review</label><textarea id="ask-working-notes" rows={10} maxLength={4800000} value={attachment.text} disabled={busy} onChange={event => setAttachment({ ...attachment, text: event.target.value })} /></details> : null}
-        <p className="meta" id="ask-attachment-help">You can add a Word, PowerPoint, Excel, PDF or text file (up to 20 MB) for Ask to read and interpret alongside your question. Please use only public or de-identified material.</p>
-        {attachment?.note ? <p className="meta">{attachment.note}</p> : null}
-      </div> : null}
-      <p className="meta" id="ask-help">Tell Ask about the work or decision you'd like help with. Please leave out names, case details and other private information.</p>
-      <p className="meta" id="ask-keyboard">Press Enter to ask, or Shift+Enter to start a new line.</p>
-      <p className="meta" role="status" aria-live="polite" aria-atomic="true">{status}</p>
-      {!busy && turns.length > 0 ? <p><a href={`#answer-${turns.length - 1}`}>Read latest answer</a></p> : null}
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
     </form>
   </div>;
