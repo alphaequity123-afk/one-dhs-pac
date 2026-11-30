@@ -61,6 +61,7 @@ function sameOrigin(req) {
 
 function session(client, req) {
   active++;
+  let screen = null, started = false;
   let upstream = null, closed = false, ready = false, withSearch = true, triedPlain = false, resumeHandle = null, reconnects = 0, speaker = "One DHS";
   const pending = [];
   const send = message => { if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify(message)); };
@@ -118,7 +119,7 @@ function session(client, req) {
 
   async function connect() {
     const project = await projectId();
-    const config = await internal({ op: "setup", cookie: req.headers.cookie || "", project, search: withSearch });
+    const config = await internal({ op: "setup", cookie: req.headers.cookie || "", project, search: withSearch, screen });
     speaker = config.speaker || speaker;
     const setup = { ...config.setup, ...(resumeHandle ? { sessionResumption: { handle: resumeHandle } } : {}) };
     const socket = new WebSocket(config.url, { headers: { Authorization: `Bearer ${await accessToken()}` } });
@@ -140,12 +141,18 @@ function session(client, req) {
   client.on("message", raw => {
     let m; try { m = JSON.parse(raw.toString()); } catch { return; }
     if (m.type === "end") return end();
+    if (m.type === "start") {
+      if (started) return; started = true;
+      if (m.screen && typeof m.screen === "object") screen = { path: String(m.screen.path || "").slice(0, 300), title: String(m.screen.title || "").slice(0, 300), focus: String(m.screen.focus || "").slice(0, 1500), text: String(m.screen.text || "").slice(0, 6000) };
+      return void connect().catch(fail);
+    }
     if (!ready) { if (pending.length < 400) pending.push(m); return; }
     forward(m);
   });
   client.on("close", () => end());
   client.on("error", () => end());
-  connect().catch(fail);
+  // The page sends "start" (with the screen the person came from) as soon as it connects.
+  setTimeout(() => { if (!started && !closed) { started = true; connect().catch(fail); } }, 3000);
 }
 
 const createServer = http.createServer;

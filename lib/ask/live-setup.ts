@@ -14,7 +14,9 @@ export const LIVE_MODEL = () => process.env.GEMINI_LIVE_MODEL || "gemini-3.8-liv
 export const LIVE_LOCATION = () => process.env.GEMINI_LIVE_LOCATION || "us-central1";
 export const LIVE_VOICE = () => process.env.GEMINI_LIVE_VOICE || "Charon";
 
-function instructions(context: { family: string | null; area: string | null }): string {
+type Screen = { path?: string; title?: string; focus?: string; text?: string } | null;
+
+function instructions(context: { family: string | null; area: string | null }, screen: Screen): string {
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   const family = JOB_FAMILIES.find(item => item.id === context.family);
@@ -43,7 +45,7 @@ PRIVACY & GROUNDING
 - If a user starts sharing private client data, case numbers, or personally identifiable information (PII), gently pause and remind them to keep examples general and de-identified.
 - Use the library and leadership lookups whenever a staff member asks for specific guidance, community resources, or tools, and point them to the matching page; the page links appear in the on-screen transcript, so say the page name rather than reading out a web address.
 - Look in the program's own library first. When it has nothing relevant, say so plainly, then use public sources if you can search them, naming the source.
-${work ? `\nWORK CONTEXT (chosen voluntarily by the staff member; treat as tentative)\n- ${work}\n` : ""}`;
+${screen?.path ? `\nTHE PAGE THE STAFF MEMBER IS ON\nWhen they say "this page", "this section" or "this", they mean this page. Use it to answer, and say when a question goes beyond it.\n- Address: ${screen.path}\n- Title: ${screen.title ?? ""}\n${screen.focus ? `- Section in view: ${screen.focus}\n` : ""}${screen.text ? `- Page text: ${screen.text}\n` : ""}` : ""}${work ? `\nWORK CONTEXT (chosen voluntarily by the staff member; treat as tentative)\n- ${work}\n` : ""}`;
 }
 
 const TOOLS = [
@@ -59,7 +61,7 @@ const TOOLS = [
   },
 ];
 
-export function liveSetup(context: { family: string | null; area: string | null }, project: string, withSearch: boolean) {
+export function liveSetup(context: { family: string | null; area: string | null }, project: string, withSearch: boolean, screen: Screen = null) {
   const location = LIVE_LOCATION();
   return {
     url: `wss://${location}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1beta1.LlmBidiService/BidiGenerateContent`,
@@ -67,7 +69,7 @@ export function liveSetup(context: { family: string | null; area: string | null 
     setup: {
       model: `projects/${project}/locations/${location}/publishers/google/models/${LIVE_MODEL()}`,
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: LIVE_VOICE() } } } },
-      systemInstruction: { parts: [{ text: instructions(context) }] },
+      systemInstruction: { parts: [{ text: instructions(context, screen) }] },
       tools: [{ functionDeclarations: TOOLS }, ...(withSearch ? [{ googleSearch: {} }] : [])],
       inputAudioTranscription: {},
       outputAudioTranscription: {},
