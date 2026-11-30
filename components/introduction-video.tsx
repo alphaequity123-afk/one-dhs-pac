@@ -1,3 +1,5 @@
+"use client";
+
 import { IntroductionPlayer } from "@/components/introduction-player";
 
 /** The program introduction, directly under the still landing picture (owner, 2026-11-28). Captions show under the
