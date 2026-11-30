@@ -1,5 +1,6 @@
 import "server-only";
 import { inflateRawSync } from "node:zlib";
+import { readDoc, readPpt, readXls } from "./read-legacy-office";
 
 /**
  * Reads the text of a document attached to Ask (owner, 2026-11-30): Word, PowerPoint, Excel, PDF, CSV, TSV,
@@ -154,7 +155,7 @@ function readHtml(text: string): string {
 }
 
 const IMAGE_OR_MEDIA = /\.(png|jpe?g|gif|webp|heic|bmp|tiff?|svg|mp3|wav|m4a|mp4|mov|webm|avi)$/i;
-export const ACCEPTED = ".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json";
+export const ACCEPTED = ".pdf,.doc,.docx,.dot,.dotx,.ppt,.pptx,.pps,.ppsx,.xls,.xlsx,.xlsm,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json";
 
 export async function readAttachment(name: string, bytes: Uint8Array): Promise<{ title: string; text: string; note?: string }> {
   const lower = name.toLowerCase();
@@ -174,11 +175,20 @@ export async function readAttachment(name: string, bytes: Uint8Array): Promise<{
     }
     if (!text.trim()) throw new AttachmentError("This PDF has no readable text; it may be a scan of a printed page. Try a version with selectable text, or a Word copy.", 422);
   }
-  else if (/\.(doc|ppt|xls)$/.test(lower)) throw new AttachmentError("This is an older Office format. Open it and save it as .docx, .pptx or .xlsx (or PDF), then attach it again.", 415);
+  else if (/\.(doc|dot|ppt|pps|xls)$/.test(lower)) {
+    // Older Office files (Word 97–2003 and the like). Some ".doc" files are really newer files or web pages.
+    if (buffer.subarray(0, 2).toString("latin1") === "PK") text = lower.endsWith(".doc") || lower.endsWith(".dot") ? readDocx(buffer) : /\.(ppt|pps)$/.test(lower) ? readPptx(buffer) : readXlsx(buffer);
+    else if (/^\s*\{\\rtf/.test(buffer.subarray(0, 16).toString("latin1"))) text = readRtf(buffer.toString("latin1"));
+    else if (/^\s*</.test(buffer.subarray(0, 64).toString("latin1"))) text = readHtml(buffer.toString("utf8"));
+    else {
+      try { text = /\.(doc|dot)$/.test(lower) ? readDoc(buffer) : /\.(ppt|pps)$/.test(lower) ? readPpt(buffer) : readXls(buffer); }
+      catch { throw new AttachmentError("This file could not be opened. It may be damaged or password-protected. Try saving it again and reattaching it."); }
+    }
+  }
   else if (lower.endsWith(".rtf")) text = readRtf(buffer.toString("latin1"));
   else if (lower.endsWith(".html") || lower.endsWith(".htm")) text = readHtml(buffer.toString("utf8"));
   else if (/\.(txt|md|csv|tsv|json)$/.test(lower)) text = buffer.toString("utf8").replace(/^﻿/, "");
-  else throw new AttachmentError("Ask reads Word, PowerPoint, Excel, PDF, CSV and text files. Save the file in one of those formats and attach it again.", 415);
+  else throw new AttachmentError("This file type can't be read. Save it as Word, PowerPoint, Excel, PDF or text and attach it again.", 415);
 
   text = text.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   if (!text) throw new AttachmentError("This file has no readable text. If it's mostly pictures, describe what you'd like to discuss instead.", 422);
