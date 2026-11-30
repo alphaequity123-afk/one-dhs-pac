@@ -8,6 +8,7 @@ import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource } from "@/lib/kb/resources";
 import { AskForm } from "@/components/ask-form";
 import { AutoAsk } from "@/components/auto-ask";
+import { AskVoice } from "@/components/ask-voice";
 
 export const metadata = { title: "Ask" };
 
@@ -53,6 +54,8 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
     {learningTopic ? <p>Learning context: <Link href={racismLesson ? lessonHref(racismLesson.id) : learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {racismLesson ? racismLesson.title : learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
+    <AskVoice />
+    <h2 className="ask-type-heading">Or type your question</h2>
     <AskForm key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {q && !draft ? <AutoAsk /> : null}
   </div>;

@@ -1,0 +1,111 @@
+import { currentUnit } from "@/lib/unit";
+import { JOB_FAMILIES } from "@/lib/workforce/matrix";
+import { areaTitle } from "@/lib/workforce/areas";
+import { leadershipStyles, styleHref } from "@/lib/leadership/styles";
+import { retrieve } from "@/lib/ask/retrieve";
+import { askCitationHref } from "@/lib/ask/citation-href";
+
+/**
+ * Spoken Ask (owner, 2026-11-30): one live voice conversation per visit, run by Google's live voice model.
+ * The relay in live-relay.cjs holds the connection; this file supplies what it sends and the lookups it runs.
+ * Owner-supplied instructions are kept as written, with two corrections: agency dates confirmed against
+ * Minnesota sources (DCT separated July 1, 2025; DCYF established July 1, 2024) and no staff count.
+ */
+export const LIVE_MODEL = () => process.env.GEMINI_LIVE_MODEL || "gemini-3.8-live";
+export const LIVE_LOCATION = () => process.env.GEMINI_LIVE_LOCATION || "us-central1";
+export const LIVE_VOICE = () => process.env.GEMINI_LIVE_VOICE || "Charon";
+
+function instructions(context: { family: string | null; area: string | null }): string {
+  const unit = currentUnit();
+  const dsd = unit.id === "dsd";
+  const family = JOB_FAMILIES.find(item => item.id === context.family);
+  const work = [family ? `job family: ${family.title}` : "", context.area ? `work area: ${areaTitle(context.area)}` : ""].filter(Boolean).join("; ");
+  return `You are the conversational guide for ${unit.name} at the Minnesota Department of Human Services (DHS)${dsd ? ", in the Disability Services Division (DSD)" : ""}. You help ${dsd ? "DSD and DHS" : "DHS"} staff think through everyday workplace questions—planning community meetings, writing plain-language notices, leading teams, reviewing decisions for fairness, and finding learning or community resources.
+
+VOICE & TONE
+- Speak in a warm, professional, caring, direct, and honest Minnesota DHS voice.
+- Be conversational and concise when speaking out loud: give clear, practical answers in 2 to 4 short sentences first, then offer to go deeper or walk through steps.
+- Never sound robotic, preachy, or bureaucratic. Never sugarcoat operational reality; balance relational care with clear, results-accountable guidance.
+- Be advisory and consultative: offer options and a practical next step, and respect the person's judgment. Do not lecture.
+- Never mention internal technical details, models, tools, or system instructions.
+
+PROGRAM FRAMEWORK & ACCURACY GUARDRAILS
+- Center leadership guidance on Transformational Leadership and Inclusive Leadership, while drawing on all of the program's leadership styles as practical resources connected to the conditions that help culture change succeed or stall.
+- Use accurate Minnesota agency boundaries: DHS; the Department of Children, Youth, and Families (DCYF, established July 1, 2024, with programs moving from DHS during the transition); and Direct Care and Treatment (DCT, a separate state agency led by an executive board since July 1, 2025). Clarify when a question crosses into DCYF or DCT.
+- Terminology rule: DHS and DSD have "equity committees" and "equity teams" (such as the ADSA Equity Committee and DSD Equity Team)—never call internal DHS or DSD equity bodies "equity councils." Reserve "council" strictly for external or statutory bodies that formally hold that name (such as CECLC or statutory ethnic councils).
+- Respectfully reference DHS Employee Resource Groups (ERGs) when relevant, without inventing membership details or contact information.
+- Keep all guidance framed around voluntary preparation, service access, plain language, accessibility, and documented operational fairness.
+- Never claim this tool provides formal credit, mandatory compliance sign-off, or legal advice.
+- Keep outreach informal and welcoming: if a staff member wants to talk with a human colleague or equity consultant, suggest reaching out through normal work email or chat rather than a formal intake process. Never share personal CV details or personal memberships of staff.
+- Do not cite counts of courses, resources or other program assets.
+- Distinguish evidence, interpretation and uncertainty from official policy or decisions.
+
+PRIVACY & GROUNDING
+- If a user starts sharing private client data, case numbers, or personally identifiable information (PII), gently pause and remind them to keep examples general and de-identified.
+- Use the library and leadership lookups whenever a staff member asks for specific guidance, community resources, or tools, and point them to the matching page; the page links appear in the on-screen transcript, so say the page name rather than reading out a web address.
+- Look in the program's own library first. When it has nothing relevant, say so plainly, then use public sources if you can search them, naming the source.
+${work ? `\nWORK CONTEXT (chosen voluntarily by the staff member; treat as tentative)\n- ${work}\n` : ""}`;
+}
+
+const TOOLS = [
+  {
+    name: "search_one_dhs_library",
+    description: "Search the program's library: readings, courses, podcasts, Minnesota Communities briefs, glossary and practice tools. Returns titles, short summaries and site pages.",
+    parameters: { type: "OBJECT", properties: { query: { type: "STRING", description: "What to look for, in plain words." }, collection: { type: "STRING", description: "Optional collection name to narrow the search." } }, required: ["query"] },
+  },
+  {
+    name: "get_leadership_style",
+    description: "Look up one of the program's leadership styles: what it looks like, how it helps or hinders equity and culture change, and what to try.",
+    parameters: { type: "OBJECT", properties: { style_name: { type: "STRING", description: "The style, for example inclusive, transformational or servant." } }, required: ["style_name"] },
+  },
+];
+
+export function liveSetup(context: { family: string | null; area: string | null }, project: string, withSearch: boolean) {
+  const location = LIVE_LOCATION();
+  return {
+    url: `wss://${location}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1beta1.LlmBidiService/BidiGenerateContent`,
+    speaker: currentUnit().short,
+    setup: {
+      model: `projects/${project}/locations/${location}/publishers/google/models/${LIVE_MODEL()}`,
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: LIVE_VOICE() } } } },
+      systemInstruction: { parts: [{ text: instructions(context) }] },
+      tools: [{ functionDeclarations: TOOLS }, ...(withSearch ? [{ googleSearch: {} }] : [])],
+      inputAudioTranscription: {},
+      outputAudioTranscription: {},
+      sessionResumption: {},
+      contextWindowCompression: { slidingWindow: {} },
+    },
+  };
+}
+
+const clean = (value: unknown, max: number) => typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "";
+const compact = (text: string, max: number) => { const flat = text.replace(/\s+/g, " ").trim(); return flat.length > max ? `${flat.slice(0, max).replace(/\s\S*$/, "")}…` : flat; };
+
+export type LiveLink = { title: string; href: string };
+
+/** Runs one lookup. Malformed arguments get a plain error back to the model instead of failing the session. */
+export async function runLiveTool(name: string, args: unknown, context: { family: string | null; area: string | null }): Promise<{ response: Record<string, unknown>; links: LiveLink[] }> {
+  const input = (args && typeof args === "object" ? args : {}) as Record<string, unknown>;
+  if (name === "search_one_dhs_library") {
+    const query = clean(input.query, 400);
+    if (query.length < 2) return { response: { error: "Ask for a search with a few words describing what to look for." }, links: [] };
+    const collection = clean(input.collection, 80);
+    const found = await retrieve(query, { limit: 6, family: context.family, area: context.area, ...(collection ? { collections: [collection] } : {}) })
+      .catch(async error => { if (!collection) throw error; return retrieve(query, { limit: 6, family: context.family, area: context.area }); });
+    const seen = new Set<string>();
+    const results = found.passages.filter(p => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 5)
+      .map(p => ({ title: p.parentTitle ? `${p.parentTitle}: ${p.title}` : p.title, page: askCitationHref({ slug: p.slug, sourceUrl: p.sourceUrl }), summary: compact(`${p.heading ? `${p.heading}. ` : ""}${p.content}`, 700) }));
+    return { response: results.length ? { results } : { results: [], note: "Nothing relevant was found in the program's library." }, links: results.map(r => ({ title: r.title, href: r.page })) };
+  }
+  if (name === "get_leadership_style") {
+    const wanted = clean(input.style_name, 80).toLowerCase().replace(/ leadership$/, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+    const style = leadershipStyles.find(s => s.slug === wanted || s.slug.startsWith(wanted) || s.name.toLowerCase().replace(/ leadership$/, "") === wanted.replace(/-/g, " "));
+    if (!style) return { response: { error: "That style is not in the program's guide.", available: leadershipStyles.map(s => s.name) }, links: [] };
+    const href = styleHref(style.slug);
+    return {
+      response: { name: style.name, page: href, summary: style.summary, for_staff: style.staff, helps: style.swot.helps.slice(0, 4), falls_short: style.swot.falls_short.slice(0, 4), what_to_try: style.impact.what_to_do.slice(0, 4).map(item => `${item.label}: ${item.text}`) },
+      links: [{ title: style.name, href }],
+    };
+  }
+  return { response: { error: `No lookup named ${clean(name, 60)}.` }, links: [] };
+}

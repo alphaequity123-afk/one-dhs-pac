@@ -30,4 +30,4 @@ ARG DSD_FRONT_DOOR_ORIGIN
 ENV DSD_FRONT_DOOR_ORIGIN=$DSD_FRONT_DOOR_ORIGIN
 COPY --from=build --chown=node:node /app ./
 USER node
-CMD ["node", ".next/standalone/server.js"]
+CMD ["node", "live-relay.cjs"]
