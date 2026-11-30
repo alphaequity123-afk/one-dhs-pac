@@ -79,7 +79,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   function handleSaveReflection(note: string, feelingSteady: boolean) {
     const next = saveProgramReflection(currentLevel.id, note, feelingSteady);
     setReflections(next);
-    setReflectionStatus("Saved privately in this browser only.");
+    setReflectionStatus("Saved.");
   }
 
   function handleSelectScenario(id: string) {
@@ -93,15 +93,14 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
       await navigator.clipboard.writeText(text);
       onDone("Copied to your clipboard.");
     } catch {
-      onDone("Copy is unavailable in this browser. Use Download Word or Download text.");
+      onDone("Copy didn't work here. Use Download Word or Download text.");
     }
   }
 
   return (
     <div className="pac-consult-section">
       <div className="pac-guardrail-box" role="note" aria-label="Cultural Humility Floor">
-        <strong>Cultural Humility Floor:</strong> {CULTURAL_HUMILITY_FLOOR} Participation is
-        strictly voluntary, private, and non-credit—with no scores, labels, or tracking.
+        <strong>Cultural humility:</strong> {CULTURAL_HUMILITY_FLOOR}
       </div>
 
       <div className="pac-btn-row" role="tablist" aria-label="Guided program areas">
@@ -156,7 +155,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                   <div>
                     <p className="pac-kicker">
                       {level.label}
-                      {saved?.feelingSteady ? " · Marked steady in this browser" : ""}
+                      {saved?.feelingSteady ? " · Feeling steady" : ""}
                     </p>
                     <h3>{level.title}</h3>
                     <p>{level.subtitle}</p>
@@ -186,10 +185,10 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
             </p>
             <p>{currentLevel.humanReality}</p>
             <p>
-              <strong>Research grounding:</strong> {currentLevel.interculturalAnchor}
+              <strong>The idea:</strong> {currentLevel.interculturalAnchor}
             </p>
             <p>
-              <strong>Practical takeaway this week:</strong> {currentLevel.practicalTakeaway}
+              <strong>This week:</strong> {currentLevel.practicalTakeaway}
             </p>
             <p>
               <strong>Leading at this step:</strong> {currentLevel.leadershipMove}
@@ -247,10 +246,10 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
             </div>
 
             <div className="pac-subcard" style={{ marginTop: "1rem" }}>
-              <h4>Private reflection (saved only in this browser)</h4>
+              <h4>Your reflection</h4>
               <p>{currentLevel.stepForwardPrompt}</p>
               <label htmlFor="level-reflection-note" className="pac-label">
-                One habit or question you want to carry into your week (no client or staff names)
+                One habit or question to carry into your week
               </label>
               <textarea
                 id="level-reflection-note"
@@ -498,13 +497,10 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
             <h4>How another DHS division or equity team plugs in</h4>
             <ul className="pac-clean-list">
               <li>
-                <strong>Keep the shared backbone intact:</strong> Four-level developmental spine,
-                Cultural Humility Floor, WCAG 2.1 AA accessibility, zero-PII local storage, and
-                strictly voluntary, non-credit framing.
+                <strong>Keep what is shared:</strong> the four practice steps, cultural humility and full accessibility.
               </li>
               <li>
-                <strong>Add division-specific reality:</strong> Contribute 3 to 5 de-identified
-                scenarios from your programs and name your equity committees and teams.
+                <strong>Add your own work:</strong> three to five real situations from your programs, without names, and your equity committees and teams.
               </li>
               <li>
                 <strong>Honor three-way state agency boundaries:</strong> Keep DHS, DCYF, and DCT

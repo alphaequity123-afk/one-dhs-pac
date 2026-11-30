@@ -10,7 +10,7 @@ export default function TopicsPage(){return <div className="shell discovery-page
       guidance="After you look up a topic or term, test how it plays out in real Minnesota human services conversations or turn it into a working draft for your next meeting or review."
       actions={[
         { label: "12 Intercultural Practice Scenarios", href: "/practice-tracks#scenarios", note: "Explore person-centered planning, language access, supervision, and policy handoffs." },
-        { label: "Work Packets & My Work Folio", href: "/work-packets", note: "Build and save voluntary drafts privately in your own browser." },
+        { label: "Work packets", href: "/work-packets", note: "Ready-to-use drafts for real work moments." },
         { label: "Four-Level Practice Tracks", href: "/practice-tracks", note: "Choose the developmental level that fits your work today." },
       ]}
     />

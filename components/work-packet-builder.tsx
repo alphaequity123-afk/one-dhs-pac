@@ -80,7 +80,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
       await navigator.clipboard.writeText(draft);
       setStatusMessage("Draft copied to your clipboard.");
     } catch {
-      setStatusMessage("Copy is unavailable in this browser. Use Download Word or Download text.");
+      setStatusMessage("Copy didn't work here. Use Download Word or Download text.");
     }
   }
 
@@ -92,7 +92,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
       draft,
     });
     setFolio(next);
-    setStatusMessage("Saved to My Work Folio in this browser only.");
+    setStatusMessage("Saved to My Work Folio.");
   }
 
   function updateReflection(entryId: string, reflection: string) {
@@ -197,7 +197,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
 
             {piiWarning ? (
               <div className="pac-pii-warning" role="alert">
-                <strong>Privacy check:</strong> {piiWarning}. Remove client names, email addresses,
+                <strong>A quick check:</strong> {piiWarning}. You can take out client names, email addresses,
                 or case identifiers before downloading or saving.
               </div>
             ) : null}
@@ -257,9 +257,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
             My Work Folio
           </h2>
           <p>
-            Saved drafts stay strictly in this browser on your device—nothing is uploaded to a
-            server or tracked for training credit. Return here after you try a draft to note what
-            worked and what you would adjust next time.
+            Come back after you try a draft to note what worked and what you would change next time.
           </p>
 
           {folio.length === 0 ? (

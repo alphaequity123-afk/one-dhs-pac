@@ -49,7 +49,7 @@ export default async function WorkplacePage() {
         { label: "Hard Conversation & Repair Script", href: "/work-packets?packet=hard-conversation", note: "Prepare observable, steady language for feedback, missed handoffs, or workplace repair." },
         { label: "Level 4: Culture Stewardship", href: "/practice-tracks", note: "Bridge administrative, professional, and frontline subcultures so improvements outlast turnover." },
       ]}
-      guardrailNote="Supports voluntary everyday dialogue and team learning. Formal HR, harassment, retaliation, or ADA accommodation matters follow DHS HR, EOAD, and Statewide Policies #1432, #1433, and #1436."
+      guardrailNote="For HR, harassment, retaliation or ADA accommodation matters, go to DHS HR or EOAD under Statewide Policies #1432, #1433 and #1436."
     />
 </div>;
 }

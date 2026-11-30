@@ -58,12 +58,12 @@ export default function HomePage() {
         <div style={{ background: "#f4f6f9", border: "1px solid #d5dee8", borderLeft: "4px solid #78be21", borderRadius: "6px", padding: "1.5rem 1.75rem" }}>
           <h2 id="pilot-guided-tracks" style={{ marginTop: 0 }}>Guided practice tracks</h2>
           <p style={{ maxWidth: "68ch", lineHeight: 1.55 }}>
-            Start where you are and build practical judgment one step at a time—from noticing everyday cultural assumptions to navigating real encounters, redesigning routines, and stewarding culture across equity committees and teams. Voluntary, private, and non-scored.
+            Build practical judgment one step at a time, from noticing assumptions to routines that stay fair.
           </p>
           <ul className="pilot-list" style={{ marginBottom: "1rem" }}>
-            <li><Link href="/practice-tracks"><strong>Four-Level Practice Tracks</strong><span>Grounding, real encounters, operational practice, and culture stewardship at your own pace.</span></Link></li>
-            <li><Link href="/practice-tracks#scenarios"><strong>12 Minnesota Intercultural Practice Scenarios</strong><span>Five-minute self-practice or a ready-to-run 15-minute facilitation guide for equity committees and teams.</span></Link></li>
-            <li><Link href="/work-packets"><strong>Work packets</strong><span>Eight working drafts you can fill in, download and use, from a meeting access sheet to a plain-language notice.</span></Link></li>
+            <li><Link href="/practice-tracks"><strong>Practice tracks</strong><span>Four steps, at your own pace.</span></Link></li>
+            <li><Link href="/practice-tracks#scenarios"><strong>Practice scenarios</strong><span>Twelve Minnesota situations, alone or with your team.</span></Link></li>
+            <li><Link href="/work-packets"><strong>Work packets</strong><span>Eight ready-to-use drafts for real work.</span></Link></li>
           </ul>
           <Link className="pilot-primary" href="/practice-tracks">Open guided practice tracks</Link>
         </div>

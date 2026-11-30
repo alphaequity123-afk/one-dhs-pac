@@ -44,15 +44,9 @@ export function WorkPacketDrawer({
       <summary>Turn this into a working draft for your team</summary>
       <div style={{ marginTop: "0.75rem" }}>
         <p style={{ marginTop: 0 }}>
-          Keep the completed learning material right as it is, and carry one practical piece into
-          your actual work. Choose whether you want a tailored preparation sheet or a focused
-          think it through in Ask.
+          Carry one practical piece of this into your work: a ready-to-use draft, or a conversation with Ask.
         </p>
-        <p>
-          Voluntary preparation only—no tracking, scores, or training credit. Please leave out
-          client names and private case details.
-        </p>
-        <div className="pac-btn-row">
+                <div className="pac-btn-row">
           <Link className="pac-btn-primary" href={packetHref}>
             Build a working draft
           </Link>

@@ -102,14 +102,14 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
     </> : null}
       <HubConsultativeStrip
       eyebrow="Practice what you read"
-      title="Pair self-directed courses with guided practice tracks"
-      guidance="Courses build strong foundations, and real culture change happens when you test those ideas inside everyday human services moments. Use the guided tracks and 12 Minnesota scenarios to bridge reading into Tuesday-morning habits."
+      title="Put what you learn into practice"
+      guidance="Courses build the foundation; practice turns it into everyday habits."
       actions={[
-        { label: "Four-Level Practice Tracks", href: "/practice-tracks", note: "Move voluntarily from noticing assumptions to steadier conversations, fairer routines, and culture stewardship." },
-        { label: "12 Intercultural Practice Scenarios", href: "/practice-tracks#scenarios", note: "Test four plausible interpretations of realistic Minnesota situations with zero scores or tracking." },
-        { label: "Intercultural Encounter Prep Sheet", href: "/work-packets?packet=intercultural-encounter", note: "Spend five minutes checking assumptions, power dynamics, and clarifying questions before a key meeting." },
+        { label: "Practice tracks", href: "/practice-tracks", note: "From noticing assumptions to fairer routines that last." },
+        { label: "Practice scenarios", href: "/practice-tracks#scenarios", note: "Twelve real Minnesota situations, each with four possible responses." },
+        { label: "Intercultural Encounter Prep Sheet", href: "/work-packets?packet=intercultural-encounter", note: "Five minutes before a key meeting to check assumptions and questions." },
       ]}
-      guardrailNote="Cultural Humility Floor: Society-level patterns are hypotheses to check with curiosity, never labels for individuals."
+      
     />
 </div>;
 }

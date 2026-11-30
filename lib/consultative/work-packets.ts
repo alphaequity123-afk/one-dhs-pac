@@ -85,7 +85,7 @@ export const WORK_PACKETS: WorkPacketDef[] = [
     moment:
       "Drafting or revising a public letter, service notice, form instruction, or partner memo.",
     guardrail:
-      "Use public or de-identified text only. Verify statutory citations and appeal wording with your program lead or Office of General Counsel before release.",
+      "Use wording without personal details. Verify statutory citations and appeal wording with your program lead or Office of General Counsel before release.",
     fields: [
       {
         key: "audience",
@@ -95,7 +95,7 @@ export const WORK_PACKETS: WorkPacketDef[] = [
       {
         key: "draftText",
         label: "Current paragraph or key message to simplify",
-        placeholder: "Paste de-identified draft language here...",
+        placeholder: "Paste the draft wording here, without names...",
       },
       {
         key: "languages",
@@ -135,7 +135,7 @@ export const WORK_PACKETS: WorkPacketDef[] = [
     moment:
       "Examining a proposed rule, waiver procedure, rate or contract change, or operational redesign.",
     guardrail:
-      "Voluntary preparation walk-through only—not a formally approved Equity Impact Statement. Official disposition (approve, revise, pause, pilot, reject, or escalate) remains with the program owner, unit manager, and DHS Equity Director.",
+      "A preparation walk-through, not a formally approved Equity Impact Statement. Official disposition (approve, revise, pause, pilot, reject, or escalate) remains with the program owner, unit manager, and DHS Equity Director.",
     fields: [
       {
         key: "proposal",
@@ -160,7 +160,7 @@ export const WORK_PACKETS: WorkPacketDef[] = [
     moment:
       "Reviewing a legislative concept, bill, amendment, or fiscal note for operational, access, and equity effects.",
     guardrail:
-      "Voluntary preparation brief only—not official agency legislative testimony or legal review. Confirm statutory interpretation and formal agency position through your division lead, Government Relations, and Office of General Counsel.",
+      "A preparation brief, not official agency legislative testimony or legal review. Confirm statutory interpretation and formal agency position through your division lead, Government Relations, and Office of General Counsel.",
     fields: [
       {
         key: "billScope",
@@ -208,9 +208,9 @@ export const WORK_PACKETS: WorkPacketDef[] = [
     id: "learning-lab-kit",
     title: "15-Minute Team Learning Lab Kit",
     moment:
-      "Facilitating a voluntary unit huddle, staff learning circle, or peer leadership discussion.",
+      "Leading a unit huddle, staff learning circle or peer leadership discussion.",
     guardrail:
-      "Strictly voluntary, non-evaluative group reflection. No attendance tracking, scores, or training credit records.",
+      "A short group reflection to learn together. Keep names out of the examples.",
     fields: [
       {
         key: "theme",
@@ -219,7 +219,7 @@ export const WORK_PACKETS: WorkPacketDef[] = [
       },
       {
         key: "scenario",
-        label: "Short realistic situation for the group to discuss (de-identified)",
+        label: "Short realistic situation for the group to discuss (no names)",
         placeholder: "For example: A deadline moves up and only the two loudest voices shape the new process",
       },
       {
@@ -239,7 +239,7 @@ export const WORK_PACKETS: WorkPacketDef[] = [
     fields: [
       {
         key: "encounter",
-        label: "Upcoming meeting, conversation, or handoff (de-identified)",
+        label: "Upcoming meeting, conversation, or handoff (no names)",
         placeholder: "For example: Waiver support planning meeting with a family and qualified interpreter",
       },
       {
@@ -289,7 +289,7 @@ export function buildWorkPacketDraft(
 
   const combined = Object.values(values).join(" ");
   const tribalBlock = mentionsTribalContext(combined)
-    ? "\nMANDATORY TRIBAL SOVEREIGNTY REFERRAL:\nFor any Tribal Nation consultation, observance practice, or sovereignty question, consult the ADSA Tribal Collective (or DHS Office of Indian Policy). This resource respects Tribal sovereignty by not assuming authority to advise on Tribal-specific practices.\n"
+    ? "\nTRIBAL NATIONS:\nFor any Tribal Nation consultation, observance practice, or sovereignty question, consult the ADSA Tribal Collective (or DHS Office of Indian Policy). This resource respects Tribal sovereignty by not assuming authority to advise on Tribal-specific practices.\n"
     : "";
 
   if (packetId === "meeting-access") {
@@ -321,7 +321,7 @@ export function buildWorkPacketDraft(
   if (packetId === "plain-language-notice") {
     const excerpt = (
       values.draftText ||
-      "No draft paragraph pasted yet—paste de-identified wording above to tailor your rewrite."
+      "No draft paragraph pasted yet—paste the wording above to tailor your rewrite."
     ).slice(0, 420);
     return [
       `PLAIN-LANGUAGE NOTICE AND LETTER REWRITE (${unitShort})`,
@@ -396,7 +396,7 @@ export function buildWorkPacketDraft(
       "- Proposed disposition to confirm with owner: Approve / Revise / Pause / Pilot with safeguards / Escalate.",
       "",
       "5. AUTHORITY NOTE",
-      "- Voluntary preparation walk-through only—not a formally approved Equity Impact Statement. Formal decision authority remains with the program owner, manager, and DHS Equity Director.",
+      "- A preparation walk-through, not a formally approved Equity Impact Statement. Formal decision authority remains with the program owner, manager, and DHS Equity Director.",
       tribalBlock,
     ].join("\n").trim();
   }
@@ -483,7 +483,7 @@ export function buildWorkPacketDraft(
       '- If I make a misstep: Keep repair brief and steady—"Thank you for flagging that. I jumped ahead—let me back up and hear how you see it."',
       "",
       "4. BOUNDARIES AND THE PERSON OR AREA RESPONSIBLE",
-      "- Keep client names, PMI numbers, and private case details out of voluntary working notes.",
+      "- Keep client names, PMI numbers and case details out of working notes.",
       "- Where work crosses agency lines, keep DHS, DCYF, and DCT responsibilities distinct.",
       tribalBlock,
     ].join("\n").trim();
@@ -496,10 +496,10 @@ export function buildWorkPacketDraft(
     `Two-week experiment: ${values.habit || "Test one concrete meeting or handoff adjustment for two weeks"}`,
     "",
     "1. GROUNDING (2 MINUTES)",
-    "- Reminder: Participation is voluntary and non-evaluative—no scores, no credit tracking, and no client or personnel names.",
+    "- Keep client and personnel names out of the discussion.",
     "",
     "2. SCENARIO DISCUSSION (8 MINUTES)",
-    `- Situation: ${values.scenario || "Read the de-identified scenario aloud."}`,
+    `- Situation: ${values.scenario || "Read the situation aloud."}`,
     '- Prompt 1: "Whose perspective or access need is easiest to overlook when timelines tighten?"',
     '- Prompt 2: "What happens to the people we serve if we keep our current routine untouched?"',
     '- Prompt 3: "Who usually speaks first in our meetings, and how can we widen who shapes the outcome?"',

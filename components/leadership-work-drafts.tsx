@@ -37,7 +37,7 @@ const LEADERSHIP_CARDS: Array<{
     id: "learning-lab-kit",
     title: "Run a 15-minute team discussion",
     summary:
-      "Prepare a voluntary, non-evaluative unit huddle around one real team tension and one small two-week habit to test together.",
+      "Prepare a unit huddle around one real team tension and one small two-week habit to try together.",
     buttonLabel: "Open 15-minute lab kit",
   },
 ];
@@ -161,7 +161,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
       await navigator.clipboard.writeText(draft);
       setStatusMessage("Draft copied to your clipboard.");
     } catch {
-      setStatusMessage("Copy is unavailable in this browser. Use Download Word or Download text.");
+      setStatusMessage("Copy didn't work here. Use Download Word or Download text.");
     }
   }
 
@@ -172,16 +172,14 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
       unit: unitShort,
       draft,
     });
-    setStatusMessage("Saved to My Work Folio in this browser only.");
+    setStatusMessage("Saved to My Work Folio.");
   }
 
   return (
     <section className="pac-consult-section" aria-labelledby="leadership-drafts-title">
       <h2 id="leadership-drafts-title">Start with a real leadership moment</h2>
       <p>
-        Use these voluntary preparation drafts to turn leadership judgment into wording you can use
-        in your next conversation, review, or unit meeting. Nothing you type here is stored on a
-        server.
+        Turn leadership judgment into wording you can use in your next conversation, review or unit meeting.
       </p>
 
       <div className="pac-action-cards">
@@ -229,7 +227,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
 
         {piiWarning ? (
           <div className="pac-pii-warning" role="alert">
-            <strong>Privacy check:</strong> {piiWarning}. Please remove names, email addresses, or
+            <strong>A quick check:</strong> {piiWarning}. You can take out names, email addresses or
             client/case identifiers before saving or sharing this draft.
           </div>
         ) : null}

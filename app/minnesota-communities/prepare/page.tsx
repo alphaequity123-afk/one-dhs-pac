@@ -24,7 +24,7 @@ export default function PreparePage() {
       actions={[
         { label: "Intercultural Encounter Prep Sheet", href: "/work-packets?packet=intercultural-encounter", note: "Check assumptions, power dynamics, interpreter pacing, and clarifying questions before walking in." },
         { label: "Community Listening & Report-Back Plan", href: "/work-packets?packet=community-listening", note: "Set clear influence boundaries and a 30-day 'you said / what changed' loop before inviting input." },
-        { label: "Practice Community & Language Scenarios", href: "/practice-tracks#scenarios", note: "Test realistic Minnesota human services moments with zero scores or tracking." },
+        { label: "Practice Community & Language Scenarios", href: "/practice-tracks#scenarios", note: "Practice real Minnesota situations before the real one." },
       ]}
       guardrailNote="For Tribal Nation consultation or sovereignty context, route directly through the ADSA Tribal Collective and the DHS Office of Indian Policy."
     />

@@ -82,7 +82,7 @@ export type ProgramReflection = {
 export const PROGRAM_REFLECTION_STORAGE_KEY = "pac.livingProgramReflections.v1";
 
 export const CULTURAL_HUMILITY_FLOOR =
-  "Cultural patterns are hypotheses to check with curiosity, never labels for individuals. Always defer to the lived experience, dignity, and self-determination of the person in front of you.";
+  "Treat a cultural pattern as a question to check, never a label for a person. The person in front of you is the expert on their own life.";
 
 export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeConfig> = {
   "one-dhs": {
@@ -153,20 +153,20 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-1",
     number: 1,
     label: "Grounding",
-    title: "Seeing What We Usually Take for Granted",
-    subtitle: "Noticing our own learned habits around time, directness, family, and professionalism.",
+    title: "See your own assumptions",
+    subtitle: "Notice the habits you bring to time, family and respect.",
     startingPosture:
-      "I care about people and try to treat everyone fairly, so I am not always sure where cultural assumptions show up in my day.",
+      "I try to be fair, but I'm not always sure where my assumptions show up.",
     humanReality:
-      "Most barriers in public service are not created by people who want to cause harm. They happen when one familiar way of speaking, planning, or showing respect quietly becomes the standard for everyone. Seeing your own mental habits clearly is not about guilt—it is about gaining steadier judgment.",
+      "Most barriers aren't intended. They form when one familiar way quietly becomes the standard for everyone. Seeing your own habits brings steadier judgment, not guilt.",
     interculturalAnchor:
-      "Hofstede's Onion model (visible practices vs. deep values) and separating what was actually observed from the story we automatically attach to it.",
+      "Separate what you actually saw from the story you added to it.",
     practicalTakeaway:
-      "Pause once this week before drawing a conclusion: write down what you observed, name one alternative explanation, and ask one curious clarifying question.",
+      "Before your next quick conclusion, note what you saw, one other explanation and one question to ask.",
     stepForwardPrompt:
-      "When you can catch your first assumption without getting defensive, you are ready to practice inside real encounters.",
+      "You're ready for the next step when you can catch an assumption without getting defensive.",
     leadershipMove:
-      "A transformational and inclusive leader goes first: names one assumption of their own out loud, so others can do the same without losing face.",
+      "Go first: name one of your own assumptions out loud, so others can do the same.",
     recommendedPacketIds: ["intercultural-encounter", "meeting-access"],
     primaryDomain: "person-centered",
     knowledgePulls: [
@@ -200,20 +200,20 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-2",
     number: 2,
     label: "Real encounters",
-    title: "Holding Difference Without Losing the Person",
-    subtitle: "Practicing steady, respectful communication across families, interpreters, providers, and colleagues.",
+    title: "Stay steady across difference",
+    subtitle: "Respectful conversations with families, interpreters, providers and colleagues.",
     startingPosture:
-      "I know culture matters, but in real meetings—when timelines are tight or someone goes quiet—I sometimes freeze up, overcorrect, or miss what is really going on.",
+      "I know culture matters, but in tense moments I freeze, overcorrect or miss what's going on.",
     humanReality:
-      "Good intentions do not automatically translate across power distance, high- and low-context speech, or different meanings of independence and family care. Practicing realistic Minnesota scenarios before the high-stakes moment gives you plain, usable language when it counts.",
+      "Good intentions don't automatically carry across power, language and different ideas of family and independence. Practicing first gives you plain words when it counts.",
     interculturalAnchor:
-      "Hofstede's awareness-to-skills arc applied to individualism/collectivism, power distance, high- vs. low-context communication, and dignified repair.",
+      "Directness, power distance, and whether people decide alone or as a family.",
     practicalTakeaway:
-      "Complete one Intercultural Practice Scenario and use the 5-minute Intercultural Encounter & Communication Prep Sheet before your next important meeting.",
+      "Try one scenario, then use the encounter prep sheet before your next important meeting.",
     stepForwardPrompt:
-      "When one-on-one conversations feel steadier and you start noticing the same barriers built into forms or workflows, move to changing routines.",
+      "You're ready for the next step when conversations feel steadier and you keep seeing the same barriers in forms and workflows.",
     leadershipMove:
-      "A transformational and inclusive leader makes room before the meeting: interpreters booked, materials readable, and the quietest voice asked first.",
+      "Make room before the meeting: interpreters booked, materials readable, the quietest voice asked first.",
     recommendedPacketIds: ["intercultural-encounter", "hard-conversation", "plain-language-notice"],
     primaryDomain: "language-trust",
     knowledgePulls: [
@@ -247,20 +247,20 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-3",
     number: 3,
     label: "Changing routines",
-    title: "Changing the Routine, Not Just the Conversation",
-    subtitle: "Redesigning notices, waiver procedures, hiring steps, and handoffs where barriers repeat.",
+    title: "Fix the routine, not just the moment",
+    subtitle: "Rework the notices, procedures and handoffs where barriers repeat.",
     startingPosture:
-      "My individual conversations go better now, but the same friction keeps showing up in our forms, timelines, rate structures, notices, and county or provider handoffs.",
+      "My conversations go better, but the same problems keep showing up in our forms, notices and handoffs.",
     humanReality:
-      "Organizational culture lives in shared daily practices, not posters. If a form puts a default service ahead of a person's goal, or a notice assumes broadband and legal English, individual empathy cannot fix the bottleneck. This level turns equity insight into concrete operational drafts.",
+      "Culture lives in daily routines. If a form puts the service ahead of the person's goal, empathy alone can't fix it. This step turns insight into a working draft.",
     interculturalAnchor:
-      "Moving from Hearts and Minds to Organizational Practice and Institutional Design—testing where neutral rules distribute burden unevenly.",
+      "Look for where a neutral-looking rule quietly puts the burden on some people.",
     practicalTakeaway:
-      "Build one working draft in Work Packets—a Policy Walk-Through, Legislative Bill Brief, Plain-Language Notice Rewrite, or Community Listening Plan—and save it to My Work Folio.",
+      "Build one working draft: a policy walk-through, a notice rewrite or a listening plan.",
     stepForwardPrompt:
-      "When you are helping a unit, leadership team, or equity committee make these practices stick over time, move to stewarding culture.",
+      "You're ready for the next step when you're helping a team make these changes last.",
     leadershipMove:
-      "A transformational and inclusive leader fixes the routine, not just the moment: sponsors the rewrite of the notice or step, and credits the people who found the barrier.",
+      "Sponsor the fix, and credit the people who found the barrier.",
     recommendedPacketIds: [
       "policy-walkthrough",
       "legislative-bill-analysis",
@@ -299,20 +299,20 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-4",
     number: 4,
     label: "Stewarding culture",
-    title: "Stewarding Culture Across the Organization",
-    subtitle: "Bridging subcultures, leading fairly, and equipping equity committees and teams so progress lasts.",
+    title: "Make it last",
+    subtitle: "Keep fair habits alive through turnover, workload and new priorities.",
     startingPosture:
-      "I supervise staff, shape programs, or serve on an equity committee or team, and I need equity habits to survive leadership turnover, workload spikes, and shifting priorities.",
+      "I lead people or programs, and these habits need to outlast busy seasons and leadership changes.",
     humanReality:
-      "In large public agencies, good equity policies routinely stall between the Administrative subculture (rules and risk), the Professional subculture (policy and clinical expertise), and the Customer-Interface subculture (frontline staff, lead agencies, and providers). Durable change requires both executive sponsorship and practical team-level stewardship.",
+      "Good policies often stall between the rule-makers, the experts and the front line. Lasting change needs a sponsor and steady team habits.",
     interculturalAnchor:
-      "Hofstede's three organizational subcultures, sponsor-plus-practitioner change stewardship, and the 90-day learning pilot discipline.",
+      "Bridge the rule, expert and front-line cultures inside your own organization.",
     practicalTakeaway:
-      "Run one 15-minute Intercultural Practice Scenario discussion with your unit or equity committee/team, and map one concrete 90-day practice habit.",
+      "Run one 15-minute scenario discussion with your team and agree on one habit to try for 90 days.",
     stepForwardPrompt:
-      "Culture stewardship is ongoing: revisit earlier steps whenever a new program, partner, or team reality calls for fresh curiosity.",
+      "This work keeps going. Return to any step when a new program, partner or team calls for it.",
     leadershipMove:
-      "A transformational and inclusive leader builds the habit into the team: a standing fifteen minutes, shared ownership, and a way for anyone to raise a concern without risk.",
+      "Build the habit into the team: a standing fifteen minutes, shared ownership and a safe way to raise concerns.",
     recommendedPacketIds: ["learning-lab-kit", "policy-walkthrough", "hard-conversation"],
     primaryDomain: "workplace-supervision",
     knowledgePulls: [
@@ -1083,8 +1083,8 @@ export function buildTeamFacilitationGuide(
     `Domain: ${scenario.domainLabel}`,
     `Setting: ${scenario.setting}`,
     "",
-    "GROUNDING & VOLUNTARY POSTURE (2 MINUTES)",
-    "- State clearly: This 15-minute practice is strictly voluntary and non-evaluative—no scores, no credit tracking, and no client, case, or personnel names.",
+    "GROUNDING (2 MINUTES)",
+    "- Set the tone: fifteen minutes to learn together, using no client, case or personnel names.",
     `- Cultural Humility Floor: ${CULTURAL_HUMILITY_FLOOR}`,
     "",
     "1. READ THE SCENARIO ALOUD (3 MINUTES)",
