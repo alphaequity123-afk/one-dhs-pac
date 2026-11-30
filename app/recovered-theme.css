@@ -607,3 +607,37 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(h2, h3):is([class*="card"] *, [class*="tile"] *, li *) {
   line-height: 1.2 !important;
 }
+
+/* ---------- Premium sheen on every page; refined titles (owner, 2026-11-29) ----------
+   The satin approved on 2026-11-22, restored on every page in both applications (it had been covered by the
+   white-page rule). Page containers let it show through; cards keep the subtle 3D finish. Titles stay Google Sans Flex,
+   one step lighter (semibold) for a more refined, polished look. */
+:root {
+  --sheen-face: linear-gradient(180deg, #ffffff 0%, #fbfcfe 55%, #f5f8fb 100%);
+  --sheen-line: rgba(205, 217, 229, .9);
+  --sheen-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(11,42,74,.04) inset, 0 1px 2px rgba(11,42,74,.06), 0 4px 8px -2px rgba(11,42,74,.07), 0 18px 36px -18px rgba(11,42,74,.28);
+  --sheen-satin: radial-gradient(1200px 600px at 15% -10%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%), radial-gradient(900px 500px at 100% 20%, rgba(214,226,238,.55), rgba(214,226,238,0) 65%), linear-gradient(165deg, #f7f9fc 0%, #eef2f7 38%, #f6f8fb 62%, #ebeff5 100%);
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) {
+  background-color: #f1f4f8 !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic) {
+  background-color: transparent !important; background-image: none !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(header, .page-intro):has(h1) { background: transparent !important; }
+
+/* Cards and panels: satin face, soft edge, subtle depth. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast) {
+  background: var(--sheen-face) !important; border-color: var(--sheen-line) !important; box-shadow: var(--sheen-shadow) !important;
+}
+
+/* Refined titles: Google Sans Flex, semibold. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(h1, h2, h3) { font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif !important; }
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(h1, h2, h3) { font-weight: 600 !important; }
+
+@media print {
+  html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { background: #fff !important; }
+}
+@media (forced-colors: active) {
+  html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { background-image: none !important; }
+}
