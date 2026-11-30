@@ -23,6 +23,27 @@ const MAX_SESSIONS = Number(process.env.GEMINI_LIVE_MAX_SESSIONS || 40);
 const MAX_DOCUMENT = 200_000;
 let active = 0;
 
+// The program's own voice (owner, 2026-11-30): the guide's words are spoken only through the hosted Qwen voice.
+// Google's voice is never played. Without the voice settings, or if the voice fails, answers stay in writing;
+// it never switches to another voice.
+function ownVoice() {
+  const url = process.env.LIVE_VOICE_URL || process.env.PAC_HOSTED_VOICE_URL;
+  const key = process.env.LIVE_VOICE_KEY || process.env.PAC_HOSTED_VOICE_KEY;
+  const secret = process.env.LIVE_VOICE_SECRET || process.env.PAC_HOSTED_VOICE_SECRET;
+  return url && key && secret ? { url, headers: { "Modal-Key": key, "Modal-Secret": secret } } : null;
+}
+/** 16-bit PCM from a WAV file: the bytes of its "data" chunk. */
+function wavToPcm(wav) {
+  if (wav.length < 12 || wav.toString("ascii", 0, 4) !== "RIFF") return wav;
+  let offset = 12;
+  while (offset + 8 <= wav.length) {
+    const id = wav.toString("ascii", offset, offset + 4), size = wav.readUInt32LE(offset + 4);
+    if (id === "data") return wav.subarray(offset + 8, Math.min(wav.length, offset + 8 + size));
+    offset += 8 + size + (size % 2);
+  }
+  return Buffer.alloc(0);
+}
+
 const wss = new WebSocketServer({ noServer: true, maxPayload: 4 * 1024 * 1024 });
 
 let cachedToken;
@@ -62,19 +83,66 @@ function sameOrigin(req) {
 function session(client, req) {
   active++;
   let screen = null, started = false;
+  const voice = ownVoice();
+  let spoken = "", sayQueue = [], saying = false, sayAbort = null, sayEpoch = 0;
   let upstream = null, closed = false, ready = false, withSearch = true, triedPlain = false, resumeHandle = null, reconnects = 0, speaker = "One DHS";
   const pending = [];
   const send = message => { if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify(message)); };
   const up = message => { if (upstream && upstream.readyState === WebSocket.OPEN) upstream.send(JSON.stringify(message)); };
   const end = reason => {
-    if (closed) return; closed = true; active--; clearTimeout(timer);
+    if (closed) return; closed = true; active--; clearTimeout(timer); stopVoice();
     if (reason) send({ type: "ended", reason });
     try { upstream?.close(); } catch { /* already closed */ }
     try { client.close(); } catch { /* already closed */ }
   };
   const timer = setTimeout(() => end("limit"), LIMIT_MS);
 
+  function stopVoice() { sayEpoch++; sayQueue = []; spoken = ""; try { sayAbort?.abort(); } catch { /* done */ } sayAbort = null; }
+  function addWords(text) {
+    spoken += text; let match;
+    while ((match = spoken.match(/^([\s\S]*?[.!?])(\s+)([\s\S]*)$/))) { sayQueue.push(match[1].trim()); spoken = match[3]; }
+    say();
+  }
+  function finishWords() { if (spoken.trim()) sayQueue.push(spoken.trim()); spoken = ""; say(); }
+  async function say() {
+    if (!voice || saying || !sayQueue.length) return;
+    saying = true;
+    const epoch = sayEpoch, control = new AbortController(); sayAbort = control;
+    let text = ""; while (sayQueue.length && (text + " " + sayQueue[0]).length < 600) text = `${text} ${sayQueue.shift()}`.trim();
+    if (!text) text = sayQueue.shift();
+    try {
+      let reply = await fetch(voice.url, { method: "POST", headers: { ...voice.headers, "content-type": "application/json" }, body: JSON.stringify({ text }), signal: control.signal, redirect: "manual" });
+      for (let hops = 0; reply.status === 303 && hops < 3; hops++) {
+        const next = reply.headers.get("location"); if (!next) break;
+        reply = await fetch(new URL(next, voice.url), { headers: voice.headers, signal: control.signal, redirect: "manual" });
+      }
+      if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
+      const reader = reply.body.getReader(), decoder = new TextDecoder(); let buffer = "";
+      stream: while (true) {
+        const { done, value } = await reader.read(); if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let cut;
+        while ((cut = buffer.indexOf("\n\n")) >= 0) {
+          const line = buffer.slice(0, cut).split("\n").find(l => l.startsWith("data: ")); buffer = buffer.slice(cut + 2);
+          if (!line) continue;
+          const packet = JSON.parse(line.slice(6));
+          if (epoch !== sayEpoch) break stream;
+          if (packet.audio) { const pcm = wavToPcm(Buffer.from(packet.audio, "base64")); if (pcm.length) send({ type: "audio", data: pcm.toString("base64") }); }
+          else if (packet.error) throw new Error("voice could not finish");
+          else if (packet.done) break stream;
+        }
+      }
+    } catch (error) {
+      if (epoch === sayEpoch && !control.signal.aborted) { console.error("own voice failed", error.message); sayQueue = []; send({ type: "voiceUnavailable" }); }
+    } finally {
+      if (sayAbort === control) sayAbort = null;
+      saying = false;
+      if (epoch === sayEpoch) say();
+    }
+  }
+
   function forward(m) {
+    if (voice && (m.type === "text" || m.type === "document")) stopVoice();
     if (m.type === "audio" && typeof m.data === "string" && m.data.length < 400_000) up({ realtimeInput: { audio: { data: m.data, mimeType: "audio/pcm;rate=16000" } } });
     else if (m.type === "audioEnd") up({ realtimeInput: { audioStreamEnd: true } });
     else if (m.type === "text" && typeof m.text === "string" && m.text.trim()) up({ clientContent: { turns: [{ role: "user", parts: [{ text: m.text.trim().slice(0, 4000) }] }], turnComplete: true } });
@@ -101,16 +169,20 @@ function session(client, req) {
     let m; try { m = JSON.parse(raw.toString()); } catch { return; }
     if (m.setupComplete) {
       ready = true; reconnects = 0;
-      send({ type: "ready", speaker });
+      send({ type: "ready", speaker, spoken: Boolean(voice) });
       while (pending.length) forward(pending.shift());
     }
     const content = m.serverContent;
     if (content) {
-      if (content.interrupted) send({ type: "interrupted" });
-      if (content.inputTranscription?.text) send({ type: "you", text: content.inputTranscription.text });
-      if (content.outputTranscription?.text) send({ type: "guide", text: content.outputTranscription.text });
-      for (const part of content.modelTurn?.parts || []) if (part.inlineData?.data) send({ type: "audio", data: part.inlineData.data });
-      if (content.turnComplete) send({ type: "turnComplete" });
+      if (content.interrupted) { if (voice) stopVoice(); send({ type: "interrupted" }); }
+      if (content.inputTranscription?.text) {
+        // With the program's own voice, the person speaking over it stops it at once.
+        if (voice && (saying || sayQueue.length) && /\w\w/.test(content.inputTranscription.text)) { stopVoice(); send({ type: "interrupted" }); }
+        send({ type: "you", text: content.inputTranscription.text });
+      }
+      if (content.outputTranscription?.text) { send({ type: "guide", text: content.outputTranscription.text }); if (voice) addWords(content.outputTranscription.text); }
+      // Google's own voice is never played (owner, 2026-11-30); only the program's own voice speaks.
+      if (content.turnComplete) { if (voice) finishWords(); send({ type: "turnComplete" }); }
     }
     if (m.toolCall) tools(m.toolCall).catch(error => console.error("live lookups failed", error.message));
     if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) resumeHandle = m.sessionResumptionUpdate.newHandle;
@@ -144,6 +216,7 @@ function session(client, req) {
     if (m.type === "start") {
       if (started) return; started = true;
       if (m.screen && typeof m.screen === "object") screen = { path: String(m.screen.path || "").slice(0, 300), title: String(m.screen.title || "").slice(0, 300), focus: String(m.screen.focus || "").slice(0, 1500), text: String(m.screen.text || "").slice(0, 6000) };
+      if (voice) fetch(voice.url.replace(/\/speech$/, "/health"), { headers: voice.headers, signal: AbortSignal.timeout(170_000) }).catch(() => {});
       return void connect().catch(fail);
     }
     if (!ready) { if (pending.length < 400) pending.push(m); return; }
