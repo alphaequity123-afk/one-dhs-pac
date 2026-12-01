@@ -13,8 +13,19 @@ export const webSearchEnabled = () => (process.env.ASK_WEB_SEARCH ?? "on").toLow
 const MAX_FINDINGS = 4;
 const MAX_FINDING_CHARS = 1400;
 
+/** Government sites (federal, Minnesota and other states) come before any other source. */
+export function isOfficialSource(href: string): boolean {
+  try {
+    const host = new URL(href).hostname.toLowerCase();
+    return /\.(gov|mil|us)$/.test(host);
+  } catch { return false; }
+}
+const officialFirst = <T,>(items: T[], href: (item: T) => string) =>
+  items.map((item, i) => ({ item, i, rank: isOfficialSource(href(item)) ? 0 : 1 })).sort((a, b) => a.rank - b.rank || a.i - b.i).map(x => x.item);
+
 const WEB_INSTRUCTIONS = `Always search the web first, even when you think you know the answer, because figures, rates, dates and rules change every year. Search the public web for current, authoritative information that helps answer a question from a staff member of the Minnesota Department of Human Services.
 - Prefer official and primary sources: Minnesota and federal government sites, statutes and rules, courts, recognized community and professional organizations, and reputable research.
+- When a government agency sets the fact (a guideline, wage, benefit amount, rule or deadline), find and cite that agency's own page; use any other site only when the agency's own page cannot be found.
 - Report the relevant facts plainly in a few short paragraphs. Keep dates, figures, names, eligibility conditions and effective dates exactly as the sources state them, and say when sources disagree or a fact may have changed.
 - Do not give advice, opinions or a final answer; another step writes the answer.
 - If the question needs nothing from the web (for example it only asks about a page the person is reading), reply with the single word NONE.`;
@@ -58,7 +69,7 @@ export function findingsFrom(text: string, cites: Cite[]): WebFinding[] {
     if (part && !entry.parts.includes(part)) entry.parts.push(part);
     bySource.set(key, entry);
   }
-  return [...bySource].map(([url, entry]) => ({ url, title: entry.title, text: plainText(entry.parts.join(" ")).slice(0, MAX_FINDING_CHARS) }))
+  return officialFirst([...bySource], ([url]) => url).map(([url, entry]) => ({ url, title: entry.title, text: plainText(entry.parts.join(" ")).slice(0, MAX_FINDING_CHARS) }))
     .filter(finding => finding.text.length > 20).slice(0, MAX_FINDINGS);
 }
 
