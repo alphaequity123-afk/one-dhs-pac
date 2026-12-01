@@ -177,3 +177,20 @@ export async function vertexRespondStream(options: { model: string; instructions
   if (!finished) throw new Error("Vertex AI stream ended before completion");
   return text;
 }
+
+/** One Google Search grounded reply (Ask's web search on Google Cloud). The search runs on Google's side. */
+export type GroundedReply = { text: string; chunks: Array<{ uri: string; title: string }>; supports: Array<{ start: number; end: number; text: string; chunks: number[] }> };
+export async function vertexGroundedSearch(options: { model: string; instructions: string; input: string; timeoutMs: number }): Promise<GroundedReply> {
+  const request = { ...body({ instructions: options.instructions, input: options.input, maxOutputTokens: 900 }), tools: [{ googleSearch: {} }] };
+  const response = await call(modelUrl(options.model, "generateContent", textLocation()), request, options.timeoutMs);
+  const reply = await response.json() as Reply & { candidates?: Array<{ groundingMetadata?: {
+    groundingChunks?: Array<{ web?: { uri?: string; title?: string } }>;
+    groundingSupports?: Array<{ segment?: { startIndex?: number; endIndex?: number; text?: string }; groundingChunkIndices?: number[] }>;
+  } }> };
+  const meta = reply.candidates?.[0]?.groundingMetadata;
+  return {
+    text: replyText(reply),
+    chunks: (meta?.groundingChunks ?? []).map(chunk => ({ uri: chunk.web?.uri ?? "", title: chunk.web?.title ?? "" })),
+    supports: (meta?.groundingSupports ?? []).map(s => ({ start: s.segment?.startIndex ?? 0, end: s.segment?.endIndex ?? 0, text: s.segment?.text ?? "", chunks: s.groundingChunkIndices ?? [] })),
+  };
+}

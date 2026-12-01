@@ -20,8 +20,8 @@ html body:not(#ask-x) .ask-chat button:focus-visible { outline: 3px solid #78BE2
 html body:not(#ask-x) .ask-chat button:disabled, html body:not(#ask-x) .ask-chat button[aria-disabled="true"] { opacity: .55; cursor: default; }
 html body:not(#ask-x) .ask-chat .ask-icon { width: 36px !important; height: 36px !important; min-height: 36px !important; padding: 0 !important; border-radius: 50% !important; border-color: transparent !important; color: #3a4a5c !important; }
 html body:not(#ask-x) .ask-chat .ask-icon:hover { background: #eef3f8 !important; border-color: transparent !important; }
-html body:not(#ask-x) .ask-chat .ask-mic-on { background: #78BE21 !important; color: #10230a !important; }
-html body:not(#ask-x) .ask-chat .ask-mic-on:hover { background: #6aa81c !important; }
+html body:not(#ask-x) .ask-chat .ask-read[aria-pressed="true"] { background: #003865 !important; color: #fff !important; }
+html body:not(#ask-x) .ask-chat .ask-read[aria-pressed="true"]:hover { background: #002a4c !important; }
 html body:not(#ask-x) .ask-chat .ask-send { background: #003865 !important; color: #fff !important; }
 html body:not(#ask-x) .ask-chat .ask-send:hover { background: #0b4a80 !important; }
 html body:not(#ask-x) .ask-attached { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border-radius: 8px; background: #f4f7fa; color: #1f2d3d; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -46,4 +46,7 @@ html body:not(#ask-x) .ask-sources summary { cursor: pointer; color: #003865; }
 html body:not(#ask-x) .ask-sources blockquote { margin: 4px 0 8px; color: #4a5a6b; border-left: 3px solid #d3dce6; padding-left: 10px; }
 html body:not(#ask-x) .ask-sr, html body:not(#ask-x) .ask-hidden-input { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; opacity: 0; }
 @media (max-width: 640px) { html body:not(#ask-x) .ask-you { max-width: 92%; } }
-@media (forced-colors: active) { html body:not(#ask-x) .ask-chat button, html body:not(#ask-x) .ask-composer { border: 1px solid ButtonText !important; } html body:not(#ask-x) .ask-mic-on { outline: 2px solid Highlight; } }
+@media (forced-colors: active) { html body:not(#ask-x) .ask-chat button, html body:not(#ask-x) .ask-composer { border: 1px solid ButtonText !important; } html body:not(#ask-x) .ask-read[aria-pressed="true"] { outline: 2px solid Highlight; } }
+/* Ask about this page, under each page's own content (owner, 2026-12-01). */
+html body:not(#ask-x) .page-ask { margin-top: 2rem; padding-top: 1.25rem; padding-bottom: 1.5rem; border-top: 1px solid #d9dee4; }
+html body:not(#ask-x) .page-ask > h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
