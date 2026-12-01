@@ -17,6 +17,7 @@ import {
   WidthType,
 } from "docx";
 import type { DocumentBlock, InlineRun, ResourceDocument } from "../model";
+import { footerName, readableAddresses, withLinks } from "../links";
 import { DOWNLOAD_THEME as T } from "../theme";
 
 const PAGE = { width: 12240, height: 15840 };
@@ -52,8 +53,14 @@ function plain(text: string, overrides: Record<string, unknown> = {}) {
   return new TextRun({ text, size: BODY, color: T.ink, font: T.fontFamily, ...overrides });
 }
 
+/** Words with an address become a working link; the address itself is never printed broken. */
+function linked(value: InlineRun, overrides: Record<string, unknown> = {}) {
+  if (!value.href) return run(value, overrides);
+  return new ExternalHyperlink({ link: value.href, children: [run(value, { color: T.navy, underline: {}, ...overrides })] });
+}
+
 function body(runs: InlineRun[], options: Record<string, unknown> = {}) {
-  return new Paragraph({ spacing: { after: 160, line: 300 }, children: runs.map((value) => run(value)), ...options });
+  return new Paragraph({ spacing: { after: 160, line: 300 }, children: withLinks(runs).map((value) => linked(value)), ...options });
 }
 
 function cell(text: string, width: number, options: { header?: boolean; bold?: boolean; shade?: boolean } = {}) {
@@ -84,7 +91,7 @@ function dataTable(headers: string[], rows: string[][]) {
   const columns = Math.max(headers.length, ...rows.map((row) => row.length), 1);
   const width = Math.floor(USABLE / columns);
   const widths = Array.from({ length: columns }, () => width);
-  const pad = (row: string[]) => Array.from({ length: columns }, (_, index) => row[index]?.trim() || "Not provided");
+  const pad = (row: string[]) => Array.from({ length: columns }, (_, index) => readableAddresses(row[index]?.trim() ?? ""));
   return new Table({
     width: { size: USABLE, type: WidthType.DXA },
     columnWidths: widths,
@@ -136,7 +143,7 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
           new Paragraph({
             spacing: { after: 80, line: 290 },
             numbering: block.ordered ? { reference: NUMBERS, level: 0, instance } : { reference: BULLETS, level: 0 },
-            children: item.map((value) => run(value)),
+            children: withLinks(item).map((value) => linked(value)),
           }),
       );
     }
@@ -148,7 +155,7 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
           indent: { left: 480 },
           spacing: { before: 120, after: block.cite ? 40 : 200, line: 300 },
           border: { left: { style: BorderStyle.SINGLE, size: 18, color: T.navy, space: 10 } },
-          children: [plain(block.text, { italics: true })],
+          children: withLinks([{ text: block.text }]).map((value) => linked(value, { italics: true })),
         }),
         ...(block.cite
           ? [
@@ -168,7 +175,7 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
           indent: { left: 200, right: 200 },
           children: [
             ...(block.label ? [plain(`${block.label}: `, { bold: true, color: T.green })] : []),
-            plain(block.text),
+            ...withLinks([{ text: block.text }]).map((value) => linked(value)),
           ],
         }),
       ];
@@ -200,11 +207,16 @@ export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
       new Paragraph({
         spacing: { after: 100 },
         border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: T.navy, space: 12 } },
-        children: document.meta.flatMap((entry, index) => [
-          ...(index > 0 ? [plain("   ·   ", { size: 18, color: T.muted })] : []),
-          plain(`${entry.label}: `, { size: 18, color: T.muted, bold: true }),
-          plain(entry.value, { size: 18, color: T.muted }),
-        ]),
+        children: document.meta.flatMap((entry, index) => {
+          const address = /^https?:\/\//i.test(entry.value.trim());
+          return [
+            ...(index > 0 ? [plain("   ·   ", { size: 18, color: T.muted })] : []),
+            plain(`${address && entry.label === "Page" ? "Published page" : entry.label}: `, { size: 18, color: T.muted, bold: true }),
+            address
+              ? new ExternalHyperlink({ link: entry.value.trim(), children: [new TextRun({ text: entry.value.trim(), size: 18, color: T.navy, underline: {}, font: T.fontFamily })] })
+              : plain(readableAddresses(entry.value), { size: 18, color: T.muted }),
+          ];
+        }),
       }),
     );
   } else {
@@ -242,11 +254,13 @@ export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
           spacing: { after: 80, line: 280 },
           numbering: { reference: BULLETS, level: 0 },
           children: [
-            plain(source.title, { bold: true, size: 20 }),
-            ...(source.note ? [plain(` — ${source.note}`, { size: 20, color: T.muted })] : []),
+            source.href
+              ? new ExternalHyperlink({ link: source.href, children: [plain(readableAddresses(source.title), { bold: true, size: 20, color: T.navy, underline: {} })] })
+              : plain(readableAddresses(source.title), { bold: true, size: 20 }),
+            ...(source.note ? [plain(` — ${readableAddresses(source.note)}`, { size: 20, color: T.muted })] : []),
             ...(source.href
               ? [
-                  plain(" ", { size: 20 }),
+                  new TextRun({ break: 1, size: 18 }),
                   new ExternalHyperlink({
                     link: source.href,
                     children: [new TextRun({ text: source.href, size: 18, color: T.navy, underline: {}, font: T.fontFamily })],
@@ -264,7 +278,7 @@ export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
       new Paragraph({
         alignment: AlignmentType.CENTER,
         children: [
-          plain(`${document.attribution}   ·   Page `, { size: 16, color: T.muted }),
+          plain(`${footerName(document)}   ·   Page `, { size: 16, color: T.muted }),
           new TextRun({ children: [PageNumber.CURRENT], size: 16, color: T.muted, font: T.fontFamily }),
         ],
       }),

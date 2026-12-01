@@ -1,4 +1,5 @@
-import { runsToText, type DocumentBlock, type ResourceDocument } from "../model";
+import { runsToText, type DocumentBlock, type InlineRun, type ResourceDocument } from "../model";
+import { withLinks } from "../links";
 
 function blockText(block: DocumentBlock): string {
   switch (block.kind) {
@@ -63,16 +64,19 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function runsHtml(runs: { text: string; bold?: boolean; italic?: boolean }[]): string {
-  return runs
+function runsHtml(runs: InlineRun[]): string {
+  return withLinks(runs)
     .map((run) => {
       let html = escapeHtml(run.text);
       if (run.bold) html = `<strong>${html}</strong>`;
       if (run.italic) html = `<em>${html}</em>`;
+      if (run.href) html = `<a href="${escapeHtml(run.href)}">${html}</a>`;
       return html;
     })
     .join("");
 }
+
+const textHtml = (text: string) => runsHtml([{ text }]);
 
 function blockHtml(block: DocumentBlock): string {
   switch (block.kind) {
@@ -89,21 +93,21 @@ function blockHtml(block: DocumentBlock): string {
         ? `<thead><tr>${block.headers.map((cell) => `<th scope="col">${escapeHtml(cell)}</th>`).join("")}</tr></thead>`
         : "";
       const body = `<tbody>${block.rows
-        .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)
+        .map((row) => `<tr>${row.map((cell) => `<td>${textHtml(cell)}</td>`).join("")}</tr>`)
         .join("")}</tbody>`;
       return `<div role="region" aria-label="Data table, scroll for all columns" tabindex="0" style="overflow:auto"><table>${head}${body}</table></div>`;
     }
     case "quote":
-      return `<blockquote><p>${escapeHtml(block.text)}</p>${block.cite ? `<cite>${escapeHtml(block.cite)}</cite>` : ""}</blockquote>`;
+      return `<blockquote><p>${textHtml(block.text)}</p>${block.cite ? `<cite>${escapeHtml(block.cite)}</cite>` : ""}</blockquote>`;
     case "callout":
-      return `<aside><p>${block.label ? `<strong>${escapeHtml(block.label)}:</strong> ` : ""}${escapeHtml(block.text)}</p></aside>`;
+      return `<aside><p>${block.label ? `<strong>${escapeHtml(block.label)}:</strong> ` : ""}${textHtml(block.text)}</p></aside>`;
     case "fields":
-      return `<dl>${block.rows.map((row) => `<dt>${escapeHtml(row.label)}</dt><dd>${escapeHtml(row.value)}</dd>`).join("")}</dl>`;
+      return `<dl>${block.rows.map((row) => `<dt>${escapeHtml(row.label)}</dt><dd>${textHtml(row.value)}</dd>`).join("")}</dl>`;
   }
 }
 
 export function documentToHtml(document: ResourceDocument): string {
-  const meta = document.meta.map((entry) => `<p><strong>${escapeHtml(entry.label)}:</strong> ${escapeHtml(entry.value)}</p>`).join("");
+  const meta = document.meta.map((entry) => `<p><strong>${escapeHtml(entry.label)}:</strong> ${textHtml(entry.value)}</p>`).join("");
   const sections = document.sections
     .map((section) => {
       const heading = section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : "";
@@ -116,7 +120,7 @@ export function documentToHtml(document: ResourceDocument): string {
           const title = source.href
             ? `<a href="${escapeHtml(source.href)}">${escapeHtml(source.title)}</a>`
             : escapeHtml(source.title);
-          return `<li>${title}${source.note ? ` — ${escapeHtml(source.note)}` : ""}</li>`;
+          return `<li>${title}${source.note ? ` — ${textHtml(source.note)}` : ""}</li>`;
         })
         .join("")}</ul></section>`
     : "";
@@ -145,7 +149,7 @@ ${document.subtitle ? `<p><em>${escapeHtml(document.subtitle)}</em></p>` : ""}
 ${meta}
 ${sections}
 ${sources}
-<p>${escapeHtml(document.attribution)}</p>
+<p>${textHtml(document.attribution)}</p>
 </main>
 </body>
 </html>
