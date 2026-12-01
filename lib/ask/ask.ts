@@ -15,7 +15,7 @@ import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
 import functionalContexts from "@/data/workforce/functional-context.json";
 import { occupationalContext, workFunctionSignals } from "./occupational-context";
-import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
+import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
   answer: string;
@@ -186,10 +186,14 @@ export async function ask(question: string, history: Array<{ question: string; a
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
   const complete = completePolicyAnswer(clarifyPolicyAttribution(policy ? keepStatedScope(split.answer, scope) : split.answer, policy), evidence, topics);
-  const checked = checkCitations(complete.answer, complete.evidence);
+  // A date, amount or percentage that no source given to the writer states is taken out before the answer is final.
+  const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence);
+  if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
+  const checked = checkCitations(grounded.text, complete.evidence);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
+  timings.unsupported_dropped = grounded.dropped;
   return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: split.followUps }, started, passages, family);
 }
 
