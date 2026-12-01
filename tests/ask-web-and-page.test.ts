@@ -5,7 +5,7 @@ vi.mock("@/lib/ask/openai", () => ({ MODELS: { answer: () => "test", rerank: () 
 vi.mock("@/lib/ask/retrieve", () => ({ retrieve: m.retrieve, graphContext: vi.fn(async () => []), relatedFor: vi.fn(async () => []) }));
 vi.mock("@/lib/ask/web-search", async original => ({ ...(await original<typeof import("@/lib/ask/web-search")>()), searchWeb: m.web }));
 import { ask, PAGE_TEXT_LIMIT } from "@/lib/ask/ask";
-import { findingsFrom } from "@/lib/ask/web-search";
+import { cleanSourceUrl, findingsFrom } from "@/lib/ask/web-search";
 import { askCitationHref, isWebCitation } from "@/lib/ask/citation-href";
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -77,5 +77,12 @@ describe("web findings", () => {
     expect(askCitationHref({ slug: "web-1", sourceUrl: "https://www.dli.mn.gov/minwage" })).toBe("https://www.dli.mn.gov/minwage");
     expect(askCitationHref({ slug: "web-1", sourceUrl: "javascript:alert(1)" })).toBe("/r/web-1");
     expect(askCitationHref({ slug: "inclusive-meetings", sourceUrl: null })).toBe("/r/inclusive-meetings");
+  });
+  it("web findings drop tracking tags and inline markdown links", () => {
+    expect(cleanSourceUrl("https://mn.gov/governor/newsroom/press-releases/?id=1055-716738&utm_source=openai")).toBe("https://mn.gov/governor/newsroom/press-releases/?id=1055-716738");
+    const text = "Eligible workers can take up to 12 weeks of medical leave ([mn.gov](https://mn.gov/x?utm_source=openai)). Benefits began January 1, 2026.";
+    const found = findingsFrom(text, [{ url: "https://mn.gov/x?utm_source=openai", title: "Paid Leave", start: 0, end: 60 }]);
+    expect(found[0].url).toBe("https://mn.gov/x");
+    expect(found[0].text).toBe("Eligible workers can take up to 12 weeks of medical leave.");
   });
 });

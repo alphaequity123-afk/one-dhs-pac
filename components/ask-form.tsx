@@ -228,7 +228,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
               <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommended</span> : null}{f}</button>)}</div> : null}
             {turn.navigation?.length ? <ul className="ask-links" aria-label="Guides">{turn.navigation.map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}
             {turn.citations.length ? <details className="ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
-              <Link href={askCitationHref(c)}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>
+              <Link href={askCitationHref(c)}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{isWebCitation(c) ? c.title.replace(/^Web:\s*/, "") : c.title}</Link>{isWebCitation(c) ? " (web)" : null}
               {c.sourceUrl && !isEquityPolicyCitation(c.slug) && !isWebCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
               <blockquote>{c.excerpt}</blockquote>
             </li>)}</ol></details> : null}
