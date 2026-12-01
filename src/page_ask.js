@@ -66,7 +66,18 @@
   }
   function answerBody(text, turn) {
     var frag = document.createDocumentFragment();
-    text.split(/\n{2,}/).filter(Boolean).forEach(function (block) {
+    // A list may follow its lead-in line directly, or be written inline after a colon (": - first - second").
+    var blocks = [];
+    text.replace(/:\s+-\s+(?=\S)/g, ":\n- ").replace(/([.!?])\s+-\s+(?=[A-Z])/g, "$1\n- ").split(/\n{2,}/).forEach(function (block) {
+      var run = [], kind = null;
+      block.split("\n").filter(function (l) { return l.trim(); }).forEach(function (line) {
+        var k = /^[-*•]\s+/.test(line) ? "ul" : /^\d+\.\s+/.test(line) ? "ol" : "p";
+        if (k !== kind && run.length) { blocks.push(run.join("\n")); run = []; }
+        kind = k; run.push(line);
+      });
+      if (run.length) blocks.push(run.join("\n"));
+    });
+    blocks.forEach(function (block) {
       var lines = block.split("\n").filter(function (l) { return l.trim(); });
       if (!lines.length) return;
       if (lines.every(function (l) { return /^[-*•]\s+/.test(l); })) frag.appendChild(el("ul", null, lines.map(function (l) { return el("li", null, inline(l.replace(/^[-*•]\s+/, ""), turn)); })));
@@ -75,6 +86,12 @@
       else frag.appendChild(el("p", null, inline(block, turn)));
     });
     return frag;
+  }
+  /** A source's name: its site and title, or the site alone when the search gave no other title. */
+  function sourceName(c) {
+    var title = String(c.title || "").replace(/^Web:\s*/, "").trim(), site = String(c.parentTitle || "").trim();
+    if (!site || title.toLowerCase() === site.toLowerCase()) return title || site;
+    return site + " › " + title;
   }
   var isWeb = function (c) { return /^web-\d+$/.test(c.slug || "") && /^https?:\/\//.test(c.sourceUrl || ""); };
   var sourceHref = function (c) { return isWeb(c) ? c.sourceUrl : (typeof c.href === "string" && c.href.charAt(0) === "/" && c.href.charAt(1) !== "/" ? c.href : "/r/" + encodeURIComponent(c.slug || "")); };
@@ -170,7 +187,7 @@
           if (turn.citations.length) {
             var list = el("ol", null, turn.citations.map(function (c) {
               var web = isWeb(c);
-              return el("li", { id: "pac-page-ask-source-" + i + "-" + c.n, value: String(c.n) }, [el("a", { href: sourceHref(c), target: web ? "_blank" : null, rel: web ? "noopener noreferrer" : null, text: (c.parentTitle ? c.parentTitle + " › " : "") + String(c.title || "").replace(/^Web:\s*/, "") }), web ? el("span", { class: "pac-page-ask-web", text: " (web)" }) : null]);
+              return el("li", { id: "pac-page-ask-source-" + i + "-" + c.n, value: String(c.n) }, [el("a", { href: sourceHref(c), target: web ? "_blank" : null, rel: web ? "noopener noreferrer" : null, text: sourceName(c) }), web ? el("span", { class: "pac-page-ask-web", text: " (web)" }) : null]);
             }));
             reply.appendChild(el("details", { class: "pac-page-ask-sources" }, [el("summary", { text: "Sources (" + turn.citations.length + ")" }), list]));
           }

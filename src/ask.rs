@@ -308,7 +308,8 @@ fn web_prompt(question: &str, organization: &str, page_title: Option<&str>) -> S
     let page = page_title.filter(|t| !t.is_empty()).map(|t| format!("They are reading a page titled \"{t}\".\n")).unwrap_or_default();
     format!(
         "A staff member of {organization} asked the question below. Search the web for current, authoritative information that helps answer it: \
-official Minnesota and federal government sources, statutes and rules, and recognized professional or research bodies first. \
+official Minnesota and federal government sources, statutes and rules, and recognized professional or research bodies first; \
+use a commercial or advice site only when no official source states the fact. \
 Write three to six short factual sentences that answer it, each with a specific fact and, where it matters, its year or effective date. \
 If the question is only about this program's own pages or course content, or the web adds nothing useful, reply with the single word NONE.\n\n{page}Question: {question}"
     )
