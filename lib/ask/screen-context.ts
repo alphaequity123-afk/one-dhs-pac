@@ -12,9 +12,9 @@ const ASK_PANEL = "#dsd-ask-panel, [data-ask-panel], .ask-panel";
 /** The page's own content, without the Ask panel, the site menus, form fields, buttons or hidden parts. */
 function readable(root: Element): string {
   const copy = root.cloneNode(true) as Element;
-  copy.querySelectorAll(`input, textarea, select, button, script, style, noscript, [hidden], [aria-hidden='true'], nav, .rise-side, ${ASK_PANEL}`).forEach(node => node.remove());
-  // A closed section shows only its heading on screen, so only the heading is read.
-  copy.querySelectorAll("details:not([open]) > :not(summary)").forEach(node => node.remove());
+  // Everything the page holds is read, including closed "Read more" sections and transcripts (owner, 2026-12-01),
+  // so a person can question the whole page. Controls, menus and the Ask panel itself are left out.
+  copy.querySelectorAll(`input, textarea, select, button, script, style, noscript, nav, .rise-side, ${ASK_PANEL}`).forEach(node => node.remove());
   // A copy has no layout, so breaks between blocks are added by hand; otherwise words from separate lines run together.
   copy.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, div, section, article, figure, figcaption, summary, td, th, br, dt, dd, a").forEach(node => node.after(" "));
   return copy.textContent ?? "";
