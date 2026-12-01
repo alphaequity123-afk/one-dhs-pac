@@ -31,12 +31,38 @@ fn unit_name() -> &'static str {
     if env_or("PAC_UNIT", "dhs") == "dsd" { "One DSD People, Access and Culture" } else { "One DHS People, Access and Culture" }
 }
 
-/// Kelly's hosted voice service: address plus its two credentials. All three or nothing.
-fn kelly() -> Option<(String, String, String)> {
-    let url = env_opt("PAC_HOSTED_VOICE_URL").or_else(|| env_opt("KELLY_TTS_URL"))?;
-    let key = env_opt("PAC_HOSTED_VOICE_KEY")?;
-    let secret = env_opt("PAC_HOSTED_VOICE_SECRET")?;
-    url.starts_with("https://").then_some((url, key, secret))
+const KELLY_DEFAULT_URL: &str = "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.us-east.modal.run";
+const KELLY_DEFAULT_AUDIENCE: &str = "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run";
+
+/// How this deployment proves itself to Kelly's voice service.
+enum Kelly {
+    /// Google Cloud: the service's own identity, checked by the voice service. No stored key.
+    Google { url: String, audience: String },
+    /// A Modal proxy key and secret.
+    Keyed { url: String, key: String, secret: String },
+}
+
+fn kelly() -> Option<Kelly> {
+    if let (Some(url), Some(key), Some(secret)) = (env_opt("PAC_HOSTED_VOICE_URL"), env_opt("PAC_HOSTED_VOICE_KEY"), env_opt("PAC_HOSTED_VOICE_SECRET")) {
+        return url.starts_with("https://").then_some(Kelly::Keyed { url, key, secret });
+    }
+    // On Cloud Run (K_SERVICE is set there) the approved Kelly service is used unless turned off.
+    let on_cloud_run = env_opt("K_SERVICE").is_some();
+    let url = env_opt("KELLY_VOICE_URL").or_else(|| on_cloud_run.then(|| KELLY_DEFAULT_URL.to_string()))?;
+    if url == "off" || !url.starts_with("https://") { return None; }
+    let audience = env_or("KELLY_VOICE_AUDIENCE", KELLY_DEFAULT_AUDIENCE);
+    Some(Kelly::Google { url: url.trim_end_matches('/').to_string(), audience })
+}
+
+async fn google_identity_token(client: &reqwest::Client, audience: &str) -> Option<String> {
+    let reply = client
+        .get("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity")
+        .query(&[("audience", audience), ("format", "full")])
+        .header("Metadata-Flavor", "Google")
+        .timeout(Duration::from_secs(5))
+        .send().await.ok()?;
+    if !reply.status().is_success() { return None; }
+    reply.text().await.ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty())
 }
 
 fn gemini_key() -> Option<String> {
@@ -120,46 +146,33 @@ pub async fn speak(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(
     if text.is_empty() || text.chars().count() > MAX_SPEAK_CHARACTERS {
         return speak_error(StatusCode::BAD_REQUEST, "Only answers of up to 10,000 characters can be read aloud.");
     }
-    let Some((url, key, secret)) = kelly() else {
+    let Some(kelly) = kelly() else {
         return speak_error(StatusCode::SERVICE_UNAVAILABLE, "Listening is not available yet. The written answer is still here.");
     };
     let Ok(_slot) = state.speech_slots.try_acquire() else {
         return speak_error(StatusCode::TOO_MANY_REQUESTS, "Please wait a moment before listening again.");
     };
-
+    let unavailable = || speak_error(StatusCode::SERVICE_UNAVAILABLE, "Listening is not available right now, but the written answer is still here.");
     let client = &state.forward; // does not follow redirects, so each one is checked here
-    let mut response = match client
-        .post(&url)
-        .header("Modal-Key", &key)
-        .header("Modal-Secret", &secret)
-        .json(&json!({ "text": text }))
-        .timeout(Duration::from_secs(580))
-        .send()
-        .await
-    {
+    let (url, credentials): (String, Vec<(&str, String)>) = match kelly {
+        Kelly::Keyed { url, key, secret } => (url, vec![("Modal-Key", key), ("Modal-Secret", secret)]),
+        Kelly::Google { url, audience } => match google_identity_token(&state.providers, &audience).await {
+            Some(token) => (format!("{url}/speech"), vec![("Authorization", format!("Bearer {token}"))]),
+            None => { tracing::warn!("no Google identity for Kelly's voice service"); return unavailable(); }
+        },
+    };
+    let with_credentials = |mut request: reqwest::RequestBuilder| { for (name, value) in &credentials { request = request.header(*name, value); } request.timeout(Duration::from_secs(580)) };
+    let mut response = match with_credentials(client.post(&url)).json(&json!({ "text": text })).send().await {
         Ok(r) => r,
-        Err(error) => {
-            tracing::warn!(%error, "Kelly voice service did not answer");
-            return speak_error(StatusCode::SERVICE_UNAVAILABLE, "Listening is not available right now, but the written answer is still here.");
-        }
+        Err(error) => { tracing::warn!(%error, "Kelly voice service did not answer"); return unavailable(); }
     };
     for _ in 0..3 {
-        if response.status() != StatusCode::SEE_OTHER {
-            break;
-        }
-        let next = response
-            .headers()
-            .get(header::LOCATION)
-            .and_then(|v| v.to_str().ok())
+        if response.status() != StatusCode::SEE_OTHER { break; }
+        let next = response.headers().get(header::LOCATION).and_then(|v| v.to_str().ok())
             .and_then(|location| reqwest::Url::parse(&url).ok()?.join(location).ok())
             .filter(|next| reqwest::Url::parse(&url).map(|base| base.origin() == next.origin() && base.path() == next.path()).unwrap_or(false));
-        let Some(next) = next else {
-            return speak_error(StatusCode::SERVICE_UNAVAILABLE, "Listening is not available right now, but the written answer is still here.");
-        };
-        response = match client.get(next).header("Modal-Key", &key).header("Modal-Secret", &secret).timeout(Duration::from_secs(580)).send().await {
-            Ok(r) => r,
-            Err(_) => return speak_error(StatusCode::SERVICE_UNAVAILABLE, "Listening is not available right now, but the written answer is still here."),
-        };
+        let Some(next) = next else { return unavailable(); };
+        response = match with_credentials(client.get(next)).send().await { Ok(r) => r, Err(_) => return unavailable() };
     }
     let content_type = response.headers().get(header::CONTENT_TYPE).and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
     if !response.status().is_success() || !(content_type.starts_with("text/event-stream") || content_type.starts_with("audio/")) {
