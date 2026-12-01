@@ -1,4 +1,7 @@
-export type InlineRun = { text: string; bold?: boolean; italic?: boolean };
+import { linkRuns, runPlainText } from "./links";
+
+/** href makes the run a link; link says how its words relate to the address (see links.ts). */
+export type InlineRun = { text: string; bold?: boolean; italic?: boolean; href?: string; link?: "label" | "host" | "url" };
 
 export type DocumentBlock =
   | { kind: "heading"; level: 2 | 3; text: string }
@@ -21,6 +24,8 @@ export type ResourceDocument = {
   sections: DocumentSection[];
   sources?: DocumentSource[];
   attribution: string;
+  /** Short name printed at the foot of each page; defaults to the attribution without any web address. */
+  footer?: string;
 };
 
 export const DOWNLOAD_FORMATS = ["docx", "xlsx", "pptx", "pdf"] as const;
@@ -86,11 +91,12 @@ export function downloadFileName(title: string, format: AnyDownloadFormat): stri
 
 export function runs(text: string): InlineRun[] {
   const trimmed = text.trim();
-  return trimmed ? [{ text: trimmed }] : [];
+  return trimmed ? linkRuns(trimmed) : [];
 }
 
+/** Plain text of runs, with each link's address written out once. */
 export function runsToText(value: InlineRun[]): string {
-  return value.map((run) => run.text).join("");
+  return value.map(runPlainText).join("");
 }
 
 export function heading(text: string, level: 2 | 3 = 3): DocumentBlock {

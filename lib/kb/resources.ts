@@ -55,6 +55,13 @@ export async function publishedChildren(parentId: string) {
     select slug, title, summary, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
+/** A brief's parts with their full text, for a downloaded copy that prints each part in full. */
+export async function publishedChildrenWithText(parentId: string) {
+  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
+  return sql()<Array<{ slug: string; title: string; summary: string; body: string; legacy_href: string | null; kind: string }>>`
+    select slug, title, summary, body, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
+}
+
 export async function browse(filters: { staffFacing?: boolean; includeReferences?: boolean; tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
   const db = sql();
   const status = filters.status ?? "published";
