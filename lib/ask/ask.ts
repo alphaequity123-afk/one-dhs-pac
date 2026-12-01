@@ -189,7 +189,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
   const complete = completePolicyAnswer(clarifyPolicyAttribution(policy ? keepStatedScope(split.answer, scope) : split.answer, policy), evidence, topics);
-  const checked = checkCitations(complete.answer, complete.evidence);
+  const checked = checkCitations(complete.answer.replace(/\[(\d+(?:\s*,\s*\d+)+)\]/g, (_: string, list: string) => list.split(/\s*,\s*/).map(n => `[${n}]`).join("")), complete.evidence);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;

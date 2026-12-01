@@ -524,3 +524,8 @@ html body main .ask-box .ask-voice[data-state="listening"]::after { content: "";
 html body main .ask-box .ask-voice[data-state="hearing"] { opacity: .65; cursor: progress; }
 @keyframes ask-voice-pulse { from { transform: scale(.92); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html body main .ask-box .ask-voice[data-state="listening"]::after { animation: none; } }
+
+/* Read aloud: the speaker icon keeps its size inside the answer's action buttons (owner, 2026-12-01). */
+html body main .answer-actions .ask-read { padding: 0 !important; min-width: 2.5rem !important; width: 2.5rem !important; height: 2.5rem !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+html body main .answer-actions .ask-read svg { flex: 0 0 auto !important; width: 1.15rem !important; height: 1.15rem !important; min-width: 1.15rem !important; }
+html body main .answer-actions .ask-read[aria-pressed="true"] { background: #003865 !important; color: #fff !important; }
