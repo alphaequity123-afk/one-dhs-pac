@@ -512,3 +512,15 @@ html body:not(#x):not(#y) main .pac-band { background: #fff !important; }
 html body:not(#x):not(#y) main .pac-band :is(h1, h1 *) { color: #003865 !important; }
 html body:not(#x):not(#y) main .pac-band :is(p, .pac-band-text > p) { color: #43566a !important; }
 html body:not(#x):not(#y) main .pac-band-text::before { content: ""; display: block; width: 64px; height: 7px; border-radius: 9px; background: #78BE21; margin-bottom: 18px; }
+
+/* ---------- Speak a question to Ask (owner, 2026-12-01) ---------- */
+html body main .ask-box .ask-voice { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; padding: 0;
+  border: 0; border-radius: 50%; background: #fff; color: #003865; cursor: pointer; box-shadow: var(--landing-shadow, 0 6px 18px -8px rgba(11,42,74,.35)); position: relative; }
+html body main .ask-box .ask-voice svg { width: 1.35rem; height: 1.35rem; }
+html body main .ask-box .ask-voice:hover { box-shadow: var(--landing-lift, 0 10px 22px -8px rgba(11,42,74,.4)); }
+html body main .ask-box .ask-voice:focus-visible { outline: 3px solid #78BE21; outline-offset: 3px; }
+html body main .ask-box .ask-voice[data-state="listening"] { background: #003865; color: #fff; }
+html body main .ask-box .ask-voice[data-state="listening"]::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid #78BE21; animation: ask-voice-pulse 1.6s ease-out infinite; }
+html body main .ask-box .ask-voice[data-state="hearing"] { opacity: .65; cursor: progress; }
+@keyframes ask-voice-pulse { from { transform: scale(.92); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body main .ask-box .ask-voice[data-state="listening"]::after { animation: none; } }

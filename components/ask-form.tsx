@@ -5,12 +5,13 @@ import { outreachNavigation } from "@/lib/ask/outreach-navigation";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
+import { VoiceQuestion } from "./voice-question";
 import { captureScreen, keepForAskPage } from "@/lib/ask/screen-context";
 import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Related = { slug: string; title: string };
-type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
+type Turn = { spoken?: boolean; question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
 
 /** While an answer is being written, the suggested questions at its end are held back; they appear as choices when it is finished. */
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
@@ -29,6 +30,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [file, setFile] = useState<File | null>(null);
   const [attachment, setAttachment] = useState<{ title: string; text: string; note?: string } | null>(null);
   const pendingSubmit = useRef<string | null>(null);
+  // A question that was spoken is answered in writing and then read aloud in Kelly's voice.
+  const spokenNext = useRef(false);
   // A question carried over from another page is asked once, then forgotten.
   useEffect(() => {
     if (compact) return;
@@ -58,6 +61,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     event.preventDefault();
     const q = question.trim();
     if (busy) return;
+    const spoken = spokenNext.current;
+    spokenNext.current = false;
     if (!q) { setError("Type your question first, then choose Ask."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
@@ -66,7 +71,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     const earlier = turns;
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, followUps, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = []) => setTurns([...earlier, { spoken, question: q, answer, citations, outcome, related, followUps, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
     try {
       let material = attachment;
       if (file && !material) {
@@ -108,7 +113,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       if (pending.trim()) handle(pending);
       if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
-      setStatus("Your answer is ready. Use Read latest answer to review it and its sources.");
+      setStatus("Your answer is ready.");
     } catch (e) { setTurns(earlier); setStatus(""); setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally { setBusy(false); }
   }
@@ -121,8 +126,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
-    try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Copied. You can paste the answer and its sources wherever you need them." }); }
-    catch { setActionNote({ turn: i, text: "This browser didn't allow copying. You can select the answer text and copy it instead." }); }
+    try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Copied." }); }
+    catch { setActionNote({ turn: i, text: "Copying isn't available in this browser." }); }
   }
   async function shareAnswer(turn: Turn, i: number) {
     const text = answerAsText(turn);
@@ -130,8 +135,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       try { await navigator.share({ title: turn.question, text }); setActionNote(null); return; }
       catch (e) { if (e instanceof DOMException && e.name === "AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(text); setActionNote({ turn: i, text: "Copied, so you can paste it into an email, a chat or a document to share it." }); }
-    catch { setActionNote({ turn: i, text: "This browser didn't allow sharing. You can select the answer text and copy it instead." }); }
+    try { await navigator.clipboard.writeText(text); setActionNote({ turn: i, text: "Copied." }); }
+    catch { setActionNote({ turn: i, text: "Sharing isn't available in this browser." }); }
   }
 
   /** Choosing a suggested question asks it straight away, keeping the conversation. */
@@ -157,7 +162,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
 
   // data-ask-panel keeps the conversation itself out of what Ask reads from the page.
   return <div data-ask-panel>
-    {turns.map((turn, i) => <article className="answer" key={i} aria-labelledby={`answer-${i}`} aria-busy={busy && i === turns.length - 1}>
+    {turns.map((turn, i) => <article className="answer" key={i} data-read-aloud={turn.spoken ? "auto" : undefined} aria-labelledby={`answer-${i}`} aria-busy={busy && i === turns.length - 1}>
       <h2 id={`answer-${i}`} tabIndex={-1}>{turn.question}</h2>
       {turn.attachmentTitle ? <p className="meta">Attachment reviewed: {turn.attachmentTitle}{turn.attachmentNote ? ` — ${turn.attachmentNote}` : ""}</p> : null}
       <AnswerText text={turn.answer} turn={i} />
@@ -183,23 +188,20 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       <label htmlFor="ask-question">{turns.length ? "Ask a follow-up" : "Ask a question"}</label>
       <div className="ask-box">
         <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000}
-          required aria-describedby={`ask-help ask-keyboard${error ? " ask-error" : ""}`} aria-invalid={error && !question.trim() ? true : undefined}
+          required aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
           placeholder="For example: How does an employee request a reasonable accommodation?"
           onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
         <button className="button" type="submit" aria-disabled={busy}>{busy ? "Working…" : "Ask"}</button>
+        {!compact ? <VoiceQuestion disabled={busy} onHeard={text => { spokenNext.current = true; setError(""); askNext(text); }} onProblem={message => setError(message)} /> : null}
       </div>
       {!compact ? <div style={{ marginTop: ".75rem" }}>
         <input ref={fileInput} type="file" id="ask-attachment" aria-label="Choose a file to attach" accept=".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.png,.jpg,.jpeg,.webp,.mp3,.wav,.m4a,.mp4,.webm" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
-        <button type="button" className="button" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach a file" aria-describedby="ask-attachment-help" disabled={busy}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle" }}><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg></button>
+        <button type="button" className="button" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach a file" disabled={busy}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle" }}><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg></button>
         {file || attachment ? <span> {file?.name ?? attachment?.title} <button type="button" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>Remove attachment</button></span> : null}
         {!file && attachment ? <details className="transcript" open><summary>Review your working notes</summary><label htmlFor="ask-working-notes">Notes for Ask to review</label><textarea id="ask-working-notes" rows={10} maxLength={4800000} value={attachment.text} disabled={busy} onChange={event => setAttachment({ ...attachment, text: event.target.value })} /></details> : null}
-        <p className="meta" id="ask-attachment-help">You can add a document, image, audio or video file (up to 20 MB) for Ask to read alongside your question. Please use only public or de-identified material. For audio and video, Ask listens to the first five minutes.</p>
         {attachment?.note ? <p className="meta">{attachment.note}</p> : null}
       </div> : null}
-      <p className="meta" id="ask-help">Tell Ask about the work or decision you'd like help with. Please leave out names, case details and other private information.</p>
-      <p className="meta" id="ask-keyboard">Press Enter to ask, or Shift+Enter to start a new line.</p>
       <p className="meta" role="status" aria-live="polite" aria-atomic="true">{status}</p>
-      {!busy && turns.length > 0 ? <p><a href={`#answer-${turns.length - 1}`}>Read latest answer</a></p> : null}
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
     </form>
   </div>;
