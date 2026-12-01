@@ -79,12 +79,28 @@ async fn main() {
         .route("/api/ask/speak", post(live::speak))
         .route("/api/ask/live-ws", get(live::live_ws))
         .fallback(proxy::forward)
-        .with_state(state);
+        .with_state(state.clone());
+
+    // The public port opens only once the application answers, so the platform never routes visitors to a
+    // container that is still starting.
+    wait_for_application(&state).await;
 
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     tracing::info!(%addr, upstream = %upstream, "PAC front door listening");
     let listener = tokio::net::TcpListener::bind(addr).await.expect("bind public port");
     axum::serve(listener, app).await.expect("server");
+}
+
+async fn wait_for_application(state: &AppState) {
+    for attempt in 0..240u32 {
+        let probe = state.forward.get(format!("{}/accessibility", state.upstream)).timeout(Duration::from_secs(5)).send().await;
+        if probe.is_ok() {
+            tracing::info!(attempt, "application is answering");
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+    tracing::warn!("application did not answer within two minutes; opening the public port anyway");
 }
 
 pub fn env_or(name: &str, default: &str) -> String {
