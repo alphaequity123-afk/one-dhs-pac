@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return new NextResponse(null, { status: 403 });
   if (!allowed(request)) return NextResponse.json({ error: "busy" }, { status: 429 });
   const body = await request.json().catch(() => null) as { text?: unknown } | null;
-  const text = typeof body?.text === "string" ? body.text.replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 4000) : "";
+  const text = typeof body?.text === "string" ? body.text.replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 10_000) : "";
   if (!text) return NextResponse.json({ error: "text required" }, { status: 400 });
   try {
     const headers = await identityHeader();
