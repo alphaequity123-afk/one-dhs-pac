@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 
+/** "[4, 7]" is two sources: each becomes its own link. */
+export const splitCitationLists = (text: string) => text.replace(/\[(\d+(?:\s*,\s*\d+)+)\]/g, (_: string, list: string) => list.split(/\s*,\s*/).map(n => `[${n}]`).join(""));
+
 function inline(text: string, turn: number): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|\[\d+\])/).map((part, index) => {
+  return splitCitationLists(text).split(/(\*\*[^*]+\*\*|\[\d+\])/).map((part, index) => {
     const citation = part.match(/^\[(\d+)\]$/);
     if (citation) return <sup key={index}><a className="cite" href={`#source-${turn}-${citation[1]}`} aria-label={`Source ${citation[1]}`}>[{citation[1]}]</a></sup>;
     if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{inline(part.slice(2, -2), turn)}</strong>;
