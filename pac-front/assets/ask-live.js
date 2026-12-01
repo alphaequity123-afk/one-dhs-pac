@@ -75,6 +75,7 @@
             var line = frames[i].split(/\r?\n/).filter(function (l) { return l.indexOf("data:") === 0; }).map(function (l) { return l.slice(5); }).join("");
             if (!line.trim()) continue;
             var packet = JSON.parse(line);
+            if (packet.error) throw new Error(packet.error);
             if (packet.done) { finished = true; break; }
             if (!packet.audio) continue;
             if (packet.verified === false || (typeof packet.sequence === "number" && packet.sequence !== expected)) throw new Error("This answer could not be played, but the written answer is still here.");
