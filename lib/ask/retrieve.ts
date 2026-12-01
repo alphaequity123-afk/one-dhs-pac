@@ -3,7 +3,6 @@ import { discoverySearchText } from "../discovery/catalog";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
 import { currentUnit } from "@/lib/unit";
-import { WATER_COURSE_SQL } from "@/lib/kb/staff-visibility";
 import "server-only";
 import { practiceEvidence } from "../dsd-practice/resources";
 import { workplaceEvidence } from "../workplace/evidence";
@@ -64,8 +63,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     left join resources parent on parent.id = r.parent_id
     left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
     where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
-      and ${db.unsafe(`not (${WATER_COURSE_SQL})`)}
-    order by s.score desc`;
+    order by s.score desc`; // owner 2026-12-01: Ask reaches every published resource, The Water We Swim In included
   return {
     usedEmbedding: Boolean(vector),
     timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
