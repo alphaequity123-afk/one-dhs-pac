@@ -34,7 +34,6 @@ pub struct AppState {
 
 const ASK_LIVE_JS: &str = include_str!("../assets/ask-live.js");
 const ASK_LIVE_CSS: &str = include_str!("../assets/ask-live.css");
-const PCM_WORKLET_JS: &str = include_str!("../assets/pcm-worklet.js");
 
 #[tokio::main]
 async fn main() {
@@ -74,10 +73,8 @@ async fn main() {
         .route("/healthz", get(healthz))
         .route("/_live/ask-live.js", get(|| async { asset(ASK_LIVE_JS, "text/javascript; charset=utf-8") }))
         .route("/_live/ask-live.css", get(|| async { asset(ASK_LIVE_CSS, "text/css; charset=utf-8") }))
-        .route("/_live/pcm-worklet.js", get(|| async { asset(PCM_WORKLET_JS, "text/javascript; charset=utf-8") }))
         .route("/api/ask/live/config", get(live::config))
         .route("/api/ask/speak", post(live::speak))
-        .route("/api/ask/live-ws", get(live::live_ws))
         .fallback(proxy::forward)
         .with_state(state.clone());
 
@@ -154,7 +151,7 @@ async fn healthz(State(state): State<Arc<AppState>>) -> Response {
         .await;
     match probe {
         Ok(r) if r.status().as_u16() < 500 => {
-            (StatusCode::OK, Json(json!({ "ok": true, "application": r.status().as_u16(), "askLive": true }))).into_response()
+            (StatusCode::OK, Json(json!({ "ok": true, "application": r.status().as_u16(), "readAloud": true }))).into_response()
         }
         Ok(r) => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false, "application": r.status().as_u16() }))).into_response(),
         Err(_) => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false, "application": "starting" }))).into_response(),
