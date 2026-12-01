@@ -3,21 +3,158 @@ import "server-only";
 import type { ResourceRow } from "@/lib/kb/resources";
 import type { AddedCourse, AddedPart } from "@/lib/kb/added-courses";
 import { currentUnit } from "@/lib/unit";
-import { bullets, compactSections, heading, paragraph, section, type DocumentBlock, type DocumentSection, type ResourceDocument } from "./model";
+import { bullets, compactSections, heading, paragraph, runs, section, type DocumentBlock, type DocumentSection, type ResourceDocument } from "./model";
+
+const BULLET_LINE = /^[-*•]\s+/;
+const NUMBER_LINE = /^\d+[.)]\s+/;
+
+/** "businesses" → "Businesses": headings in a copy start with a capital. */
+export function sentenceCase(text: string): string {
+  const trimmed = text.trim();
+  return trimmed ? trimmed[0].toUpperCase() + trimmed.slice(1) : trimmed;
+}
+
+/**
+ * A reading exported as one long run of text is set as paragraphs of a few sentences,
+ * so a copy never prints as one wall of words. Sentences themselves are never cut.
+ */
+export function sentenceParagraphs(text: string, target = 650): string[] {
+  // Web addresses and abbreviations (U.S., St., e.g.) are not sentence ends.
+  const addresses: string[] = [];
+  const masked = text.replace(/https?:\/\/\S+/g, url => `\u0000${addresses.push(url) - 1}\u0000`);
+  const sentences: string[] = [];
+  let start = 0;
+  for (const match of masked.matchAll(/[.!?…]["'”’)\]]*\s+(?=[A-Z0-9“"‘'(])/g)) {
+    const end = (match.index ?? 0) + match[0].length;
+    const before = masked.slice(start, (match.index ?? 0) + 1);
+    if (/(?:\b[A-Z]\.|\b(?:St|Mr|Mrs|Ms|Dr|No|Ave|Jr|Sr|vs|etc|e\.g|i\.e|Inc|Co|Gov|Rep|Sen|Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.)$/.test(before)) continue;
+    sentences.push(masked.slice(start, end).trim());
+    start = end;
+  }
+  if (start < masked.length) sentences.push(masked.slice(start).trim());
+  const out: string[] = [];
+  let current = "";
+  // A sentence that opens with its own label ("What to check for equity:", "Last updated:") starts a new paragraph.
+  const labelled = (sentence: string) => /^[A-Z][A-Za-z’']*(?: [a-z][A-Za-z’']*){0,5}:\s/.test(sentence);
+  for (const sentence of sentences.filter(Boolean)) {
+    if (current && (current.length + sentence.length + 1 > target || labelled(sentence))) {
+      out.push(current);
+      current = sentence;
+    } else {
+      current = current ? `${current} ${sentence}` : sentence;
+    }
+  }
+  if (current) out.push(current);
+  return out.map(part => part.replace(/\u0000(\d+)\u0000/g, (_m, index: string) => addresses[Number(index)]));
+}
+
+/** A directory line such as "Name (kind, place): what it is" keeps its name in bold. */
+function entryRuns(line: string) {
+  const text = line.replace(/\s+Status:\s*/g, ". Status: ").replace(/\.\.\s+Status:/g, ". Status:");
+  const named = /^(.{2,140}?\)):\s+(.+)$/.exec(text);
+  return named ? [{ text: named[1], bold: true }, { text: `: ${named[2]}` }] : text;
+}
 
 /** Turns a reading's plain text into blocks: "## " lines become headings, runs of "- " or "* " lines become lists. */
 export function textBlocks(body: string): DocumentBlock[] {
   const blocks: DocumentBlock[] = [];
-  for (const chunk of body.split(/\n{2,}/).map(c => c.trim()).filter(Boolean)) {
+  const chunks = body.split(/\n{2,}/).map(c => c.trim()).filter(Boolean);
+  // Lines of "Name (kind, place): description" separated by blank lines read as one list.
+  const directory = chunks.length > 2 && chunks.filter(chunk => !chunk.includes("\n") && /^.{2,140}?\):\s+\S/.test(chunk)).length >= chunks.length * 0.7;
+  if (directory) return [bullets(chunks.map(entryRuns))];
+  chunks.forEach((chunk, index) => {
     const lines = chunk.split("\n").map(l => l.trim()).filter(Boolean);
     const head = /^#{1,4}\s+(.+)$/.exec(lines[0] ?? "");
     if (head) { blocks.push(heading(head[1], 3)); lines.shift(); }
-    if (!lines.length) continue;
-    if (lines.every(l => /^[-*â€¢]\s+/.test(l))) blocks.push(bullets(lines.map(l => l.replace(/^[-*â€¢]\s+/, ""))));
-    else if (lines.every(l => /^\d+[.)]\s+/.test(l))) blocks.push(bullets(lines.map(l => l.replace(/^\d+[.)]\s+/, "")), true));
-    else blocks.push(paragraph(lines.join(" ")));
-  }
+    // A short line on its own, with no closing punctuation and text after it, is a section label.
+    else if (lines.length === 1 && index < chunks.length - 1 && isLabelLine(lines[0])) { blocks.push(heading(lines[0], 3)); return; }
+    if (!lines.length) return;
+    // Prose lines and list lines in one chunk: each run becomes its own block.
+    let prose: string[] = [];
+    let list: string[] = [];
+    let ordered = false;
+    const flushProse = () => { if (prose.length) { const text = prose.join(" "); for (const part of text.length > 900 ? sentenceParagraphs(text) : [text]) blocks.push(labeledParagraph(part)); prose = []; } };
+    const flushList = () => { if (list.length) { blocks.push(bullets(list, ordered)); list = []; } };
+    for (const line of lines) {
+      if (BULLET_LINE.test(line) || NUMBER_LINE.test(line)) {
+        flushProse();
+        const isNumber = NUMBER_LINE.test(line);
+        if (list.length && isNumber !== ordered) flushList();
+        ordered = isNumber;
+        list.push(line.replace(isNumber ? NUMBER_LINE : BULLET_LINE, ""));
+      } else {
+        flushList();
+        prose.push(line);
+      }
+    }
+    flushProse();
+    flushList();
+  });
   return blocks;
+}
+
+function isLabelLine(line: string): boolean {
+  return line.length <= 70 && /^[A-Z0-9“"]/.test(line) && !/[.!?:;,]$/.test(line) && line.split(/\s+/).length <= 9;
+}
+
+/** "Programs: Brain Injury Waiver, …" keeps its lead-in label in bold. */
+function labeledParagraph(text: string): DocumentBlock {
+  const label = /^([A-Z][A-Za-z ,'’()/-]{1,40}):\s+(?=\S)/.exec(text);
+  return label && !/https?$/i.test(label[1]) ? paragraph([{ text: `${label[1]}: `, bold: true }, ...runs(text.slice(label[0].length))]) : paragraph(text);
+}
+
+/**
+ * On screen, a reading exported as one run of text is shown with the same structure its download gets:
+ * paragraphs of whole sentences, label lines as headings and directory lines as a list (owner rule,
+ * 2026-12-01: no wall of text on any page). Readings that already have paragraphs are left as written.
+ */
+export function readableBody(body: string, title: string, summary?: string): string {
+  const flat = body.length > 900 && !/\n\s*\n/.test(body.trim());
+  const directoryLike = /\n\s*\n/.test(body) && /^.{2,140}?\):\s+\S/m.test(body);
+  if (!flat && !directoryLike) return body;
+  const toText = (runs: { text: string }[]) => runs.map(run => run.text).join("");
+  return textBlocks(withoutRepeatedTitle(body, title, summary)).map(block => {
+    switch (block.kind) {
+      case "heading": return `### ${block.text}`;
+      case "paragraph": return toText(block.runs);
+      case "list": return block.items.map((item, index) => `${block.ordered ? `${index + 1}.` : "-"} ${toText(item)}`).join("\n");
+      default: return "";
+    }
+  }).filter(Boolean).join("\n\n");
+}
+
+/** The export repeated a page's title, and its page labels, at the start of its text. */
+export function withoutRepeatedTitle(body: string, title: string, summary?: string): string {
+  let text = body.trimStart();
+  const name = title.trim();
+  if (!name) return text;
+  for (let guard = 0; guard < 3 && text.toLowerCase().startsWith(name.toLowerCase()); guard += 1) text = text.slice(name.length).trimStart();
+  // The brief's label line: "Community brief", the maintaining role and the page language.
+  text = text.replace(/^(?:Community|Place) brief\s+Equity and Inclusion Operations Consultant\s+English\s+/, "");
+  // Labels between the title and the summary ("Community brief", the maintainer's role, a language) are page furniture.
+  const lead = summary?.trim().slice(0, 60);
+  if (lead) {
+    const at = text.indexOf(lead);
+    if (at > 0 && at < 160 && !/[.!?]/.test(text.slice(0, at))) text = text.slice(at);
+  }
+  return text;
+}
+
+/** A page's parts with their own text, each printed in full under its own heading. */
+export function childSections(children: { title: string; body?: string }[]): DocumentSection[] {
+  const out: DocumentSection[] = [];
+  for (const child of children.filter(entry => (entry.body ?? "").trim())) {
+    const heading = sentenceCase(child.title);
+    const blocks = textBlocks(withoutRepeatedTitle(child.body!, child.title));
+    const last = out[out.length - 1];
+    // Parts that share a title (a long list of businesses split in pages) print as one section.
+    if (last?.heading === heading) {
+      const tail = last.blocks[last.blocks.length - 1];
+      if (tail?.kind === "list" && blocks[0]?.kind === "list" && !tail.ordered && !blocks[0].ordered) last.blocks = [...last.blocks.slice(0, -1), { ...tail, items: [...tail.items, ...blocks[0].items] }, ...blocks.slice(1)];
+      else last.blocks.push(...blocks);
+    } else out.push(section(heading, blocks));
+  }
+  return out;
 }
 
 function partSections(p: AddedPart, showTitle: boolean): DocumentSection[] {
@@ -41,7 +178,7 @@ function partSections(p: AddedPart, showTitle: boolean): DocumentSection[] {
  * A downloadable copy of one published page, built from the same wording the page shows.
  * Nothing about the person downloading is included.
  */
-export function resourceDocument(resource: ResourceRow, children: { title: string; summary: string }[], added: { course: AddedCourse; part: AddedPart | null } | null, pageUrl: string): ResourceDocument {
+export function resourceDocument(resource: ResourceRow, children: { title: string; summary: string; body?: string }[], added: { course: AddedCourse; part: AddedPart | null } | null, pageUrl: string): ResourceDocument {
   const unit = currentUnit();
   const meta = [
     { label: "From", value: resource.parent_title || resource.collection_title || unit.name },
@@ -54,15 +191,27 @@ export function resourceDocument(resource: ResourceRow, children: { title: strin
     const parts = added.part ? [added.part] : added.course.parts;
     sections = parts.flatMap(p => partSections(p, !added.part));
   } else {
-    const blocks = textBlocks(resource.body);
-    if (blocks[0]?.kind === "paragraph" && resource.summary && blocks[0].runs.map(r => r.text).join("").trim() === resource.summary.trim()) blocks.shift();
-    sections = [
-      section(undefined, blocks),
-      section(resource.kind === "course" ? "Lessons" : "In this resource", children.length ? [bullets(children.map(c => c.summary ? `${c.title}: ${c.summary.slice(0, 220)}` : c.title))] : []),
-    ];
+    const body = withoutRepeatedTitle(resource.body, resource.title, resource.summary);
+    let blocks = textBlocks(body);
+    // The summary is printed under the title; the body need not open with it again.
+    const summary = resource.summary?.trim();
+    if (summary && blocks[0]?.kind === "paragraph") {
+      const first = blocks[0].runs.map(r => r.text).join("").trim();
+      if (first === summary) blocks = blocks.slice(1);
+      else if (first.startsWith(summary)) blocks = [paragraph(first.slice(summary.length).trim()), ...blocks.slice(1)].filter(block => block.kind !== "paragraph" || block.runs.length > 0);
+    }
+    // Parts with their own text (a community brief's sections) print in full under their own heading.
+    const withText = children.filter(child => (child.body ?? "").trim().length > 0);
+    sections = withText.length
+      ? [section(undefined, blocks), ...childSections(withText)]
+      : [
+          section(undefined, blocks),
+          section(resource.kind === "course" ? "Lessons" : "In this resource", children.length ? [bullets(children.map(c => c.summary ? [{ text: sentenceCase(c.title), bold: true }, { text: `: ${c.summary.trim()}` }] : sentenceCase(c.title)))] : []),
+        ];
   }
   return {
     kicker: unit.name,
+    footer: unit.name,
     title: resource.title,
     subtitle: resource.summary || undefined,
     meta,

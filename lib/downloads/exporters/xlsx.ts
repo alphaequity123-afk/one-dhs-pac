@@ -1,5 +1,6 @@
 import ExcelJS from "exceljs";
 import { runsToText, type DocumentBlock, type ResourceDocument } from "../model";
+import { accessibleDocument } from "../accessible";
 import { DOWNLOAD_THEME as T } from "../theme";
 
 type ContentRow = { section: string; heading: string; type: string; text: string; detail: string };
@@ -16,7 +17,7 @@ function finishSheet(sheet: ExcelJS.Worksheet) {
   sheet.eachRow((row, index) => {
     if (index === 1) return;
     row.alignment = { vertical: "top", wrapText: true };
-    row.font = { name: T.fontFamily, size: 11 };
+    row.font = { name: T.fontFamily, size: 12 };
   });
 }
 
@@ -72,11 +73,12 @@ function blockRows(sectionTitle: string, block: DocumentBlock, currentHeading: {
   }
 }
 
-export async function renderXlsx(document: ResourceDocument): Promise<Buffer> {
+export async function renderXlsx(source: ResourceDocument): Promise<Buffer> {
+  const document = accessibleDocument(source);
   const workbook = new ExcelJS.Workbook();
   workbook.creator = document.attribution;
   workbook.title = document.title;
-  workbook.subject = document.subtitle ?? document.title;
+  workbook.subject = document.subject ?? document.title;
   workbook.created = new Date();
   const usedNames = new Set<string>(["overview", "content", "sources"]);
 
@@ -139,7 +141,7 @@ export async function renderXlsx(document: ResourceDocument): Promise<Buffer> {
       const row = sources.addRow({ title: source.title, href: source.href ?? "", note: source.note ?? "" });
       if (source.href) {
         row.getCell("href").value = { text: source.href, hyperlink: source.href };
-        row.getCell("href").font = { name: T.fontFamily, size: 11, color: { argb: `FF${T.navy}` }, underline: true };
+        row.getCell("href").font = { name: T.fontFamily, size: 12, color: { argb: `FF${T.navy}` }, underline: true };
       }
     }
     finishSheet(sources);

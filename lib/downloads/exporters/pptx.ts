@@ -1,5 +1,7 @@
 import PptxGenJS from "pptxgenjs";
 import { runsToText, type DocumentBlock, type InlineRun, type ResourceDocument } from "../model";
+import { footerName, readableAddresses, withLinks } from "../links";
+import { accessibleDocument } from "../accessible";
 import { DOWNLOAD_THEME as T } from "../theme";
 
 // pptxgenjs is a serverExternalPackage. CJS is `module.exports = Class`;
@@ -23,11 +25,13 @@ function estimateLines(text: string): number {
   return Math.max(1, Math.ceil(text.length / CHARS_PER_LINE));
 }
 
-function runItems(runs: InlineRun[], options: PptxGenJS.TextPropsOptions): TextItem[] {
+function runItems(all: InlineRun[], options: PptxGenJS.TextPropsOptions): TextItem[] {
+  const runs = withLinks(all);
   return runs.map((run, index) => ({
     text: run.text,
     options: {
       ...options,
+      ...(run.href ? { hyperlink: { url: run.href }, color: T.navy } : {}),
       bold: run.bold ?? options.bold,
       italic: run.italic ?? options.italic,
       // Only the last run of a paragraph ends the line; earlier runs continue it.
@@ -159,8 +163,8 @@ function addBodySlides(pptx: PptxGenJS, title: string, footer: string, chunks: C
       if (columns > 4 || rows.some(row => row.some(cell => cell.length > 150))) {
         const records: Chunk[] = rows.flatMap((row, index) => [
           { lines: 1, items: [{ text: `Record ${index + 1}`, options: { bold: true, breakLine: true } }] },
-          ...Array.from({ length: columns }, (_, col) => {
-            const text = `${headers[col] || `Column ${col + 1}`}: ${row[col]?.trim() || "Not provided"}`;
+          ...Array.from({ length: columns }, (_, col) => col).filter(col => row[col]?.trim()).map(col => {
+            const text = `${headers[col] || `Column ${col + 1}`}: ${readableAddresses(row[col].trim())}`;
             return { lines: estimateLines(text), items: [{ text, options: { breakLine: true } }] };
           }),
         ]);
@@ -180,7 +184,7 @@ function addBodySlides(pptx: PptxGenJS, title: string, footer: string, chunks: C
         const slide = frame(pptx, page === 0 ? title : `${title} (continued ${page + 1})`, footer);
         const bodyRows: PptxGenJS.TableRow[] = rows.slice(start, end).map((row) =>
           Array.from({ length: columns }, (_, index) => ({
-            text: row[index]?.trim() || "Not provided",
+            text: readableAddresses(row[index]?.trim() ?? ""),
             options: { fontFace: FONT, fontSize: 11, color: T.ink, valign: "top" as const, bold: index === 0 },
           })),
         );
@@ -204,13 +208,14 @@ function addBodySlides(pptx: PptxGenJS, title: string, footer: string, chunks: C
   flush();
 }
 
-export async function renderPptx(document: ResourceDocument): Promise<Buffer> {
+export async function renderPptx(source: ResourceDocument): Promise<Buffer> {
+  const document = accessibleDocument(source);
   const pptx = new PptxCtor();
   pptx.layout = "LAYOUT_16x9";
-  pptx.author = document.attribution;
+  pptx.author = footerName(document);
   pptx.company = document.attribution;
   pptx.title = document.title;
-  pptx.subject = document.subtitle ?? document.title;
+  pptx.subject = document.subject ?? document.title;
 
   pptx.defineSlideMaster({ title: "Accessible body", background: { color: "FFFFFF" }, objects: [
     { rect: { x: 0, y: 0, w: SLIDE_WIDTH, h: .9, fill: { color: T.navy }, line: { color: T.navy } } },
@@ -220,7 +225,7 @@ export async function renderPptx(document: ResourceDocument): Promise<Buffer> {
   pptx.defineSlideMaster({ title: "Accessible cover", background: { color: T.navy }, objects: [
     { placeholder: { options: { name: "title", type: "title", x: .6, y: 1.2, w: 8.8, h: 1.6, color: "FFFFFF", fontFace: FONT, fontSize: 34 } } },
   ] });
-  const footer = document.attribution;
+  const footer = footerName(document);
 
   const cover = pptx.addSlide({ masterName: "Accessible cover" });
   cover.background = { color: T.navy };
@@ -232,7 +237,7 @@ export async function renderPptx(document: ResourceDocument): Promise<Buffer> {
   if (document.subtitle) {
     cover.addText(document.subtitle, { x: 0.6, y: 2.85, w: 8.8, h: 1.3, fontFace: FONT, fontSize: 16, color: "E1F3FA", valign: "top", fit: "shrink" });
   }
-  const metaLine = document.meta.map((entry) => `${entry.label}: ${entry.value}`).join("   ·   ");
+  const metaLine = document.meta.map((entry) => `${entry.label === "Page" && /^https?:/i.test(entry.value) ? "Published page" : entry.label}: ${readableAddresses(entry.value)}`).join("   ·   ");
   cover.addText(metaLine || document.attribution, { x: 0.6, y: 4.55, w: 8.8, h: 0.8, fontFace: FONT, fontSize: 11, color: "D9EAF0", valign: "top", fit: "shrink" });
 
   document.sections.forEach((entry, index) => {

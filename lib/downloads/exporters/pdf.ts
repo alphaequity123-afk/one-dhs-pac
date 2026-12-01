@@ -1,6 +1,8 @@
 import PDFDocument from "pdfkit";
 import { join } from "node:path";
 import type { DocumentBlock, InlineRun, ResourceDocument } from "../model";
+import { footerName, readableAddresses, withLinks } from "../links";
+import { accessibleDocument } from "../accessible";
 import { DOWNLOAD_THEME, hex } from "../theme";
 
 const MARGIN = { top: 60, bottom: 64, left: 58, right: 58 };
@@ -13,6 +15,46 @@ const ITALIC = "Resource-Italic";
 const BOLD_ITALIC = "Resource-BoldItalic";
 
 type Pdf = InstanceType<typeof PDFDocument>;
+
+/** A short link word with no spaces (a site name) should not break at its hyphens. */
+function unbroken(text: string): string {
+  return /\s/.test(text) ? text : text.replace(/-/g, "\u2011");
+}
+
+/** Bare web addresses are set on a line of their own so they are never split. */
+function splitAddressLines(runs: InlineRun[]): Array<InlineRun[] | { address: string }> {
+  const out: Array<InlineRun[] | { address: string }> = [];
+  let current: InlineRun[] = [];
+  let afterAddress = false;
+  const flush = () => {
+    // Trim the space and dash left where an address was lifted out.
+    if (current.length) {
+      const last = current[current.length - 1];
+      current[current.length - 1] = { ...last, text: last.text.replace(/[\s:—–-]+$/, "") };
+      current = current.filter(run => run.text.length > 0);
+      if (current.some(run => run.text.trim())) out.push(current);
+    }
+    current = [];
+  };
+  for (const run of runs) {
+    if (run.href && run.link === "url") {
+      flush();
+      out.push({ address: run.href });
+      afterAddress = true;
+      continue;
+    }
+    if (afterAddress && current.length === 0) {
+      const text = run.text.replace(/^[\s.,;:)—–-]+/, "");
+      if (!text) continue;
+      current.push({ ...run, text });
+    } else {
+      current.push(run);
+    }
+    afterAddress = false;
+  }
+  flush();
+  return out;
+}
 
 function fontFor(run: InlineRun): string {
   if (run.bold && run.italic) return BOLD_ITALIC;
@@ -55,32 +97,73 @@ class Writer {
     this.doc.font(REGULAR).fontSize(BODY_SIZE).fillColor(hex(DOWNLOAD_THEME.ink));
   }
 
-  runs(runs: InlineRun[], options: { x?: number; width?: number; size?: number; color?: string } = {}) {
+  runs(all: InlineRun[], options: { x?: number; width?: number; size?: number; color?: string } = {}) {
+    const runs = all.filter(run => run.text.length > 0);
     const width = options.width ?? this.usable;
     const x = options.x ?? MARGIN.left;
     const size = options.size ?? BODY_SIZE;
     const color = options.color ?? hex(DOWNLOAD_THEME.ink);
     if (runs.length === 0) return;
-    this.ensure(size * 2);
+    // No page is added here: a page added inside tagged content leaves its marked content unbalanced.
     runs.forEach((run, index) => {
-      this.doc.font(fontFor(run)).fontSize(size).fillColor(color);
+      this.doc.font(fontFor(run)).fontSize(size).fillColor(run.href ? hex(DOWNLOAD_THEME.navy) : color);
+      const link = run.href ? { link: run.href, underline: true } : { link: null, underline: false };
+      const text = run.href ? unbroken(run.text) : run.text;
       if (index === 0) {
-        this.doc.text(run.text, x, this.doc.y, { width, lineGap: LINE_GAP, continued: runs.length > 1 });
+        this.doc.text(text, x, this.doc.y, { width, lineGap: LINE_GAP, continued: runs.length > 1, ...link });
       } else {
-        this.doc.text(run.text, { width, lineGap: LINE_GAP, continued: index < runs.length - 1 });
+        this.doc.text(text, { width, lineGap: LINE_GAP, continued: index < runs.length - 1, ...link });
       }
     });
     this.doc.x = MARGIN.left;
   }
 
   paragraph(runs: InlineRun[]) {
-    this.tagged("P", () => this.runs(runs));
+    const linked = withLinks(runs);
+    const parts = splitAddressLines(linked);
+    parts.forEach((part, index) => {
+      this.ensure(BODY_SIZE * 2.4);
+      if ("address" in part) this.tagged("P", () => this.address(part.address));
+      else this.tagged("P", () => this.runs(part));
+      if (index < parts.length - 1) this.doc.moveDown(0.15);
+    });
+    this.addressesFor(linked);
     this.doc.moveDown(0.6);
+  }
+
+  /**
+   * Descriptive link words are followed by their full address (MN guide: "descriptive name, followed by the URL"),
+   * each address on its own line so it is never split.
+   */
+  addressesFor(runs: InlineRun[], x = MARGIN.left, width = this.usable) {
+    const seen = new Set<string>();
+    for (const run of runs) {
+      if (!run.href || run.link === "url" || seen.has(run.href) || /^mailto:/i.test(run.href)) continue;
+      seen.add(run.href);
+      this.ensure(BODY_SIZE * 2);
+      this.tagged("P", () => this.address(run.href!, { x, width, size: 8.5 }));
+    }
+  }
+
+  /** One web address on one line, made smaller when needed so it is never split. */
+  address(href: string, options: { x?: number; width?: number; size?: number } = {}) {
+    const x = options.x ?? MARGIN.left;
+    const width = options.width ?? this.usable;
+    let size = options.size ?? BODY_SIZE - 1;
+    this.doc.font(REGULAR);
+    while (size > 6 && this.doc.fontSize(size).widthOfString(href) > width) size -= 0.25;
+    const fits = this.doc.fontSize(size).widthOfString(href) <= width;
+    this.doc.fontSize(size).fillColor(hex(DOWNLOAD_THEME.navy)).text(href, x, this.doc.y, { width, link: href, underline: true, lineBreak: !fits, lineGap: 1 });
+    if (!fits) this.doc.moveDown(0);
+    else this.doc.y += size * 0.25;
+    this.doc.x = MARGIN.left;
+    this.body();
   }
 
   heading(text: string, level: 1 | 2 | 3) {
     const size = level === 1 ? 15 : level === 2 ? 13 : 11.5;
-    this.ensure(size * 3);
+    // Keep a heading with at least three lines of what follows it.
+    this.ensure(size * 3 + BODY_SIZE * (level === 1 ? 11 : 5));
     this.doc.moveDown(level === 1 ? 0.9 : 0.5);
     this.tagged(`H${level + 1}`, () => this.doc.font(BOLD).fontSize(size).fillColor(hex(DOWNLOAD_THEME.navy)).text(text, MARGIN.left, this.doc.y, { width: this.usable }));
     if (level === 1) this.doc.outline.addItem(text);
@@ -106,7 +189,9 @@ class Writer {
       list.add(itemStructure);
       this.tagged("Lbl", () => this.doc.font(REGULAR).fontSize(BODY_SIZE).fillColor(hex(DOWNLOAD_THEME.navy)).text(marker, MARGIN.left, y, { width: indent, lineBreak: false }), itemStructure);
       this.doc.y = y;
-      this.tagged("LBody", () => this.runs(item, { x: MARGIN.left + indent, width: this.usable - indent }), itemStructure);
+      const parts = splitAddressLines(withLinks(item));
+      this.tagged("LBody", () => parts.forEach(part => ("address" in part ? this.address(part.address, { x: MARGIN.left + indent, width: this.usable - indent }) : this.runs(part, { x: MARGIN.left + indent, width: this.usable - indent }))), itemStructure);
+      if (!item.some(run => run.link === "url")) this.addressesFor(withLinks(item), MARGIN.left + indent, this.usable - indent);
       itemStructure.end();
       this.doc.moveDown(0.25);
     });
@@ -128,14 +213,14 @@ class Writer {
     if (columns > 6 || [headers, ...rows].some(row => cellHeight(row, REGULAR) > (this.bottom - MARGIN.top) / 2)) {
       rows.forEach((row, index) => {
         this.heading(`Record ${index + 1}`, 2);
-        row.forEach((value, column) => this.paragraph([{ text: `${headers[column] || `Column ${column + 1}`}: `, bold: true }, { text: value || "Not provided" }]));
+        row.forEach((value, column) => { if (value?.trim()) this.paragraph([{ text: `${headers[column] || `Column ${column + 1}`}: `, bold: true }, { text: readableAddresses(value) }]); });
       });
       return;
     }
     const tableStructure = this.doc.struct("Table");
     this.structure.add(tableStructure);
     const drawRow = (values: string[], options: { header?: boolean; shade?: boolean; repeated?: boolean }) => {
-      const cells = Array.from({ length: columns }, (_, index) => values[index]?.trim() || "Not provided");
+      const cells = Array.from({ length: columns }, (_, index) => readableAddresses(values[index]?.trim() || "No data"));
       const font = options.header ? BOLD : REGULAR;
       const pageRoom = Math.max(this.bottom - MARGIN.top - 8, BODY_SIZE * 4);
       const height = Math.min(cellHeight(cells, font), pageRoom);
@@ -158,7 +243,7 @@ class Writer {
           .font(options.header ? BOLD : index === 0 ? BOLD : REGULAR)
           .fontSize(size)
           .fillColor(options.header ? "#FFFFFF" : index === 0 ? hex(DOWNLOAD_THEME.navy) : hex(DOWNLOAD_THEME.ink))
-          .text(value, x + pad, y + pad, { width: colWidth - pad * 2, lineGap: 1 }); };
+          .text(value || " ", x + pad, y + pad, { width: colWidth - pad * 2, lineGap: 1 }); };
         if (options.repeated) this.artifact(draw);
         else this.tagged(options.header || index === 0 ? "TH" : "TD", draw, rowStructure!, options.header ? { scope: "Column" } : index === 0 ? { scope: "Row" } : {});
       });
@@ -174,7 +259,8 @@ class Writer {
     this.body();
   }
 
-  quote(text: string, cite?: string) {
+  quote(raw: string, cite?: string) {
+    const text = readableAddresses(raw);
     const indent = 16;
     this.doc.font(ITALIC).fontSize(BODY_SIZE);
     const height = this.doc.heightOfString(text, { width: this.usable - indent - 4, lineGap: LINE_GAP });
@@ -190,7 +276,8 @@ class Writer {
     this.body();
   }
 
-  callout(text: string, label?: string) {
+  callout(raw: string, label?: string) {
+    const text = readableAddresses(raw);
     const pad = 10;
     const width = this.usable - pad * 2;
     this.doc.font(REGULAR).fontSize(BODY_SIZE);
@@ -213,7 +300,7 @@ class Writer {
   }
 
   fields(rows: { label: string; value: string }[]) {
-    this.table(["Item", "Detail"], rows.map((row) => [row.label, row.value]));
+    this.table(["Item", "Detail"], rows.filter(row => row.value.trim()).map((row) => [row.label, row.value]));
   }
 
   block(block: DocumentBlock) {
@@ -236,7 +323,8 @@ class Writer {
   }
 }
 
-export function renderPdf(document: ResourceDocument): Promise<Buffer> {
+export function renderPdf(source: ResourceDocument): Promise<Buffer> {
+  const document = accessibleDocument(source);
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "LETTER",
@@ -246,7 +334,7 @@ export function renderPdf(document: ResourceDocument): Promise<Buffer> {
       pdfVersion: "1.7",
       lang: "en-US",
       displayTitle: true,
-      info: { Title: document.title, Author: document.attribution, Subject: document.subtitle ?? document.title },
+      info: { Title: document.title, Author: footerName(document), Subject: document.subject ?? document.title },
     });
     const chunks: Buffer[] = [];
     doc.on("data", (chunk: Buffer) => chunks.push(chunk));
@@ -269,16 +357,31 @@ export function renderPdf(document: ResourceDocument): Promise<Buffer> {
       writer.tagged("P", () => doc.font(ITALIC).fontSize(11.5).fillColor(hex(DOWNLOAD_THEME.muted)).text(document.subtitle!, MARGIN.left, doc.y, { width: writer.usable, lineGap: 2 }));
       doc.moveDown(0.4);
     }
-    if (document.meta.length > 0) {
+    // Details on one line; a web address gets a line of its own, whole and linked.
+    const words = document.meta.filter(entry => !/^https?:\/\//i.test(entry.value.trim()));
+    const addresses = document.meta.filter(entry => /^https?:\/\//i.test(entry.value.trim()));
+    if (words.length > 0) {
       doc.font(REGULAR).fontSize(9).fillColor(hex(DOWNLOAD_THEME.muted));
-      writer.tagged("P", () => document.meta.forEach((entry, index) => {
-        doc.font(BOLD).text(`${entry.label}: `, index === 0 ? MARGIN.left : doc.x, index === 0 ? doc.y : doc.y, { continued: true, width: writer.usable });
-        doc.font(REGULAR).text(entry.value, { continued: index < document.meta.length - 1 });
-        if (index < document.meta.length - 1) doc.text("   ·   ", { continued: true });
+      writer.tagged("P", () => words.forEach((entry, index) => {
+        doc.font(BOLD).text(`${entry.label}: `, index === 0 ? MARGIN.left : doc.x, doc.y, { continued: true, width: writer.usable });
+        doc.font(REGULAR).text(readableAddresses(entry.value), { continued: index < words.length - 1 });
+        if (index < words.length - 1) doc.text("   ·   ", { continued: true });
       }));
       doc.x = MARGIN.left;
-      doc.moveDown(0.5);
+      doc.moveDown(0.3);
     }
+    for (const entry of addresses) {
+      const label = `${entry.label === "Page" ? "Published page" : entry.label}: `;
+      const href = entry.value.trim();
+      const together = doc.font(BOLD).fontSize(8.5).widthOfString(label) + doc.font(REGULAR).fontSize(8.5).widthOfString(href) <= writer.usable;
+      writer.tagged("P", () => {
+        doc.font(BOLD).fontSize(8.5).fillColor(hex(DOWNLOAD_THEME.muted)).text(label, MARGIN.left, doc.y, { continued: together, width: writer.usable, lineBreak: !together });
+        if (together) doc.font(REGULAR).fillColor(hex(DOWNLOAD_THEME.navy)).text(href, { link: href, underline: true, lineBreak: false });
+      });
+      if (!together) writer.tagged("P", () => writer.address(href, { size: 8.5 }));
+      else doc.x = MARGIN.left;
+    }
+    if (document.meta.length > 0) doc.moveDown(0.3);
     const ruleY = doc.y + 2;
     writer.artifact(() => doc.moveTo(MARGIN.left, ruleY).lineTo(MARGIN.left + writer.usable, ruleY).lineWidth(1.5).strokeColor(hex(DOWNLOAD_THEME.navy)).stroke());
     doc.y = ruleY + 14;
@@ -293,9 +396,9 @@ export function renderPdf(document: ResourceDocument): Promise<Buffer> {
       writer.heading("Sources", 1);
       writer.list(
         document.sources.map((source) => [
-          { text: source.title, bold: true },
-          ...(source.note ? [{ text: ` — ${source.note}` }] : []),
-          ...(source.href ? [{ text: ` ${source.href}` }] : []),
+          { text: readableAddresses(source.title), bold: true, ...(source.href ? { href: source.href, link: "label" as const } : {}) },
+          ...(source.note ? [{ text: ` — ${readableAddresses(source.note)}` }] : []),
+          ...(source.href ? [{ text: source.href, href: source.href, link: "url" as const }] : []),
         ]),
         false,
       );
@@ -310,7 +413,7 @@ export function renderPdf(document: ResourceDocument): Promise<Buffer> {
         .font(REGULAR)
         .fontSize(8)
         .fillColor(hex(DOWNLOAD_THEME.muted))
-        .text(`${document.attribution}   ·   Page ${index - range.start + 1} of ${range.count}`, MARGIN.left, doc.page.height - 40, {
+        .text(`${footerName(document)}   ·   Page ${index - range.start + 1} of ${range.count}`, MARGIN.left, doc.page.height - 40, {
           width: writer.usable,
           align: "center",
           lineBreak: false,
