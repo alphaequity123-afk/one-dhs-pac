@@ -43,7 +43,34 @@ fn gemini_key() -> Option<String> {
     env_opt("GEMINI_API_KEY")
 }
 
+/// On Google Cloud the service's own identity reaches Gemini Live through Vertex AI, so no key is stored.
+fn vertex_project() -> Option<String> {
+    if gemini_key().is_some() { return None; }
+    env_opt("VERTEX_PROJECT")
+}
+
+fn vertex_location() -> String {
+    env_or("VERTEX_LIVE_LOCATION", "us-central1")
+}
+
+fn live_available() -> bool {
+    gemini_key().is_some() || vertex_project().is_some()
+}
+
+async fn google_access_token(client: &reqwest::Client) -> Option<String> {
+    if let Some(token) = env_opt("VERTEX_ACCESS_TOKEN") { return Some(token); }
+    let reply = client
+        .get("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token")
+        .header("Metadata-Flavor", "Google")
+        .timeout(Duration::from_secs(5))
+        .send().await.ok()?;
+    reply.json::<Value>().await.ok()?.get("access_token")?.as_str().map(str::to_string)
+}
+
 fn live_model() -> String {
+    if let Some(project) = vertex_project() {
+        return format!("projects/{project}/locations/{}/publishers/google/models/{}", vertex_location(), env_or("VERTEX_LIVE_MODEL", "gemini-live-2.5-flash-native-audio"));
+    }
     let model = env_or("GEMINI_LIVE_MODEL", "gemini-2.5-flash-native-audio-preview-12-2025");
     if model.starts_with("models/") { model } else { format!("models/{model}") }
 }
@@ -67,7 +94,7 @@ pub async fn config() -> Response {
         Json(json!({
             "unit": env_or("PAC_UNIT", "dhs"),
             "kellyVoice": kelly().is_some(),
-            "geminiLive": gemini_key().is_some(),
+            "geminiLive": live_available(),
             "geminiLiveModel": live_model(),
         })),
     )
@@ -148,11 +175,11 @@ pub async fn speak(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(
         .unwrap_or_else(|_| speak_error(StatusCode::INTERNAL_SERVER_ERROR, "Listening is not available right now."))
 }
 
-pub async fn live_ws(ws: WebSocketUpgrade, headers: HeaderMap) -> Response {
+pub async fn live_ws(State(state): State<Arc<AppState>>, ws: WebSocketUpgrade, headers: HeaderMap) -> Response {
     if !same_origin(&headers) {
         return (StatusCode::FORBIDDEN, "Please use Ask from its page on this site.").into_response();
     }
-    ws.max_message_size(MAX_CLIENT_FRAME_BYTES).on_upgrade(session)
+    ws.max_message_size(MAX_CLIENT_FRAME_BYTES).on_upgrade(move |socket| session(socket, state))
 }
 
 fn setup_frame() -> Value {
@@ -189,18 +216,32 @@ fn allowed_client_frame(text: &str) -> bool {
         .unwrap_or(false)
 }
 
-async fn session(mut client: WebSocket) {
-    let Some(key) = gemini_key() else {
+async fn session(mut client: WebSocket, state: Arc<AppState>) {
+    use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+    let request = if let Some(key) = gemini_key() {
+        format!("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={key}").into_client_request().ok()
+    } else if vertex_project().is_some() {
+        match google_access_token(&state.providers).await {
+            Some(token) => format!("wss://{}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent", vertex_location())
+                .into_client_request()
+                .ok()
+                .and_then(|mut request| { request.headers_mut().insert("authorization", format!("Bearer {token}").parse().ok()?); Some(request) }),
+            None => None,
+        }
+    } else {
         tell(&mut client, json!({ "type": "unavailable", "message": "Live conversation is not set up on this site yet. You can still type your question." })).await;
         return;
     };
-    let endpoint = format!(
-        "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={key}"
-    );
-    let upstream = match tokio::time::timeout(Duration::from_secs(15), connect_async(&endpoint)).await {
+    let Some(request) = request else {
+        tracing::warn!("Gemini Live sign-in could not be prepared");
+        tell(&mut client, json!({ "type": "error", "message": "Live conversation could not start. Please try again, or type your question." })).await;
+        return;
+    };
+    let upstream = match tokio::time::timeout(Duration::from_secs(15), connect_async(request)).await {
         Ok(Ok((stream, _))) => stream,
-        _ => {
-            tracing::warn!("Gemini Live could not be reached");
+        other => {
+            let detail = match other { Ok(Err(error)) => error.to_string(), _ => "timed out".to_string() };
+            tracing::warn!(detail = %detail.chars().take(300).collect::<String>(), "Gemini Live could not be reached");
             tell(&mut client, json!({ "type": "error", "message": "Live conversation could not start. Please try again, or type your question." })).await;
             return;
         }
