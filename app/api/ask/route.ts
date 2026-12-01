@@ -62,7 +62,7 @@ export async function POST(request: Request) {
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
           const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen });
-          send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
+          send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, web: result.web ?? [], timings: result.timings, ...(navigation.length ? { navigation } : {}) });
         } catch (error) {
           console.error("ask failed", error);
           send({ type: "error", error: "An answer could not be completed. Please try again." });
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
 
   try {
     const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen });
-    return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
+    return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, web: result.web ?? [], timings: result.timings, ...(navigation.length ? { navigation } : {}) });
   } catch (error) {
     console.error("ask failed", error);
     return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });

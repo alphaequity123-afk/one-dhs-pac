@@ -113,8 +113,10 @@ export async function vertexEmbed(texts: string[], kind: "query" | "document" = 
   return results;
 }
 
+export type WebSource = { title: string; url: string };
+
 type Reply = {
-  candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> }; finishReason?: string }>;
+  candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> }; finishReason?: string; groundingMetadata?: { groundingChunks?: Array<{ web?: { uri?: string; title?: string } }> } }>;
   promptFeedback?: { blockReason?: string };
 };
 
@@ -130,8 +132,10 @@ const finishReason = (reply: Reply) => reply.candidates?.[0]?.finishReason?.repl
 const thinkingLevel = () => process.env.VERTEX_THINKING_LEVEL || "LOW";
 const thinkingAllowance = () => Number(process.env.VERTEX_THINKING_TOKENS || 3000);
 
-function body(options: { instructions: string; input: string; json?: boolean; maxOutputTokens?: number }) {
+function body(options: { instructions: string; input: string; json?: boolean; maxOutputTokens?: number; webSearch?: boolean }) {
   return {
+    // Web search (owner, 2026-12-01): the model looks outside only when the program's own sources fall short.
+    ...(options.webSearch ? { tools: [{ googleSearch: {} }] } : {}),
     systemInstruction: { parts: [{ text: options.instructions }] },
     contents: [{ role: "user", parts: [{ text: options.input }] }],
     generationConfig: {
@@ -150,7 +154,8 @@ export async function vertexRespond(options: { model: string; instructions: stri
   return replyText(reply);
 }
 
-export async function vertexRespondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; onDelta: (text: string) => void }): Promise<string> {
+export async function vertexRespondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; webSearch?: boolean; onWeb?: (sources: WebSource[]) => void; onDelta: (text: string) => void }): Promise<string> {
+  const web = new Map<string, WebSource>();
   const response = await call(`${modelUrl(options.model, "streamGenerateContent", textLocation())}?alt=sse`, body(options), options.timeoutMs ?? 60_000);
   if (!response.body) throw new Error("Vertex AI sent no reply.");
   const decoder = new TextDecoder();
@@ -161,6 +166,10 @@ export async function vertexRespondStream(options: { model: string; instructions
     try { reply = JSON.parse(line.slice(5).trim()); } catch { return; }
     if (reply.error) throw new Error(`Vertex AI stream failed: ${reply.error.code ?? ""} ${reply.error.message ?? "unknown"}`.trim());
     if (reply.promptFeedback?.blockReason) throw new Error(`Vertex AI blocked the request: ${reply.promptFeedback.blockReason}`);
+    for (const chunk of reply.candidates?.[0]?.groundingMetadata?.groundingChunks ?? []) {
+      const url = chunk.web?.uri, title = (chunk.web?.title || "").trim();
+      if (url && /^https:\/\//.test(url) && !web.has(title || url)) web.set(title || url, { title: title || new URL(url).hostname, url });
+    }
     const delta = replyText(reply);
     if (delta) { text += delta; options.onDelta(delta); }
     const reason = finishReason(reply);
@@ -175,6 +184,7 @@ export async function vertexRespondStream(options: { model: string; instructions
   }
   if (pending.trim()) handle(pending.trim());
   if (!finished) throw new Error("Vertex AI stream ended before completion");
+  if (web.size) options.onWeb?.([...web.values()].slice(0, 8));
   return text;
 }
 

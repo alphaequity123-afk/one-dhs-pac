@@ -11,7 +11,8 @@ import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
 type Related = { slug: string; title: string };
-type Turn = { spoken?: boolean; question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
+type WebSource = { title: string; url: string };
+type Turn = { web?: WebSource[]; spoken?: boolean; question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
 
 /** While an answer is being written, the suggested questions at its end are held back; they appear as choices when it is finished. */
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
@@ -71,7 +72,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     const earlier = turns;
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = []) => setTurns([...earlier, { spoken, question: q, answer, citations, outcome, related, followUps, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = [], web: WebSource[] = []) => setTurns([...earlier, { spoken, question: q, answer, citations, outcome, related, followUps, web, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
     try {
       let material = attachment;
       if (file && !material) {
@@ -100,7 +101,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
+        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], Array.isArray(event.web) ? event.web.filter((w: unknown): w is WebSource => typeof (w as WebSource)?.url === "string" && /^https:\/\//.test((w as WebSource).url)).slice(0, 8) : []); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -175,6 +176,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original source</a></> : null}
         <blockquote>{c.excerpt}</blockquote>
       </li>)}</ol></div> : null}
+      {turn.web?.length ? <div className="sources web-sources"><h3>From the web</h3><ul>{turn.web.map(w => <li key={w.url}><a href={w.url} rel="noreferrer" target="_blank">{w.title}</a></li>)}</ul></div> : null}
       {returnTarget && i === turns.length - 1 && !busy ? <p><button type="button" className="button secondary" onClick={() => bringFeedback(turn)}>Bring feedback back to my work</button></p> : null}
       {turn.outcome !== "writing" && !(busy && i === turns.length - 1) ? <div className="answer-actions">
         <button type="button" className="button secondary" onClick={() => void copyAnswer(turn, i)}>Copy answer</button>

@@ -1,5 +1,5 @@
 import "server-only";
-import { VERTEX_MODELS, vertexConfigured, vertexEmbed, vertexRespond, vertexRespondStream, vertexSelected } from "./vertex";
+import { type WebSource, VERTEX_MODELS, vertexConfigured, vertexEmbed, vertexRespond, vertexRespondStream, vertexSelected } from "./vertex";
 
 // The rest of the application imports from this file. AI_PROVIDER=vertex sends the same calls to
 // Google instead (lib/ask/vertex.ts).
@@ -68,7 +68,7 @@ export async function respond(options: { model: string; instructions: string; in
  * Write a reply and hand over the words as they arrive, so the page can show the answer while it is written.
  * `onStart` fires once, before the first words, each time an attempt begins producing text.
  */
-export async function respondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; onDelta: (text: string) => void }): Promise<string> {
+export async function respondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; webSearch?: boolean; onWeb?: (sources: WebSource[]) => void; onDelta: (text: string) => void }): Promise<string> {
   if (vertexSelected()) return vertexRespondStream(options);
   const response = await fetch(`${BASE}/responses`, {
     method: "POST",
