@@ -51,7 +51,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // Owner decision 2026-11-22: community readings show community content only; researchers' notes are left out.
   const community = loaded.slug.startsWith("community-");
   // Owner rule 2026-11-18: retired leader-competency labels never show, even in text loaded before the rule.
-  const labeled = { ...loaded, title: withoutRetiredLabels(loaded.title), body: withoutRetiredLabels(loaded.body), summary: withoutRetiredLabels(loaded.summary) };
+  const labeled = { ...loaded, title: withoutRetiredLabels(loaded.title), body: withoutRetiredLabels(loaded.body), summary: withoutRetiredLabels(loaded.summary).replace(/^\s*[-*•]\s+/, "") };
   const resource = community ? { ...labeled, body: withoutResearchNotes(labeled.body), summary: withoutResearchNotes(labeled.summary) } : labeled;
   const context = await searchParams || {};
   const learningContext = context.path ? await LearningContext({ slug: resource.parent_slug || resource.slug, pathId: context.path, familyId: context.family }) : null;
