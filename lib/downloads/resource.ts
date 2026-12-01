@@ -51,11 +51,13 @@ export function sentenceParagraphs(text: string, target = 650): string[] {
 /** A short excerpt that never stops mid-word: whole sentences up to the limit, or whole words and an ellipsis. */
 export function wholeSentences(text: string, limit = 320): string {
   const clean = (text ?? "").replace(/\s+/g, " ").trim();
-  if (clean.length <= limit) return clean;
-  const cut = clean.slice(0, limit);
-  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
-  if (end > limit * 0.4) return cut.slice(0, end + 1);
-  return `${cut.replace(/\s+\S*$/, "").replace(/[\s,;:–—-]+$/, "")}…`;
+  // A stored summary can itself have been cut mid-word ("against 44 an"); it then ends without closing punctuation.
+  const complete = /[.!?…:)"'”’]$/.test(clean);
+  if (clean.length <= limit && complete) return clean;
+  const cut = clean.slice(0, Math.min(limit, clean.length));
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "), /[.!?]$/.test(cut) ? cut.length - 1 : -1);
+  if (end > cut.length * 0.4) return cut.slice(0, end + 1);
+  return `${cut.replace(/\s+\S*$/, "").replace(/[\s,;:(–—-]+$/, "")}…`;
 }
 
 /** A directory line such as "Name (kind, place): what it is" keeps its name in bold. */
@@ -119,11 +121,14 @@ function labeledParagraph(text: string): DocumentBlock {
  * 2026-12-01: no wall of text on any page). Readings that already have paragraphs are left as written.
  */
 export function readableBody(body: string, title: string, summary?: string): string {
-  const flat = body.length > 900 && !/\n\s*\n/.test(body.trim());
-  const directoryLike = /\n\s*\n/.test(body) && /^.{2,140}?\):\s+\S/m.test(body);
-  if (!flat && !directoryLike) return body;
+  const chunks = body.trim().split(/\n\s*\n/);
+  const flat = body.length > 900 && chunks.length === 1;
+  const directoryLike = chunks.length > 1 && /^.{2,140}?\):\s+\S/m.test(body);
+  // A run-together block inside an otherwise paragraphed reading is a wall too.
+  const isWall = (chunk: string) => chunk.length > 900 && !/^\s*(?:#{1,4}\s|[-*]\s|\d+\.\s|\|)/m.test(chunk);
+  if (!flat && !directoryLike && !chunks.some(isWall)) return body;
   const toText = (runs: { text: string }[]) => runs.map(run => run.text).join("");
-  return textBlocks(withoutRepeatedTitle(body, title, summary)).map(block => {
+  const shape = (text: string) => textBlocks(text).map(block => {
     switch (block.kind) {
       case "heading": return `### ${block.text}`;
       case "paragraph": return toText(block.runs);
@@ -131,6 +136,8 @@ export function readableBody(body: string, title: string, summary?: string): str
       default: return "";
     }
   }).filter(Boolean).join("\n\n");
+  if (flat || directoryLike) return shape(withoutRepeatedTitle(body, title, summary));
+  return chunks.map((chunk, index) => isWall(chunk) ? shape(index === 0 ? withoutRepeatedTitle(chunk, title, summary) : chunk) : chunk).join("\n\n");
 }
 
 /** The export repeated a page's title, and its page labels, at the start of its text. */
