@@ -45,7 +45,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   return <div className="shell ask-page">
     <p className="crumbs">Ask</p>
     <h1>Ask</h1>
-    <p className="reading">A person’s question or a colleague’s experience may reveal something you need to understand more clearly. Describe the situation in general terms and what you want to explore. Ask can help you consider perspectives and find sources; leave out private case and personnel information.</p>
+    <p className="reading">Questions about your work, answered from the program’s sources.</p>
     {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}

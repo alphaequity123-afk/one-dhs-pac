@@ -1,4 +1,4 @@
-/* Read aloud for Ask: hear a written answer in Kelly's voice. Ask itself is typed text only.
+/* Read aloud for Ask: hear a written answer in Kelly's voice. A spoken question's answer is read aloud on its own.
    Added to the Ask page by the front door. The written Ask is unchanged; if anything here is unavailable,
    the page simply works as before. */
 (function () {
@@ -114,6 +114,11 @@
       button.addEventListener("click", function () { listen(article, button, note); });
       wrap.append(button, note);
       actions.insertBefore(wrap, actions.firstChild);
+      // A spoken question: its finished answer is read aloud once, in Kelly's voice.
+      if (article.getAttribute("data-read-aloud") === "auto" && !article.hasAttribute("data-read-aloud-done")) {
+        article.setAttribute("data-read-aloud-done", "");
+        listen(article, button, note);
+      }
     });
   }
 
@@ -133,6 +138,8 @@
       })
       .catch(function () {});
     window.addEventListener("pagehide", function () { stopSpeaking(); });
+    // Starting to speak a new question stops any answer being read; Ask never talks over the person.
+    window.addEventListener("ask:listening", function () { stopSpeaking(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin); else begin();
 })();

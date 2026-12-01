@@ -177,3 +177,21 @@ export async function vertexRespondStream(options: { model: string; instructions
   if (!finished) throw new Error("Vertex AI stream ended before completion");
   return text;
 }
+
+/**
+ * Spoken questions (owner, 2026-12-01): the whole recording is written down word for word, and the words are then
+ * asked through the same Ask as a typed question. Nothing here answers; it only listens.
+ */
+export const hearModel = () => process.env.VERTEX_HEAR_MODEL || VERTEX_MODELS.rerank();
+
+export async function vertexTranscribe(audioBase64: string, mimeType: string): Promise<string> {
+  const request = {
+    systemInstruction: { parts: [{ text: "You write down exactly what a person said. Return only their words, with normal punctuation, in the language they spoke. Do not answer, summarize, add or correct anything. If no words can be made out, return nothing." }] },
+    contents: [{ role: "user", parts: [{ inlineData: { mimeType, data: audioBase64 } }, { text: "Write down what was said." }] }],
+    generationConfig: { temperature: 0, maxOutputTokens: 4096, ...(thinkingLevel() === "off" ? {} : { thinkingConfig: { thinkingLevel: "LOW" } }) },
+  };
+  const response = await call(modelUrl(hearModel(), "generateContent", textLocation()), request, 45_000);
+  const reply = await response.json() as Reply;
+  if (reply.promptFeedback?.blockReason) throw new Error(`Vertex AI blocked the request: ${reply.promptFeedback.blockReason}`);
+  return replyText(reply).replace(/\s+/g, " ").trim();
+}
