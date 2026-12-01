@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./unified.css";
 import "./recovered-theme.css";
+import Script from "next/script";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { currentOwner } from "@/lib/auth";
@@ -22,6 +23,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <main id="main" tabIndex={-1}>{children}</main>
       <QualityFeedback />
       <SiteFooter unit={unit.id === "dsd" ? "dsd" : "dhs"} name={unit.name} description={unit.description} />
+      {/* Read aloud in Kelly's voice on Ask answers (moved into the site from the separate front-door program, 2026-12-01). */}
+      <Script src="/_live/ask-live.js" strategy="afterInteractive" />
     </body>
   </html>;
 }
