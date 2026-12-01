@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 
-use crate::data::AppState;
+use crate::site::Site;
 
 const INSTRUCTIONS: &str = include_str!("ask_instructions.txt");
 const DSD_EXTRA: &str = include_str!("ask_dsd_extra.txt");
@@ -169,96 +169,21 @@ struct Evidence {
     text: String,
 }
 
-const STOP: &[&str] = &["the", "and", "for", "are", "but", "not", "you", "your", "with", "this", "that", "what", "when", "where", "which", "who", "why", "how", "can", "could", "should", "would", "does", "did", "has", "have", "had", "was", "were", "will", "about", "from", "into", "our", "out", "their", "them", "they", "there", "these", "those", "than", "then", "its", "his", "her", "any", "all", "more", "most", "some", "such", "being", "been", "also", "just", "like", "need", "want", "help", "tell", "please", "make", "get", "use", "one", "way", "best"];
-
-/// Whether the text has a word that starts with the term (so "plan" finds "planning"); short terms must match whole.
-fn has_word(text: &str, term: &str) -> bool {
-    let mut from = 0;
-    while let Some(at) = text[from..].find(term) {
-        let start = from + at;
-        let end = start + term.len();
-        let before = text[..start].chars().next_back().map(|c| !c.is_alphanumeric()).unwrap_or(true);
-        let after = text[end..].chars().next().map(|c| !c.is_alphanumeric() || term.len() >= 5 || c == 's').unwrap_or(true);
-        if before && after {
-            return true;
-        }
-        from = end;
-    }
-    false
-}
-
-/// The resources closest to the question: rarer words count for more, and words in a title count most.
-fn gather(state: &AppState, question: &str) -> Vec<Evidence> {
-    let mut terms: Vec<String> = question
-        .to_lowercase()
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|t| t.len() >= 3 && !STOP.contains(t))
-        .map(str::to_string)
-        .collect();
-    terms.sort();
-    terms.dedup();
-    if terms.is_empty() {
-        return Vec::new();
-    }
-    let total = state.resources.len().max(1) as f64;
-    let weights: Vec<f64> = terms
-        .iter()
-        .map(|t| {
-            let found = state.resources.iter().filter(|r| has_word(&r.search_blob, t)).count() as f64;
-            if found == 0.0 { -total.ln() } else { (total / found).ln().max(0.2) }
-        })
-        .collect();
-    // A word the library never uses still counts toward what a good match would need, so a question about
-    // something outside the program is answered from general knowledge instead of a loosely related resource.
-    let best: f64 = weights.iter().map(|w| w.abs()).sum();
-    let absent: f64 = weights.iter().filter(|w| **w < 0.0).map(|w| w.abs()).sum();
-    if absent >= best * 0.6 {
-        return Vec::new();
-    }
-    let best = best - absent;
-    let weights: Vec<f64> = weights.into_iter().map(|w| w.max(0.0)).collect();
-    let mut scored: Vec<(f64, &crate::data::ResourceItem)> = state
-        .resources
-        .iter()
-        .filter_map(|r| {
-            let title = r.title.to_lowercase();
-            let (mut covered, mut score) = (0.0, 0.0);
-            for (t, w) in terms.iter().zip(&weights) {
-                if has_word(&title, t) {
-                    covered += w;
-                    score += w * 2.5;
-                } else if has_word(&r.search_blob, t) {
-                    covered += w;
-                    score += w;
-                }
-            }
-            (covered > 0.0 && covered >= best * 0.3).then_some((score, r))
-        })
-        .collect();
-    scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.1.title.cmp(&b.1.title)));
-    scored
+/// The resources closest to the question, with enough of each to reason from.
+fn gather(site: &Site, question: &str) -> Vec<Evidence> {
+    site.search(question, 8, true)
         .into_iter()
-        .take(8)
         .enumerate()
-        .map(|(i, (_, r))| {
-            let mut parts: Vec<String> = [r.summary.clone().unwrap_or_default(), r.description.clone().unwrap_or_default()].into_iter().filter(|part| !part.trim().is_empty()).collect();
-            if i < 5 {
-                if let Some(reading) = state.load_depth_reading(&r.id) {
-                    let body = reading["brief"]["text"].as_str().or_else(|| reading["working"]["text"].as_str()).unwrap_or("");
-                    if !body.trim().is_empty() {
-                        parts.push(clip(body, 2200));
-                    }
-                }
-            }
-            if parts.is_empty() {
-                parts.push(format!("A {} {} in this program on {}.", r.level, r.kind.replace('_', " "), [r.topic.as_str(), r.competency.as_str(), r.skill.as_str()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(", ")));
-            }
-            Evidence { n: i + 1, slug: r.id.clone(), title: r.title.clone(), text: parts.join("\n").trim().to_string() }
+        .map(|(i, doc)| Evidence {
+            n: i + 1,
+            slug: doc.slug.clone(),
+            title: if doc.parent.is_empty() { doc.title.clone() } else { format!("{} › {}", doc.parent, doc.title) },
+            text: clip(&doc.text, if i < 5 { 2400 } else { 700 }),
         })
         .collect()
 }
 
-fn instructions(state: &AppState, spoken: bool) -> String {
+fn instructions(state: &Site, spoken: bool) -> String {
     let mut text = INSTRUCTIONS
         .replace("{ORG}", state.unit.organization)
         .replace("{NAME}", state.unit.name)
@@ -436,7 +361,7 @@ async fn write_answer(system: &str, user: &str, send: &mpsc::Sender<Value>) -> R
     Ok(text)
 }
 
-pub async fn api_ask(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(body): Json<AskBody>) -> Response {
+pub async fn api_ask(State(state): State<Arc<Site>>, headers: HeaderMap, Json(body): Json<AskBody>) -> Response {
     let question = body.question.trim().to_string();
     if question.chars().count() < 2 || question.chars().count() > 2000 {
         return (StatusCode::BAD_REQUEST, Json(json!({ "error": "Enter a question of 2 to 2,000 characters." }))).into_response();
@@ -551,7 +476,7 @@ pub async fn api_speak(headers: HeaderMap, Json(body): Json<Value>) -> Response 
 
 /// Reads an attached document with the main application's reader (Word, PowerPoint, Excel, PDF and text,
 /// including the older formats). Nothing is stored.
-pub async fn api_attachment(State(state): State<Arc<AppState>>, headers: HeaderMap, body: Bytes) -> Response {
+pub async fn api_attachment(State(state): State<Arc<Site>>, headers: HeaderMap, body: Bytes) -> Response {
     let reply = |status: StatusCode, message: &str| (status, Json(json!({ "error": message }))).into_response();
     if !same_origin(&headers) {
         return reply(StatusCode::FORBIDDEN, "Attach documents from the Ask page.");
@@ -586,4 +511,50 @@ pub async fn api_attachment(State(state): State<Arc<AppState>>, headers: HeaderM
             reply(StatusCode::UNPROCESSABLE_ENTITY, unread)
         }
     }
+}
+
+/// The division program's own pages ask in an older form; they receive the same answer in the shape they expect.
+pub async fn api_ask_division(State(state): State<Arc<Site>>, headers: HeaderMap, Json(body): Json<AskBody>) -> Response {
+    let question = body.question.trim().to_string();
+    if question.chars().count() < 2 || question.chars().count() > 2000 {
+        return (StatusCode::BAD_REQUEST, Json(json!({ "error": "Enter a question of 2 to 2,000 characters." }))).into_response();
+    }
+    if !same_origin(&headers) {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    if !allowed(&headers, "ask", 20, Duration::from_secs(60)) {
+        return (StatusCode::TOO_MANY_REQUESTS, Json(json!({ "error": "Several questions arrived close together. Please try again in a minute." }))).into_response();
+    }
+    let evidence = gather(&state, &question);
+    let system = instructions(&state, false);
+    let user = input(&question, &evidence, &body.history, None);
+    let (send, mut receive) = mpsc::channel::<Value>(64);
+    tokio::spawn(async move { while receive.recv().await.is_some() {} });
+    let mut result = write_answer(&system, &user, &send).await;
+    if result.is_err() {
+        result = write_answer(&system, &user, &send).await;
+    }
+    match result {
+        Ok(draft) => {
+            let done = finished(&draft, &evidence);
+            let sources: Vec<Value> = done["citations"].as_array().map(|list| list.iter().map(|c| json!({ "title": c["title"], "href": c["href"], "authorityLabel": "Program resource", "authorityDescription": "A resource published in this program.", "reviewLabel": "" })).collect()).unwrap_or_default();
+            Json(json!({ "kind": "answer", "answer": { "shortAnswer": done["answer"], "whyItMatters": "", "sources": sources, "limits": [], "nextActions": [], "followUpQuestions": done["followUps"] } })).into_response()
+        }
+        Err(error) => {
+            tracing::error!("division ask failed: {error}");
+            (StatusCode::BAD_GATEWAY, Json(json!({ "error": FAILED }))).into_response()
+        }
+    }
+}
+
+/// Search suggestions for the division program's pages.
+pub async fn api_search(State(state): State<Arc<Site>>, axum::extract::RawQuery(query): axum::extract::RawQuery) -> Response {
+    let query = query.unwrap_or_default();
+    let q = query.split('&').find_map(|p| p.strip_prefix("q=")).map(|v| urlencoding::decode(&v.replace('+', " ")).map(|c| c.into_owned()).unwrap_or_default()).unwrap_or_default();
+    let results: Vec<Value> = state
+        .search(&q, 8, false)
+        .into_iter()
+        .map(|doc| json!({ "id": doc.slug, "title": if doc.parent.is_empty() { doc.title.clone() } else { format!("{}: {}", doc.parent, doc.title) }, "href": format!("/r/{}", doc.slug), "excerpt": format!("{}…", clip(&doc.text, 220)) }))
+        .collect();
+    Json(json!({ "results": results })).into_response()
 }
