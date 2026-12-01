@@ -86,7 +86,7 @@ export class KellySpeaker {
       let reply = await fetch("/api/ask/speak", request);
       // Where this app has no voice key of its own (the Railway sites), the division program's voice route, reached
       // through the same site, reads the answer in the same Kelly voice with the key it already holds.
-      if (!reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/voice", request);
+      if (!reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder();
       let buffer = "";
