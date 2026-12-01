@@ -171,6 +171,22 @@ struct Evidence {
 
 const STOP: &[&str] = &["the", "and", "for", "are", "but", "not", "you", "your", "with", "this", "that", "what", "when", "where", "which", "who", "why", "how", "can", "could", "should", "would", "does", "did", "has", "have", "had", "was", "were", "will", "about", "from", "into", "our", "out", "their", "them", "they", "there", "these", "those", "than", "then", "its", "his", "her", "any", "all", "more", "most", "some", "such", "being", "been", "also", "just", "like", "need", "want", "help", "tell", "please", "make", "get", "use", "one", "way", "best"];
 
+/// Whether the text has a word that starts with the term (so "plan" finds "planning"); short terms must match whole.
+fn has_word(text: &str, term: &str) -> bool {
+    let mut from = 0;
+    while let Some(at) = text[from..].find(term) {
+        let start = from + at;
+        let end = start + term.len();
+        let before = text[..start].chars().next_back().map(|c| !c.is_alphanumeric()).unwrap_or(true);
+        let after = text[end..].chars().next().map(|c| !c.is_alphanumeric() || term.len() >= 5 || c == 's').unwrap_or(true);
+        if before && after {
+            return true;
+        }
+        from = end;
+    }
+    false
+}
+
 /// The resources closest to the question: rarer words count for more, and words in a title count most.
 fn gather(state: &AppState, question: &str) -> Vec<Evidence> {
     let mut terms: Vec<String> = question
@@ -188,18 +204,30 @@ fn gather(state: &AppState, question: &str) -> Vec<Evidence> {
     let weights: Vec<f64> = terms
         .iter()
         .map(|t| {
-            let found = state.resources.iter().filter(|r| r.search_blob.contains(t.as_str())).count() as f64;
-            if found == 0.0 { 0.0 } else { (total / found).ln().max(0.2) }
+            let found = state.resources.iter().filter(|r| has_word(&r.search_blob, t)).count() as f64;
+            if found == 0.0 { -total.ln() } else { (total / found).ln().max(0.2) }
         })
         .collect();
-    let best: f64 = weights.iter().sum();
+    // A word the library never uses still counts toward what a good match would need, so a question about
+    // something outside the program is answered from general knowledge instead of a loosely related resource.
+    let best: f64 = weights.iter().map(|w| w.abs()).sum();
+    let weights: Vec<f64> = weights.into_iter().map(|w| w.max(0.0)).collect();
     let mut scored: Vec<(f64, &crate::data::ResourceItem)> = state
         .resources
         .iter()
         .filter_map(|r| {
             let title = r.title.to_lowercase();
-            let score: f64 = terms.iter().zip(&weights).map(|(t, w)| if title.contains(t.as_str()) { w * 2.5 } else if r.search_blob.contains(t.as_str()) { *w } else { 0.0 }).sum();
-            (score > 0.0 && score >= best * 0.34).then_some((score, r))
+            let (mut covered, mut score) = (0.0, 0.0);
+            for (t, w) in terms.iter().zip(&weights) {
+                if has_word(&title, t) {
+                    covered += w;
+                    score += w * 2.5;
+                } else if has_word(&r.search_blob, t) {
+                    covered += w;
+                    score += w;
+                }
+            }
+            (covered > 0.0 && covered >= best * 0.42).then_some((score, r))
         })
         .collect();
     scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.1.title.cmp(&b.1.title)));
