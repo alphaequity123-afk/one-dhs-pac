@@ -1,4 +1,5 @@
 mod ask;
+mod photo_fix;
 mod site;
 mod unit;
 
