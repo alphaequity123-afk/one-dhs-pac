@@ -5,7 +5,7 @@ import {topicById,termId,topics} from '@/lib/discovery/catalog';
 import {topicResources} from '@/lib/discovery/resources';
 import {kindLabel} from '@/lib/labels';
 import pilot from '@/lib/workplace/practice-pilot.json';
-import {PageBand,bandPicture,splitLead} from '@/components/page-band';
+import {PageBand,splitLead} from '@/components/page-band';
 import '../discovery.css';
 export const dynamic='force-dynamic';
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{format?:string;page?:string}>};
@@ -18,7 +18,7 @@ export default async function TopicPage({params,searchParams}:Props){
  const {lead,rest}=splitLead(t.introduction);
  const reflections=pilot.pilots.filter(p=>p.topic_ids.includes(t.id));
  return <div className="shell discovery-page"><nav aria-label="Breadcrumb"><Link href="/topics">Topics A–Z</Link> / {t.label}</nav>
- <PageBand title={t.label} lead={lead} image={bandPicture(t.id)}>{rest?<p>{rest}</p>:null}<h2>Sources for this introduction</h2><ul>{t.sources.map(s=><li key={s.slug}>{resolvedSources[s.slug]?.href ? <Link href={resolvedSources[s.slug].href!}>{resolvedSources[s.slug].title}</Link> : <span>{s.title}</span>}</li>)}</ul></PageBand>
+ <PageBand title={t.label} lead={lead} image={null}>{rest?<p>{rest}</p>:null}<h2>Sources for this introduction</h2><ul>{t.sources.map(s=><li key={s.slug}>{resolvedSources[s.slug]?.href ? <Link href={resolvedSources[s.slug].href!}>{resolvedSources[s.slug].title}</Link> : <span>{s.title}</span>}</li>)}</ul></PageBand>
  <p className="pac-actions"><Link className="button secondary" href={`/ask?q=${encodeURIComponent(`Help me apply ${t.label.toLowerCase()} to a fictional work situation. Explain the sources and what remains uncertain.`)}`}>Ask about this topic</Link></p>
  {t.terms.length?<aside className="discovery-related"><h2>Start with the meaning</h2><ul>{t.terms.map(term=><li key={term.term}><Link href={`/glossary#${termId(term.term)}`} data-hint={term.definition} data-hint-kind="set">{term.term}</Link><span className="sr-only"> — {term.definition}</span></li>)}</ul></aside>:null}
  {reflections.length?<aside className="discovery-related"><h2>Try a reflection</h2><ul>{reflections.map(p=><li key={p.id}><Link href={`/one-dsd/workplace/explore#${p.id}`} data-hint={p.purpose} data-hint-kind="set">{p.title}</Link><span className="sr-only"> — {p.purpose}</span></li>)}</ul></aside>:null}
