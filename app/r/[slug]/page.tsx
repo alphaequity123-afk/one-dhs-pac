@@ -8,7 +8,7 @@ import { deepCourse } from "@/lib/leadership/deep";
 import { developmentResourceHref } from "@/lib/kb/development-resources";
 import { leadershipCourseHref } from "@/lib/kb/leadership-resources";
 import { databaseConfigured } from "@/lib/db";
-import { getPublishedResource, publishedChildren } from "@/lib/kb/resources";
+import { getPublishedResource, publishedChildren, publishedChildrenWithText } from "@/lib/kb/resources";
 import { currentOwner } from "@/lib/auth";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
@@ -22,7 +22,7 @@ import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
 import { AppliedLearning } from "@/components/applied-learning";
 import { ResourceDownloads } from "@/components/resource-downloads";
-import { readableBody, sentenceCase, wholeSentences } from "@/lib/downloads/resource";
+import { directorySummary, readableBody, sentenceCase, wholeSentences } from "@/lib/downloads/resource";
 import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
@@ -54,8 +54,8 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const context = await searchParams || {};
   const learningContext = context.path ? await LearningContext({ slug: resource.parent_slug || resource.slug, pathId: context.path, familyId: context.family }) : null;
   const sequenceQuery = context.path ? `?${new URLSearchParams({ path: context.path, ...(context.family ? { family: context.family } : {}) })}` : "";
-  const [loadedChildren, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
-  const children = loadedChildren.map(child => ({ ...child, title: withoutRetiredLabels(child.title), summary: community ? withoutResearchNotes(withoutRetiredLabels(child.summary)) : withoutRetiredLabels(child.summary) }));
+  const [loadedChildren, owner] = await Promise.all([community ? publishedChildrenWithText(resource.id) : publishedChildren(resource.id), currentOwner()]);
+  const children = loadedChildren.map(child => ({ ...child, title: withoutRetiredLabels(child.title), summary: community ? directorySummary("body" in child ? String(child.body) : undefined) ?? withoutResearchNotes(withoutRetiredLabels(child.summary)) : withoutRetiredLabels(child.summary) }));
   const paragraphs = readableBody(resource.body, resource.title, resource.summary).split(/\n{2,}/).filter(Boolean);
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
