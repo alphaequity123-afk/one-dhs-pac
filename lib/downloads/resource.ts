@@ -101,6 +101,26 @@ function labeledParagraph(text: string): DocumentBlock {
   return label && !/https?$/i.test(label[1]) ? paragraph([{ text: `${label[1]}: `, bold: true }, ...runs(text.slice(label[0].length))]) : paragraph(text);
 }
 
+/**
+ * On screen, a reading exported as one run of text is shown with the same structure its download gets:
+ * paragraphs of whole sentences, label lines as headings and directory lines as a list (owner rule,
+ * 2026-12-01: no wall of text on any page). Readings that already have paragraphs are left as written.
+ */
+export function readableBody(body: string, title: string, summary?: string): string {
+  const flat = body.length > 900 && !/\n\s*\n/.test(body.trim());
+  const directoryLike = /\n\s*\n/.test(body) && /^.{2,140}?\):\s+\S/m.test(body);
+  if (!flat && !directoryLike) return body;
+  const toText = (runs: { text: string }[]) => runs.map(run => run.text).join("");
+  return textBlocks(withoutRepeatedTitle(body, title, summary)).map(block => {
+    switch (block.kind) {
+      case "heading": return `### ${block.text}`;
+      case "paragraph": return toText(block.runs);
+      case "list": return block.items.map((item, index) => `${block.ordered ? `${index + 1}.` : "-"} ${toText(item)}`).join("\n");
+      default: return "";
+    }
+  }).filter(Boolean).join("\n\n");
+}
+
 /** The export repeated a page's title, and its page labels, at the start of its text. */
 export function withoutRepeatedTitle(body: string, title: string, summary?: string): string {
   let text = body.trimStart();
