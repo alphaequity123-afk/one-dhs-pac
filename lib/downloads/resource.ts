@@ -34,8 +34,10 @@ export function sentenceParagraphs(text: string, target = 650): string[] {
   if (start < masked.length) sentences.push(masked.slice(start).trim());
   const out: string[] = [];
   let current = "";
+  // A sentence that opens with its own label ("What to check for equity:", "Last updated:") starts a new paragraph.
+  const labelled = (sentence: string) => /^[A-Z][A-Za-z’']*(?: [a-z][A-Za-z’']*){0,5}:\s/.test(sentence);
   for (const sentence of sentences.filter(Boolean)) {
-    if (current && current.length + sentence.length + 1 > target) {
+    if (current && (current.length + sentence.length + 1 > target || labelled(sentence))) {
       out.push(current);
       current = sentence;
     } else {

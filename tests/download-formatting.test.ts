@@ -53,3 +53,10 @@ describe("save this page", () => {
     expect(text).toContain('"href":"https://www.oecd.org/x"');
   });
 });
+
+describe("labelled sentences", () => {
+  it("start their own paragraph", () => {
+    const parts = sentenceParagraphs("The page explains the option. Counties must offer the choice. What to check for equity: Confirm the offer was documented. Last updated: 2021-02-25.");
+    expect(parts).toEqual(["The page explains the option. Counties must offer the choice.", "What to check for equity: Confirm the offer was documented.", "Last updated: 2021-02-25."]);
+  });
+});
