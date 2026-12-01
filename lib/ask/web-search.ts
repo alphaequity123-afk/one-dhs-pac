@@ -13,7 +13,7 @@ export const webSearchEnabled = () => (process.env.ASK_WEB_SEARCH ?? "on").toLow
 const MAX_FINDINGS = 4;
 const MAX_FINDING_CHARS = 1400;
 
-const WEB_INSTRUCTIONS = `Search the public web for current, authoritative information that helps answer a question from a staff member of the Minnesota Department of Human Services.
+const WEB_INSTRUCTIONS = `Always search the web first, even when you think you know the answer, because figures, rates, dates and rules change every year. Search the public web for current, authoritative information that helps answer a question from a staff member of the Minnesota Department of Human Services.
 - Prefer official and primary sources: Minnesota and federal government sites, statutes and rules, courts, recognized community and professional organizations, and reputable research.
 - Report the relevant facts plainly in a few short paragraphs. Keep dates, figures, names, eligibility conditions and effective dates exactly as the sources state them, and say when sources disagree or a fact may have changed.
 - Do not give advice, opinions or a final answer; another step writes the answer.
@@ -70,7 +70,7 @@ async function openAiSearch(input: string, timeoutMs: number): Promise<WebFindin
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.ASK_WEB_MODEL || "gpt-4.1-mini", instructions: WEB_INSTRUCTIONS, input, tools: [{ type: "web_search" }], store: false, max_output_tokens: 1400 }),
+    body: JSON.stringify({ model: process.env.ASK_WEB_MODEL || "gpt-4.1-mini", instructions: WEB_INSTRUCTIONS, input, tools: [{ type: "web_search" }], tool_choice: "required", store: false, max_output_tokens: 1400 }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) throw new Error(`web search failed with ${response.status}: ${(await response.text()).slice(0, 200)}`);
