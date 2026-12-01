@@ -1,0 +1,42 @@
+/*
+ * Printed and saved-as-PDF pages (owner rule, 2026-12-01): a printed page carries only the page's own
+ * content, with its headings, lists and links, and none of the site's header, menus, Ask panel,
+ * feedback box, download buttons or footer. Loaded last so it wins over every page's own styles.
+ */
+@media print {
+  @page { size: letter; margin: 0.7in 0.75in 0.8in; }
+  .skip, .skip-link, a[href="#main"],
+  header.site-header, header.agency-practice-header, header.dsd-header, #site-nav, nav[aria-label="Program"],
+  footer.pac-footer, .pac-footer,
+  #page-ask, .page-ask, .pac-page-ask, [data-ask-panel], .ask-form, .ask-chat,
+  aside[aria-label="Improve this application"], [data-quality-feedback],
+  .downloads, .resource-downloads, .page-copy, [aria-label^="Download or share"], .share-menu,
+  .no-print, .print-hide, .page-edit-overlay, [data-page-edit], [data-universal-editor],
+  dialog, [role="dialog"], [role="status"], audio, video, iframe, form, button, select, input, textarea {
+    display: none !important;
+  }
+  html, body { background: #fff !important; color: #111 !important; }
+  body { font: 11pt/1.5 Georgia, "Times New Roman", serif; }
+  main, main#main { display: block !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
+  main .shell, main .dsd-shell, main .reading, main article { max-width: none !important; padding-inline: 0 !important; margin-inline: 0 !important; box-shadow: none !important; }
+  main * { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+  main h1, main h2, main h3, main h4 { font-family: Arial, Helvetica, sans-serif; color: #003865 !important; break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+  main h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 8pt; }
+  main h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1px solid #78be21; padding-bottom: 2pt; }
+  main h3 { font-size: 12pt; margin: 12pt 0 4pt; }
+  main p, main li, main dd { orphans: 3; widows: 3; }
+  main ul { list-style: disc outside !important; padding-left: 1.4em !important; }
+  main ol { list-style: decimal outside !important; padding-left: 1.6em !important; }
+  main li { display: list-item !important; margin: 0 0 4pt; }
+  main a { color: #003865 !important; text-decoration: underline; overflow-wrap: normal; word-break: normal; }
+  main img, main figure, main table, main blockquote, main pre { break-inside: avoid; max-width: 100% !important; }
+  main table { border-collapse: collapse; width: 100%; }
+  main th, main td { border: 1px solid #9aacbc; padding: 3pt 5pt; vertical-align: top; }
+  /* Folded sections print open, without their toggle marker. */
+  main details > summary { list-style: none; font-weight: 700; }
+  main details > summary::-webkit-details-marker { display: none; }
+  main details:not([open]) > *:not(summary) { display: block !important; }
+  /* Text kept for screen readers only stays out of print too. */
+  .print-only { display: block !important; }
+}
+@media screen { .print-only { display: none !important; } }

@@ -34,3 +34,22 @@ describe("download formatting (owner rule 2026-12-01)", () => {
     expect(footerName({ attribution: "One DHS People, Access and Culture. Copy made from the published page: https://example.org/r/x" })).toBe("One DHS People, Access and Culture");
   });
 });
+
+import { pageDocument } from "@/lib/downloads/page-document";
+describe("save this page", () => {
+  it("copies only the page's own content, never the site's menus, Ask panel, feedback or footer", () => {
+    const html = `<html><head><title>Practice · One DHS</title></head><body><header class="site-header"><a class="skip" href="#main">Skip to main content</a><nav id="site-nav" aria-label="Program"><a href="/learn">Learn</a></nav></header>
+      <main id="main"><div class="shell reading"><h1>Equity-centered practice</h1><p>This framework guides the work.</p><ol><li><strong>Connect the work.</strong> Consider people.</li><li><strong>Notice barriers.</strong> Separate observation.</li></ol><h2>Foundations</h2><p>The <a href="https://www.oecd.org/x">OECD guidelines</a> inform this.</p></div>
+      <p class="shell page-copy"><span>Save this page:</span><a href="/api/downloads/page?path=/x&format=pdf">PDF</a></p>
+      <section id="page-ask" class="shell page-ask" data-ask-panel><h2>Ask about this page</h2><textarea></textarea></section></main>
+      <aside aria-label="Improve this application"><details><summary>Help improve this page</summary></details></aside><footer class="pac-footer"><p>Property of Gary Banks</p></footer></body></html>`;
+    const doc = pageDocument(html, "https://example.org/equity-centered-practice", "One DHS People, Access and Culture")!;
+    const text = JSON.stringify(doc);
+    expect(doc.title).toBe("Equity-centered practice");
+    expect(doc.subtitle).toBe("This framework guides the work.");
+    for (const chrome of ["Skip to main content", "Learn", "Ask about this page", "Help improve", "Property of Gary Banks", "Save this page"]) expect(text).not.toContain(chrome);
+    expect(doc.sections[0].blocks[0]).toMatchObject({ kind: "list", ordered: true });
+    expect(doc.sections[1].heading).toBe("Foundations");
+    expect(text).toContain('"href":"https://www.oecd.org/x"');
+  });
+});
