@@ -121,7 +121,7 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
-  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => {
+  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).catch(error => { console.error("library search failed once; trying again", error instanceof Error ? error.message : error); return retrieve(searchQuestion, { limit: 40, family, area }); }).then(found => {
     Object.assign(timings, found.timings);
     return filterPolicyPassages(found.passages, policy);
   }, error => { console.error("search failed; answering without the library", error); return []; });
