@@ -60,6 +60,15 @@ export function wholeSentences(text: string, limit = 320): string {
   return `${cut.replace(/\s+\S*$/, "").replace(/[\s,;:(–—-]+$/, "")}…`;
 }
 
+/** A part that is a directory of listings is summarized by its names, not by its run-together first lines. */
+export function directorySummary(body: string | undefined): string | null {
+  const chunks = (body ?? "").split(/\n\s*\n/).map(c => c.trim()).filter(Boolean);
+  const names = chunks.map(chunk => /^(.{2,80}?) \(/.exec(chunk)?.[1]).filter((name): name is string => Boolean(name));
+  if (chunks.length < 3 || names.length < chunks.length * 0.7) return null;
+  const shown = names.slice(0, 4);
+  return names.length > shown.length ? `${shown.join(", ")} and ${names.length - shown.length} more.` : `${shown.slice(0, -1).join(", ")} and ${shown.at(-1)}.`;
+}
+
 /** A directory line such as "Name (kind, place): what it is" keeps its name in bold. */
 function entryRuns(line: string) {
   const text = line.replace(/\s+Status:\s*/g, ". Status: ").replace(/\.\.\s+Status:/g, ". Status:");
@@ -106,7 +115,9 @@ export function textBlocks(body: string): DocumentBlock[] {
 }
 
 function isLabelLine(line: string): boolean {
-  return line.length <= 70 && /^[A-Z0-9“"]/.test(line) && !/[.!?:;,]$/.test(line) && line.split(/\s+/).length <= 9;
+  // Not a citation ("Chang et al. 2019") and not an exercise's answer label ("Category: ...").
+  return line.length <= 70 && /^[A-Z0-9“"]/.test(line) && !/[.!?:;,]$/.test(line) && line.split(/\s+/).length <= 9
+    && !/\bet al\b|\b(?:19|20)\d{2}[a-z]?$/.test(line) && !/^Category:/.test(line);
 }
 
 /** "Programs: Brain Injury Waiver, …" keeps its lead-in label in bold. */
@@ -120,24 +131,50 @@ function labeledParagraph(text: string): DocumentBlock {
  * paragraphs of whole sentences, label lines as headings and directory lines as a list (owner rule,
  * 2026-12-01: no wall of text on any page). Readings that already have paragraphs are left as written.
  */
-export function readableBody(body: string, title: string, summary?: string): string {
+export function readableBody(original: string, title: string, summary?: string): string {
+  // Generated headings sit one level under the reading's own: Heading 2 unless the reading already uses Heading 2.
+  const level = /^##\s/m.test(original) ? "###" : "##";
+  // A bullet that runs to a whole paragraph ("- Ramadan and Eid. Mosques ...") becomes a short heading and paragraphs.
+  const expandItem = (line: string) => {
+    const text = line.replace(/^\s*[-*•]\s+/, "").trim();
+    const m = /^([^.!?]{2,100}?[.!?:])\s+(\S.+)$/.exec(text);
+    const leadWords = m ? m[1].trim().split(/\s+/).length : 0;
+    const lead = m && leadWords >= 2 && leadWords <= 14 && !/\b(?:[A-Z][a-z]?|U\.S|No|Rev|Dr|Mr|Mrs|Ms|Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.$/.test(m[1].trim()) ? m[1].trim().replace(/[.:]$/, "") : null;
+    return [lead ? `${level} ${lead}` : "", ...sentenceParagraphs(lead ? m![2] : text)].filter(Boolean).join("\n\n");
+  };
+  // Final pass on every line: paragraph-long bullets, run-on table rows and over-long prose lines.
+  const finish = (text: string) => text.split("\n").map(line => {
+    if (/^\s*[-*•]\s+/.test(line) && line.length > 700) return `\n\n${expandItem(line)}\n\n`;
+    // A table whose rows were run onto one line ("| a | b | | c | d |") gets its rows back.
+    if (/^\s*\|.*\|\s+\|/.test(line)) return line.trim().replace(/\|\s+\|(?=\s*\S)/g, "|\n|");
+    // A prose line of more than about 110 words is set as paragraphs of whole sentences.
+    if (line.length > 700 && !/^\s*(?:#{1,4}\s|\d+[.)]\s|\|)/.test(line)) return `\n\n${sentenceParagraphs(line.trim()).join("\n\n")}\n\n`;
+    return line;
+  }).join("\n").split("\n").reduce((out, line, index, lines) => {
+    // Each prose line is its own paragraph, and a list or table never shares a paragraph with prose.
+    const kind = (l: string) => !l.trim() ? "blank" : /^\s*[-*•]\s/.test(l) ? "bullet" : /^\s*\d+[.)]\s/.test(l) ? "number" : /^\s*\|/.test(l) ? "table" : "prose";
+    if (index === 0) return line;
+    const before = kind(lines[index - 1]), now = kind(line);
+    return out + (before === now && now !== "prose" && now !== "blank" ? "\n" : before === "blank" || now === "blank" ? "\n" : "\n\n") + line;
+  }, "").replace(/\n{3,}/g, "\n\n").trim();
+  const body = original;
   const chunks = body.trim().split(/\n\s*\n/);
   const flat = body.length > 900 && chunks.length === 1;
   const directoryLike = chunks.length > 1 && /^.{2,140}?\):\s+\S/m.test(body);
   // A run-together block inside an otherwise paragraphed reading is a wall too.
   const isWall = (chunk: string) => chunk.length > 900 && !/^\s*(?:#{1,4}\s|[-*]\s|\d+\.\s|\|)/m.test(chunk);
-  if (!flat && !directoryLike && !chunks.some(isWall)) return body;
+  if (!flat && !directoryLike && !chunks.some(isWall)) { const done = finish(original); return done === original.trim() ? original : done; }
   const toText = (runs: { text: string }[]) => runs.map(run => run.text).join("");
   const shape = (text: string) => textBlocks(text).map(block => {
     switch (block.kind) {
-      case "heading": return `### ${block.text}`;
+      case "heading": return `${level} ${block.text}`;
       case "paragraph": return toText(block.runs);
       case "list": return block.items.map((item, index) => `${block.ordered ? `${index + 1}.` : "-"} ${toText(item)}`).join("\n");
       default: return "";
     }
   }).filter(Boolean).join("\n\n");
-  if (flat || directoryLike) return shape(withoutRepeatedTitle(body, title, summary));
-  return chunks.map((chunk, index) => isWall(chunk) ? shape(index === 0 ? withoutRepeatedTitle(chunk, title, summary) : chunk) : chunk).join("\n\n");
+  if (flat || directoryLike) return finish(shape(withoutRepeatedTitle(body, title, summary)));
+  return finish(chunks.map((chunk, index) => isWall(chunk) ? shape(index === 0 ? withoutRepeatedTitle(chunk, title, summary) : chunk) : chunk).join("\n\n"));
 }
 
 /** The export repeated a page's title, and its page labels, at the start of its text. */

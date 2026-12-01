@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-import { readableBody, sentenceParagraphs, textBlocks, wholeSentences, withoutRepeatedTitle } from "@/lib/downloads/resource";
+import { directorySummary, readableBody, sentenceParagraphs, textBlocks, wholeSentences, withoutRepeatedTitle } from "@/lib/downloads/resource";
 import { footerName, linkRuns } from "@/lib/downloads/links";
 import { runsToText } from "@/lib/downloads/model";
 
@@ -80,5 +80,25 @@ describe("walls inside paragraphed readings", () => {
     expect(wholeSentences("Math fell from 30 to 18 percent. Reading fell from 34 to 31 percent, against 44 an")).toBe("Math fell from 30 to 18 percent. Reading fell from 34 to 31 percent, against 44…");
     expect(wholeSentences("TU Dance (dance company, St. Paul): Contemporary dance company ROHO Collecti")).toBe("TU Dance (dance company, St. Paul): Contemporary dance company ROHO…");
     expect(wholeSentences("A complete summary.")).toBe("A complete summary.");
+  });
+});
+
+describe("reading shapes on screen", () => {
+  it("turns paragraph-long bullets into a heading and paragraphs", () => {
+    const long = "- Ramadan and Eid. " + "Mosques and groups hold iftars across the state in many places. ".repeat(14);
+    const out = readableBody(`${long}\n- A short item.`, "Title");
+    expect(out.startsWith("## Ramadan and Eid\n\n")).toBe(true);
+    expect(out.endsWith("- A short item.")).toBe(true);
+  });
+  it("gives a run-on table its rows back and keeps prose lines apart", () => {
+    expect(readableBody("Intro line.\n| 2001 | 12,000 | | 2004 | 15,000 |", "T")).toBe("Intro line.\n\n| 2001 | 12,000 |\n| 2004 | 15,000 |");
+  });
+  it("summarizes a directory part by its names", () => {
+    const body = ["A One (restaurant, X): text", "B Two (salon, Y): text", "C Three (retail, Z): text", "D Four (retail, Z): text", "E Five (retail, Z): text"].join("\n\n");
+    expect(directorySummary(body)).toBe("A One, B Two, C Three, D Four and 1 more.");
+    expect(directorySummary("Just prose.\n\nMore prose.")).toBeNull();
+  });
+  it("does not make a citation a heading", () => {
+    expect(readableBody(`Chang et al. 2019\n${"A sentence of study detail goes here. ".repeat(30)}`, "T")).not.toContain("## Chang");
   });
 });
