@@ -1,7 +1,6 @@
-//! Printed and saved pages (owner, 2026-12-01): every page prints with only its own content, without the
-//! site's header, menus, Ask panel, feedback box or footer, and reading pages offer "Save this page" as a
-//! clean PDF or Word copy. The published pages are kept as exported; the style and script are added when a
-//! page is served, just before the closing body tag.
+//! Printed pages (owner, 2026-12-01): every page prints with only its own content, its headings, lists and
+//! links, without the site's header, menus, Ask panel, feedback box or footer. Nothing changes on screen.
+//! The published pages are kept as exported; the print style is added when a page is served.
 
 const SCRIPT: &str = include_str!("page_copy.js");
 const STYLE: &str = include_str!("page_copy.css");

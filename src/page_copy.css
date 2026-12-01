@@ -40,11 +40,3 @@
   .print-only { display: block !important; }
 }
 @media screen { .print-only { display: none !important; } }
-
-/* "Save this page" row (owner rule, 2026-12-01). */
-@media screen {
-  .pac-page-copy { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: 1.5rem auto .5rem; max-width: var(--shell, 1180px); padding-inline: 1rem; }
-  .pac-page-copy span { font-size: .9rem; font-weight: 600; color: #4b5563; }
-  .pac-page-copy a { display: inline-block; padding: .25rem .7rem; border: 1px solid #003865; border-radius: .35rem; color: #003865; font-size: .9rem; text-decoration: none; }
-  .pac-page-copy a:hover, .pac-page-copy a:focus-visible { background: #003865; color: #fff; }
-}
