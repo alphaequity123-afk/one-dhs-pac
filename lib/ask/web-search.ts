@@ -62,7 +62,7 @@ export function findingsFrom(text: string, cites: Cite[]): WebFinding[] {
     .filter(finding => finding.text.length > 20).slice(0, MAX_FINDINGS);
 }
 
-type OpenAIReply = { output?: Array<{ type: string; content?: Array<{ type: string; text?: string; annotations?: Array<{ type: string; url?: string; title?: string; start_index?: number; end_index?: number }> }> }> };
+type OpenAIReply = { output?: Array<{ type: string; action?: { sources?: Array<{ url?: string; title?: string }> }; content?: Array<{ type: string; text?: string; annotations?: Array<{ type: string; url?: string; title?: string; start_index?: number; end_index?: number }> }> }> };
 
 async function openAiSearch(input: string, timeoutMs: number): Promise<WebFinding[]> {
   const key = process.env.OPENAI_API_KEY;
@@ -70,15 +70,21 @@ async function openAiSearch(input: string, timeoutMs: number): Promise<WebFindin
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.ASK_WEB_MODEL || "gpt-4.1-mini", instructions: WEB_INSTRUCTIONS, input, tools: [{ type: "web_search" }], tool_choice: "required", store: false, max_output_tokens: 1400 }),
+    body: JSON.stringify({ model: process.env.ASK_WEB_MODEL || "gpt-4.1-mini", instructions: WEB_INSTRUCTIONS, input, tools: [{ type: "web_search" }], tool_choice: "required", include: ["web_search_call.action.sources"], store: false, max_output_tokens: 1400 }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) throw new Error(`web search failed with ${response.status}: ${(await response.text()).slice(0, 200)}`);
   const reply = await response.json() as OpenAIReply;
   const part = (reply.output ?? []).filter(item => item.type === "message").flatMap(item => item.content ?? []).find(c => c.type === "output_text");
+  const searched = (reply.output ?? []).filter(item => item.type === "web_search_call");
+  const pages = searched.flatMap(item => item.action?.sources ?? []).filter(source => source.url);
+  const cites = (part?.annotations ?? []).filter(a => a.type === "url_citation" && a.url).map(a => ({ url: a.url!, title: a.title ?? "", start: a.start_index ?? 0, end: a.end_index ?? 0 }));
+  console.info(JSON.stringify({ event: "ask_web_reply", searches: searched.length, pages: pages.length, cites: cites.length, chars: part?.text?.length ?? 0, none: /^\s*NONE\s*$/i.test(part?.text ?? "") }));
   if (!part?.text) return [];
-  const cites = (part.annotations ?? []).filter(a => a.type === "url_citation" && a.url).map(a => ({ url: a.url!, title: a.title ?? "", start: a.start_index ?? 0, end: a.end_index ?? 0 }));
-  return findingsFrom(part.text, cites);
+  const found = findingsFrom(part.text, cites);
+  if (found.length || /^\s*NONE\s*$/i.test(part.text)) return found;
+  // The search ran but its reply linked no sentence to a page: the reply then stands for the pages it read.
+  return findingsFrom(part.text, pages.slice(0, 3).map(page => ({ url: page.url!, title: page.title ?? "", start: 0, end: part.text!.length })));
 }
 
 async function googleSearch(input: string, timeoutMs: number): Promise<WebFinding[]> {
