@@ -1,0 +1,236 @@
+{
+ "id": "intercultural-01",
+ "name": "Intercultural track: Culture and identity",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 30,
+ "items": [
+  {
+   "id": "dc-i1-what-is-culture",
+   "kind": "course",
+   "title": "What is culture?",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "starting_point",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i2-the-cultural-iceberg",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i2-the-cultural-iceberg",
+   "kind": "course",
+   "title": "The cultural iceberg",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i3-culture-is-learned-shared-and-changing",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i3-culture-is-learned-shared-and-changing",
+   "kind": "course",
+   "title": "Culture is learned, shared, and changing",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i4-your-own-cultural-identity",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i4-your-own-cultural-identity",
+   "kind": "course",
+   "title": "Your own cultural identity",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "starting_point",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i5-workplace-culture-as-a-culture",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i5-workplace-culture-as-a-culture",
+   "kind": "course",
+   "title": "Workplace culture as a culture",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i6-professional-cultures-in-human-services",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i6-professional-cultures-in-human-services",
+   "kind": "course",
+   "title": "Professional cultures in human services",
+   "level": "foundational",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i7-what-intercultural-competence-means",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i7-what-intercultural-competence-means",
+   "kind": "course",
+   "title": "What intercultural competence means",
+   "level": "foundational",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i8-generalizations-vs-stereotypes",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s87-intercultural-development-for-staff",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-i8-generalizations-vs-stereotypes",
+   "kind": "course",
+   "title": "Generalizations vs. stereotypes",
+   "level": "foundational",
+   "topic": "generalizations-stereotypes-and-prejudice",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "starting_point",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i9-culture-power-and-privilege",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i9-culture-power-and-privilege",
+   "kind": "course",
+   "title": "Culture, influence and whose default becomes the rule",
+   "level": "foundational",
+   "topic": "privilege-class-and-unearned-advantage",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i10-why-intercultural-skill-matters-in-public-servic",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i10-why-intercultural-skill-matters-in-public-servic",
+   "kind": "course",
+   "title": "Why intercultural skill matters in public service",
+   "level": "foundational",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s87-intercultural-development-for-staff",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "id": "concepts-intermediate",
+ "name": "Diversity concepts: intermediate",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 53,
+ "items": [
+  {
+   "id": "div-i01-microinterventions",
+   "kind": "course",
+   "title": "Responding to Microaggressions: Microintervention Practice",
+   "level": "intermediate",
+   "topic": "microaggressions-and-how-to-respond",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion; allyship",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i02-ambiguous-bias",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s73-recognizing-microaggressions",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i02-ambiguous-bias",
+   "kind": "course",
+   "title": "Bias in Ambiguous Situations: Attribution, Confirmation, and Affinity",
+   "level": "intermediate",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i03-identity-safety",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i03-identity-safety",
+   "kind": "course",
+   "title": "Stereotype Threat and Identity Safety",
+   "level": "intermediate",
+   "topic": "generalizations-stereotypes-and-prejudice",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i04-code-switching",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i8-generalizations-vs-stereotypes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i04-code-switching",
+   "kind": "course",
+   "title": "Code-Switching, Identity Concealment, and Authenticity",
+   "level": "intermediate",
+   "topic": "immigration-acculturation-and-identity-across-cultures",
+   "competency": "leading-self",
+   "skill": "identity",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i05-colorism",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s40-immigration-status-and-fear-of-systems",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i05-colorism",
+   "kind": "course",
+   "title": "Colorism and Skin-Tone Bias",
+   "level": "intermediate",
+   "topic": "race-and-talking-about-race",
+   "competency": "leading-outside",
+   "skill": "anti-racism",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i06-classism",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s89-talking-about-race-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i06-classism",
+   "kind": "course",
+   "title": "Social Class, Classism, and the Myth of a Level Playing Field",
+   "level": "intermediate",
+   "topic": "privilege-class-and-unearned-advantage",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i07-gender-double-binds",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i9-culture-power-and-privilege",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i07-gender-double-binds",
+   "kind": "course",
+   "title": "Gender Stereotypes and Double Binds",
+   "level": "intermediate",
+   "topic": "inclusive-language-pronouns-and-lgbtq-inclusion",
+   "competency": "leading-with-deai",
+   "skill": "pronouns",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i08-racial-socialization",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s77-inclusive-language-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i08-racial-socialization",
+   "kind": "course",
+   "title": "Racial Socialization: How We Learn Messages About Race",
+   "level": "intermediate",
+   "topic": "race-and-talking-about-race",
+   "competency": "leading-outside",
+   "skill": "anti-racism",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i09-accent-bias",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s89-talking-about-race-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i09-accent-bias",
+   "kind": "course",
+   "title": "Accent Bias, Linguistic Prejudice, and Credibility",
+   "level": "intermediate",
+   "topic": "linguistic-and-accent-bias",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i10-receiving-feedback",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s60-linguistic-bias-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-i10-receiving-feedback",
+   "kind": "course",
+   "title": "Receiving Feedback About Bias Without Deflection",
+   "level": "intermediate",
+   "topic": "feedback-across-difference",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s86-giving-and-receiving-feedback-across-cultures",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

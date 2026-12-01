@@ -1,0 +1,53 @@
+{
+ "id": "cultural-values",
+ "name": "Cultural values",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 48,
+ "items": [
+  {
+   "id": "cv-decisions-and-services",
+   "kind": "course",
+   "title": "Cultural Values in Decisions, Services, and Team Practice",
+   "level": "intermediate",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i1-what-is-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cv-understanding-your-lens",
+   "kind": "course",
+   "title": "Cultural Values: Understanding Your Own Lens",
+   "level": "intermediate",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i1-what-is-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

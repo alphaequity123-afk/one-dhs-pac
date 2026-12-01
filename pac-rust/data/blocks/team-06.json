@@ -1,0 +1,90 @@
+{
+ "id": "team-06",
+ "name": "Team track: Hybrid teams",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 15,
+ "items": [
+  {
+   "id": "dc-t56-team-norms-for-chat-email-and-response-times",
+   "kind": "course",
+   "title": "Team norms for chat, email, and response times",
+   "level": "intermediate",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "emotional intelligence",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t57-onboarding-new-employees-on-hybrid-teams",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-t57-onboarding-new-employees-on-hybrid-teams",
+   "kind": "course",
+   "title": "Onboarding new employees on hybrid teams",
+   "level": "intermediate",
+   "topic": "onboarding",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t59-accessibility-in-microsoft-teams",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l55-inclusive-onboarding-for-new-employees",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-t59-accessibility-in-microsoft-teams",
+   "kind": "course",
+   "title": "Accessibility in Microsoft Teams",
+   "level": "intermediate",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l61-leading-an-accessible-organization",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  }
+ ]
+}

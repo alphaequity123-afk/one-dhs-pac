@@ -1,0 +1,427 @@
+{
+  "intro_by": "C7",
+  "intro": "If you lead an administration, your first response can affect how a concern is examined and whether others understand what remains open. I have learned that an invitation to speak needs a clear route into the decision and a report of what happened afterward. Here, you examine a staffing assumption, explain the scope of county input and give the deputy commissioner an accurate account of unresolved questions.",
+  "cast": [
+    {
+      "role": "program-manager",
+      "label": "the program manager",
+      "portrait": "C3"
+    },
+    {
+      "role": "division-director",
+      "label": "the division director",
+      "portrait": "C8"
+    },
+    {
+      "role": "county-director",
+      "label": "the county director",
+      "portrait": "C1"
+    },
+    {
+      "role": "deputy-commissioner",
+      "label": "the deputy commissioner",
+      "portrait": "C5"
+    }
+  ],
+  "version": "executive",
+  "level": "intermediate",
+  "title": "The Cost Estimate",
+  "learner_role": "You are an assistant commissioner. You set direction for an administration, carry budget and legislative proposals to the commissioner, and answer for how your programs work. Most people in the room when you speak report to someone who reports to you.",
+  "background": "Your administration is preparing a legislative proposal that moves intake for a statewide program from state staff to counties. On this proposal’s own timeline, the cost estimate locks in ten days, and the proposal goes to the deputy commissioner at the end of the month. The estimate assumes counties can take on the new intake work without added staff. A program manager who works closely with counties has doubts. A division director has led the estimate and wants it settled.",
+  "start": "d1-the-briefing",
+  "decisions": [
+    {
+      "id": "d1-the-briefing",
+      "recovery": false,
+      "setup": "In the senior briefing, the program manager says, “I need to raise something. The estimate assumes counties can absorb the new intake work. Two county directors told me last week they cannot.” The room goes quiet. The division director says, “That has been discussed. Let’s stay positive and focus on making this work.” Everyone looks at you. The estimate is still open for ten more days.",
+      "prompt": "You are the most senior person in the room. What do you say next?",
+      "choices": [
+        {
+          "id": "keep-it-open",
+          "text": "Say the question matters to the estimate. Ask which step the county directors described, who can check it before the estimate locks, and when the room will hear back.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The program manager identifies intake interviews as the disputed workload, and the division director explains the capacity assumption used in the estimate. You assign a check with the two counties and a report to the next briefing before the internal estimate deadline. Their accounts can test that assumption, but further evidence may be needed before drawing a statewide staffing conclusion. You explain how material findings will enter the estimate and how unresolved questions will be escalated if the check is not complete in time.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "Your first reply came from the most senior chair in the room, and it kept a doubt inside the decision instead of outside it. You did not agree in advance; you made the question checkable. Build on it by saying, at the next briefing, what the check found."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The division director remains responsible for the estimate while relevant county evidence is checked. That approach permits scrutiny without assuming how the director feels about a challenge in front of colleagues."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When a concern lands in a meeting you chair, what do your face and your first sentence usually tell the room?"
+            }
+          ],
+          "next": "d2-the-county-meeting"
+        },
+        {
+          "id": "take-it-offline",
+          "text": "Thank the program manager warmly, ask her for a short memo by Friday, and say you will decide after reading it whether the estimate needs a check.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The program manager agrees to send a memo by Friday, and the division director moves to the next slide. You have established a route to yourself, but have not said when the memo will be assessed or how any resulting check will reach the estimate before the deadline. The room therefore lacks an account of the next decision, even though a private written route could still support useful review.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Moving a concern offline is a common way to protect a full agenda, and your thanks were sincere. A memo with a date is a real route, but it runs only to you. Nobody else in the room learns whether the question can still change the estimate."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A written follow-up can work when it has a reviewer, decision date and return to the people who need the answer. Establish those steps rather than assume that a short exchange in the meeting resolves the question."
+            },
+            {
+              "style": "another-perspective",
+              "text": "Colleagues heard that a memo will reach you, but not how it will enter the estimate. Give an appropriate update on the decision process instead of inferring what the room concluded."
+            }
+          ],
+          "next": "r1-before-the-next-item"
+        },
+        {
+          "id": "back-the-director",
+          "text": "Agree with the division director that the assumption was settled earlier, and remind the room that the proposal needs everyone pulling in the same direction now that the deadline is close.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "You move the meeting forward with the existing assumption intact and no assigned examination of the information from the two county directors. The program manager stops taking notes, which does not establish her motives or what she will raise later. The immediate gap is that a relevant challenge to the estimate has not been assessed before the internal deadline.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Unity matters on a proposal. A call for everyone to pull together, made right after a concern, can turn a question into disloyalty. The stronger move keeps the direction and still checks the assumption."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "Wanting to protect a deadline is common at your level. But the leader’s reaction to the first person who speaks up shapes whether anyone else will, and the deadline does not make the county answer go away."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "If the assumption does not hold, who will find out first, and how will that news reach you?"
+            }
+          ],
+          "next": "r1-before-the-next-item"
+        },
+        {
+          "id": "overrule-on-the-spot",
+          "text": "Tell the room the program manager is right, and direct the division director to rebuild the estimate around full county staffing costs, so counties see their concern is taken seriously.",
+          "measures": {
+            "learning": "medium",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "The division director asks what figures should replace the current assumption, and no verified statewide staffing estimate is yet available. The two county accounts are relevant evidence, but do not by themselves establish the full cost you have directed the team to adopt. Your decision therefore needs a documented check of scope, workload and assumptions rather than treating an immediate reversal as completion of the analysis.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "The two county accounts justify checking the assumption; they are evidence, not a complete statewide cost model. Define what more is needed before replacing one unsupported estimate with another."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The division director needs an opportunity to explain the existing assumptions and test the proposed replacement. An immediate reversal does not establish how future concerns will be handled or how the director will respond."
+            }
+          ],
+          "next": "d2-the-county-meeting"
+        }
+      ]
+    },
+    {
+      "id": "r1-before-the-next-item",
+      "recovery": true,
+      "setup": "The briefing has not moved to the next item yet. The program manager has stopped taking notes. Nobody has been named to check the county question, and the room has not heard whether it can still change the estimate. You still have the floor.",
+      "prompt": "You can still change what happens to the concern. What do you do?",
+      "choices": [
+        {
+          "id": "name-it-and-return",
+          "text": "Say you moved past her question too quickly. Ask which step the county directors described, name who checks it before the estimate locks, and when the room hears back.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "medium"
+          },
+          "consequence": "You acknowledge that you moved past the question and ask the division director to examine the intake workload with the program manager and two counties. You set the next briefing as the review point before the internal estimate deadline and identify how an unresolved material issue would be escalated. The question now has a route into the work without requiring the program manager to reassure you about the earlier exchange. A reported answer and its effect on the estimate are still needed to complete that follow-through.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You named your own response, in the room where it happened, and went back to the work question. The repair came from the person with the most power. Build on it by reporting the answer at the next briefing, whatever it turns out to be."
+            },
+            {
+              "style": "another-perspective",
+              "text": "You acknowledged your part and assigned examination of the concern without asking for reassurance. Follow through on the result rather than treating that acknowledgment as proof that speaking up now feels safe."
+            }
+          ],
+          "next": "d2-the-county-meeting"
+        },
+        {
+          "id": "check-in-afterward",
+          "text": "After the briefing, find the program manager, tell her you value her candor, and ask whether she feels comfortable raising concerns with you, so you know where things stand between you.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "She says she is comfortable raising concerns and thanks you, while no one has been assigned to check the county workload assumption. Her stated view is worth hearing, but it does not answer the estimate question or establish how every colleague experienced the briefing. You still need a plan for reviewing the evidence before the internal deadline.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Checking in can matter. Asking her to confirm she is comfortable puts her in the position of reassuring you. Returning to the question, in the room, would have shown her the concern counts."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Next time, try: “I moved past your question too fast. Here is who will check it, and when you will hear back.”"
+            }
+          ],
+          "next": "d2-the-county-meeting"
+        },
+        {
+          "id": "let-it-ride",
+          "text": "Let it ride. The division director owns the estimate, and stepping in now would undercut the director. Raise the county question with the director privately next week.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "You note a private follow-up for next week without telling the meeting when the concern will be checked or whether it can affect the estimate. The existing assumption remains in place for now, and the interval leaves less time before the internal deadline. A private discussion could still help, but it needs a defined decision route and an appropriate update to the people relying on the estimate.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Not wanting to undercut a director in public is a fair instinct. But asking who will check an assumption does not overrule anyone. It keeps the director responsible and the question alive."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The private follow-up has not been communicated to colleagues who need to understand the estimate’s status. Explain the relevant next step and its outcome without disclosing details that should remain private."
+            }
+          ],
+          "next": "d2-the-county-meeting"
+        }
+      ]
+    },
+    {
+      "id": "d2-the-county-meeting",
+      "recovery": false,
+      "setup": "Two days later, you attend the regular county directors’ meeting while the workload estimate and proposed start date remain open under the internal schedule. The commissioner has set the administration’s proposal direction of moving intake to counties; that position does not itself enact legislation or authorize implementation. The county chair asks whether comments can affect the proposal, recalling an earlier invitation that arrived after submission. Any unsupported estimate change or unresolved check from the briefing still needs attention within the proposal process.",
+      "prompt": "The county director wants to know whether input can still change anything. How do you answer?",
+      "choices": [
+        {
+          "id": "say-what-is-open",
+          "text": "Say plainly that moving intake to counties is decided. The workload estimate and start date are open: the program manager takes comments this week, and you will come back with results.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You explain the administration’s current proposal direction, the open workload and timing questions, and how the program manager will review comments before the internal deadline. Two directors offer intake data, and another asks whether the direction itself is open in this consultation; you explain that it is not within the current invitation. You distinguish that scope from the legislature’s authority and the process for escalating a material issue that may require leadership reconsideration. You commit to returning with what changed, what did not and why, without promising adoption of every suggestion.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You described the current invitation accurately and assigned a route for useful evidence. Return with the outcome, including rejected suggestions and any issue referred for leadership reconsideration."
+            },
+            {
+              "style": "another-perspective",
+              "text": "For county directors, spending staff time on comments that cannot matter is a real cost. Hearing where influence ends lets them decide what is worth sending."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When you ask for input, do you say what is already decided, or do you leave people to discover it later?"
+            }
+          ],
+          "next": "d3-the-cover-note"
+        },
+        {
+          "id": "promise-it-shapes",
+          "text": "Tell the county directors that their input will shape the final proposal, and that the administration wants to rebuild the trust the last round lost. Invite them to send any concerns at all.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "Several directors send comments about both workload and whether intake should move, although you have not explained that the administration’s direction is outside the current invitation. You also have not assigned a reviewer to extract the workload evidence before the internal estimate deadline. The comments still need examination and an accurate response about scope, rather than assuming the broad promise established confidence or useful participation.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "The warmth was real, and rebuilding trust is a good aim. A promise wider than your actual influence spends that trust. Naming what is open and what is not is less exciting and more credible."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "An invitation should explain what comments can affect, who reviews them and when. Correct an overbroad assurance promptly rather than assume participants will infer its limits from the eventual proposal."
+            }
+          ],
+          "next": "d3-the-cover-note"
+        },
+        {
+          "id": "listening-session-later",
+          "text": "Promise a listening session the first week of next month, with the program manager there to answer questions once details are final, and keep today to the update you prepared.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The county chair describes the proposed session as notice because it is scheduled after the current estimate and submission decisions. That session may explain the proposal and identify matters needing later escalation, but it cannot inform the earlier scheduled decision unless you change the process. You have not yet provided a route for county workload evidence to enter the open estimate window.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "A later session cannot supply input to an earlier decision without a change to the schedule or review process. Provide a route during the open window and explain how later material concerns would be escalated."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The chair has explicitly described the session as notice. Respond to that concern by clarifying timing and influence rather than claiming to know what all county directors conclude."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "Which of your current invitations arrive after the part people care about is already settled?"
+            }
+          ],
+          "next": "d3-the-cover-note"
+        },
+        {
+          "id": "anonymous-form",
+          "text": "Set up an anonymous online form for county staff to send concerns, so frontline workers can speak freely without their directors seeing, and promise nothing they write will be traced.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "Comments arrive before anyone has verified the form’s technical settings, access controls and handling against your promise of untraceable responses. You also have not assigned a timely reviewer, so the form does not establish how comments will affect the estimate. You need to correct the unsupported assurance, handle information already received through the applicable privacy process and define the review route before soliciting more responses.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "A private route can help. Promising anonymity before you know what the tool and its handling allow can mislead people. And any route needs a reader before the decision closes."
+            },
+            {
+              "style": "another-perspective",
+              "text": "An unsupported anonymity promise can affect what people disclose. Verify the limits before collecting more information and address existing responses through the appropriate privacy process."
+            }
+          ],
+          "next": "d3-the-cover-note"
+        }
+      ]
+    },
+    {
+      "id": "d3-the-cover-note",
+      "recovery": false,
+      "setup": "The proposal is ready to go to the deputy commissioner. The division director drafts a cover note that ends, “The administration has a strong speak-up culture. Every concern raised during development was resolved.” You know the record is mixed. There was the county workload question in the briefing, there were the county directors’ questions about whether input was real, and a few questions arrived after the estimate locked. Some have answers. At least one does not. The deputy commissioner reads these notes closely.",
+      "prompt": "What do you send with the proposal?",
+      "choices": [
+        {
+          "id": "say-what-changed",
+          "text": "Rewrite the note: which concerns changed the proposal, which were not adopted and why, and which remain open and with whom. Drop the claim about everyone’s experience and the word “resolved.”",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The revised note distinguishes verified changes, suggestions not adopted with reasons, and open questions with responsible staff and review dates. It states the actual status of the county workload check, including any gap left by an earlier decision, without inventing a completed analysis. The deputy commissioner requests discussion of an open item before approving the proposal, and the program manager can see how her question was represented. Contributors still need appropriate updates on the resulting decisions, beyond the note sent upward.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You kept the progress and the gaps in the same account, and you let the record speak instead of a claim about how people feel. Build on it by telling the people who raised concerns what happened to them, not only the deputy commissioner."
+            },
+            {
+              "style": "another-perspective",
+              "text": "An accurate open-item account lets the deputy commissioner assess uncertainty before approval. It does not guarantee a particular decision, but avoids presenting a gap as a completed review."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What does it cost, at your level, to report a mixed result as a clean one?"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "keep-the-upbeat-note",
+          "text": "Keep the division director’s note mostly as written. The legislative session is close, a confident summary protects the proposal’s momentum, and the open items can be handled quietly at the division level.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The proposal is submitted with a statement that every concern was resolved, although at least one material question remains open. The deputy commissioner receives neither that limitation nor a clear account of who will address it and when. The summary therefore misstates the decision record regardless of whether colleagues see it or how they react.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Protecting momentum before a session is a real pressure, and a confident note can feel like support for the team. But a claim the record does not support is not confidence. The people who raised the open items will know."
+            },
+            {
+              "style": "compare-coach",
+              "text": "Compare this with a note that says what changed, what did not and why, and what remains open. It is less polished and more useful to the person who has to defend the proposal."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "rank-divisions",
+          "text": "Add a table ranking each division by how many concerns its staff raised this quarter, so the deputy commissioner can see where people speak up and where leaders need coaching.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The table compares concern counts without accounting for workload, opportunities to raise issues or differences in how staff record them. One director asks whether every question should now be entered as a concern, illustrating that the counting rule itself needs definition. The ranking does not establish which division has a safer environment, nor does it explain what happened to the unresolved proposal questions.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Counts of concerns have several explanations. A rise can mean more access or a new problem; a fall can mean improvement or silence. Tracing what happened to particular concerns tells you more."
+            },
+            {
+              "style": "another-perspective",
+              "text": "For division directors, a ranking turns speaking up into a target. Staff may notice their questions are now being counted, which is not the same as being answered."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "leave-it-out",
+          "text": "Cut the closing lines and send only the proposal. Tell the division director to brief the deputy commissioner on any open items at next month’s review, once the numbers are approved.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "You remove the unsupported claim but send the proposal without the open-item account needed to assess its current assumptions. The division director is assigned a later briefing, after the planned approval, so the deputy commissioner does not receive that context at the scheduled decision point. Later review or amendment may still be possible, but postponement leaves the present submission incomplete.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Removing the overstated claim was a good instinct, and naming who will brief the open items is a start. A briefing after approval arrives too late to shape it; the deputy commissioner needs the open items in hand before deciding."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "Where, at your level, do you say what changed because someone spoke up? If nowhere, how would staff know?"
+            }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Using your first response, from the most senior chair, to keep a concern inside a decision",
+    "Naming your own response when you moved past a question, and returning to it in the same room",
+    "Saying plainly what is decided and what is still open before asking partners for input",
+    "Giving every input route a named reader, a timeline and a return",
+    "Reporting a mixed record, open items included, without claiming how everyone feels"
+  ],
+  "this_week": [
+    "Before your next briefing, write down which part of the decision is still open, and say it at the start.",
+    "The next time a concern lands in a meeting you chair, ask one question about its substance before anyone responds to its tone.",
+    "Reread the last summary you sent up. Replace any sentence that claims how people feel with what happened to a concern.",
+    "Tell one group you asked for input what changed because of it, what did not, and why."
+  ],
+  "sources": [
+    "dc-t13-creating-psychological-safety-as-a-leader--notice-what-your-response-makes-possible",
+    "dc-t13-creating-psychological-safety-as-a-leader--design-participation-before-the-decision-closes",
+    "dc-t13-creating-psychological-safety-as-a-leader--review-your-leadership-response-and-refine-it",
+    "dc-l74-building-psychological-safety-on-teams--review-speaking-up-practices-without-ranking-emplo",
+    "the-fearless-organization-creating-psychological-safety-in-the-workplace-for-lea",
+    "gc-respectful-workplace--psychological-safety-as-team-practices",
+    "psychological-safety-and-repair-practices-not-personality"
+  ]
+}

@@ -1,0 +1,1034 @@
+{
+ "id": "standalone-practice",
+ "name": "Standalone practice courses",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 40,
+ "items": [
+  {
+   "id": "language-access-plan",
+   "kind": "course",
+   "title": "A Language Access Plan You Can Walk",
+   "level": "intermediate",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "acceptance-in-dhs-work",
+   "kind": "course",
+   "title": "Acceptance in DHS Work",
+   "level": "foundational",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "accessibility-as-leadership-responsibility",
+   "kind": "course",
+   "title": "Accessibility as Leadership Responsibility",
+   "level": "advanced",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "anti-racism-resource",
+   "kind": "course",
+   "title": "Anti-Racism as Ordinary Work",
+   "level": "intermediate",
+   "topic": "race-and-talking-about-race",
+   "competency": "leading-outside",
+   "skill": "anti-racism",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s89-talking-about-race-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "brain-injury-and-complex-disability",
+   "kind": "course",
+   "title": "Brain Injury and Complex Disability",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "career-mentorship-and-sponsorship",
+   "kind": "course",
+   "title": "Career Mentorship and Sponsorship",
+   "level": "intermediate",
+   "topic": "mentoring-career-growth-and-coaching",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t94-mentoring-and-peer-learning",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "change-management-bringing-people-along",
+   "kind": "course",
+   "title": "Change Management: Bringing People Along",
+   "level": "advanced",
+   "topic": "leading-change-and-responding-to-resistance",
+   "competency": "leading-others",
+   "skill": "change management",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-l80-understanding-and-responding-to-resistance-to-eq",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "conflict-at-work",
+   "kind": "course",
+   "title": "Conflict at Work — Resolving Disagreements and Getting Support",
+   "level": "intermediate",
+   "topic": "conflict-across-cultures",
+   "competency": "leading-others",
+   "skill": "conflict resolution",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s85-navigating-conflict-across-difference",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "critical-incidents-in-the-work",
+   "kind": "course",
+   "title": "Critical Incidents in the Work",
+   "level": "intermediate",
+   "topic": "the-minnesota-disability-service-system",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dsd-01-minnesota-service-system",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-broker-as-a-role",
+   "kind": "course",
+   "title": "Cultural Broker as a Role",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-humility-vs-checklist",
+   "kind": "course",
+   "title": "Cultural Humility vs. a Checklist",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "culture-without-theater",
+   "kind": "course",
+   "title": "Culture Without Theater",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 12,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "dhs-equity-analysis-toolkit",
+   "kind": "course",
+   "title": "DHS Equity Analysis Toolkit",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "starting_point",
+   "alignment": "aligns",
+   "sequence": 13,
+   "all_job_families": true,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "disability-and-language",
+   "kind": "course",
+   "title": "Disability and Language Together",
+   "level": "foundational",
+   "topic": "disability-language-and-etiquette",
+   "competency": "leading-with-deai",
+   "skill": "accessibility; creating a culture of inclusion",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 14,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s13-person-first-and-identity-first-language",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "employee-viewpoint-and-wellbeing-surveys",
+   "kind": "course",
+   "title": "Employee Viewpoint and Well-Being Surveys",
+   "level": "intermediate",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "adaptability",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 15,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s100-caring-for-yourself-while-doing-equity-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "employment-first-and-economic-inclusion",
+   "kind": "course",
+   "title": "Employment First and Economic Inclusion",
+   "level": "intermediate",
+   "topic": "employment-first",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 16,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s25-employment-first-for-staff",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "equal-opportunity-in-employment",
+   "kind": "course",
+   "title": "Equal Opportunity in Employment — the Door and the Lens",
+   "level": "foundational",
+   "topic": "protected-classes-and-civil-rights-law",
+   "competency": "job-knowledge",
+   "skill": "applying federal and state rules",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 17,
+   "all_job_families": true,
+   "job_families": [
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s7-protected-classes-under-the-minnesota-human-righ",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-inclusion-leadership-and-systems",
+   "kind": "course",
+   "title": "Equity and Inclusion: Leadership and Systems",
+   "level": "advanced",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-organization",
+   "skill": "advocacy; influence; strategic planning",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 18,
+   "all_job_families": true,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-l6-accountability-without-blame-tracking-equity-com",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-champion-contribution-workflow",
+   "kind": "course",
+   "title": "Equity Champion Contribution Workflow",
+   "level": "intermediate",
+   "topic": "your-role-in-equity-and-where-to-get-help",
+   "competency": "leading-self",
+   "skill": "integrity; self-awareness",
+   "priority": "reference",
+   "alignment": "needs_revision",
+   "sequence": 19,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s6-your-role-in-equity-whatever-your-job",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-centered-leadership",
+   "kind": "course",
+   "title": "Equity-Centered Leadership",
+   "level": "advanced",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-organization",
+   "skill": "advocacy; influence; strategic planning",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 20,
+   "all_job_families": true,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-l6-accountability-without-blame-tracking-equity-com",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "facilitators-guide-equity-inclusion-curriculum",
+   "kind": "course",
+   "title": "Facilitator’s Guide: Leading the Equity and Inclusion Curriculum",
+   "level": "advanced",
+   "topic": "building-a-learning-culture",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "reference",
+   "alignment": "needs_revision",
+   "sequence": 21,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l97-building-an-equity-learning-culture",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "family-and-natural-support-systems",
+   "kind": "course",
+   "title": "Family and Natural Support Systems",
+   "level": "advanced",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 22,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s32-how-culture-shapes-views-of-disability",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "from-noticing-to-shifting",
+   "kind": "course",
+   "title": "From Noticing to Shifting",
+   "level": "intermediate",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 23,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "health-wellness-and-safety",
+   "kind": "course",
+   "title": "Health, Wellness, and Safety",
+   "level": "intermediate",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "adaptability",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 24,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s100-caring-for-yourself-while-doing-equity-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "how-it-shows-up-in-minnesota-human-services",
+   "kind": "course",
+   "title": "How It Shows Up in Minnesota Human Services",
+   "level": "intermediate",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "getting-work-done",
+   "skill": "anti-racism; continuous improvement",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 25,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s5-how-systems-create-unequal-outcomes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "intercultural-competence-without-a-score",
+   "kind": "course",
+   "title": "Intercultural Competence without a Score",
+   "level": "foundational",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 26,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "intercultural-conflict-styles",
+   "kind": "course",
+   "title": "Intercultural Conflict Styles at a DHS Desk",
+   "level": "intermediate",
+   "topic": "conflict-across-cultures",
+   "competency": "leading-others",
+   "skill": "conflict resolution",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 27,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s85-navigating-conflict-across-difference",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "job-design-and-the-posting",
+   "kind": "course",
+   "title": "Job Design and the Posting",
+   "level": "intermediate",
+   "topic": "hiring-and-selection",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 28,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-l53-reducing-bias-in-hiring-and-selection",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "language-access-as-a-design",
+   "kind": "course",
+   "title": "Language Access as a Design",
+   "level": "intermediate",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 29,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "lgbtq-inclusion-in-disability-services",
+   "kind": "course",
+   "title": "LGBTQ+ Inclusion in Disability Services",
+   "level": "intermediate",
+   "topic": "inclusive-language-pronouns-and-lgbtq-inclusion",
+   "competency": "leading-with-deai",
+   "skill": "pronouns",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 30,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s77-inclusive-language-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "mobility-acting-promotion",
+   "kind": "course",
+   "title": "Mobility, Acting, and Promotion",
+   "level": "intermediate",
+   "topic": "performance-assignments-and-promotion",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 31,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t91-recognition-that-is-fair-and-meaningful",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "neurodiversity-and-cognitive-difference",
+   "kind": "course",
+   "title": "Neurodiversity and Cognitive Difference",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 32,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s16-non-apparent-disabilities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "onboarding-and-first-90-days",
+   "kind": "course",
+   "title": "Onboarding and the First 90 Days",
+   "level": "intermediate",
+   "topic": "onboarding",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 33,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "gc-new-supervisor-inclusive-leadership",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "outcomes-not-intentions",
+   "kind": "course",
+   "title": "Outcomes, Not Intentions",
+   "level": "intermediate",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "getting-work-done",
+   "skill": "anti-racism; continuous improvement",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 34,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s5-how-systems-create-unequal-outcomes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "performance-and-development",
+   "kind": "course",
+   "title": "Performance and Development",
+   "level": "intermediate",
+   "topic": "performance-assignments-and-promotion",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 35,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t91-recognition-that-is-fair-and-meaningful",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "plain-language-in-human-services",
+   "kind": "course",
+   "title": "Plain Language in Human Services",
+   "level": "foundational",
+   "topic": "plain-language",
+   "competency": "job-knowledge",
+   "skill": "technical writing",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 36,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s55-plain-language-basics",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "screening-and-selection",
+   "kind": "course",
+   "title": "Screening and Selection",
+   "level": "intermediate",
+   "topic": "hiring-and-selection",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 37,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-l53-reducing-bias-in-hiring-and-selection",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "somali-minnesota-brief",
+   "kind": "course",
+   "title": "Somali Minnesota — a Brief, not a Capsule",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "aligns",
+   "sequence": 38,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "sf-unconscious-bias-everyday-decisions",
+   "kind": "course",
+   "title": "Sound Judgment in Everyday Decisions",
+   "level": "intermediate",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 39,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "sourcing-and-outreach",
+   "kind": "course",
+   "title": "Sourcing and Outreach",
+   "level": "intermediate",
+   "topic": "hiring-and-selection",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "retire_candidate",
+   "alignment": "needs_revision",
+   "sequence": 40,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-l53-reducing-bias-in-hiring-and-selection",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "stay-and-exit-interviews",
+   "kind": "course",
+   "title": "Stay Interviews and Exit Interviews",
+   "level": "intermediate",
+   "topic": "retention-age-and-the-employee-life-cycle",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 41,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t100-keeping-culture-strong-through-turnover-and-chan",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "teams-in-minimization",
+   "kind": "course",
+   "title": "Teams in Minimization",
+   "level": "intermediate",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 42,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "employee-life-cycle-as-a-system",
+   "kind": "course",
+   "title": "The Employee Life Cycle as a System",
+   "level": "advanced",
+   "topic": "retention-age-and-the-employee-life-cycle",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 43,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t100-keeping-culture-strong-through-turnover-and-chan",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "the-record",
+   "kind": "course",
+   "title": "The Record",
+   "level": "intermediate",
+   "topic": "performance-assignments-and-promotion",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 44,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t91-recognition-that-is-fair-and-meaningful",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "what-minimization-does-in-dhs-work",
+   "kind": "course",
+   "title": "What Minimization Does in DHS Work",
+   "level": "foundational",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 45,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "working-with-an-interpreter",
+   "kind": "course",
+   "title": "Working with an Interpreter",
+   "level": "intermediate",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "retire_candidate",
+   "alignment": "aligns",
+   "sequence": 46,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

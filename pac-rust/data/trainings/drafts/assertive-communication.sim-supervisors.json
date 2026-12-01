@@ -1,0 +1,300 @@
+{
+  "intro_by": "C2",
+  "intro": "If you supervise a team, your request for input carries your power with it, and silence in your meetings can mean many things. I have learned to check what chance people actually had to respond before I decide what their quiet means. Here, you introduce a new routine, keep an expectation clear in a one-to-one and hear a concern that you are required to pass on.",
+  "cast": [
+    { "role": "field-team-member", "label": "the field team member", "portrait": "C8" },
+    { "role": "intake-worker", "label": "the intake worker", "portrait": "C6" },
+    { "role": "office-team-member", "label": "the office team member", "portrait": "C4" },
+    { "role": "colleague", "label": "the colleague", "portrait": "C5" }
+  ],
+  "version": "supervisors",
+  "level": "intermediate",
+  "title": "The New Intake Routine",
+  "learner_role": "You are a Human Services Supervisor with nine staff. Your team handles intake for a regional program. Some staff work in the office, and three spend most days on field visits. You run the weekly team meeting, hold one-to-ones, assign work and set the team's routines.",
+  "background": "You are proposing a new routine for assigning intake cases. You emailed the draft on Monday. The three field staff were out on visits all week and opened it only this morning, an hour before Thursday's team meeting. On this team, you decide the routine. Your email said you wanted the team's concerns before it starts in two weeks.",
+  "start": "d1-team-meeting",
+  "decisions": [
+    {
+      "id": "d1-team-meeting",
+      "recovery": false,
+      "setup": "At Thursday's meeting, you walk through the draft routine. The office staff ask how cases will rotate. The field team member says, “I only saw this an hour ago.” When you ask, “Any concerns before it starts in two weeks?”, the three field staff say nothing. One of the office staff says, “Looks good to me.”",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d1-fix-the-gap",
+          "text": "“The field staff got this an hour ago, and that's mine to fix. The case rotation is still open. Send me concerns in writing by Tuesday, or ask for a one-to-one.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The field team member nods and says she will read it properly tonight. By Tuesday, two of the field staff have written to you. One points out that the rotation would assign new cases on the days field staff are out on visits. You change that part of the draft and tell the team what changed, and why.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You named the preparation gap as yours, said what was still open and offered ways to respond that did not depend on speaking up in the room. Build on it by telling the team what changed because of their notes, as you did." },
+            { "style": "another-perspective", "text": "To the field staff, a question asked an hour after they first saw the draft may not have felt like a real chance. Their silence told you about the timing, not their view." },
+            { "style": "feed-forward", "text": "Next time, send drafts so everyone has the same time to read them, and say in the invitation what input can still change." }
+          ],
+          "next": "d2-one-to-one"
+        },
+        {
+          "id": "d1-go-around",
+          "text": "“Let's go around the table so we hear from everyone. Field staff, why don't you start, since you haven't said much yet. Just one concern each, even a small one.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "medium" },
+          "consequence": "The field team member says she would need to read it properly first. The second field staff member offers a small point about a form's wording. The third says he has no concerns. Each spoke because you asked, in front of everyone, about a draft they had barely read. You now have three answers and little information.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Making sure everyone gets a turn is a fair instinct, and it can help in some meetings. Here it asked people to perform a response to something they had not had time to read." },
+            { "style": "compare-coach", "text": "A stronger move fixes the preparation gap first, then offers a written or one-to-one route with a date." },
+            { "style": "another-perspective", "text": "To the field team member, being called on first after saying she had just seen it may feel like being asked to prove she was paying attention." }
+          ],
+          "next": "r1-before-close"
+        },
+        {
+          "id": "d1-silence-is-yes",
+          "text": "“Great. Since nobody has concerns, let's lock it in and start in two weeks as planned. If anything comes up once it's running, you can always come and find me.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The meeting moves toward the next item. The routine is now set on the strength of silence from three people who had seen the draft for an hour. If they have concerns, they will have to raise them against a decision rather than into a draft.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Reading no objections as agreement is a very common habit in meetings. Silence is incomplete evidence, and here you already knew why it might be quiet." },
+            { "style": "compare-coach", "text": "A stronger move names the preparation gap, keeps the draft open and offers a way to respond by a date." },
+            { "style": "reflective-prompt", "text": "What would the field staff have needed in order to tell you no?" }
+          ],
+          "next": "r1-before-close"
+        },
+        {
+          "id": "d1-shelve-it",
+          "text": "“Since the field staff haven't had time, let's put the routine on hold until everyone has read it properly. We can come back to it at a future meeting once things settle down.”",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "low" },
+          "consequence": "The team looks relieved, and the meeting moves toward the next item. The preparation gap is acknowledged, but nobody knows when the routine will come back, how to send a concern or what is still open. The two-week start has quietly become no start date at all.",
+          "feedback": [
+            { "style": "compare-coach", "text": "You noticed the gap, which mattered. The gap is that nothing replaced the plan. A stronger move keeps a date, says what is open and names how to respond." },
+            { "style": "another-perspective", "text": "To the office staff who were ready to start, an open-ended hold may look like the routine was dropped." },
+            { "style": "feed-forward", "text": "Try: “Concerns in writing by Tuesday. I'll tell everyone Wednesday what changed and whether the start date holds.”" }
+          ],
+          "next": "r1-before-close"
+        }
+      ]
+    },
+    {
+      "id": "r1-before-close",
+      "recovery": true,
+      "setup": "Before the meeting ends, you look at your notes. The field staff have had the draft for an hour. Nobody has heard what in the routine is still open to change, by when, or how a concern can reach you if someone would rather not raise it here.",
+      "prompt": "Do you add anything before the meeting closes?",
+      "choices": [
+        {
+          "id": "r1-name-it",
+          "text": "“Before we close: the field staff got the draft late, and that's mine to fix. The rotation is still open. Send concerns in writing by Tuesday, or ask for a one-to-one.”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The field team member says she will send a note. By Tuesday, two field staff have written. One points out that the rotation would assign new cases on the days field staff are out on visits. You change that part and tell the team what changed. Your first answer is still part of what they saw. The close gave them a real way to respond.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You owned the preparation gap, said what was open and gave two ways to respond with a date. Build on it by offering those routes when you first ask, not at the end." },
+            { "style": "another-perspective", "text": "To the field staff, a written route by Tuesday lets them answer after reading the draft, not before." }
+          ],
+          "next": "d2-one-to-one"
+        },
+        {
+          "id": "r1-close-as-is",
+          "text": "Close the meeting as it stands. You asked for concerns, everyone had their chance to speak, and anyone who has something to raise knows where to find you on any given day.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The meeting ends. The field staff leave with a draft they have barely read and no clear way to respond to it. If the rotation has a problem for people on field visits, you will find out once the routine is running.",
+          "feedback": [
+            { "style": "compare-coach", "text": "An open door is a real offer, and it still asks people to come to you against a decision. A stronger move names what is open and how to respond by a date." },
+            { "style": "reflective-prompt", "text": "Who on your team is most likely to use “find me any time,” and who is least likely?" }
+          ],
+          "next": "d2-one-to-one"
+        }
+      ]
+    },
+    {
+      "id": "d2-one-to-one",
+      "recovery": false,
+      "setup": "The next week, in a one-to-one, you tell the intake worker that his last two case summaries came in after the team's Thursday deadline, and that both case reviews had to move a week. He is usually ahead of his work. He looks down and says, “Thursdays are hard for me right now.” He does not say more.",
+      "prompt": "What do you say next?",
+      "choices": [
+        {
+          "id": "d2-no-reason-needed",
+          "text": "“You don't need to tell me why. The reviews do need summaries the day before. Would a different deadline day work, or is something else more useful?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "He looks up. He says Wednesday afternoons would work better. You agree to try a Wednesday deadline for a month and to check in after the second review. He does not explain Thursdays, and you do not ask. The expectation is as clear as it was, and the arrangement now fits.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You kept the expectation clear and made room for a change without asking for his reasons. Build on it by checking in after the second review, as you agreed." },
+            { "style": "another-perspective", "text": "To the intake worker, being asked why can feel like a test to pass before help is offered. Hearing that he did not need to explain let him answer the practical question." },
+            { "style": "reflective-prompt", "text": "When someone gives you part of a reason, what do you usually do with the rest of it?" }
+          ],
+          "next": "d3-after-the-meeting"
+        },
+        {
+          "id": "d2-ask-whats-wrong",
+          "text": "“I'm glad you told me. What's going on with Thursdays? If I understand what's behind it, I can work out what kind of support would make the most sense for you.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "He hesitates. “It's a family thing,” he says, and stops. The conversation has moved from the deadline to his private life, and he is now deciding how much to tell his supervisor in order to be helped. The deadline is still unsettled.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting to understand so you can help is a caring instinct. Asking why turns his private life into the price of support." },
+            { "style": "compare-coach", "text": "A stronger move says he does not need to explain, restates what the reviews need and asks what would work." },
+            { "style": "another-perspective", "text": "To someone who reports to you, a supervisor's question about what is behind something is hard to decline, however kindly it is asked." }
+          ],
+          "next": "r2-ten-minutes"
+        },
+        {
+          "id": "d2-deadline-is-deadline",
+          "text": "“I understand, but Thursday is the team's deadline, and everyone has hard weeks. I need the summaries on time from now on, without the reviews having to move again.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "He says, “It's fine. I'll just stay late.” The expectation is clear. What he told you about Thursdays has been set aside, and staying late is now his plan for a problem the two of you have not looked at together.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Holding a team standard steady is part of the job, and the standard was fair. The reply closed the opening he gave you to find something that works." },
+            { "style": "compare-coach", "text": "A stronger move keeps the expectation and asks what would make it workable, without asking why." },
+            { "style": "reflective-prompt", "text": "Is “It's fine. I'll just stay late” a plan you both agreed to?" }
+          ],
+          "next": "r2-ten-minutes"
+        },
+        {
+          "id": "d2-drop-it",
+          "text": "“Oh, don't worry about it, then. The reviews can move when they need to, and I'd rather you weren't stressed about a deadline. Just get the summaries in when you can.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "He thanks you, looking relieved. The reviews no longer have a reliable date, and the colleagues who prepare for them will now plan around summaries that may or may not arrive. The expectation you came in to make clear has disappeared.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Easing pressure on someone who seems to be struggling is kind. Dropping the expectation is not the same as making room for him." },
+            { "style": "compare-coach", "text": "A stronger move keeps what the reviews need and changes how he meets it, such as a different deadline day." },
+            { "style": "another-perspective", "text": "To the colleagues who depend on the reviews, the change shows up as a moving date nobody explained." }
+          ],
+          "next": "r2-ten-minutes"
+        }
+      ]
+    },
+    {
+      "id": "r2-ten-minutes",
+      "recovery": true,
+      "setup": "There are ten minutes left in the one-to-one. Neither the deadline nor what would make it workable for the intake worker has been settled in a way that both of you can rely on.",
+      "prompt": "What do you do with the time?",
+      "choices": [
+        {
+          "id": "r2-come-back",
+          "text": "“Let me come back to this. You don't need to tell me why. The reviews need summaries the day before. Would a different day work for you?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "He thinks, then says Wednesday afternoons would work. You agree to try it for a month and to check in after the second review. Whatever he chose to share earlier stays with him. You both leave with an expectation and an arrangement you can rely on.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You returned to the conversation, took the question of reasons off the table and kept the expectation. Build on it by checking in as agreed." },
+            { "style": "another-perspective", "text": "To the intake worker, the second answer made it clear that keeping the job's standard and keeping his privacy can go together." }
+          ],
+          "next": "d3-after-the-meeting"
+        },
+        {
+          "id": "r2-leave-it",
+          "text": "Leave it there. He has heard what you needed to say, he knows his own situation best, and adding more to the conversation right now could feel like piling on.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The one-to-one ends. Whether the next summary arrives on time depends on a plan neither of you has said out loud. If it is late again, the next conversation will start from a third missed date instead of a workable one.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Not piling on is a fair concern. One question about what would work is not piling on; it is the part still missing." },
+            { "style": "reflective-prompt", "text": "What would each of you say, right now, the next deadline is?" }
+          ],
+          "next": "d3-after-the-meeting"
+        }
+      ]
+    },
+    {
+      "id": "d3-after-the-meeting",
+      "recovery": false,
+      "setup": "After the next team meeting, the office team member asks to speak with you. In the meeting, he disagreed with part of the intake routine. He says that afterward, in front of two others, the colleague told him, “People from your country always argue.” He adds, “She's just very direct. I don't want to make a big deal of it.”",
+      "prompt": "How do you respond?",
+      "choices": [
+        {
+          "id": "d3-report-it",
+          "text": "“Thank you for telling me. A comment about national origin is one I have to report to HR right away. I can't keep it between us. What do you need now?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "He says he understands, though he wishes it could stay small. He asks what happens next. You tell him what you know: you report it, the agency's procedures apply from there, and you will not look into it yourself. You also tell him his disagreement in the meeting was welcome. That afternoon, you report it to HR and follow the procedures you are assigned.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You thanked him, were honest about what you must do and could not promise, and asked what he needs. Build on it by keeping his disagreement in the meeting clearly separate from the comment: one was ordinary work, the other goes to HR." },
+            { "style": "another-perspective", "text": "To the office team member, “I don't want to make a big deal of it” may protect him from being seen as the problem. Hearing that the report is your duty, not his escalation, can lift some of that weight." },
+            { "style": "reflective-prompt", "text": "What would make it easier for someone on your team to bring you a concern like this?" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-honor-his-wish",
+          "text": "“I'll respect that it's your call. I won't take it further, but I'll have a quiet word with her about how her directness comes across, so it doesn't happen again.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "He looks relieved and thanks you. A comment about his national origin has been turned into a question about the colleague's communication style, and your duty to report it has been set aside on his behalf. A quiet word, however kindly meant, starts an inquiry that is not yours to run.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Respecting what a person asks for is usually right, and his wish matters. This is a case where your role carries a duty his wish cannot waive." },
+            { "style": "compare-coach", "text": "A stronger move is honest that you must report it, explains what you will and will not do, and asks what he needs." },
+            { "style": "another-perspective", "text": "To others who heard the comment, a quiet word may look like nothing happened." }
+          ],
+          "next": "r3-what-happens-now"
+        },
+        {
+          "id": "d3-style-difference",
+          "text": "“She's direct with everyone, so I doubt she meant it the way it sounded. Disagreements in meetings can get heated. Would it help if the two of you talked it through with me?”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "He says, “Maybe,” and looks away. The comment has been explained as a communication style, and he has been offered a meeting with the person who made it. What he brought you as a comment about his national origin is now being handled as a misunderstanding.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Looking for the least harmful reading is a common way to keep a team calm. A communication style does not explain or excuse a comment about where someone is from." },
+            { "style": "compare-coach", "text": "A stronger move reports it, does not decide what she meant and does not ask him to work it out with her." },
+            { "style": "another-perspective", "text": "To the office team member, a joint conversation with the person who made the comment may feel like being asked to defend himself." }
+          ],
+          "next": "r3-what-happens-now"
+        },
+        {
+          "id": "d3-check-first",
+          "text": "“Thank you. Before I do anything, let me quietly ask the two people who heard it what they remember, so whatever happens next rests on more than one account.”",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "He nods slowly, unsure whether he has started something he cannot stop. Asking witnesses on your own begins an investigation that belongs to the agency's process, and the report you are required to make right away is now waiting on it.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting to be fair to everyone before acting is a careful instinct. The duty to report does not wait for proof." },
+            { "style": "compare-coach", "text": "A stronger move reports what you were told right away and leaves finding out what happened to the people assigned to do it." },
+            { "style": "reflective-prompt", "text": "What would your questions to the two witnesses signal to them, and to the colleague?" }
+          ],
+          "next": "r3-what-happens-now"
+        }
+      ]
+    },
+    {
+      "id": "r3-what-happens-now",
+      "recovery": true,
+      "setup": "The office team member is still standing at your desk. “So what happens now?” he asks. Nothing has been reported yet, and you have not said anything to the colleague or to anyone who heard the comment.",
+      "prompt": "What do you tell him?",
+      "choices": [
+        {
+          "id": "r3-correct-it",
+          "text": "“I need to correct what I said. I have to report a comment about national origin to HR right away, and I won't look into it myself. What do you need?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "He is quiet, then says he understands. You explain that the agency's procedures apply from here, and that his disagreement in the meeting was welcome. You report it to HR that afternoon and follow the procedures you are assigned. Your first answer is still part of what he heard. The second one was accurate.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You corrected yourself in the same conversation, named your duty plainly and turned back to what he needs. Build on it by knowing before the next time exactly how to reach HR or the agency Affirmative Action Officer." },
+            { "style": "another-perspective", "text": "To him, a supervisor who corrects course out loud is easier to trust with the next concern." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "r3-keep-your-word",
+          "text": "Keep to what you said for now. He asked you not to make a big deal of it, and going against his wishes in the same conversation could cost his trust in you.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "He leaves. The comment has not been reported, and your duty to report it right away has not changed because he asked for something else. If it happens again, he will have learned that bringing it to you did not lead anywhere.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Keeping your word matters, and here the earlier promise was not yours to make. A stronger move corrects it now and explains why." },
+            { "style": "reflective-prompt", "text": "What will his trust rest on if the comment happens again?" }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Fixing an unequal chance to prepare before reading silence as agreement",
+    "Offering written and one-to-one routes that do not depend on speaking up in the room",
+    "Keeping an expectation clear while making room for a change, without asking for reasons",
+    "Not treating “It's fine” as a plan both people agreed to",
+    "Reporting a national-origin comment right away, without investigating it or explaining it as a communication style",
+    "Keeping respectful disagreement separate from a comment that goes to HR"
+  ],
+  "this_week": [
+    "Before you ask your team for concerns, check that everyone had the material with the same time to read it.",
+    "In your next request for input, say what is still open, by when, and two ways to respond.",
+    "When someone gives you part of a reason, try: “You don't need to tell me why. What would help?”",
+    "Find out how to reach HR and the agency Affirmative Action Officer for your area, and keep it where you can find it quickly."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-t64-feedback-across-power-differences",
+    "dc-t64-feedback-across-power-differences--notice-authority-without-turning-it-into-a-persona",
+    "dc-t64-feedback-across-power-differences--make-room-for-a-point-rather-than-demand-a-perform",
+    "dc-t64-feedback-across-power-differences--retain-actual-responsibilities-without-making-feed",
+    "dc-i33-direct-and-indirect-communication--recognize-a-possible-refusal-without-demanding-a-p",
+    "dc-i72-intercultural-conflict-styles--bridge-an-approach-while-retaining-the-concern-and"
+  ]
+}

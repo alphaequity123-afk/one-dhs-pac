@@ -1,0 +1,46 @@
+{
+  "executive": {
+    "functions": "Set direction, coordinate agency priorities, assess organization-wide risks and consider evidence for leadership decisions.",
+    "boundary": "Distinguish strategic recommendations from delegated decision authority; confirm the responsible office and applicable requirements."
+  },
+  "managers": {
+    "functions": "Coordinate program operations, people, resources and implementation; consider how a proposed change affects services and staff.",
+    "boundary": "Confirm delegated authority, budget and staffing responsibilities, consultation and approval processes."
+  },
+  "supervisors": {
+    "functions": "Support day-to-day team work, communicate expectations, coordinate participation and respond to concerns within supervisory responsibilities.",
+    "boundary": "Do not infer disciplinary, complaint or hiring authority; identify formal channels and verify responsibilities."
+  },
+  "policy-program": {
+    "functions": "Analyze policy or program questions, prepare guidance, coordinate stakeholders and examine service implementation.",
+    "boundary": "Distinguish settled requirements from draft options and confirm policy ownership and authorization."
+  },
+  "licensing-integrity": {
+    "functions": "Review information, conduct oversight or investigate concerns using role-specific criteria and evidence.",
+    "boundary": "Do not infer investigative powers or findings; verify jurisdiction, due process, records and applicable procedures."
+  },
+  "eligibility-public": {
+    "functions": "Explain information, support access and respond to questions related to public services or eligibility.",
+    "boundary": "Verify program-specific eligibility, available options and individual decision authority; do not decide for the person."
+  },
+  "data-research": {
+    "functions": "Frame research and evaluation questions, analyze information, communicate findings and identify evidence limitations.",
+    "boundary": "Avoid assuming a dataset, method, causal effect, approval authority or access permission."
+  },
+  "finance-contracts": {
+    "functions": "Support budgeting, accounting, contracts, grants or procurement and review proposed uses of resources.",
+    "boundary": "Confirm fiscal, procurement, grant and contract rules and decision authority before implementation."
+  },
+  "enterprise-services": {
+    "functions": "Provide specialist support such as legal, appeals, human resources, communications, equity or training.",
+    "boundary": "These specialties differ substantially; ask which function applies and avoid assuming professional authority."
+  },
+  "admin-support": {
+    "functions": "Support administrative workflows, scheduling, communications or customer-facing service.",
+    "boundary": "Avoid assuming authority to interpret policy, determine eligibility, decide a case or commit resources."
+  },
+  "technology-partners": {
+    "functions": "Design, build, secure, operate and improve accessible technology with program staff and people who use services.",
+    "boundary": "Distinguish technical recommendations from program, policy, data-access and deployment authority. Do not assume DHS employment, access permissions or a particular technology stack."
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "intro_by": "C5",
+  "intro": "If you analyze data, people often want one clear number, and you know what the data can and cannot carry. I have felt the pull to soften a limit until it disappears, or to let a senior leader's summary stand because correcting it felt risky. Here, you practice saying plainly what the data shows, checking what a community partner means, and raising a concern with someone who has more authority than you.",
+  "cast": [
+    { "role": "program-director", "label": "the program director", "portrait": "C4" },
+    { "role": "research-manager", "label": "your research manager", "portrait": "C8" },
+    { "role": "advisory-member", "label": "the advisory group member", "portrait": "C1" }
+  ],
+  "version": "data-research",
+  "level": "intermediate",
+  "title": "The Headline Number",
+  "learner_role": "You are a Management Analyst on a DHS research and evaluation team. You do not supervise anyone. Your research manager supervises you and sets your priorities. The program director runs the program you are evaluating and asked for the analysis. A community advisory group reviews draft results before they go into the final report.",
+  "background": "You are evaluating a fictional outreach pilot meant to help families who prefer a language other than English complete an application. Among applications with a recorded language preference, the gap in completed applications narrowed during the pilot. About a third of applications have no language preference recorded, so the data cannot show whether the gap closed overall. You share draft results with the community advisory group on Wednesday, and the program director has a pre-brief for leadership on Thursday. On this team, your research manager approves anything that leaves the team.",
+  "start": "d1-the-headline",
+  "decisions": [
+    {
+      "id": "d1-the-headline",
+      "recovery": false,
+      "setup": "On Monday afternoon, the program director emails you, with your research manager copied: “For Thursday, I need one line: the pilot closed the language gap. Leave out the unknown group. It just confuses people. Can you send it by tomorrow?” The data shows the gap narrowed where language was recorded. It cannot show that the gap closed.",
+      "prompt": "How do you reply?",
+      "choices": [
+        {
+          "id": "d1-plain",
+          "text": "Reply: “I can give you one clear line. The data shows the gap narrowed where language was recorded, but it can't show it closed. Could the line say that?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The program director writes back within the hour. He had read the unknown group as a small data-cleaning issue, not a third of all applications. He asks for the line in plain words, plus one sentence he can say aloud if leadership asks about the rest. Your research manager replies that she will review both before they go out.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You met the director's real need, one clear line, and stated the limit plainly instead of hiding it in a caveat. Build on it by offering the exact wording, so the limit does not depend on anyone's memory on Thursday." },
+            { "style": "another-perspective", "text": "To the program director, your reply answered the request and supplied something he did not know: how large the unknown group is." },
+            { "style": "feed-forward", "text": "When a request would overstate a result, try pairing what you can say with what you cannot: “I can say this. The data can't show that.”" }
+          ],
+          "next": "d2-advisory"
+        },
+        {
+          "id": "d1-footnote",
+          "text": "Send the line he asked for, with a footnote explaining the unknown group, so he gets what he needs by tomorrow and the limit is still documented somewhere.",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "low" },
+          "consequence": "The program director thanks you and pastes the line into his slides. The footnote stays in the attachment. The headline now says the gap closed, and the one place that says otherwise is the place least likely to be read aloud on Thursday.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Meeting a deadline while documenting the limit feels like a fair compromise, and it is a common one. A footnote records the limit without telling the person who will speak." },
+            { "style": "compare-coach", "text": "A stronger move puts the limit in the line itself, in plain words, and offers wording the director can use." },
+            { "style": "reflective-prompt", "text": "If someone repeats only the headline, what will they believe?" }
+          ],
+          "next": "r1-before-slides"
+        },
+        {
+          "id": "d1-refuse",
+          "text": "Reply: “I can't send that. It would be misleading, and I'm not willing to put my name on a claim the data doesn't support.” Then wait for his response.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "The program director replies that he was not asking anyone to mislead leadership, only for something simple. He asks whether you can send a line by tomorrow or not. The limit you named is real, but nobody has yet said what the data can support, and the Thursday line is still unwritten.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Protecting the accuracy of your work is the right concern, and the limit you named is real. Calling the request misleading turned a question about wording into a question about his motives." },
+            { "style": "compare-coach", "text": "A stronger move keeps the firmness and adds the way forward: what the data can say, in a line he can use." },
+            { "style": "another-perspective", "text": "To the director, a refusal with no alternative may read as a refusal to help, not as a concern about the data." }
+          ],
+          "next": "r1-before-slides"
+        },
+        {
+          "id": "d1-tables",
+          "text": "Send the full set of tables by tomorrow with a friendly note, “Happy to help however you'd like to frame it,” and let him choose the line he thinks fits best.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The program director thanks you and says he will pull something from the tables tonight. He has twelve tables and no plain statement of what they can show. The most likely line for Thursday is still the one he first asked for.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Deferring to the person who owns the briefing can feel respectful. Here it hands him the hardest judgment without the information he needs to make it." },
+            { "style": "compare-coach", "text": "A stronger move sends the tables with one plain sentence about what they support and what they do not." },
+            { "style": "reflective-prompt", "text": "Who in this exchange knows most about what the data can carry?" }
+          ],
+          "next": "r1-before-slides"
+        }
+      ]
+    },
+    {
+      "id": "r1-before-slides",
+      "recovery": true,
+      "setup": "It is still Monday afternoon. The program director is building his Thursday slides, and nothing in front of him says plainly what the data can and cannot show. Your research manager has not yet reviewed anything for Thursday.",
+      "prompt": "What do you do now?",
+      "choices": [
+        {
+          "id": "r1-line",
+          "text": "Send a short follow-up: “Before Thursday, one more thing. The data shows the gap narrowed where language was recorded. It can't show it closed. Could the line say that?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The program director replies that he had not understood how large the unknown group is. He changes the line to say the gap narrowed where language was recorded, and asks for a sentence he can say if leadership asks about the rest. Your research manager reviews both before they go out.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You went back with the one thing the director needed: a plain statement of what the data can and cannot show, in words he can use. Build on it by sending that statement the first time." },
+            { "style": "another-perspective", "text": "To the director, a short, specific follow-up is easy to act on. It does not ask him to admit a mistake; it gives him a better line." }
+          ],
+          "next": "d2-advisory"
+        },
+        {
+          "id": "r1-manager",
+          "text": "Ask your research manager to raise it with the program director, since she approves what leaves the team and he may take the concern more seriously coming from her.",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "medium" },
+          "consequence": "Your research manager agrees the limit matters and asks you to write the sentence she should send. You write it, and she forwards it to the program director, who changes the line. The wording is right now, though he knows the concern only as something that came from your manager.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Bringing in the person who approves releases is reasonable. The gap is that she still needed your words, and the director never heard the concern from the analyst who knows the data." },
+            { "style": "normalize-reframe", "text": "Raising a concern with someone more senior can feel safer through a supervisor, and sometimes that is the right route. Here you already had a direct, ordinary reason to write." }
+          ],
+          "next": "d2-advisory"
+        },
+        {
+          "id": "r1-leave",
+          "text": "Leave it. The program director owns the briefing, and if leadership asks a detailed question on Thursday, he can come back to you later for the numbers behind the line.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The program director finishes his slides that night. The line says the pilot closed the language gap. You know the data cannot show that, and nobody who will be in the room on Thursday has heard it from you.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Leaving a decision with the person who owns it is often right. Owning the briefing does not make him the owner of what the data can show; saying that part is yours." },
+            { "style": "reflective-prompt", "text": "What would you want to have said if leadership repeats the line in a report?" }
+          ],
+          "next": "d2-advisory"
+        }
+      ]
+    },
+    {
+      "id": "d2-advisory",
+      "recovery": false,
+      "setup": "On Wednesday, you present draft results to the community advisory group in a video meeting that your research manager is facilitating. After your slide on language categories, the advisory group member says quietly, “Those groupings are one way to look at it.” Your research manager smiles and says, “Good. Then the categories work, and we can move on.”",
+      "prompt": "What do you do in this moment?",
+      "choices": [
+        {
+          "id": "d2-ask",
+          "text": "“Before we move on, can I ask about that? You said one way to look at it. What would you look at differently? A note after the meeting works too.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The advisory group member says the categories put two language groups together that families would not see as the same, and that some families would not know which box fits them. He says he would rather send the details in writing. Your research manager thanks him and lists the categories as still under review, with your follow-up due next week.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You heard a concern in a mild comment and asked what it meant before it became agreement, and you offered a second way to answer. Build on it by telling the group, later, what changed because of the comment and what did not." },
+            { "style": "another-perspective", "text": "To the advisory group member, the question made room to explain without having to contradict the facilitator in front of everyone." },
+            { "style": "feed-forward", "text": "A shorter version works too: “What would you change?”" }
+          ],
+          "next": "d3-prebrief"
+        },
+        {
+          "id": "d2-community",
+          "text": "“That's really helpful. Could you tell the group how families in your community would group these languages? Your perspective would help us get the categories right.”",
+          "measures": { "learning": "medium", "trust": "low", "engagement": "medium" },
+          "consequence": "The advisory group member pauses, then says he can only speak about what he has seen in his own work, not for a whole community. He adds that two language groups on your slide are not the same. The point is now on the table, though he first had to set aside the role your question handed him.",
+          "feedback": [
+            { "style": "compare-coach", "text": "You noticed the comment held more than agreement, which mattered. The gap is that your question asked him to answer for a whole community instead of for his own observation." },
+            { "style": "another-perspective", "text": "To the member, being asked to explain a community can feel like being made its representative, a role he did not offer to take." },
+            { "style": "feed-forward", "text": "Ask about his point, not his group: “What would you look at differently?”" }
+          ],
+          "next": "d3-prebrief"
+        },
+        {
+          "id": "d2-later",
+          "text": "Let the meeting move on, since your research manager is facilitating, then email the member afterward to ask what he meant by one way to look at it.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The meeting moves to the next slide, and the draft summary lists the categories as reviewed with no concerns. Your email may reach the member later. For now, the summary shows an agreement he did not give.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Leaving the facilitation to the facilitator is a reasonable instinct, and a private follow-up can be useful. Here the summary is being written now, so waiting lets an unconfirmed agreement become the record." },
+            { "style": "compare-coach", "text": "A stronger move asks one question in the meeting and offers the written route as well." }
+          ],
+          "next": "r2-closing"
+        },
+        {
+          "id": "d2-move",
+          "text": "Move to the next slide. The member is an experienced advisor who will say so if something matters, and pressing on a polite comment could put him on the spot in front of everyone.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The meeting moves on. The member does not raise the categories again. Nobody has asked what he would look at differently, and the draft summary lists the categories as reviewed with no concerns.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Not wanting to put someone on the spot is considerate. A question about his own comment gives him the floor; it does not corner him." },
+            { "style": "compare-coach", "text": "A stronger move asks what he would look at differently and offers a written route if that is easier." },
+            { "style": "another-perspective", "text": "To the member, saying something once and watching the slide change may suggest that saying it again will not help." }
+          ],
+          "next": "r2-closing"
+        }
+      ]
+    },
+    {
+      "id": "r2-closing",
+      "recovery": true,
+      "setup": "Before the meeting ends, your research manager reads the draft summary aloud: “Categories reviewed, no concerns.” She asks whether anything is missing. The member's comment is still the only thing anyone has said about the categories, and nobody has asked him what he meant.",
+      "prompt": "Do you say anything before the meeting closes?",
+      "choices": [
+        {
+          "id": "r2-check",
+          "text": "“One thing before we close. Earlier you said the groupings were one way to look at it. What would you look at differently? Writing to me afterward is fine too.”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The member says two of the language groups on the slide are not the same, and some families would not know which box fits them. He offers to send details in writing. Your research manager changes the summary to say the categories are still under review. It came at the end, and the summary now matches what he said.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You used the read-back to turn an assumed agreement back into a question, with a second way to answer. Build on it by asking sooner, while the comment is still on the table." },
+            { "style": "another-perspective", "text": "Your research manager had heard a yes. Your question gave her what she needed to write an accurate summary." }
+          ],
+          "next": "d3-prebrief"
+        },
+        {
+          "id": "r2-email",
+          "text": "Let the summary stand and email the member tonight. If he has a real concern about the categories, it can still go into the next draft well before the final report is written.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The meeting closes with the categories listed as reviewed, no concerns. You send your email that evening. Until the member answers, the summary that goes to the program director says the advisory group had no concerns about the categories.",
+          "feedback": [
+            { "style": "compare-coach", "text": "A follow-up email is a real second route. A stronger move asks once before the summary closes, then offers the email as well." },
+            { "style": "reflective-prompt", "text": "What does a summary that says “no concerns” tell the next person who reads it?" }
+          ],
+          "next": "d3-prebrief"
+        }
+      ]
+    },
+    {
+      "id": "d3-prebrief",
+      "recovery": false,
+      "setup": "On Thursday morning, you join the program director's pre-brief with your research manager and two leadership staff. Summing up, the program director says, “So in plain terms, the pilot closed the language gap, and the final report can say that.” Whatever his slide says, the data cannot show that the gap closed. You are the most junior person in the room.",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d3-correct",
+          "text": "“Can I add one thing before that goes into the report? The gap narrowed where language was recorded. With a third unrecorded, the data can't show it closed.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The program director pauses, then says, “Fair. Narrowed, then.” One of the leadership staff asks what it would take to know whether the gap closed. You say more applications would need a recorded language preference. Your research manager adds that to the questions for the final report.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You raised the concern at the moment it mattered, described the data rather than the director, and kept it short. Build on it by offering the exact sentence the report should use." },
+            { "style": "another-perspective", "text": "To the program director, a brief, specific correction in the room is easier to take than finding out later that the report overstated his program's results." },
+            { "style": "feed-forward", "text": "If you are unsure whether to speak, ask yourself what the report will say if you do not." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-note",
+          "text": "Stay quiet in the room, then message your research manager afterward and ask her to correct it with the program director, since she has the standing to do it.",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "low" },
+          "consequence": "The pre-brief ends with “closed the gap” in the leadership staff's notes. Your research manager agrees with you and writes to the program director that afternoon. He corrects his own wording, but the notes from the room still say closed, and someone will need to correct them too.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Speaking up as the most junior person in a room carries real risk, and routing a concern through your supervisor is sometimes the right choice. Here the claim was being written down in front of you." },
+            { "style": "compare-coach", "text": "A stronger move adds one sentence about the data in the room, then follows up with your manager as well." },
+            { "style": "another-perspective", "text": "To the leadership staff, the room's silence looked like agreement from the person who did the analysis." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-challenge",
+          "text": "“That's not what the data says. If the report says the gap closed, I want it on the record that the analysis does not support it.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "The room goes quiet. The program director says he is not trying to put anything past anyone, and the conversation turns to whether he is being accused of something. The point about the data is on the table, but he is now defending himself instead of the wording.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Holding firm on accuracy matters, and the concern is real. Framing it as a record of disagreement made it about his trustworthiness rather than about the sentence." },
+            { "style": "compare-coach", "text": "A stronger move states what the data shows and offers the wording, which corrects the claim without turning it into a contest." },
+            { "style": "reflective-prompt", "text": "What would let the director change the sentence without having to lose an argument first?" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-defer",
+          "text": "Let it go for now. The director knows his program and his audience, the final report is weeks away, and correcting him in front of the leadership staff could embarrass him.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The pre-brief moves on. The leadership staff write down that the pilot closed the language gap. When the final report is drafted, that sentence will be the starting point, and the analyst who knows why it is not supported did not say so in the room.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Protecting someone from embarrassment is a kind instinct, and correcting a senior leader is hard for almost anyone. The cost is that the people writing the report heard only one version." },
+            { "style": "compare-coach", "text": "A stronger move corrects the sentence, not the person: what the data shows, and what it cannot." },
+            { "style": "another-perspective", "text": "To the program director, learning later that the analyst disagreed but stayed silent may feel worse than a brief correction now." }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Stating plainly what the data can and cannot show, with wording the requester can use",
+    "Asking what a mild comment means before it becomes agreement, and offering a written way to answer",
+    "Asking about a person's own observation instead of asking them to speak for a community",
+    "Correcting a claim in front of people with more authority by describing the data, not the person"
+  ],
+  "this_week": [
+    "When a request would overstate a result, try: “I can say this. The data can't show that. Could the line say this instead?”",
+    "In your next meeting with a community partner, if a comment sounds mild, ask what they would look at differently, and offer to hear it in writing.",
+    "Before a summary says “no concerns,” check that someone actually asked."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "dc-i33-direct-and-indirect-communication",
+    "dc-i33-direct-and-indirect-communication--clarify-a-professional-concern-without-inventing-a",
+    "dc-t64-feedback-across-power-differences--offer-the-concern-and-examine-the-response",
+    "community-hmong"
+  ]
+}

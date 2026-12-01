@@ -1,0 +1,427 @@
+{
+  "intro_by": "C3",
+  "intro": "If you write policy or guidance, a general statement can become an instruction that shapes many conversations beyond your workgroup. I have learned to check whether background information helps staff ask a useful question or supplies an answer the person never gave. Here, you draft planning guidance, examine a documentation label and report accurately on how workgroup input affected the bulletin.",
+  "cast": [
+    {
+      "role": "self-advocate",
+      "label": "the self-advocate",
+      "portrait": "C7"
+    },
+    {
+      "role": "team-lead",
+      "label": "your lead",
+      "portrait": "C8"
+    },
+    {
+      "role": "county-lead",
+      "label": "the county lead",
+      "portrait": "C2"
+    },
+    {
+      "role": "advocate-from-listed-community",
+      "label": "the advocate from a listed community",
+      "portrait": "C5"
+    },
+    {
+      "role": "plain-language-advocate",
+      "label": "the advocate who asked for plain language",
+      "portrait": "C6"
+    }
+  ],
+  "version": "policy-program",
+  "level": "intermediate",
+  "title": "A bulletin about who is in the room",
+  "learner_role": "You are a Human Services Program Consultant. You draft policy bulletins and guidance for county and lead-agency case managers, lead a workgroup of partners, and carry the equity analysis for your drafts. Your words become the instructions case managers follow in thousands of planning meetings.",
+  "background": "Your team is writing a bulletin for case managers about support planning meetings for people with disabilities. It tells case managers how to ask whom the person wants at their meeting, and how to document that choice. Person-centered practice and informed choice are at its center. A workgroup reviews your drafts: county and lead-agency staff, two advocates, and a self-advocate who uses services. You send drafts to the workgroup in the format each member asked for, the self-advocate included. Your lead wants the bulletin out before the next planning cycle, six weeks away. The documentation fields live in a statewide system, and changing a field label takes months.",
+  "start": "d1-the-fact-sheet",
+  "decisions": [
+    {
+      "id": "d1-the-fact-sheet",
+      "recovery": false,
+      "setup": "At the second workgroup meeting, the county lead suggests adding a section called “Cultural considerations.” It would list which communities tend to prefer family-led decisions, so case managers know when to invite family. She has a fact sheet ready. Others nod. It would be quick to add. You notice it would tell case managers what to expect from a person before they ask.",
+      "prompt": "The county lead’s idea comes from care and would be easy to add. What do you do with it in the bulletin?",
+      "choices": [
+        {
+          "id": "questions-not-answers",
+          "text": "Thank the county lead, and use the knowledge to shape questions, not answers. Draft guidance that has case managers ask each person whom they want involved and what would help.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You use the discussion to develop questions about whom the person wants involved and whether they want any part of the meeting to be private. The county lead helps revise the guidance, which no longer uses community membership to predict an individual’s preference. The self-advocate says the questions better reflect his concern, while the draft still needs review against applicable planning and documentation requirements. That response supports this revision without establishing that he endorses every part of the bulletin.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You kept the county lead’s knowledge and changed its job, from predicting to preparing. At bulletin scale, that choice reaches every planning meeting. Build on it by checking that the documentation guidance records what the person said, not a group expectation."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The county lead contributed to questions that can help case managers prepare. That participation is observable; you do not need to infer her motivation or feelings to recognize the contribution."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "Where in your own guidance does background information tell staff what to expect, instead of what to ask?"
+            }
+          ],
+          "next": "d2-the-field-label"
+        },
+        {
+          "id": "add-the-section",
+          "text": "Add the section as the county lead proposed. Case managers keep asking for practical guidance, the fact sheet is well sourced, and it would help them know when to invite family.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The proposed community list enters the draft as guidance for when to invite family, without a step confirming the individual’s wishes. The self-advocate reads it and stops speaking for the remainder of that discussion, but his silence does not establish agreement or explain his reaction. The current risk is in the instruction itself: group-level information could be used in place of asking the person.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "A source can be useful background without establishing an individual preference. Check its relevance and use it to prepare questions, retaining the person’s role and applicable planning requirements."
+            },
+            {
+              "style": "compare-coach",
+              "text": "Compare this with using the same knowledge to write better questions. Case managers still get practical help, and the person still decides."
+            }
+          ],
+          "next": "r1-the-email"
+        },
+        {
+          "id": "cut-all-culture",
+          "text": "Thank the county lead, but remove all mention of culture and family from the bulletin, so no case manager can read any part of it as stereotyping the people they serve.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The draft removes references to culture and family without replacing them with practical questions about the person’s preferences or desired support. You have avoided including the proposed list, but have not addressed the workgroup’s concern about how case managers should prepare for those conversations. The county lead’s reaction and the effect on later meetings are not established by removing the section.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Avoiding the subject keeps the bulletin from stereotyping, but it also leaves case managers without a way to ask. Knowledge used to prepare questions is different from knowledge used to predict."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When a topic feels risky, do you tend to cut it or reframe it? What does each cost?"
+            }
+          ],
+          "next": "r1-the-email"
+        },
+        {
+          "id": "ask-an-advocate-to-write-it",
+          "text": "Ask the advocate from a listed community, the only workgroup member from one of those communities, to write the section, so it is accurate and draws on lived knowledge.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "The advocate explains that she can contribute experience but cannot describe the preferences of an entire community, and that policy drafting is outside her workgroup role. Your request has not yet produced a suitable section or clarified how her contribution would be used. You remain responsible for drafting guidance that can be reviewed without requiring one participant to represent a population.",
+          "feedback": [
+            {
+              "style": "another-perspective",
+              "text": "To the advocate from a listed community, this asked her to represent a community and do staff work at once. Her knowledge is valuable. It is not a population profile, and the writing is your job."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger path writes guidance that asks each person, then invites her to review a draft if she wants, with clarity about what her review can change."
+            }
+          ],
+          "next": "r1-the-email"
+        }
+      ]
+    },
+    {
+      "id": "r1-the-email",
+      "recovery": true,
+      "setup": "After the meeting, the self-advocate sends you a short email. “I keep thinking about the family part. My family matters to me. But some things I want to talk about alone. If the bulletin tells my case manager what people like me want, or tells her nothing at all, she might not ask me.”",
+      "prompt": "The self-advocate has named exactly what the guidance could do. What do you do with his email?",
+      "choices": [
+        {
+          "id": "change-it-and-credit-the-point",
+          "text": "Reply to the self-advocate with what you will change and when. Rewrite the guidance so it prepares questions and tells case managers to ask the person, and credit his point.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You explain the revision and when the self-advocate will receive it in the agreed format, then ask how he wants his contribution attributed. The draft directs case managers to ask whom the person wants involved and whether any part of the discussion should be private, within applicable planning requirements. You report the change without sharing his email or identifying him beyond what he has agreed to. If you assigned the other advocate the writing task, you take it back and offer a clearly scoped opportunity to review the staff draft.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You explained the revision and checked attribution rather than assuming permission to share a personal email. Verify that the documentation guidance reflects the same attention to individual preferences."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The self-advocate can review what changed and identify what still concerns him. Neither credit nor an adopted suggestion establishes approval of the entire bulletin."
+            }
+          ],
+          "next": "d2-the-field-label"
+        },
+        {
+          "id": "consider-it-later",
+          "text": "Thank the self-advocate warmly for writing, and tell him his concern will be considered in a later version of the bulletin, once this one is out and case managers have used it.",
+          "measures": {
+            "learning": "medium",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "You thank him but leave the current draft unchanged and give no defined review date for the concern he has identified. He does not reply before the next meeting, which does not establish whether he agrees, has time to respond or intends to participate again. The draft remains open for revision, so the substantive issue has been deferred rather than resolved.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Being thanked is not the same as being able to influence an open choice. This draft is still open now. A stronger reply says what can change in this version."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When you say “it will be considered,” what does the person hear about what can change?"
+            }
+          ],
+          "next": "d2-the-field-label"
+        },
+        {
+          "id": "ask-about-his-background",
+          "text": "Ask the self-advocate to tell you about his cultural background, so you can understand which groups the guidance affects and make sure the rewrite covers people like him.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "He replies that his concern is about being asked whom he wants involved, not about a group preference linked to his background. Your request for personal history has not answered that point or supplied evidence needed for this revision. You can address the guidance without making further disclosure a condition of examining his concern.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Wanting to understand is a good impulse. Curiosity still needs a purpose tied to the task. The self-advocate’s point does not depend on his background, and making disclosure the price of being heard adds a burden."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Ask about the work instead: “Which part of the section worries you most?”"
+            }
+          ],
+          "next": "d2-the-field-label"
+        }
+      ]
+    },
+    {
+      "id": "d2-the-field-label",
+      "recovery": false,
+      "setup": "The draft now addresses a fictional system field recording who attends a support planning meeting, using two fixed labels: family invited or person declined family involvement. The self-advocate says the second label could misrepresent a wish for privacy during only part of a meeting. Your lead confirms that a label change cannot be delivered this cycle, while approved documentation guidance and a system-change request remain possible. Any unresolved issue from the earlier discussion about asking the person still needs attention.",
+      "prompt": "The self-advocate has corrected how the field reads. The labels are fixed for now. What do you do?",
+      "choices": [
+        {
+          "id": "use-what-is-open",
+          "text": "Name the problem without defending the label. Say what is fixed and what is open, have case managers record the person’s own words in notes, and request a new label.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You acknowledge the distinction between excluding family entirely and wanting part of a meeting to be private, then revise guidance within the approved documentation process. It directs staff to record relevant preferences accurately in the designated notes field, without adding assumptions about unwillingness or unrelated personal details. You submit a label-change request and explain its review route without promising an implementation date that has not been approved. The self-advocate says the guidance addresses part of the concern, while the fixed label remains a limitation to monitor.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You separated what is fixed from what is open, and used the open part. You also followed the label downstream to the next case manager who will read it. Build on it by checking how case managers use the notes field after release."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The response distinguishes an available guidance change from a pending system request. Keep the workgroup informed of the actual review outcome without guaranteeing how the fixed label will be interpreted."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "Which words in your current drafts will be read by someone months from now? What will they assume?"
+            }
+          ],
+          "next": "d3-closing-the-loop"
+        },
+        {
+          "id": "defend-the-label",
+          "text": "Explain to the self-advocate that the label is technically accurate. If he did not want his family invited, he declined, and a careful case manager will read the field neutrally.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The self-advocate explains that the label does not capture a preference for different participants during different parts of the meeting. You leave the draft without guidance on that distinction, relying on future readers to interpret the field as you do. No later reader’s reaction is known yet, but the documentation problem he identified remains unanswered before release.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "A limited field may omit important distinctions even when one selection appears technically available. Use the approved documentation process to preserve relevant preferences and request a better design."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "Defending accuracy is natural when you know a system well. A correction is information your first reading missed, not an attack on your work."
+            }
+          ],
+          "next": "d3-closing-the-loop"
+        },
+        {
+          "id": "promise-a-new-label",
+          "text": "Tell the self-advocate you will push hard for a better label, and promise him the label will change before the bulletin goes out, so his concern is fixed at the source.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "Your lead confirms again that the system change cannot be delivered before the bulletin, so your promise exceeds the available implementation plan. The draft still lacks guidance for recording preferences accurately under the current labels because you relied on that promised change. You need to correct the assurance and address the available documentation approach before treating the concern as resolved.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Wanting to fix a problem right away is a caring response. But a promise you cannot keep can hurt trust more than an honest limit."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A stronger move says what is fixed and what can change now, then changes what is open. The self-advocate gets real change and an honest timeline."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Explain the current limit, what guidance can change now and when the request will be reviewed. Distinguish a review date from an approved date for a system change."
+            }
+          ],
+          "next": "d3-closing-the-loop"
+        },
+        {
+          "id": "thank-and-keep",
+          "text": "Thank the self-advocate for his perspective and keep the guidance as drafted. The field is out of your control, and the bulletin has to go out before the next planning cycle starts.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "The self-advocate is thanked and nothing changes. The bulletin says nothing about the notes field. You were right that the label was fixed. But the guidance around it was open, and that is where his point could have mattered.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "The label was out of your hands. The guidance was not. Listening is valuable, and it is different from letting a concern shape something that is still open."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When part of a decision is fixed, how do you find the part that is still open?"
+            }
+          ],
+          "next": "d3-closing-the-loop"
+        }
+      ]
+    },
+    {
+      "id": "d3-closing-the-loop",
+      "recovery": false,
+      "setup": "The draft is approaching release, and your lead proposes marking the equity analysis complete with a general thank-you claiming that the bulletin reflects workgroup input. The record includes suggestions adopted, rejected or still unresolved, depending on the decisions made so far. A requested plain-language version for people using services has no separate funding this cycle, but required access and communication duties still need review before release. No one has checked how case managers will use the guidance, and a funding limit alone does not establish that an access need can wait.",
+      "prompt": "How do you close the loop with the workgroup, and with the analysis, before release?",
+      "choices": [
+        {
+          "id": "report-back-plainly",
+          "text": "Report back plainly: what changed, what did not and why, and who will check how the guidance works after release. Keep the open questions in the equity analysis.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You describe only the changes actually made, distinguishing them from unresolved guidance, label and access questions left by earlier decisions. You correct any unsupported promise and explain the review of the requested plain-language version, including how required access needs will be met without assuming a future budget approval. You assign an authorized sample review of documentation after release and a report to the workgroup in three months. Relevant findings will be shared without personal case details, while known problems needing action before release remain on the release review.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "An accurate account includes adopted suggestions, reasons for other decisions and unresolved requirements. Assign follow-through and report the findings, while addressing release-critical access issues before publication."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The advocate needs a clear explanation of the pending request and its review route. A funding explanation alone does not decide whether an accessible format or communication support is required."
+            },
+            {
+              "style": "feed-forward",
+              "text": "In future report-backs, try three headings: what changed, what did not change and why, and what happens next and when."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "send-the-thank-you",
+          "text": "Send your lead’s thank-you and mark the analysis complete. The workgroup did shape the bulletin, the deadline is close, and a warm note is how most workgroups are closed out.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "The message offers thanks and a broad claim about input without identifying which suggestions changed the draft or which remain unresolved. You mark the analysis complete even though no one has assigned the use review or explained the pending access request. The workgroup’s future participation is unknown; the present record overstates what has been settled.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "A thank-you does not show how suggestions informed the draft. Report the actual decisions and open issues, then follow through without promising that a message alone builds trust."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "Closing with thanks is common, especially under deadline. It treats acknowledgment as resolution. The harder, more useful step is an honest account."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "hold-for-everything",
+          "text": "Hold the bulletin until the plain-language version is funded, so everyone’s input is reflected and the advocate who asked for it is not left out of the release.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "Release passes the planned cycle while the separate version remains unfunded, leaving case managers with the earlier guidance. You have not determined how required access needs can be met, which revisions are ready or whether an authorized staged release would address the situation. Delay alone does not settle those questions, just as releasing on schedule would not excuse an unresolved access obligation.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Not wanting to leave anyone’s input behind is a good instinct. But partnership does not mean every request is adopted before anything moves."
+            },
+            {
+              "style": "compare-coach",
+              "text": "Determine which access duties and release conditions apply, then use the authorized decision process. A staged release may be possible, but only if required access and other release conditions are met."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "call-it-co-designed",
+          "text": "Send the thank-you, and add that the bulletin was co-designed with people who use services, so the self-advocate and the advocates get public credit for the work they did.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The self-advocate writes that reviewing drafts and offering changes did not make him responsible for the whole bulletin or imply agreement with all its choices. The description does not distinguish his contribution from decisions he did not control, including any concern still unresolved in this path. You need to describe the actual process and agree appropriate attribution rather than use participation as an endorsement.",
+          "feedback": [
+            {
+              "style": "another-perspective",
+              "text": "To the self-advocate, “co-designed” turns his feedback into an endorsement of the whole bulletin. Taking part is not approval."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A specific account, naming what his input changed, gives real credit without overstating it."
+            }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Using community knowledge to prepare questions, not to predict a person’s choice",
+    "Writing guidance that has staff ask the person whom they want involved",
+    "Letting one specific account change a draft, and saying so",
+    "Separating what is fixed from what is open, and changing the open part",
+    "Following a label or record downstream to the next person who will read it",
+    "Reporting back what changed, what did not and why, and when the effect will be checked"
+  ],
+  "this_week": [
+    "Read one bulletin or guidance draft you own. Find any sentence that tells staff what a group prefers, and rewrite it as a question to ask.",
+    "Pick one documentation field or label in your program. Ask how it reads to the next person who opens the record.",
+    "Before your next workgroup meeting, write down what is fixed and what is open, and say both at the start.",
+    "Draft a report-back for your last round of input: what changed, what did not and why, and what happens next."
+  ],
+  "sources": [
+    "cultural-humility-vs-checklist--when-a-fact-sheet-is-a-trap",
+    "cultural-humility-vs-checklist--ask-then-date",
+    "cultural-humility-in-everyday-public-service",
+    "cultural-humility-in-professional-judgment",
+    "dc-i26-cultural-humility-in-depth--build-partnership-without-deciding-for-people",
+    "dc-i26-cultural-humility-in-depth--respond-when-your-interpretation-is-corrected",
+    "dc-s31-cultural-humility-in-public-service--be-curious-without-requiring-disclosure",
+    "dc-s31-cultural-humility-in-public-service--notice-how-your-role-shapes-the-encounter",
+    "dc-i27-cultural-humility-vs-cultural-competence--let-knowledge-improve-the-question"
+  ]
+}

@@ -1,0 +1,1363 @@
+{
+ "id": "culture-profiles",
+ "name": "Culture profiles",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 44,
+ "items": [
+  {
+   "id": "cq-afghan-minnesota",
+   "kind": "course",
+   "title": "Afghan Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-african-american",
+   "kind": "course",
+   "title": "African American Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-american",
+   "kind": "course",
+   "title": "American culture",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-amharic",
+   "kind": "course",
+   "title": "Amharic-speaking Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-arabic",
+   "kind": "course",
+   "title": "Arabic-speaking Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-bosnian",
+   "kind": "course",
+   "title": "Bosnian Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-burmese",
+   "kind": "course",
+   "title": "Burmese Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-cambodian",
+   "kind": "course",
+   "title": "Cambodian / Khmer Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-chinese",
+   "kind": "course",
+   "title": "Chinese Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-colombian",
+   "kind": "course",
+   "title": "Colombian Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-cuban",
+   "kind": "course",
+   "title": "Cuban Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-ecuadorian",
+   "kind": "course",
+   "title": "Ecuadorian Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 12,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-eritrean-minnesota",
+   "kind": "course",
+   "title": "Eritrean Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 13,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-ethiopian",
+   "kind": "course",
+   "title": "Ethiopian Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 14,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-european-american",
+   "kind": "course",
+   "title": "European America in Minnesota — historic cultures, not a ‘white’ mash",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 15,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-filipino",
+   "kind": "course",
+   "title": "Filipino Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 16,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-french",
+   "kind": "course",
+   "title": "French-speaking Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 17,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-guatemalan",
+   "kind": "course",
+   "title": "Guatemalan Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 18,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-hmong",
+   "kind": "course",
+   "title": "Hmong Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 19,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-indian",
+   "kind": "course",
+   "title": "Indian (Asian Indian) Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 20,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-japanese",
+   "kind": "course",
+   "title": "Japanese Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 21,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-karen",
+   "kind": "course",
+   "title": "Karen Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 22,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-kenyan",
+   "kind": "course",
+   "title": "Kenyan Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 23,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-korean",
+   "kind": "course",
+   "title": "Korean Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 24,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-lao",
+   "kind": "course",
+   "title": "Lao Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 25,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-latino",
+   "kind": "course",
+   "title": "Latino / Hispanic Minnesota (disaggregate)",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 26,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-lebanese",
+   "kind": "course",
+   "title": "Lebanese Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 27,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-liberian",
+   "kind": "course",
+   "title": "Liberian Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 28,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-mexican",
+   "kind": "course",
+   "title": "Mexican Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 29,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-minnesota",
+   "kind": "course",
+   "title": "Minnesota culture",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 30,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-nigerian",
+   "kind": "course",
+   "title": "Nigerian Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 31,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-oromo",
+   "kind": "course",
+   "title": "Oromo Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 32,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-puerto-rican",
+   "kind": "course",
+   "title": "Puerto Rican Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 33,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-rural",
+   "kind": "course",
+   "title": "Rural Minnesota (place, not a race)",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 34,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-russian",
+   "kind": "course",
+   "title": "Russian-speaking Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 35,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-salvadoran",
+   "kind": "course",
+   "title": "Salvadoran Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 36,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-somali",
+   "kind": "course",
+   "title": "Somali Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 37,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-sudanese-south-sudanese-minnesota",
+   "kind": "course",
+   "title": "Sudanese and South Sudanese Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 38,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-thai",
+   "kind": "course",
+   "title": "Thai Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 39,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-tibetan-minnesota",
+   "kind": "course",
+   "title": "Tibetan Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 40,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-ukrainian",
+   "kind": "course",
+   "title": "Ukrainian Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 41,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cultural-intelligence-vietnamese",
+   "kind": "course",
+   "title": "Vietnamese Minnesota",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 42,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-germanic-europe",
+   "kind": "course",
+   "title": "When a blunt challenge or a request for the exact rule lands hard",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 43,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-confucian-asia",
+   "kind": "course",
+   "title": "When a pause or a quick yes leaves you unsure what was agreed",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 44,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-latin-america",
+   "kind": "course",
+   "title": "When a quick yes, a full room or a tight agenda needs working out",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 45,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-nordic-europe",
+   "kind": "course",
+   "title": "When a short message or a firm “no thanks” is hard to read",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 46,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-arab",
+   "kind": "course",
+   "title": "When a warm answer or a kind offer still needs a clear next step",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 47,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-southern-asia",
+   "kind": "course",
+   "title": "When a yes, a date or a quiet concern needs a closer look",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 48,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-eastern-europe",
+   "kind": "course",
+   "title": "When someone holds back until they know how their words will be used",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 49,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-anglo",
+   "kind": "course",
+   "title": "When speed and confidence get mistaken for contribution",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 50,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-sub-saharan-africa",
+   "kind": "course",
+   "title": "When start times, an elder’s advice or public praise need a conversation",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 51,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cq-latin-europe",
+   "kind": "course",
+   "title": "When strong feeling or a slow start meets a tight schedule",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 52,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-using-community-briefs",
+     "kind": "supports",
+     "note": "Read a culture profile with this guidance on using community knowledge for questions, not assumptions."
+    },
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}
