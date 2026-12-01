@@ -225,16 +225,19 @@ function numbersIn(text: string): Set<string> {
 
 /**
  * A date, dollar amount or percentage stays in the answer only when a source the writer was given states it:
- * one cited in the same sentence, or, for a sentence with no citation, any of them. A clause that states one no
+ * one cited in the same sentence, or, for a sentence with no citation, any of them; the page the person is reading
+ * or a file they attached counts for every sentence. A clause that states one no
  * source gives is taken out, so a figure from memory never reaches the person (owner, 2026-12-01).
  */
-export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[]): { text: string; dropped: number } {
+export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[], context = ""): { text: string; dropped: number } {
   const byN = new Map(passages.map(p => [p.n, numbersIn(`${p.title} ${p.heading ?? ""} ${p.content}`)]));
-  const everywhere = new Set([...byN.values()].flatMap(set => [...set]));
+  // What the person gave or is reading (the page, an attachment) supports what the answer says about it.
+  const own = [...numbersIn(context)];
+  const everywhere = new Set([...byN.values()].flatMap(set => [...set]).concat(own));
   let dropped = 0;
   const text = answer.split("\n").map(line => line.split(/(?<=[.!?](?:\[\d+\])*)\s+(?=\S)/).map(sentence => {
     const cited = [...sentence.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])).filter(n => byN.has(n));
-    const known = cited.length ? new Set(cited.flatMap(n => [...byN.get(n)!])) : everywhere;
+    const known = cited.length ? new Set(cited.flatMap(n => [...byN.get(n)!]).concat(own)) : everywhere;
     const supported = (part: string) => [...specificsIn(part)].every(s => known.has(s));
     if (supported(sentence)) return sentence;
     const clauses = sentence.split(/;\s+/);

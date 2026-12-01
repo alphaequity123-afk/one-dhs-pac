@@ -217,7 +217,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const split = splitFollowUps(draft);
   const complete = completePolicyAnswer(clarifyPolicyAttribution(applyCaseFacts(policy ? keepStatedScope(split.answer, scope) : split.answer), policy), evidence, topics);
   // A date, amount or percentage that no source given to the writer states is taken out before the answer is final.
-  const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence);
+  const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
   if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
   const checked = checkCitations(grounded.text, complete.evidence);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
