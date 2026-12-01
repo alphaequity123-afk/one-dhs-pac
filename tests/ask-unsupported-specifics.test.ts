@@ -26,4 +26,7 @@ describe("dates, amounts and percentages need a source", () => {
   it("says it could not confirm when nothing is left", () => {
     expect(dropUnsupportedSpecifics("It is $16,100 [1].", [passage(1, "No figures here.")]).text).toMatch(/could not confirm/);
   });
+  it("lets the page the person is reading support what the answer says about it", () => {
+    expect(dropUnsupportedSpecifics("The page says the deadline is March 3, 2027.", [], "Applications are due March 3, 2027.").dropped).toBe(0);
+  });
 });
