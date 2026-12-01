@@ -202,6 +202,17 @@ impl Site {
         }
     }
 
+    /// The name of a published page, as its own title gives it.
+    fn page_title(&self, path: &str) -> Option<String> {
+        let Some(Entry::Page { status: 200, pack, chunk, offset, len, .. }) = self.entries.get(path) else { return None };
+        let body = self.body(*pack, *chunk, *offset, *len).ok()?;
+        let text = String::from_utf8_lossy(&body);
+        let start = text.find("<title>")? + 7;
+        let end = text[start..].find("</title>")? + start;
+        let title = text[start..end].split(" | ").next().unwrap_or("").trim();
+        (!title.is_empty()).then(|| title.replace("&amp;", "&").replace("&#x27;", "'").replace("&quot;", "\""))
+    }
+
     fn not_found(&self) -> Response {
         match self.entries.get("/__not_found__") {
             Some(entry) => {
@@ -265,7 +276,10 @@ impl Site {
                 if !doc.tier.is_empty() {
                     pills.push_str(&format!("<span class=\"pill {}\">{}</span>", esc(&doc.tier_class), esc(&doc.tier)));
                 }
-                results.push_str(&format!("<li><a href=\"/r/{}\"><strong>{}</strong></a><div>{}</div><p>{}</p></li>", esc(&doc.slug), name, pills, esc(&excerpt(&doc.text, &lower_terms))));
+                // When the words are in the name, the resource's own opening describes it best.
+                let named = { let name = format!("{} {}", doc.title, doc.parent).to_ascii_lowercase(); lower_terms.iter().any(|t| name.contains(t.as_str())) };
+                let passage = if named { format!("{}…", clip(&doc.text, 280).trim_end()) } else { excerpt(&doc.text, &lower_terms) };
+                results.push_str(&format!("<li><a href=\"/r/{}\"><strong>{}</strong></a><div>{}</div><p>{}</p></li>", esc(&doc.slug), name, pills, esc(&passage)));
             }
             results.push_str("</ul>");
         }
@@ -468,6 +482,22 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
         return reply;
     }
 
+    if path == "/favicon.ico" || path == "/icon.svg" {
+        if let Some(found) = site.file(zone_dir.join("files"), "/icon.svg", None, "public, max-age=86400").await {
+            return found;
+        }
+    }
+    // Small answers the division program's pages ask for on every page.
+    if path == "/api/page-edits" {
+        return Json(json!({ "ok": true, "canEdit": false, "page": {}, "site": {} })).into_response();
+    }
+    if path == "/api/learn/resources" {
+        let title = param(&query, "resourcePath").and_then(|p| site.page_title(&p));
+        return match title {
+            Some(title) => Json(json!({ "available": true, "title": title })).into_response(),
+            None => Json(json!({ "available": false })).into_response(),
+        };
+    }
     if path == "/library" {
         if let Some(q) = param(&query, "q") {
             if !q.trim().is_empty() && !site.search_page.is_empty() {
@@ -496,6 +526,9 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
         if let Some(found) = site.file(dir, &path, range, ASSET).await {
             return found;
         }
+    }
+    if path.starts_with("/learning/geffen-read-aloud/") && path.ends_with(".json") {
+        return StatusCode::NO_CONTENT.into_response();
     }
     if path.starts_with("/api/") {
         return (StatusCode::NOT_FOUND, Json(json!({ "error": "Not found" }))).into_response();
