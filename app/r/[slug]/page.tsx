@@ -22,6 +22,7 @@ import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
 import { AppliedLearning } from "@/components/applied-learning";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { readableBody } from "@/lib/downloads/resource";
 import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
@@ -55,7 +56,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const sequenceQuery = context.path ? `?${new URLSearchParams({ path: context.path, ...(context.family ? { family: context.family } : {}) })}` : "";
   const [loadedChildren, owner] = await Promise.all([publishedChildren(resource.id), currentOwner()]);
   const children = loadedChildren.map(child => ({ ...child, title: withoutRetiredLabels(child.title), summary: community ? withoutResearchNotes(withoutRetiredLabels(child.summary)) : withoutRetiredLabels(child.summary) }));
-  const paragraphs = resource.body.split(/\n{2,}/).filter(Boolean);
+  const paragraphs = readableBody(resource.body, resource.title, resource.summary).split(/\n{2,}/).filter(Boolean);
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
   const engagementContext = /community|co.design|engagement|consultation/i.test(resource.title + " " + resource.summary + " " + resource.body) ? <EngagementContext compact /> : null;

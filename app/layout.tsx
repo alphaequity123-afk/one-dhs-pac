@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./unified.css";
 import "./recovered-theme.css";
+import "./print.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { currentOwner } from "@/lib/auth";
@@ -9,6 +10,7 @@ import { currentUnit } from "@/lib/unit";
 import { QualityFeedback } from "@/components/quality-feedback";
 import { LinkHints } from "@/components/link-hints";
 import { PageAsk } from "@/components/page-ask";
+import { PageCopy } from "@/components/save-this-page";
 
 export function generateMetadata(): Metadata {
   const unit = currentUnit();
@@ -21,7 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return <html lang="en">
     <body>
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
-      <main id="main" tabIndex={-1}>{children}<PageAsk /></main>
+      <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PageCopy /><PageAsk /></main>
       <QualityFeedback />
       <LinkHints />
       <SiteFooter unit={unit.id === "dsd" ? "dsd" : "dhs"} name={unit.name} description={unit.description} />
