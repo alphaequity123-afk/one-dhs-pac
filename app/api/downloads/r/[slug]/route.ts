@@ -1,10 +1,11 @@
 import type { NextRequest } from "next/server";
 import { databaseConfigured } from "@/lib/db";
-import { getPublishedResource, publishedChildren } from "@/lib/kb/resources";
+import { getPublishedResource, publishedChildren, publishedChildrenWithText } from "@/lib/kb/resources";
+import { communityBriefFromProgram } from "@/lib/downloads/community-brief";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
 import { findAddedCourse } from "@/lib/kb/added-courses";
-import { resourceDocument } from "@/lib/downloads/resource";
+import { childSections, resourceDocument } from "@/lib/downloads/resource";
 import { downloadFileName, downloadFormatDetails, isAnyDownloadFormat, isDownloadFormat, type AnyDownloadFormat, type DownloadFormat, type ResourceDocument } from "@/lib/downloads/model";
 
 export const dynamic = "force-dynamic";
@@ -55,13 +56,16 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   // Community readings download without researchers' notes, as they read on the page (owner decision 2026-11-22).
   const labeled = { ...loaded, title: withoutRetiredLabels(loaded.title), body: withoutRetiredLabels(loaded.body), summary: withoutRetiredLabels(loaded.summary) };
   const resource = loaded.slug.startsWith("community-") ? { ...labeled, body: withoutResearchNotes(labeled.body) } : labeled;
-  const children = await publishedChildren(resource.id);
   // Behind the host's proxy the server sees its own internal address; the forwarded host is the one people use.
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim();
   const proto = (request.headers.get("x-forwarded-proto") ?? "https").split(",")[0].trim();
   const origin = /^[a-z0-9.-]+(:\d+)?$/i.test(host) && !host.startsWith("0.0.0.0") ? `${proto === "http" ? "http" : "https"}://${host}` : request.nextUrl.origin;
   const pageUrl = new URL(`/r/${resource.slug}`, origin).toString();
-  const document = resourceDocument(resource, children, findAddedCourse(resource.slug), pageUrl);
+  // A brief's parts print in full; other pages list their parts with each part's whole summary.
+  const children = resource.kind.startsWith("community") ? await publishedChildrenWithText(resource.id) : await publishedChildren(resource.id);
+  const fromProgram = resource.kind === "community_brief" ? await communityBriefFromProgram(resource.legacy_href, pageUrl) : null;
+  // The brief as the community page lays it out, then this page's own parts (businesses, places, sources) in full.
+  const document = fromProgram ? { ...fromProgram, sections: [...fromProgram.sections, ...childSections(children)] } : resourceDocument(resource, children, findAddedCourse(resource.slug), pageUrl);
 
   const { renderHtml, renderText } = await import("@/lib/downloads/exporters/text");
   if (!isDownloadFormat(format)) return attachment(format === "txt" ? renderText(document) : renderHtml(document), format, document.title);
