@@ -1,6 +1,7 @@
 import PptxGenJS from "pptxgenjs";
 import { runsToText, type DocumentBlock, type InlineRun, type ResourceDocument } from "../model";
 import { footerName, readableAddresses, withLinks } from "../links";
+import { accessibleDocument } from "../accessible";
 import { DOWNLOAD_THEME as T } from "../theme";
 
 // pptxgenjs is a serverExternalPackage. CJS is `module.exports = Class`;
@@ -207,13 +208,14 @@ function addBodySlides(pptx: PptxGenJS, title: string, footer: string, chunks: C
   flush();
 }
 
-export async function renderPptx(document: ResourceDocument): Promise<Buffer> {
+export async function renderPptx(source: ResourceDocument): Promise<Buffer> {
+  const document = accessibleDocument(source);
   const pptx = new PptxCtor();
   pptx.layout = "LAYOUT_16x9";
-  pptx.author = document.attribution;
+  pptx.author = footerName(document);
   pptx.company = document.attribution;
   pptx.title = document.title;
-  pptx.subject = document.subtitle ?? document.title;
+  pptx.subject = document.subject ?? document.title;
 
   pptx.defineSlideMaster({ title: "Accessible body", background: { color: "FFFFFF" }, objects: [
     { rect: { x: 0, y: 0, w: SLIDE_WIDTH, h: .9, fill: { color: T.navy }, line: { color: T.navy } } },

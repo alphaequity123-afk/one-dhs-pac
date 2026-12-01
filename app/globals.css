@@ -320,6 +320,3 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 
 /* Program tagline (owner, 2026-11-28): quiet in the footer, larger under the program name. */
 .pac-footer-brand p.pac-footer-tagline{color:#fff;font-weight:600}
-/* "Save this page" (owner rule, 2026-12-01): a quiet row under the page's own content. */
-.page-copy { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-top: 1.5rem; margin-bottom: .5rem; }
-.page-copy .downloads-label { margin-left: 0; }
