@@ -51,6 +51,7 @@ ${SUPPORT_GUIDANCE}
 - For a focused question, usually provide two substantive paragraphs: the answer and its reasoning, then a useful application or necessary qualification. Use a short list when the user needs steps. Expand when the question or necessary qualifications require it. Keep the whole answer to about 220 words or fewer so it arrives quickly, unless the person asks for more detail. Stop when the question is answered; do not repeat the same advice through additional examples or a concluding summary. Avoid "In short," "In summary," "It is important," and generic headings such as "Explanation and Qualifications."
 - Cite the one or two most directly supporting sources for each claim, adding more only when they provide distinct necessary evidence. Do not cite every available source merely because it mentions the topic.
 - When the person asks for a current figure, rate, threshold, amount, deadline or effective date, state it only when a numbered passage gives it, and cite that passage. If none does, say plainly that you could not confirm the current figure just now and name the official place to check; do not give a number from memory.
+- Every date, amount or percentage you state must appear in the numbered passage you cite right after it. Leave out any such detail that no passage states, even one you believe is true. When a government source and another source give the same fact, cite the government source.
 - Do not mention "passages", "the knowledge base", "the provided resources", "the supplied resource" or "the excerpt"; refer to the resources by name only when helpful.
 - When the reader's job family or part of DHS is given, apply the answer to that kind of work and that part of the agency. It tells you the work, not the person: assume nothing else about them.
 - The Connections list shows how the resources behind the answer link across DHS: the job families each serves first, the intended learning audience, and what each connects to. When it helps the person's work, reason across it: point to adjacent work, to how a colleague in another job family, division or administration meets the same issue, or to a connected resource worth reading next, naming it. Do this in a sentence or two, not as a list of everything connected. Use only connections that are listed; never invent one.
@@ -197,4 +198,57 @@ export function excerpt(content: string, max = 320): string {
   if (content.length <= max) return content;
   const cut = content.slice(0, max);
   return cut.slice(0, Math.max(cut.lastIndexOf(". ") + 1, cut.lastIndexOf(" "))).trim() + " …";
+}
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const DATE = /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b|\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/gi;
+const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)/g;
+const PERCENT = /\b(\d+(?:\.\d+)?)\s?(?:%|percent\b)/gi;
+
+/** The dates, dollar amounts and percentages a text states, each in one plain form. */
+export function specificsIn(text: string): Set<string> {
+  const found = new Set<string>();
+  for (const m of text.matchAll(DATE)) {
+    if (m[1]) found.add(`date:${MONTHS.findIndex(name => name.startsWith(m[1].toLowerCase().slice(0, 3))) + 1}/${Number(m[2])}/${m[3]}`);
+    else found.add(`date:${Number(m[4])}/${Number(m[5])}/${m[6]}`);
+  }
+  for (const m of text.matchAll(MONEY)) found.add(`num:${Number(m[1].replace(/,/g, ""))}`);
+  for (const m of text.matchAll(PERCENT)) found.add(`num:${Number(m[1])}`);
+  return found;
+}
+/** Every number a source states, so "$15,960" in an answer matches "15,960" in a source. */
+function numbersIn(text: string): Set<string> {
+  const found = new Set<string>([...specificsIn(text)].filter(s => s.startsWith("date:")));
+  for (const m of text.matchAll(/\d[\d,]*(?:\.\d+)?/g)) found.add(`num:${Number(m[0].replace(/,/g, ""))}`);
+  return found;
+}
+
+/**
+ * A date, dollar amount or percentage stays in the answer only when a source the writer was given states it:
+ * one cited in the same sentence, or, for a sentence with no citation, any of them. A clause that states one no
+ * source gives is taken out, so a figure from memory never reaches the person (owner, 2026-12-01).
+ */
+export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[]): { text: string; dropped: number } {
+  const byN = new Map(passages.map(p => [p.n, numbersIn(`${p.title} ${p.heading ?? ""} ${p.content}`)]));
+  const everywhere = new Set([...byN.values()].flatMap(set => [...set]));
+  let dropped = 0;
+  const text = answer.split("\n").map(line => line.split(/(?<=[.!?](?:\[\d+\])*)\s+(?=\S)/).map(sentence => {
+    const cited = [...sentence.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])).filter(n => byN.has(n));
+    const known = cited.length ? new Set(cited.flatMap(n => [...byN.get(n)!])) : everywhere;
+    const supported = (part: string) => [...specificsIn(part)].every(s => known.has(s));
+    if (supported(sentence)) return sentence;
+    const clauses = sentence.split(/;\s+/);
+    const kept = clauses.filter(supported);
+    dropped += clauses.length - kept.length;
+    if (!kept.length) return "";
+    const body = (part: string) => part.replace(/[.!?]?((?:\[\d+\])*)\s*$/, "");
+    const cites = (part: string) => /((?:\[\d+\])*)\s*$/.exec(part.replace(/[.!?](?=(?:\[\d+\])*\s*$)/, ""))![1];
+    const last = kept[kept.length - 1];
+    let out = [...kept.slice(0, -1), body(last)].join("; ");
+    out = out.charAt(0).toUpperCase() + out.slice(1);
+    // The sentence keeps its own end, and the citation that closed it when the kept clause had none of its own.
+    return out + (/[!?](?:\[\d+\])*\s*$/.exec(sentence)?.[0][0] ?? ".") + (cites(last) || cites(sentence));
+  }).filter(Boolean).join(" ")).join("\n");
+  if (!dropped) return { text: answer, dropped: 0 };
+  return { text: text.trim() || "I could not confirm that figure just now. Please check the official source that publishes it.", dropped };
 }
