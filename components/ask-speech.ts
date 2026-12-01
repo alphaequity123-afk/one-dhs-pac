@@ -24,87 +24,94 @@ export function readySentences(text: string): { ready: string; rest: string } {
   return { ready: text.slice(0, cut + 1), rest: text.slice(cut + 1) };
 }
 
+/**
+ * Kelly reads a whole answer as one continuous recording. The voice service makes the audio in pieces; playback
+ * waits until enough is ready that the rest will arrive before it is needed, so there are no pauses mid-answer.
+ */
 export class KellySpeaker {
-  private queue: string[] = [];
-  private busy = false;
   private context: AudioContext | null = null;
   private sources = new Set<AudioBufferSourceNode>();
-  private playUntil = 0;
   private abort: AbortController | null = null;
   private epoch = 0;
-  private finished = false;
+  private speaking = false;
   constructor(private onState: (speaking: boolean) => void, private onError: () => void) {}
 
   /** Call from a click or key press so the browser allows sound. */
   unlock() { if (!this.context) this.context = new AudioContext(); void this.context.resume(); }
 
-  say(text: string) {
-    const clean = speakable(text);
-    if (!clean) return;
-    this.finished = false;
-    this.queue.push(clean);
-    this.onState(true);
-    void this.pump();
-  }
-  /** No more text is coming for this answer. */
-  done() { this.finished = true; this.checkIdle(); }
-
   stop() {
-    this.epoch++; this.queue = []; this.finished = true;
+    this.epoch++;
     try { this.abort?.abort(); } catch { /* stopped */ }
-    for (const source of this.sources) { try { source.stop(); } catch { /* stopped */ } }
-    this.sources.clear(); this.playUntil = 0; this.busy = false;
-    this.onState(false);
+    for (const source of this.sources) { try { source.onended = null; source.stop(); } catch { /* stopped */ } }
+    this.sources.clear();
+    this.set(false);
   }
 
-  private async pump() {
-    if (this.busy) return;
-    const text = this.queue.shift();
-    if (!text) { this.checkIdle(); return; }
-    this.busy = true;
+  private set(on: boolean) { if (this.speaking !== on) { this.speaking = on; this.onState(on); } }
+
+  async speak(text: string) {
+    const clean = speakable(text);
+    this.stop();
+    if (!clean) return;
     const epoch = this.epoch;
+    if (!this.context) this.context = new AudioContext();
+    const context = this.context;
     const control = new AbortController(); this.abort = control;
+    this.set(true);
+    // About 2.5 words a second at Kelly's pace.
+    const expected = Math.max(2, clean.split(/\s+/).length / 2.5);
+    const ready: AudioBuffer[] = [];
+    let received = 0, firstAt = 0, firstLength = 0, playing = false, playUntil = 0, finished = false;
+    const schedule = (audio: AudioBuffer) => {
+      const source = context.createBufferSource();
+      source.buffer = audio; source.connect(context.destination);
+      const start = Math.max(context.currentTime + 0.08, playUntil);
+      source.start(start); playUntil = start + audio.duration;
+      this.sources.add(source);
+      source.onended = () => { this.sources.delete(source); if (epoch === this.epoch && finished && !this.sources.size) this.set(false); };
+    };
+    const maybeStart = () => {
+      if (playing) return;
+      let go = finished;
+      if (!go && ready.length >= 2) {
+        const rate = (received - firstLength) / Math.max(0.2, (performance.now() - firstAt) / 1000);
+        go = rate > 0 && ((expected - received) / rate) * 1.15 <= received;
+      }
+      if (!go) return;
+      playing = true;
+      for (const audio of ready.splice(0)) schedule(audio);
+    };
     try {
-      const reply = await fetch("/api/ask/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }), signal: control.signal });
+      const reply = await fetch("/api/ask/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: clean }), signal: control.signal });
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder();
       let buffer = "";
       for (;;) {
         const { done, value } = await reader.read();
-        if (done || epoch !== this.epoch) break;
+        if (epoch !== this.epoch) return;
+        if (done) break;
         buffer += decoder.decode(value, { stream: true });
         let at: number;
         while ((at = buffer.indexOf("\n\n")) >= 0) {
           const line = buffer.slice(0, at).split("\n").find(l => l.startsWith("data: ")); buffer = buffer.slice(at + 2);
           if (!line) continue;
           const packet = JSON.parse(line.slice(6));
-          if (packet.audio) await this.play(packet.audio, epoch);
-          else if (packet.error) throw new Error("voice could not finish");
+          if (packet.error) throw new Error("voice could not finish");
+          if (!packet.audio) continue;
+          const bytes = Uint8Array.from(atob(packet.audio), c => c.charCodeAt(0));
+          const audio = await context.decodeAudioData(bytes.buffer);
+          if (epoch !== this.epoch) return;
+          if (!firstAt) { firstAt = performance.now(); firstLength = audio.duration; }
+          received += audio.duration;
+          if (playing) schedule(audio); else { ready.push(audio); maybeStart(); }
         }
       }
+      finished = true;
+      maybeStart();
+      if (!this.sources.size) this.set(false);
     } catch (error) {
-      if (epoch === this.epoch && !control.signal.aborted) { this.queue = []; this.onError(); console.warn("Ask voice", error); }
-    } finally {
-      this.busy = false;
-      if (epoch === this.epoch) void this.pump();
+      if (epoch === this.epoch && !control.signal.aborted) { this.stop(); this.onError(); console.warn("Ask voice", error); }
     }
-  }
-
-  private async play(base64: string, epoch: number) {
-    if (!this.context) this.context = new AudioContext();
-    const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
-    const audio = await this.context.decodeAudioData(bytes.buffer);
-    if (epoch !== this.epoch) return;
-    const source = this.context.createBufferSource();
-    source.buffer = audio; source.connect(this.context.destination);
-    const start = Math.max(this.context.currentTime + 0.05, this.playUntil);
-    source.start(start); this.playUntil = start + audio.duration;
-    this.sources.add(source);
-    source.onended = () => { this.sources.delete(source); this.checkIdle(); };
-  }
-
-  private checkIdle() {
-    if (this.finished && !this.busy && !this.queue.length && !this.sources.size) this.onState(false);
   }
 }
 
@@ -128,7 +135,7 @@ export class Listener {
   private active = false;
   private finalText = "";
   private timer: ReturnType<typeof setTimeout> | null = null;
-  constructor(private onText: (text: string) => void, private onDone: (text: string) => void, private onProblem: (message: string) => void, private pauseMs = 2500) {}
+  constructor(private onText: (text: string) => void, private onDone: (text: string) => void, private onProblem: (message: string) => void, private pauseMs = 2000) {}
 
   start() {
     const Impl = (window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }).SpeechRecognition

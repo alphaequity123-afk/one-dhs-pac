@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
-import { KellySpeaker, Listener, readySentences, speechRecognitionAvailable } from "./ask-speech";
+import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
 import { captureScreen, keepForAskPage } from "@/lib/ask/screen-context";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
@@ -28,34 +28,30 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [status, setStatus] = useState("");
   // One conversation for typing and talking (owner, 2026-11-30). Talking turns on spoken answers in the Kelly voice.
   const [voiceOn, setVoiceOn] = useState(false);
-  const [hearing, setHearing] = useState("");
   const [speaking, setSpeaking] = useState(false);
   const [canTalk, setCanTalk] = useState(false);
   const voiceOnRef = useRef(false);
+  const speakingRef = useRef(false);
   const busyRef = useRef(false);
   const speaker = useRef<KellySpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
-  const log = useRef<HTMLDivElement>(null);
   useEffect(() => { setCanTalk(speechRecognitionAvailable()); }, []);
   useEffect(() => () => { speaker.current?.stop(); listener.current?.pause(); }, []);
-  useEffect(() => { const el = log.current; if (el) el.scrollTop = el.scrollHeight; }, [turns, busy, hearing]);
   function listenAgain() {
-    if (!voiceOnRef.current || busyRef.current) return;
-    setHearing("");
+    if (!voiceOnRef.current || busyRef.current || speakingRef.current) return;
     listener.current?.start();
   }
   function ensureVoice() {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { setSpeaking(on); if (!on) setTimeout(listenAgain, 600); }, () => setError("The voice couldn't finish this answer. The written answer is above."));
-    if (!listener.current) listener.current = new Listener(text => setHearing(text), text => { setHearing(""); pendingSubmit.current = text; setQuestion(text); }, message => { setError(message); setVoiceOn(false); voiceOnRef.current = false; });
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { speakingRef.current = on; setSpeaking(on); if (!on) setTimeout(listenAgain, 600); }, () => setError("The voice couldn't finish this answer. The written answer is above."));
+    if (!listener.current) listener.current = new Listener(text => setQuestion(text), text => { pendingSubmit.current = text; setQuestion(text); }, message => { setError(message); setVoiceOn(false); voiceOnRef.current = false; });
   }
   function toggleTalk() {
     ensureVoice();
-    if (voiceOnRef.current) { voiceOnRef.current = false; setVoiceOn(false); listener.current?.pause(); speaker.current?.stop(); setHearing(""); return; }
+    if (voiceOnRef.current) { voiceOnRef.current = false; setVoiceOn(false); listener.current?.pause(); speaker.current?.stop(); return; }
     speaker.current!.unlock(); setError("");
     voiceOnRef.current = true; setVoiceOn(true);
     if (!busyRef.current) listener.current!.start();
   }
-  function stopSpeaking() { speaker.current?.stop(); }
   const form = useRef<HTMLFormElement>(null);
   const pendingSubmit = useRef<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -100,13 +96,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     }
     setBusy(true); busyRef.current = true; setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
     listener.current?.pause(); speaker.current?.stop();
-    const speak = voiceOnRef.current; let spokenUpTo = 0;
-    const speakMore = (text: string, final = false) => {
-      if (!speak || !speaker.current) return;
-      const fresh = text.slice(spokenUpTo);
-      const { ready } = final ? { ready: fresh } : readySentences(fresh);
-      if (ready.trim().length >= (final ? 1 : 40)) { speaker.current.say(ready); spokenUpTo += ready.length; }
-    };
+    const speak = voiceOnRef.current;
     const earlier = turns;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 310_000);
@@ -128,7 +118,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       }
       const screen = captureScreen();
       const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
+        body: JSON.stringify({ question: q, ...(speak ? { spoken: true } : {}), history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
@@ -139,9 +129,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       const handle = (line: string) => {
         if (!line.trim()) return;
         const event = JSON.parse(line);
-        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); speakMore(visibleWhileWriting(written)); }
-        else if (event.type === "restart") { written = ""; show(""); speaker.current?.stop(); spokenUpTo = 0; }
-        else if (event.type === "done") { finished = true; if (speak) { speakMore(spokenUpTo ? visibleWhileWriting(written) : visibleWhileWriting(String(event.answer ?? "")), true); speaker.current?.done(); } show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
+        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
+        else if (event.type === "restart") { written = ""; show(""); }
+        else if (event.type === "done") { finished = true; if (speak) void speaker.current?.speak(visibleWhileWriting(String(event.answer ?? written))); show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -158,7 +148,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally {
       clearTimeout(timeout); setBusy(false); busyRef.current = false;
-      if (speak) speaker.current?.done(); else setTimeout(listenAgain, 300);
+      if (!speak) setTimeout(listenAgain, 300);
     }
   }
 
@@ -216,10 +206,31 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   </form>;
 
   const last = turns.length - 1;
+  const mic = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>;
+  const micOff = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16" /></svg>;
+  const send = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
   return <div data-ask-panel className="ask-chat">
-    <div className="ask-chat-log" ref={log} role="log" aria-label="Conversation" aria-live="polite" aria-busy={busy}>
-      {!turns.length && !hearing ? <p className="ask-chat-empty">How can I help?</p> : null}
-      {turns.map((turn, i) => {
+    <form ref={form} onSubmit={submit} className="ask-composer">
+      <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
+      <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
+        aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
+        placeholder={speaking ? "Speaking…" : voiceOn ? "Listening…" : "Ask anything. Leave out names and case details."}
+        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
+      <div className="ask-composer-row">
+        {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
+        <span className="ask-sr" role="status" aria-live="polite" aria-atomic="true">{status}</span>
+        <span className="ask-icons">
+          {fileButton}
+          {canTalk ? <button type="button" className={voiceOn ? "ask-icon ask-mic ask-mic-on" : "ask-icon ask-mic"} aria-pressed={voiceOn} onClick={toggleTalk}
+            aria-label={speaking ? "Stop speaking" : voiceOn ? "Stop listening" : "Talk"} title={speaking ? "Stop" : voiceOn ? "Stop listening" : "Talk"}>{voiceOn ? micOff : mic}</button> : null}
+          <button className="ask-icon ask-send" type="submit" aria-disabled={busy} aria-label="Send" title="Send">{send}</button>
+        </span>
+      </div>
+      {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
+    </form>
+    {turns.length ? <div className="ask-chat-log" role="log" aria-label="Conversation" aria-busy={busy}>
+      {turns.map((_, n) => {
+        const i = turns.length - 1 - n, turn = turns[i];
         const writing = busy && i === last;
         return <article className="ask-turn" key={i} aria-labelledby={`answer-${i}`}>
           <p className="ask-you" id={`answer-${i}`} tabIndex={-1}>{turn.question}{turn.attachmentTitle ? <span className="ask-attached">{clip} {turn.attachmentTitle}</span> : null}</p>
@@ -244,23 +255,6 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           </div>
         </article>;
       })}
-      {hearing ? <p className="ask-you ask-hearing" aria-live="off">{hearing}</p> : null}
-    </div>
-    <form ref={form} onSubmit={submit} className="ask-composer">
-      {file || attachment ? <p className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></p> : null}
-      <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
-      <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
-        aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
-        placeholder={voiceOn ? (speaking ? "Speaking…" : "Listening…") : "Ask anything. Leave out names and case details."}
-        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
-      <div className="ask-composer-row">
-        {fileButton}
-        {canTalk ? <button type="button" className={voiceOn ? "ask-talk ask-talk-on" : "ask-talk"} aria-pressed={voiceOn} onClick={toggleTalk}>{voiceOn ? "Stop talking" : "Talk"}</button> : null}
-        {speaking ? <button type="button" onClick={stopSpeaking}>Stop</button> : null}
-        <span className="ask-sr" role="status" aria-live="polite" aria-atomic="true">{status}</span>
-        <button className="ask-send" type="submit" aria-disabled={busy}>{busy ? "Working…" : "Send"}</button>
-      </div>
-      {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
-    </form>
+    </div> : null}
   </div>;
 }
