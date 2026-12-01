@@ -8,6 +8,8 @@ import { practiceEvidence } from "../dsd-practice/resources";
 import { workplaceEvidence } from "../workplace/evidence";
 import { revisedEvidence } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
+import type postgres from "postgres";
+import { NEAREST_POOL, fastSearch } from "./fast-search";
 import { keywordQuery } from "@/lib/kb/text";
 import { embed, aiConfigured } from "./openai";
 
@@ -50,20 +52,24 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   }
   const embeddingMs = Math.round(performance.now() - embeddingStarted);
   const databaseStarted = performance.now();
-  const rows = await db<Array<{
+  const filtered = Boolean(options.tiers?.length || options.collections?.length);
+  const run = (q: postgres.Sql) => q<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;
     slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string; primary_home: string | null; topic_tags: string[] | null; provenance_type: string | null;
   }>>`
     select s.passage_id, s.resource_id, s.score, s.keyword_rank, s.semantic_rank,
            r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
-    from search_passages(${keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
-                         ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text) s
+    from ${filtered
+      ? q`search_passages(${keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40}, ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text)`
+      : q`(${fastSearch(q, keywordQuery(discoverySearchText(question)), vectorLiteral(vector), options.limit ?? 40, options.family ?? null, options.area ?? null)})`} s
     join passages p on p.id = s.passage_id
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
     left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
     where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
     order by s.score desc`; // owner 2026-12-01: Ask reaches every published resource, The Water We Swim In included
+  // The vector index returns at most hnsw.ef_search rows, so it is raised for this search only.
+  const rows = filtered ? await run(db) : await db.begin(async tx => { await tx.unsafe(`set local hnsw.ef_search = ${NEAREST_POOL}`); return run(tx as unknown as postgres.Sql); }) as Awaited<ReturnType<typeof run>>;
   return {
     usedEmbedding: Boolean(vector),
     timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },

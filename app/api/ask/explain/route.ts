@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
+import { NEAREST_POOL, fastSearch } from "@/lib/ask/fast-search";
+import type postgres from "postgres";
 
 export const dynamic = "force-dynamic";
 
@@ -25,5 +27,19 @@ export async function GET(request: Request) {
   await time("plan_first", plan);
   await time("plan_second", plan);
   await time("keyword_matches", () => db`select count(*) from passages where fts @@ to_tsquery('english', ${words})`);
+  // Old search against new search on ten stored passages used as questions: same results? how fast?
+  const probes = await db`select embedding::text as v, left(content, 60) as about from passages where embedding is not null and id % 6037 = 1 order by id limit 10`;
+  const compare: unknown[] = [];
+  for (const probe of probes) {
+    let t = performance.now();
+    const before = await db`select passage_id from search_passages(${words}, ${probe.v}::vector, 40, null::resource_tier[], null::text[], null::text, null::text[], null::text)`;
+    const oldMs = Math.round(performance.now() - t);
+    t = performance.now();
+    const after = await db.begin(async tx => { await tx.unsafe(`set local hnsw.ef_search = ${NEAREST_POOL}`); return fastSearch(tx as unknown as postgres.Sql, words, probe.v, 40, null, null); }) as unknown as Array<{ passage_id: string }>;
+    const newMs = Math.round(performance.now() - t);
+    const a = before.map(r => String(r.passage_id)), b = after.map(r => String(r.passage_id));
+    compare.push({ oldMs, newMs, sameTop8: a.slice(0, 8).filter(id => b.slice(0, 8).includes(id)).length, sameTop40: a.filter(id => b.includes(id)).length, sameOrderTop8: a.slice(0, 8).join() === b.slice(0, 8).join() });
+  }
+  out.compare = compare;
   return NextResponse.json(out, { headers: { "cache-control": "no-store" } });
 }
