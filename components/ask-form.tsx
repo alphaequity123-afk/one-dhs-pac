@@ -36,18 +36,18 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const speaker = useRef<KellySpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
   useEffect(() => { setCanTalk(speechRecognitionAvailable()); }, []);
-  useEffect(() => () => { speaker.current?.stop(); listener.current?.pause(); }, []);
+  useEffect(() => () => { voiceOnRef.current = false; speaker.current?.stop(); listener.current?.pause(); }, []);
   function listenAgain() {
     if (!voiceOnRef.current || busyRef.current || speakingRef.current) return;
     listener.current?.start();
   }
   function ensureVoice() {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { speakingRef.current = on; setSpeaking(on); if (!on) setTimeout(listenAgain, 600); }, () => setError("The voice couldn't finish this answer. The written answer is above."));
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { speakingRef.current = on; setSpeaking(on); if (on) listener.current?.pause(); else setTimeout(listenAgain, 600); }, () => setError("The voice couldn't finish this answer. The written answer is above."));
     if (!listener.current) listener.current = new Listener(text => setQuestion(text), text => { pendingSubmit.current = text; setQuestion(text); }, message => { setError(message); setVoiceOn(false); voiceOnRef.current = false; });
   }
   function toggleTalk() {
     ensureVoice();
-    if (voiceOnRef.current) { voiceOnRef.current = false; setVoiceOn(false); listener.current?.pause(); speaker.current?.stop(); return; }
+    if (voiceOnRef.current) { voiceOnRef.current = false; setVoiceOn(false); pendingSubmit.current = null; listener.current?.pause(); speaker.current?.stop(); return; }
     speaker.current!.unlock(); setError("");
     voiceOnRef.current = true; setVoiceOn(true);
     if (!busyRef.current) listener.current!.start();
@@ -131,7 +131,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; if (speak) void speaker.current?.speak(visibleWhileWriting(String(event.answer ?? written))); show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
+        else if (event.type === "done") { finished = true; if (speak && voiceOnRef.current) void speaker.current?.speak(visibleWhileWriting(String(event.answer ?? written))); show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -148,7 +148,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally {
       clearTimeout(timeout); setBusy(false); busyRef.current = false;
-      if (!speak) setTimeout(listenAgain, 300);
+      setTimeout(listenAgain, 600);
     }
   }
 
