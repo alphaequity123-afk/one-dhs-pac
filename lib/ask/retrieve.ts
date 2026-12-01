@@ -56,8 +56,8 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     join resources r on r.id = s.resource_id
     left join resources parent on parent.id = r.parent_id
     left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
-    where r.status = 'published' and (r.parent_id is null or parent.status = 'published') and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection') and coalesce(parent.title, '') !~* 'Water We Swim In'
-    order by s.score desc`;
+    where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
+    order by s.score desc`; // owner 2026-12-01: Ask reaches every published resource, The Water We Swim In included
   return {
     usedEmbedding: Boolean(vector),
     passages: [...(!options.collections?.length && !options.tiers?.length ? workplaceEvidence(question) : []), ...rows.map(row => ({
