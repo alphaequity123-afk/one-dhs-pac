@@ -31,7 +31,7 @@ export type AskResult = {
   web?: WebSource[];
 };
 
-const WEB_GUIDANCE = `Web search: you can search the web. First use the page the person is on and the numbered passages. When they do not fully answer the question, search for current, reputable information (official government, university, professional and research sources first) and combine everything into one clear, direct answer. Do not search when the passages already answer it. Never put [n] citation marks on sentences drawn from the web; the web sources are listed separately. Never present web information as DHS or DSD policy; when an agency rule matters, say where the current rule is kept.
+const WEB_GUIDANCE = `Web search: search the web now for current, reputable information (official government, university, professional and research sources first). Combine it with the page the person is on and any numbered passages into one clear, direct answer. Never put [n] citation marks on sentences drawn from the web; the web sources are listed separately. Never present web information as DHS or DSD policy; when an agency rule matters, say where the current rule is kept.
 
 `;
 
@@ -107,7 +107,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, the answer comes from general knowledge.
   if (!passages.length && !policy) {
     t = Date.now();
-    const general = splitFollowUps(await writeWeb(web, WEB_GUIDANCE + GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, onProgress, shape.detailed));
+    const general = splitFollowUps(await searchWeb(web, GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, onProgress, shape.detailed));
     mark("answer_ms", t);
     return finish(question, { web, answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: general.followUps }, started, [], family);
   }
@@ -153,7 +153,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const evidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
   t = Date.now();
   let draft: string;
-  try { draft = await writeWeb(web, WEB_GUIDANCE + ANSWER_INSTRUCTIONS + leadershipGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
+  try { draft = await writeWeb(web, ANSWER_INSTRUCTIONS + leadershipGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     if (options.attachment) throw error;
@@ -177,12 +177,43 @@ export async function ask(question: string, history: Array<{ question: string; a
 const answerTimeout = (input: string) => 45_000 + Math.min(195_000, Math.floor(input.length / 10));
 
 /** Write the answer, showing it as it is written; try again and then a second model before giving up. */
-async function writeWeb(web: WebSource[], instructions: string, input: string, onProgress?: (event: AskProgress) => void, detailed = false): Promise<string> {
-  return write(instructions, input, onProgress, detailed, web);
+/**
+ * Web search, fast (owner, 2026-12-01). Measured on Vertex: the main model with web search took 17-42 seconds to its
+ * first words; the light model with web search took 1.5 seconds, with real pages. So the main model answers from the
+ * page and the library on its own (about a second to first words). Only when it judges that they do not cover the
+ * question does it say so with a marker, and the light model then searches the web and answers, library included.
+ */
+const WEB_MARKER = "[[WEB]]";
+const COVERAGE_GUIDANCE = `\n\nBefore answering: if the page the person is on and the numbered passages do not contain what is needed to answer this question well, reply with exactly ${WEB_MARKER} and nothing else. A web search will then be made for you. Otherwise answer now from them.`;
+const webModels = () => [process.env.ASK_WEB_MODEL || MODELS.rerank(), process.env.ASK_WEB_MODEL || MODELS.rerank(), MODELS.answer()];
+
+/** Holds the first words back just long enough to see whether the model asked for a web search. */
+function withoutMarker(onProgress?: (event: AskProgress) => void) {
+  if (!onProgress) return undefined;
+  let held = "", decided = false, marker = false;
+  return (event: AskProgress) => {
+    if (event.type === "restart") { held = ""; decided = false; marker = false; onProgress(event); return; }
+    if (decided) { if (!marker) onProgress(event); return; }
+    held += event.delta;
+    const start = held.trimStart();
+    if (start.length < WEB_MARKER.length && WEB_MARKER.startsWith(start)) return;
+    decided = true; marker = start.startsWith(WEB_MARKER);
+    if (!marker) onProgress({ type: "text", delta: held });
+  };
 }
 
-async function write(instructions: string, input: string, onProgress?: (event: AskProgress) => void, detailed = false, web?: WebSource[]): Promise<string> {
-  const attempts = [MODELS.answer(), MODELS.answer(), MODELS.rerank()];
+async function writeWeb(web: WebSource[], instructions: string, input: string, onProgress?: (event: AskProgress) => void, detailed = false): Promise<string> {
+  const library = await write(instructions + COVERAGE_GUIDANCE, input, withoutMarker(onProgress), detailed);
+  if (!library.trimStart().startsWith(WEB_MARKER)) return library;
+  return searchWeb(web, instructions, input, onProgress, detailed);
+}
+
+async function searchWeb(web: WebSource[], instructions: string, input: string, onProgress?: (event: AskProgress) => void, detailed = false): Promise<string> {
+  return write(instructions + "\n\n" + WEB_GUIDANCE, input, onProgress, detailed, web, webModels());
+}
+
+async function write(instructions: string, input: string, onProgress?: (event: AskProgress) => void, detailed = false, web?: WebSource[], models?: string[]): Promise<string> {
+  const attempts = models ?? [MODELS.answer(), MODELS.answer(), MODELS.rerank()];
   let last: unknown;
   for (const model of attempts) {
     let shown = false;
