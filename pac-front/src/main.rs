@@ -88,16 +88,29 @@ async fn main() {
     axum::serve(listener, app).await.expect("server");
 }
 
+/// Ready as soon as the application accepts connections (owner, 2026-12-01: faster starts). Rendering a full page to
+/// find out took about 3.5 seconds of every cold start; a plain connection check takes milliseconds. A page is then
+/// rendered in the background so the first visitor does not pay for loading it.
 async fn wait_for_application(state: &AppState) {
-    for attempt in 0..240u32 {
-        let probe = state.forward.get(format!("{}/accessibility", state.upstream)).timeout(Duration::from_secs(5)).send().await;
-        if probe.is_ok() {
-            tracing::info!(attempt, "application is answering");
+    for attempt in 0..1200u32 {
+        if application_listening(state).await {
+            tracing::info!(attempt, "application is accepting connections");
+            let client = state.forward.clone();
+            let warm = format!("{}/accessibility", state.upstream);
+            tokio::spawn(async move { let _ = client.get(warm).timeout(Duration::from_secs(60)).send().await; });
             return;
         }
-        tokio::time::sleep(Duration::from_millis(500)).await;
+        tokio::time::sleep(Duration::from_millis(100)).await;
     }
     tracing::warn!("application did not answer within two minutes; opening the public port anyway");
+}
+
+/// A loopback application is checked with a plain connection; any other address with a request.
+async fn application_listening(state: &AppState) -> bool {
+    match state.upstream.strip_prefix("http://") {
+        Some(address) => tokio::net::TcpStream::connect(address.trim_end_matches('/')).await.is_ok(),
+        None => state.forward.get(&state.upstream).timeout(Duration::from_secs(5)).send().await.is_ok(),
+    }
 }
 
 pub fn env_or(name: &str, default: &str) -> String {
@@ -140,20 +153,11 @@ fn asset(body: &'static str, content_type: &'static str) -> Response {
         .into_response()
 }
 
-/// Healthy when the application behind this door answers.
+/// Healthy when the application behind this door accepts connections. No page is rendered for a health check.
 async fn healthz(State(state): State<Arc<AppState>>) -> Response {
-    let probe = state
-        .forward
-        .get(format!("{}/accessibility", state.upstream))
-        .header(header::ACCEPT, "application/json")
-        .timeout(Duration::from_secs(10))
-        .send()
-        .await;
-    match probe {
-        Ok(r) if r.status().as_u16() < 500 => {
-            (StatusCode::OK, Json(json!({ "ok": true, "application": r.status().as_u16(), "readAloud": true }))).into_response()
-        }
-        Ok(r) => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false, "application": r.status().as_u16() }))).into_response(),
-        Err(_) => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false, "application": "starting" }))).into_response(),
+    if application_listening(&state).await {
+        (StatusCode::OK, Json(json!({ "ok": true, "readAloud": true }))).into_response()
+    } else {
+        (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false, "application": "starting" }))).into_response()
     }
 }

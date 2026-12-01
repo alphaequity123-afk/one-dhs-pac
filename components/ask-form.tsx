@@ -73,6 +73,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
     const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = [], web: WebSource[] = []) => setTurns([...earlier, { spoken, question: q, answer, citations, outcome, related, followUps, web, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
+    show(""); // the question appears at once, before the answer starts
     try {
       let material = attachment;
       if (file && !material) {
