@@ -211,6 +211,11 @@ fn gather(state: &AppState, question: &str) -> Vec<Evidence> {
     // A word the library never uses still counts toward what a good match would need, so a question about
     // something outside the program is answered from general knowledge instead of a loosely related resource.
     let best: f64 = weights.iter().map(|w| w.abs()).sum();
+    let absent: f64 = weights.iter().filter(|w| **w < 0.0).map(|w| w.abs()).sum();
+    if absent >= best * 0.6 {
+        return Vec::new();
+    }
+    let best = best - absent;
     let weights: Vec<f64> = weights.into_iter().map(|w| w.max(0.0)).collect();
     let mut scored: Vec<(f64, &crate::data::ResourceItem)> = state
         .resources
@@ -227,7 +232,7 @@ fn gather(state: &AppState, question: &str) -> Vec<Evidence> {
                     score += w;
                 }
             }
-            (covered > 0.0 && covered >= best * 0.42).then_some((score, r))
+            (covered > 0.0 && covered >= best * 0.3).then_some((score, r))
         })
         .collect();
     scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.1.title.cmp(&b.1.title)));
