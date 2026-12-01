@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
+import { isWebCitation } from "@/lib/ask/citation-href";
 import { outreachNavigation } from "@/lib/ask/outreach-navigation";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
-import { captureScreen, keepForAskPage } from "@/lib/ask/screen-context";
+import { captureScreen } from "@/lib/ask/screen-context";
 import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
@@ -20,37 +20,36 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 const PENDING = "ask-pending-question";
 
 export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality"; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
-  const router = useRouter();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
-  // One conversation for typing and talking (owner, 2026-11-30). Talking turns on spoken answers in the Kelly voice.
-  const [voiceOn, setVoiceOn] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
-  const [canTalk, setCanTalk] = useState(false);
-  const voiceOnRef = useRef(false);
-  const speakingRef = useRef(false);
-  const busyRef = useRef(false);
+  // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
+  // written answer can be read aloud in Kelly's approved voice. There is no live voice conversation.
+  const [canDictate, setCanDictate] = useState(false);
+  const [dictating, setDictating] = useState(false);
+  const [reading, setReading] = useState<number | null>(null);
   const speaker = useRef<KellySpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
-  useEffect(() => { setCanTalk(speechRecognitionAvailable()); }, []);
+  useEffect(() => { setCanDictate(speechRecognitionAvailable()); }, []);
   useEffect(() => () => { speaker.current?.stop(); listener.current?.pause(); }, []);
-  function listenAgain() {
-    if (!voiceOnRef.current || busyRef.current || speakingRef.current) return;
-    listener.current?.start();
+  /** Dictation writes the person's words into the box as they speak. It never sends them; the person does. */
+  function toggleDictation() {
+    if (dictating) { listener.current?.pause(); setDictating(false); return; }
+    setError("");
+    const before = question.trim();
+    const join = (text: string) => (before ? `${before} ${text}` : text).slice(0, 2000);
+    listener.current = new Listener(text => setQuestion(join(text)), text => { setQuestion(join(text)); setDictating(false); }, message => { setError(message); setDictating(false); }, 4000);
+    listener.current.start();
+    setDictating(true);
   }
-  function ensureVoice() {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { speakingRef.current = on; setSpeaking(on); if (!on) setTimeout(listenAgain, 600); }, () => setError("The voice couldn't finish this answer. The written answer is above."));
-    if (!listener.current) listener.current = new Listener(text => setQuestion(text), text => { pendingSubmit.current = text; setQuestion(text); }, message => { setError(message); setVoiceOn(false); voiceOnRef.current = false; });
-  }
-  function toggleTalk() {
-    ensureVoice();
-    if (voiceOnRef.current) { voiceOnRef.current = false; setVoiceOn(false); listener.current?.pause(); speaker.current?.stop(); return; }
-    speaker.current!.unlock(); setError("");
-    voiceOnRef.current = true; setVoiceOn(true);
-    if (!busyRef.current) listener.current!.start();
+  function readAloud(turn: Turn, i: number) {
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); });
+    if (reading === i) { speaker.current.stop(); setReading(null); return; }
+    speaker.current.unlock(); setActionNote(null);
+    void speaker.current.speak(turn.answer);
+    setReading(i);
   }
   const form = useRef<HTMLFormElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -89,10 +88,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
     // reach server logs or browser history.
-    if (compact) { keepForAskPage(); try { sessionStorage.setItem(PENDING, q); } catch { setError("Your browser could not carry the question to Ask. Copy it and open Ask from the navigation."); return; } router.push(leadershipModule ? `/ask?leadershipModule=${encodeURIComponent(leadershipModule)}` : learningTopic ? `/ask?learningTopic=${learningTopic}` : "/ask"); return; }
-    setBusy(true); busyRef.current = true; setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
-    listener.current?.pause(); speaker.current?.stop();
-    const speak = voiceOnRef.current;
+    setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
+    listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
     const earlier = turns;
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
@@ -112,7 +109,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       }
       const screen = captureScreen();
       const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, ...(speak ? { spoken: true } : {}), history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
+        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
@@ -125,7 +122,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; if (speak) void speaker.current?.speak(visibleWhileWriting(String(event.answer ?? written))); show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
+        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -141,8 +138,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       setStatus("Answer ready.");
     } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally {
-      setBusy(false); busyRef.current = false;
-      if (!speak) setTimeout(listenAgain, 300);
+      setBusy(false);
     }
   }
 
@@ -150,7 +146,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
     const answer = turn.answer.replace(/\s*\[(\d+)\]/g, " [$1]").trim();
-    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : window.location.origin + "/r/" + c.slug}`);
+    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
@@ -191,38 +187,30 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   // data-ask-panel keeps the conversation itself out of what Ask reads from the page.
   const clip = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg>;
   const fileButton = <>
-    <input ref={fileInput} type="file" id="ask-attachment" aria-label="Attach a file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" className="ask-hidden-input" tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
+    <input ref={fileInput} type="file" id="ask-attachment" aria-hidden="true" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" className="ask-hidden-input" tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
     <button type="button" className="ask-icon" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach" disabled={busy}>{clip}</button>
   </>;
 
-  if (compact) return <form ref={form} onSubmit={submit} data-ask-panel style={{ marginTop: "1.25rem", maxWidth: "48rem" }}>
-    <label htmlFor="ask-question">Ask a question</label>
-    <div className="ask-box">
-      <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} required aria-invalid={error && !question.trim() ? true : undefined}
-        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
-      <button className="button" type="submit">Ask</button>
-    </div>
-    {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
-  </form>;
 
   const last = turns.length - 1;
   const mic = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>;
-  const micOff = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16" /></svg>;
+  const stopIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="1.5" /></svg>;
+  const speakerIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>;
   const send = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
   return <div data-ask-panel className="ask-chat">
     <form ref={form} onSubmit={submit} className="ask-composer">
       <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
       <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
         aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
-        placeholder={speaking ? "Speaking…" : voiceOn ? "Listening…" : "Ask anything. Leave out names and case details."}
+        placeholder={dictating ? "Listening…" : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
         {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
         <span className="ask-sr" role="status" aria-live="polite" aria-atomic="true">{status}</span>
         <span className="ask-icons">
           {fileButton}
-          {canTalk ? <button type="button" className={voiceOn ? "ask-icon ask-mic ask-mic-on" : "ask-icon ask-mic"} aria-pressed={voiceOn} onClick={toggleTalk}
-            aria-label={speaking ? "Stop speaking" : voiceOn ? "Stop listening" : "Talk"} title={speaking ? "Stop" : voiceOn ? "Stop listening" : "Talk"}>{voiceOn ? micOff : mic}</button> : null}
+          {canDictate ? <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}
+            aria-label={dictating ? "Stop dictation" : "Dictate"} title={dictating ? "Stop" : "Dictate"}>{dictating ? stopIcon : mic}</button> : null}
           <button className="ask-icon ask-send" type="submit" aria-disabled={busy} aria-label="Send" title="Send">{send}</button>
         </span>
       </div>
@@ -238,6 +226,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
             {turn.answer ? <AnswerText text={turn.answer} turn={i} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
             {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
             {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
+              <button type="button" className="ask-icon ask-read" aria-pressed={reading === i} aria-label={reading === i ? "Stop reading aloud" : "Read aloud"} title={reading === i ? "Stop" : "Read aloud"} onClick={() => readAloud(turn, i)}>{reading === i ? stopIcon : speakerIcon}</button>
               <button type="button" onClick={() => void copyAnswer(turn, i)}>Copy</button>
               <button type="button" onClick={() => void shareAnswer(turn, i)}>Share</button>
               {returnTarget && i === last ? <button type="button" onClick={() => bringFeedback(turn)}>Use in my work</button> : null}
@@ -249,8 +238,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
             {turn.citations.length ? <details className="ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
               {c.slug === DHS_EQUITY_POLICY_SLUG
                 ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF)</a>
+                : isWebCitation(c) ? <a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</a>
                 : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
-              {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
+              {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG && !isWebCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
               <blockquote>{c.excerpt}</blockquote>
             </li>)}</ol></details> : null}
             {turn.related?.length ? <details className="ask-sources"><summary>Read next</summary><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></details> : null}

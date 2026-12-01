@@ -10,6 +10,12 @@ describe("citations", () => {
     expect(result.citations.map(c => c.slug)).toEqual(["r3", "r1"]);
     expect(result.invalidRefs).toBe(1);
   });
+  it("checks and renumbers each number in a grouped reference such as [3, 7]", () => {
+    const result = checkCitations("Send materials ahead [3]. Keep shared notes visible [1, 3]. Partners help [2; 7].", passages);
+    expect(result.text).toBe("Send materials ahead [1]. Keep shared notes visible [2][1]. Partners help [3].");
+    expect(result.citations.map(c => c.slug)).toEqual(["r3", "r1", "r2"]);
+    expect(result.invalidRefs).toBe(1);
+  });
   it("counts long factual sentences that carry no citation", () => {
     const result = checkCitations("An employee can ask for an accommodation at any time and does not need to use any special legal words to do it. The agency decides [1].", passages);
     expect(result.uncitedSentences).toBe(1);
