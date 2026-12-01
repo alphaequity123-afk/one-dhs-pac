@@ -62,7 +62,7 @@ export function webPassages(findings: WebFinding[], first: number): EvidencePass
   return findings.map((finding, i) => {
     let host = "";
     try { host = new URL(finding.url).hostname.replace(/^www\./, ""); } catch { /* checked when found */ }
-    return { n: first + i, passageId: null, slug: `web-${i + 1}`, title: `Web: ${finding.title}`, parentTitle: host || null, heading: "", content: finding.text, sourceUrl: finding.url };
+    return { n: first + i, passageId: null, slug: `web-${i + 1}`, title: `Web: ${finding.title}`, parentTitle: host && host !== finding.title.trim().toLowerCase().replace(/^www\./, "") ? host : null, heading: "", content: finding.text, sourceUrl: finding.url };
   });
 }
 
