@@ -20,7 +20,6 @@ import { resourceImage } from "@/lib/kb/resource-images";
 import { trainingResourceHref } from "@/lib/kb/training-resources";
 import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
-import { resourceAskHref } from "@/lib/learning/ask-links";
 import { AppliedLearning } from "@/components/applied-learning";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { ReadingDepth } from "@/components/reading-depth";
@@ -70,7 +69,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
   </div>;
   const trainingHref = trainingResourceHref(resource.legacy_id, trainings());
-  const ownerLink = <>{resource.slug === "div-a11-white-supremacy-culture" ? <p><Link href="/learn/leadership/development/organizational-culture-dsd">Explore a DSD practice conversation</Link></p> : null}<p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
+  const ownerLink = <>{resource.slug === "div-a11-white-supremacy-culture" ? <p><Link href="/learn/leadership/development/organizational-culture-dsd">Explore a DSD practice conversation</Link></p> : null}<p><a href="#page-ask">Ask about this resource</a></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
   const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
