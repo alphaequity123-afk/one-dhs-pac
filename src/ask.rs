@@ -243,23 +243,98 @@ fn split_follow_ups(draft: &str) -> (String, Vec<String>) {
     (answer.join("\n").trim().to_string(), next)
 }
 
-/// The numbers the answer cites, in the form [2] or [1, 3].
-fn cited(answer: &str) -> Vec<usize> {
-    let mut found = Vec::new();
+/// Checks every source mark, including grouped ones such as [3, 7] or [2; 6]: numbers that point at no passage
+/// are dropped, the rest are renumbered in order of first use and written one per mark ([1][2]), so the page links
+/// each one to a listed source. Returns the text and, for each new number, the passage number it stands for.
+fn checked_citations(answer: &str, evidence: &[Evidence]) -> (String, Vec<usize>) {
+    let known = |n: usize| evidence.iter().any(|e| e.n == n);
+    let mut order: Vec<usize> = Vec::new();
+    let mut out = String::with_capacity(answer.len());
     let mut rest = answer;
     while let Some(open) = rest.find('[') {
-        rest = &rest[open + 1..];
-        let Some(close) = rest.find(']') else { break };
-        let inside = &rest[..close];
-        if !inside.is_empty() && inside.chars().all(|c| c.is_ascii_digit() || c == ',' || c == ' ') {
-            for n in inside.split(',').filter_map(|n| n.trim().parse::<usize>().ok()) {
-                if !found.contains(&n) {
-                    found.push(n);
+        out.push_str(&rest[..open]);
+        let after = &rest[open + 1..];
+        let group = after.find(']').map(|close| &after[..close]).filter(|inside| {
+            !inside.trim().is_empty()
+                && inside.chars().all(|c| c.is_ascii_digit() || c == ',' || c == ';' || c == ' ')
+                && inside.split([',', ';']).all(|n| n.trim().parse::<usize>().is_ok())
+        });
+        match group {
+            Some(inside) => {
+                for n in inside.split([',', ';']).filter_map(|n| n.trim().parse::<usize>().ok()) {
+                    if !known(n) {
+                        continue;
+                    }
+                    let position = match order.iter().position(|&m| m == n) {
+                        Some(i) => i,
+                        None => {
+                            order.push(n);
+                            order.len() - 1
+                        }
+                    };
+                    out.push_str(&format!("[{}]", position + 1));
                 }
+                rest = &after[inside.len() + 1..];
+            }
+            None => {
+                out.push('[');
+                rest = after;
             }
         }
     }
-    found
+    out.push_str(rest);
+    // A dropped mark can leave a space before punctuation.
+    let mut tidy = String::with_capacity(out.len());
+    let mut chars = out.chars().peekable();
+    while let Some(c) = chars.next() {
+        if (c == ' ' || c == '\t') && chars.peek().is_some_and(|n| matches!(n, '.' | ',' | ';' | ':')) {
+            continue;
+        }
+        tidy.push(c);
+    }
+    (tidy.trim().to_string(), order)
+}
+
+/// Single-asterisk or underscore emphasis (*Title*, _Title_) is shown as plain words, so no marker is printed.
+/// Bold (**...**), list markers, multiplication (2 * 3) and words such as file_name are left as they are.
+fn plain_emphasis(text: &str) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let mut drop = vec![false; chars.len()];
+    let mut i = 0;
+    while i < chars.len() {
+        let c = chars[i];
+        let marker = c == '*' || c == '_';
+        let doubled = marker && (chars.get(i + 1) == Some(&c) || (i > 0 && chars[i - 1] == c));
+        let opens = marker
+            && !doubled
+            && (i == 0 || !(chars[i - 1].is_alphanumeric() || chars[i - 1] == c))
+            && chars.get(i + 1).is_some_and(|n| !n.is_whitespace());
+        if opens {
+            let mut j = i + 1;
+            let mut found = None;
+            while j < chars.len() && chars[j] != '\n' {
+                if chars[j] == c {
+                    let doubled = chars.get(j + 1) == Some(&c) || chars[j - 1] == c;
+                    let closes = !doubled
+                        && !chars[j - 1].is_whitespace()
+                        && chars.get(j + 1).is_none_or(|n| !(n.is_alphanumeric() || *n == c));
+                    if closes {
+                        found = Some(j);
+                    }
+                    break;
+                }
+                j += 1;
+            }
+            if let Some(j) = found {
+                drop[i] = true;
+                drop[j] = true;
+                i = j + 1;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    chars.iter().zip(drop).filter(|(_, d)| !d).map(|(c, _)| *c).collect()
 }
 
 fn excerpt(text: &str) -> String {
@@ -273,11 +348,13 @@ fn excerpt(text: &str) -> String {
 
 fn finished(draft: &str, evidence: &[Evidence]) -> Value {
     let (answer, follow_ups) = split_follow_ups(draft);
-    let used = cited(&answer);
-    let citations: Vec<Value> = evidence
+    let (answer, used) = checked_citations(&plain_emphasis(&answer), evidence);
+    let follow_ups: Vec<String> = follow_ups.iter().map(|f| plain_emphasis(f)).collect();
+    let citations: Vec<Value> = used
         .iter()
-        .filter(|e| used.contains(&e.n))
-        .map(|e| json!({ "n": e.n, "slug": e.slug, "title": e.title, "parentTitle": null, "excerpt": excerpt(&e.text), "sourceUrl": null, "href": format!("/r/{}", e.slug) }))
+        .enumerate()
+        .filter_map(|(i, n)| evidence.iter().find(|e| e.n == *n).map(|e| (i + 1, e)))
+        .map(|(n, e)| json!({ "n": n, "slug": e.slug, "title": e.title, "parentTitle": null, "excerpt": excerpt(&e.text), "sourceUrl": null, "href": format!("/r/{}", e.slug) }))
         .collect();
     let related: Vec<Value> = evidence
         .iter()
@@ -557,4 +634,42 @@ pub async fn api_search(State(state): State<Arc<Site>>, axum::extract::RawQuery(
         .map(|doc| json!({ "id": doc.slug, "title": if doc.parent.is_empty() { doc.title.clone() } else { format!("{}: {}", doc.parent, doc.title) }, "href": format!("/r/{}", doc.slug), "excerpt": format!("{}…", clip(&doc.text, 220)) }))
         .collect();
     Json(json!({ "results": results })).into_response()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn evidence(count: usize) -> Vec<Evidence> {
+        (1..=count).map(|n| Evidence { n, slug: format!("r{n}"), title: format!("Resource {n}"), text: format!("Passage {n} text.") }).collect()
+    }
+
+    #[test]
+    fn grouped_marks_are_checked_and_renumbered_one_per_mark() {
+        let (text, used) = checked_citations("Send materials ahead [3]. Keep notes visible [1, 3]. Partners help [2; 9].", &evidence(3));
+        assert_eq!(text, "Send materials ahead [1]. Keep notes visible [2][1]. Partners help [3].");
+        assert_eq!(used, vec![3, 1, 2]);
+    }
+
+    #[test]
+    fn unknown_marks_are_dropped_and_other_brackets_kept() {
+        let (text, used) = checked_citations("A note [7]. Keep [the brackets] here [1].", &evidence(2));
+        assert_eq!(text, "A note. Keep [the brackets] here [1].");
+        assert_eq!(used, vec![1]);
+    }
+
+    #[test]
+    fn finished_lists_each_cited_source_with_its_new_number() {
+        let done = finished("Connect with partners [2, 6]. See *Working respectfully with Somali communities*.", &evidence(8));
+        assert_eq!(done["answer"], "Connect with partners [1][2]. See Working respectfully with Somali communities.");
+        let listed: Vec<(u64, &str)> = done["citations"].as_array().unwrap().iter().map(|c| (c["n"].as_u64().unwrap(), c["slug"].as_str().unwrap())).collect();
+        assert_eq!(listed, vec![(1, "r2"), (2, "r6")]);
+    }
+
+    #[test]
+    fn emphasis_markers_go_but_bold_math_and_names_stay() {
+        assert_eq!(plain_emphasis("Read *Person-Centred Teams* and _the guide_."), "Read Person-Centred Teams and the guide.");
+        assert_eq!(plain_emphasis("**Try this:** use 2 * 3 rows in file_name_here, grade A*."), "**Try this:** use 2 * 3 rows in file_name_here, grade A*.");
+        assert_eq!(plain_emphasis("- *first* item"), "- first item");
+    }
 }
