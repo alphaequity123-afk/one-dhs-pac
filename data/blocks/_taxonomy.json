@@ -1,0 +1,583 @@
+{
+ "topics": [
+  {
+   "id": "program-purpose-the-dhs-equity-policy-and-executive-order-23-12",
+   "title": "Program purpose, the DHS Equity Policy and Executive Order 23-12",
+   "outcome_area_id": "shared-understanding",
+   "sort": 0
+  },
+  {
+   "id": "equity-equality-and-core-terms",
+   "title": "Equity, equality and core terms",
+   "outcome_area_id": "shared-understanding",
+   "sort": 1
+  },
+  {
+   "id": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "title": "How systems and neutral rules create unequal outcomes",
+   "outcome_area_id": "shared-understanding",
+   "sort": 2
+  },
+  {
+   "id": "your-role-in-equity-and-where-to-get-help",
+   "title": "Your role in equity and where to get help",
+   "outcome_area_id": "shared-understanding",
+   "sort": 3
+  },
+  {
+   "id": "protected-classes-and-civil-rights-law",
+   "title": "Protected classes and civil rights law",
+   "outcome_area_id": "shared-understanding",
+   "sort": 4
+  },
+  {
+   "id": "intersectionality",
+   "title": "Intersectionality",
+   "outcome_area_id": "shared-understanding",
+   "sort": 5
+  },
+  {
+   "id": "privilege-class-and-unearned-advantage",
+   "title": "Privilege, class and unearned advantage",
+   "outcome_area_id": "shared-understanding",
+   "sort": 6
+  },
+  {
+   "id": "race-and-talking-about-race",
+   "title": "Race and talking about race",
+   "outcome_area_id": "shared-understanding",
+   "sort": 7
+  },
+  {
+   "id": "disability-history-and-the-rights-movement",
+   "title": "Disability history and the rights movement",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 8
+  },
+  {
+   "id": "models-of-disability-and-ableism",
+   "title": "Models of disability and ableism",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 9
+  },
+  {
+   "id": "disability-language-and-etiquette",
+   "title": "Disability language and etiquette",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 10
+  },
+  {
+   "id": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "title": "Specific disability communities (non-apparent, Deaf, blind, mental health, neurodiversity, brain injury)",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 11
+  },
+  {
+   "id": "person-centered-practice-and-informed-choice",
+   "title": "Person-centered practice and informed choice",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 12
+  },
+  {
+   "id": "olmstead-and-integrated-settings",
+   "title": "Olmstead and integrated settings",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 13
+  },
+  {
+   "id": "employment-first",
+   "title": "Employment First",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 14
+  },
+  {
+   "id": "positive-supports-and-reducing-restrictive-practices",
+   "title": "Positive supports and reducing restrictive practices",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 15
+  },
+  {
+   "id": "dignity-of-risk-and-supported-decision-making",
+   "title": "Dignity of risk and supported decision-making",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 16
+  },
+  {
+   "id": "rights-of-people-receiving-services",
+   "title": "Rights of people receiving services",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 17
+  },
+  {
+   "id": "culture-and-disability-together",
+   "title": "Culture and disability together",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 18
+  },
+  {
+   "id": "reasonable-accommodation-and-supporting-a-coworker",
+   "title": "Reasonable accommodation and supporting a coworker",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 19
+  },
+  {
+   "id": "the-minnesota-disability-service-system",
+   "title": "The Minnesota disability service system",
+   "outcome_area_id": "disability-inclusion",
+   "sort": 20
+  },
+  {
+   "id": "what-culture-is-and-your-own-cultural-identity",
+   "title": "What culture is and your own cultural identity",
+   "outcome_area_id": "intercultural",
+   "sort": 21
+  },
+  {
+   "id": "generalizations-stereotypes-and-prejudice",
+   "title": "Generalizations, stereotypes and prejudice",
+   "outcome_area_id": "intercultural",
+   "sort": 22
+  },
+  {
+   "id": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "title": "Intercultural development (the continuum from Denial to Adaptation)",
+   "outcome_area_id": "intercultural",
+   "sort": 23
+  },
+  {
+   "id": "cultural-intelligence-cq",
+   "title": "Cultural intelligence (CQ)",
+   "outcome_area_id": "intercultural",
+   "sort": 24
+  },
+  {
+   "id": "cultural-humility-and-curiosity",
+   "title": "Cultural humility and curiosity",
+   "outcome_area_id": "intercultural",
+   "sort": 25
+  },
+  {
+   "id": "intercultural-communication",
+   "title": "Intercultural communication",
+   "outcome_area_id": "intercultural",
+   "sort": 26
+  },
+  {
+   "id": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "title": "Cultural value frameworks (individualism, power distance, time and others)",
+   "outcome_area_id": "intercultural",
+   "sort": 27
+  },
+  {
+   "id": "minnesota-communities",
+   "title": "Minnesota communities",
+   "outcome_area_id": "intercultural",
+   "sort": 28
+  },
+  {
+   "id": "immigration-acculturation-and-identity-across-cultures",
+   "title": "Immigration, acculturation and identity across cultures",
+   "outcome_area_id": "intercultural",
+   "sort": 29
+  },
+  {
+   "id": "conflict-across-cultures",
+   "title": "Conflict across cultures",
+   "outcome_area_id": "intercultural",
+   "sort": 30
+  },
+  {
+   "id": "language-access-interpreters-and-translation",
+   "title": "Language access, interpreters and translation",
+   "outcome_area_id": "language-access",
+   "sort": 31
+  },
+  {
+   "id": "linguistic-and-accent-bias",
+   "title": "Linguistic and accent bias",
+   "outcome_area_id": "language-access",
+   "sort": 32
+  },
+  {
+   "id": "plain-language",
+   "title": "Plain language",
+   "outcome_area_id": "language-access",
+   "sort": 33
+  },
+  {
+   "id": "accessible-everyday-communication",
+   "title": "Accessible everyday communication",
+   "outcome_area_id": "language-access",
+   "sort": 34
+  },
+  {
+   "id": "accessible-documents-and-digital-accessibility",
+   "title": "Accessible documents and digital accessibility",
+   "outcome_area_id": "language-access",
+   "sort": 35
+  },
+  {
+   "id": "accessible-meetings-and-events",
+   "title": "Accessible meetings and events",
+   "outcome_area_id": "language-access",
+   "sort": 36
+  },
+  {
+   "id": "what-an-inclusive-team-culture-is",
+   "title": "What an inclusive team culture is",
+   "outcome_area_id": "team-culture",
+   "sort": 37
+  },
+  {
+   "id": "belonging",
+   "title": "Belonging",
+   "outcome_area_id": "team-culture",
+   "sort": 38
+  },
+  {
+   "id": "trust-and-psychological-safety",
+   "title": "Trust and psychological safety",
+   "outcome_area_id": "team-culture",
+   "sort": 39
+  },
+  {
+   "id": "respectful-workplace-harassment-and-retaliation",
+   "title": "Respectful workplace, harassment and retaliation",
+   "outcome_area_id": "team-culture",
+   "sort": 40
+  },
+  {
+   "id": "bias-in-everyday-decisions",
+   "title": "Bias in everyday decisions",
+   "outcome_area_id": "team-culture",
+   "sort": 41
+  },
+  {
+   "id": "microaggressions-and-how-to-respond",
+   "title": "Microaggressions and how to respond",
+   "outcome_area_id": "team-culture",
+   "sort": 42
+  },
+  {
+   "id": "harm-apology-and-repair",
+   "title": "Harm, apology and repair",
+   "outcome_area_id": "team-culture",
+   "sort": 43
+  },
+  {
+   "id": "allyship",
+   "title": "Allyship",
+   "outcome_area_id": "team-culture",
+   "sort": 44
+  },
+  {
+   "id": "inclusive-language-pronouns-and-lgbtq-inclusion",
+   "title": "Inclusive language, pronouns and LGBTQ+ inclusion",
+   "outcome_area_id": "team-culture",
+   "sort": 45
+  },
+  {
+   "id": "religious-and-cultural-observance",
+   "title": "Religious and cultural observance",
+   "outcome_area_id": "team-culture",
+   "sort": 46
+  },
+  {
+   "id": "inclusive-meetings-and-shared-decisions",
+   "title": "Inclusive meetings and shared decisions",
+   "outcome_area_id": "team-culture",
+   "sort": 47
+  },
+  {
+   "id": "feedback-across-difference",
+   "title": "Feedback across difference",
+   "outcome_area_id": "team-culture",
+   "sort": 48
+  },
+  {
+   "id": "forming-teams-and-sharing-work-fairly",
+   "title": "Forming teams and sharing work fairly",
+   "outcome_area_id": "team-culture",
+   "sort": 49
+  },
+  {
+   "id": "everyday-team-communication",
+   "title": "Everyday team communication",
+   "outcome_area_id": "team-culture",
+   "sort": 50
+  },
+  {
+   "id": "hybrid-and-remote-work",
+   "title": "Hybrid and remote work",
+   "outcome_area_id": "team-culture",
+   "sort": 51
+  },
+  {
+   "id": "working-across-units-and-agencies",
+   "title": "Working across units and agencies",
+   "outcome_area_id": "team-culture",
+   "sort": 52
+  },
+  {
+   "id": "wellbeing-and-sustainable-workloads",
+   "title": "Wellbeing and sustainable workloads",
+   "outcome_area_id": "team-culture",
+   "sort": 53
+  },
+  {
+   "id": "trauma-informed-practice",
+   "title": "Trauma-informed practice",
+   "outcome_area_id": "team-culture",
+   "sort": 54
+  },
+  {
+   "id": "employee-resource-groups",
+   "title": "Employee resource groups",
+   "outcome_area_id": "team-culture",
+   "sort": 55
+  },
+  {
+   "id": "hiring-and-selection",
+   "title": "Hiring and selection",
+   "outcome_area_id": "workforce",
+   "sort": 56
+  },
+  {
+   "id": "onboarding",
+   "title": "Onboarding",
+   "outcome_area_id": "workforce",
+   "sort": 57
+  },
+  {
+   "id": "performance-assignments-and-promotion",
+   "title": "Performance, assignments and promotion",
+   "outcome_area_id": "workforce",
+   "sort": 58
+  },
+  {
+   "id": "mentoring-career-growth-and-coaching",
+   "title": "Mentoring, career growth and coaching",
+   "outcome_area_id": "workforce",
+   "sort": 59
+  },
+  {
+   "id": "retention-age-and-the-employee-life-cycle",
+   "title": "Retention, age and the employee life cycle",
+   "outcome_area_id": "workforce",
+   "sort": 60
+  },
+  {
+   "id": "leading-multicultural-and-multilingual-teams",
+   "title": "Leading multicultural and multilingual teams",
+   "outcome_area_id": "workforce",
+   "sort": 61
+  },
+  {
+   "id": "equity-lens-and-equity-analysis-of-policy",
+   "title": "Equity lens and equity analysis of policy",
+   "outcome_area_id": "policy-data",
+   "sort": 62
+  },
+  {
+   "id": "budget-rates-grants-and-contracts",
+   "title": "Budget, rates, grants and contracts",
+   "outcome_area_id": "policy-data",
+   "sort": 63
+  },
+  {
+   "id": "designing-programs-services-and-training",
+   "title": "Designing programs, services and training",
+   "outcome_area_id": "policy-data",
+   "sort": 64
+  },
+  {
+   "id": "equity-data-disparities-and-measurement",
+   "title": "Equity data, disparities and measurement",
+   "outcome_area_id": "policy-data",
+   "sort": 65
+  },
+  {
+   "id": "fair-oversight-and-program-integrity",
+   "title": "Fair oversight and program integrity",
+   "outcome_area_id": "policy-data",
+   "sort": 66
+  },
+  {
+   "id": "leading-equity-commitment-modeling-and-accountability",
+   "title": "Leading equity: commitment, modeling and accountability",
+   "outcome_area_id": "leading-change",
+   "sort": 67
+  },
+  {
+   "id": "leading-change-and-responding-to-resistance",
+   "title": "Leading change and responding to resistance",
+   "outcome_area_id": "leading-change",
+   "sort": 68
+  },
+  {
+   "id": "building-a-learning-culture",
+   "title": "Building a learning culture",
+   "outcome_area_id": "leading-change",
+   "sort": 69
+  },
+  {
+   "id": "community-engagement-and-designing-with-people",
+   "title": "Community engagement and designing with people",
+   "outcome_area_id": "partnership",
+   "sort": 70
+  },
+  {
+   "id": "partnership-with-counties-providers-and-other-agencies",
+   "title": "Partnership with counties, providers and other agencies",
+   "outcome_area_id": "partnership",
+   "sort": 71
+  }
+ ],
+ "competencies": [
+  {
+   "id": "leading-self",
+   "title": "Self-awareness and judgment",
+   "definition": "Personal and professional growth through self-reflection.",
+   "skills": [
+    "Emotional intelligence",
+    "self-awareness",
+    "adaptability",
+    "cultural humility",
+    "identity",
+    "integrity"
+   ],
+   "sort": 0
+  },
+  {
+   "id": "leading-others",
+   "title": "Developing people",
+   "definition": "Interpersonal skill and influence with partners and immediate teams.",
+   "skills": [
+    "Talent development",
+    "change management",
+    "trust",
+    "conflict resolution",
+    "intercultural communication",
+    "intersectionality",
+    "empathy"
+   ],
+   "sort": 1
+  },
+  {
+   "id": "leading-organization",
+   "title": "Direction and priorities",
+   "definition": "Setting vision and guiding large teams with accountability.",
+   "skills": [
+    "Strategic planning",
+    "fiscal management",
+    "innovation",
+    "influence",
+    "allyship",
+    "advocacy"
+   ],
+   "sort": 2
+  },
+  {
+   "id": "leading-outside",
+   "title": "Partners and communities",
+   "definition": "Working accountably with partners outside the agency.",
+   "skills": [
+    "Coalitions",
+    "partnership",
+    "political savvy",
+    "negotiation",
+    "inclusion",
+    "engagement",
+    "anti-racism"
+   ],
+   "sort": 3
+  },
+  {
+   "id": "getting-work-done",
+   "title": "Planning and delivery",
+   "definition": "Completing work and following procedure efficiently.",
+   "skills": [
+    "Results",
+    "project management",
+    "transparency",
+    "financial stewardship",
+    "continuous improvement",
+    "anti-racism"
+   ],
+   "sort": 4
+  },
+  {
+   "id": "leading-with-deai",
+   "title": "Fair access and inclusion",
+   "definition": "Opportunities and services that are open, accessible and fair to everyone they are meant for.",
+   "skills": [
+    "Accessibility",
+    "allyship",
+    "creating a culture of inclusion",
+    "cultural awareness",
+    "competence and humility",
+    "pronouns"
+   ],
+   "sort": 5
+  },
+  {
+   "id": "job-knowledge",
+   "title": "Job knowledge in the class specification",
+   "definition": "Knowledge, skills and abilities MMB lists for the job class.",
+   "skills": [],
+   "sort": 6
+  }
+ ],
+ "job_families": [
+  {
+   "id": "executive",
+   "title": "Executive leadership",
+   "sort": 0
+  },
+  {
+   "id": "managers",
+   "title": "Managers and directors",
+   "sort": 1
+  },
+  {
+   "id": "supervisors",
+   "title": "Supervisors",
+   "sort": 2
+  },
+  {
+   "id": "policy-program",
+   "title": "Policy and program professionals",
+   "sort": 3
+  },
+  {
+   "id": "licensing-integrity",
+   "title": "Licensing, investigations and program integrity",
+   "sort": 4
+  },
+  {
+   "id": "eligibility-public",
+   "title": "Eligibility and direct public service",
+   "sort": 5
+  },
+  {
+   "id": "data-research",
+   "title": "Data, research and evaluation",
+   "sort": 6
+  },
+  {
+   "id": "finance-contracts",
+   "title": "Finance, contracts and grants",
+   "sort": 7
+  },
+  {
+   "id": "enterprise-services",
+   "title": "Enterprise professional services",
+   "sort": 8
+  },
+  {
+   "id": "admin-support",
+   "title": "Administrative and technical support",
+   "sort": 9
+  }
+ ]
+}

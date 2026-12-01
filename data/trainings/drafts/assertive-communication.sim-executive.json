@@ -1,0 +1,269 @@
+{
+  "intro_by": "C4",
+  "intro": "If you lead an administration, people often hear your words as the decision and read your silence as agreement. I have found that the higher my role, the more carefully I need to say what I know, what I do not know yet, and what is still open. Here, you speak up to the commissioner about a date, hear a firm concern at a public forum and repair a sharp moment with a director who reports to you.",
+  "cast": [
+    { "role": "commissioner", "label": "the commissioner", "portrait": "C1" },
+    { "role": "division-director", "label": "the division director", "portrait": "C5" },
+    { "role": "communications-director", "label": "the communications director", "portrait": "C7" },
+    { "role": "advocate", "label": "the advocate", "portrait": "C6" }
+  ],
+  "version": "executive",
+  "level": "intermediate",
+  "title": "The Start Date",
+  "learner_role": "You are an assistant commissioner. You set direction for an administration, carry proposals to the commissioner and answer in public for how your programs work. The commissioner is your supervisor. Division directors report to you.",
+  "background": "Your administration is preparing a new statewide service. Next week the commissioner testifies about it at a legislative committee hearing. The division director leads the county readiness work. Yesterday she told you the county readiness survey is not back yet and that a July start is at risk. On this project, the commissioner decides which date goes into testimony, and the communications director prepares the talking points.",
+  "start": "d1-prebriefing",
+  "decisions": [
+    {
+      "id": "d1-prebriefing",
+      "recovery": false,
+      "setup": "At the pre-briefing for next week's hearing, the commissioner reads from the draft talking points: “The service starts statewide on July 1.” He looks around the table, then at you. “We're all aligned on July, right?” The communications director plans to finalize the draft today. The survey results are still out, and you have the division director's warning from yesterday.",
+      "prompt": "What do you say?",
+      "choices": [
+        {
+          "id": "d1-not-yet",
+          "text": "“I'm not confident in July yet. The county readiness survey isn't back, and the division director flags it as a risk. Could the draft say ‘targeting July’ until I confirm Friday?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The commissioner pauses. He says he had heard the counties were ready, and asks what the survey covers. You name the two questions still open. He asks the communications director to change the line to “targeting July, pending county readiness,” and asks you to confirm by Friday whether July holds. The decision is still his. He is now making it with the facts you had.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You stated your view plainly, named the fact behind it and offered wording he could use, while leaving the decision with him. Build on it by sending the Friday confirmation even if the answer is still uncertain." },
+            { "style": "another-perspective", "text": "To the commissioner, “We're all aligned, right?” may have felt like a real check. Your answer made it one, and gave him a way to protect the testimony." },
+            { "style": "feed-forward", "text": "When a room expects a yes, a short version still works: “Not yet. Here's what I would need to say yes.”" }
+          ],
+          "next": "d2-forum"
+        },
+        {
+          "id": "d1-nod-then-route",
+          "text": "Say July looks achievable, to avoid questioning him in front of his staff, then quietly ask the communications director after the meeting to soften the line before the draft is final.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The commissioner moves to the next talking point with July 1 in the draft. You plan to catch the communications director on the way out. For now, the commissioner believes you agreed, and the risk you know about is not in front of the person who decides.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Not wanting to contradict your supervisor in front of others is a common and understandable pull. Routing the concern around him leaves him with a date he thinks you endorsed." },
+            { "style": "compare-coach", "text": "A stronger move gives him the fact directly, in the room where he is deciding, with wording he can accept or change." },
+            { "style": "another-perspective", "text": "To the communications director, a request to change a line the commissioner just approved puts him between two people above him." }
+          ],
+          "next": "r1-readback"
+        },
+        {
+          "id": "d1-push-hard",
+          "text": "“Respectfully, July isn't realistic, and putting it in testimony would be a mistake. If the date slips after a public promise, my administration is the one that takes the hit.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "medium" },
+          "consequence": "The room goes still. The commissioner asks, a little stiffly, what the evidence is. You explain the survey, and he agrees to hold the date until Friday. The fact got through. The conversation also turned to whether you were questioning his judgment, and the communications director avoids your eye as the meeting moves on.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Urgency about a public commitment is reasonable, and your concern was real. Calling his plan a mistake made the conversation about him rather than the survey." },
+            { "style": "compare-coach", "text": "A stronger move starts with the fact and your level of confidence, then offers wording. The evidence did the persuading here; the charge only added cost." },
+            { "style": "reflective-prompt", "text": "What did “my administration takes the hit” add for the commissioner that the survey did not?" }
+          ],
+          "next": "d2-forum"
+        },
+        {
+          "id": "d1-wait-for-data",
+          "text": "Hold back for now, since the survey may still come back fine, and raise the risk in your one-to-one next Tuesday if the results show a real problem with the July date.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "The commissioner takes the quiet as agreement and moves to the next talking point with July 1 in the draft. If the survey shows a problem, he will hear about it after his talking points are set, from someone who knew on the day he asked.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting evidence before raising an alarm is a sound instinct. Here, the uncertainty itself is the fact he needs, and the draft is being finalized today." },
+            { "style": "compare-coach", "text": "A stronger move names the uncertainty now and proposes wording that holds until the survey is back." },
+            { "style": "another-perspective", "text": "To the commissioner, your silence in answer to a direct question reads as a yes. He has no way to know otherwise." }
+          ],
+          "next": "r1-readback"
+        }
+      ]
+    },
+    {
+      "id": "r1-readback",
+      "recovery": true,
+      "setup": "Before the pre-briefing ends, the commissioner reads the talking points back aloud: “Starts statewide July 1.” He asks whether anyone has changes before the communications director finalizes the draft. The survey is still out, and you have not mentioned the division director's warning.",
+      "prompt": "Do you say anything before the draft is final?",
+      "choices": [
+        {
+          "id": "r1-speak-now",
+          "text": "“One change before it's final. I should have said this earlier: the county survey isn't back, and July is at risk. Could it read ‘targeting July’ until Friday?”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The commissioner frowns and asks why you did not say so the first time. You tell him plainly that you hesitated, then give him the facts. He asks the communications director to change the line to “targeting July, pending county readiness,” and asks for your confirmation by Friday. It came late. It also came before the draft was final.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You used the read-back to correct your own silence, owned the hesitation briefly and went straight to the fact and the wording. Build on it by speaking at the first question next time." },
+            { "style": "another-perspective", "text": "To the commissioner, a late correction is far easier to work with than a date he has already said to legislators." }
+          ],
+          "next": "d2-forum"
+        },
+        {
+          "id": "r1-let-it-stand",
+          "text": "Let the read-back stand. The draft can still be corrected next week if the survey comes back badly, and raising it now would look like second-guessing him twice in one meeting.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The communications director finalizes the draft with July 1. The commissioner leaves believing his administration is ready. If the date has to change, it will change after he has said it to legislators, and he will learn that the risk was known in the room.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Speaking once, clearly, is not second-guessing. A stronger move uses the read-back for exactly what he asked it for: changes before the draft is final." },
+            { "style": "reflective-prompt", "text": "If you were the commissioner, when would you want to hear this?" }
+          ],
+          "next": "d2-forum"
+        }
+      ]
+    },
+    {
+      "id": "d2-forum",
+      "recovery": false,
+      "setup": "Two days later, you host a public stakeholder forum on the new service. The advocate, who directs a disability advocacy organization, stands and says firmly, “I have told DHS three times that the online application does not work with screen readers. Three times. And here it is again.” The communications director leans over and whispers, “Let's move on. This is getting heated.”",
+      "prompt": "How do you respond?",
+      "choices": [
+        {
+          "id": "d2-hear-the-concern",
+          "text": "“You've raised this three times, and you shouldn't have had to. Which part fails with a screen reader? Before the forum ends, I'll name who checks it.”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "The advocate says the upload step and the date fields cannot be read aloud, and that people have had to get help from someone else to finish the form. You read the two steps back, and he confirms them. Before the forum closes, you say that the person responsible for the online application will review both steps and that you will report back to him within two weeks. He sits down. He does not say the matter is settled, and it is not.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You acknowledged the repeated effort, asked for the specific failure and committed to a named next step and a time. Build on it by reporting back on the date you gave, even if the fix is not finished." },
+            { "style": "another-perspective", "text": "To the advocate, the firmness may come from having asked politely three times already. How strongly a concern is said tells you little about whether it is accurate; the details do." },
+            { "style": "feed-forward", "text": "When someone has raised a concern before, try opening with “What have you already tried, and what happened?”" }
+          ],
+          "next": "d3-hallway"
+        },
+        {
+          "id": "d2-manage-the-tone",
+          "text": "“I can hear how frustrated you are, and I want to keep this a productive space for everyone. Could the two of us take this up one-on-one after the forum ends?”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The advocate says he has had three one-on-ones already. Several people in the room turn to watch your answer. The concern about the application is now framed as a problem of tone, and nobody has said which part of the application fails.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting to lower the temperature in a public room is a natural reaction, and a private conversation can help. Offered first, it answered his delivery instead of his point." },
+            { "style": "compare-coach", "text": "A stronger move asks what fails, in the room where he raised it, and names who acts on it. A private follow-up can come after." },
+            { "style": "another-perspective", "text": "To others in the room who use screen readers, the answer to his concern shows what would happen to theirs." }
+          ],
+          "next": "r2-still-standing"
+        },
+        {
+          "id": "d2-defend-the-record",
+          "text": "“DHS takes accessibility very seriously. The application went through testing last year, and the team has already made a number of improvements. I'd encourage you to try the new version.”",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The advocate replies that he tested the new version last week, and the upload step still fails. Your answer described effort, but it did not ask what he found. He now has to argue with a defense instead of explaining a problem.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Defending your teams' work when it is criticized in public is a very common reflex. It moved the conversation from his evidence to the agency's reputation." },
+            { "style": "compare-coach", "text": "A stronger move listens first: which part fails, and what has he already tried? The improvements may matter, but only once you know what he found." },
+            { "style": "reflective-prompt", "text": "What would you need to know before deciding whether the improvements answered his concern?" }
+          ],
+          "next": "r2-still-standing"
+        },
+        {
+          "id": "d2-promise-it-all",
+          "text": "“You're right, and I'm sorry. I'll make sure the application is fully fixed before the service starts, and I personally guarantee that nobody will have this problem again.”",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "medium" },
+          "consequence": "The advocate thanks you, and the room relaxes. You have promised a full fix by a date you do not control, and a guarantee that no one in your role can give. Nobody has asked which part of the application fails, so the person who would fix it does not yet know what to look at.",
+          "feedback": [
+            { "style": "compare-coach", "text": "You took the concern seriously and apologized, which mattered. The gap is that the promise outran what you can deliver. A stronger move asks for the specific failure and commits to a named next step." },
+            { "style": "another-perspective", "text": "To the advocate, a guarantee feels good today. If it is broken, it becomes the fourth time." },
+            { "style": "feed-forward", "text": "Try promising what you control: “I'll name who checks it, and I'll tell you what they find by a date.”" }
+          ],
+          "next": "d3-hallway"
+        }
+      ]
+    },
+    {
+      "id": "r2-still-standing",
+      "recovery": true,
+      "setup": "The advocate is still standing. “So is anyone going to ask what actually fails?” he says. The communications director glances at the clock. Nobody has yet asked which part of the application does not work with a screen reader.",
+      "prompt": "What do you say now?",
+      "choices": [
+        {
+          "id": "r2-ask-now",
+          "text": "“That's a fair question, and I should have asked it first. Which steps fail with a screen reader? I'll name who checks them before this forum ends.”",
+          "measures": { "learning": "high", "trust": "medium", "engagement": "medium" },
+          "consequence": "The advocate names the upload step and the date fields. You read them back, and he confirms. Before the forum closes, you say that the person responsible for the online application will review both steps and that you will report back within two weeks. The first answer cost some trust in the room. The second gave the concern somewhere to go.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You took his challenge as a fair question, owned the miss in one sentence and asked for the specifics. Build on it by keeping the two-week date." },
+            { "style": "another-perspective", "text": "To the room, how you answered the second time showed that a firm concern can still be heard here." }
+          ],
+          "next": "d3-hallway"
+        },
+        {
+          "id": "r2-move-along",
+          "text": "Thank him for his passion, note that time is short, and invite anyone with technical problems to email the program's general inbox so the team there can follow up.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The forum moves to the next item. The advocate sits down without answering. His concern is now one email among many, with no one named to read it, and everyone in the room saw how a firm concern was handled.",
+          "feedback": [
+            { "style": "compare-coach", "text": "Calling it passion still answers the delivery. A stronger move asks which steps fail and names who will look at them." },
+            { "style": "reflective-prompt", "text": "What would tell the advocate that the fourth time is different from the first three?" }
+          ],
+          "next": "d3-hallway"
+        }
+      ]
+    },
+    {
+      "id": "d3-hallway",
+      "recovery": false,
+      "setup": "After the forum, in a hallway, the division director told you the county readiness survey went out two weeks late because the request sat in your office's queue. You replied, “Then somebody should have told me a month ago,” loud enough that two of her staff looked up. She said nothing and went back to her desk. It is now the next morning.",
+      "prompt": "What do you do?",
+      "choices": [
+        {
+          "id": "d3-own-it",
+          "text": "Go to her office: “What I said in the hallway was sharp and unfair, and your staff heard it. I'm sorry. Can we look at the survey timeline together?”",
+          "measures": { "learning": "high", "trust": "high", "engagement": "high" },
+          "consequence": "She is quiet for a moment, then says it was hard to hear in front of her team. She walks you through the dates: the request waited nine days for a sign-off in your office. You agree on who signs off next time. She asks whether you will say something to the two staff who heard it, and you agree to tell them the delay was not hers. The repair does not erase the hallway. It gives her something true to set beside it.",
+          "feedback": [
+            { "style": "affirm-extend", "text": "You named what you said and where, apologized without excuses and went back to the real question. Build on it by speaking to her staff the way she asked." },
+            { "style": "another-perspective", "text": "To a director who reports to you, a sharp public comment from you carries more weight than the same words between peers. The repair needed to reach as far as the comment did." },
+            { "style": "reflective-prompt", "text": "What was the hallway comment really about for you that afternoon?" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-explain-the-week",
+          "text": "“Sorry about yesterday. The commissioner had been pressing me all week about July, and the survey delay caught me off guard. You know how much I value your team's work.”",
+          "measures": { "learning": "medium", "trust": "medium", "engagement": "medium" },
+          "consequence": "She nods and says she understands the pressure. The conversation ends there. Your apology explained your week, but it did not name what you said or that her staff heard it, and nobody looked at where the survey stalled. She still does not know whether you think the delay was her fault.",
+          "feedback": [
+            { "style": "compare-coach", "text": "You went back and apologized, which counts. The reasons turned it toward your week. A stronger repair names what you did and its impact, without the explanation, then returns to the work." },
+            { "style": "normalize-reframe", "text": "Explaining the pressure you were under is a very human way to apologize. Heard from below, it can sound like a reason she should have absorbed it." },
+            { "style": "feed-forward", "text": "Try: “What I said was sharp, and your staff heard it. I'm sorry. Can we look at where the survey stalled?”" }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-let-it-pass",
+          "text": "Leave it. She knows how much pressure the July date carries, the comment was a single sentence, and raising it again would only make a hard week more awkward for both of you.",
+          "measures": { "learning": "low", "trust": "low", "engagement": "low" },
+          "consequence": "The week goes on. She sends updates by email instead of stopping by. Her staff, who heard the comment, have no other account of it. The survey delay has not been traced, and the queue in your office that held it has not changed.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Hoping a sharp moment will fade is common, especially when everyone is busy. Across a power difference, it rarely fades on its own." },
+            { "style": "compare-coach", "text": "A stronger move goes back to her, owns the comment and where it was said, and looks at the timeline together." },
+            { "style": "another-perspective", "text": "To her staff, the comment is the only account they have of why the survey was late." }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "d3-team-email",
+          "text": "Send her team a short email saying the survey delay was nobody's fault and thanking them for their hard work on county readiness, so the hallway comment does not linger.",
+          "measures": { "learning": "low", "trust": "medium", "engagement": "low" },
+          "consequence": "Her team replies with thanks. The division director does not reply. The email smooths the surface, but it says nobody was at fault when the request sat in your own office, and it never mentions what you said to her.",
+          "feedback": [
+            { "style": "normalize-reframe", "text": "Wanting to reassure a team is a generous instinct. The repair that is owed here is to one person, for one comment." },
+            { "style": "compare-coach", "text": "A stronger move speaks to her first, owns the comment and asks what she would like her staff to hear." },
+            { "style": "reflective-prompt", "text": "Who did the email leave out, and what did it leave unsaid?" }
+          ],
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Telling the person above you plainly that you are not yet confident, with the fact behind it and wording they can use",
+    "Correcting your own silence before it becomes a public commitment",
+    "Hearing a firm public concern for its content, and naming who acts on it and when",
+    "Promising only what your role can deliver",
+    "Repairing a sharp comment to someone who reports to you, as far as the comment reached"
+  ],
+  "this_week": [
+    "Before your next briefing, note one date or claim you are not yet confident in, and the fact you would need to be.",
+    "When someone above you asks “We're aligned, right?”, answer the question: yes, not yet or no, with the reason.",
+    "The next time a concern arrives with force, ask one question about its specifics before you respond to its tone.",
+    "If you spoke sharply to someone who reports to you this week, go back with one sentence that owns it, then return to the work."
+  ],
+  "sources": [
+    "assertive-communication--part-1",
+    "assertive-communication--part-2",
+    "ames-flynn-2007-what-breaks-a-leader",
+    "dc-t64-feedback-across-power-differences",
+    "dc-t64-feedback-across-power-differences--offer-the-concern-and-examine-the-response",
+    "dc-i33-direct-and-indirect-communication--make-a-request-clearer-while-retaining-choice",
+    "dc-i72-intercultural-conflict-styles--hear-emotional-expression-and-restraint-without-in",
+    "community-american--disability-and-access"
+  ]
+}

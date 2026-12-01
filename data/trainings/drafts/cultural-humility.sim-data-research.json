@@ -1,0 +1,495 @@
+{
+  "intro_by": "C6",
+  "intro": "If you choose categories, run the numbers or write findings, your words travel further than you do. I have seen one sentence in a report become the way a whole group is described for years. In this version, you write a finding, run a results session with community partners and decide what the report can honestly claim.",
+  "cast": [
+    {
+      "role": "program-manager",
+      "label": "the program manager",
+      "portrait": "C8"
+    },
+    {
+      "role": "colleague",
+      "label": "a colleague",
+      "portrait": "C4"
+    },
+    {
+      "role": "first-partner",
+      "label": "the first partner",
+      "portrait": "C5"
+    },
+    {
+      "role": "second-partner",
+      "label": "the second partner",
+      "portrait": "C7"
+    },
+    {
+      "role": "third-partner",
+      "label": "the third partner",
+      "portrait": "C2"
+    }
+  ],
+  "version": "data-research",
+  "level": "intermediate",
+  "title": "What the Numbers Can Say",
+  "learner_role": "You are a research analyst in a DHS research and evaluation unit. You choose how results are grouped, write the findings and their limits, and present them to the program that asked for the study. The program’s decisions, and the data rules your unit follows, belong to the person or area responsible.",
+  "background": "A DHS program overseeing in-home support services requested an analysis of a statewide survey about access to case managers and understanding service plans. Your report groups responses by race, ethnicity and preferred language, using a survey offered online and by telephone in English and one other language. The paper version was available only in English, and far fewer completed surveys came from people whose preferred language was not English. The program manager needs findings for a legislative report in three weeks, with a community-partner results session scheduled for next week. Three people representing different community organizations have agreed to participate, providing an opportunity to examine interpretations and limitations before the report is finalized.",
+  "start": "d1-the-finding",
+  "decisions": [
+    {
+      "id": "d1-the-finding",
+      "recovery": false,
+      "setup": "A colleague’s draft states, “People whose preferred language is not English were less engaged with the survey and less satisfied with their case managers.” The data establish that fewer surveys were returned from that group and that, among respondents, a lower proportion reported understanding their service plan. The methods checklist records “Language access: yes,” without distinguishing the languages and formats available to different potential respondents. Consider whether the draft accurately describes the measures collected and what the findings can establish about the people who did not respond.",
+      "prompt": "How do you write the finding?",
+      "choices": [
+        {
+          "id": "keep-draft",
+          "text": "Keep the colleague’s sentence. It is a fair short summary of both results, the program asked for plain findings, and the Legislature report is three weeks out.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "The program manager plans to quote the sentence in a briefing, extending its interpretation beyond the analysis where the wording began. A partner reviewing the advance copy responds, “Less engaged? The survey was never offered in the language most of our members read.” The draft attributes a disposition to potential respondents without evidence that distinguishes that explanation from barriers in the survey itself.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "“Fewer surveys were returned” is an observation. “Less engaged” adds a reason. The readings use this exact distinction: the form not returned is a fact; “not interested” is an inference. The stronger draft keeps them apart."
+            },
+            {
+              "style": "another-perspective",
+              "text": "For the people behind those numbers, “less engaged” becomes a description of them in a legislative document, when the barrier may have been the survey itself."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "In your last report, which words described what the data showed, and which supplied a motive?"
+            }
+          ],
+          "next": "r1-rewrite"
+        },
+        {
+          "id": "observation-and-questions",
+          "text": "Report what the data shows, fewer returns and a lower share who understand their plan, with counts and limits. Name the survey’s two languages. List possible reasons as open questions.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The revised finding distinguishes returned surveys, reported understanding and collection limits without assigning an explanation to people who did not respond. When the program manager asks why the reasons remain questions, you explain that several possibilities fit the observations, including limitations in survey reach. She agrees to discuss those possibilities with the partners rather than presenting the first interpretation as an established conclusion.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You kept respondent findings, collection limitations and possible explanations distinct, allowing additional evidence to challenge the first interpretation. Apply the same distinction to the checklist by specifying which languages and formats were offered."
+            },
+            {
+              "style": "feed-forward",
+              "text": "When you list open questions, write them so the answer could change your interpretation, for example: “Did people receive the survey in a language they read well?”"
+            }
+          ],
+          "next": "d2-the-session"
+        },
+        {
+          "id": "add-brief",
+          "text": "Keep the observed facts, and add context from a published community brief saying some communities are less comfortable rating professionals, so readers understand why the gap in the results might appear.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "A partner reviewing the draft points out that the community brief concerns a study conducted in another state with a different population. She describes people who regularly evaluate services when the questions are offered in a usable format, challenging the explanation attached to your findings. The brief provides background for further inquiry, but its findings have been applied to respondents and nonrespondents it did not study.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Reaching for published context is a good research habit. The readings draw the line here: a brief can prepare better questions, but it cannot supply the answer for a person or a group in your data. Keep a source’s time, place and purpose visible."
+            },
+            {
+              "style": "compare-coach",
+              "text": "Compare using the brief to write a question, such as “Is comfort rating professionals part of this gap?”, with using it as the answer. The first invites partners to correct you; the second closes the inquiry."
+            }
+          ],
+          "next": "r1-rewrite"
+        },
+        {
+          "id": "drop-results",
+          "text": "Remove the non-English results from the main tables. The numbers are small, small numbers can mislead, and your unit’s caution about unstable estimates points the same way.",
+          "measures": {
+            "learning": "medium",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The revised tables no longer show results for the group least reached by the survey, without explaining that omission in the report. Reading the totals, the program manager concludes that no meaningful difference by language exists, although the analysis does not establish that conclusion. A partner reviewing the advance copy asks what happened to the experiences of the people her organization serves.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Caution about small numbers is sound, and your unit’s small-number rules still apply. The stronger choice reports what can be shown within those rules and says plainly whose experience the data could not reach."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When a group drops out of a table, where does the reader learn that it happened and why?"
+            }
+          ],
+          "next": "r1-rewrite"
+        }
+      ]
+    },
+    {
+      "id": "d2-the-session",
+      "recovery": false,
+      "setup": "At the results session, the program manager asks you to “walk them through it and get their sign-off by the end of the hour.” The first partner questions a combined category that groups communities with different service experiences, while the second describes surveys received in a language people read poorly. The third partner has not yet spoken, leaving her interpretation of the findings unknown to the group at this point. Data collection is complete and the reporting deadline is fixed, but some decisions about presentation, limitations and future collection remain open.",
+      "prompt": "How do you run the session?",
+      "choices": [
+        {
+          "id": "explain-whats-open",
+          "text": "Say what is fixed, the data and the date, and what is still open: wording, limits, how categories are shown and the next survey. Then ask what they see.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You explain that partners can contribute their knowledge without being asked to represent everyone in a community or endorse the complete report. The first suggests a note explaining what the combined category conceals, while the second offers language for describing collection limits. The third questions whether asking about understanding a written plan assumes receipt of a document she rarely sees people receive. Her observation introduces a question about the survey measure itself that the research team had not previously raised.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You clarified the decisions available for discussion and received a question about what the survey measure assumes. That contribution can inform further analysis without being treated as proof about every person’s experience."
+            },
+            {
+              "style": "another-perspective",
+              "text": "From the partners’ side, an hour of their time now has a purpose they can see. They were asked to inform choices, not to approve a finished product."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Before the session ends, read back what you heard and which part of the report each point could affect. It shows the input landed somewhere."
+            },
+            {
+              "style": "feed-forward",
+              "text": "If someone has not spoken, offer a route that does not put them on the spot: “Anyone who would rather send thoughts after today can write to me by Friday.”"
+            }
+          ],
+          "next": "d3-the-report"
+        },
+        {
+          "id": "seek-signoff",
+          "text": "Present the findings as written and ask for sign-off by the end of the hour, as the program manager asked. Log every concern the partners raise so it shapes the next survey.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The first partner says she cannot endorse categories that obscure differences among the people her organization serves, while the second questions the meeting’s purpose. Forty minutes pass without identifying a decision their input can affect in the current report, despite its remaining scope for revision. Their concerns are recorded for a survey two years away, leaving the present interpretation and limitations unchanged.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Asking for approval of a finished draft is a request for endorsement, not partnership. The readings describe this exactly: a contribution heard, but given no relevant choice to affect."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "Deadlines push toward sign-off. That pressure is real. But some things in this report are still open, and saying which ones is what makes the hour worth the partners’ time."
+            }
+          ],
+          "next": "r2-whats-it-for"
+        },
+        {
+          "id": "promise-rerun",
+          "text": "Agree on the spot to split the combined category and re-run every table for this report, so the partners can see right away that their concerns are taken seriously.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "After promising separate tables, you consult the codebook and discover that the survey did not collect the detail needed for that breakdown. Your unit’s small-number rules would also limit disclosure in many proposed tables, requiring further review even where more detailed data were available. You must now correct the commitment and explain which revisions remain possible within the collected information and applicable rules.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Responding fast felt like respect, but the promise came before checking what was possible. The stronger move separates the real limit, what the data holds, from what can still change, like how the category is labeled and explained."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Try: “I don’t know yet whether the data can be split that way. I will check, and I will tell you by Friday what is possible and what is not.”"
+            }
+          ],
+          "next": "r2-whats-it-for"
+        },
+        {
+          "id": "ask-to-represent",
+          "text": "Ask the first partner to explain how people in her community feel about their case managers, so the report can include a community view alongside the numbers.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "The first partner explains that she can describe what members have told her, but their experiences and views are not uniform. The third partner remains silent, while the discussion shifts toward obtaining a community-wide opinion through a single participant. That request goes beyond the interpretation and firsthand information the partner has offered to contribute to the analysis.",
+          "feedback": [
+            {
+              "style": "another-perspective",
+              "text": "From the first partner’s side, she came to help interpret data and was asked to stand in for a whole community. One person’s account can inform the analysis; it cannot represent everyone."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What question could you ask the first partner about the data that uses what she knows without making her a spokesperson?"
+            }
+          ],
+          "next": "r2-whats-it-for"
+        }
+      ]
+    },
+    {
+      "id": "d3-the-report",
+      "recovery": false,
+      "setup": "Two weeks later, the program manager notes that an English-only outreach letter was sent halfway through the survey period, with no complaints received afterward. She proposes the conclusion, “Outreach improved understanding of service plans for all groups,” although the survey has not established the letter’s effect. You also owe the partners an explanation of how their input affected the report and which suggestions could not be incorporated.",
+      "prompt": "What does the report say, and what do you tell the partners?",
+      "choices": [
+        {
+          "id": "accurate-claims",
+          "text": "Report the letter as an action whose effect is not yet known, and say whose experience the survey missed. Tell partners what their input changed and what did not.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The program manager initially questions the limitation, then agrees that an English-only letter and an absence of complaints do not establish improved understanding across groups. The report describes the outreach action, its unmeasured effect and the limits of the survey’s reach and interpretation. Your follow-up identifies each partner suggestion, what changed, and why certain tables could not be separated under the available data and disclosure rules. The second partner replies that this is the first study to explain what happened afterward, providing feedback about the follow-up itself.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You distinguished the outreach action, its unmeasured effect and the absence of complaints. The follow-up makes the use of partner input visible, while the quality of the partnership still depends on participants’ experience and subsequent work."
+            },
+            {
+              "style": "another-perspective",
+              "text": "Think of a legislator reading the report. A claim of improvement for all groups would invite a decision the data cannot support. Your version lets them see what is known and what is not."
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "use-managers-line",
+          "text": "Use the program manager’s sentence. It is her program’s report, the outreach letter probably helped, and with the Legislature deadline close, a clear message is what she needs.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The report proceeds with the improvement claim, while the partners find that their concerns about interpretation and reach are absent from the published account. When the next survey shows a similar difference, the program must explain why its earlier report described an improvement that had not been established.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "No complaints does not show the barrier disappeared. The readings say missing feedback cannot be labeled satisfaction. The stronger draft names the outreach as an action and its effect as unknown."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "Deferring to the program owner is often right on program choices. The wording of an evidence claim, though, is part of your work, and accuracy is the thing you bring."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Try offering the program manager a sentence she can live with: “The program sent an outreach letter during the survey period; the survey cannot yet show its effect.”"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "claim-nothing",
+          "text": "Remove any statement about outreach, and say the data cannot support conclusions about anything for people whose preferred language is not English, given how few surveys returned.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The report replaces the specific findings and partner contributions with a general statement that the data cannot support any conclusion for the group. The program manager loses both the observed information about respondents and the explanation of collection limits that could inform further work.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "The survey provides information about respondents and its own reach, even though it does not establish the experiences of everyone who did not respond. Report what can be supported within the unit’s rules and explain the remaining uncertainty."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What can this data honestly say, even if it cannot say everything?"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "accurate-no-followup",
+          "text": "Write the report accurately, naming the letter as an action with an unknown effect, and leave it to the program manager, who owns the partner relationships, to decide whether and when to contact them.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The report distinguishes the outreach action from its unknown effect, but no one sends the partners an account of how their contributions were used. Months later, the first partner’s organization declines another invitation, explaining that it never heard what happened after the previous study. Accurate analysis has been retained, while the promised communication about participation remains incomplete.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "The report itself is sound. The stronger choice also closes the loop, because an opportunity to speak does not show the concern informed anything unless people hear what happened."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Draft the partner note yourself and offer it to the program manager: what was heard, what changed, what did not and why, who to contact next."
+            }
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "r1-rewrite",
+      "recovery": true,
+      "setup": "A partner’s comment on the advance copy gives you a reason to examine the finding before next week’s results session. The draft remains open to revision, allowing you to distinguish what the observed responses establish from the additional explanation the wording supplies.",
+      "prompt": "What do you change?",
+      "choices": [
+        {
+          "id": "rewrite-observation",
+          "text": "Rewrite the finding as what was observed, add the survey’s language limits, and turn the reasons into open questions for the session.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The revised draft reports the returned surveys and respondent findings within the unit’s disclosure rules, identifying where results cannot be shown. It names the available survey languages and presents three possible explanations as questions, which the program manager agrees to discuss with partners.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You let a second look change the finding, not just its tone. That is self-examination applied to your own draft."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Keep a short list of words that add motive, like “engaged”, “reluctant” or “uninterested”, and search your drafts for them."
+            }
+          ],
+          "next": "d2-the-session"
+        },
+        {
+          "id": "soften-words",
+          "text": "Keep the structure but soften the claim: change “were less engaged” to “may have been less engaged,” and add a line noting the survey’s language limits.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The added limitation makes the collection constraint visible, but the main sentence still directs readers toward an untested explanation about people’s engagement. Reviewing the revision, the partner replies that the same attributed motive remains despite the more tentative wording.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "“May have been” softens the inference but keeps it. The stronger rewrite removes the motive and reports what was observed."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "If the survey had been offered in more languages, would the finding still read this way?"
+            }
+          ],
+          "next": "d2-the-session"
+        },
+        {
+          "id": "defend-standard",
+          "text": "Keep the draft as it is. This is how findings are usually written, and the partners can raise their concerns at the session next week, where there is time.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The partners arrive having read the unchanged description of engagement, and the opening twenty minutes focus on challenging that interpretation. Time available for examining other findings is reduced because the concern raised on the advance copy was deferred.",
+          "feedback": [
+            {
+              "style": "another-perspective",
+              "text": "From the partners’ side, the session now starts with defending their communities instead of interpreting results."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "Standard phrasing feels safe because it is familiar. Familiar is not the same as accurate."
+            }
+          ],
+          "next": "d2-the-session"
+        }
+      ]
+    },
+    {
+      "id": "r2-whats-it-for",
+      "recovery": true,
+      "setup": "The second partner asks, “So what are we here for?” and the program manager looks toward you for a response. Twenty minutes remain in the session, leaving time to clarify which decisions the partners can still inform before the report is finalized.",
+      "prompt": "How do you answer?",
+      "choices": [
+        {
+          "id": "say-whats-open",
+          "text": "Answer plainly: the data and date are fixed; wording, limits, how categories are shown and the next survey are open. Then ask about each one.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "The first partner proposes a note about the combined category, and the third raises her question about whether people received written service plans. The remaining discussion produces three proposed revisions and one question to investigate, connecting participants’ knowledge with decisions still open in the report.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You answered a hard question with an honest map of what can change. That is what made the remaining twenty minutes useful."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The partner explicitly asked what the session was intended to accomplish. Answering that question clarified the available decisions without requiring an inference about whether his tone reflected hostility."
+            }
+          ],
+          "next": "d3-the-report"
+        },
+        {
+          "id": "follow-up-email",
+          "text": "Apologize that the purpose was not clear, and promise a follow-up email by Friday with next steps, what can still change and what cannot.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The partners accept the promised follow-up, but the session closes without connecting their observations to specific choices in the current report. The email must now clarify the scope and invite responses that could have been discussed during the remaining meeting time.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "A follow-up is useful, but the open choices could have been named now, while people were in the room to respond."
+            },
+            {
+              "style": "feed-forward",
+              "text": "When asked “what are we here for?”, try answering in the moment with one fixed item and one open item."
+            }
+          ],
+          "next": "d3-the-report"
+        },
+        {
+          "id": "hand-them-draft",
+          "text": "Give the partners the draft and ask them to rewrite the parts they disagree with before the report goes in, so the final wording is truly theirs.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "The partners receive a request to rewrite material they were invited to discuss, without a prior agreement about that additional work or compensation. Two send edits and one does not reply, leaving you responsible for the analysis and for clarifying how their contributions will be used.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Partnership values what people know without assigning them staff work. The analysis stays yours; their input informs it."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What is the difference between asking for someone’s knowledge and asking them to do your job?"
+            }
+          ],
+          "next": "d3-the-report"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Separating an observation in the data from a reason the writer added",
+    "Using a published brief to write a better question, not to explain people in the data",
+    "Reporting a group the data reached poorly instead of letting it drop out of view",
+    "Telling partners what is fixed and what their input can still shape",
+    "Hearing one partner’s knowledge without asking them to speak for a whole community",
+    "Keeping an action, its effect and missing feedback distinct in a finding",
+    "Telling partners what happened to their input, including what did not change and why"
+  ],
+  "this_week": [
+    "Read one finding you wrote recently and mark each word that describes what was observed and each word that supplies a motive.",
+    "Find one “yes” on a methods checklist and write one sentence on the evidence behind it.",
+    "Before your next results session, write down what is fixed and what is still open, and say both at the start."
+  ],
+  "sources": [
+    "cultural-humility-in-professional-judgment",
+    "cultural-humility-vs-checklist",
+    "cultural-humility-in-everyday-public-service",
+    "dc-i26-cultural-humility-in-depth",
+    "dc-i27-cultural-humility-vs-cultural-competence",
+    "dc-s31-cultural-humility-in-public-service"
+  ]
+}

@@ -1,0 +1,647 @@
+{
+ "id": "decks-foundational",
+ "name": "Self-directed slide curriculum: Foundational",
+ "kind": "decks",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 55,
+ "items": [
+  {
+   "id": "deck-f01",
+   "kind": "deck",
+   "title": "Intercultural Competence",
+   "level": "foundational",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i11-how-intercultural-development-works",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f02",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f02",
+   "kind": "deck",
+   "title": "Cultural Humility in Everyday Public Service",
+   "level": "foundational",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f03",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f03",
+   "kind": "deck",
+   "title": "Cultural Identity, Assumptions, and the Meaning of Normal",
+   "level": "foundational",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i11-how-intercultural-development-works",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f04",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f04",
+   "kind": "deck",
+   "title": "Understanding Meaning Across Communication Differences",
+   "level": "foundational",
+   "topic": "intercultural-communication",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-f03-intercultural-communication",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f05",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f05",
+   "kind": "deck",
+   "title": "Unconscious Bias",
+   "level": "foundational",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f06",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f06",
+   "kind": "deck",
+   "title": "Understanding White Privilege",
+   "level": "foundational",
+   "topic": "privilege-class-and-unearned-advantage",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i9-culture-power-and-privilege",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f07",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f07",
+   "kind": "deck",
+   "title": "Microaggressions Recognizing Messages and Responding with Care",
+   "level": "foundational",
+   "topic": "microaggressions-and-how-to-respond",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion; allyship",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s73-recognizing-microaggressions",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f08",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f08",
+   "kind": "deck",
+   "title": "Race, Disability, and Overlapping Barriers",
+   "level": "foundational",
+   "topic": "intersectionality",
+   "competency": "leading-others",
+   "skill": "intersectionality",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s9-intersectionality-in-everyday-work",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f09",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f09",
+   "kind": "deck",
+   "title": "Disability, Rights, Identity, and Belonging",
+   "level": "foundational",
+   "topic": "models-of-disability-and-ableism",
+   "competency": "leading-with-deai",
+   "skill": "accessibility (the model also names ableism)",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s12-models-of-disability-medical-social-and-rights-b",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f10",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f10",
+   "kind": "deck",
+   "title": "Accessibility in Everyday Services and Work",
+   "level": "foundational",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "di-accessibility-basics",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f11",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f11",
+   "kind": "deck",
+   "title": "Person-Centered Thinking in Public Decisions",
+   "level": "foundational",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f12",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f12",
+   "kind": "deck",
+   "title": "Choice, Self-Direction, and a Life Beyond Services",
+   "level": "foundational",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 12,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f13",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f13",
+   "kind": "deck",
+   "title": "Community Engagement Listening with Purpose and Respect",
+   "level": "foundational",
+   "topic": "community-engagement-and-designing-with-people",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 13,
+   "all_job_families": true,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "ipe-07-participation-and-voice",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f14",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f14",
+   "kind": "deck",
+   "title": "Using Community Briefs to Ask Better Questions",
+   "level": "foundational",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 14,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s33-working-respectfully-with-somali-communities",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f15",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f15",
+   "kind": "deck",
+   "title": "Language Access and the Foundations of CLAS",
+   "level": "foundational",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 15,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f16",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f16",
+   "kind": "deck",
+   "title": "Plain Language as an Equity Practice",
+   "level": "foundational",
+   "topic": "plain-language",
+   "competency": "job-knowledge",
+   "skill": "technical writing",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 16,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s55-plain-language-basics",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f17",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f17",
+   "kind": "deck",
+   "title": "Equity Across the Employee Life Cycle",
+   "level": "foundational",
+   "topic": "retention-age-and-the-employee-life-cycle",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 17,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t100-keeping-culture-strong-through-turnover-and-chan",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f18",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f18",
+   "kind": "deck",
+   "title": "Belonging and Everyday Workplace Culture",
+   "level": "foundational",
+   "topic": "belonging",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 18,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f19",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f19",
+   "kind": "deck",
+   "title": "Psychological Safety, Respect, and Speaking Up",
+   "level": "foundational",
+   "topic": "trust-and-psychological-safety",
+   "competency": "leading-others",
+   "skill": "trust",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 19,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l74-building-psychological-safety-on-teams",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f20",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f20",
+   "kind": "deck",
+   "title": "Inclusive Supervision A Supportive Starting Point",
+   "level": "foundational",
+   "topic": "leading-multicultural-and-multilingual-teams",
+   "competency": "leading-others",
+   "skill": "intercultural communication; talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 20,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i20-leading-teams-at-different-points-of-development",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f21",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f21",
+   "kind": "deck",
+   "title": "An Equity Lens for Ordinary Decisions",
+   "level": "foundational",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 21,
+   "all_job_families": true,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f22",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f22",
+   "kind": "deck",
+   "title": "How Routine Rules Can Create Systemic Inequities",
+   "level": "foundational",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "getting-work-done",
+   "skill": "anti-racism; continuous improvement",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 22,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s5-how-systems-create-unequal-outcomes",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f23",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f23",
+   "kind": "deck",
+   "title": "Understanding Evidence and Asking Better Equity Questions",
+   "level": "foundational",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 23,
+   "all_job_families": true,
+   "job_families": [
+    "data-research"
+   ],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-f24",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-f24",
+   "kind": "deck",
+   "title": "Connecting Equity Goals, Learning, and Everyday Practice",
+   "level": "foundational",
+   "topic": "building-a-learning-culture",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 24,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ipe-08-choosing-a-learning-focus",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    }
+   ]
+  }
+ ]
+}

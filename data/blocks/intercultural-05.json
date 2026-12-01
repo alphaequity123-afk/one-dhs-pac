@@ -1,0 +1,221 @@
+{
+ "id": "intercultural-05",
+ "name": "Intercultural track: Cultural frameworks",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 34,
+ "items": [
+  {
+   "id": "dc-i41-using-cultural-frameworks-responsibly",
+   "kind": "course",
+   "title": "Using cultural frameworks responsibly",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i42-individualism-and-collectivism",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i42-individualism-and-collectivism",
+   "kind": "course",
+   "title": "Individualism and collectivism",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i43-power-distance-and-hierarchy",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i43-power-distance-and-hierarchy",
+   "kind": "course",
+   "title": "Power distance and hierarchy",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i44-uncertainty-and-risk-across-cultures",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i44-uncertainty-and-risk-across-cultures",
+   "kind": "course",
+   "title": "Uncertainty and risk across cultures",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i45-time-orientation",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i45-time-orientation",
+   "kind": "course",
+   "title": "Time orientation",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i46-task-and-relationship-orientation",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i46-task-and-relationship-orientation",
+   "kind": "course",
+   "title": "Task and relationship orientation",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i47-honor-face-and-dignity",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i47-honor-face-and-dignity",
+   "kind": "course",
+   "title": "Honor, face, and dignity",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i48-limits-and-critiques-of-cultural-frameworks",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i48-limits-and-critiques-of-cultural-frameworks",
+   "kind": "course",
+   "title": "Limits and critiques of cultural frameworks",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i49-comparative-views-of-family-and-community",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i49-comparative-views-of-family-and-community",
+   "kind": "course",
+   "title": "Comparative views of family and community",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i50-comparative-views-of-government-and-public-servi",
+     "kind": "next_step",
+     "note": "Next in this block."
+    }
+   ]
+  },
+  {
+   "id": "dc-i50-comparative-views-of-government-and-public-servi",
+   "kind": "course",
+   "title": "Comparative views of government and public services",
+   "level": "intermediate",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i41-using-cultural-frameworks-responsibly",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

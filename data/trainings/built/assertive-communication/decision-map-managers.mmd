@@ -1,0 +1,26 @@
+flowchart TD
+  d1-review-comment["What do you say?"]
+  d1-review-comment -->|"“My comment was softer than it should have been. The county sessions a"| d2-staffing
+  d1-review-comment -->|"“I did flag it. When your manager mentions something in review comment"| r1-before-she-goes
+  d1-review-comment -->|"Thank her for the plan, sign off on it as it is, and add the county se"| r1-before-she-goes
+  d1-review-comment -->|"“Thanks for this. I wonder whether counties might feel more ready if t"| r1-before-she-goes
+  r1-before-she-goes["Second chance: Do you say anything before she leaves?"]
+  r1-before-she-goes -->|"“Before you go, I want to be clearer. My first comment was too vague. "| d2-staffing
+  r1-before-she-goes -->|"Let her go. The sessions will end up in the plan either way, and going"| d2-staffing
+  d2-staffing["How do you respond?"]
+  d2-staffing -->|"“Help me see it. What has he done when he's had time to prepare, and w"| d3-data-file
+  d2-staffing -->|"Go with the call-line supervisor's suggestion. He knows his team best,"| r2-readback
+  d2-staffing -->|"“That's fair. Could he take an assertiveness course first, and lead th"| r2-readback
+  d2-staffing -->|"“I disagree. His written work is the best on your team, so I'm assigni"| r2-readback
+  r2-readback["Second chance: Do you say anything before it goes in the plan?"]
+  r2-readback -->|"“Before that goes in, can we check two things: what leading the sessio"| d3-data-file
+  r2-readback -->|"Let the assignment stand. Staffing choices have to be made this week, "| d3-data-file
+  d3-data-file["How do you raise it?"]
+  d3-data-file -->|"“I know this change is squeezing your team too. When the layout change"| end_node
+  d3-data-file -->|"“I'll be honest about how this lands. I feel like your team doesn't re"| r3-five-minutes
+  d3-data-file -->|"Keep the meeting friendly and leave the layout aside, then email him a"| end_node
+  d3-data-file -->|"Leave the layout changes aside. He is clearly under pressure, the legi"| r3-five-minutes
+  r3-five-minutes["Second chance: What do you do with the five minutes?"]
+  r3-five-minutes -->|"“Let me try that again. Your team is under pressure, and the two late "| end_node
+  r3-five-minutes -->|"Let it go for today. He has only five minutes left, the moment has pas"| end_node
+  end_node(["Reflection and action plan"])

@@ -1,0 +1,707 @@
+{
+ "id": "ref-equity-director-toolkit",
+ "name": "Equity Director toolkit",
+ "kind": "reference",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 64,
+ "items": [
+  {
+   "id": "what-we-heard-what-changed-log-template",
+   "kind": "job_aid",
+   "title": "\"What we heard / what changed\" log template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 1,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "accessibility-review-checklist-template",
+   "kind": "job_aid",
+   "title": "Accessibility review checklist template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 2,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "action-decision-and-commitment-tracker-template",
+   "kind": "job_aid",
+   "title": "Action, decision and commitment tracker template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 3,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "budget-equity-worksheet-template",
+   "kind": "job_aid",
+   "title": "Budget equity worksheet template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 4,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "decision-and-mitigation-log-template",
+   "kind": "job_aid",
+   "title": "Decision and mitigation log template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 5,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 6,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-accessibility-and-disability-inclusion-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Accessibility and disability inclusion tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 7,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-community-engagement-and-shared-design-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Community engagement and shared-design tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 8,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-data-evaluation-and-service-improvement-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Data, evaluation and service-improvement tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 9,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-first-90-days",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: First 90 days",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 10,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-foundation-for-dhs",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Foundation for DHS",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 11,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-governance-and-implementation-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Governance and implementation tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 12,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-how-to-organize-the-tools-digitally",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: How to organize the tools digitally",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 13,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-language-access-and-culturally-responsive-communication",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Language access and culturally responsive communication tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 14,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-policy-program-and-budget-equity-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Policy, program and budget equity tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 15,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-priority-starter-package",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Priority starter package",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 16,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-procurement-contracting-and-grant-making-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Procurement, contracting and grant-making tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 17,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-tribal-relations-and-consultation-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Tribal relations and consultation tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 18,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-workforce-equity-and-inclusive-management-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Workforce equity and inclusive management tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 19,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-director-toolkit-workplace-culture-learning-and-concern-response-tools",
+   "kind": "job_aid",
+   "title": "Equity Director toolkit: Workplace culture, learning and concern-response tools",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 20,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-impact-assessment-record-template",
+   "kind": "job_aid",
+   "title": "Equity impact assessment record template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 21,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-metric-definition-sheet-template",
+   "kind": "job_aid",
+   "title": "Equity metric definition sheet template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 22,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "equity-review-intake-and-triage-template",
+   "kind": "job_aid",
+   "title": "Equity review intake and triage template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 23,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "language-access-review-checklist-template",
+   "kind": "job_aid",
+   "title": "Language-access review checklist template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 24,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "partner-and-participation-map-template",
+   "kind": "job_aid",
+   "title": "Partner and participation map template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 25,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "procurement-and-grant-equity-worksheet-template",
+   "kind": "job_aid",
+   "title": "Procurement and grant equity worksheet template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 26,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "small-outcome-scorecard-template",
+   "kind": "job_aid",
+   "title": "Small outcome scorecard template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 27,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "tribal-consultation-screening-checklist-template",
+   "kind": "job_aid",
+   "title": "Tribal consultation screening checklist template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 28,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  },
+  {
+   "id": "workforce-process-review-worksheet-template",
+   "kind": "job_aid",
+   "title": "Workforce process-review worksheet template",
+   "level": "advanced",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "reference",
+   "alignment": "reference",
+   "sequence": 29,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "Reference material for this topic."
+    }
+   ]
+  }
+ ]
+}

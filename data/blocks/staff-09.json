@@ -1,0 +1,300 @@
+{
+ "id": "staff-09",
+ "name": "Staff track: Workplace rights and working across difference",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 7,
+ "items": [
+  {
+   "id": "dc-s81-the-respectful-workplace-policy-for-staff",
+   "kind": "course",
+   "title": "The Respectful Workplace Policy for staff",
+   "level": "intermediate",
+   "topic": "respectful-workplace-harassment-and-retaliation",
+   "competency": "leading-self",
+   "skill": "integrity",
+   "priority": "starting_point",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s82-discrimination-harassment-and-retaliation-know-y",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-t4-respectful-workplace-policy-in-team-life",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l71-leaders-duties-under-the-respectful-workplace-po",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s82-discrimination-harassment-and-retaliation-know-y",
+   "kind": "course",
+   "title": "Discrimination, harassment, and retaliation: know your rights",
+   "level": "intermediate",
+   "topic": "respectful-workplace-harassment-and-retaliation",
+   "competency": "leading-self",
+   "skill": "integrity",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s83-requesting-a-reasonable-accommodation",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-t4-respectful-workplace-policy-in-team-life",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l71-leaders-duties-under-the-respectful-workplace-po",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s83-requesting-a-reasonable-accommodation",
+   "kind": "course",
+   "title": "Requesting a reasonable accommodation",
+   "level": "intermediate",
+   "topic": "reasonable-accommodation-and-supporting-a-coworker",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "starting_point",
+   "alignment": "aligns",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s84-supporting-a-coworker-with-a-disability",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l62-reasonable-accommodation-the-supervisor-s-role",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s84-supporting-a-coworker-with-a-disability",
+   "kind": "course",
+   "title": "Supporting a coworker with a disability",
+   "level": "intermediate",
+   "topic": "reasonable-accommodation-and-supporting-a-coworker",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s85-navigating-conflict-across-difference",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l62-reasonable-accommodation-the-supervisor-s-role",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s85-navigating-conflict-across-difference",
+   "kind": "course",
+   "title": "Navigating conflict across difference",
+   "level": "intermediate",
+   "topic": "conflict-across-cultures",
+   "competency": "leading-others",
+   "skill": "conflict resolution",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s86-giving-and-receiving-feedback-across-cultures",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-t61-healthy-conflict-on-teams",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-l75-leading-through-conflict-across-difference",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-i36-saying-no-and-disagreeing-across-cultures",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s86-giving-and-receiving-feedback-across-cultures",
+   "kind": "course",
+   "title": "Giving and receiving feedback across cultures",
+   "level": "intermediate",
+   "topic": "feedback-across-difference",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s87-intercultural-development-for-staff",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-t63-peer-to-peer-feedback",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s87-intercultural-development-for-staff",
+   "kind": "course",
+   "title": "Intercultural development for staff",
+   "level": "intermediate",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s88-cultural-intelligence-cq-in-daily-work",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l81-intercultural-development-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-i7-what-intercultural-competence-means",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s88-cultural-intelligence-cq-in-daily-work",
+   "kind": "course",
+   "title": "Cultural intelligence in daily work",
+   "level": "intermediate",
+   "topic": "cultural-intelligence-cq",
+   "competency": "leading-with-deai",
+   "skill": "cultural awareness, competence and humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s89-talking-about-race-at-work",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l82-cultural-intelligence-cq-for-leaders",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    },
+    {
+     "to": "dc-i21-cultural-intelligence-cq-in-depth",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s89-talking-about-race-at-work",
+   "kind": "course",
+   "title": "Talking about race at work",
+   "level": "intermediate",
+   "topic": "race-and-talking-about-race",
+   "competency": "leading-outside",
+   "skill": "anti-racism",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s90-being-an-effective-ally",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-l79-facilitating-difficult-conversations-about-race",
+     "kind": "role_variant_of",
+     "note": "The same topic written for another role."
+    }
+   ]
+  },
+  {
+   "id": "dc-s90-being-an-effective-ally",
+   "kind": "course",
+   "title": "Being an effective ally",
+   "level": "intermediate",
+   "topic": "allyship",
+   "competency": "leading-with-deai",
+   "skill": "allyship",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "di-allyship-and-everyday-action",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

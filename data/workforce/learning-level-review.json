@@ -1,0 +1,662 @@
+{
+  "date": "2026-11-16",
+  "method": "Align catalog metadata to existing source course levels; instructional wording and recordings unchanged.",
+  "repairs": [
+    {
+      "slug": "dc-l2-from-commitment-to-practice-building-equity-into",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l2-from-commitment-to-practice-building-equity-into",
+      "sourceSha256": "ff73fe36e812ede625ee84ce8281ab602d1e5015a25675ac989d40463a6cf14f",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l5-equity-informed-decision-making-under-time-press",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l5-equity-informed-decision-making-under-time-press",
+      "sourceSha256": "5e822cf7e4d2eb1463e8b4120a00d16d1979a1a26ba0042e4cc94da75779b287",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l8-using-your-influence-equity-at-the-management-ta",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l8-using-your-influence-equity-at-the-management-ta",
+      "sourceSha256": "419a00935fb2979f78c72fbdc6602beeb154999040127d438cc67b4d14199065",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l12-leading-toward-the-most-integrated-setting",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l12-leading-toward-the-most-integrated-setting",
+      "sourceSha256": "c134c27aa137529461e1dd3add8ee90047a6983b1322e783412db55dc8d6e60c",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l15-leading-person-centered-organizations",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l15-leading-person-centered-organizations",
+      "sourceSha256": "25cf89df19dcc4eba20f8fce83f48ff8cfcc893db586c851f4ea8ca741065160",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l16-informed-choice-as-a-leadership-responsibility",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l16-informed-choice-as-a-leadership-responsibility",
+      "sourceSha256": "2e7d7d106aeb3e9e0f2fb68c2ccbf6d8fd4c2f45519ba0fb767e72687a4f60a6",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l20-supported-decision-making-and-alternatives-to-gu",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l20-supported-decision-making-and-alternatives-to-gu",
+      "sourceSha256": "3d3f64d105ed5864d0a4e42226390d1238866db686c674cc72311a906078ac91",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l21-applying-an-equity-analysis-to-policy-changes",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l21-applying-an-equity-analysis-to-policy-changes",
+      "sourceSha256": "66984c698fda225b11db675dc4b6ec054a2f76ae64117c2857d68c7e29a3a76b",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l26-equity-in-grants-and-contracting",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l26-equity-in-grants-and-contracting",
+      "sourceSha256": "b6342839f379f694ac22994ec38f751f958b1953f6a36906589f1eeec6005664",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l28-equity-in-provider-networks-and-workforce-shorta",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l28-equity-in-provider-networks-and-workforce-shorta",
+      "sourceSha256": "a5e3c24357f10843ad432b7b0832674a2563e9bb0ebac5c9d083e68305c6bc87",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l29-equity-in-transitions-and-implementation-timelin",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l29-equity-in-transitions-and-implementation-timelin",
+      "sourceSha256": "df4d1225e1ddfb5566445d9115d386676f1ebdb346a1842c8e254c439d1c82ba",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l33-asking-better-questions-of-your-data",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l33-asking-better-questions-of-your-data",
+      "sourceSha256": "6d3fa900f2dd8a3a4c3e19c60b9d4392d2e4bfeba5e62e590547fd34fae6209b",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l36-pairing-numbers-with-lived-experience",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l36-pairing-numbers-with-lived-experience",
+      "sourceSha256": "f9a525b4d7849994874fff611c98a7e63e9a96c8032c4a753d4e9d163d3497f2",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l39-communicating-disparity-findings-with-care",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l39-communicating-disparity-findings-with-care",
+      "sourceSha256": "bb7d560c4b9c9c0d0a5bd26e0567746ed989e4c17f9e8b717b0172587025fd30",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l44-centering-people-with-disabilities-in-decision-m",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l44-centering-people-with-disabilities-in-decision-m",
+      "sourceSha256": "8acdeaaa330ad1cc2b383abd2adaa67ea9ee1666979df5e0e189b8d6b84c1b69",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l45-working-with-advisory-councils-effectively",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l45-working-with-advisory-councils-effectively",
+      "sourceSha256": "ef684ddfa18ec80049a0b24c46274c9f9dc59912837ebd1f7fd43371fa575d42",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l46-engaging-cultural-and-ethnic-communities",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l46-engaging-cultural-and-ethnic-communities",
+      "sourceSha256": "a959d041a40fa2bb4ba1e00aa227440bad2a4153e14daa7b3440340347e24f04",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l47-compensating-and-supporting-community-partners-f",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l47-compensating-and-supporting-community-partners-f",
+      "sourceSha256": "3028496faf9fe1f5f64374fda6efb3136c56cf3fb5f5272dca5d8ccb222e0234",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l50-accessible-and-inclusive-public-meetings",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l50-accessible-and-inclusive-public-meetings",
+      "sourceSha256": "05a7516952fec5d972c2a0f5e46acecd439ed80845cf66ead3199d468681f6c2",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l53-reducing-bias-in-hiring-and-selection",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l53-reducing-bias-in-hiring-and-selection",
+      "sourceSha256": "15485a6109978dd4960f23bcffb68add1c3287aef32143fd4ab0b01fb6d24160",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l54-inclusive-interview-panels-and-structured-interv",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l54-inclusive-interview-panels-and-structured-interv",
+      "sourceSha256": "03e14d02db06d259560b812655ff2d2da8c13b3bcb0aa5c591e1380fdc9074e1",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l55-inclusive-onboarding-for-new-employees",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l55-inclusive-onboarding-for-new-employees",
+      "sourceSha256": "530108af1de2d84cc0c149cd4221f0ee212ae9c8727a33af256917a3c792ab0b",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l57-equitable-access-to-stretch-assignments-and-prom",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l57-equitable-access-to-stretch-assignments-and-prom",
+      "sourceSha256": "07e096f1a3b08b3b076d78bbecbbd4d558a0b6d526039b9c1c1ae58a120e7a2e",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l58-fair-and-bias-aware-performance-reviews",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l58-fair-and-bias-aware-performance-reviews",
+      "sourceSha256": "fda7a18cf18ce454056f96e9628e81beb47d6a6b22265c3dbb0ccf8a9c21d2db",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l59-mentoring-and-sponsorship-across-difference",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l59-mentoring-and-sponsorship-across-difference",
+      "sourceSha256": "a813b3be1bc53f595b20bb9c16f05f5ca5c566acdb4a00c9aa987b2d5b93d1ee",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l60-employee-resource-groups-and-leaders-role",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l60-employee-resource-groups-and-leaders-role",
+      "sourceSha256": "88a6604bba7a8a5d7ab67c707e98db79ae15dbf87f9f7743a14e47071b71cc1c",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l62-reasonable-accommodation-the-supervisor-s-role",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l62-reasonable-accommodation-the-supervisor-s-role",
+      "sourceSha256": "48e275c7537f49f3006fc08ae471999a55e5df47ccfad48a9ea7a071bf50b599",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l63-the-interactive-process-done-well",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l63-the-interactive-process-done-well",
+      "sourceSha256": "7879985d8fb7dee8199dcf5874b20c15538fe58d11cb2dc32608a388b1f65a79",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l67-accessibility-in-hybrid-and-remote-work",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l67-accessibility-in-hybrid-and-remote-work",
+      "sourceSha256": "d083dbe42b605709df949a4b545054dc338a0110d8b1d1d05e3c29ea8024e744",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l68-supporting-employees-with-non-apparent-disabilit",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l68-supporting-employees-with-non-apparent-disabilit",
+      "sourceSha256": "b2a4c4d6c5eae36835d3bf59df2a0c4d9b4986dda3b1318ce8d00d1bb88168b3",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l72-responding-to-discrimination-and-harassment-repo",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l72-responding-to-discrimination-and-harassment-repo",
+      "sourceSha256": "904ab91fe11f088ccab86aee8e15a8024a11171cd9dfd392a1d1cb9bc9a9bfad",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l74-building-psychological-safety-on-teams",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l74-building-psychological-safety-on-teams",
+      "sourceSha256": "b0c89d6c8d83afd606cc77fdfa7825412e6e5afcab456bb25aa17a2a276cb95d",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l75-leading-through-conflict-across-difference",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l75-leading-through-conflict-across-difference",
+      "sourceSha256": "60984fd6efe49825b2f2fa33a22e7471969542b71c2bf8438ea48507118246e1",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l76-responding-when-someone-says-that-was-harmful",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l76-responding-when-someone-says-that-was-harmful",
+      "sourceSha256": "d92923b9629b03cb61c13dc8853c68ff58bdb0ae7d83ea17393256d38f2f178a",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l77-addressing-microaggressions-as-a-leader",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l77-addressing-microaggressions-as-a-leader",
+      "sourceSha256": "62e565c120eafaaefcbb9c3143e54758c6e1af83b507cc3fd13f0825a8966d83",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l83-leading-multicultural-and-multilingual-teams",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l83-leading-multicultural-and-multilingual-teams",
+      "sourceSha256": "45d9b6679fa62b59c68483873f5076d4233d1c53e224101f1c456224537477c9",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l92-preventing-burnout-and-moral-distress",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l92-preventing-burnout-and-moral-distress",
+      "sourceSha256": "c505e87d214bc644e4fed117fe8c9bf1381a7ae128c71b592cb793ae0f1cbb63",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l93-trauma-informed-leadership",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l93-trauma-informed-leadership",
+      "sourceSha256": "750a334c182402d23effb5cfe8c5b00ab3d4ead176846126c68fc416b942d614",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-l98-coaching-staff-on-equity-skills",
+      "before": "advanced",
+      "after": "intermediate",
+      "source": "/courses/dc-l98-coaching-staff-on-equity-skills",
+      "sourceSha256": "90fa0a0c4b2e7bd0ddd80d1d542108fd0e22bfc7f368a29a24b118ae1c2b50ad",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s5-how-systems-create-unequal-outcomes",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s5-how-systems-create-unequal-outcomes",
+      "sourceSha256": "8af2ea365dd6c30fdc57126068217c389dd3ec6aebd6d8c7407df47ca5506184",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s6-your-role-in-equity-whatever-your-job",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s6-your-role-in-equity-whatever-your-job",
+      "sourceSha256": "577fbc4a92290cca98d31c94e598780f22664c54639bfdb5379da456d3b360a4",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s9-intersectionality-in-everyday-work",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s9-intersectionality-in-everyday-work",
+      "sourceSha256": "cee598ea61e8a924148fb7d7fee15f552e9a7e3ac5f5f920a34a30794808511a",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s10-where-to-get-help-with-equity-questions",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s10-where-to-get-help-with-equity-questions",
+      "sourceSha256": "e7c8415673cf5e6cbb74156710ed6b9fa3f44e9e9b513f21be4d23d27d368804",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s12-models-of-disability-medical-social-and-rights-b",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s12-models-of-disability-medical-social-and-rights-b",
+      "sourceSha256": "d57133098f37b78f9d436986bfdb021908277d329ff1dfa2c07e1e7873e3c2db",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s15-understanding-ableism",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s15-understanding-ableism",
+      "sourceSha256": "88c7b3cf67542cc0cbb4aaf89b9a1b96f9adfae5981051b45bb111e84dbf1e0a",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s17-intellectual-and-developmental-disabilities-resp",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s17-intellectual-and-developmental-disabilities-resp",
+      "sourceSha256": "7df1fa5bc026bb6c8be9f9e7d161629dcc7c2b5519e466904ce2d92b030a9a47",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s18-deaf-deafblind-and-hard-of-hearing-communities",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s18-deaf-deafblind-and-hard-of-hearing-communities",
+      "sourceSha256": "e3284fa4909149a3e0e8a86887ed4657aacfd6c82229b8ea22fb0d773016c3bb",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s22-informed-choice-in-plain-language",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s22-informed-choice-in-plain-language",
+      "sourceSha256": "51e3dc34e0cb6428ebc8cd3c99d8e4fe0a54fa2394cc173c3034ab0bc7d0dc2a",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s24-integrated-settings-and-community-living",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s24-integrated-settings-and-community-living",
+      "sourceSha256": "503d185f5cfef3119c5c60bab44fd81cb51e768222d2a79c0cfe112ddf62a321",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s25-employment-first-for-staff",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s25-employment-first-for-staff",
+      "sourceSha256": "f80633a501c3f4f919f3c227994e883ab5b4be40e1e11400eca7a00dde6e2a28",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s26-positive-supports-for-staff",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s26-positive-supports-for-staff",
+      "sourceSha256": "6c40abb916992e9e4a48c2d18b75284873b409923e56530430539aa599f064e5",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s27-dignity-of-risk",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s27-dignity-of-risk",
+      "sourceSha256": "0a4362e9ca584d7468ec5548c8f28c9a6d16c77cfb9479813fc0f359d283ec2a",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s28-supported-decision-making-basics",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s28-supported-decision-making-basics",
+      "sourceSha256": "e7d6a62eb87689845d54fae14324b1a69fda1f1e948013462e4e8b61d7aff53d",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s29-culturally-responsive-person-centered-planning",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s29-culturally-responsive-person-centered-planning",
+      "sourceSha256": "e687f8913cf1b4d6544c4c6ce53cf6fdeefb6f7216ba7ea85dff87817f4a2ca4",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s30-rights-of-people-receiving-services",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s30-rights-of-people-receiving-services",
+      "sourceSha256": "f900e8908749eb85f3f82763337083ecf44b12083e6d503b13d793e0fb009399",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s32-how-culture-shapes-views-of-disability",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s32-how-culture-shapes-views-of-disability",
+      "sourceSha256": "3ebe0da39ca22a5770d5ec6b0e69f33cad1ec15e83ba7ac30d9d2a4aae9e886f",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s40-immigration-status-and-fear-of-systems",
+      "before": "foundational",
+      "after": "intermediate",
+      "source": "/courses/dc-s40-immigration-status-and-fear-of-systems",
+      "sourceSha256": "34bffe4b285c3c39cf578990840c1ab270062112a602e43314d13fe32ccaabf5",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s56-plain-language-for-policy-and-bulletins",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-s56-plain-language-for-policy-and-bulletins",
+      "sourceSha256": "701c744246615d415a1fcdd931cb876b87a13e2a8833ccd5eeb06bd97b30f31a",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s92-equity-in-policy-writing-and-guidance",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-s92-equity-in-policy-writing-and-guidance",
+      "sourceSha256": "189a07ab8ced2e0cfb627c71e319f8028b1fbb3e6277f7c4ffebf803340e5d88",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s93-equity-in-data-analysis",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-s93-equity-in-data-analysis",
+      "sourceSha256": "96b2b59bc5d9ec14ae08ea48b386ca1d79a3f3f9917960dabf76ec5a27f4a16f",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-s96-equity-in-provider-and-lead-agency-communication",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-s96-equity-in-provider-and-lead-agency-communication",
+      "sourceSha256": "9081279b761d2cf30c88a48c4b60185d03b8db58125ca76bb171a5b2d5ae5e00",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t20-trust-during-uncertainty-and-change",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t20-trust-during-uncertainty-and-change",
+      "sourceSha256": "8129ca2c62232d7ddc659792cf006eba53923539418f2b876857bf927ef09367",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t29-team-charters-for-cross-unit-projects",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t29-team-charters-for-cross-unit-projects",
+      "sourceSha256": "b889a2953ac4e8af957dc1da95c6c38f821a64031788ef31dfbc3e762b94575f",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t45-making-decisions-together",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t45-making-decisions-together",
+      "sourceSha256": "1f8ef2a606361f6e687939a8dfc9bc12a9af29a5248b1e2c75a2b331ed218d01",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t48-avoiding-groupthink",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t48-avoiding-groupthink",
+      "sourceSha256": "8c54c78c83b2d665f5b9fe742d9b9971e063be20fcb168091a012f363f396dc4",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t66-supporting-a-team-after-a-harmful-incident",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t66-supporting-a-team-after-a-harmful-incident",
+      "sourceSha256": "d6cd6c7a583c93a03dbc7dc613993a41c59a16d94738e3f15bb9785a2db6d743",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t67-team-repair-conversations",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t67-team-repair-conversations",
+      "sourceSha256": "862dc649ec1e347decabcc6377020c2f2fc45faf19cd2dcb9501791e0b082a88",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t69-conflict-between-teams-and-units",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t69-conflict-between-teams-and-units",
+      "sourceSha256": "3aff5cba0501a3db0376673eb02c53a914f3ac95df46e5eed227dcfe59245f7e",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t74-shared-ownership-of-cross-unit-work",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t74-shared-ownership-of-cross-unit-work",
+      "sourceSha256": "c1c6d623eab2e56d4ea666426cfd6d676fbca979a1254d443ffa6e6a7aa4ae2a",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t77-coordinating-policy-changes-across-units",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t77-coordinating-policy-changes-across-units",
+      "sourceSha256": "83d24ba34ffb1d9d977bb671d9e9132267cd9c151881b15a281d0ddbc865f5f4",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t80-resolving-cross-unit-priority-conflicts",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t80-resolving-cross-unit-priority-conflicts",
+      "sourceSha256": "920bf5543004e7d5e6d49b5ec326bdecda2978364d3852096feb0fc3c059e6bd",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t88-managing-power-differences-in-partnerships",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t88-managing-power-differences-in-partnerships",
+      "sourceSha256": "f0e2317682e7a438009857cff1c126bb53bfc500967cf8a06d48155f04caee9d",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t98-using-engagement-survey-results-with-your-team",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t98-using-engagement-survey-results-with-your-team",
+      "sourceSha256": "7838854ada92e7b20e314b80ddb6f69d036c2bfc9faf3fbd07bc226e64acab77",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t99-measuring-team-culture-over-time",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t99-measuring-team-culture-over-time",
+      "sourceSha256": "b306fd494a2a541f8971e90ae7e9c6b3032727ca1bd2782a91d8e32b09bfc852",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-t100-keeping-culture-strong-through-turnover-and-chan",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-t100-keeping-culture-strong-through-turnover-and-chan",
+      "sourceSha256": "5b885d140100af0b60ada7084570de44b37fdfe62c628b6359e587d66205bae8",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-i20-leading-teams-at-different-points-of-development",
+      "before": "foundational",
+      "after": "advanced",
+      "source": "/courses/dc-i20-leading-teams-at-different-points-of-development",
+      "sourceSha256": "92b3c69712a521830d30a3b8592d67b95db2b0fd69736d3651f78aa4dc16dc12",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-i30-culturally-intelligent-leadership",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-i30-culturally-intelligent-leadership",
+      "sourceSha256": "69ec98a4bd29573177766e01f5ba6f42695fdd605886e3da9e8ef682183362cd",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-i59-culturally-responsive-person-centered-planning-i",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-i59-culturally-responsive-person-centered-planning-i",
+      "sourceSha256": "cd5ce849268dbdb438d2124e32a1fa58959a9f8537afdcc63fb9ceb33f6e1290",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-i60-the-national-clas-standards",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-i60-the-national-clas-standards",
+      "sourceSha256": "79365c0a20f8a720ac778083a6b0c3f1927a0a817f611ea4367e25a5d44d17c1",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-i76-intercultural-negotiation",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-i76-intercultural-negotiation",
+      "sourceSha256": "a73b2459d895575d4008f87327539a87b6233a661a3ea2e30d17a4fd4d6a6a78",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-i79-facilitating-intercultural-dialogue",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-i79-facilitating-intercultural-dialogue",
+      "sourceSha256": "487f79df44056b682f826277042e8ceb495d20a2cc75b792fe0f26b13db6bdb2",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    },
+    {
+      "slug": "dc-i80-mediating-intercultural-conflict-on-teams",
+      "before": "intermediate",
+      "after": "advanced",
+      "source": "/courses/dc-i80-mediating-intercultural-conflict-on-teams",
+      "sourceSha256": "ab323910550afb389ba1202a8a1a4bc5897f9b830dd18d2aba8113d899ee06b9",
+      "evidence": "Original course opening level and explicit level in course narrative agree; imported classification differed."
+    }
+  ]
+}

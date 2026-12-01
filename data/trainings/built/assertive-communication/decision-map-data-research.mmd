@@ -1,0 +1,24 @@
+flowchart TD
+  d1-the-headline["How do you reply?"]
+  d1-the-headline -->|"Reply: “I can give you one clear line. The data shows the gap narrowed"| d2-advisory
+  d1-the-headline -->|"Send the line he asked for, with a footnote explaining the unknown gro"| r1-before-slides
+  d1-the-headline -->|"Reply: “I can't send that. It would be misleading, and I'm not willing"| r1-before-slides
+  d1-the-headline -->|"Send the full set of tables by tomorrow with a friendly note, “Happy t"| r1-before-slides
+  r1-before-slides["Second chance: What do you do now?"]
+  r1-before-slides -->|"Send a short follow-up: “Before Thursday, one more thing. The data sho"| d2-advisory
+  r1-before-slides -->|"Ask your research manager to raise it with the program director, since"| d2-advisory
+  r1-before-slides -->|"Leave it. The program director owns the briefing, and if leadership as"| d2-advisory
+  d2-advisory["What do you do in this moment?"]
+  d2-advisory -->|"“Before we move on, can I ask about that? You said one way to look at "| d3-prebrief
+  d2-advisory -->|"“That's really helpful. Could you tell the group how families in your "| d3-prebrief
+  d2-advisory -->|"Let the meeting move on, since your research manager is facilitating, "| r2-closing
+  d2-advisory -->|"Move to the next slide. The member is an experienced advisor who will "| r2-closing
+  r2-closing["Second chance: Do you say anything before the meeting closes?"]
+  r2-closing -->|"“One thing before we close. Earlier you said the groupings were one wa"| d3-prebrief
+  r2-closing -->|"Let the summary stand and email the member tonight. If he has a real c"| d3-prebrief
+  d3-prebrief["What do you do?"]
+  d3-prebrief -->|"“Can I add one thing before that goes into the report? The gap narrowe"| end_node
+  d3-prebrief -->|"Stay quiet in the room, then message your research manager afterward a"| end_node
+  d3-prebrief -->|"“That's not what the data says. If the report says the gap closed, I w"| end_node
+  d3-prebrief -->|"Let it go for now. The director knows his program and his audience, th"| end_node
+  end_node(["Reflection and action plan"])

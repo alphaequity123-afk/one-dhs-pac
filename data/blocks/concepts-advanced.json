@@ -1,0 +1,292 @@
+{
+ "id": "concepts-advanced",
+ "name": "Diversity concepts: advanced",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 52,
+ "items": [
+  {
+   "id": "div-a01-aversive-racism",
+   "kind": "course",
+   "title": "Aversive Racism and Discrimination Under Ambiguity",
+   "level": "advanced",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a02-whiteness-institutional-norm",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a02-whiteness-institutional-norm",
+   "kind": "course",
+   "title": "Whiteness as an Institutional Norm: A Critical Examination",
+   "level": "advanced",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "getting-work-done",
+   "skill": "anti-racism; continuous improvement",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a03-intersectional-discrimination",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s5-how-systems-create-unequal-outcomes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a03-intersectional-discrimination",
+   "kind": "course",
+   "title": "Intersectional Discrimination: Advanced Case Analysis",
+   "level": "advanced",
+   "topic": "intersectionality",
+   "competency": "leading-others",
+   "skill": "intersectionality",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a04-epistemic-injustice",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s9-intersectionality-in-everyday-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a04-epistemic-injustice",
+   "kind": "course",
+   "title": "Epistemic Injustice: Whose Knowledge Counts?",
+   "level": "advanced",
+   "topic": "race-and-talking-about-race",
+   "competency": "leading-outside",
+   "skill": "anti-racism",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a05-racial-battle-fatigue",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s89-talking-about-race-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a05-racial-battle-fatigue",
+   "kind": "course",
+   "title": "Racial Battle Fatigue and Cumulative Identity-Related Stress",
+   "level": "advanced",
+   "topic": "race-and-talking-about-race",
+   "competency": "leading-outside",
+   "skill": "anti-racism",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a06-restorative-identity-harm",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s89-talking-about-race-at-work",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a06-restorative-identity-harm",
+   "kind": "course",
+   "title": "Restorative Responses to Identity-Based Harm",
+   "level": "advanced",
+   "topic": "harm-apology-and-repair",
+   "competency": "leading-others",
+   "skill": "conflict resolution; empathy",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a07-networks-opportunity-hoarding",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s75-when-you-ve-caused-harm-apologizing-well",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a07-networks-opportunity-hoarding",
+   "kind": "course",
+   "title": "Social Networks, Homophily, and Opportunity Hoarding",
+   "level": "advanced",
+   "topic": "privilege-class-and-unearned-advantage",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a08-bias-reduction-interventions",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i9-culture-power-and-privilege",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a08-bias-reduction-interventions",
+   "kind": "course",
+   "title": "Designing and Testing Bias-Reduction Interventions",
+   "level": "advanced",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a09-intergroup-contact",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a09-intergroup-contact",
+   "kind": "course",
+   "title": "Intergroup Contact: Conditions, Power, and Unintended Effects",
+   "level": "advanced",
+   "topic": "generalizations-stereotypes-and-prejudice",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a10-moral-exclusion-dehumanization",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i8-generalizations-vs-stereotypes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a10-moral-exclusion-dehumanization",
+   "kind": "course",
+   "title": "Moral Exclusion, Dehumanization, and Rehumanization",
+   "level": "advanced",
+   "topic": "generalizations-stereotypes-and-prejudice",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-a11-white-supremacy-culture",
+     "kind": "next_step",
+     "note": "Next in this block."
+    },
+    {
+     "to": "dc-i8-generalizations-vs-stereotypes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  },
+  {
+   "id": "div-a11-white-supremacy-culture",
+   "kind": "course",
+   "title": "White Supremacy Culture: Examine Workplace Norms",
+   "level": "advanced",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "getting-work-done",
+   "skill": "anti-racism; continuous improvement",
+   "priority": "enrichment",
+   "alignment": "needs_revision",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s5-how-systems-create-unequal-outcomes",
+     "kind": "related",
+     "note": "Covers the same topic."
+    }
+   ]
+  }
+ ]
+}

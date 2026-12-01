@@ -1,0 +1,501 @@
+{
+  "intro_by": "C1",
+  "intro": "If you work an eligibility line or renewal queue, you rely on shared tools such as desk aids, templates and colleagues’ explanations. I have found that questioning a familiar tool can feel difficult when an experienced worker created it and others use it daily. Here, you notice a possible gap in a DHS renewal desk aid and decide how to raise it, support a newer colleague and examine your own cases.",
+  "cast": [
+    {
+      "role": "lead-worker",
+      "label": "the lead worker",
+      "portrait": "C7"
+    },
+    {
+      "role": "newer-worker",
+      "label": "the newer worker",
+      "portrait": "C3"
+    },
+    {
+      "role": "supervisor",
+      "label": "your supervisor",
+      "portrait": "C5"
+    },
+    {
+      "role": "caller",
+      "label": "the caller",
+      "portrait": "C2"
+    }
+  ],
+  "version": "eligibility-public",
+  "level": "intermediate",
+  "title": "The Desk Aid",
+  "learner_role": "You process health care renewals and take calls on an eligibility line. You are not the lead worker or a supervisor. You can ask questions, flag a gap and correct your own work through the team’s process. How a policy applies to a case belongs to the person or area responsible for policy interpretation.",
+  "background": "Your DHS eligibility team uses a one-page renewal desk aid that the lead worker prepared two years ago and colleagues consult daily. This morning, a caller asked why her renewal letter requested different income proof from what a worker described during an earlier call. Comparing the desk aid with the current manual, you find different wording but have not established which conditions apply to her case. The lead worker will run the morning huddle in five minutes, with your supervisor expected to attend the opening discussion. The renewal conditions and case outcomes are fictional; actual questions about requirements, deadlines and corrections follow the current program procedure.",
+  "start": "d1-the-huddle",
+  "decisions": [
+    {
+      "id": "d1-the-huddle",
+      "recovery": false,
+      "setup": "Twelve people have joined the huddle when the lead worker reviews the queue and asks, “Anything on renewals before we start?” Your supervisor is present, and the newer worker who joined last month has her microphone muted while listening to the discussion. You have the desk aid and manual open side by side, but still need confirmation about which condition applies to the caller.",
+      "prompt": "What do you say?",
+      "choices": [
+        {
+          "id": "name-the-difference",
+          "text": "Say the desk aid’s income-proof line reads differently from the current manual page, that a caller noticed this morning, that you may be missing a condition, and ask who can confirm.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You read both passages and explain the unresolved condition, after which the newer worker says she has been using the desk aid too. Your supervisor begins taking notes, and the lead worker prepares to answer the question now connected to specific wording and a caller’s request.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You named what you saw, why it matters and what you need, and you were honest about what you do not know. That gives the team something to check instead of something to defend. Build on it: keep the caller’s question in view, because it shows the gap is not just a reading preference."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The newer worker has now added her own use of the desk aid to the discussion. That observable contribution matters without establishing how safe she feels or predicting whether she will raise another question."
+            }
+          ],
+          "next": "d2-the-answer"
+        },
+        {
+          "id": "message-later",
+          "text": "Keep it out of the huddle and message the lead worker afterward. The desk aid is his, and a private note is more respectful than correcting him in front of twelve people.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "You note your intention to write privately, while the lead worker announces that the team will use the desk aid during the renewal push. After agreeing to take additional renewals, the newer worker asks whether its income-proof line is still current before the huddle moves on.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "A private route can be useful, but it needs timely follow-through when the shared tool is already in use. Here, a future message alone does not arrange a review or clarify what workers should do before further requests go out."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The newer worker just asked the question you were holding, with less standing to ask it. Your silence did not protect her from the risk; it left her to carry it alone."
+            },
+            {
+              "style": "feed-forward",
+              "text": "When a shared tool is in use right now, try raising the work question in the room and keeping anything personal for later: “One line in the desk aid may not match the manual. Can someone check it?”"
+            }
+          ],
+          "next": "r1-still-open"
+        },
+        {
+          "id": "call-it-wrong",
+          "text": "Tell the huddle that the desk aid is wrong on income proof and has been sending people the wrong requests, so everyone should stop using it until someone fixes it.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "Several colleagues stop typing, and the lead worker asks sharply which cases support your claim that the desk aid has caused incorrect requests. You cannot yet identify which renewals fall under the manual condition, and the newer worker does not add anything to the exchange.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Your concern was real, but the claim went further than your evidence. Compare “the desk aid is wrong” with “these two lines read differently, and I may be missing a condition.” The second invites a check; the first invites a defense."
+            },
+            {
+              "style": "normalize-reframe",
+              "text": "When something might affect callers, it is natural to sound certain so people will listen. Neither overstating your certainty nor dismissing yourself makes the evidence stronger."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When you raise a gap, how often do you say out loud what you have not yet determined?"
+            }
+          ],
+          "next": "r1-still-open"
+        },
+        {
+          "id": "say-nothing",
+          "text": "Stay quiet for now. The lead worker has far more experience, the manual may have a condition you missed, and a mistaken question in front of your supervisor would not look good.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The huddle turns to queue numbers before your supervisor asks whether anyone has another question and the lead worker begins closing. The newer worker then says that a caller raised the same issue yesterday, leaving her unsure which information to provide.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Worrying about looking unprepared in front of a supervisor is one of the most common reasons people hold back an ordinary work question. That cost is real. The question can still be legitimate while you are unsure of the answer."
+            },
+            {
+              "style": "compare-coach",
+              "text": "A specific question can identify the unresolved condition without claiming the answer: “These two lines read differently. Who can confirm?” That supplies information the team can examine, although no phrasing guarantees a supportive response."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The newer worker has raised the concern without hearing your similar observation. Sharing relevant evidence could support the inquiry without assuming what she felt about the earlier silence."
+            }
+          ],
+          "next": "r1-still-open"
+        }
+      ]
+    },
+    {
+      "id": "d2-the-answer",
+      "recovery": false,
+      "setup": "The income-proof question reaches the huddle, and the lead worker replies, “That line has worked for two years. Everyone else understands it.” Someone laughs while the newer worker remains muted, and your supervisor glances at the clock as the waiting queue grows. The response has not established how the two instructions relate or what the team should do about the unresolved question.",
+      "prompt": "What do you do now?",
+      "choices": [
+        {
+          "id": "side-by-side",
+          "text": "Say, “It may well be fine. Can I paste both lines in the chat?” Then ask your supervisor who confirms which condition applies, and what to use this afternoon.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "After you paste both passages, the lead worker says the manual may have changed since he prepared the desk aid. Your supervisor agrees to seek confirmation from the person or area responsible for policy interpretation and report back at the next huddle. She asks workers to bring unresolved cases through the established review procedure before sending a request based on an unconfirmed interpretation. When the newer worker asks about earlier letters, your supervisor offers to review the potentially affected cases with her through that procedure.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You returned attention to the passages and asked both who confirms the interpretation and how to handle work while it remains unresolved. Following the established review procedure keeps the question connected to current cases without inventing an interim eligibility rule."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The lead worker revisited the wording after seeing the comparison. That change is observable; whether he felt embarrassed, reassured or defensive is not established by the exchange."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Keep a short version ready for the next time a question gets laughed off: “Can we look at the actual line?” It returns attention to the work without taking on the person."
+            }
+          ],
+          "next": "d3-your-cases"
+        },
+        {
+          "id": "message-her",
+          "text": "Leave the line for now and message the newer worker privately: tell her it was a fair question and that she should not let the laugh stop her from asking.",
+          "measures": {
+            "learning": "medium",
+            "trust": "high",
+            "engagement": "low"
+          },
+          "consequence": "The newer worker replies with thanks, while the lead worker moves to queue planning without resolving the question about the income-proof requirement. Your private message acknowledges her concern, but neither of you has confirmation about which instruction applies to the afternoon’s renewals.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Your message acknowledges the colleague’s question, but the work still needs an answer. Helping the concern reach review addresses that separate need without treating private encouragement as a substitute."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When you support a colleague privately after a dismissal, what keeps the work question from being raised again in the room?"
+            }
+          ],
+          "next": "r2-before-it-closes"
+        },
+        {
+          "id": "call-out-lead",
+          "text": "Say that this is not the first time questions get laughed off in this huddle, and that the lead worker needs to be more open when people raise problems.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "medium"
+          },
+          "consequence": "The lead worker replies, “I didn’t laugh at anyone,” and two colleagues begin speaking about what happened during earlier huddles. Your supervisor says time is running out, while the group has not compared the passages or identified a route for the interpretation question.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "The discussion has shifted toward past interactions before resolving the two passages. Returning to that comparison can advance the immediate task, while any concern about a pattern of conduct retains its appropriate reporting route."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The lead worker has disputed the description of the interaction. That response does not establish his motives or settle whether a conduct concern exists; keep the evidence about the instruction available for review."
+            },
+            {
+              "style": "feed-forward",
+              "text": "If a pattern needs naming, try your supervisor afterward, with specifics: what was asked, what the reply was, what was left open."
+            }
+          ],
+          "next": "r2-before-it-closes"
+        },
+        {
+          "id": "great-question",
+          "text": "Thank the lead worker for the context, call it a great question, and ask him to look at the line next week, then move on to the queue.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The lead worker agrees to look next week, and the discussion returns to the queue without anyone examining the two passages. For the afternoon, the desk aid remains in use and the unresolved condition has no confirmed review or interim instruction.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Smoothing a tense moment is a common and generous instinct. A polite thank-you followed by no examination can look welcoming while leaving the issue untouched."
+            },
+            {
+              "style": "compare-coach",
+              "text": "Praise without a check sends a mixed message: asking is welcome, but nothing happens when you do. A look next week comes after this afternoon’s renewals have gone out. The stronger choice keeps the thanks and adds the comparison now."
+            }
+          ],
+          "next": "r2-before-it-closes"
+        }
+      ]
+    },
+    {
+      "id": "d3-your-cases",
+      "recovery": false,
+      "setup": "Later that afternoon, you review your own records and identify six renewals on which you used the desk aid wording last week. One belongs to this morning’s caller, but you have not yet established which cases fall under the manual condition in question. Your supervisor has an opening at two, providing an opportunity to identify the potentially affected cases and ask how to proceed.",
+      "prompt": "What do you do about your own six cases?",
+      "choices": [
+        {
+          "id": "bring-the-list",
+          "text": "Bring your supervisor the six case numbers, what you requested and what the manual page says. Ask what each case now needs and who decides, and offer to make the calls.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "Your supervisor reviews the six case references in the authorized case system and thanks you for identifying a possible effect on prior requests. She sends the relevant information through the established policy-review route, explaining that the applicable conditions must be confirmed before deciding which requests need correction. Together, you check the procedure for pending deadlines and caller updates, rather than assuming that raising a question suspends a requirement. You contact this morning’s caller with the authorized update and agreed follow-up time, without promising a particular eligibility outcome or disclosing other cases.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You identified the possible error with case-specific evidence and asked who can determine the required correction. Offering to help with authorized follow-up retains responsibility for your work without assuming that you can decide eligibility requirements yourself."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The supervisor now has the relevant cases and unresolved condition available through an authorized channel. This supports a specific review without requiring personal case information to be discussed in a general team huddle."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What made it easier, or harder, to bring your own six cases than to raise the desk aid line this morning?"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "resend-quietly",
+          "text": "Send the six people corrected requests yourself today, using the manual page’s wording. The fix is in your hands, it helps them sooner, and it does not need to become a team issue.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "You send six revised requests before the applicable conditions are confirmed, intending to correct the earlier wording without another review. In this fictional case, the later interpretation shows that the manual passage applies only to some renewals, leaving two revised requests incorrect. Your supervisor learns about the affected cases when a caller asks why two different letters arrived without an explanation.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Wanting to fix your own error quickly is a good instinct. The trouble is that the fix depended on the same open question as the desk aid. Bringing the list to your supervisor would have tied your six cases to the answer instead of guessing ahead of it."
+            },
+            {
+              "style": "another-perspective",
+              "text": "To a caller, two different letters in a week can feel like nobody knows what they need. Quiet fixing can multiply that."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Before you correct work that depends on an open question, ask: “Does my fix rely on an answer nobody has given yet?”"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "wait-for-answer",
+          "text": "Hold off on raising your six cases until the desk aid question is settled. If the desk aid turns out to be right, there is nothing to report and no reason to raise an alarm.",
+          "measures": {
+            "learning": "low",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The six potentially affected cases remain outside the review while you wait, and two callers submit the proof originally requested. The later interpretation confirms that those renewals require different proof, so the callers receive another request after responding to the first. This morning’s caller makes a further call about the unresolved instructions, adding another contact without receiving the needed clarification.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Waiting until you are sure is one of the most common responses to discovering your own possible mistake. A mistake needs a present response, not only a future lesson."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "If a colleague had found six of your cases before you did, what would you have wanted them to do?"
+            }
+          ],
+          "next": "end"
+        },
+        {
+          "id": "confess-at-huddle",
+          "text": "Raise it at the next huddle as a lesson for everyone: say you made the same mistake on six cases and apologize, so others feel able to admit theirs too.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "At the next huddle, two colleagues thank you for discussing the possible mistake, and one says she will review her own letters. The six cases have not yet reached case review, however, and this morning’s caller still has the original request without clarification. The discussion prompts another worker to examine her records but does not itself establish which requests require correction or arrange that work.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "The discussion prompted a colleague to examine her letters, but it did not resolve the current requests. Arrange the present review and authorized correction, then discuss the learning without disclosing private case details."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Try doing both, in order: bring the case list to your supervisor today, then share what you learned at the huddle, once the people affected are taken care of."
+            }
+          ],
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "r1-still-open",
+      "recovery": true,
+      "setup": "The huddle has not ended, and the income-proof question has been raised without the team comparing the desk aid and manual. The lead worker is about to respond, while you have the relevant passages available and about a minute to add context. Consider how to identify the uncertainty without claiming that every request made from the desk aid was necessarily incorrect.",
+      "prompt": "What do you add?",
+      "choices": [
+        {
+          "id": "add-specifics",
+          "text": "Unmute and add what you found: the desk aid line, the current manual page and the caller’s question. Say you may be missing a condition, and ask who can confirm.",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "You identify both passages and the caller’s question, then explain that the applicable condition still needs confirmation from the responsible reviewer. The newer worker says she noticed the same difference, and the lead worker prepares to respond with the wording now available.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You supplied the passages and identified what remains unknown, giving the reviewer a specific issue to examine. Follow through on the response rather than assuming that clear evidence always persuades everyone immediately."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The newer worker can refer to the same passages when describing her concern. Comparing them makes the work question clearer without determining anyone’s responsibility before the review."
+            }
+          ],
+          "next": "d2-the-answer"
+        },
+        {
+          "id": "agree-generally",
+          "text": "Say the line seems worth a second look, but leave the manual page out, so the question does not feel like a pile-on against the person who wrote it.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "medium"
+          },
+          "consequence": "You support another look without supplying the manual passage, so colleagues still cannot compare the wording that prompted your concern. The lead worker begins answering without that source in front of the team, leaving the specific difference unexplained.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "Keeping the tone gentle matters. But a feeling without the page leaves the team with something to weigh rather than a line to compare. The manual page was the most useful thing you had."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "When you soften a question to avoid a pile-on, what do you leave out, and who pays for it later?"
+            }
+          ],
+          "next": "d2-the-answer"
+        },
+        {
+          "id": "let-it-ride",
+          "text": "Let the lead worker handle it. The question is out now, and adding your manual page might look like you are building a case against the person who wrote the desk aid.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "You remain muted as the lead worker begins responding, while the manual passage on your screen has not been shared. The team hears the concern without the comparison that could help distinguish a conflicting instruction from a condition that applies differently.",
+          "feedback": [
+            {
+              "style": "normalize-reframe",
+              "text": "Not wanting to pile on a colleague is a fair concern. Another way to see the choice: you can amplify a dismissal or help the work question be heard, even when you are not the decision-maker."
+            },
+            {
+              "style": "feed-forward",
+              "text": "Offer evidence as help, not a case: “Here’s the page I was looking at, in case it’s useful.”"
+            }
+          ],
+          "next": "d2-the-answer"
+        }
+      ]
+    },
+    {
+      "id": "r2-before-it-closes",
+      "recovery": true,
+      "setup": "The huddle is about to close without comparing the two lines, while the newer worker is scheduled to process renewals this afternoon. Your supervisor remains on the call and can help route the interpretation question and clarify the procedure for unresolved cases. The team still needs to know what action is authorized before anyone relies on either passage as a complete answer.",
+      "prompt": "How do you keep the question from closing with the huddle?",
+      "choices": [
+        {
+          "id": "ask-supervisor",
+          "text": "Ask your supervisor directly: “Can the income-proof line go to whoever confirms policy, and can the team know which line to use this afternoon until the answer comes back?”",
+          "measures": {
+            "learning": "high",
+            "trust": "high",
+            "engagement": "high"
+          },
+          "consequence": "Your supervisor agrees to route both passages for policy interpretation and asks workers to use the established review procedure for unresolved cases. She explains how the team will receive the confirmed answer and who can clarify what action is authorized in the meantime. The lead worker agrees to the check, while the interpretation itself remains unresolved and no change to eligibility requirements has been assumed.",
+          "feedback": [
+            {
+              "style": "affirm-extend",
+              "text": "You asked for a route to confirmation and clarification of what action is authorized while the answer is pending. Check that the response reaches affected workers and cases through the established process."
+            },
+            {
+              "style": "another-perspective",
+              "text": "The supervisor now has a specific request that connects the interpretation question to current work. Her agreement identifies a next step, while its completion still needs follow-through."
+            }
+          ],
+          "next": "d3-your-cases"
+        },
+        {
+          "id": "note-to-lead",
+          "text": "After the huddle, send the lead worker both lines with a short, neutral note, and leave it to him to decide whether the supervisor needs to see it.",
+          "measures": {
+            "learning": "medium",
+            "trust": "medium",
+            "engagement": "low"
+          },
+          "consequence": "The lead worker replies that he will look when he can, without naming a review time or confirming an interim instruction. The desk aid remains in use that afternoon, and the supervisor has not received the question or the possible effect on callers.",
+          "feedback": [
+            {
+              "style": "compare-coach",
+              "text": "A neutral note with both lines is far better than nothing. The gap is timing and route: the supervisor could have set a working rule for this afternoon, and the note leaves that undone."
+            },
+            {
+              "style": "feed-forward",
+              "text": "When a tool is in use today, copy or tell the person who can set a short-term rule, and say why: “Raising this now because renewals go out this afternoon.”"
+            }
+          ],
+          "next": "d3-your-cases"
+        },
+        {
+          "id": "drop-it",
+          "text": "Let it go for today. The huddle has moved on, the lead worker seemed annoyed, and pushing again in front of your supervisor could make things worse between the two of you.",
+          "measures": {
+            "learning": "low",
+            "trust": "low",
+            "engagement": "low"
+          },
+          "consequence": "The huddle ends without an answer, and the newer worker messages you a minute later to ask which line she should use. You cannot provide a confirmed interpretation, so her immediate work still depends on clarification that the discussion did not arrange.",
+          "feedback": [
+            {
+              "style": "another-perspective",
+              "text": "The newer worker’s message shows where the open question went: to the person with the least standing to settle it."
+            },
+            {
+              "style": "reflective-prompt",
+              "text": "What would you need from your supervisor, or from the team, to make a second try feel less risky?"
+            }
+          ],
+          "next": "d3-your-cases"
+        }
+      ]
+    }
+  ],
+  "practiced": [
+    "Raising a question about a shared tool with an observation, its effect on callers and a specific request",
+    "Saying what you have not yet determined, without overstating or withdrawing the concern",
+    "Returning a dismissed question to the actual line and source instead of to anyone’s manner",
+    "Supporting a newer colleague by helping her question get heard, not only by comforting her",
+    "Bringing a possible mistake forward with specifics and leaving interpretation and correction decisions with the person or area responsible",
+    "Separating the present correction from a later lesson for the team"
+  ],
+  "this_week": [
+    "Pick one desk aid or template you use daily and compare one line with its current source. If they differ, raise it with the line, the source and one sentence on why it matters.",
+    "The next time a question gets a reply like “everyone knows that,” ask, “Can we look at the actual line?”",
+    "If you find a possible mistake, use the authorized case system to identify what happened and what needs review. Follow the current escalation and correction procedure, including any urgent deadlines."
+  ],
+  "sources": [
+    "dc-t12-psychological-safety-for-team-members--recognize-the-risk-in-an-ordinary-question",
+    "dc-t12-psychological-safety-for-team-members--raise-a-precise-question-within-your-role",
+    "dc-t12-psychological-safety-for-team-members--discuss-a-mistake-and-keep-responsibility-clear",
+    "dc-l74-building-psychological-safety-on-teams--respond-to-a-concern-by-examining-its-content",
+    "psychological-safety-respect-and-speaking-up",
+    "the-fearless-organization-creating-psychological-safety-in-the-workplace-for-lea"
+  ]
+}

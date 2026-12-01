@@ -1,0 +1,664 @@
+{
+ "id": "decks-intermediate",
+ "name": "Self-directed slide curriculum: Intermediate",
+ "kind": "decks",
+ "version": 1,
+ "owner": "Gary Banks",
+ "review_date": null,
+ "sort": 56,
+ "items": [
+  {
+   "id": "deck-i01",
+   "kind": "deck",
+   "title": "Adapting Communication Without Losing the Meaning",
+   "level": "intermediate",
+   "topic": "intercultural-communication",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t31-communication-styles-at-work",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i02",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i02",
+   "kind": "deck",
+   "title": "Understanding and Repairing Intercultural Misunderstandings",
+   "level": "intermediate",
+   "topic": "intercultural-communication",
+   "competency": "leading-others",
+   "skill": "intercultural communication",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t31-communication-styles-at-work",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i03",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i03",
+   "kind": "deck",
+   "title": "Cultural Humility in Professional Judgment",
+   "level": "intermediate",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-self",
+   "skill": "cultural humility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i04",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i04",
+   "kind": "deck",
+   "title": "Identity, Language, and Belonging in Everyday Work",
+   "level": "intermediate",
+   "topic": "belonging",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-t3-belonging-at-work-what-it-is-and-why-it-matters",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i05",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i05",
+   "kind": "deck",
+   "title": "Checking Bias When the Evidence Is Incomplete",
+   "level": "intermediate",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [
+    "data-research"
+   ],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i06",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i06",
+   "kind": "deck",
+   "title": "Responding to Microaggressions With Care and Purpose",
+   "level": "intermediate",
+   "topic": "microaggressions-and-how-to-respond",
+   "competency": "leading-with-deai",
+   "skill": "creating a culture of inclusion; allyship",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s73-recognizing-microaggressions",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i07",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i07",
+   "kind": "deck",
+   "title": "Racial Advantage and the Everyday Gates to Opportunity",
+   "level": "intermediate",
+   "topic": "privilege-class-and-unearned-advantage",
+   "competency": "leading-self",
+   "skill": "identity; self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "div-i06-classism",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i08",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i08",
+   "kind": "deck",
+   "title": "Receiving Feedback About Bias and Making a Useful Repair",
+   "level": "intermediate",
+   "topic": "bias-in-everyday-decisions",
+   "competency": "leading-self",
+   "skill": "self-awareness",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s71-understanding-implicit-bias",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i09",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i09",
+   "kind": "deck",
+   "title": "Accessible Communication for the Person and the Task",
+   "level": "intermediate",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i10",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i10",
+   "kind": "deck",
+   "title": "Supporting Informed Choice and Person-Centered Planning",
+   "level": "intermediate",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "job-knowledge",
+   "skill": "developing and monitoring programs",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i11",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i11",
+   "kind": "deck",
+   "title": "Making Meetings and Learning Materials Usable",
+   "level": "intermediate",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i12",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i12",
+   "kind": "deck",
+   "title": "Neuroinclusive Work and Individualized Support",
+   "level": "intermediate",
+   "topic": "specific-disability-communities-non-apparent-deaf-blind-mental-health-",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 12,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i53-deaf-culture-as-a-cultural-and-linguistic-commun",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i13",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i13",
+   "kind": "deck",
+   "title": "Using Culture Briefs to Prepare, Listen, and Learn",
+   "level": "intermediate",
+   "topic": "minnesota-communities",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 13,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i61-how-migration-shaped-minnesota",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i14",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i14",
+   "kind": "deck",
+   "title": "Language Access Across a Whole Service Encounter",
+   "level": "intermediate",
+   "topic": "language-access-interpreters-and-translation",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 14,
+   "all_job_families": true,
+   "job_families": [
+    "eligibility-public"
+   ],
+   "links": [
+    {
+     "to": "dc-s51-language-access-rights-and-duties",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i15",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i15",
+   "kind": "deck",
+   "title": "Community Engagement With an Honest Account of Influence",
+   "level": "intermediate",
+   "topic": "community-engagement-and-designing-with-people",
+   "competency": "leading-outside",
+   "skill": "engagement; inclusion",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 15,
+   "all_job_families": true,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s95-hearing-community-voices",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i16",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i16",
+   "kind": "deck",
+   "title": "Clear Public Information That People Can Use",
+   "level": "intermediate",
+   "topic": "plain-language",
+   "competency": "job-knowledge",
+   "skill": "technical writing",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 16,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s55-plain-language-basics",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i17",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i17",
+   "kind": "deck",
+   "title": "Fair Recruitment and Selection Through Relevant Evidence",
+   "level": "intermediate",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 17,
+   "all_job_families": true,
+   "job_families": [
+    "data-research"
+   ],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i18",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i18",
+   "kind": "deck",
+   "title": "Onboarding That Makes the Work and the Culture Understandable",
+   "level": "intermediate",
+   "topic": "onboarding",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 18,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "gc-new-supervisor-inclusive-leadership",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i19",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i19",
+   "kind": "deck",
+   "title": "Making Development, Mentoring, and Sponsorship More Accessible",
+   "level": "intermediate",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-with-deai",
+   "skill": "accessibility",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 19,
+   "all_job_families": true,
+   "job_families": [
+    "admin-support",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-s61-why-digital-accessibility-matters",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i20",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i20",
+   "kind": "deck",
+   "title": "Fair Feedback, Retention, and Transitions",
+   "level": "intermediate",
+   "topic": "retention-age-and-the-employee-life-cycle",
+   "competency": "leading-others",
+   "skill": "talent development",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 20,
+   "all_job_families": true,
+   "job_families": [
+    "supervisors",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "dc-t100-keeping-culture-strong-through-turnover-and-chan",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i21",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i21",
+   "kind": "deck",
+   "title": "Applying the Equity Analysis Toolkit to a Realistic Decision",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 21,
+   "all_job_families": true,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i22",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i22",
+   "kind": "deck",
+   "title": "Reading Disparities With Numbers and Lived Experience",
+   "level": "intermediate",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "job-knowledge",
+   "skill": "statistics",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 22,
+   "all_job_families": true,
+   "job_families": [
+    "data-research"
+   ],
+   "links": [
+    {
+     "to": "dc-l32-reading-disparity-data-as-a-leader",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i23",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i23",
+   "kind": "deck",
+   "title": "Finding Barriers Across Service Procedures and Handoffs",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 23,
+   "all_job_families": true,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    },
+    {
+     "to": "deck-i24",
+     "kind": "next_step",
+     "note": "Next deck at this level."
+    }
+   ]
+  },
+  {
+   "id": "deck-i24",
+   "kind": "deck",
+   "title": "Comparing Policy Options and Possible Unintended Effects",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "policy and legislative work",
+   "priority": "important",
+   "alignment": "needs_revision",
+   "sequence": 24,
+   "all_job_families": true,
+   "job_families": [
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "dc-s91-using-an-equity-lens-in-your-work",
+     "kind": "supports",
+     "note": "A self-directed slide deck on the same topic."
+    }
+   ]
+  }
+ ]
+}
