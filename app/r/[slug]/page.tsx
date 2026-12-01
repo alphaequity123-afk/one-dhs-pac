@@ -1,4 +1,4 @@
-import { PageBand, bandPicture, splitLead } from "@/components/page-band";
+import { PageBand, splitLead } from "@/components/page-band";
 import { resourceReferences } from "@/lib/kb/resource-references";
 import { ResourceSources } from "@/components/resource-sources";
 import { EngagementContext } from "@/components/engagement-context";
@@ -91,7 +91,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
-    <PageBand title={resource.title} lead={intro.lead} image={hero?.src ?? bandPicture(resource.slug)}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
+    <PageBand title={resource.title} lead={intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
     {engagementContext}
     {learningContext}
     {pills}

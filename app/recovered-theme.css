@@ -482,6 +482,7 @@ html body main .pac-band { display: grid; grid-template-columns: 1.05fr .95fr; m
 html body main .pac-band-text { align-self: center; padding: 48px 40px 48px max(24px, calc((100vw - 1040px) / 2)); }
 html body main .pac-band h1 { color: #fff; margin: 0 0 14px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.15; font-weight: 650; max-width: 18ch; }
 html body main .pac-band p { color: #e3eef8; margin: 0; font-size: 1.15rem; line-height: 1.5; max-width: 40ch; }
+html body main .pac-band.pac-band--text-only { grid-template-columns: minmax(0, 1fr); }
 html body main .pac-band-picture { width: 100%; height: 100%; min-height: 240px; max-height: 340px; object-fit: cover; border-radius: 0 !important; }
 html body main .pac-more { margin: 0 0 28px; max-width: 70ch; }
 html body main .pac-more summary { cursor: pointer; font-weight: 650; color: #003865; }
