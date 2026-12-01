@@ -18,6 +18,7 @@ import {
 } from "docx";
 import type { DocumentBlock, InlineRun, ResourceDocument } from "../model";
 import { footerName, readableAddresses, withLinks } from "../links";
+import { accessibleDocument } from "../accessible";
 import { DOWNLOAD_THEME as T } from "../theme";
 
 const PAGE = { width: 12240, height: 15840 };
@@ -56,11 +57,14 @@ function plain(text: string, overrides: Record<string, unknown> = {}) {
 /** Words with an address become a working link; the address itself is never printed broken. */
 function linked(value: InlineRun, overrides: Record<string, unknown> = {}) {
   if (!value.href) return run(value, overrides);
-  return new ExternalHyperlink({ link: value.href, children: [run(value, { color: T.navy, underline: {}, ...overrides })] });
+  // MN guide: descriptive words, followed by the full address in parentheses.
+  const words = value.link === "host" ? value.href : value.text;
+  const link = new ExternalHyperlink({ link: value.href, children: [run({ ...value, text: words }, { color: T.navy, underline: {}, ...overrides })] });
+  return value.link === "label" && !/^mailto:/i.test(value.href) ? [link, run({ text: ` (${value.href})` }, overrides)] : link;
 }
 
 function body(runs: InlineRun[], options: Record<string, unknown> = {}) {
-  return new Paragraph({ spacing: { after: 160, line: 300 }, children: withLinks(runs).map((value) => linked(value)), ...options });
+  return new Paragraph({ spacing: { after: 160, line: 300 }, children: withLinks(runs).flatMap((value) => linked(value)), ...options });
 }
 
 function cell(text: string, width: number, options: { header?: boolean; bold?: boolean; shade?: boolean } = {}) {
@@ -91,7 +95,7 @@ function dataTable(headers: string[], rows: string[][]) {
   const columns = Math.max(headers.length, ...rows.map((row) => row.length), 1);
   const width = Math.floor(USABLE / columns);
   const widths = Array.from({ length: columns }, () => width);
-  const pad = (row: string[]) => Array.from({ length: columns }, (_, index) => readableAddresses(row[index]?.trim() ?? ""));
+  const pad = (row: string[]) => Array.from({ length: columns }, (_, index) => readableAddresses(row[index]?.trim() || "No data"));
   return new Table({
     width: { size: USABLE, type: WidthType.DXA },
     columnWidths: widths,
@@ -129,7 +133,7 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
       return [
         new Paragraph({
           keepNext: true,
-          heading: block.level === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3,
+          heading: block.level === 2 ? HeadingLevel.HEADING_3 : HeadingLevel.HEADING_4,
           spacing: { before: block.level === 2 ? 280 : 200, after: 120 },
           children: [plain(block.text, { bold: true, size: block.level === 2 ? 26 : 24, color: T.navy })],
         }),
@@ -143,7 +147,7 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
           new Paragraph({
             spacing: { after: 80, line: 290 },
             numbering: block.ordered ? { reference: NUMBERS, level: 0, instance } : { reference: BULLETS, level: 0 },
-            children: withLinks(item).map((value) => linked(value)),
+            children: withLinks(item).flatMap((value) => linked(value)),
           }),
       );
     }
@@ -155,7 +159,7 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
           indent: { left: 480 },
           spacing: { before: 120, after: block.cite ? 40 : 200, line: 300 },
           border: { left: { style: BorderStyle.SINGLE, size: 18, color: T.navy, space: 10 } },
-          children: withLinks([{ text: block.text }]).map((value) => linked(value, { italics: true })),
+          children: withLinks([{ text: block.text }]).flatMap((value) => linked(value, { italics: true })),
         }),
         ...(block.cite
           ? [
@@ -175,7 +179,7 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
           indent: { left: 200, right: 200 },
           children: [
             ...(block.label ? [plain(`${block.label}: `, { bold: true, color: T.green })] : []),
-            ...withLinks([{ text: block.text }]).map((value) => linked(value)),
+            ...withLinks([{ text: block.text }]).flatMap((value) => linked(value)),
           ],
         }),
       ];
@@ -184,7 +188,8 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
   }
 }
 
-export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
+export async function renderDocx(source: ResourceDocument): Promise<Buffer> {
+  const document = accessibleDocument(source);
   const state = { listInstance: 0 };
   const children: (Paragraph | Table)[] = [];
 
@@ -197,7 +202,7 @@ export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
     );
   }
   children.push(
-    new Paragraph({ heading: HeadingLevel.TITLE, spacing: { after: 120 }, children: [plain(document.title, { bold: true, size: 40, color: T.navy })] }),
+    new Paragraph({ heading: HeadingLevel.HEADING_1, spacing: { after: 120 }, children: [plain(document.title, { bold: true, size: 40, color: T.navy })] }),
   );
   if (document.subtitle) {
     children.push(new Paragraph({ spacing: { after: 160 }, children: [plain(document.subtitle, { italics: true, size: 23, color: T.muted })] }));
@@ -230,7 +235,7 @@ export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
       children.push(
         new Paragraph({
           keepNext: true,
-          heading: HeadingLevel.HEADING_1,
+          heading: HeadingLevel.HEADING_2,
           spacing: { before: 320, after: 140 },
           children: [plain(entry.heading, { bold: true, size: 28, color: T.navy })],
         }),
@@ -243,7 +248,7 @@ export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
     children.push(
       new Paragraph({
         keepNext: true,
-        heading: HeadingLevel.HEADING_1,
+        heading: HeadingLevel.HEADING_2,
         spacing: { before: 320, after: 140 },
         children: [plain("Sources", { bold: true, size: 28, color: T.navy })],
       }),
@@ -286,10 +291,10 @@ export async function renderDocx(document: ResourceDocument): Promise<Buffer> {
   });
 
   const file = new Document({
-    creator: document.attribution,
+    creator: footerName(document),
     title: document.title,
     description: document.subtitle,
-    subject: document.subtitle ?? document.title,
+    subject: document.subject ?? document.title,
     styles: { default: { document: { run: { font: T.fontFamily, size: BODY, color: T.ink, language: { value: "en-US" } } } } },
     numbering: {
       config: [
