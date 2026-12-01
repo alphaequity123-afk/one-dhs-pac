@@ -27,7 +27,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [status, setStatus] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const pendingSubmit = useRef<string | null>(null);
-  // A question that was spoken is answered in writing and then read aloud in Kelly's voice.
+  // A spoken question is answered in writing once the person has finished speaking, like a typed one.
   const spokenNext = useRef(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
