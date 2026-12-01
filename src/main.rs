@@ -44,6 +44,8 @@ async fn main() {
     let app = Router::new()
         // Health & API endpoints
         .route("/healthz", get(api::healthz))
+        // Cloud Run reserves paths ending in "z" on run.app addresses, so the same check is also at /health.
+        .route("/health", get(api::healthz))
         .route("/api/ask", post(api::api_ask))
         .route("/api/downloads/r/{slug}", get(api::download_resource))
         .route("/api/downloads/training/{id}", get(api::download_training))
