@@ -58,6 +58,8 @@ pub struct Site {
     /// The other unit's site, for links that cross between One DSD and One DHS.
     sister: String,
     pub http: reqwest::Client,
+    /// Photo corrections applied when a page is served (see photo_fix.rs).
+    photo_fix: crate::photo_fix::PhotoFix,
 }
 
 fn read_zst(path: &Path) -> Vec<u8> {
@@ -165,7 +167,9 @@ impl Site {
         });
         let sister = std::env::var("SISTER_SITE_ORIGIN").unwrap_or_else(|_| format!("https://one-{}-pac-rust-757049950222.us-central1.run.app", if unit.id_str == "dsd" { "dhs" } else { "dsd" }));
         let http = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).connect_timeout(Duration::from_secs(10)).build().expect("http client");
-        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http }
+        let photo_fix = crate::photo_fix::PhotoFix::load(&root);
+        tracing::info!("photo corrections: {}", photo_fix.corrections());
+        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http, photo_fix }
     }
 
     pub fn pages(&self) -> usize {
@@ -181,7 +185,7 @@ impl Site {
         Ok(out)
     }
 
-    fn entry_response(&self, entry: &Entry) -> Response {
+    fn entry_response(&self, path: &str, entry: &Entry) -> Response {
         match entry {
             Entry::Redirect { status, to } => Response::builder()
                 .status(StatusCode::from_u16(*status).unwrap_or(StatusCode::TEMPORARY_REDIRECT))
@@ -192,7 +196,7 @@ impl Site {
             Entry::Page { status, kind, pack, chunk, offset, len } => match self.body(*pack, *chunk, *offset, *len) {
                 Ok(body) => {
                     let kind_name = self.types.get(*kind).map(String::as_str).unwrap_or("");
-                    let body = if kind_name.starts_with("text/html") { self.localize(body) } else { body };
+                    let body = if kind_name.starts_with("text/html") { self.photo_fix.apply(path, self.localize(body)) } else { body };
                     Response::builder()
                     .status(StatusCode::from_u16(*status).unwrap_or(StatusCode::OK))
                     .header(header::CONTENT_TYPE, self.types.get(*kind).map(String::as_str).unwrap_or("text/html; charset=utf-8"))
@@ -258,7 +262,7 @@ impl Site {
     fn not_found(&self) -> Response {
         match self.entries.get("/__not_found__") {
             Some(entry) => {
-                let mut response = self.entry_response(entry);
+                let mut response = self.entry_response("/__not_found__", entry);
                 *response.status_mut() = StatusCode::NOT_FOUND;
                 response
             }
@@ -483,6 +487,8 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
 
     let unit_dir = site.root.join(site.unit.id_str);
     let zone_dir = site.root.join("zone");
+    // Corrected pictures (photo_fix.rs) come first.
+    let fix_dir = site.root.join("photo-fix/files");
 
     // Pictures sized on request by the original are served as the original picture.
     if path == "/_next/image" || path == "/dsd-static/_next/image" {
@@ -496,7 +502,7 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
                 return found;
             }
         }
-        for dir in [unit_dir.join("public"), zone_dir.join("files")] {
+        for dir in [fix_dir.clone(), unit_dir.join("public"), zone_dir.join("files")] {
             if let Some(found) = site.file(dir, &encoded, None, "public, max-age=86400").await {
                 return found;
             }
@@ -549,7 +555,7 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
     }
     let key = if query.is_empty() { path.clone() } else { let q = sorted_query(&query); if q.is_empty() { path.clone() } else { format!("{path}?{q}") } };
     if let Some(entry) = site.entries.get(&key) {
-        return site.entry_response(entry);
+        return site.entry_response(&path, entry);
     }
     // A question handed to Ask in its address is carried into the page and asked once, as the page itself does.
     if path == "/ask" {
@@ -561,10 +567,10 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
     }
     if key != path {
         if let Some(entry) = site.entries.get(&path) {
-            return site.entry_response(entry);
+            return site.entry_response(&path, entry);
         }
     }
-    for dir in [unit_dir.join("public"), zone_dir.join("files")] {
+    for dir in [fix_dir.clone(), unit_dir.join("public"), zone_dir.join("files")] {
         if let Some(found) = site.file(dir, &path, range, ASSET).await {
             return found;
         }
