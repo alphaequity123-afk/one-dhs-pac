@@ -196,7 +196,7 @@ impl Site {
             Entry::Page { status, kind, pack, chunk, offset, len } => match self.body(*pack, *chunk, *offset, *len) {
                 Ok(body) => {
                     let kind_name = self.types.get(*kind).map(String::as_str).unwrap_or("");
-                    let body = if kind_name.starts_with("text/html") { self.photo_fix.apply(path, self.localize(body)) } else { body };
+                    let body = if kind_name.starts_with("text/html") { crate::page_ask::inject(path, self.photo_fix.apply(path, self.localize(body))) } else { body };
                     Response::builder()
                     .status(StatusCode::from_u16(*status).unwrap_or(StatusCode::OK))
                     .header(header::CONTENT_TYPE, self.types.get(*kind).map(String::as_str).unwrap_or("text/html; charset=utf-8"))
