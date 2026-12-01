@@ -1,11 +1,3 @@
-# Rust front door (public port, Ask Live). See pac-front/README.md.
-FROM rust:1-slim-bookworm AS front
-WORKDIR /front
-COPY pac-front/Cargo.toml pac-front/Cargo.lock ./
-COPY pac-front/src ./src
-COPY pac-front/assets ./assets
-RUN cargo build --release --locked
-
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
@@ -37,7 +29,5 @@ ENV PAC_UNIT=$PAC_UNIT
 ARG DSD_FRONT_DOOR_ORIGIN
 ENV DSD_FRONT_DOOR_ORIGIN=$DSD_FRONT_DOOR_ORIGIN
 COPY --from=build --chown=node:node /app ./
-COPY --from=front /front/target/release/pac-front /usr/local/bin/pac-front
 USER node
-ENV APP_PORT=3000
-CMD ["pac-front"]
+CMD ["node", ".next/standalone/server.js"]
