@@ -82,7 +82,11 @@ export class KellySpeaker {
       for (const audio of ready.splice(0)) schedule(audio);
     };
     try {
-      const reply = await fetch("/api/ask/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: clean }), signal: control.signal });
+      const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: clean }), signal: control.signal };
+      let reply = await fetch("/api/ask/speak", request);
+      // Where this app has no voice key of its own (the Railway sites), the division program's voice route, reached
+      // through the same site, reads the answer in the same Kelly voice with the key it already holds.
+      if (!reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/voice", request);
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder();
       let buffer = "";
@@ -92,10 +96,11 @@ export class KellySpeaker {
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
         let at: number;
-        while ((at = buffer.indexOf("\n\n")) >= 0) {
-          const line = buffer.slice(0, at).split("\n").find(l => l.startsWith("data: ")); buffer = buffer.slice(at + 2);
-          if (!line) continue;
-          const packet = JSON.parse(line.slice(6));
+        // One packet per line: "data: {...}" from this app's voice route, plain "{...}" from the division program's.
+        while ((at = buffer.indexOf("\n")) >= 0) {
+          const line = buffer.slice(0, at).replace(/^data:\s*/, "").trim(); buffer = buffer.slice(at + 1);
+          if (!line.startsWith("{")) continue;
+          const packet = JSON.parse(line);
           if (packet.error) throw new Error("voice could not finish");
           if (!packet.audio) continue;
           const bytes = Uint8Array.from(atob(packet.audio), c => c.charCodeAt(0));
