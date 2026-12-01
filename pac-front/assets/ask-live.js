@@ -15,14 +15,21 @@
   };
 
   /* ---------- Kelly reads an answer aloud ---------- */
+  var SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>';
+  function setIcon(button, playing) {
+    button.innerHTML = playing ? STOP : SPEAKER;
+    button.setAttribute("aria-pressed", playing ? "true" : "false");
+    button.setAttribute("aria-label", playing ? "Stop" : "Read aloud");
+    button.removeAttribute("data-busy");
+  }
   var speaking = null; // { controller, button, audio }
 
   function stopSpeaking() {
     if (!speaking) return;
     speaking.controller.abort();
     if (speaking.audio) { try { speaking.audio.pause(); } catch (_) {} }
-    speaking.button.textContent = "Listen";
-    speaking.button.setAttribute("aria-pressed", "false");
+    setIcon(speaking.button, false);
     speaking = null;
   }
 
@@ -53,15 +60,15 @@
     if (!text) return;
     var controller = new AbortController();
     speaking = { controller: controller, button: button, audio: null };
-    button.textContent = "Stop";
-    button.setAttribute("aria-pressed", "true");
-    note.textContent = "Kelly is getting ready to read this answer…";
+    setIcon(button, true);
+    button.setAttribute("data-busy", "");
+    note.textContent = "Preparing audio.";
     try {
       var response = await fetch("/api/ask/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text }), signal: controller.signal });
       var type = response.headers.get("content-type") || "";
       if (!response.ok) { var problem = await response.json().catch(function () { return {}; }); throw new Error(problem.error || "Listening is not available right now, but the written answer is still here."); }
       if (type.indexOf("audio/") === 0) {
-        note.textContent = "Kelly is reading the answer.";
+        button.removeAttribute("data-busy"); note.textContent = "Reading aloud.";
         await playClip(await response.blob(), controller.signal, speaking);
       } else {
         var reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -80,18 +87,18 @@
             if (!packet.audio) continue;
             if (packet.verified === false || (typeof packet.sequence === "number" && packet.sequence !== expected)) throw new Error("This answer could not be played, but the written answer is still here.");
             expected++;
-            note.textContent = "Kelly is reading the answer.";
+            button.removeAttribute("data-busy"); note.textContent = "Reading aloud.";
             var bytes = Uint8Array.from(atob(packet.audio), function (c) { return c.charCodeAt(0); });
             await playClip(new Blob([bytes], { type: "audio/wav" }), controller.signal, speaking);
           }
         }
         reader.cancel().catch(function () {});
       }
-      if (!controller.signal.aborted) note.textContent = "Finished reading.";
+      if (!controller.signal.aborted) note.textContent = "Finished.";
     } catch (e) {
       if (!controller.signal.aborted) note.textContent = e && e.message ? e.message : "Listening is not available right now, but the written answer is still here.";
     } finally {
-      if (speaking && speaking.button === button) { speaking = null; button.textContent = "Listen"; button.setAttribute("aria-pressed", "false"); }
+      if (speaking && speaking.button === button) { speaking = null; setIcon(button, false); }
     }
   }
 
@@ -101,8 +108,9 @@
       if (actions.querySelector("[data-ask-live]")) return;
       var article = actions.closest("article.answer");
       var wrap = el("span", { "data-ask-live": "listen" });
-      var button = el("button", { type: "button", "class": "button secondary", "aria-pressed": "false", title: "Hear this answer read aloud by Kelly" }, "Listen");
-      var note = el("span", { "class": "meta ask-live-note", role: "status", "aria-live": "polite" });
+      var button = el("button", { type: "button", "class": "ask-read" });
+      setIcon(button, false);
+      var note = el("span", { "class": "ask-read-status", role: "status", "aria-live": "polite" });
       button.addEventListener("click", function () { listen(article, button, note); });
       wrap.append(button, note);
       actions.insertBefore(wrap, actions.firstChild);
