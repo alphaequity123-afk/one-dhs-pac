@@ -2,6 +2,7 @@ import PDFDocument from "pdfkit";
 import { join } from "node:path";
 import type { DocumentBlock, InlineRun, ResourceDocument } from "../model";
 import { footerName, readableAddresses, withLinks } from "../links";
+import { accessibleDocument } from "../accessible";
 import { DOWNLOAD_THEME, hex } from "../theme";
 
 const MARGIN = { top: 60, bottom: 64, left: 58, right: 58 };
@@ -118,14 +119,30 @@ class Writer {
   }
 
   paragraph(runs: InlineRun[]) {
-    const parts = splitAddressLines(withLinks(runs));
+    const linked = withLinks(runs);
+    const parts = splitAddressLines(linked);
     parts.forEach((part, index) => {
       this.ensure(BODY_SIZE * 2.4);
       if ("address" in part) this.tagged("P", () => this.address(part.address));
       else this.tagged("P", () => this.runs(part));
       if (index < parts.length - 1) this.doc.moveDown(0.15);
     });
+    this.addressesFor(linked);
     this.doc.moveDown(0.6);
+  }
+
+  /**
+   * Descriptive link words are followed by their full address (MN guide: "descriptive name, followed by the URL"),
+   * each address on its own line so it is never split.
+   */
+  addressesFor(runs: InlineRun[], x = MARGIN.left, width = this.usable) {
+    const seen = new Set<string>();
+    for (const run of runs) {
+      if (!run.href || run.link === "url" || seen.has(run.href) || /^mailto:/i.test(run.href)) continue;
+      seen.add(run.href);
+      this.ensure(BODY_SIZE * 2);
+      this.tagged("P", () => this.address(run.href!, { x, width, size: 8.5 }));
+    }
   }
 
   /** One web address on one line, made smaller when needed so it is never split. */
@@ -174,6 +191,7 @@ class Writer {
       this.doc.y = y;
       const parts = splitAddressLines(withLinks(item));
       this.tagged("LBody", () => parts.forEach(part => ("address" in part ? this.address(part.address, { x: MARGIN.left + indent, width: this.usable - indent }) : this.runs(part, { x: MARGIN.left + indent, width: this.usable - indent }))), itemStructure);
+      if (!item.some(run => run.link === "url")) this.addressesFor(withLinks(item), MARGIN.left + indent, this.usable - indent);
       itemStructure.end();
       this.doc.moveDown(0.25);
     });
@@ -202,7 +220,7 @@ class Writer {
     const tableStructure = this.doc.struct("Table");
     this.structure.add(tableStructure);
     const drawRow = (values: string[], options: { header?: boolean; shade?: boolean; repeated?: boolean }) => {
-      const cells = Array.from({ length: columns }, (_, index) => readableAddresses(values[index]?.trim() ?? ""));
+      const cells = Array.from({ length: columns }, (_, index) => readableAddresses(values[index]?.trim() || "No data"));
       const font = options.header ? BOLD : REGULAR;
       const pageRoom = Math.max(this.bottom - MARGIN.top - 8, BODY_SIZE * 4);
       const height = Math.min(cellHeight(cells, font), pageRoom);
@@ -305,7 +323,8 @@ class Writer {
   }
 }
 
-export function renderPdf(document: ResourceDocument): Promise<Buffer> {
+export function renderPdf(source: ResourceDocument): Promise<Buffer> {
+  const document = accessibleDocument(source);
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "LETTER",
@@ -315,7 +334,7 @@ export function renderPdf(document: ResourceDocument): Promise<Buffer> {
       pdfVersion: "1.7",
       lang: "en-US",
       displayTitle: true,
-      info: { Title: document.title, Author: document.attribution, Subject: document.subtitle ?? document.title },
+      info: { Title: document.title, Author: footerName(document), Subject: document.subject ?? document.title },
     });
     const chunks: Buffer[] = [];
     doc.on("data", (chunk: Buffer) => chunks.push(chunk));

@@ -26,6 +26,8 @@ export type ResourceDocument = {
   attribution: string;
   /** Short name printed at the foot of each page; defaults to the attribution without any web address. */
   footer?: string;
+  /** The document's Subject property: the scope of the document. */
+  subject?: string;
 };
 
 export const DOWNLOAD_FORMATS = ["docx", "xlsx", "pptx", "pdf"] as const;
