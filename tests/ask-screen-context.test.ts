@@ -21,7 +21,7 @@ describe("Ask Live: what is on the person's screen", () => {
     expect(screenContext({ ...screen, text: "Write to someone@example.org" })).toBe("");
   });
   it("keeps each part within its limit", () => {
-    const parsed = JSON.parse(screenContext({ ...screen, text: "a".repeat(9000) }).split("\n").at(-1)!) as { pageText: string };
-    expect(parsed.pageText.length).toBe(6000);
+    const parsed = JSON.parse(screenContext({ ...screen, text: "a".repeat(30000) }).split("\n").at(-1)!) as { pageText: string };
+    expect(parsed.pageText.length).toBe(24000);
   });
 });

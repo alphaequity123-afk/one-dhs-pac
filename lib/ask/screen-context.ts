@@ -115,7 +115,7 @@ function currentScreen(): ScreenContext | undefined {
     path: path.slice(0, 300),
     title: clean(document.title, 300),
     focus: focus || undefined,
-    text: clean(readable(main), 6000) || undefined,
+    text: clean(readable(main), 24000) || undefined,
   };
 }
 
