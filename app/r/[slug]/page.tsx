@@ -22,7 +22,7 @@ import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
 import { AppliedLearning } from "@/components/applied-learning";
 import { ResourceDownloads } from "@/components/resource-downloads";
-import { readableBody } from "@/lib/downloads/resource";
+import { readableBody, sentenceCase, wholeSentences } from "@/lib/downloads/resource";
 import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
@@ -80,7 +80,9 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const intro = splitLead(resource.summary);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
   const versions = readingVersions(resource.slug, resource.body);
-  const part = (text: string) => { const list = text.split(/\n{2,}/).filter(Boolean); if (resource.summary && list[0]?.trim() === resource.summary.trim()) list.shift(); return list; };
+  // Exported readings with no paragraph breaks show their Brief and Working versions in paragraphs too (owner, 2026-12-01).
+  const shaped = (text: string) => readableBody(text, resource.title, resource.summary);
+  const part = (text: string) => { const list = shaped(text).split(/\n{2,}/).filter(Boolean); if (resource.summary && list[0]?.trim() === resource.summary.trim()) list.shift(); return list; };
   const depthReading = versions ? <ReadingDepth choices={[
     { id: "brief", label: "Brief", words: versions.brief.words, reading: <ResourceReading paragraphs={part(versions.brief.text)} internalLinks={sourceLinks} resourceSlug={resource.slug} /> },
     ...(versions.working ? [{ id: "working" as const, label: "Working", words: versions.working.words, reading: <ResourceReading paragraphs={part(versions.working.text)} internalLinks={sourceLinks} resourceSlug={resource.slug} /> }] : []),
@@ -102,7 +104,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     <ResourceSources references={resourceReferences(resource)} />
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
-      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{child.title}</strong></Link><p>{child.summary}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary)}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
     </> : null}
     {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
