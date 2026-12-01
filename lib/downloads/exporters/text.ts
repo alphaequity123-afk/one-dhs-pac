@@ -1,5 +1,6 @@
 import { runsToText, type DocumentBlock, type InlineRun, type ResourceDocument } from "../model";
 import { withLinks } from "../links";
+import { accessibleDocument } from "../accessible";
 
 function blockText(block: DocumentBlock): string {
   switch (block.kind) {
@@ -28,7 +29,8 @@ function blockText(block: DocumentBlock): string {
   }
 }
 
-export function documentToPlainText(document: ResourceDocument): string {
+export function documentToPlainText(source: ResourceDocument): string {
+  const document = accessibleDocument(source);
   const parts = [
     document.kicker,
     document.title,
@@ -70,7 +72,9 @@ function runsHtml(runs: InlineRun[]): string {
       let html = escapeHtml(run.text);
       if (run.bold) html = `<strong>${html}</strong>`;
       if (run.italic) html = `<em>${html}</em>`;
-      if (run.href) html = `<a href="${escapeHtml(run.href)}">${html}</a>`;
+      // MN guide: descriptive words, followed by the full address in parentheses.
+      if (run.href && run.link === "host") html = `<a href="${escapeHtml(run.href)}">${escapeHtml(run.href)}</a>`;
+      else if (run.href) html = `<a href="${escapeHtml(run.href)}">${html}</a>${run.link === "label" && !/^mailto:/i.test(run.href) ? ` (${escapeHtml(run.href)})` : ""}`;
       return html;
     })
     .join("");
@@ -106,7 +110,8 @@ function blockHtml(block: DocumentBlock): string {
   }
 }
 
-export function documentToHtml(document: ResourceDocument): string {
+export function documentToHtml(source: ResourceDocument): string {
+  const document = accessibleDocument(source);
   const meta = document.meta.map((entry) => `<p><strong>${escapeHtml(entry.label)}:</strong> ${textHtml(entry.value)}</p>`).join("");
   const sections = document.sections
     .map((section) => {
@@ -130,6 +135,7 @@ export function documentToHtml(document: ResourceDocument): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(document.title)}</title>
+<meta name="description" content="${escapeHtml(document.subject ?? document.title)}">
 <style>
   body { font-family: Georgia, serif; line-height: 1.5; color: #182c3a; max-width: 52rem; margin: 2rem auto; padding: 0 1.25rem; }
   h1, h2, h3 { font-family: Calibri, sans-serif; color: #003865; }
