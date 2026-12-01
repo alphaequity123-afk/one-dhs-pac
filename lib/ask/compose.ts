@@ -158,12 +158,14 @@ export function checkCitations(answer: string, passages: EvidencePassage[]): { t
   const byN = new Map(passages.map(p => [p.n, p]));
   const order = new Map<number, number>();
   let invalidRefs = 0;
-  const text = answer.replace(/\[(\d+)\]/g, (_, raw: string) => {
-    const n = Number(raw);
+  // Grouped references such as [3, 7] or [2; 6] are checked one number at a time and written as [1][2],
+  // so every number is renumbered, unknown ones are dropped, and each one becomes its own source link.
+  const text = answer.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g, (_, raw: string) => raw.split(/[,;]/).map(part => {
+    const n = Number(part.trim());
     if (!byN.has(n)) { invalidRefs++; return ""; }
     if (!order.has(n)) order.set(n, order.size + 1);
     return `[${order.get(n)}]`;
-  }).replace(/[ \t]+([.,;:])/g, "$1").trim();
+  }).join("")).replace(/[ \t]+([.,;:])/g, "$1").trim();
   const citations = [...order].map(([n, renumbered]) => {
     const p = byN.get(n)!;
     return { n: renumbered, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl };
