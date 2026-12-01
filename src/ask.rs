@@ -220,11 +220,70 @@ fn gather(site: &Site, question: &str, page_title: Option<&str>) -> Vec<Evidence
             n: i + 1,
             slug: doc.slug.clone(),
             title: if doc.parent.is_empty() { doc.title.clone() } else { format!("{} › {}", doc.parent, doc.title) },
-            text: clip(&doc.text, if i < 5 { 2400 } else { 700 }),
+            text: if doc.whole_page { focused(&site.full_text(doc), question, budget(i)) } else { clip(&doc.text, budget(i)) },
             url: None,
             host: None,
         })
         .collect()
+}
+
+/// How much of each resource goes to the answer: the closest three get the most.
+fn budget(rank: usize) -> usize {
+    match rank {
+        0..=2 => 4000,
+        3..=4 => 2400,
+        _ => 700,
+    }
+}
+
+/// The parts of a long resource that bear on the question, read from the whole of it: its opening, then the
+/// passages that share the most words with the question, kept in their original order.
+fn focused(text: &str, question: &str, budget: usize) -> String {
+    if text.chars().count() <= budget {
+        return text.to_string();
+    }
+    let wanted: Vec<String> = crate::site::tokens(question).collect();
+    let mut pieces: Vec<String> = Vec::new();
+    let mut current = String::new();
+    for sentence in text.split_inclusive(['.', '?', '!']) {
+        current.push_str(sentence);
+        if current.chars().count() >= 450 {
+            pieces.push(std::mem::take(&mut current));
+        }
+    }
+    if !current.trim().is_empty() {
+        pieces.push(current);
+    }
+    let score = |piece: &str| -> usize {
+        let words: Vec<String> = crate::site::tokens(piece).collect();
+        wanted.iter().filter(|w| words.contains(w)).count() * 10 + wanted.iter().map(|w| words.iter().filter(|x| *x == w).count()).sum::<usize>()
+    };
+    let mut ranked: Vec<(usize, usize)> = pieces.iter().enumerate().skip(1).map(|(i, p)| (score(p), i)).collect();
+    ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+    let mut chosen = vec![0usize];
+    let mut used = pieces[0].chars().count();
+    for (s, i) in ranked {
+        let size = pieces[i].chars().count();
+        if s == 0 || used + size > budget {
+            continue;
+        }
+        chosen.push(i);
+        used += size;
+    }
+    chosen.sort();
+    let mut out = String::new();
+    let mut last: Option<usize> = None;
+    for i in chosen {
+        if let Some(l) = last {
+            out.push_str(if i == l + 1 { "" } else { " … " });
+        }
+        out.push_str(pieces[i].trim());
+        if i + 1 < pieces.len() && !out.ends_with(' ') {
+            out.push(' ');
+        }
+        last = Some(i);
+    }
+    clip(out.trim(), budget)
 }
 
 /// A current web source found for the question, with the facts from it that the search reported.
@@ -946,5 +1005,24 @@ mod tests {
         assert_eq!(long.text.chars().count(), PAGE_TEXT_LIMIT);
         assert!(Screen::default().checked().is_none());
         assert!(!input("Q?", &evidence(1), &[], None, None).contains("<page>"));
+    }
+
+    #[test]
+    fn a_long_resource_is_read_whole_and_the_parts_that_answer_the_question_are_kept() {
+        let mut text = String::from("Person-centered practices begin with the person's goals. ");
+        for n in 0..60 {
+            text.push_str(&format!("Section {n} covers general background that repeats itself for length. "));
+        }
+        text.push_str("Informed choice means explaining options, risks and trade-offs in plain language before a decision. ");
+        for n in 60..120 {
+            text.push_str(&format!("Section {n} covers more general background that repeats itself. "));
+        }
+        assert!(text.len() > 7000);
+        let kept = focused(&text, "How do I support informed choice and explain risks?", 1200);
+        assert!(kept.starts_with("Person-centered practices begin"));
+        assert!(kept.contains("Informed choice means explaining options, risks and trade-offs"));
+        assert!(kept.contains(" … "));
+        assert!(kept.chars().count() <= 1200);
+        assert_eq!(focused("Short text.", "anything", 1200), "Short text.");
     }
 }
