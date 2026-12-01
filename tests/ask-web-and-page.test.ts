@@ -4,8 +4,8 @@ const m = vi.hoisted(() => ({ configured: vi.fn(), retrieve: vi.fn(), write: vi.
 vi.mock("@/lib/ask/openai", () => ({ MODELS: { answer: () => "test", rerank: () => "test" }, aiConfigured: m.configured, respond: vi.fn(), respondStream: m.write }));
 vi.mock("@/lib/ask/retrieve", () => ({ retrieve: m.retrieve, graphContext: vi.fn(async () => []), relatedFor: vi.fn(async () => []) }));
 vi.mock("@/lib/ask/web-search", async original => ({ ...(await original<typeof import("@/lib/ask/web-search")>()), searchWeb: m.web }));
-import { ask, PAGE_TEXT_LIMIT } from "@/lib/ask/ask";
-import { cleanSourceUrl, findingsFrom } from "@/lib/ask/web-search";
+import { ask, PAGE_TEXT_LIMIT, webPassages } from "@/lib/ask/ask";
+import { cleanSourceUrl, findingsFrom, isOfficialSource } from "@/lib/ask/web-search";
 import { askCitationHref, isWebCitation } from "@/lib/ask/citation-href";
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -84,5 +84,19 @@ describe("web findings", () => {
     const found = findingsFrom(text, [{ url: "https://mn.gov/x?utm_source=openai", title: "Paid Leave", start: 0, end: 60 }]);
     expect(found[0].url).toBe("https://mn.gov/x");
     expect(found[0].text).toBe("Eligible workers can take up to 12 weeks of medical leave.");
+  });
+  it("puts government sources first and names a web source once", () => {
+    expect(isOfficialSource("https://aspe.hhs.gov/topics/poverty")).toBe(true);
+    expect(isOfficialSource("https://www.dli.mn.gov/minwage")).toBe(true);
+    expect(isOfficialSource("https://bestamerica.org/x")).toBe(false);
+    const text = "The 2026 guideline for one person is $15,960. It applies to the 48 contiguous states.";
+    const found = findingsFrom(text, [
+      { url: "https://bestamerica.org/x", title: "bestamerica.org", start: 0, end: 40 },
+      { url: "https://aspe.hhs.gov/topics/poverty", title: "Poverty Guidelines", start: 0, end: 40 },
+    ]);
+    expect(found.map(f => f.url)).toEqual(["https://aspe.hhs.gov/topics/poverty", "https://bestamerica.org/x"]);
+    const [named, plain] = webPassages(found, 1);
+    expect(named.parentTitle).toBe("aspe.hhs.gov");
+    expect(plain.parentTitle).toBeNull();
   });
 });
