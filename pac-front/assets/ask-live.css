@@ -1,2 +1,9 @@
-.ask-live-note{margin-left:.6rem}
-[data-ask-live="listen"]{display:inline-flex;align-items:center;margin-right:.5rem}
+/* Read aloud: one quiet icon button beside the answer's own actions. */
+.ask-read{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;margin-right:.5rem;padding:0;border:1px solid #c8cacd;border-radius:50%;background:transparent;color:#003865;cursor:pointer;vertical-align:middle}
+.ask-read:hover{background:#f2f5f8}
+.ask-read:focus-visible{outline:3px solid #78be21;outline-offset:2px}
+.ask-read[aria-pressed="true"]{background:#003865;border-color:#003865;color:#fff}
+.ask-read[data-busy]{opacity:.6}
+.ask-read svg{width:1.1rem;height:1.1rem;display:block}
+/* How-to notes stay available to screen readers and off the page. */
+.ask-read-status,#ask-attachment-help,#ask-help,#ask-keyboard{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
