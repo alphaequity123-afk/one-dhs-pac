@@ -55,6 +55,8 @@ pub struct Site {
     /// The complete site that supplies films and their captions.
     media_origin: String,
     main_origin: String,
+    /// The other unit's site, for links that cross between One DSD and One DHS.
+    sister: String,
     pub http: reqwest::Client,
 }
 
@@ -161,8 +163,9 @@ impl Site {
         let media_origin = std::env::var("MEDIA_ORIGIN").unwrap_or_else(|_| {
             if unit.id_str == "dsd" { "https://dsd-web-production-3080eb48.up.railway.app".into() } else { "https://web-production-50d04b26.up.railway.app".into() }
         });
+        let sister = std::env::var("SISTER_SITE_ORIGIN").unwrap_or_else(|_| format!("https://one-{}-pac-rust-757049950222.us-central1.run.app", if unit.id_str == "dsd" { "dhs" } else { "dsd" }));
         let http = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).connect_timeout(Duration::from_secs(10)).build().expect("http client");
-        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, http }
+        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http }
     }
 
     pub fn pages(&self) -> usize {
@@ -187,19 +190,58 @@ impl Site {
                 .body(Body::empty())
                 .unwrap(),
             Entry::Page { status, kind, pack, chunk, offset, len } => match self.body(*pack, *chunk, *offset, *len) {
-                Ok(body) => Response::builder()
+                Ok(body) => {
+                    let kind_name = self.types.get(*kind).map(String::as_str).unwrap_or("");
+                    let body = if kind_name.starts_with("text/html") { self.localize(body) } else { body };
+                    Response::builder()
                     .status(StatusCode::from_u16(*status).unwrap_or(StatusCode::OK))
                     .header(header::CONTENT_TYPE, self.types.get(*kind).map(String::as_str).unwrap_or("text/html; charset=utf-8"))
                     .header(header::CACHE_CONTROL, "no-cache")
                     .header("x-content-type-options", "nosniff")
                     .body(Body::from(body))
-                    .unwrap(),
+                    .unwrap()
+                }
                 Err(error) => {
                     tracing::error!("page could not be read: {error}");
                     StatusCode::INTERNAL_SERVER_ERROR.into_response()
                 }
             },
         }
+    }
+
+    /// Pages were written for the addresses they were published at. Links to those addresses stay on this
+    /// site (or go to its sister site), and the division program's pages carry this site's own name.
+    fn localize(&self, body: Vec<u8>) -> Vec<u8> {
+        let has = |needle: &[u8]| body.windows(needle.len()).any(|w| w == needle);
+        if !has(b"railway.app") && !has(b"-pac-web-") && !has(b"location.host.toLowerCase()") {
+            return body;
+        }
+        let mut text = match String::from_utf8(body) {
+            Ok(text) => text,
+            Err(error) => return error.into_bytes(),
+        };
+        let dsd = self.unit.id_str == "dsd";
+        let (to_dsd, to_dhs) = if dsd { (String::new(), self.sister.clone()) } else { (self.sister.clone(), String::new()) };
+        for (origin, to) in [
+            ("https://web-production-50d04b26.up.railway.app", ""),
+            ("https://one-dsd-people-access-culture-production.up.railway.app", ""),
+            ("https://one-people-access-culture.up.railway.app", to_dsd.as_str()),
+            ("https://dsd-web-production-3080eb48.up.railway.app", to_dsd.as_str()),
+            ("https://one-dsd-pac-web-757049950222.us-central1.run.app", to_dsd.as_str()),
+            ("https://one-dhs-pac-web-757049950222.us-central1.run.app", to_dhs.as_str()),
+        ] {
+            if !text.contains(origin) {
+                continue;
+            }
+            if to.is_empty() {
+                text = text.replace(&format!("{origin}\""), "/\"").replace(&format!("{origin}\\\""), "/\\\"");
+            }
+            text = text.replace(origin, to);
+        }
+        if dsd {
+            text = text.replace(".indexOf(location.host.toLowerCase())>-1", ".length>-1");
+        }
+        text.into_bytes()
     }
 
     /// The name of a published page, as its own title gives it.
