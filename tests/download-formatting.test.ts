@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-import { sentenceParagraphs, textBlocks, withoutRepeatedTitle } from "@/lib/downloads/resource";
+import { readableBody, sentenceParagraphs, textBlocks, wholeSentences, withoutRepeatedTitle } from "@/lib/downloads/resource";
 import { footerName, linkRuns } from "@/lib/downloads/links";
 import { runsToText } from "@/lib/downloads/model";
 
@@ -58,5 +58,27 @@ describe("labelled sentences", () => {
   it("start their own paragraph", () => {
     const parts = sentenceParagraphs("The page explains the option. Counties must offer the choice. What to check for equity: Confirm the offer was documented. Last updated: 2021-02-25.");
     expect(parts).toEqual(["The page explains the option. Counties must offer the choice.", "What to check for equity: Confirm the offer was documented.", "Last updated: 2021-02-25."]);
+  });
+});
+
+describe("walls inside paragraphed readings", () => {
+  it("splits a long run-together block even when the reading has another paragraph", () => {
+    const sentence = "Check the requirements that apply to the case before you design the next step. ";
+    const body = `Title Title Community brief Equity and Inclusion Operations Consultant English ${sentence.repeat(30)}\n\nA short closing paragraph.`;
+    const out = readableBody(body, "Title");
+    const parts = out.split(/\n{2,}/);
+    expect(parts.length).toBeGreaterThan(3);
+    expect(parts.every(part => part.length < 1000)).toBe(true);
+    expect(out.startsWith("Check the requirements")).toBe(true);
+    expect(parts.at(-1)).toBe("A short closing paragraph.");
+  });
+  it("leaves headed and listed readings as written", () => {
+    const body = "## Heading\n\nShort paragraph.\n\n- one\n- two";
+    expect(readableBody(body, "Title")).toBe(body);
+  });
+  it("ends a summary that was cut at the source on a whole sentence or word", () => {
+    expect(wholeSentences("Math fell from 30 to 18 percent. Reading fell from 34 to 31 percent, against 44 an")).toBe("Math fell from 30 to 18 percent. Reading fell from 34 to 31 percent, against 44…");
+    expect(wholeSentences("TU Dance (dance company, St. Paul): Contemporary dance company ROHO Collecti")).toBe("TU Dance (dance company, St. Paul): Contemporary dance company ROHO…");
+    expect(wholeSentences("A complete summary.")).toBe("A complete summary.");
   });
 });
