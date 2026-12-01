@@ -54,8 +54,8 @@ const HARD_IDENTIFIER = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]
 /** Enough of a page for Ask to reason over the whole of a long community brief or course page. */
 export const PAGE_TEXT_LIMIT = 24_000;
 /** How long the answer waits for the web after the library search is done. The two run at the same time. */
-const WEB_WAIT_MS = () => Math.max(0, Number(process.env.ASK_WEB_WAIT_MS ?? 9000) || 0);
-const WEB_GUIDANCE = "\nPassages whose title starts with \"Web:\" come from a public web search run for this question at the same moment. Use them for current facts, figures, laws, dates and outside organizations, and the program's own passages for program guidance and practice. Cite both the same way. When a web source and a program passage disagree, say so and say which is more current. Reason through the material with the person; do not list search results back.";
+const WEB_WAIT_MS = () => Math.max(0, Number(process.env.ASK_WEB_WAIT_MS ?? 14000) || 0);
+const WEB_GUIDANCE = "\nPassages whose title starts with \"Web:\" come from a public web search run for this question at the same moment. Use them for current facts, figures, laws, dates and outside organizations, and the program's own passages for program guidance and practice. Cite both the same way. When a web source and a program passage disagree, say so and say which is more current. Reason through the material with the person; do not list search results back. Never refer to \"the provided resources\", \"the supplied resource\" or \"the excerpt\"; name a website or resource when it helps.";
 
 /** Web findings as passages numbered after the library's, so the answer cites them the same way. */
 export function webPassages(findings: WebFinding[], first: number): EvidencePassage[] {
@@ -134,6 +134,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const web = await Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), WEB_WAIT_MS()))]);
   timings.web_ms = Date.now() - webStarted;
   timings.web_sources = web.length;
+  console.info(JSON.stringify({ event: "ask_web", web_ms: timings.web_ms, web_sources: web.length }));
   const webGuidance = web.length ? WEB_GUIDANCE : "";
   // A person who asks always gets an answer in words. With nothing in the library or on the web, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length) {

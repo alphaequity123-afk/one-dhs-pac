@@ -26,6 +26,17 @@ export function webQuestion(question: string, pageTitle?: string): string {
 
 type Cite = { url: string; title: string; start: number; end: number };
 
+/** A source's own address without tracking tags such as utm_source. */
+export function cleanSourceUrl(href: string): string {
+  try {
+    const url = new URL(href);
+    for (const key of [...url.searchParams.keys()]) if (/^utm_/i.test(key)) url.searchParams.delete(key);
+    return url.href;
+  } catch { return href; }
+}
+/** Markdown links that the search writes inline, such as ([mn.gov](https://...)), become their plain words. */
+const plainText = (text: string) => text.replace(/\(\[([^\]]+)\]\([^)]+\)\)/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+([.,;:])/g, "$1").replace(/\s+/g, " ").trim();
+
 /** Turns a cited search reply into one finding per source: the sentences that source supports, in order. */
 export function findingsFrom(text: string, cites: Cite[]): WebFinding[] {
   if (!text.trim() || /^\s*NONE\s*$/i.test(text)) return [];
@@ -41,13 +52,13 @@ export function findingsFrom(text: string, cites: Cite[]): WebFinding[] {
     let url: URL;
     try { url = new URL(cite.url); } catch { continue; }
     if (url.protocol !== "https:" && url.protocol !== "http:") continue;
-    const key = url.href;
+    const key = cleanSourceUrl(url.href);
     const entry = bySource.get(key) ?? { title: (cite.title || url.hostname).slice(0, 200), parts: [] };
     const part = sentenceAround(Math.max(0, cite.start), Math.min(text.length, Math.max(cite.end, cite.start)));
     if (part && !entry.parts.includes(part)) entry.parts.push(part);
     bySource.set(key, entry);
   }
-  return [...bySource].map(([url, entry]) => ({ url, title: entry.title, text: entry.parts.join(" ").slice(0, MAX_FINDING_CHARS) }))
+  return [...bySource].map(([url, entry]) => ({ url, title: entry.title, text: plainText(entry.parts.join(" ")).slice(0, MAX_FINDING_CHARS) }))
     .filter(finding => finding.text.length > 20).slice(0, MAX_FINDINGS);
 }
 
@@ -59,7 +70,7 @@ async function openAiSearch(input: string, timeoutMs: number): Promise<WebFindin
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.ASK_WEB_MODEL || "gpt-4.1-mini", instructions: WEB_INSTRUCTIONS, input, tools: [{ type: "web_search" }], store: false, max_output_tokens: 900 }),
+    body: JSON.stringify({ model: process.env.ASK_WEB_MODEL || "gpt-4.1-mini", instructions: WEB_INSTRUCTIONS, input, tools: [{ type: "web_search" }], store: false, max_output_tokens: 1400 }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) throw new Error(`web search failed with ${response.status}: ${(await response.text()).slice(0, 200)}`);
@@ -83,12 +94,15 @@ async function googleSearch(input: string, timeoutMs: number): Promise<WebFindin
 }
 
 /** Never throws: when the web cannot be searched, the answer is written from the library alone. */
-export async function searchWeb(question: string, timeoutMs = 15_000): Promise<WebFinding[]> {
+export async function searchWeb(question: string, timeoutMs = 25_000): Promise<WebFinding[]> {
   if (!webSearchEnabled()) return [];
+  const started = Date.now();
   try {
-    return vertexSelected() ? await googleSearch(question, timeoutMs) : await openAiSearch(question, timeoutMs);
+    const found = vertexSelected() ? await googleSearch(question, timeoutMs) : await openAiSearch(question, timeoutMs);
+    console.info(JSON.stringify({ event: "ask_web_search", ms: Date.now() - started, found: found.length }));
+    return found;
   } catch (error) {
-    console.error("web search skipped", error instanceof Error ? error.message : error);
+    console.error("web search skipped", Date.now() - started, "ms", error instanceof Error ? error.message : error);
     return [];
   }
 }

@@ -238,7 +238,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
             {turn.citations.length ? <details className="ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
               {c.slug === DHS_EQUITY_POLICY_SLUG
                 ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF)</a>
-                : isWebCitation(c) ? <a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</a>
+                : isWebCitation(c) ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title.replace(/^Web:\s*/, "")}</a> (web)</>
                 : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
               {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG && !isWebCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
               <blockquote>{c.excerpt}</blockquote>
