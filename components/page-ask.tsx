@@ -1,0 +1,28 @@
+"use client";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { AskForm } from "./ask-form";
+
+/** Pages that are Ask itself, or editing screens, have no Ask about the page. */
+const WITHOUT_PAGE_ASK = /^\/(ask|embedded-tools|manage|login|owner)(\/|$)/;
+
+/**
+ * Ask on every page (owner, 2026-12-01): the person can question the page they are reading, in place. Each question
+ * is sent with that page's own text, and Ask also searches the whole library and the web at the same time.
+ * A page that already has an Ask of its own keeps just that one.
+ */
+export function PageAsk() {
+  const path = usePathname() ?? "/";
+  const own = useRef<HTMLElement>(null);
+  const [another, setAnother] = useState(false);
+  useEffect(() => {
+    const main = own.current?.closest("main");
+    const panels = Array.from(main?.querySelectorAll("[data-ask-panel]") ?? []).filter(panel => !own.current?.contains(panel));
+    setAnother(panels.length > 0);
+  }, [path]);
+  if (WITHOUT_PAGE_ASK.test(path) || another) return null;
+  return <section ref={own} id="page-ask" className="shell page-ask" data-ask-panel aria-labelledby="page-ask-title">
+    <h2 id="page-ask-title">Ask about this page</h2>
+    <AskForm key={path} compact />
+  </section>;
+}
