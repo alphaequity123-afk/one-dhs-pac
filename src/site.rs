@@ -40,6 +40,8 @@ pub struct Doc {
     pub tier: String,
     pub tier_class: String,
     pub text: String,
+    /// The search index's text is cut at 5,000 characters; when it was, Ask reads the resource's whole page.
+    pub whole_page: bool,
 }
 
 pub struct Site {
@@ -60,6 +62,58 @@ pub struct Site {
     pub http: reqwest::Client,
     /// Photo corrections applied when a page is served (see photo_fix.rs).
     photo_fix: crate::photo_fix::PhotoFix,
+}
+
+/// Where the search index cut a resource's text.
+const INDEX_TEXT_LIMIT: usize = 5000;
+
+fn read_entry(packs: &[Pack], pack: usize, chunk: usize, offset: u64, len: usize) -> std::io::Result<Vec<u8>> {
+    let pack = &packs[pack];
+    let mut stored = vec![0u8; len];
+    pack.chunks[chunk].read_exact_at(&mut stored, offset)?;
+    let mut out = Vec::with_capacity(len * 12);
+    zstd::stream::read::Decoder::with_prepared_dictionary(&stored[..], &pack.dict)?.read_to_end(&mut out)?;
+    Ok(out)
+}
+
+/// The words of a page's main content: scripts, styles, menus, buttons and form fields left out.
+pub(crate) fn main_text(html: &str) -> String {
+    let start = html.find("<main").unwrap_or(0);
+    let end = html[start..].find("</main>").map(|e| start + e).unwrap_or(html.len());
+    let mut part = &html[start..end];
+    let mut out = String::with_capacity(part.len() / 3);
+    while let Some(open) = part.find('<') {
+        out.push_str(&part[..open]);
+        let tag = &part[open..];
+        let name: String = tag[1..].chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '/').collect::<String>().to_ascii_lowercase();
+        let skip_to = |closing: &str| tag.find(closing).map(|at| at + closing.len());
+        let consumed = match name.as_str() {
+            "script" => skip_to("</script>"),
+            "style" => skip_to("</style>"),
+            "nav" => skip_to("</nav>"),
+            "button" => skip_to("</button>"),
+            "select" => skip_to("</select>"),
+            "textarea" => skip_to("</textarea>"),
+            "svg" => skip_to("</svg>"),
+            _ => None,
+        }
+        .or_else(|| tag.find('>').map(|at| at + 1));
+        let Some(consumed) = consumed else { break };
+        out.push(' ');
+        part = &tag[consumed..];
+    }
+    if !part.contains('<') {
+        out.push_str(part);
+    }
+    let decoded = out
+        .replace("&nbsp;", " ")
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#x27;", "'")
+        .replace("&#39;", "'");
+    decoded.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 fn read_zst(path: &Path) -> Vec<u8> {
@@ -88,7 +142,7 @@ fn stem(word: &str) -> String {
     w.to_string()
 }
 
-fn tokens(text: &str) -> impl Iterator<Item = String> + '_ {
+pub(crate) fn tokens(text: &str) -> impl Iterator<Item = String> + '_ {
     text.split(|c: char| !c.is_alphanumeric()).filter(|t| t.len() >= 3 && t.len() <= 30).map(|t| stem(&t.to_lowercase()))
 }
 
@@ -108,7 +162,7 @@ impl Site {
         let dir = root.join(unit.id_str);
         let index: Value = serde_json::from_slice(&read_zst(&dir.join("index.json.zst"))).expect("site index");
         let types = index["types"].as_array().expect("types").iter().map(|t| t.as_str().unwrap_or("").to_string()).collect();
-        let packs = index["packs"]
+        let packs: Vec<Pack> = index["packs"]
             .as_array()
             .expect("packs")
             .iter()
@@ -140,9 +194,25 @@ impl Site {
             .iter()
             .map(|d| {
                 let s = |k: &str| d[k].as_str().unwrap_or("").to_string();
-                Doc { slug: s("slug"), title: s("title"), parent: s("parent"), kind: s("kind"), tier: s("tier"), tier_class: s("tierClass"), text: s("text") }
+                Doc { slug: s("slug"), title: s("title"), parent: s("parent"), kind: s("kind"), tier: s("tier"), tier_class: s("tierClass"), text: s("text"), whole_page: false }
             })
             .collect();
+        // Resources whose text the index cut are searched by every word of their published page.
+        let mut docs = docs;
+        let mut whole: Vec<Option<String>> = Vec::with_capacity(docs.len());
+        for doc in docs.iter_mut() {
+            let page = if doc.text.chars().count() >= INDEX_TEXT_LIMIT {
+                match entries.get(&format!("/r/{}", doc.slug)) {
+                    Some(Entry::Page { status: 200, pack, chunk, offset, len, .. }) => read_entry(&packs, *pack, *chunk, *offset, *len).ok().map(|b| main_text(&String::from_utf8_lossy(&b))).filter(|t| t.len() > doc.text.len()),
+                    _ => None,
+                }
+            } else {
+                None
+            };
+            doc.whole_page = page.is_some();
+            whole.push(page);
+        }
+        tracing::info!("resources read whole from their pages: {}", docs.iter().filter(|d| d.whole_page).count());
         let mut words: HashMap<String, Vec<(u32, u8, u8)>> = HashMap::new();
         for (i, doc) in docs.iter().enumerate() {
             let mut seen: HashMap<String, (u8, u8)> = HashMap::new();
@@ -152,7 +222,7 @@ impl Site {
             for t in tokens(&doc.parent) {
                 seen.entry(t).or_default().0 |= 2;
             }
-            for t in tokens(&doc.text) {
+            for t in tokens(whole[i].as_deref().unwrap_or(&doc.text)) {
                 let e = seen.entry(t).or_default();
                 e.1 = e.1.saturating_add(1);
             }
@@ -177,12 +247,19 @@ impl Site {
     }
 
     fn body(&self, pack: usize, chunk: usize, offset: u64, len: usize) -> std::io::Result<Vec<u8>> {
-        let pack = &self.packs[pack];
-        let mut stored = vec![0u8; len];
-        pack.chunks[chunk].read_exact_at(&mut stored, offset)?;
-        let mut out = Vec::with_capacity(len * 12);
-        zstd::stream::read::Decoder::with_prepared_dictionary(&stored[..], &pack.dict)?.read_to_end(&mut out)?;
-        Ok(out)
+        read_entry(&self.packs, pack, chunk, offset, len)
+    }
+
+    /// A resource's whole text: its published page when the index cut it, otherwise the index's text.
+    pub fn full_text(&self, doc: &Doc) -> String {
+        if doc.whole_page {
+            if let Some(Entry::Page { status: 200, pack, chunk, offset, len, .. }) = self.entries.get(&format!("/r/{}", doc.slug)) {
+                if let Ok(body) = self.body(*pack, *chunk, *offset, *len) {
+                    return main_text(&String::from_utf8_lossy(&body));
+                }
+            }
+        }
+        doc.text.clone()
     }
 
     fn entry_response(&self, path: &str, entry: &Entry) -> Response {
@@ -582,4 +659,15 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
         return (StatusCode::NOT_FOUND, Json(json!({ "error": "Not found" }))).into_response();
     }
     site.not_found()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn main_text_keeps_the_page_words_and_drops_scripts_menus_and_buttons() {
+        let html = "<html><body><header>Site name</header><main id=\"main\"><nav>Menu</nav><h1>Informed choice</h1><p>Explain options &amp; risks.</p><script>var x = '<p>no</p>';</script><button>Ask</button><p>Then decide together.</p></main><footer>Foot</footer></body></html>";
+        assert_eq!(main_text(html), "Informed choice Explain options & risks. Then decide together.");
+    }
 }
