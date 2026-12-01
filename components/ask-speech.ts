@@ -119,6 +119,7 @@ type Recognition = {
   continuous: boolean; interimResults: boolean; lang: string;
   onresult: ((event: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null;
   onend: (() => void) | null; onerror: ((event: { error: string }) => void) | null;
+  onspeechstart: (() => void) | null; onspeechend: (() => void) | null;
   start(): void; stop(): void; abort(): void;
 };
 
@@ -127,42 +128,63 @@ export function speechRecognitionAvailable() {
 }
 
 /**
- * Listens until the person has finished: after a pause of about two and a half seconds with something said,
+ * Listens until the person has finished: after about two seconds of quiet with something said,
  * the whole statement is handed over at once.
  */
 export class Listener {
   private recognition: Recognition | null = null;
   private active = false;
   private finalText = "";
+  private interimText = "";
+  private speechActive = false;
   private timer: ReturnType<typeof setTimeout> | null = null;
   constructor(private onText: (text: string) => void, private onDone: (text: string) => void, private onProblem: (message: string) => void, private pauseMs = 2000) {}
 
   start() {
+    if (this.active) return;
     const Impl = (window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }).SpeechRecognition
       ?? (window as unknown as { webkitSpeechRecognition?: new () => Recognition }).webkitSpeechRecognition;
     if (!Impl) { this.onProblem("Voice input isn't available in this browser. Chrome or Edge supports it."); return; }
-    this.active = true; this.finalText = "";
+    this.active = true; this.finalText = ""; this.interimText = ""; this.speechActive = false;
     const recognition = new Impl();
+    const current = () => this.active && this.recognition === recognition;
+    const clearTimer = () => { if (this.timer) clearTimeout(this.timer); this.timer = null; };
+    const waitForQuiet = () => {
+      clearTimer();
+      if (this.speechActive || !(this.finalText + this.interimText).trim()) return;
+      this.timer = setTimeout(() => { if (current()) this.finish(); }, this.pauseMs);
+    };
     recognition.continuous = true; recognition.interimResults = true; recognition.lang = navigator.language || "en-US";
+    recognition.onspeechstart = () => { if (current()) { this.speechActive = true; clearTimer(); } };
+    recognition.onspeechend = () => { if (current()) { this.speechActive = false; waitForQuiet(); } };
     recognition.onresult = event => {
+      if (!current()) return;
       let interim = "";
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const result = event.results[i];
         if (result.isFinal) this.finalText += result[0].transcript; else interim += result[0].transcript;
       }
-      this.onText((this.finalText + interim).trim());
-      if (this.timer) clearTimeout(this.timer);
-      this.timer = setTimeout(() => this.finish(), this.pauseMs);
+      this.interimText = interim;
+      this.onText((this.finalText + this.interimText).trim());
+      waitForQuiet();
     };
-    recognition.onerror = event => { if (event.error === "not-allowed" || event.error === "service-not-allowed") { this.active = false; this.onProblem("Allow microphone access for this site to talk to Ask."); } };
+    recognition.onerror = event => { if (current() && (event.error === "not-allowed" || event.error === "service-not-allowed")) { this.pause(); this.onProblem("Allow microphone access for this site to talk to Ask."); } };
     // Browsers end recognition after a while; keep listening until the person's turn is done.
-    recognition.onend = () => { if (this.active && this.recognition === recognition) { try { recognition.start(); } catch { /* restarted */ } } };
+    recognition.onend = () => {
+      if (!current()) return;
+      this.speechActive = false;
+      waitForQuiet();
+      try { recognition.start(); }
+      catch { this.pause(); this.onProblem("The microphone could not restart. Turn Talk on again to continue."); }
+    };
     this.recognition = recognition;
-    try { recognition.start(); } catch { /* already started */ }
+    try { recognition.start(); }
+    catch { this.pause(); this.onProblem("The microphone could not start. Turn Talk on again to try again."); }
   }
 
   private finish() {
-    const text = this.finalText.trim();
+    if (!this.active || this.speechActive) return;
+    const text = (this.finalText + this.interimText).trim();
     if (!text) return;
     this.pause();
     this.onDone(text);
@@ -170,11 +192,11 @@ export class Listener {
 
   /** Stops listening for now (while Kelly answers). */
   pause() {
-    this.active = false;
+    this.active = false; this.speechActive = false;
     if (this.timer) clearTimeout(this.timer); this.timer = null;
     const recognition = this.recognition; this.recognition = null;
     try { recognition?.abort(); } catch { /* stopped */ }
-    this.finalText = "";
+    this.finalText = ""; this.interimText = "";
   }
   get listening() { return this.active; }
 }
