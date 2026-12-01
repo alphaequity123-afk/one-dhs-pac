@@ -30,7 +30,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [file, setFile] = useState<File | null>(null);
   const [attachment, setAttachment] = useState<{ title: string; text: string; note?: string } | null>(null);
   const pendingSubmit = useRef<string | null>(null);
-  // A question that was spoken is answered in writing and then read aloud in Kelly's voice.
+  // A spoken question is answered in writing once the person has finished speaking, like a typed one.
   const spokenNext = useRef(false);
   // A question carried over from another page is asked once, then forgotten.
   useEffect(() => {
