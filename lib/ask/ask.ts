@@ -40,7 +40,7 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
-export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality"; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen };
+export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality"; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen; spoken?: boolean };
 
 /**
  * Ask Live (owner decision 2026-11-27): what the person is looking at when they ask, read from the page itself
@@ -68,7 +68,9 @@ export async function ask(question: string, history: Array<{ question: string; a
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
   const screen = screenContext(options.screen);
   const searchQuestion = retrievalQuestion(question, history.at(-1)?.question) + (screen && options.screen && POINTS_AT_SCREEN.test(question) ? "\n" + options.screen.title : "");
-  const shape = responseShape(question);
+  const baseShape = responseShape(question);
+  // A spoken question gets an answer written to be heard: conversational, complete and short enough to listen to.
+  const shape = options.spoken ? { ...baseShape, detailed: false, guidance: baseShape.guidance + "\nThe person asked by voice and will hear this answer read aloud. Answer in plain spoken sentences, about 120 to 180 words: no headings, bullet lists or tables. Still add the \"Questions to explore next:\" block at the end." } : baseShape;
   const policyContext = policyQuestion(question, history.at(-1)?.question);
   const policy = policyEvidence(policyContext);
   const topics = policyTopics(policyContext);

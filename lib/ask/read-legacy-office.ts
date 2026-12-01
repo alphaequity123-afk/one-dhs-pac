@@ -101,7 +101,7 @@ export function readPpt(buffer: Buffer): string {
   }
   const seen = new Set<string>();
   // Master-slide prompts ("Click to edit Master title style") and outline levels are template text, not content.
-  const template = /^(click to edit master .*|click to edit .*|second level|third level|fourth level|fifth level|\*|‹#›)$/i;
+  const template = /^(click to (edit|add) .*|(second|third|fourth|fifth|sixth|seventh|eighth|ninth) (outline )?level|outline text format|\*|‹#›)$/i;
   return out.map(t => t.replace(/\r/g, "\n").split("\n").filter(line => !template.test(line.trim())).join("\n").trim())
     .filter(t => t && !seen.has(t) && seen.add(t)).join("\n\n");
 }
