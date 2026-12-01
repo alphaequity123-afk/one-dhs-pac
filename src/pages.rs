@@ -952,24 +952,33 @@ pub async fn ask_page(
     State(state): State<Arc<AppState>>,
     Query(q): Query<LibraryQuery>,
 ) -> impl IntoResponse {
+    // One conversation for typing and talking: the question box at the top, answers directly beneath, newest first.
     let body = format!(
-        r##"<div class="shell learning-page">
-  <p class="crumbs"><a href="/">Home</a> / Ask</p>
-  <h1>Ask {short}</h1>
-  <p class="learning-lede">Ask a practical question grounded in all {count} resources in {name}. Leave out client names and private case details.</p>
-  <form id="pac-ask-form" class="ask-box" style="max-width:48rem;">
-    <textarea id="pac-ask-input" name="question" placeholder="For example: How do we prepare plain-language notices and language access for a waiver partner meeting?">{prefill}</textarea>
-    <button type="submit" class="button" id="pac-ask-submit">Ask</button>
-  </form>
-  <div id="pac-ask-status" aria-live="polite" style="margin-top:.75rem;color:#4a4a46;"></div>
-  <div id="pac-ask-answer" class="answer"></div>
-</div>"##,
-        short = esc(state.unit.short),
-        count = state.resources.len(),
-        name = esc(state.unit.name),
+        r##"<div class="shell learning-page ask-page">
+  <h1>Ask</h1>
+  <div data-ask-panel class="ask-chat" id="ask-chat">
+    <form class="ask-composer" id="ask-form">
+      <label for="ask-question" class="ask-sr">Ask anything</label>
+      <textarea id="ask-question" name="question" maxlength="2000" rows="2" placeholder="Ask anything. Leave out names and case details.">{prefill}</textarea>
+      <div class="ask-composer-row">
+        <span id="ask-attached-slot"></span>
+        <span class="ask-sr" role="status" aria-live="polite" aria-atomic="true" id="ask-status"></span>
+        <span class="ask-icons">
+          <input type="file" id="ask-attachment" aria-label="Attach a file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" class="ask-hidden-input" tabindex="-1">
+          <button type="button" class="ask-icon" id="ask-attach" aria-label="Attach a file" title="Attach"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2"/></svg></button>
+          <button type="button" class="ask-icon ask-mic" id="ask-mic" aria-pressed="false" aria-label="Talk" title="Talk" hidden></button>
+          <button type="submit" class="ask-icon ask-send" id="ask-send" aria-label="Send" title="Send"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </span>
+      </div>
+      <p id="ask-error" class="error" role="alert" hidden></p>
+    </form>
+    <div class="ask-chat-log" id="ask-log" role="log" aria-label="Conversation" hidden></div>
+  </div>
+</div>
+<script src="/js/ask-chat.js" defer></script>"##,
         prefill = esc(&q.q),
     );
-    page(&state, "Ask", "/ask", &[], &body)
+    page(&state, "Ask", "/ask", &["/css/ask-chat.css"], &body)
 }
 
 pub async fn work_page(State(state): State<Arc<AppState>>) -> impl IntoResponse {

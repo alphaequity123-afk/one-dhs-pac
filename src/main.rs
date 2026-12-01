@@ -1,4 +1,5 @@
 mod api;
+mod ask;
 mod data;
 mod html;
 mod pages;
@@ -12,6 +13,7 @@ use axum::{
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::Arc;
+use tower_http::compression::predicate::{DefaultPredicate, NotForContentType, Predicate};
 use tower_http::{compression::CompressionLayer, services::ServeDir, trace::TraceLayer};
 use tracing_subscriber::EnvFilter;
 
@@ -46,7 +48,9 @@ async fn main() {
         .route("/healthz", get(api::healthz))
         // Cloud Run reserves paths ending in "z" on run.app addresses, so the same check is also at /health.
         .route("/health", get(api::healthz))
-        .route("/api/ask", post(api::api_ask))
+        .route("/api/ask", post(ask::api_ask))
+        .route("/api/ask/speak", post(ask::api_speak))
+        .route("/api/ask-attachment", post(ask::api_attachment))
         .route("/api/downloads/r/{slug}", get(api::download_resource))
         .route("/api/downloads/training/{id}", get(api::download_training))
         .route(
@@ -281,7 +285,8 @@ async fn main() {
         )
         .route("/welcome/for-you", get(pages::start_page))
         .fallback_service(ServeDir::new(public_dir))
-        .layer(CompressionLayer::new())
+        .layer(axum::extract::DefaultBodyLimit::max(21 * 1024 * 1024))
+        .layer(CompressionLayer::new().compress_when(DefaultPredicate::new().and(NotForContentType::new("application/x-ndjson"))))
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 
