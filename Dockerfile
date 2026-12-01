@@ -1,11 +1,11 @@
 # Multi-stage production Dockerfile for One DHS & One DSD People, Access and Culture (Rust)
-FROM rust:1.85-slim-bookworm AS builder
+FROM rust:1-slim-bookworm AS builder
 WORKDIR /app
 
 # Install OpenSSL/pkg-config only if needed; reqwest uses pure-Rust rustls-tls
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 
-COPY Cargo.toml ./
+COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 RUN cargo build --release
 
