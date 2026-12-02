@@ -8,11 +8,13 @@ html body .pac-welcome-band h1 { color: #fff; margin: 0 auto 6px; max-width: 20e
 .pac-welcome-band p { margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 600; }
 /* Owner, 2026-12-01: his department slide carries the opening, one per application. */
 .pac-welcome-opening { display: block; width: 100%; height: auto; }
-/* The slide is whole, grey and all. Open and the code sit on its grey, which runs from 64.4% of the
-   slide's height to its foot, so neither can change the slide's shape. */
-.pac-welcome-slide { position: relative; }
-.pac-welcome-slide .pac-welcome-qr { position: absolute; right: 4.2%; bottom: 4.4%; width: 11.4%; height: auto; background: #fff; }
-html body .pac-welcome-slide a.pac-welcome-open { position: absolute; left: 4.2%; top: 82.2%; transform: translateY(-50%); }
+/* The slide stays whole. Its silver carries on below it, edge to edge, holding Open with the code
+   directly underneath. A thin bar of the same silver closes the page with the owner's line. */
+.pac-welcome-silver { background: #e8e8e8; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 10px 20px 34px; }
+.pac-welcome-silver .pac-welcome-qr { margin: 0; text-align: center; }
+.pac-welcome-silver .pac-welcome-qr img { width: 170px; height: 170px; background: #fff; display: block; }
+.pac-welcome-silver .pac-welcome-qr figcaption { color: #43566a; margin-top: 10px; }
+html body .pac-welcome-silver a.pac-welcome-open { width: min(560px, 100%); }
 .pac-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .pac-welcome-body { max-width: 900px; margin: 0 auto; padding: 28px 20px 36px; box-sizing: border-box; }
 .pac-welcome-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
@@ -28,17 +30,13 @@ html body :is(.pac-welcome-actions, .pac-welcome-grey-in) a.pac-welcome-why { ba
 .pac-welcome-qr { margin: 28px auto 0; text-align: center; }
 .pac-welcome-qr img { width: 180px; height: 180px; background: #fff; }
 .pac-welcome-qr figcaption { color: #43566a; margin-top: 8px; }
-.pac-welcome-owner { text-align: center; color: #43566a; font-size: .875rem; margin: 0; padding: 22px 20px; }
+.pac-welcome-owner { background: #e8e8e8; border-top: 1px solid #d2d2d2; text-align: center; color: #43566a; font-size: .875rem; margin: 0; padding: 12px 20px; }
 .pac-welcome-lead { font-size: 1.2rem; line-height: 1.6; margin-top: 0; }
 .pac-welcome section { background: #fff; border-top: 4px solid #78BE21; padding: 4px 24px 12px; margin-top: 20px; }
 .pac-welcome section h2 { color: #003865; font-size: 1.35rem; }
 .pac-welcome section li { line-height: 1.6; margin-bottom: 8px; }
 @media (max-width: 640px) {
   .pac-welcome-benefits { grid-template-columns: minmax(0, 1fr); }
-  /* Too narrow to sit on the slide and stay usable: below the slide instead, on matching grey. */
-  .pac-welcome-slide { background: #e8e8e8; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-bottom: 24px; }
-  .pac-welcome-slide .pac-welcome-qr { position: static; width: 150px; }
-  html body .pac-welcome-slide a.pac-welcome-open { position: static; transform: none; width: calc(100% - 40px); }
   html body .pac-welcome-actions a { width: 100%; }
 }
 .pac-welcome .pac-welcome-qr img { display: block; margin-inline: auto; }

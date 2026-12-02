@@ -22,13 +22,17 @@ export default function WelcomePage() {
       {/* The owner's own department slide. The heading is kept for structure and for screen readers;
           it is not shown, because the slide already carries the name. */}
       <h1 className="pac-sr-only">{unit.name}</h1>
-      <div className="pac-welcome-slide">
-        <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={825}
-          alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
-        {/* Both sit on the slide's own grey. A plain link, so the request reaches the server. */}
+      <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={825}
+        alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
+      {/* The slide's own silver, carried on edge to edge: Open, then the code directly beneath it. */}
+      <div className="pac-welcome-silver">
+        {/* A plain link, so the request reaches the server and the visit is remembered. */}
         <a className="pac-welcome-open" href="/?enter=1">Open</a>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="pac-welcome-qr" src={`/images/welcome/${unit.id}-qr.svg`} width={150} height={150} alt={`QR code that opens ${unit.name}`} />
+        <figure className="pac-welcome-qr">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/images/welcome/${unit.id}-qr.svg`} width={170} height={170} alt={`QR code that opens ${unit.name}`} />
+          <figcaption>Open on your phone</figcaption>
+        </figure>
       </div>
     </header>
     <p className="pac-welcome-owner">Property of Gary Banks</p>
