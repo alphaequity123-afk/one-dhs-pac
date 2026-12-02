@@ -3,3 +3,5 @@
 @media print{.development .development-hero h1{color:#000}}
 
 @media(max-width:760px){.development-intro{grid-template-columns:1fr;gap:1.5rem}.development-hero{padding-top:.7rem}.development-intro-image{max-width:36rem}}
+/* Listen, Pause, Stop: small and quiet (owner, 2026-12-02). The status is for screen readers only. */
+.development-voice{gap:.5rem;margin:.5rem 0 1rem}html body:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7) main .development-voice button{font-size:.9rem!important;line-height:1.2!important;min-height:34px!important;padding:.3rem .95rem!important}.development-voice-status{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
