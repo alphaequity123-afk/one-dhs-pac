@@ -30,7 +30,7 @@ html body :is(.pac-welcome-actions, .pac-welcome-grey-in) a.pac-welcome-why { ba
 .pac-welcome-qr { margin: 28px auto 0; text-align: center; }
 .pac-welcome-qr img { width: 180px; height: 180px; background: #fff; }
 .pac-welcome-qr figcaption { color: #43566a; margin-top: 8px; }
-.pac-welcome-owner { background: #e8e8e8; border-top: 1px solid #d2d2d2; text-align: center; color: #43566a; font-size: .875rem; margin: 0; padding: 12px 20px; }
+.pac-welcome-owner { background: #fff; text-align: center; color: #43566a; font-size: .875rem; margin: 0; padding: 14px 20px; }
 .pac-welcome-lead { font-size: 1.2rem; line-height: 1.6; margin-top: 0; }
 .pac-welcome section { background: #fff; border-top: 4px solid #78BE21; padding: 4px 24px 12px; margin-top: 20px; }
 .pac-welcome section h2 { color: #003865; font-size: 1.35rem; }
