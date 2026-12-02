@@ -26,6 +26,11 @@ export default function WelcomePage() {
         alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
       {/* The slide's own silver, carried on edge to edge: Open, then the code directly beneath it. */}
       <div className="pac-welcome-silver">
+        <ul className="pac-welcome-cards">
+          <li><a href="/library"><strong>Help with what&rsquo;s in front of you</strong><span>A meeting, a decision or a conversation.</span></a></li>
+          <li><a href="/learn"><strong>Learn at your own pace</strong><span>Courses, research and community background.</span></a></li>
+          <li><a href="/practice"><strong>Try it before it counts</strong><span>Realistic situations with honest feedback.</span></a></li>
+        </ul>
         {/* A plain link, so the request reaches the server and the visit is remembered. */}
         <a className="pac-welcome-open" href="/?enter=1">Open</a>
         <figure className="pac-welcome-qr">
