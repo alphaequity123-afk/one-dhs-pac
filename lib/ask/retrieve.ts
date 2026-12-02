@@ -47,7 +47,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   const embeddingStarted = performance.now();
   let vector: number[] | null = null;
   if (aiConfigured()) {
-    try { [vector] = await embed([question]); } catch (error) { console.error("question embedding failed; keyword search only", error); }
+    try { [vector] = await embed([question], "query"); } catch (error) { console.error("question embedding failed; keyword search only", error); }
   }
   const embeddingMs = Math.round(performance.now() - embeddingStarted);
   const databaseStarted = performance.now();
