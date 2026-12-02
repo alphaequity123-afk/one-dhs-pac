@@ -42,3 +42,10 @@ describe('anonymous page count storage',()=>{
     await expect(db.query("insert into page_pulse values(date_trunc('month',current_date)::date,'dsd','/x','score',1)")).rejects.toThrow();
   });
 });
+
+describe('the tables the application adds for itself',()=>{
+  it('match the migration exactly',async()=>{
+    const {PAGE_COUNT_TABLES}=await import('../lib/quality/page-count-tables');
+    expect(PAGE_COUNT_TABLES).toBe(readFileSync(new URL('../supabase/migrations/0017_anonymous_page_counts.sql',import.meta.url),'utf8'));
+  });
+});
