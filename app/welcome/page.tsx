@@ -22,8 +22,18 @@ export default function WelcomePage() {
       {/* The owner's own department slide. The heading is kept for structure and for screen readers;
           it is not shown, because the slide already carries the name. */}
       <h1 className="pac-sr-only">{unit.name}</h1>
-      <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={825}
+      <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={531}
         alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
+      {/* The slide's grey, continued as real page area so Open is a button and the code stays sharp. */}
+      <div className="pac-welcome-grey"><div className="pac-welcome-grey-in">
+        {/* A plain link, so the request reaches the server and the visit is remembered. */}
+        <a className="pac-welcome-open" href="/?enter=1">Open</a>
+        <figure className="pac-welcome-qr">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/images/welcome/${unit.id}-qr.svg`} width={150} height={150} alt={`QR code that opens ${unit.name}`} />
+          <figcaption>Scan to open on your phone</figcaption>
+        </figure>
+      </div></div>
     </header>
     <div className="pac-welcome-body">
       <ul className="pac-welcome-benefits">
@@ -32,16 +42,9 @@ export default function WelcomePage() {
         <li><strong>Try it before it counts</strong><span>Realistic situations with honest feedback.</span></li>
       </ul>
       <div className="pac-welcome-actions">
-        {/* A plain link, so the request reaches the server and the visit is remembered. */}
-        <a className="pac-welcome-open" href="/?enter=1">Open</a>
         <Link className="pac-welcome-why" href="/welcome/for-you">What’s in it for you</Link>
       </div>
       <p className="pac-welcome-note">No sign-in. Using it is your choice, so start wherever it helps.</p>
-      <figure className="pac-welcome-qr">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/images/welcome/${unit.id}-qr.svg`} width={180} height={180} alt={`QR code that opens ${unit.name}`} />
-        <figcaption>Scan to open on your phone</figcaption>
-      </figure>
       <p className="pac-welcome-owner">Property of Gary Banks</p>
     </div>
   </div>;
