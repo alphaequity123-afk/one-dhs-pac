@@ -2,6 +2,10 @@
 body:has(.pac-welcome) :is(.site-header, .pac-footer, aside[aria-label="Improve this application"]) { display: none; }
 html body:has(.pac-welcome) main { padding: 0; background: #f3f5f8; }
 .pac-welcome { color: #172b3c; min-height: 100vh; }
+/* "What's in it for you" keeps the navy header it has always had; the welcome page no longer uses it. */
+.pac-welcome-band { background: #003865; color: #fff; text-align: center; padding: 28px 20px 24px; border-bottom: 3px solid #78BE21; }
+html body .pac-welcome-band h1 { color: #fff; margin: 0 auto 6px; max-width: 20em; font-size: clamp(1.75rem, 4.4vw, 2.75rem); font-weight: 600; line-height: 1.15; }
+.pac-welcome-band p { margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 600; }
 /* Owner, 2026-12-01: his department slide carries the opening, one per application. */
 .pac-welcome-opening { display: block; width: 100%; height: auto; }
 .pac-welcome-grey { background: #e8e8e8; }
@@ -23,7 +27,7 @@ html body :is(.pac-welcome-actions, .pac-welcome-grey-in) a.pac-welcome-why { ba
 .pac-welcome-qr { margin: 28px auto 0; text-align: center; }
 .pac-welcome-qr img { width: 180px; height: 180px; background: #fff; }
 .pac-welcome-qr figcaption { color: #43566a; margin-top: 8px; }
-.pac-welcome-owner { text-align: center; color: #43566a; font-size: .875rem; margin: 24px 0 0; }
+.pac-welcome-owner { text-align: center; color: #43566a; font-size: .875rem; margin: 0; padding: 22px 20px; }
 .pac-welcome-lead { font-size: 1.2rem; line-height: 1.6; margin-top: 0; }
 .pac-welcome section { background: #fff; border-top: 4px solid #78BE21; padding: 4px 24px 12px; margin-top: 20px; }
 .pac-welcome section h2 { color: #003865; font-size: 1.35rem; }

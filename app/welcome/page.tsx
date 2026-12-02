@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
 import "./welcome.css";
 
@@ -9,11 +8,12 @@ export const dynamic = "force-dynamic";
 
 /**
  * Owner decision 2026-11-29: people arrive here first, by the web address or the QR code, with no sign-in.
- * "Open" goes to the landing page; "What’s in it for you" explains the benefit first.
+ * "Open" goes to the landing page.
  *
  * Owner decision 2026-12-01: the opening is the department's own slide, which he supplied: the mark on
  * white, a navy band on the slide's centre carrying this application's name with the tagline beneath it,
- * and grey from the band to the foot. One slide per application. The photograph is gone.
+ * and grey from the band to the foot. One slide per application. The page is the slide, Open and the
+ * code: the owner asked for nothing else on it.
  */
 export default function WelcomePage() {
   const unit = currentUnit();
@@ -35,17 +35,6 @@ export default function WelcomePage() {
         </figure>
       </div></div>
     </header>
-    <div className="pac-welcome-body">
-      <ul className="pac-welcome-benefits">
-        <li><strong>Help with what’s in front of you</strong><span>A meeting, a decision or a conversation.</span></li>
-        <li><strong>Learn at your own pace</strong><span>Courses, research and community background.</span></li>
-        <li><strong>Try it before it counts</strong><span>Realistic situations with honest feedback.</span></li>
-      </ul>
-      <div className="pac-welcome-actions">
-        <Link className="pac-welcome-why" href="/welcome/for-you">What’s in it for you</Link>
-      </div>
-      <p className="pac-welcome-note">No sign-in. Using it is your choice, so start wherever it helps.</p>
-      <p className="pac-welcome-owner">Property of Gary Banks</p>
-    </div>
+    <p className="pac-welcome-owner">Property of Gary Banks</p>
   </div>;
 }
