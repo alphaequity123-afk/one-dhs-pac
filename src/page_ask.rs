@@ -5,7 +5,18 @@
 
 const SCRIPT: &str = include_str!("page_ask.js");
 const STYLE: &str = include_str!("page_ask.css");
-const WITHOUT: &[&str] = &["/ask", "/embedded-tools", "/share", "/owner", "/manage", "/login", "/search", "/api", "/_next", "/dsd-static"];
+const WITHOUT: &[&str] = &["/ask", "/embedded-tools", "/share", "/owner", "/manage", "/login", "/search", "/api", "/_next", "/dsd-static", "/welcome"];
+
+/// The welcome page has no Ask panel (owner, 2026-12-02): it is the slide, Open and the code, and people go into
+/// the site to discover things. The saved welcome page was exported with the application's own panel in it, so
+/// that panel is hidden with a style rule, the way a photo fix hides a picture: the page's markup and its script
+/// still agree. Ask is unchanged on every other page.
+const WELCOME_HIDE: &str = "<style id=\"pac-welcome-no-ask\">#page-ask,[data-ask-panel]{display:none!important}</style>";
+
+fn welcome(path: &str) -> bool {
+    let path = path.split(['?', '#']).next().unwrap_or("/");
+    path == "/welcome" || path.starts_with("/welcome/")
+}
 
 fn enabled() -> bool {
     std::env::var("PAGE_ASK").map(|v| v != "off").unwrap_or(true)
@@ -28,6 +39,17 @@ fn rfind(haystack: &[u8], needle: &[u8]) -> Option<usize> {
 /// Adds the panel's style and script just before the page's closing body tag. A page with no main content,
 /// one that already has its own Ask panel, or one already given this panel is left as it is.
 pub fn inject(path: &str, body: Vec<u8>) -> Vec<u8> {
+    if welcome(path) {
+        if find(&body, b"data-ask-panel").is_none() || find(&body, b"id=\"pac-welcome-no-ask\"").is_some() {
+            return body;
+        }
+        let Some(at) = find(&body, b"</head>") else { return body };
+        let mut out = Vec::with_capacity(body.len() + WELCOME_HIDE.len());
+        out.extend_from_slice(&body[..at]);
+        out.extend_from_slice(WELCOME_HIDE.as_bytes());
+        out.extend_from_slice(&body[at..]);
+        return out;
+    }
     if !enabled() || !wanted(path) || find(&body, b"<main").is_none() || find(&body, b"data-ask-panel").is_some() || find(&body, b"id=\"pac-page-ask-script\"").is_some() {
         return body;
     }
@@ -55,6 +77,19 @@ mod tests {
             assert!(out.find("pac-page-ask-script").unwrap() > out.find("</main>").unwrap());
             assert_eq!(out.matches("pac-page-ask-script").count(), 1);
         }
+    }
+
+    #[test]
+    fn the_welcome_page_has_no_panel_and_its_saved_one_is_hidden() {
+        // never given the injected panel
+        assert_eq!(inject("/welcome", PAGE.as_bytes().to_vec()), PAGE.as_bytes());
+        // the application's own saved panel is hidden, once
+        let saved = PAGE.replace("<h1>", "<section id=\"page-ask\" data-ask-panel></section><h1>");
+        let out = String::from_utf8(inject("/welcome", saved.clone().into_bytes())).unwrap();
+        assert!(out.contains("<style id=\"pac-welcome-no-ask\">#page-ask,[data-ask-panel]{display:none!important}</style></head>"));
+        assert_eq!(inject("/welcome", out.clone().into_bytes()), out.as_bytes());
+        // every other page keeps its own panel untouched
+        assert_eq!(inject("/learn", saved.clone().into_bytes()), saved.as_bytes());
     }
 
     #[test]
