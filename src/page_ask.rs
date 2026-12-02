@@ -5,7 +5,7 @@
 
 const SCRIPT: &str = include_str!("page_ask.js");
 const STYLE: &str = include_str!("page_ask.css");
-const WITHOUT: &[&str] = &["/ask", "/embedded-tools", "/share", "/owner", "/manage", "/login", "/search", "/api", "/_next", "/dsd-static", "/welcome"];
+const WITHOUT: &[&str] = &["/ask", "/embedded-tools", "/share", "/owner", "/manage", "/login", "/search", "/api", "/_next", "/dsd-static"];
 
 /// The welcome page has no Ask panel (owner, 2026-12-02): it is the slide, Open and the code, and people go into
 /// the site to discover things. The saved welcome page was exported with the application's own panel in it, so
@@ -15,7 +15,7 @@ const WELCOME_HIDE: &str = "<style id=\"pac-welcome-no-ask\">#page-ask,[data-ask
 
 fn welcome(path: &str) -> bool {
     let path = path.split(['?', '#']).next().unwrap_or("/");
-    path == "/welcome" || path.starts_with("/welcome/")
+    path == "/welcome" || path == "/welcome/"
 }
 
 fn enabled() -> bool {
@@ -90,6 +90,8 @@ mod tests {
         assert_eq!(inject("/welcome", out.clone().into_bytes()), out.as_bytes());
         // every other page keeps its own panel untouched
         assert_eq!(inject("/learn", saved.clone().into_bytes()), saved.as_bytes());
+        // "What's in it for you" sits under /welcome but is its own page: it keeps Ask
+        assert_eq!(inject("/welcome/for-you", saved.clone().into_bytes()), saved.as_bytes());
     }
 
     #[test]
