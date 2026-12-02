@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { sql, databaseConfigured } from "@/lib/db";
 import { currentUnit } from "@/lib/unit";
 import { parseTallies } from "@/lib/quality/tallies";
+import { ensurePageCountTables } from "@/lib/quality/page-count-tables";
 
 /**
  * Anonymous page counts and usefulness answers, sent in batches by the front door that serves the pages.
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
   const tallies = parseTallies(body);
   if (!tallies) return Response.json({ error: "Invalid counts." }, { status: 400 });
   const unit = currentUnit().id, db = sql();
+  try { await ensurePageCountTables(db); } catch { return Response.json({ error: "Counts are temporarily unavailable." }, { status: 503 }); }
   await db.begin(async (tx) => {
     for (const row of tallies.visits) await tx`insert into page_visits(month,unit,target,visits) values(date_trunc('month',current_date)::date,${unit},${row.target},${row.count})
       on conflict(month,unit,target) do update set visits=page_visits.visits+excluded.visits`;
