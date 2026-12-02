@@ -10,17 +10,23 @@ export const dynamic = "force-dynamic";
 /**
  * Owner decision 2026-11-29: people arrive here first, by the web address or the QR code, with no sign-in.
  * "Open" goes to the landing page; "What’s in it for you" explains the benefit first.
- * No words are placed on the picture, so it can be changed later without remaking anything.
+ *
+ * Owner decision 2026-12-01: the opening is the department mark on white above a navy band carrying the
+ * application's name and the tagline, replacing the photograph. The name is real text in the band, not
+ * part of a picture, so it reads aloud, translates, and stays sharp at any size.
  */
 export default function WelcomePage() {
   const unit = currentUnit();
   return <div className="pac-welcome">
-    <header className="pac-welcome-band">
-      <Image className="pac-welcome-logo" src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" priority />
-      <h1>{unit.name}</h1>
-      <p>A place to learn, plan and act.</p>
+    <header className="pac-welcome-head">
+      <div className="pac-welcome-mark">
+        <Image className="pac-welcome-logo" src="/images/dhs-logo.png" width={638} height={136} alt="Minnesota Department of Human Services" priority />
+      </div>
+      <div className="pac-welcome-band">
+        <h1>{unit.name}</h1>
+        <p>A place to learn, plan and act.</p>
+      </div>
     </header>
-    <Image className="pac-welcome-picture" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority sizes="100vw" />
     <div className="pac-welcome-body">
       <ul className="pac-welcome-benefits">
         <li><strong>Help with what’s in front of you</strong><span>A meeting, a decision or a conversation.</span></li>
