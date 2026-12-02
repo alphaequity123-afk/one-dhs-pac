@@ -1,22 +1,52 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-/** Optional device speech. It is not presented as a recorded or approved narrator voice. */
+import { KellySpeaker } from "@/components/ask-speech";
+
+/**
+ * Reads the core teaching aloud in John's voice (owner, 2026-12-02). This used to use the browser's own speech,
+ * which reads in whatever robotic voice the phone or computer has. John is one of the program's approved voices and
+ * is asked for by name through the program's voice route. If he cannot be reached the page says so; it never falls
+ * back to the device voice. The buttons are the ones the page always had.
+ */
+type Reading = "Stopped" | "Starting" | "Reading" | "Paused" | "Unavailable";
+
 export function LeadershipReadAloud({ text }: { text: string }) {
-  const [available, setAvailable] = useState(false); const [state, setState] = useState("Stopped");
-  const active = useRef(false); const remaining = useRef<string[]>([]); const generation = useRef(0);
-  useEffect(() => { setAvailable("speechSynthesis" in window); return () => { active.current = false; generation.current++; if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }; }, []);
-  function next(token: number) {
-    if (token !== generation.current) return;
-    const paragraph = remaining.current.shift();
-    if (!paragraph || !active.current) { active.current = false; setState("Stopped"); return; }
-    const utterance = new SpeechSynthesisUtterance(paragraph); utterance.lang = "en-US";
-    utterance.onend = () => next(token); utterance.onerror = () => { if (token !== generation.current) return; active.current = false; setState("Reading unavailable. The full text is below."); };
-    window.speechSynthesis.speak(utterance);
-  }
+  const [state, setState] = useState<Reading>("Stopped");
+  const speaker = useRef<KellySpeaker | null>(null);
+
+  useEffect(() => {
+    speaker.current = new KellySpeaker(
+      speaking => setState(was => (speaking ? "Starting" : was === "Unavailable" ? was : "Stopped")),
+      () => setState("Unavailable"),
+      "john",
+      () => setState(was => (was === "Starting" ? "Reading" : was)),
+    );
+    return () => { speaker.current?.stop(); speaker.current = null; };
+  }, []);
+
   function play() {
-    const token = ++generation.current;
-    window.speechSynthesis.cancel(); document.querySelectorAll<HTMLMediaElement>("audio,video").forEach(media => media.pause()); active.current = true; remaining.current = text.split(/\n\n+/); setState("Reading"); next(token);
+    const voice = speaker.current;
+    if (!voice) return;
+    document.querySelectorAll<HTMLMediaElement>("audio,video").forEach(media => media.pause());
+    // A reading is something the person asked to hear, so a phone's ringer switch does not silence it.
+    try { const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (session) session.type = "playback"; } catch { /* not offered here */ }
+    voice.unlock();
+    setState("Starting");
+    void voice.speak(text);
   }
-  if (!available) return <p>The complete teaching is available as text below.</p>;
-  return <div><p>Read the core teaching aloud using your device's voice. The text below is the same teaching.</p><div className="development-actions"><button type="button" onClick={play}>Read teaching aloud</button><button type="button" disabled={state !== "Reading" && state !== "Paused"} onClick={() => { if (state === "Paused") { window.speechSynthesis.resume(); setState("Reading"); } else { window.speechSynthesis.pause(); setState("Paused"); } }}>{state === "Paused" ? "Resume reading" : "Pause reading"}</button><button type="button" onClick={() => { active.current = false; generation.current++; remaining.current = []; window.speechSynthesis.cancel(); setState("Stopped"); }}>Stop reading</button></div><p role="status">{state}</p></div>;
+  function pauseOrResume() {
+    if (state === "Paused") { speaker.current?.resume(); setState("Reading"); }
+    else { speaker.current?.pause(); setState("Paused"); }
+  }
+  function stop() { speaker.current?.stop(); setState("Stopped"); }
+
+  return <div>
+    <p>Hear the core teaching read aloud. The text below is the same teaching.</p>
+    <div className="development-actions">
+      <button type="button" onClick={play}>Read teaching aloud</button>
+      <button type="button" disabled={state !== "Reading" && state !== "Paused"} onClick={pauseOrResume}>{state === "Paused" ? "Resume reading" : "Pause reading"}</button>
+      <button type="button" onClick={stop}>Stop reading</button>
+    </div>
+    <p role="status">{state === "Unavailable" ? "Reading unavailable. The full text is below." : state}</p>
+  </div>;
 }
