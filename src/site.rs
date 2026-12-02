@@ -62,6 +62,8 @@ pub struct Site {
     pub http: reqwest::Client,
     /// Photo corrections applied when a page is served (see photo_fix.rs).
     photo_fix: crate::photo_fix::PhotoFix,
+    /// Anonymous page counts and the optional usefulness question (see tally.rs).
+    pub tally: crate::tally::Tally,
 }
 
 /// Where the search index cut a resource's text.
@@ -239,7 +241,9 @@ impl Site {
         let http = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).connect_timeout(Duration::from_secs(10)).build().expect("http client");
         let photo_fix = crate::photo_fix::PhotoFix::load(&root);
         tracing::info!("photo corrections: {}", photo_fix.corrections());
-        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http, photo_fix }
+        let tally = crate::tally::Tally::from_env();
+        tracing::info!("anonymous page counts: {}", if tally.enabled() { "on" } else { "off" });
+        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http, photo_fix, tally }
     }
 
     pub fn pages(&self) -> usize {
@@ -262,6 +266,20 @@ impl Site {
         doc.text.clone()
     }
 
+    /// One anonymous count when a person opens a published page (see tally.rs). Redirects, missing pages,
+    /// files and background requests are not counted.
+    fn count_visit(&self, path: &str, entry: &Entry, method: &Method, headers: &HeaderMap) {
+        if let Entry::Page { status: 200, kind, .. } = entry {
+            if method == Method::GET && self.types.get(*kind).is_some_and(|k| k.starts_with("text/html")) {
+                self.tally.visit(path, headers);
+            }
+        }
+    }
+
+    pub fn main_origin(&self) -> &str {
+        &self.main_origin
+    }
+
     fn entry_response(&self, path: &str, entry: &Entry) -> Response {
         match entry {
             Entry::Redirect { status, to } => Response::builder()
@@ -273,7 +291,7 @@ impl Site {
             Entry::Page { status, kind, pack, chunk, offset, len } => match self.body(*pack, *chunk, *offset, *len) {
                 Ok(body) => {
                     let kind_name = self.types.get(*kind).map(String::as_str).unwrap_or("");
-                    let body = if kind_name.starts_with("text/html") { crate::page_copy::inject(path, crate::page_ask::inject(path, self.photo_fix.apply(path, self.localize(body)))) } else { body };
+                    let body = if kind_name.starts_with("text/html") { crate::page_pulse::inject(path, self.tally.enabled(), crate::page_copy::inject(path, crate::page_ask::inject(path, self.photo_fix.apply(path, self.localize(body))))) } else { body };
                     Response::builder()
                     .status(StatusCode::from_u16(*status).unwrap_or(StatusCode::OK))
                     .header(header::CONTENT_TYPE, self.types.get(*kind).map(String::as_str).unwrap_or("text/html; charset=utf-8"))
@@ -528,6 +546,22 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
                 Err(_) => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "error": "Feedback is temporarily unavailable." }))).into_response(),
             };
         }
+        // The optional "How useful was this for your work?" answer: a page address and one of three answers.
+        if raw_path == "/api/quality/pulse" {
+            let host = text("x-forwarded-host").split(',').next().unwrap_or("").trim().to_string();
+            let host = if host.is_empty() { text("host").to_string() } else { host };
+            let same_site = headers.get(header::ORIGIN).and_then(|v| v.to_str().ok()).and_then(|o| o.split("://").nth(1)).is_some_and(|o| o.eq_ignore_ascii_case(&host));
+            if !same_site {
+                return (StatusCode::FORBIDDEN, Json(json!({ "error": "Answer from this application." }))).into_response();
+            }
+            let body = axum::body::to_bytes(request.into_body(), 1024).await.unwrap_or_default();
+            return match site.tally.answer(&body, &headers) {
+                Ok(()) => Response::builder().header(header::CONTENT_TYPE, "application/json").header(header::CACHE_CONTROL, "no-store").body(Body::from("{\"saved\":true}")).unwrap(),
+                Err("busy") => (StatusCode::TOO_MANY_REQUESTS, Json(json!({ "error": "Please wait before answering again." }))).into_response(),
+                Err("off") => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "error": "This question is not available right now." }))).into_response(),
+                Err(_) => (StatusCode::BAD_REQUEST, Json(json!({ "error": "Choose one of the answers." }))).into_response(),
+            };
+        }
         return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "error": "This tool is not available in this copy of the program yet." }))).into_response();
     }
     if method != Method::GET && method != Method::HEAD {
@@ -632,6 +666,7 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
     }
     let key = if query.is_empty() { path.clone() } else { let q = sorted_query(&query); if q.is_empty() { path.clone() } else { format!("{path}?{q}") } };
     if let Some(entry) = site.entries.get(&key) {
+        site.count_visit(&path, entry, &method, &headers);
         return site.entry_response(&path, entry);
     }
     // A question handed to Ask in its address is carried into the page and asked once, as the page itself does.
@@ -644,6 +679,7 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
     }
     if key != path {
         if let Some(entry) = site.entries.get(&path) {
+            site.count_visit(&path, entry, &method, &headers);
             return site.entry_response(&path, entry);
         }
     }
