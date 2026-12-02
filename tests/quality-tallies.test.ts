@@ -49,3 +49,16 @@ describe('the tables the application adds for itself',()=>{
     expect(PAGE_COUNT_TABLES).toBe(readFileSync(new URL('../supabase/migrations/0017_anonymous_page_counts.sql',import.meta.url),'utf8'));
   });
 });
+
+describe('tables added by the database owner',()=>{
+  it('are used without trying to create anything',async()=>{
+    const {ensurePageCountTables}=await import('../lib/quality/page-count-tables');
+    const statements:string[]=[];
+    const tx=(strings:TemplateStringsArray)=>{statements.push(strings.join('?'));return Promise.resolve([{ready:true}]);};
+    (tx as unknown as {unsafe:(q:string)=>Promise<unknown>}).unsafe=(q:string)=>{statements.push(q);return Promise.resolve([]);};
+    const db={begin:async(fn:(t:typeof tx)=>Promise<void>)=>fn(tx)};
+    await ensurePageCountTables(db as never);
+    expect(statements).toHaveLength(1);
+    expect(statements[0]).toContain('to_regclass');
+  });
+});
