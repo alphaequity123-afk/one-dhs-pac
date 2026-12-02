@@ -14,12 +14,16 @@ let ready: Promise<void> | undefined;
 export function ensurePageCountTables(db: postgres.Sql): Promise<void> {
   ready ??= db
     .begin(async (tx) => {
+      // Where the tables were added by the database owner, the application's own user may have no right to create
+      // tables at all, and PostgreSQL checks that right even for CREATE TABLE IF NOT EXISTS. So look first.
+      const [found] = await tx<Array<{ ready: boolean }>>`select to_regclass('page_visits') is not null and to_regclass('page_pulse') is not null as ready`;
+      if (found?.ready) return;
       await tx`select pg_advisory_xact_lock(hashtext('one-dhs-schema-migrations'))`;
       await tx.unsafe(PAGE_COUNT_TABLES);
       await tx`create table if not exists app_migrations (name text primary key, applied_at timestamptz not null default now())`;
       await tx`insert into app_migrations (name) values (${PAGE_COUNT_MIGRATION}) on conflict do nothing`;
     })
     .then(() => undefined)
-    .catch((error) => { ready = undefined; throw error; });
+    .catch((error) => { ready = undefined; console.error("page count tables are not available:", error instanceof Error ? error.message : error); throw error; });
   return ready;
 }
