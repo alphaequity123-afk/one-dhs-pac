@@ -3,6 +3,7 @@ mod forward;
 mod page_ask;
 mod page_copy;
 mod page_pulse;
+mod page_voice;
 mod photo_fix;
 mod site;
 mod tally;
@@ -52,6 +53,7 @@ async fn main() {
         .route("/dsd-api/ask", post(ask::api_ask_division))
         .route("/api/search", get(ask::api_search))
         .route("/api/ask/speak", post(ask::api_speak))
+        .route("/api/ask/read-aloud", post(ask::api_read_aloud))
         .route("/api/ask-attachment", post(ask::api_attachment))
         .fallback(site::serve)
         .layer(axum::extract::DefaultBodyLimit::max(21 * 1024 * 1024))

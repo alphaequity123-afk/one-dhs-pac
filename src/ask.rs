@@ -24,6 +24,8 @@ const DSD_EXTRA: &str = include_str!("ask_dsd_extra.txt");
 const METADATA: &str = "http://metadata.google.internal/computeMetadata/v1";
 const KELLY_URL: &str =
     "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech";
+const JOHN_URL: &str =
+    "https://alphaequity123-afk--one-dsd-john-live-voice-johnvoice-staff.modal.run/speech";
 const FAILED: &str = "An answer could not be completed. Please try again.";
 
 fn plain_client() -> &'static reqwest::Client {
@@ -1014,18 +1016,33 @@ pub async fn api_ask(State(state): State<Arc<Site>>, headers: HeaderMap, Json(bo
 
 /// Speaks an answer in the approved Kelly voice. The voice service accepts only this program's service identity.
 pub async fn api_speak(headers: HeaderMap, Json(body): Json<Value>) -> Response {
+    let voice = std::env::var("LIVE_VOICE_URL").unwrap_or_else(|_| KELLY_URL.into());
+    speak_in(headers, body, voice, "speak", 4000).await
+}
+
+/// Reads a page's text aloud. John reads when he is asked for by name, as the leadership teaching does (owner,
+/// 2026-12-02); any other request is read in the voice Ask speaks in.
+pub async fn api_read_aloud(headers: HeaderMap, Json(body): Json<Value>) -> Response {
+    let voice = if body["voice"].as_str() == Some("john") {
+        std::env::var("JOHN_VOICE_URL").unwrap_or_else(|_| JOHN_URL.into())
+    } else {
+        std::env::var("LIVE_VOICE_URL").unwrap_or_else(|_| KELLY_URL.into())
+    };
+    speak_in(headers, body, voice, "read-aloud", 10_000).await
+}
+
+async fn speak_in(headers: HeaderMap, body: Value, voice: String, bucket: &'static str, most: usize) -> Response {
     if !same_origin(&headers) {
         return StatusCode::FORBIDDEN.into_response();
     }
-    if !allowed(&headers, "speak", 40, Duration::from_secs(60)) {
+    if !allowed(&headers, bucket, 40, Duration::from_secs(60)) {
         return (StatusCode::TOO_MANY_REQUESTS, Json(json!({ "error": "busy" }))).into_response();
     }
     let text: String = body["text"].as_str().unwrap_or("").chars().map(|c| if c.is_control() && c != '\n' && c != '\t' { ' ' } else { c }).collect();
-    let text = clip(text.trim(), 4000);
+    let text = clip(text.trim(), most);
     if text.is_empty() {
         return (StatusCode::BAD_REQUEST, Json(json!({ "error": "text required" }))).into_response();
     }
-    let voice = std::env::var("LIVE_VOICE_URL").unwrap_or_else(|_| KELLY_URL.into());
     let unavailable = || (StatusCode::BAD_GATEWAY, Json(json!({ "error": "voice unavailable" }))).into_response();
     let Ok(base) = reqwest::Url::parse(&voice) else { return unavailable() };
     let audience = base.origin().ascii_serialization();
