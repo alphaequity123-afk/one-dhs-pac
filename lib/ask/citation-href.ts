@@ -1,10 +1,14 @@
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
 
 export const publishedEquityPolicy = DHS_EQUITY_POLICY_URL;
+/** A source from the web search run for this answer (owner, 2026-12-01). */
+export const isWebCitation = (citation: { slug: string; sourceUrl?: string | null }) => /^web-\d+$/.test(citation.slug) && /^https?:\/\//.test(citation.sourceUrl ?? "");
 export const isEquityPolicyCitation = (slug: string) => slug === DHS_EQUITY_POLICY_SLUG;
 
 /** The database summary can predate the current policy reading. Link staff to the published document. */
 export function askCitationHref(citation: { slug: string; sourceUrl?: string | null }): string {
+  // A web source found for this answer opens the page it came from.
+  if (isWebCitation(citation)) return citation.sourceUrl!;
   if (!isEquityPolicyCitation(citation.slug)) return `/r/${citation.slug}`;
   const addressedPage = citation.sourceUrl?.slice(publishedEquityPolicy.length);
   if (citation.sourceUrl?.startsWith(publishedEquityPolicy) && /^#page=[1-9][0-9]*$/.test(addressedPage ?? "")) {
