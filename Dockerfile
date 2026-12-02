@@ -29,11 +29,6 @@ COPY --from=dsdweb /app/.next/static /app/site/dsd/_next/static
 COPY --from=dsdweb /app/public /app/site/dsd/public
 COPY --from=dhsweb /app/.next/static /app/site/dhs/_next/static
 COPY --from=dhsweb /app/public /app/site/dhs/public
-# Owner, 2026-12-02: the repaired podcasts, with the clicks at speaker changes gone and the two voices
-# levelled, laid over the copies the pinned web images carry. Same 52 paths in both units; nothing else in
-# public/ is touched. Drop these two lines once the web images are rebuilt from branches that carry them.
-COPY audio-fix/learning-media /app/site/dsd/public/learning-media
-COPY audio-fix/learning-media /app/site/dhs/public/learning-media
 
 USER pac
 ENV PORT=8080
