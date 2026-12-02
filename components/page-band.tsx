@@ -10,7 +10,7 @@ export function PageBand({ title, lead, image, children }: { title: ReactNode; l
     <header className={image ? "pac-band" : "pac-band pac-band--text-only"}>
       <div className="pac-band-text">
         <h1>{title}</h1>
-        <p>{lead}</p>
+        {lead ? <p>{lead}</p> : null}
       </div>
       {image ? <Image className="pac-band-picture" src={image} alt="" width={1600} height={1000} sizes="(max-width: 800px) 100vw, 50vw" priority /> : null}
     </header>
