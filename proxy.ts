@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { forwardDestination } from "@/lib/forward-address";
 
 /**
  * Marks every request that passes through this front door. Pages this app does not own are fetched from the
@@ -6,6 +7,16 @@ import { NextResponse, type NextRequest } from "next/server";
  * people who open its old address directly to this site without breaking the pages it still supplies.
  */
 export function proxy(request: NextRequest) {
+  // One DSD's own address (PAC_FORWARD_ORIGIN): page visits on any other address move to the same page there.
+  const forward = forwardDestination({
+    method: request.method,
+    host: request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host,
+    pathname: request.nextUrl.pathname,
+    search: request.nextUrl.search,
+    header: name => request.headers.get(name),
+    hasCookie: name => request.cookies.has(name),
+  });
+  if (forward) return NextResponse.redirect(forward, 308);
   const headers = new Headers(request.headers);
   headers.set("x-one-dsd-front-door", "1");
   // A person arriving at the bare address sees the welcome page first (owner, 2026-11-29). "Open" there remembers
