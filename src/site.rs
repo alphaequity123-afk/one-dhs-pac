@@ -64,6 +64,8 @@ pub struct Site {
     photo_fix: crate::photo_fix::PhotoFix,
     /// Anonymous page counts and the optional usefulness question (see tally.rs).
     pub tally: crate::tally::Tally,
+    /// One DSD's own address, when page visits on other addresses move there (see forward.rs).
+    forward_origin: Option<String>,
 }
 
 /// Where the search index cut a resource's text.
@@ -243,7 +245,8 @@ impl Site {
         tracing::info!("photo corrections: {}", photo_fix.corrections());
         let tally = crate::tally::Tally::from_env();
         tracing::info!("anonymous page counts: {}", if tally.enabled() { "on" } else { "off" });
-        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http, photo_fix, tally }
+        let forward_origin = crate::forward::origin(std::env::var("FORWARD_ORIGIN").ok());
+        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http, photo_fix, tally, forward_origin }
     }
 
     pub fn pages(&self) -> usize {
@@ -566,6 +569,11 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
     }
     if method != Method::GET && method != Method::HEAD {
         return StatusCode::METHOD_NOT_ALLOWED.into_response();
+    }
+
+    // One DSD's own address (FORWARD_ORIGIN): a page visit on any other address moves to the same page there.
+    if let Some(to) = crate::forward::destination(site.forward_origin.as_deref(), &headers, &raw_path, &query) {
+        return Response::builder().status(StatusCode::PERMANENT_REDIRECT).header(header::LOCATION, to).header(header::CACHE_CONTROL, "no-store").body(Body::empty()).unwrap();
     }
 
     // The browser's page scripts ask for partial page data when a link is followed. This server answers with
