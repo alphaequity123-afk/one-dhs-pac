@@ -62,6 +62,8 @@ pub struct Site {
     pub http: reqwest::Client,
     /// Photo corrections applied when a page is served (see photo_fix.rs).
     photo_fix: crate::photo_fix::PhotoFix,
+    /// One DSD's own address, when page visits on other addresses move there (see forward.rs).
+    forward_origin: Option<String>,
 }
 
 /// Where the search index cut a resource's text.
@@ -239,7 +241,8 @@ impl Site {
         let http = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).connect_timeout(Duration::from_secs(10)).build().expect("http client");
         let photo_fix = crate::photo_fix::PhotoFix::load(&root);
         tracing::info!("photo corrections: {}", photo_fix.corrections());
-        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http, photo_fix }
+        let forward_origin = crate::forward::origin(std::env::var("FORWARD_ORIGIN").ok());
+        Site { unit, root, types, packs, entries, docs, words, search_page, media_origin, main_origin, sister, http, photo_fix, forward_origin }
     }
 
     pub fn pages(&self) -> usize {
@@ -532,6 +535,11 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
     }
     if method != Method::GET && method != Method::HEAD {
         return StatusCode::METHOD_NOT_ALLOWED.into_response();
+    }
+
+    // One DSD's own address (FORWARD_ORIGIN): a page visit on any other address moves to the same page there.
+    if let Some(to) = crate::forward::destination(site.forward_origin.as_deref(), &headers, &raw_path, &query) {
+        return Response::builder().status(StatusCode::PERMANENT_REDIRECT).header(header::LOCATION, to).header(header::CACHE_CONTROL, "no-store").body(Body::empty()).unwrap();
     }
 
     // The browser's page scripts ask for partial page data when a link is followed. This server answers with
