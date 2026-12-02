@@ -11,21 +11,19 @@ export const dynamic = "force-dynamic";
  * Owner decision 2026-11-29: people arrive here first, by the web address or the QR code, with no sign-in.
  * "Open" goes to the landing page; "What’s in it for you" explains the benefit first.
  *
- * Owner decision 2026-12-01: the opening is the department mark on white above a navy band carrying the
- * application's name and the tagline, replacing the photograph. The name is real text in the band, not
- * part of a picture, so it reads aloud, translates, and stays sharp at any size.
+ * Owner decision 2026-12-01: the opening is the department's own slide, which he supplied: the mark on
+ * white, a navy band on the slide's centre carrying this application's name with the tagline beneath it,
+ * and grey from the band to the foot. One slide per application. The photograph is gone.
  */
 export default function WelcomePage() {
   const unit = currentUnit();
   return <div className="pac-welcome">
     <header className="pac-welcome-head">
-      <div className="pac-welcome-mark">
-        <Image className="pac-welcome-logo" src="/images/dhs-logo.png" width={638} height={136} alt="Minnesota Department of Human Services" priority />
-      </div>
-      <div className="pac-welcome-band">
-        <h1>{unit.name}</h1>
-        <p>A place to learn, plan and act.</p>
-      </div>
+      {/* The owner's own department slide. The heading is kept for structure and for screen readers;
+          it is not shown, because the slide already carries the name. */}
+      <h1 className="pac-sr-only">{unit.name}</h1>
+      <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={825}
+        alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
     </header>
     <div className="pac-welcome-body">
       <ul className="pac-welcome-benefits">
