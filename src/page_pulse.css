@@ -1,0 +1,8 @@
+.pac-pulse{margin:2.5rem 0 1rem;padding:1.25rem 0 0;border-top:1px solid currentColor;border-top-color:rgba(0,0,0,.15);max-width:48rem}
+.pac-pulse h2{font-size:1.2rem;font-weight:700;margin:0 0 .35rem}
+.pac-pulse-note{margin:0 0 .8rem;font-size:.95rem}
+.pac-pulse-choices{display:flex;flex-wrap:wrap;gap:.6rem}
+.pac-pulse-choices button{min-height:44px}
+.pac-pulse-status{margin:.7rem 0 0;min-height:1.5em}
+.pac-footer-privacy{margin:.6rem 0 0;font-size:.9rem}
+@media print{.pac-pulse{display:none!important}}
