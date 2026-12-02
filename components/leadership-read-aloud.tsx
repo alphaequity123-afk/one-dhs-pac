@@ -42,11 +42,11 @@ export function LeadershipReadAloud({ text }: { text: string }) {
 
   return <div>
     <p>Hear the core teaching read aloud. The text below is the same teaching.</p>
-    <div className="development-actions">
-      <button type="button" onClick={play}>Read teaching aloud</button>
-      <button type="button" disabled={state !== "Reading" && state !== "Paused"} onClick={pauseOrResume}>{state === "Paused" ? "Resume reading" : "Pause reading"}</button>
-      <button type="button" onClick={stop}>Stop reading</button>
+    <div className="development-actions development-voice">
+      <button type="button" onClick={play}>Listen</button>
+      <button type="button" disabled={state !== "Reading" && state !== "Paused"} onClick={pauseOrResume}>{state === "Paused" ? "Resume" : "Pause"}</button>
+      <button type="button" onClick={stop}>Stop</button>
     </div>
-    <p role="status">{state === "Unavailable" ? "Reading unavailable. The full text is below." : state}</p>
+    <p role="status" className="development-voice-status">{state === "Unavailable" ? "Reading unavailable. The full text is below." : state}</p>
   </div>;
 }
