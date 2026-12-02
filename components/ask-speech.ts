@@ -34,7 +34,8 @@ export class KellySpeaker {
   private abort: AbortController | null = null;
   private epoch = 0;
   private speaking = false;
-  constructor(private onState: (speaking: boolean) => void, private onError: () => void) {}
+  /** `voice` names another approved voice for the reading: "john" reads the leadership teaching (owner, 2026-12-02). */
+  constructor(private onState: (speaking: boolean) => void, private onError: () => void, private voice?: "john", private onStart?: () => void) {}
 
   /** Call from a click or key press so the browser allows sound. */
   unlock() { if (!this.context) this.context = new AudioContext(); void this.context.resume(); }
@@ -46,6 +47,10 @@ export class KellySpeaker {
     this.sources.clear();
     this.set(false);
   }
+
+  /** Holds the reading where it is; `resume` carries on from the same word. */
+  pause() { void this.context?.suspend(); }
+  resume() { void this.context?.resume(); }
 
   private set(on: boolean) { if (this.speaking !== on) { this.speaking = on; this.onState(on); } }
 
@@ -79,14 +84,16 @@ export class KellySpeaker {
       }
       if (!go) return;
       playing = true;
+      if (epoch === this.epoch) this.onStart?.();
       for (const audio of ready.splice(0)) schedule(audio);
     };
     try {
-      const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: clean }), signal: control.signal };
-      let reply = await fetch("/api/ask/speak", request);
+      const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(this.voice ? { text: clean, voice: this.voice } : { text: clean }), signal: control.signal };
+      // A named voice is asked for only from the voice route that knows it by name, so it is never answered in another voice.
+      let reply = await fetch(this.voice ? "/api/ask/read-aloud" : "/api/ask/speak", request);
       // Where this app has no voice key of its own (the Railway sites), the division program's voice route, reached
       // through the same site, reads the answer in the same Kelly voice with the key it already holds.
-      if (!reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
+      if (!this.voice && !reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder();
       let buffer = "";
