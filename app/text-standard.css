@@ -1,0 +1,16 @@
+/* Text standard (owner, 2026-12-01 and 2026-12-02): headings and bold text in DHS navy (#003865), following the
+   MN Accessible Document Reference Guide. Colour of text only: no font, size, weight, spacing, line height, shape
+   or background changes. Id-weighted so it wins over older page styles, but never !important, so text that sits on
+   a dark band and is set white with !important stays white. Text inside links, buttons, tabs, summaries and the
+   dark bands listed here keeps its own colour. */
+html body:not(#ts1):not(#ts2):not(#ts3):not(#ts4):not(#ts5):not(#ts6) :is(main, [role="main"])
+  :is(h1, h2, h3, h4, h5, h6, strong, b):not(:is(
+    a, button, summary, label, footer, [role="tab"], [role="button"], .button, .btn, .sr-only,
+    .pac-band, .pac-welcome-band, .agency-strip, .community-program-band, #connections,
+    .text-white, [class*="text-white"], [class*="bg-navy"], [class*="ask-panel"],
+    [class*="directoryBanner"], [class*="atlasNav"], [class*="areaChooser"], [class*="shareBanner"],
+    [class*="start"][class*="hero"] .page-intro, .is-current, .lo-caption, .pilot-date,
+    [class*="eyebrow"], [class*="kicker"]
+  ) *):not([class*="eyebrow"], [class*="kicker"], .sr-only) {
+  color: #003865;
+}
