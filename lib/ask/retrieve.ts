@@ -42,7 +42,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   if(!options.collections?.length&&!options.tiers?.length){const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false};}
   let vector: number[] | null = null;
   if (aiConfigured()) {
-    try { [vector] = await embed([question]); } catch (error) { console.error("question embedding failed; keyword search only", error); }
+    try { [vector] = await embed([question], "query"); } catch (error) { console.error("question embedding failed; keyword search only", error); }
   }
   const rows = await db<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;

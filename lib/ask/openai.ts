@@ -1,4 +1,8 @@
 import "server-only";
+import { VERTEX_MODELS, vertexConfigured, vertexEmbed, vertexRespond, vertexRespondStream, vertexSelected } from "./vertex";
+
+// The rest of the application imports from this file. AI_PROVIDER=vertex sends the same calls to
+// Google instead (lib/ask/vertex.ts).
 
 const BASE = "https://api.openai.com/v1";
 
@@ -9,14 +13,14 @@ function key(): string {
 }
 
 export function aiConfigured(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY);
+  return vertexSelected() ? vertexConfigured() : Boolean(process.env.OPENAI_API_KEY);
 }
 
 export const MODELS = {
-  embedding: () => process.env.EMBEDDING_MODEL || "text-embedding-3-small",
+  embedding: () => vertexSelected() ? VERTEX_MODELS.embedding() : process.env.EMBEDDING_MODEL || "text-embedding-3-small",
   // The same current model the One DSD program uses; it reads about 1,050,000 tokens in one request.
-  answer: () => process.env.ASK_MODEL || "gpt-5.6-sol",
-  rerank: () => process.env.RERANK_MODEL || "gpt-4.1-mini",
+  answer: () => vertexSelected() ? VERTEX_MODELS.answer() : process.env.ASK_MODEL || "gpt-5.6-sol",
+  rerank: () => vertexSelected() ? VERTEX_MODELS.rerank() : process.env.RERANK_MODEL || "gpt-4.1-mini",
 };
 
 async function post<T>(path: string, body: unknown, timeoutMs: number): Promise<T> {
@@ -33,8 +37,9 @@ async function post<T>(path: string, body: unknown, timeoutMs: number): Promise<
   return response.json() as Promise<T>;
 }
 
-export async function embed(texts: string[]): Promise<number[][]> {
+export async function embed(texts: string[], kind: "query" | "document" = "document"): Promise<number[][]> {
   if (!texts.length) return [];
+  if (vertexSelected()) return vertexEmbed(texts, kind);
   const result = await post<{ data: Array<{ index: number; embedding: number[] }> }>("/embeddings", { model: MODELS.embedding(), input: texts.map(t => t.slice(0, 24_000)) }, 60_000);
   return result.data.sort((a, b) => a.index - b.index).map(row => row.embedding);
 }
@@ -47,6 +52,7 @@ function replyText(reply: ResponsesReply): string {
 }
 
 export async function respond(options: { model: string; instructions: string; input: string; json?: boolean; maxOutputTokens?: number; timeoutMs?: number }): Promise<string> {
+  if (vertexSelected()) return vertexRespond(options);
   const reply = await post<ResponsesReply>("/responses", {
     model: options.model,
     instructions: options.instructions,
@@ -63,6 +69,7 @@ export async function respond(options: { model: string; instructions: string; in
  * `onStart` fires once, before the first words, each time an attempt begins producing text.
  */
 export async function respondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; onDelta: (text: string) => void }): Promise<string> {
+  if (vertexSelected()) return vertexRespondStream(options);
   const response = await fetch(`${BASE}/responses`, {
     method: "POST",
     headers: { authorization: `Bearer ${key()}`, "content-type": "application/json" },

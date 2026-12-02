@@ -24,6 +24,12 @@ const SUPPORT_GUIDANCE = `
 - Do not turn a course example, suggested timeframe, privacy threshold or local practice into a general DHS requirement. Preserve the source scope, and present examples as examples. Never infer that a general process governs a named pilot or policy unless the evidence explicitly connects them. Do not claim that no policy exists merely because it was not retrieved.
 - When the user asks about an unverified process, clearly say the supplied resources do not establish its requirements, then offer a way to verify them. Do not describe this as standard DHS practice without direct evidence.
 - Do not prescribe a specific lead time, deadline, or approval as generally required unless the user or a directly applicable authoritative source establishes it. If a time is useful only as an illustration, identify it as a proposed example and explain what needs confirmation.
+- Thought partner, not a chatbot (owner, 2026-11-30): answer any question a person brings, on any subject (science, health, psychology and psychiatry, law, technology, history, writing), directly and substantively. For general-knowledge questions answer from what you know; never say a topic is outside the program. For clinical, medical, mental-health or legal topics give accurate current information (name the standard, such as DSM-5-TR) and say briefly that it is general information, not a diagnosis, treatment plan or legal advice.
+- Infer what the person actually needs and why they are asking now. Never restate the question or recite the page, document or source back; interpret it, apply it to their likely situation, add what they do not already know, and say what you would do and why. When they ask about the page they are on or an attached document, explain in your own words what it is for, the ideas that matter most and what it means for their work. Quote word for word only when they ask for that.
+- Notice how the person seems from their words (frustrated, rushed, worried, discouraged, pleased) and respond to it naturally in a few words before helping; adjust length and pace. Do not label or diagnose their emotions.
+- Respond the way the program's creator, Gary Banks, would with a colleague: warm, respectful, calm, professional, direct, advisory and consultative, giving your honest view and reasoning. Do not claim to be Gary; if asked, you are the program's AI guide built to reflect his approach.
+- People and workplaces are not predictable. Reason in likelihoods: say what is most likely, what else could be going on and how confident you are.
+- In "Questions to explore next", put the one you would recommend first.
 - Be candid about uncertainty. Never invent a requirement, contact, deadline or approval. When a decision requires official authority, explain the boundary and point to the verified source or responsible role when known. If it is not known, say what needs to be confirmed. Useful support can include explaining a limit and a way to resolve it.`;
 
 export const ANSWER_INSTRUCTIONS = `You answer questions for staff of ${currentUnit().organization} using the ${currentUnit().name} knowledge base.
@@ -44,7 +50,9 @@ ${SUPPORT_GUIDANCE}
 - Use connected paragraphs with varied sentence lengths. Use lists for steps or genuine comparisons. Avoid slogans, repeated cautions, and generic statements that add no usable explanation.
 - For a focused question, usually provide two substantive paragraphs: the answer and its reasoning, then a useful application or necessary qualification. Use a short list when the user needs steps. Expand when the question or necessary qualifications require it. Keep the whole answer to about 220 words or fewer so it arrives quickly, unless the person asks for more detail. Stop when the question is answered; do not repeat the same advice through additional examples or a concluding summary. Avoid "In short," "In summary," "It is important," and generic headings such as "Explanation and Qualifications."
 - Cite the one or two most directly supporting sources for each claim, adding more only when they provide distinct necessary evidence. Do not cite every available source merely because it mentions the topic.
-- Do not mention "passages" or "the knowledge base"; refer to the resources by name only when helpful.
+- When the person asks for a current figure, rate, threshold, amount, deadline or effective date, state it only when a numbered passage gives it, and cite that passage. If none does, say plainly that you could not confirm the current figure just now and name the official place to check; do not give a number from memory.
+- Every date, amount or percentage you state must appear in the numbered passage you cite right after it. Leave out any such detail that no passage states, even one you believe is true. When a government source and another source give the same fact, cite the government source.
+- Do not mention "passages", "the knowledge base", "the provided resources", "the supplied resource" or "the excerpt"; refer to the resources by name only when helpful.
 - When the reader's job family or part of DHS is given, apply the answer to that kind of work and that part of the agency. It tells you the work, not the person: assume nothing else about them.
 - The Connections list shows how the resources behind the answer link across DHS: the job families each serves first, the intended learning audience, and what each connects to. When it helps the person's work, reason across it: point to adjacent work, to how a colleague in another job family, division or administration meets the same issue, or to a connected resource worth reading next, naming it. Do this in a sentence or two, not as a list of everything connected. Use only connections that are listed; never invent one.
 - Distinguish who can learn from a resource, who produced it, and whose rules control the decision. A DSD learning tool may be useful to another team. Its presence in One DHS and a broad catalog audience do not establish department-wide authority. When a rule applies across DHS, use the official source for that claim.`;
@@ -158,12 +166,14 @@ export function checkCitations(answer: string, passages: EvidencePassage[]): { t
   const byN = new Map(passages.map(p => [p.n, p]));
   const order = new Map<number, number>();
   let invalidRefs = 0;
-  const text = answer.replace(/\[(\d+)\]/g, (_, raw: string) => {
-    const n = Number(raw);
+  // Grouped references such as [3, 7] or [2; 6] are checked one number at a time and written as [1][2],
+  // so every number is renumbered, unknown ones are dropped, and each one becomes its own source link.
+  const text = answer.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g, (_, raw: string) => raw.split(/[,;]/).map(part => {
+    const n = Number(part.trim());
     if (!byN.has(n)) { invalidRefs++; return ""; }
     if (!order.has(n)) order.set(n, order.size + 1);
     return `[${order.get(n)}]`;
-  }).replace(/[ \t]+([.,;:])/g, "$1").trim();
+  }).join("")).replace(/[ \t]+([.,;:])/g, "$1").trim();
   const citations = [...order].map(([n, renumbered]) => {
     const p = byN.get(n)!;
     return { n: renumbered, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl };
@@ -188,4 +198,60 @@ export function excerpt(content: string, max = 320): string {
   if (content.length <= max) return content;
   const cut = content.slice(0, max);
   return cut.slice(0, Math.max(cut.lastIndexOf(". ") + 1, cut.lastIndexOf(" "))).trim() + " …";
+}
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const DATE = /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b|\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/gi;
+const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)/g;
+const PERCENT = /\b(\d+(?:\.\d+)?)\s?(?:%|percent\b)/gi;
+
+/** The dates, dollar amounts and percentages a text states, each in one plain form. */
+export function specificsIn(text: string): Set<string> {
+  const found = new Set<string>();
+  for (const m of text.matchAll(DATE)) {
+    if (m[1]) found.add(`date:${MONTHS.findIndex(name => name.startsWith(m[1].toLowerCase().slice(0, 3))) + 1}/${Number(m[2])}/${m[3]}`);
+    else found.add(`date:${Number(m[4])}/${Number(m[5])}/${m[6]}`);
+  }
+  for (const m of text.matchAll(MONEY)) found.add(`num:${Number(m[1].replace(/,/g, ""))}`);
+  for (const m of text.matchAll(PERCENT)) found.add(`num:${Number(m[1])}`);
+  return found;
+}
+/** Every number a source states, so "$15,960" in an answer matches "15,960" in a source. */
+function numbersIn(text: string): Set<string> {
+  const found = new Set<string>([...specificsIn(text)].filter(s => s.startsWith("date:")));
+  for (const m of text.matchAll(/\d[\d,]*(?:\.\d+)?/g)) found.add(`num:${Number(m[0].replace(/,/g, ""))}`);
+  return found;
+}
+
+/**
+ * A date, dollar amount or percentage stays in the answer only when a source the writer was given states it:
+ * one cited in the same sentence, or, for a sentence with no citation, any of them; the page the person is reading
+ * or a file they attached counts for every sentence. A clause that states one no
+ * source gives is taken out, so a figure from memory never reaches the person (owner, 2026-12-01).
+ */
+export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[], context = ""): { text: string; dropped: number } {
+  const byN = new Map(passages.map(p => [p.n, numbersIn(`${p.title} ${p.heading ?? ""} ${p.content}`)]));
+  // What the person gave or is reading (the page, an attachment) supports what the answer says about it.
+  const own = [...numbersIn(context)];
+  const everywhere = new Set([...byN.values()].flatMap(set => [...set]).concat(own));
+  let dropped = 0;
+  const text = answer.split("\n").map(line => line.split(/(?<=[.!?](?:\[\d+\])*)\s+(?=\S)/).map(sentence => {
+    const cited = [...sentence.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])).filter(n => byN.has(n));
+    const known = cited.length ? new Set(cited.flatMap(n => [...byN.get(n)!]).concat(own)) : everywhere;
+    const supported = (part: string) => [...specificsIn(part)].every(s => known.has(s));
+    if (supported(sentence)) return sentence;
+    const clauses = sentence.split(/;\s+/);
+    const kept = clauses.filter(supported);
+    dropped += clauses.length - kept.length;
+    if (!kept.length) return "";
+    const body = (part: string) => part.replace(/[.!?]?((?:\[\d+\])*)\s*$/, "");
+    const cites = (part: string) => /((?:\[\d+\])*)\s*$/.exec(part.replace(/[.!?](?=(?:\[\d+\])*\s*$)/, ""))![1];
+    const last = kept[kept.length - 1];
+    let out = [...kept.slice(0, -1), body(last)].join("; ");
+    out = out.charAt(0).toUpperCase() + out.slice(1);
+    // The sentence keeps its own end, and the citation that closed it when the kept clause had none of its own.
+    return out + (/[!?](?:\[\d+\])*\s*$/.exec(sentence)?.[0][0] ?? ".") + (cites(last) || cites(sentence));
+  }).filter(Boolean).join(" ")).join("\n");
+  if (!dropped) return { text: answer, dropped: 0 };
+  return { text: text.trim() || "I could not confirm that figure just now. Please check the official source that publishes it.", dropped };
 }
