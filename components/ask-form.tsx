@@ -233,7 +233,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
               <span role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</span>
             </div> : null}
             {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
-              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommended</span> : null}{f}</button>)}</div> : null}
+              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommend</span> : null}{f}</button>)}</div> : null}
             {turn.outcome !== "writing" ? (() => { const guides = outreachNavigation(turn.question, turns[i - 1]?.question); return guides.length ? <ul className="ask-links" aria-label="Guides">{guides.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.title}</a></li>)}</ul> : null; })() : null}
             {turn.citations.length ? <details className="ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
               {c.slug === DHS_EQUITY_POLICY_SLUG
