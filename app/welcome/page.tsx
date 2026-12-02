@@ -24,14 +24,16 @@ export default function WelcomePage() {
       <h1 className="pac-sr-only">{unit.name}</h1>
       <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={531}
         alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
-      {/* The slide's grey, continued as real page area at the template's own proportion, so Open is a
-          working button and the code stays sharp. */}
-      <div className="pac-welcome-grey">
+      {/* The slide's grey, continued as real page area so Open is a button and the code stays sharp. */}
+      <div className="pac-welcome-grey"><div className="pac-welcome-grey-in">
         {/* A plain link, so the request reaches the server and the visit is remembered. */}
         <a className="pac-welcome-open" href="/?enter=1">Open</a>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="pac-welcome-qr" src={`/images/welcome/${unit.id}-qr.svg`} width={150} height={150} alt={`QR code that opens ${unit.name}`} />
-      </div>
+        <figure className="pac-welcome-qr">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/images/welcome/${unit.id}-qr.svg`} width={150} height={150} alt={`QR code that opens ${unit.name}`} />
+          <figcaption>Scan to open on your phone</figcaption>
+        </figure>
+      </div></div>
     </header>
     <p className="pac-welcome-owner">Property of Gary Banks</p>
   </div>;
