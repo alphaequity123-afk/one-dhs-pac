@@ -7,13 +7,28 @@
   var Context = window.AudioContext || window.webkitAudioContext;
   if (!section || !window.fetch || !Context || !window.MutationObserver) return;
 
+  // Listen, Pause, Stop: small and quiet (owner, 2026-12-02). The status is for screen readers only.
+  if (!document.getElementById("pac-page-voice-style")) {
+    var style = document.createElement("style");
+    style.id = "pac-page-voice-style";
+    style.textContent = ".development-voice{gap:.5rem!important;margin:.5rem 0 1rem!important}" +
+      "html body:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7) main .development-voice button{font-size:.9rem!important;line-height:1.2!important;min-height:34px!important;padding:.3rem .95rem!important}" +
+      ".development-voice-status{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}";
+    document.head.appendChild(style);
+  }
   var INTRO = "Hear the core teaching read aloud. The text below is the same teaching.";
   var state = "Stopped", context = null, sources = [], control = null, epoch = 0;
 
   function parts() {
     var buttons = section.querySelectorAll(".development-actions button");
-    if (buttons.length < 3 || buttons[0].textContent.indexOf("Read teaching aloud") < 0) return null;
-    var block = buttons[0].parentNode.parentNode;
+    if (buttons.length < 3) return null;
+    var row = buttons[0].parentNode;
+    if (!row.hasAttribute("data-pac-voice")) {
+      if (buttons[0].textContent.indexOf("Read teaching aloud") < 0) return null;
+      row.setAttribute("data-pac-voice", "");
+      row.classList.add("development-voice");
+    }
+    var block = row.parentNode;
     return { read: buttons[0], pause: buttons[1], stop: buttons[2], intro: block.querySelector("p"), status: block.querySelector('p[role="status"]') };
   }
 
@@ -26,7 +41,10 @@
     var p = parts();
     if (!p) return;
     write(p.intro, INTRO);
-    write(p.pause, state === "Paused" ? "Resume reading" : "Pause reading");
+    write(p.read, "Listen");
+    write(p.pause, state === "Paused" ? "Resume" : "Pause");
+    write(p.stop, "Stop");
+    if (p.status && !p.status.classList.contains("development-voice-status")) p.status.classList.add("development-voice-status");
     var off = state !== "Reading" && state !== "Paused";
     if (p.pause.disabled !== off) p.pause.disabled = off;
     write(p.status, state === "Unavailable" ? "Reading unavailable. The full text is below." : state);
