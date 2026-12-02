@@ -8,8 +8,8 @@
 substitutions:
   _PHASE: crawl1
   _BUCKET: gs://pac-export-757049950222
-  _DSD_WEB_IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dsd-pac-web:live-b3bead3
-  _DHS_WEB_IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dhs-pac-web:live-4d1bfea
+  _DSD_WEB_IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dsd-pac-web:live-6aebf2d
+  _DHS_WEB_IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dhs-pac-web:live-f26a6f9
 steps:
 - id: get
   name: gcr.io/cloud-builders/gsutil

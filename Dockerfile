@@ -1,8 +1,8 @@
 # One DHS and One DSD People, Access and Culture, served by one Rust program.
 # The pages are in site/ (exported from the published applications). Scripts, styles, pictures and media are
 # taken from the published application images and from the complete division program when the image is built.
-ARG DSD_WEB_IMAGE=us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dsd-pac-web:live-b3bead3
-ARG DHS_WEB_IMAGE=us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dhs-pac-web:live-4d1bfea
+ARG DSD_WEB_IMAGE=us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dsd-pac-web:live-6aebf2d
+ARG DHS_WEB_IMAGE=us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dhs-pac-web:live-f26a6f9
 
 FROM ${DSD_WEB_IMAGE} AS dsdweb
 FROM ${DHS_WEB_IMAGE} AS dhsweb
