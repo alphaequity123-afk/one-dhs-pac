@@ -22,18 +22,14 @@ export default function WelcomePage() {
       {/* The owner's own department slide. The heading is kept for structure and for screen readers;
           it is not shown, because the slide already carries the name. */}
       <h1 className="pac-sr-only">{unit.name}</h1>
-      <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={531}
-        alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
-      {/* The slide's grey, continued as real page area so Open is a button and the code stays sharp. */}
-      <div className="pac-welcome-grey"><div className="pac-welcome-grey-in">
-        {/* A plain link, so the request reaches the server and the visit is remembered. */}
+      <div className="pac-welcome-slide">
+        <Image className="pac-welcome-opening" src={`/images/welcome/opening-${unit.id}.webp`} width={1496} height={825}
+          alt={`${unit.name}. A place to learn, plan and act.`} priority sizes="100vw" />
+        {/* Both sit on the slide's own grey. A plain link, so the request reaches the server. */}
         <a className="pac-welcome-open" href="/?enter=1">Open</a>
-        <figure className="pac-welcome-qr">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/images/welcome/${unit.id}-qr.svg`} width={150} height={150} alt={`QR code that opens ${unit.name}`} />
-          <figcaption>Scan to open on your phone</figcaption>
-        </figure>
-      </div></div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pac-welcome-qr" src={`/images/welcome/${unit.id}-qr.svg`} width={150} height={150} alt={`QR code that opens ${unit.name}`} />
+      </div>
     </header>
     <p className="pac-welcome-owner">Property of Gary Banks</p>
   </div>;
