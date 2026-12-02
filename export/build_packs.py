@@ -1,9 +1,11 @@
 import json, re, os, sys, hashlib, html, random, subprocess, time, shutil
 from multiprocessing import Pool
 import zstandard as zstd
-C = "/tmp/crawl"; SITE = "/tmp/rustroot/site"
+C = os.environ.get("CRAWL_DIR", "/tmp/crawl"); SITE = os.environ.get("SITE_OUT", "/tmp/rustroot/site")
 UNITS = ("dsd", "dhs")
-PUBLIC = {u: f"/home/claude/wt-batch1-{u}/public" for u in UNITS}
+# Each unit's public folder, from the image the Dockerfile pins (files there are served as files, not pages).
+PUBLIC = {u: os.environ.get("PUBLIC_" + u.upper(), f"/home/claude/wt-batch1-{u}/public") for u in UNITS}
+for u in UNITS: assert os.path.isdir(PUBLIC[u]), PUBLIC[u]
 zone = json.load(open(f"{C}/zone/index.json")); zone.update(json.load(open(f"{C}/zone/api-index.json")))
 idx = {u: json.load(open(f"{C}/{u}/index2.json")) for u in UNITS}
 def text_type(t):
@@ -67,7 +69,7 @@ LIMIT = 40_000_000
 for pi, name in enumerate(blobs):
     keys = list(blobs[name]); parts = [(name, keys[i:i + 200]) for i in range(0, len(keys), 200)]
     by_hash = {}; chunk = 0; offset = 0; out = open(f"{SITE}/packs/{name}.{chunk:03}.bin", "wb"); raw_total = 0; t0 = time.time()
-    with Pool(2) as pool:
+    with Pool(int(os.environ.get("PACK_WORKERS", "2"))) as pool:
         for n, res in enumerate(pool.imap(squeeze, parts)):
             for key, digest, data, rawlen in res:
                 raw_total += rawlen

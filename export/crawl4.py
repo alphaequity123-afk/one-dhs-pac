@@ -3,7 +3,7 @@ import sys, re, json, hashlib, html, threading, time, os, glob
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, parse_qsl, urlencode
 import requests
-unit = sys.argv[1]; HOST = f"https://one-{unit}-pac-web-757049950222.us-central1.run.app"; OUT = f"/tmp/crawl/{unit}"
+unit = sys.argv[1]; HOST = os.environ.get("CR_HOST_" + unit.upper(), f"https://one-{unit}-pac-web-757049950222.us-central1.run.app"); OUT = os.environ.get("CRAWL_DIR", "/tmp/crawl") + f"/{unit}"
 idx = json.load(open(f"{OUT}/index2.json"))
 A = re.compile(r'<a\b[^>]*?\shref="(/ask\?[^"]+)"', re.I)
 keys = set()

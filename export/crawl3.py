@@ -3,7 +3,7 @@ import json, hashlib, threading, time, os
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 import requests
-ZONE = "https://dsd-web-production-3080eb48.up.railway.app"; OUT = "/tmp/crawl/zone"
+ZONE = os.environ.get("ZONE_SOURCE", "https://dsd-web-production-3080eb48.up.railway.app"); OUT = os.environ.get("CRAWL_DIR", "/tmp/crawl") + "/zone"
 zone = json.load(open(f"{OUT}/index.json"))
 S = threading.local()
 def sess():

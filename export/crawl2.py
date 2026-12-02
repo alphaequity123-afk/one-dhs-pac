@@ -3,11 +3,12 @@ import sys, re, json, hashlib, html, threading, time, os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlsplit, urljoin, parse_qsl, urlencode
 import requests
-ZONE = "https://dsd-web-production-3080eb48.up.railway.app"
+ZONE = os.environ.get("ZONE_SOURCE", "https://dsd-web-production-3080eb48.up.railway.app")
 CR = {u: f"https://one-{u}-pac-web-757049950222.us-central1.run.app" for u in ("dsd", "dhs")}
-OUT = "/tmp/crawl/zone"; os.makedirs(OUT, exist_ok=True)
-for u in CR: os.makedirs(f"/tmp/crawl/{u}", exist_ok=True)
-idx = {u: json.load(open(f"/tmp/crawl/{u}/index.json")) for u in CR}
+C = os.environ.get("CRAWL_DIR", "/tmp/crawl")
+OUT = f"{C}/zone"; os.makedirs(OUT, exist_ok=True)
+for u in CR: os.makedirs(f"{C}/{u}", exist_ok=True)
+idx = {u: json.load(open(f"{C}/{u}/index.json")) for u in CR}
 zone = json.load(open(f"{OUT}/index.json")) if os.path.exists(f"{OUT}/index.json") else {}
 S = threading.local()
 def sess():
@@ -37,7 +38,7 @@ def get(url):
 def google404(rec): return rec["s"] == 404 and "UTF-8" in rec.get("t", "")
 def skip(key):
     p = key.split("?")[0]
-    return p.startswith(("/api/", "/_next/", "/dsd-static/", "/dsd-api/", "/manage")) and p != "/manage/login"
+    return p.startswith(("/api/", "/_next/", "/dsd-static/", "/dsd-api/", "/manage"))
 per_path = {}
 def capped(key):
     if "?" not in key: return False
@@ -64,7 +65,7 @@ def work(kind, key):
         if n and not skip(n): found.add(n)
     elif r.status_code == 200:
         name = hashlib.sha1(key.encode()).hexdigest()[:20]
-        d = OUT if kind == "zone" else f"/tmp/crawl/{kind}"
+        d = OUT if kind == "zone" else f"{C}/{kind}"
         open(f"{d}/{name}", "wb").write(r.content); rec["f"] = name; rec["n"] = len(r.content)
         if "text/html" in ct: found = links(r.content.decode("utf-8", "replace"), key.split("?")[0])
     return kind, key, rec, found
@@ -79,6 +80,10 @@ def need(key, pool, pending):
                 seen.add((u, key)); pending.add(pool.submit(work, u, key))
         elif google404(rec) and key not in zone and ("zone", key) not in seen:
             seen.add(("zone", key)); pending.add(pool.submit(work, "zone", key))
+# The division program's own "page not found" page, served for every address neither unit nor the zone has.
+nf = get(ZONE + "/__not_found__")
+if not isinstance(nf, Exception) and nf.status_code == 404 and "dsd-static" in nf.text: open(f"{OUT}/notfound-page", "wb").write(nf.content)
+else: sys.exit("The division program's not-found page could not be fetched.")
 t0 = time.time(); done = 0
 with ThreadPoolExecutor(int(os.environ.get("WORKERS", "10"))) as pool:
     pending = set()
@@ -101,6 +106,6 @@ with ThreadPoolExecutor(int(os.environ.get("WORKERS", "10"))) as pool:
                 json.dump(zone, open(f"{OUT}/index.json", "w"))
             break
 json.dump(zone, open(f"{OUT}/index.json", "w"))
-for u in CR: json.dump(idx[u], open(f"/tmp/crawl/{u}/index2.json", "w"))
+for u in CR: json.dump(idx[u], open(f"{C}/{u}/index2.json", "w"))
 from collections import Counter
 print("FINISHED zone", len(zone), Counter(v["s"] for v in zone.values()), {u: len(idx[u]) for u in CR}, int(time.time()-t0), "s")

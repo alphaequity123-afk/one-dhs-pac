@@ -3,8 +3,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlsplit, urljoin, parse_qsl, urlencode
 import requests
 unit = sys.argv[1]
-HOST = f"https://one-{unit}-pac-web-757049950222.us-central1.run.app"
-OUT = f"/tmp/crawl/{unit}"; os.makedirs(OUT, exist_ok=True)
+HOST = os.environ.get("CR_HOST_" + unit.upper(), f"https://one-{unit}-pac-web-757049950222.us-central1.run.app")
+C = os.environ.get("CRAWL_DIR", "/tmp/crawl")
+OUT = f"{C}/{unit}"; os.makedirs(OUT, exist_ok=True)
 S = threading.local()
 def sess():
     if not hasattr(S, "s"):
@@ -36,7 +37,7 @@ seen = set(); per_path = {}
 lock = threading.Lock()
 def want(key):
     path = key.split("?")[0]
-    if path.startswith("/manage") and path != "/manage/login": return False
+    if path == "/manage" or path.startswith("/manage/"): return False   # never the management pages
     if path.startswith(("/api/", "/_next/")): return False
     if "?" in key:
         n = per_path.get(path, 0)
@@ -75,7 +76,11 @@ def work(key):
                 if n:
                     with lock: assets[n] = assets.get(n, 0) + 1
     return key, rec, found
-seeds = ["/", "/welcome", "/__not_found__"] + [l.strip() for l in open("/tmp/crawl/seeds.txt") if l.strip()]
+seeds = ["/", "/welcome", "/__not_found__"] + [l.strip() for l in open(os.environ.get("SEEDS", f"{C}/seeds.txt")) if l.strip()]
+def allowed(key):   # seeds are not capped per path, but never management pages or API addresses
+    path = key.split("?")[0]
+    return not (path == "/manage" or path.startswith(("/manage/", "/api/", "/_next/")))
+seeds = [s for s in seeds if allowed(s)]
 queue = []
 for s in seeds:
     if s not in seen: seen.add(s); queue.append(s)

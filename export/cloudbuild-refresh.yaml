@@ -1,0 +1,31 @@
+# Refresh the saved pages, one phase per build: crawl1, then crawl2, then packs. Scripts and seed lists are read
+# from the export bucket; each phase's results go back to it (run/<phase>/) and the next phase reads them.
+#   gcloud storage cp export/*.py export/*.sh gs://pac-export-757049950222/scripts/
+#   gcloud storage cp seeds-dsd.txt seeds-dhs.txt gs://pac-export-757049950222/seeds/   (one address per line: the
+#     previous site index's keys, so nothing served before is missed)
+#   gcloud builds submit --no-source --config=export/cloudbuild-refresh.yaml --region=global --substitutions=_PHASE=crawl1
+# The two web images must be the ones the Dockerfile pins, so the pages and their scripts match.
+substitutions:
+  _PHASE: crawl1
+  _BUCKET: gs://pac-export-757049950222
+  _DSD_WEB_IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dsd-pac-web:live-b3bead3
+  _DHS_WEB_IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dhs-pac-web:live-4d1bfea
+steps:
+- id: get
+  name: gcr.io/cloud-builders/gsutil
+  entrypoint: bash
+  args: ["-c", "mkdir -p /workspace/export && gsutil -q cp '${_BUCKET}/scripts/*' /workspace/export/ && bash /workspace/export/stage.sh ${_PHASE} ${_BUCKET}"]
+- id: images
+  name: gcr.io/cloud-builders/docker
+  entrypoint: bash
+  args: ["/workspace/export/extract_images.sh", "${_PHASE}", "${_DSD_WEB_IMAGE}", "${_DHS_WEB_IMAGE}"]
+- id: run
+  name: python:3.12
+  entrypoint: bash
+  args: ["/workspace/export/run_phase.sh", "${_PHASE}"]
+  allowFailure: true
+- id: upload
+  name: gcr.io/cloud-builders/gsutil
+  args: ["-m", "-q", "cp", "-r", "/workspace/out/*", "${_BUCKET}/run/${_PHASE}/"]
+options: {logging: CLOUD_LOGGING_ONLY, machineType: E2_HIGHCPU_32, diskSizeGb: 200}
+timeout: 14400s

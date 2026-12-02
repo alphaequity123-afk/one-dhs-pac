@@ -1,11 +1,13 @@
 # Every script, style and font file the division pages can load.
 import json, re, os, requests, collections
-ZONE = "https://dsd-web-production-3080eb48.up.railway.app"; OUT = "/tmp/crawl/zone"; DEST = "/tmp/crawl/zone-static"
+C = os.environ.get("CRAWL_DIR", "/tmp/crawl")
+ZONE = os.environ.get("ZONE_SOURCE", "https://dsd-web-production-3080eb48.up.railway.app"); OUT = f"{C}/zone"; DEST = f"{C}/zone-static"
 zone = json.load(open(f"{OUT}/index.json"))
 todo = set()
-for k, v in zone.items():
-    if "f" not in v or "html" not in v.get("t", ""): continue
-    s = open(f"{OUT}/{v['f']}", encoding="utf-8", errors="replace").read()
+pages = [v["f"] for v in zone.values() if "f" in v and "html" in v.get("t", "")]
+if os.path.exists(f"{OUT}/notfound-page"): pages.append("notfound-page")   # the not-found page crawl2 saved
+for f in pages:
+    s = open(f"{OUT}/{f}", encoding="utf-8", errors="replace").read()
     for m in re.finditer(r'(?:/dsd-static/_next/)?(static/(?:chunks|css|media)/[A-Za-z0-9_\-./%\[\]@()]+?\.(?:js|css|woff2?|ttf|png|jpe?g|webp|svg|gif|ico|mp3|mp4|json))', s): todo.add(m.group(1))
 print("from pages", len(todo))
 s = requests.Session(); done = {}; missing = []
