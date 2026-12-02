@@ -26,7 +26,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
-  // written answer can be read aloud in Kelly's approved voice. There is no live voice conversation.
+  // written answer can be read aloud in John's approved voice (owner, 2026-12-02; Kelly remains deployed as the fallback). There is no live voice conversation.
   const [canDictate, setCanDictate] = useState(false);
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
@@ -45,7 +45,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     setDictating(true);
   }
   function readAloud(turn: Turn, i: number) {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); });
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "john");
     if (reading === i) { speaker.current.stop(); setReading(null); return; }
     speaker.current.unlock(); setActionNote(null);
     void speaker.current.speak(turn.answer);
