@@ -4,11 +4,14 @@ import { retiredAreaSlugs } from "./lib/leadership/areas";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,
   images: { qualities: [75, 90] },
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
   serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
   outputFileTracingIncludes: {
+    // Ask reads attached PDFs with pdf.js, which loads its worker file at run time.
+    "/api/ask-attachment": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
     "/api/downloads/r/[slug]": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf", "./node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION"],
   },
   async rewrites() { return dsdZoneRewrites(process.env.DHS_DSD_ZONE_ORIGIN); },
