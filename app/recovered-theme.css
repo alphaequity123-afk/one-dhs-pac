@@ -654,3 +654,7 @@ html body .site-header .agency-logo { border-radius: 12px; overflow: hidden; }
   html body .site-header .utilities { gap: 4px; }
   html body .site-header .utilities .tool { width: 48px; height: 48px; font-size: 13px; }
 }
+
+@media (max-width:480px){html body header.site-header .brand-row{flex-wrap:wrap!important}html body header.site-header .brand-row .brand{flex:1 1 100%!important}html body header.site-header .brand-row .utilities{margin-left:auto!important}}
+@media (max-width:359px){html body .site-header .brand-name{display:none}}
+
