@@ -1,0 +1,12 @@
+# Build from the exact image currently serving both public sites. The staged
+# directory contains only refreshed indexes, a new page pack, assets and audio.
+substitutions:
+  _IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab:aa-release1-20261202
+steps:
+- name: gcr.io/cloud-builders/docker
+  args: ['build', '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+timeout: 1800s
