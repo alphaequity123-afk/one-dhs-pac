@@ -42,6 +42,8 @@ export default function HomePage() {
         <h1 id="home-title">People, Access and Culture</h1>
         <p className="home-tagline">A place to learn, plan and act.</p>
         <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
+        {/* Owner, 2026-12-03: the approaches to equity and their impact, where everyone sees them first. */}
+        <p className="home-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
         <div className="home-open-actions"><IntroductionVideo /><Link className="home-guide-link" href="/user-guide">How to use this site</Link></div>
       </div>
       <div className="home-open-picture"><HeroMotion sources={heroSources}>{heroImage}</HeroMotion></div>

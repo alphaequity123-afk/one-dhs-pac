@@ -236,3 +236,9 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .od .home-open{max-width:1040px;padding:14px 20px 4px;gap:28px}
 .od .home-open-text h1{font-size:clamp(2rem,3vw,2.5rem)}
 .home-intro-dialog{position:fixed !important;inset:0 !important;margin:auto !important;height:fit-content;max-height:calc(100svh - 1rem)}
+
+/* The approaches button (owner, 2026-12-03): a medium outlined pill, the size the introduction button had. */
+.od .home-approaches{margin:6px 0 0}
+.od .home-approaches-button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--od-navy,#003865);border-radius:999px;background:#fff;color:var(--od-navy,#003865);font-weight:600;text-decoration:none}
+.od .home-approaches-button:hover{background:#eef3f8}
+.od .home-approaches-button:focus-visible{outline:3px solid #78be20;outline-offset:2px}
