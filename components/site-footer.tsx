@@ -9,6 +9,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
       { href: "/one-dsd/workplace", label: "One DSD Workplace" },
       { href: "/learn/leadership", label: "Leadership" },
       { href: "/areas", label: "Across DHS" },
+      { href: "/dhs-updates", label: "DHS news and providers" },
       { href: "/library", label: "Library" },
   { href: "/topics", label: "Topics A–Z" },
   { href: "/glossary", label: "Glossary" },
@@ -31,6 +32,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
   { href: "/glossary", label: "Glossary" },
       { href: "/minnesota-communities", label: "Communities" },
       { href: "/calendar", label: "Culture Calendar" },
+      { href: "/dhs-updates", label: "DHS news and providers" },
       { href: "/audio-library", label: "Audio library" },
     ],
     help: [

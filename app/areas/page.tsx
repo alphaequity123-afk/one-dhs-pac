@@ -18,6 +18,7 @@ export default async function AreasPage() {
   ];
   return <div className="shell">
     <PageBand title={"Across DHS"} lead="Explore the programs and offices across the department." image="/images/home/people-access-culture-hero.webp"><p className="reading">Explore resources connected to the programs and responsibilities of each administration and office. Many resources are useful across DHS, so you can also explore other areas when their work relates to yours.</p></PageBand>
+    <section><h2>DHS news and health care providers</h2><p className="reading">Agency updates, federal Medicaid changes and how Medical Assistance works with each kind of provider, with links to the original DHS pages.</p><p><Link href="/dhs-updates">Read DHS news and provider summaries</Link></p></section>
     {groups.map(([title, areas]) => <section key={title}>
       <h2>{title}</h2>
       <ul className="cards">{areas.map(a => <li className="card" key={a.id}>
