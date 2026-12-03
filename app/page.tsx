@@ -36,7 +36,11 @@ const heroSources: readonly HeroSource[] = [
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
-  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(min-width: 900px) 50vw, 100vw" />;
+  // Owner, 2026-12-03: One DHS has its own landing picture, so the two sites do not repeat one image.
+  // It is shown still; the five-second animation belongs to the One DSD picture.
+  const heroImage = unit.id === "dhs"
+    ? <Image className="home-hero-image" src="/images/home/people-access-culture-hero-dhs.webp" width={3840} height={1748} alt="A colleague stands at a whiteboard and speaks with seven colleagues of different ages and backgrounds seated around a conference table." priority quality={90} sizes="(min-width: 900px) 50vw, 100vw" />
+    : <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(min-width: 900px) 50vw, 100vw" />;
   return <div className="dsd-home od">
     <section className="home-hero home-open" aria-labelledby="home-title">
       <div className="home-open-text">
@@ -45,7 +49,7 @@ export default function HomePage() {
         <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
         <div className="home-open-actions"><IntroductionVideo /><Link className="home-guide-link" href="/user-guide">How to use this site</Link></div>
       </div>
-      <div className="home-open-picture"><HeroMotion sources={heroSources}>{heroImage}</HeroMotion></div>
+      <div className="home-open-picture">{unit.id === "dhs" ? heroImage : <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>}</div>
     </section>
 
     <div className="pilot-wrap">
