@@ -1,4 +1,3 @@
-import { IntroductionVideo } from "@/components/introduction-video";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroMotion, type HeroSource } from "@/components/hero-motion";
@@ -44,7 +43,7 @@ export default function HomePage() {
         <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
         {/* Owner, 2026-12-03: the approaches to equity and their impact, where everyone sees them first. */}
         <p className="home-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
-        <div className="home-open-actions"><IntroductionVideo /><Link className="home-guide-link" href="/user-guide">How to use this site</Link></div>
+        {/* Owner, 2026-12-03: the introduction video and site guide are withdrawn while the owner revises them. */}
       </div>
       <div className="home-open-picture"><HeroMotion sources={heroSources}>{heroImage}</HeroMotion></div>
     </section>
