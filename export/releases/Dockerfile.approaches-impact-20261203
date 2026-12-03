@@ -1,0 +1,8 @@
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dsd-pac-web@sha256:1499b7e4cf77c7223f196072d3dd8374e61af59a9770085270f0adf5e1cd97bb AS dsdweb
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dhs-pac-web@sha256:3ef1f23f87c9ee154e8be59cd31235c9936c87bb9b732c773409cd2ce5045147 AS dhsweb
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab@sha256:d586a6e6944afc913c041d4c6300c829f2d7ed55fba3db0d26206c045415d48b
+COPY --from=dsdweb /app/.next/static /app/site/dsd/_next/static
+COPY --from=dsdweb /app/public/images/approaches-impact /app/site/dsd/public/images/approaches-impact
+COPY --from=dhsweb /app/.next/static /app/site/dhs/_next/static
+COPY --from=dhsweb /app/public/images/approaches-impact /app/site/dhs/public/images/approaches-impact
+COPY site /app/site
