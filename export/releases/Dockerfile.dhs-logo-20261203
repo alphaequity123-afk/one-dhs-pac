@@ -1,0 +1,2 @@
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab@sha256:04addc6476b845705ef27d8073b2b648b992e2e56855dc7716c76f7be64a0df6
+COPY site /app/site
