@@ -641,3 +641,6 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
 @media (forced-colors: active) {
   html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { background-image: none !important; }
 }
+
+/* Approved rounded DHS logo box. */
+html body .site-header .agency-logo { border-radius: 12px; overflow: hidden; }
