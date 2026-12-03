@@ -18,11 +18,15 @@ export default async function Calendar() {
     <p><Link href="/minnesota-communities/calendar">Browse the full calendar by community or month</Link>. Observance dates are not announcements of a public event.</p>
     {!upcoming.length ? <p>No later observance dates are loaded yet. Explore the full calendar and check its sources for current dates.</p> : null}
     <ul className="list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`} id={`${entry.id}-${entry.start}`}>
-      <h2>{entry.name}</h2>
+      {/* Accessibility (WCAG 2.4.6): some observances are kept by several communities and so appear more than
+          once with the same name. The visible heading is unchanged; the communities are named for screen readers. */}
+      <h2>{entry.name}<span className="sr-only">{`: ${entry.communities.map(id => communities.find(community => community.id === id)?.title ?? id.replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase())).join(", ")}`}</span></h2>
       <p>{observanceDate(entry.start)}{entry.end !== entry.start ? `–${observanceDate(entry.end)}` : ""}{!entry.confirmed ? " · Date to confirm with the source" : ""}</p>
       {communities.filter(community => entry.communities.includes(community.id)).map(community => <p key={community.id}>
         <Link href={community.href}>{community.title}: context and perspectives</Link>{" · "}<Link href={community.calendarHref}>More dates connected with {community.title}</Link>
       </p>)}
+      {/* A community without its own page here still gets named, so two entries with one name can be told apart. */}
+      {entry.communities.filter(id => !communities.some(community => community.id === id)).map(id => <p key={id}>{id.replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase())} community</p>)}
       {entry.sources.map(source => { const href=repairedSourceUrl(source.href); return <p key={source.href}>{href?<a href={href}>{source.title}</a>:source.title}</p>; })}
     </li>)}</ul>
     <p><Link href="/library?collection=cultural-calendar">Explore the full collection of observance readings</Link></p>
