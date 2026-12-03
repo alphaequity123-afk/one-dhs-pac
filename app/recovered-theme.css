@@ -658,3 +658,4 @@ html body .site-header .agency-logo { border-radius: 12px; overflow: hidden; }
 @media (max-width:480px){html body header.site-header .brand-row{flex-wrap:wrap!important}html body header.site-header .brand-row .brand{flex:1 1 100%!important}html body header.site-header .brand-row .utilities{margin-left:auto!important}}
 @media (max-width:359px){html body .site-header .brand-name{display:none}}
 
+html body header.site-header .brand-name { display: none !important; }
