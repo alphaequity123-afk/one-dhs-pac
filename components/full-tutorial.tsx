@@ -43,7 +43,9 @@ export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
       {chapters.map((chapter, chapterIndex) => <section key={chapter.title} aria-labelledby={`tutorial-written-${chapterIndex}`}>
         <h4 id={`tutorial-written-${chapterIndex}`}>{chapter.title}</h4>
         {transcript.filter(scene => scene.chapter === chapter.title).map(scene => <section key={scene.title}>
-          <h5>{scene.title}</h5>
+          {/* Accessibility (WCAG 2.4.6): every chapter uses the same step names, so the chapter is named for
+              screen readers. Nothing visible changes. */}
+          <h5>{scene.title}<span className="sr-only">{`: ${chapter.title}`}</span></h5>
           <button className="tool" type="button" onClick={() => void playFrom(scene.start, `${scene.chapter}: ${scene.title}`)} aria-label={`Play ${scene.chapter}: ${scene.title}, starts at ${spokenTime(scene.start)}`}>Play this step ({formatTime(scene.start)})</button>
           <ul>{scene.bullets.map(point => <li key={point}>{point}</li>)}</ul>
           <p>{scene.narration.replaceAll("One DHS", appName)}</p>
