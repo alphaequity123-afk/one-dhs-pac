@@ -40,3 +40,10 @@
   .print-only { display: block !important; }
 }
 @media screen { .print-only { display: none !important; } }
+
+/*
+ * Owner, 2026-12-03: the site guide and the introduction video are withdrawn while the owner revises them.
+ * The landing page's "Watch the introduction" and "How to use this site" row and every link to the guide
+ * are hidden; /user-guide itself sends visitors to the home page (site.rs).
+ */
+.home-open-actions, li:has(> a[href^="/user-guide"]), a[href^="/user-guide"] { display: none !important; }

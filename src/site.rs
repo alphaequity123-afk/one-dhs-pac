@@ -589,6 +589,10 @@ pub async fn serve(State(site): State<Arc<Site>>, request: Request) -> Response 
         raw_path
     };
 
+    // Owner, 2026-12-03: the site guide is withdrawn while it is revised; its address opens the home page.
+    if path == "/user-guide" || path.starts_with("/user-guide/") {
+        return Response::builder().status(StatusCode::TEMPORARY_REDIRECT).header(header::LOCATION, "/").header(header::CACHE_CONTROL, "no-store").body(Body::empty()).unwrap();
+    }
     // A person arriving at the bare address sees the welcome page first; "Open" there remembers the visit.
     if path == "/" {
         if query.split('&').any(|p| p == "enter" || p.starts_with("enter=")) {

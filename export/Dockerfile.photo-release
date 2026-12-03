@@ -7,6 +7,6 @@ COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 RUN cargo test --release photo_fix && cargo build --release
 
-FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab@sha256:f1f60a5b264f4cfd88e6a4edc1ce45c103a62fec4290668b72890fce86b1da8e
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab@sha256:1b3582b52efb9e0c3a405e382934614feebdcdd591438c0c53fd5ed68f0d482b
 COPY --from=builder /app/target/release/one-pac-rust /app/one-pac-rust
 COPY site/photo-fix /app/site/photo-fix

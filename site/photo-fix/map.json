@@ -1,6 +1,16 @@
 {
  "replace": [
     {
+      "page": "/support",
+      "from": " · <a href=\"/user-guide\">How to use One DSD</a>",
+      "to": ""
+    },
+    {
+      "page": "/support",
+      "from": "\\\" · \\\",[\\\"$\\\",\\\"$La\\\",null,{\\\"href\\\":\\\"/user-guide\\\",\\\"children\\\":\\\"How to use One DSD\\\"}],",
+      "to": ""
+    },
+    {
       "page": "/approaches-to-equity",
       "from": "**14 major approaches**",
       "to": "14 major approaches"
