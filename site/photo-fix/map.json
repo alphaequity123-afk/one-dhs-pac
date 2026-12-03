@@ -1,6 +1,21 @@
 {
  "replace": [
     {
+      "page": "/approaches-to-equity",
+      "from": "**14 major approaches**",
+      "to": "14 major approaches"
+    },
+    {
+      "page": "/approaches-to-equity",
+      "from": "**analytical or educational lenses**",
+      "to": "analytical or educational lenses"
+    },
+    {
+      "page": "/approaches-to-equity",
+      "from": "**binding legal obligations**",
+      "to": "binding legal obligations"
+    },
+    {
       "page": "/",
       "from": "/images/home/communities.jpg",
       "to": "/images/home/communities-conference-4k.webp",
