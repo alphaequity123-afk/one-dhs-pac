@@ -1,0 +1,6 @@
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dsd-pac-web@sha256:7cfc2f2c7f526447369a03a15853e2c2da9a7ce9c1e00b6c775f830eeaf3e9ba AS dsdweb
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-dhs-pac-web@sha256:556ddb8497a64a084433c1ea99b964131d159b6e362f9e9828659714095c0daa AS dhsweb
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab@sha256:a835565aa79a8ee228d0172d74b21d383f22173070cb19fc50042fb5fe4e930f
+COPY --from=dsdweb /app/.next/static /app/site/dsd/_next/static
+COPY --from=dhsweb /app/.next/static /app/site/dhs/_next/static
+COPY site /app/site
