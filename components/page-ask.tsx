@@ -21,7 +21,7 @@ export function PageAsk() {
     const panels = Array.from(main?.querySelectorAll("[data-ask-panel]") ?? []).filter(panel => !own.current?.contains(panel));
     setAnother(panels.length > 0);
   }, [path]);
-  if (WITHOUT_PAGE_ASK.test(path) || another) return null;
+  if (path === "/" || WITHOUT_PAGE_ASK.test(path) || another) return null;
   return <section ref={own} id="page-ask" className="shell page-ask" data-ask-panel aria-labelledby="page-ask-title">
     <h2 id="page-ask-title">Ask about this page</h2>
     <AskForm key={path} compact />
