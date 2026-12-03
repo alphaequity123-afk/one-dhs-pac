@@ -644,3 +644,13 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
 
 /* Approved rounded DHS logo box. */
 html body .site-header .agency-logo { border-radius: 12px; overflow: hidden; }
+
+@media (max-width: 480px) {
+  html body .site-header .brand-name > span { display: none; }
+  html body .site-header .brand-row { gap: 8px; }
+  html body .site-header .brand { gap: 6px; }
+  html body .site-header .brand-name { padding-left: 6px; }
+  html body .site-header .brand-name strong { font-size: 14px; white-space: nowrap; }
+  html body .site-header .utilities { gap: 4px; }
+  html body .site-header .utilities .tool { width: 48px; height: 48px; font-size: 13px; }
+}
