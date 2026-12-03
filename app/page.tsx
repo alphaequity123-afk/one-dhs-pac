@@ -39,7 +39,7 @@ export default function HomePage() {
   // Owner, 2026-12-03: One DHS has its own landing picture, so the two sites do not repeat one image.
   // It is shown still; the five-second animation belongs to the One DSD picture.
   const heroImage = unit.id === "dhs"
-    ? <Image className="home-hero-image" src="/images/home/people-access-culture-hero-dhs.webp" width={3840} height={1748} alt="A colleague stands at a whiteboard and speaks with seven colleagues of different ages and backgrounds seated around a conference table." priority quality={90} sizes="(min-width: 900px) 50vw, 100vw" />
+    ? <Image className="home-hero-image" src="/images/home/people-access-culture-hero-dhs.webp" width={3840} height={1748} alt="A colleague stands before a whiteboard that reads &quot;Nothing about us without us&quot; and speaks with seven colleagues of different ages and backgrounds seated around a conference table." priority quality={90} sizes="(min-width: 900px) 50vw, 100vw" />
     : <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(min-width: 900px) 50vw, 100vw" />;
   return <div className="dsd-home od">
     <section className="home-hero home-open" aria-labelledby="home-title">
