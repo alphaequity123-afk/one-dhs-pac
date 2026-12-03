@@ -38,6 +38,9 @@ struct Swap {
     alt_from: String,
     #[serde(default)]
     alt_to: String,
+    /// "dsd" or "dhs" when the change belongs to one site only; empty for both.
+    #[serde(default)]
+    unit: String,
 }
 
 #[derive(Default)]
@@ -71,7 +74,7 @@ fn css_value(text: &str) -> String {
 }
 
 impl PhotoFix {
-    pub fn load(root: &Path) -> Self {
+    pub fn load(root: &Path, unit: &str) -> Self {
         let path = root.join("photo-fix/map.json");
         let Ok(bytes) = std::fs::read(&path) else { return PhotoFix::default() };
         let map: MapFile = match serde_json::from_slice(&bytes) {
@@ -82,7 +85,7 @@ impl PhotoFix {
             }
         };
         let mut replace: HashMap<String, Vec<Swap>> = HashMap::new();
-        for swap in map.replace {
+        for swap in map.replace.into_iter().filter(|swap| swap.unit.is_empty() || swap.unit == unit) {
             replace.entry(swap.page.clone()).or_default().push(swap);
         }
         PhotoFix { replace, hide: map.hide, hide_figure: map.hide_figure, band_pool: map.band_pool }
@@ -178,7 +181,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("photo-fix-test-{}", std::process::id() as u64 + json.len() as u64));
         std::fs::create_dir_all(dir.join("photo-fix")).unwrap();
         std::fs::write(dir.join("photo-fix/map.json"), json).unwrap();
-        PhotoFix::load(&dir)
+        PhotoFix::load(&dir, "dsd")
     }
 
     #[test]
@@ -224,8 +227,20 @@ mod tests {
     }
 
     #[test]
+    fn a_change_for_one_site_leaves_the_other_alone() {
+        let json = r#"{"replace":[{"page":"/","from":"/images/home/communities.jpg","to":"/images/home/new.webp","alt_from":"Old","alt_to":"New","unit":"dsd"}]}"#;
+        let page = r#"<head></head><img alt="Old" src="/_next/image?url=%2Fimages%2Fhome%2Fcommunities.jpg&amp;w=3840"/>"#;
+        let dsd = String::from_utf8(fix(json).apply("/", page.as_bytes().to_vec())).unwrap();
+        assert!(dsd.contains("url=%2Fimages%2Fhome%2Fnew.webp") && dsd.contains(r#"alt="New""#));
+        let dir = std::env::temp_dir().join(format!("photo-fix-test-dhs-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("photo-fix")).unwrap();
+        std::fs::write(dir.join("photo-fix/map.json"), json).unwrap();
+        assert_eq!(String::from_utf8(PhotoFix::load(&dir, "dhs").apply("/", page.as_bytes().to_vec())).unwrap(), page);
+    }
+
+    #[test]
     fn no_map_changes_nothing() {
-        let f = PhotoFix::load(Path::new("/nonexistent"));
+        let f = PhotoFix::load(Path::new("/nonexistent"), "dsd");
         assert_eq!(f.apply("/r/x", b"<head></head>pac-band-picture".to_vec()), b"<head></head>pac-band-picture".to_vec());
     }
 }

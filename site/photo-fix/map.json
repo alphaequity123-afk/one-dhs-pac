@@ -1,5 +1,13 @@
 {
  "replace": [
+    {
+      "page": "/",
+      "from": "/images/home/communities.jpg",
+      "to": "/images/home/communities-conference-4k.webp",
+      "alt_from": "Neighbors of different ages share food at a community meal.",
+      "alt_to": "Two colleagues seated at a laptop in a small conference room while an older colleague stands behind them, all looking at the screen together.",
+      "unit": "dsd"
+    },
   {
    "page": "/courses/somali-minnesota-brief",
    "from": "/images/covers/catalog/other-P946.webp",

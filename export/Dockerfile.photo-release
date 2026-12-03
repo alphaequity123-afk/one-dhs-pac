@@ -1,0 +1,12 @@
+# A program change plus corrected pictures, on top of the exact image serving the public site.
+# Everything else in the live image (pages, indexes, scripts, audio) is kept as it is.
+FROM rust:1-slim-bookworm AS builder
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN cargo test --release photo_fix && cargo build --release
+
+FROM us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab@sha256:f1f60a5b264f4cfd88e6a4edc1ce45c103a62fec4290668b72890fce86b1da8e
+COPY --from=builder /app/target/release/one-pac-rust /app/one-pac-rust
+COPY site/photo-fix /app/site/photo-fix

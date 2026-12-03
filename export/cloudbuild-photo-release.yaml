@@ -1,0 +1,10 @@
+substitutions:
+  _IMAGE: us-central1-docker.pkg.dev/project-a2308cbb-5248-45d0-9aa/pac/one-pac-rust-ab:communities-photo-20261203
+steps:
+- name: gcr.io/cloud-builders/docker
+  args: ['build', '-f', 'export/Dockerfile.photo-release', '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+timeout: 1800s

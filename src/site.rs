@@ -241,7 +241,7 @@ impl Site {
         });
         let sister = std::env::var("SISTER_SITE_ORIGIN").unwrap_or_else(|_| format!("https://one-{}-pac-rust-757049950222.us-central1.run.app", if unit.id_str == "dsd" { "dhs" } else { "dsd" }));
         let http = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).connect_timeout(Duration::from_secs(10)).build().expect("http client");
-        let photo_fix = crate::photo_fix::PhotoFix::load(&root);
+        let photo_fix = crate::photo_fix::PhotoFix::load(&root, unit.id_str);
         tracing::info!("photo corrections: {}", photo_fix.corrections());
         let tally = crate::tally::Tally::from_env();
         tracing::info!("anonymous page counts: {}", if tally.enabled() { "on" } else { "off" });
