@@ -183,3 +183,6 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .home-intro{max-width:960px;margin:28px auto;padding:0 20px}
 .home-intro h2{color:#003865;font-size:1.4rem;margin:0 0 12px}
 .home-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f5f8;border:1px solid #cdd7e2;border-radius:8px}
+
+/* Owner-approved landing preview: show the complete hero beside the text at desktop widths. */
+@media (min-width:650px){.od .home-open{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:center!important}.od .home-open-picture{min-width:0}.od .home-hero-image{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}}
