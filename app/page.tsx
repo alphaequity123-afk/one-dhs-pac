@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroMotion, type HeroSource } from "@/components/hero-motion";
 import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
 import { getStyle, styleHref } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
-import { TaskFinder } from "@/components/task-finder";
+import { LandingActions } from "@/components/landing-actions";
 import { finderTasks } from "@/lib/task-finder";
 
 export const dynamic = "force-dynamic";
@@ -24,15 +23,6 @@ const pathways = [
   { image: "research", alt: "Five colleagues around a table sorting colored note cards beside a laptop, with the State Capitol outside the window.", title: "Research", description: "Find studies, data, laws and community background, and see what kind of evidence each one is.", href: "/research-and-evidence", action: "Open Research" },
 ] as const;
 
-// The same five-second animation at four sizes (2026-11-27). The smaller files are re-encodings of
-// the approved 4K original (SSIM 0.99 at their size); the original still serves the largest screens.
-const heroSources: readonly HeroSource[] = [
-  { src: "/videos/people-access-culture-hero-720.mp4", width: 1280 },
-  { src: "/videos/people-access-culture-hero-1080.mp4", width: 1920 },
-  { src: "/videos/people-access-culture-hero-1440.mp4", width: 2560 },
-  { src: "/videos/people-access-culture-hero.mp4", width: 3840 },
-];
-
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
@@ -42,19 +32,17 @@ export default function HomePage() {
       <div className="home-open-text">
         <h1 id="home-title">People, Access and Culture</h1>
         <p className="home-tagline">A place to learn, plan and act.</p>
-        <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
-        <p className="home-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
+        <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
       </div>
       <div className="home-open-picture">{heroImage}</div>
     </section>
-
+    <LandingActions tasks={finderTasks(unit)} />
     <div className="pilot-wrap">
-      <TaskFinder tasks={finderTasks(unit)} />
-
-      <section className="pilot-section" aria-labelledby="pilot-explore">
-        <h2 id="pilot-explore"><Link className="pilot-agency-link" href="/areas">Explore DHS</Link></h2>
-        <p>People, programs and partnerships across the Department of Human Services.</p>
-      </section>
+      <div className="home-first"><ul className="home-doors">
+        <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
+        <li><Link href="/areas"><strong>Across DHS</strong><span>People, programs and partnerships across the agency.</span></Link></li>
+      </ul></div>
+      <p className="home-approaches landing-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools, communities and research</h2>
