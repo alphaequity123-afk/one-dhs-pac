@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { shouldSearchWeb } from "../lib/ask/search-policy";
 describe("external research routing", () => {
+ it("does not attribute fictional arithmetic to web pages", () => expect(shouldSearchWeb("A fictional course has 30 completions out of 40. Calculate the rate.")).toBe(false));
+ it("still verifies external facts in a hypothetical case", () => expect(shouldSearchWeb("For a hypothetical case, verify current rules.")).toBe(true));
  it("uses original research directly for interpretation", () => expect(shouldSearchWeb("Explain management ethnic representativeness in Garcia 2026")).toBe(false));
  it("still checks current requirements when a page is open", () => expect(shouldSearchWeb("What are the current eligibility rules?",{pagePath:"/learn"})).toBe(true));
  it("honors requests to compare outside research", () => expect(shouldSearchWeb("Compare recent studies on racioethnic equity")).toBe(true));
