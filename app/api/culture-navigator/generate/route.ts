@@ -8,6 +8,8 @@ import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { SKILLS, generateSituation, type Model } from "@/lib/culture-navigation/generate";
 import { generationSources } from "@/lib/culture-navigation/sources";
 import { admit, generationEnabled } from "@/lib/culture-navigation/limit";
+import { readBoundedBody } from "@/lib/culture-navigation/request-body";
+import { isCloudOrigin } from "@/lib/culture-navigation/cors";
 
 /**
  * Writes one new practice situation on request (owner, 2026-12-04). Guarded like Ask (the library and the model
@@ -32,6 +34,7 @@ const UNAVAILABLE = "New practice situations are not available right now. The si
 
 function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
+  if (isCloudOrigin(origin, currentUnit().id)) return true;
   if (!origin) return request.headers.get("sec-fetch-site") === "same-origin";
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim();
   try { return new URL(origin).host === host; } catch { return false; }
@@ -51,13 +54,29 @@ function modelsForRequest(limited: boolean) {
   };
 }
 
-export async function POST(request: Request) {
+function addCors(response: Response, origin: string | null): Response {
+  if (isCloudOrigin(origin, currentUnit().id)) {
+    response.headers.set("Access-Control-Allow-Origin", origin!);
+    response.headers.append("Vary", "Origin");
+  }
+  return response;
+}
+export function OPTIONS(request: Request): Response {
+  const origin=request.headers.get("origin");
+  const method=request.headers.get("access-control-request-method");
+  const requested=(request.headers.get("access-control-request-headers") ?? "").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+  if (!isCloudOrigin(origin,currentUnit().id) || method !== "POST" || requested.some(x=>x!=="content-type")) return new Response(null,{status:403});
+  const response=new Response(null,{status:204,headers:{"Access-Control-Allow-Methods":"POST", "Access-Control-Allow-Headers":"content-type", "Cache-Control":"no-store", "Vary":"Origin, Access-Control-Request-Method, Access-Control-Request-Headers"}});
+  return addCors(response,origin);
+}
+export async function POST(request: Request) { return addCors(await generate(request),request.headers.get("origin")); }
+async function generate(request: Request) {
   if (!sameOrigin(request)) return json({ error: "Create a practice situation from the Culture Navigator page." }, 403);
   if (!generationEnabled() || !databaseConfigured() || !aiConfigured()) return json({ available: false, error: UNAVAILABLE }, 503);
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > 2048) return json({ error: "Choose a focus from the list and try again." }, 413);
-  let raw: unknown;
-  try { const text = await request.text(); if (text.length > 2048) return json({ error: "Choose a focus from the list and try again." }, 413); raw = JSON.parse(text); } catch { raw = null; }
+  let raw: unknown; let bodyText: string;
+  try { const body = await readBoundedBody(request, 2048); if (body === null) return json({ error: "Choose a focus from the list and try again." }, 413); bodyText = body; raw = JSON.parse(bodyText); } catch { return json({ error: "Choose a focus from the list and try again." }, 400); }
   const parsed = Body.safeParse(raw);
   if (!parsed.success) return json({ error: "Choose a focus from the list and try again." }, 400);
 

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { stableShuffle } from "@/lib/trainings/order";
+import { generationEndpoint } from "@/lib/culture-navigation/cors";
 import { AskForm } from "./ask-form";
 import { LAYERS, REASONING, SKILLS, THEMES, parseLayer, practicePlan, reachedContext, situationsFor } from "@/lib/culture-navigation";
 import type { Layer, Reasoning, Situation, Theme } from "@/lib/culture-navigation";
@@ -86,7 +87,8 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
     if (creating !== "idle") return;
     setCreating("busy"); setCreateError(""); setCreateStatus("Writing a new situation and checking it against the program's sources. This can take a minute or two.");
     try {
-      const response = await fetch("/api/culture-navigator/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ layer, ...(family ? { family } : {}), ...(skill ? { skill } : theme !== "all" ? { theme } : {}) }) });
+      const endpoint = generationEndpoint(window.location.origin, unit);
+      const response = await fetch(endpoint, { method: "POST", credentials: endpoint.startsWith("https://") ? "omit" : "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ layer, ...(family ? { family } : {}), ...(skill ? { skill } : theme !== "all" ? { theme } : {}) }) });
       const data = await response.json().catch(() => ({}));
       if (response.status === 503) { setCreating("unavailable"); setCreateStatus(data.error ?? "New practice situations are not available right now. The situations already listed are ready to use."); return; }
       if (!response.ok) throw new Error(data.error ?? "A new situation could not be created. Please try again, or use one of the situations already listed.");
