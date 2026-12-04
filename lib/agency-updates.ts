@@ -2,14 +2,21 @@
  * DHS news and Minnesota Health Care Programs (MHCP) provider pages, rewritten in the application's voice.
  * Each entry links to the original mn.gov page. Figures were checked against DHS and news sources on December 3, 2026;
  * they change often, so the original page is the authority.
+ * Links re-verified December 4, 2026: leadership, news releases, News from DHS, Tribal and Urban Indian Relations,
+ * rulemaking, employment and the MHCP provider types index. MHCP lists provider types as sections of that one index
+ * page, so the provider cards share it. The summaries were not re-checked that day, so CHECKED_ON is unchanged.
  */
 export type AgencyEntry = { title: string; summary: string; url: string; source: string };
 export type AgencyGroup = { id: string; title: string; intro: string; entries: AgencyEntry[] };
 
 export const CHECKED_ON = "December 3, 2026";
 
-const DHS_HOME = "https://mn.gov/dhs/";
-const NEWS = "https://mn.gov/dhs/media/news/";
+const NEWS = "https://mn.gov/dhs/about-us/legislative-media/media/news/";
+const NEWSLETTER = "https://mn.gov/dhs/about-us/outreach-engagement/news-from-human-services/";
+const LEADERSHIP = "https://mn.gov/dhs/about-us/agency-employees/executive-staff-bios/";
+const TRIBAL = "https://mn.gov/dhs/partners-and-providers/program-overviews/tribal-and-urban-indian-relations";
+const RULEMAKING = "https://mn.gov/dhs/partners-and-providers/policies-procedures/rulemaking/";
+const EMPLOYMENT = "https://mn.gov/dhs/about-us/employment/";
 const INTEGRITY = "https://mn.gov/dhs/program-integrity/";
 const FEDERAL = "https://mn.gov/dhs/federalchanges";
 const NALOXONE = "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/alcohol-drug-other-addictions/naloxone-standing-order/naloxone-standing-order.jsp";
@@ -18,7 +25,7 @@ const MHCP_TYPES = "https://mn.gov/dhs/partners-and-providers/policies-procedure
 const MHCP_NEWS = "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/minnesota-health-care-programs/provider-news/";
 
 export const AT_A_GLANCE: AgencyEntry[] = [
-  { title: "Leadership", summary: "John Connolly has served as temporary commissioner and state Medicaid director since May 2026. Shireen Gandhi returned to deputy commissioner overseeing Medicaid programming. Inspector General James Clark left the agency on December 1, 2026, in what DHS described as a planned transition.", url: DHS_HOME, source: "DHS" },
+  { title: "Leadership", summary: "John Connolly has served as temporary commissioner and state Medicaid director since May 2026. Shireen Gandhi returned to deputy commissioner overseeing Medicaid programming. Inspector General James Clark left the agency on December 1, 2026, in what DHS described as a planned transition.", url: LEADERSHIP, source: "DHS executive staff biographies" },
   { title: "Federal Medicaid funding", summary: "The federal Centers for Medicare & Medicaid Services (CMS) has frozen about $550 million in Minnesota Medicaid funds and, in November 2026, permanently denied more than $112 million for one quarter of 2025, citing documentation gaps. DHS is reviewing its options.", url: INTEGRITY, source: "DHS program integrity" },
   { title: "Proposed restructuring", summary: "In March 2026 the governor proposed moving Medical Assistance eligibility work to DHS and studying how the state, counties and Tribal Nations share human services. The proposal needs legislative approval.", url: NEWS, source: "DHS news releases" },
 ];
@@ -29,15 +36,15 @@ export const GROUPS: AgencyGroup[] = [
     title: "News and agency updates",
     intro: "Where DHS shares announcements, fraud-prevention work and changes coming from federal law. Useful for keeping your own work aligned with what the agency is saying publicly.",
     entries: [
-      { title: "News from DHS", summary: "The agency’s monthly newsletter, with leadership news, program changes and events.", url: NEWS, source: "mn.gov/dhs" },
-      { title: "News releases and media advisories", summary: "Official announcements to the public and media, including program integrity actions and leadership changes.", url: NEWS, source: "mn.gov/dhs" },
+      { title: "News from DHS", summary: "The agency’s monthly newsletter, with leadership news, program changes and events.", url: NEWSLETTER, source: "DHS department news updates" },
+      { title: "News releases and media advisories", summary: "Official announcements to the public and media, including program integrity actions and leadership changes.", url: NEWS, source: "DHS news releases" },
       { title: "Bulletins", summary: "Email bulletins and e-memos to partners, providers and staff. You can subscribe to the topics that relate to your work.", url: EMAIL, source: "GovDelivery" },
       { title: "Program integrity updates", summary: "DHS has named 14 Medicaid services high-risk, which means extra screening when providers enroll and revalidate. These include EIDBI autism services, Adult Day Services, Community First Services and Supports, Integrated Community Supports and nonemergency medical transportation. In 2025 DHS placed 490 payment withholds, more than three times the 2024 number. To report suspected Medicaid fraud, call 651-431-2650 or 800-657-3750.", url: INTEGRITY, source: "mn.gov/dhs/program-integrity" },
       { title: "Federal Medicaid changes", summary: "The 2025 federal budget law (H.R. 1) changes Medical Assistance. Starting January 1, 2027, some adults ages 21 to 64 who do not live with their children will need to meet work or community engagement requirements, and some enrollees will renew every six months. Retroactive coverage is also shorter. Exemptions include people who are medically frail.", url: FEDERAL, source: "mn.gov/dhs/federalchanges" },
       { title: "Naloxone ordering program", summary: "DHS provides free naloxone to eligible organizations, including DHS-licensed programs, schools and Tribal Nations. Naloxone from the program may not be sold. Questions go to minnesota_naloxone_portal.dhs@state.mn.us.", url: NALOXONE, source: "mn.gov/dhs" },
-      { title: "Tribal and Urban Indian Relations", summary: "Government-to-government consultation with Minnesota’s 11 Tribal Nations and partnership with urban American Indian organizations.", url: DHS_HOME, source: "mn.gov/dhs" },
-      { title: "Rulemaking notices", summary: "Formal notices when DHS proposes or adopts administrative rules, with information about public comment.", url: DHS_HOME, source: "mn.gov/dhs" },
-      { title: "Careers, Career Connect and the Diversity Scoop", summary: "Job postings and hiring events, along with the agency’s newsletter on diversity, inclusion and belonging.", url: DHS_HOME, source: "mn.gov/dhs" },
+      { title: "Tribal and Urban Indian Relations", summary: "Government-to-government consultation with Minnesota’s 11 Tribal Nations and partnership with urban American Indian organizations.", url: TRIBAL, source: "DHS Tribal and Urban Indian Relations" },
+      { title: "Rulemaking notices", summary: "Formal notices when DHS proposes or adopts administrative rules, with information about public comment.", url: RULEMAKING, source: "DHS rulemaking" },
+      { title: "Careers, Career Connect and the Diversity Scoop", summary: "Job postings and hiring events, along with the agency’s newsletter on diversity, inclusion and belonging.", url: EMPLOYMENT, source: "DHS employment" },
     ],
   },
   {
