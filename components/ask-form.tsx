@@ -19,7 +19,7 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic }: { reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -108,7 +108,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         currentAttachment = material;
         setStatus("Attachment read. Preparing your answer…");
       }
-      const screen = captureScreen();
+      const screen = screenContext ?? captureScreen();
       const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
         body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
