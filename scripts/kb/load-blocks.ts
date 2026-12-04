@@ -78,7 +78,11 @@ let links = 0;
 const missingLinks: Array<{ from: string; to: string }> = [];
 for (const m of loaded) {
   await db.begin(async tx => {
-    await tx`delete from resource_links where block_id = ${m.id}`;
+    // Both catalogs use this database. Each manifest owns the outgoing links of its own items.
+    const sources = m.items.flatMap(item => idOf.has(item.id) ? [idOf.get(item.id)!] : []);
+    if (sources.length) {
+      await tx`delete from resource_links where block_id = ${m.id} and from_id = any(${tx.array(sources)}::uuid[])`;
+    }
     for (const item of m.items) {
       const from = idOf.get(item.id);
       if (!from) continue;
