@@ -57,7 +57,7 @@ describe("Ask reads the page the person is on", () => {
     const prompt = m.write.mock.calls.at(-1)?.[0];
     expect(prompt.input).toContain("What the person is looking at");
     expect(prompt.input).toContain(text.slice(-200).trim());
-    expect(m.web.mock.calls.at(-1)?.[0]).toContain('reading a page titled "African American community"');
+    expect(m.web).not.toHaveBeenCalled();
   });
 });
 
