@@ -667,3 +667,110 @@ html body header.site-header .nav.is-open { display: block !important; }
 
 /* Keep page introductions and next steps visible on desktop. */
 @media (min-width:650px){html body main:has(.pac-band-picture) .pac-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:12px!important}html body main:has(.pac-band-picture) .pac-band-text{padding:16px 20px!important}html body main:has(.pac-band-picture) .pac-band-picture{width:100%!important;height:auto!important;min-height:0!important;max-height:190px!important;object-fit:contain!important;align-self:center!important}html body main:has(.pac-band-picture) .pac-band h1{font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.1!important;margin-bottom:8px!important}html body main:has(.pac-band-picture) .pac-band p{font-size:1rem!important;line-height:1.35!important}}
+
+/* Course landing pages: remove stacked opening whitespace while keeping full images and readable type.
+   Scope by stable CSS-module prefixes so this also covers exported Cloud Run HTML.
+   This is screen-only; existing print styles and lesson/content layouts remain intact. */
+@media screen {
+  html body main:has(.course-page [class*="course-design_hero__"]) {
+    padding-top: 0 !important;
+  }
+  html body main .internal-page:has(.course-page [class*="course-design_hero__"]) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  html body main .course-page:has([class*="course-design_hero__"]) {
+    margin-top: 0 !important;
+    padding-top: .5rem !important;
+  }
+  html body main .course-page:has([class*="course-design_hero__"]) [class*="course-design_breadcrumb__"] {
+    margin-block: 0 .5rem !important;
+  }
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] {
+    padding-top: 0 !important;
+    padding-bottom: 1rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+    align-items: start !important;
+    gap: 1rem 1.5rem !important;
+  }
+  /* The title already has the green accent; remove the redundant accent above its eyebrow. */
+  html body main .course-page [class*="course-design_hero__"] > div:first-child::before {
+    display: none !important;
+  }
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] h1 {
+    margin-block: 0 .65rem !important;
+  }
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] h1::before {
+    margin-bottom: .5rem !important;
+  }
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] :is([class*="course-design_eyebrow__"], [class*="course-design_description__"], [class*="course-design_duration__"]) {
+    margin-block: 0 .65rem !important;
+  }
+  html body main .course-page [class*="course-design_cover__"] {
+    min-width: 0;
+    align-self: start;
+  }
+  html body main .course-page [class*="course-design_cover__"] img {
+    object-fit: contain !important;
+  }
+}
+
+/* Resource and leadership spacing. Deliberately excludes pac-band and landing heroes. */
+@media screen {
+  html body main:has([class*="resource-design_heroInner"], .development-hero, .leadership-hero) {
+    padding-top: 0 !important;
+  }
+  html body main .internal-page:has([class*="resource-design_heroInner"]),
+  html body main .leadership-shell:has(.development-hero, .leadership-hero) {
+    padding-top: 0 !important;
+  }
+  html body main [class*="resource-design_heroInner"] {
+    padding-block: .5rem 1rem !important;
+  }
+  html body main [class*="resource-design_heroInner"] > :is(p, h1) {
+    margin-block: .4rem !important;
+  }
+  html body main [class*="resource-design_heroInner"] > [class*="resource-design_resourceActions"],
+  html body main [class*="resource-design_heroInner"] > [class*="resource-design_downloadOptions"] {
+    margin-block: .5rem 0 !important;
+  }
+  html body main [class*="resource-design_heroInner"] > [data-program-context-photo] {
+    margin-block: .75rem !important;
+  }
+  html body main [class*="resource-design_heroInner"] > [data-program-context-photo] img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 260px !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+  }
+  html body main :is(.development-hero, .leadership-hero) {
+    padding-block: .5rem 1rem !important;
+    margin-block: 0 .75rem !important;
+  }
+  html body main :is(.development-hero, .leadership-hero) h1 {
+    margin-block: .4rem .75rem !important;
+  }
+  html body main :is(.development-hero, .leadership-hero) .development-actions {
+    margin-block: .75rem 0 !important;
+  }
+}
+@media screen and (min-width: 650px) {
+  html body main [class*="resource-design_heroInner"]:has(> [data-program-context-photo]) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+    column-gap: clamp(1rem, 3vw, 2rem) !important;
+    align-items: start;
+  }
+  html body main [class*="resource-design_heroInner"]:has(> [data-program-context-photo]) > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  html body main [class*="resource-design_heroInner"] > [data-program-context-photo] {
+    grid-column: 2 !important;
+    grid-row: 1 / span 8;
+    align-self: center;
+    margin: 0 !important;
+  }
+}
