@@ -9,13 +9,13 @@ describe("Ask reading format", () => {
     expect(html).toContain('<h3>Try this:</h3>');
     expect(html).toContain('<ol><li value="1">Ask');
     expect(html).toContain('<strong>Check your understanding.</strong>');
-    expect(html).toContain('href="#source-2-2"');
+    expect(html).not.toContain('[2]');
     expect(html).not.toContain('**');
   });
-  it("keeps citations inside emphasis usable and HTML inert", () => {
+  it("removes inline citations inside emphasis and keeps HTML inert", () => {
     const html = render('**Ask first.[1]**\n\n<img src=x onerror=alert(1)>');
-    expect(html).toContain('<strong>Ask first.<sup>');
-    expect(html).toContain('href="#source-2-1"');
+    expect(html).toContain('<strong>Ask first.</strong>');
+    expect(html).not.toContain('[1]');
     expect(html).toContain('&lt;img');
     expect(html).not.toContain('<img');
   });
