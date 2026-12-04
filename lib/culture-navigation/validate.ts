@@ -221,9 +221,11 @@ export const VerifierShape = z.object({
   unlisted: z.array(z.object({ statement: z.string().max(600), reason: z.string().max(400).optional() })),
   predictions: z.array(z.object({ statement: z.string().max(600), reason: z.string().max(400).optional() })),
 });
+export const UNREADABLE_VERIFIER = "The verifier's reply could not be read";
+
 export function verifierProblems(reply: unknown, claims: Claim[]): string[] {
   const parsed = VerifierShape.safeParse(reply);
-  if (!parsed.success) return ["The verifier's reply could not be read"];
+  if (!parsed.success) return [UNREADABLE_VERIFIER];
   const problems: string[] = [];
   const verdicts = new Map<number, (typeof parsed.data.claims)[number]>();
   for (const verdict of parsed.data.claims) {
