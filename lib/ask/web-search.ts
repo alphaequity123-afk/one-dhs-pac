@@ -94,8 +94,8 @@ async function openAiSearch(input: string, timeoutMs: number): Promise<WebFindin
   if (!part?.text) return [];
   const found = findingsFrom(part.text, cites);
   if (found.length || /^\s*NONE\s*$/i.test(part.text)) return found;
-  // The search ran but its reply linked no sentence to a page: the reply then stands for the pages it read.
-  return findingsFrom(part.text, pages.slice(0, 3).map(page => ({ url: page.url!, title: page.title ?? "", start: 0, end: part.text!.length })));
+  // A visited page is not evidence for an uncited generated answer.
+  return [];
 }
 
 async function googleSearch(input: string, timeoutMs: number): Promise<WebFinding[]> {
