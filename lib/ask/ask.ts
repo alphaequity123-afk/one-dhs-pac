@@ -1,3 +1,5 @@
+import { REASONING_GUIDANCE } from "./reasoning-guidance";
+import { shouldSearchWeb } from "./search-policy";
 import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
@@ -54,7 +56,7 @@ const HARD_IDENTIFIER = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]
 /** Enough of a page for Ask to reason over the whole of a long community brief or course page. */
 export const PAGE_TEXT_LIMIT = 24_000;
 /** How long the answer waits for the web after the library search is done. The two run at the same time. */
-const WEB_WAIT_MS = () => Math.max(0, Number(process.env.ASK_WEB_WAIT_MS ?? 14000) || 0);
+const WEB_WAIT_MS = () => Math.max(0, Number(process.env.ASK_WEB_WAIT_MS ?? 8000) || 0);
 const WEB_GUIDANCE = "\nPassages whose title starts with \"Web:\" come from a public web search run for this question at the same moment. Use them for current facts, figures, laws, dates and outside organizations, and the program's own passages for program guidance and practice. Cite both the same way. When a web source and a program passage disagree, say so and say which is more current. Reason through the material with the person; do not list search results back. Never refer to \"the provided resources\", \"the supplied resource\" or \"the excerpt\"; name a website or resource when it helps.";
 
 /** Web findings as passages numbered after the library's, so the answer cites them the same way. */
@@ -86,7 +88,9 @@ export async function ask(question: string, history: Array<{ question: string; a
   const searchQuestion = retrievalQuestion(question, history.at(-1)?.question) + (screen && options.screen && POINTS_AT_SCREEN.test(question) ? "\n" + options.screen.title : "");
   // The web is searched at the same time as the library, so it adds little waiting (owner, 2026-12-01).
   const webStarted = Date.now();
-  const webPending: Promise<WebFinding[]> = aiConfigured() && !options.attachment
+  const wantsWeb = shouldSearchWeb(question, { attachment: Boolean(options.attachment), pagePath: options.screen?.path });
+  timings.web_requested = wantsWeb ? 1 : 0;
+  const webPending: Promise<WebFinding[]> = aiConfigured() && wantsWeb
     ? searchWeb(webQuestion(retrievalQuestion(question, history.at(-1)?.question), screen && options.screen ? options.screen.title : undefined))
     : Promise.resolve([]);
   const baseShape = responseShape(question);
@@ -131,15 +135,15 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
   const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => filterPolicyPassages(found.passages, policy), error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
-  const web = await Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), WEB_WAIT_MS()))]);
+  const web = await Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), Math.max(0, WEB_WAIT_MS() - (Date.now() - webStarted))))]);
   timings.web_ms = Date.now() - webStarted;
   timings.web_sources = web.length;
   console.info(JSON.stringify({ event: "ask_web", web_ms: timings.web_ms, web_sources: web.length }));
-  const webGuidance = web.length ? WEB_GUIDANCE : "";
+  const webGuidance = web.length ? WEB_GUIDANCE : wantsWeb ? "\nExternal research did not provide usable sources within the response window. Do not claim that current facts were verified. If the question needs current verification, say briefly what remains unverified and identify an appropriate official source to check." : "";
   // A person who asks always gets an answer in words. With nothing in the library or on the web, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length) {
     t = Date.now();
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + leadershipGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress));
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress));
     general.answer = applyCaseFacts(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
     mark("answer_ms", t);
@@ -203,7 +207,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const evidence: EvidencePassage[] = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1)];
   t = Date.now();
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS + leadershipGuidance + webGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     if (options.attachment) throw error;
