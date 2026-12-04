@@ -7,6 +7,7 @@ import { emptyToolkit, importToolkit, reader, readCountyCsv, countyTemplate, res
 import { classOf, equityRates, num, quantileBreaks, stakeholders, kpiStatus, pct, type Row } from '@/lib/analysis-toolkit/calc';
 import styles from './analysis-toolkit.module.css';
 import { FIELD_GUIDES } from '@/lib/analysis-toolkit/field-guides';
+import { WaiverServiceExample } from './waiver-service-example';
 
 const SHADES = ['#e3ecf4', '#b6cde1', '#7aa3c7', '#3a6f9f', '#003865'];
 function download(name: string, text: string, type: string) { const u = URL.createObjectURL(new Blob([text], { type })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
@@ -36,6 +37,7 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
       <p>Twenty-one policy, program and data tools, arranged by the stage of the work where they help most. Each one keeps your notes together and produces a summary you can download and share. Use aggregate information only, never a person’s records.</p>
       <p><Link href="/practice/manual-companion?section=policy">Return to policy planning in the Practice Companion</Link> · <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></p>
     </header>
+    {!tool && <WaiverServiceExample onChoose={open} />}
     <nav aria-label="Stages of the work" className={styles.nav}>{STAGES.map((s, i) => <button key={s} aria-pressed={stage === i && !tool} onClick={() => pickStage(i)}>{s}</button>)}</nav>
     <div aria-live="polite" className={styles.status}>{status}{error && <span className={styles.error}>{error}</span>}</div>
 
