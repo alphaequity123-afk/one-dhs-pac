@@ -233,3 +233,10 @@ describe("culture navigator generation pipeline", () => {
     expect(generationInput({ layer: "management", unit: "dsd" }, sources, SITUATIONS.slice(0, 2))).toContain("One DSD, the Disability Services Division");
   });
 });
+
+describe("verifier reply handling", () => {
+  it("names an unreadable verifier reply with the shared constant", async () => {
+    const { verifierProblems, UNREADABLE_VERIFIER } = await import("../lib/culture-navigation/validate.ts");
+    expect(verifierProblems("not json", [])).toEqual([UNREADABLE_VERIFIER]);
+  });
+});

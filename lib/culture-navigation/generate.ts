@@ -64,6 +64,7 @@ Kinds of reasoning. Every option carries a "reasoning" label for its coaching:
 - "inductive": the coaching draws on a pattern from several observations. It is probable, never certain.
 - "abductive": the coaching weighs one explanation among several.
 Inductive and abductive coaching must say plainly that this may or may not be so for this person (words like "may", "might", "could", "a guess", "one possibility") and must point to asking, checking or finding out. Never present a possibility as a fact about a person or a group.
+When a weak choice relies on reading a person from a group, its outcome must show what that missed and its coaching must name the reading as a guess to check by asking. Keep general statements as possibilities ("may", "might") unless a numbered source states them.
 
 Shape of the reply:
 {
@@ -99,8 +100,9 @@ const VERIFIER_RULES = `You check a fictional practice situation against numbere
 { "claims": [ { "n": 1, "supported": true, "reason": "short" } ], "unlisted": [ { "statement": "...", "reason": "short" } ], "predictions": [ { "statement": "...", "reason": "short" } ] }
 
 1. "claims": for every numbered claim, say whether the named source supports it. Supported means the source states it or it follows directly from what the source states. A claim that goes beyond the source, changes its strength, or rests on a different source is not supported.
-2. "unlisted": list any other statement in the situation that asserts a fact about the real world (a program, a requirement, a law, a deadline, a community, research, history) and that no source supports. Facts that are only part of the invented scene (what a character did or said) are not real-world facts; leave them out.
+2. "unlisted": list any other statement in the situation that asserts a fact about the real world (a program, a requirement, a law, a deadline, a community, research, history) and that no source supports. Facts that are only part of the invented scene (what a character did or said) are not real-world facts; leave them out. A general possibility worded as one ("may", "might", "could", "some people") is not a fact claim unless it concerns a requirement, a rule, a law, a deadline, a research finding or a group of people; leave those general possibilities out.
 3. "predictions": list any statement that predicts or explains an individual's beliefs, needs, preferences, communication style or ability from a group the person belongs to, or that describes a group as if its members were alike. A statement that names such a reading as a guess to be checked by asking is acceptable; a statement that relies on it is not.
+   Each option's "text" is a choice a learner might make, and some choices are written to be weak on purpose. A weak choice that relies on a group reading is acceptable when that option's own outcome or coaching shows the reading is a mistake or a guess to check. List it only when nothing in that option corrects it. Observations, outcomes, coaching, role text, summaries and the variation must never rely on a group reading.
 Use empty lists when there is nothing to report. Be strict: when unsure whether a claim is supported, mark it unsupported.`;
 
 function exemplar(s: Situation) {
@@ -184,7 +186,8 @@ export async function generateSituation(request: GenerateRequest, deps: Generate
     const clean = candidate.data.situation as Situation;
     const situation: Situation = { ...clean, id: `generated-${existing.has(clean.id) ? `${clean.id}-new` : clean.id}`.slice(0, 90), generated: true, units: undefined };
     let verified: unknown;
-    try { calls++; verified = parseJson(await (deps.verifier ?? deps.model)({ instructions: VERIFIER_RULES, input: verifierInput(situation, claims, deps.sources), json: true, maxOutputTokens: 2000, timeoutMs: 90_000 })); }
+    // The verifier lists every claim with a reason, so it gets room enough that its reply is never cut short.
+    try { calls++; verified = parseJson(await (deps.verifier ?? deps.model)({ instructions: VERIFIER_RULES, input: verifierInput(situation, claims, deps.sources), json: true, maxOutputTokens: 4000, timeoutMs: 90_000 })); }
     catch { verified = null; }
     const problems = verifierProblems(verified, claims);
     if (problems.length) { reasons = problems; history.push(reasons); deps.log?.({ event: "navigator_candidate_rejected", attempt, stage: "verifier", score: verdict.score, problems: problems.length, reasons: brief(problems) }); continue; }
