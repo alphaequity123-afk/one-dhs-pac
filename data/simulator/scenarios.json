@@ -1,0 +1,2162 @@
+[
+ {
+  "id": "the-son-looks-to-his-mother",
+  "units": [
+   "dsd",
+   "dhs"
+  ],
+  "skills": [
+   "Asking instead of assuming",
+   "Person-centered practice",
+   "Family and decision-making"
+  ],
+  "setting": "Support planning",
+  "minutes": 15,
+  "interpret": {
+   "situation": "You ask a young man with a developmental disability what he would like from his day program. He looks at his mother, and she answers for him. You ask again, and the same thing happens.",
+   "prompt": "What do you think is happening?",
+   "options": [
+    {
+     "id": "override",
+     "text": "His mother is overriding him.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "normalize-reframe",
+       "text": "That reading comes quickly, especially when person-centered practice is on your mind. It may be true, and it is still a guess. Several other explanations fit what you saw just as well."
+      }
+     ]
+    },
+    {
+     "id": "respect",
+     "text": "He is deferring to her out of respect, or because his family makes decisions together.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "compare-coach",
+       "text": "That is possible, and it is also a guess. A family's way of deciding is something to ask about, not something to predict from who they are."
+      }
+     ]
+    },
+    {
+     "id": "access",
+     "text": "He may need a different way to communicate: more time, pictures, or a moment without others in the room.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "another-perspective",
+       "text": "Worth checking. Communication support is often what is missing. Still, you would be acting on a guess until you ask."
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "text": "You do not know yet. Several explanations fit, and the next step is to find out.",
+     "strong": true,
+     "feedback": [
+      {
+       "style": "affirm-extend",
+       "text": "Holding the question open is the skill. Each of the other explanations could be true, and only the young man and his mother can tell you which ones are."
+      }
+     ]
+    }
+   ]
+  },
+  "simulation": {
+   "intro_by": "C4",
+   "intro": "If your work touches support planning, you know how much rides on hearing from the person directly. In this scenario, you practice doing that while respecting how a family works together.",
+   "cast": [
+    {
+     "role": "young-man",
+     "label": "the young man",
+     "portrait": "C7"
+    },
+    {
+     "role": "mother",
+     "label": "his mother",
+     "portrait": "C3"
+    }
+   ],
+   "version": "all-staff",
+   "level": "foundational",
+   "title": "The son looks to his mother",
+   "learner_role": "You are a case manager meeting with a young man and his mother to review his support plan.",
+   "background": "The young man is twenty-two and receives waiver services. His mother has supported him at every meeting. This review will decide what his days look like for the next year.",
+   "start": "d1",
+   "decisions": [
+    {
+     "id": "d1",
+     "recovery": false,
+     "setup": "You have asked twice what he would like from his day program. Both times, his mother answered.",
+     "prompt": "What do you do next?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask them both, warmly, how they usually make decisions together, and what would help him share his own view in this meeting today.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "His mother explains that he gets anxious with new people and often checks with her first. The young man nods and says, \"I can talk. I need more time.\"",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You asked about the pattern instead of judging it. That gave both of them room to explain, and gave you information you could not have guessed."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Next time, try asking about communication preferences before the meeting, so the person does not have to explain in front of you."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Tell his mother kindly but firmly that you need to hear from him directly, then turn your chair toward him so the question is clearly his to answer.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "medium"
+       },
+       "consequence": "His mother goes quiet. The young man looks down and says, \"Whatever she said.\" The room feels tense.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Your goal was right: his voice matters. Telling his mother to step back in front of him cost trust with both of them. Asking how they decide together reaches the same goal without the cost."
+        },
+        {
+         "style": "another-perspective",
+         "text": "From his mother's side, she may have been helping in the way that usually works. Being corrected can feel like being accused."
+        }
+       ],
+       "next": "r1"
+      },
+      {
+       "id": "c",
+       "text": "Accept his mother's answer and move on to the next part of the plan, since she has supported him at every meeting and probably knows his wishes best.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The meeting moves quickly. The plan is written from his mother's answers. The young man says nothing more.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Moving on can feel respectful, and many people do it under time pressure. The cost is that the plan may not reflect what he wants."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "Whose plan is this? What would it take to hear from him before it is signed?"
+        }
+       ],
+       "next": "r1"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "recovery": true,
+     "setup": "The conversation has stalled. You have a few minutes before the meeting ends.",
+     "prompt": "How could you adjust your approach?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Say that you may have rushed things, and ask both of them how they would like to work through the plan together from here.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "medium"
+       },
+       "consequence": "His mother relaxes. She says he does better with pictures. You agree to bring photos of the program options to a short follow-up visit.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Naming your own misstep reopened the conversation. Repair often starts with a simple question."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Offer more than one way to share a view, such as pictures, a visit to the program, or time to think."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Finish the plan today with the information you have, and note in the record that he did not express a clear preference during the meeting.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The plan is signed. Later, his day program reports he often refuses to go.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "\"Did not express a preference\" is different from \"had no preference.\" A short follow-up could have surfaced what he wanted."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "What would you need, in time or support, to slow down when a person's voice is missing?"
+        }
+       ],
+       "next": "d2"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "recovery": false,
+     "setup": "With more time, the young man says he wants to work at the grocery store where his cousin works. His mother looks worried.",
+     "prompt": "How do you respond?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask him what he likes about working at the grocery store, then ask his mother what worries her, so both views can shape the plan.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "He talks about earning money and seeing his cousin. His mother worries about the bus ride. You now have two real things to plan around.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You heard both of them without treating either as the obstacle. His choice and her worry can both shape the plan."
+        },
+        {
+         "style": "another-perspective",
+         "text": "Informed choice includes discussing risk openly. His mother's worry is information, not a veto."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "b",
+       "text": "Remind his mother that under person-centered practice his own preference has to come first, and that the plan needs to reflect what he has chosen for himself.",
+       "measures": {
+        "learning": "medium",
+        "trust": "low",
+        "engagement": "medium"
+       },
+       "consequence": "His mother says, \"So my opinion doesn't count?\" The young man looks uneasy.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Person-centered practice does center his choice. It also invites the people he wants involved. Quoting the rule can shut his mother out of a plan he may want her part of."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try: \"His choice leads. Your experience can help make it work. What would make the bus ride safer?\""
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "c",
+       "text": "Suggest a sheltered work program as a first step instead, since it seems safer for now and he could try the grocery store later once he is more settled.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The young man's face falls. He stops talking for the rest of the meeting.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Steering toward the option that feels safest to you can override what he asked for. Explore his choice and the risks together first."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "Whose comfort were you protecting with that suggestion?"
+        }
+       ],
+       "next": "d3"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "recovery": false,
+     "setup": "The meeting is wrapping up.",
+     "prompt": "How do you close?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Summarize what you heard from each of them, check that it is right, and agree on the next step and who will take it.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "Both nod. The young man adds one thing you missed: he wants to start in the spring. You write it in.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Checking your summary gave him one more chance to shape his plan, and he took it."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Send the summary in the format each of them prefers."
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "b",
+       "text": "Thank them both for their time, let them know you will write up the plan with today's decisions, and send it to them in the next few days.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "They thank you and leave. You are not sure the young man understood what happens next.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "A quick spoken summary would have let them correct anything before it is written."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "How will you know the plan reflects what he said?"
+        }
+       ],
+       "next": "end"
+      }
+     ]
+    }
+   ],
+   "practiced": [
+    "Holding an interpretation open until you ask",
+    "Asking how a family makes decisions",
+    "Centering a person's choice while including the people he wants involved",
+    "Discussing risk as part of informed choice"
+   ],
+   "this_week": [
+    "Before your next planning meeting, ask how the person prefers to communicate and who they want involved.",
+    "When someone answers for another person, ask about the pattern before reacting to it."
+   ],
+   "sources": [
+    "community-based-services-manual-person-centered-practices-policy-summary",
+    "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss",
+    "gc-using-community-briefs"
+   ]
+  },
+  "briefs": [
+   {
+    "href": "/r/community-khmer--disability-and-access",
+    "title": "Disability and access, Cambodian (Khmer) brief",
+    "note": "Suggests asking who, if anyone, the person would like involved in decisions, such as a spouse, parents, elders or a monk."
+   },
+   {
+    "href": "/r/community-somali--disability-and-access",
+    "title": "Disability and access, Somali brief",
+    "note": "Notes that no source it found describes the role of clan or elders in disability decisions, and advises asking rather than assuming."
+   },
+   {
+    "href": "/r/gc-using-community-briefs",
+    "title": "Using Community Briefs Well: Questions, Not Descriptions",
+    "note": "How to use a brief to prepare questions, not to predict a person."
+   }
+  ],
+  "another_person": {
+   "intro": "Same meeting, different family.",
+   "text": "This time, when you ask the young man what he wants, he answers right away and his mother stays quiet. Later, privately, she tells you she disagrees with his choice but did not want to undermine him. The same skill applies: ask both people, and make room for what each one could not say in the room."
+  },
+  "reflect": "Think of a person whose plan you influence. Whose voice is easiest for you to hear, and whose takes more effort?"
+ },
+ {
+  "id": "quiet-in-the-meeting",
+  "units": [
+   "dhs",
+   "dsd"
+  ],
+  "skills": [
+   "Interpreting silence",
+   "Supervising across styles",
+   "Psychological safety"
+  ],
+  "setting": "Team meeting",
+  "minutes": 14,
+  "interpret": {
+   "situation": "A newer team member has said almost nothing in three team meetings. When you ask for ideas, the same two senior colleagues answer first.",
+   "prompt": "What might the silence mean?",
+   "options": [
+    {
+     "id": "disengaged",
+     "text": "They are not engaged with the work.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "normalize-reframe",
+       "text": "Silence is often read as disengagement. It is one possibility among many, and the costliest one to get wrong."
+      }
+     ]
+    },
+    {
+     "id": "style",
+     "text": "They may prefer to think first, or to raise ideas one to one.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "compare-coach",
+       "text": "That fits many people. It is still a guess about this person until you ask."
+      }
+     ]
+    },
+    {
+     "id": "room",
+     "text": "The meeting may not leave room: the same voices go first, and the pace is fast.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "another-perspective",
+       "text": "Worth looking at. How a meeting runs shapes who speaks. You still need the person's view of what would help."
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "text": "It could be any of these. Notice how the meeting runs, and ask the person.",
+     "strong": true,
+     "feedback": [
+      {
+       "style": "affirm-extend",
+       "text": "You are separating what you see from what it means. That keeps you curious instead of concluding."
+      }
+     ]
+    }
+   ]
+  },
+  "simulation": {
+   "intro_by": "C7",
+   "intro": "If you supervise a team, you set the conditions for who speaks. In this scenario, you practice noticing those conditions and asking instead of assuming.",
+   "cast": [
+    {
+     "role": "newer-member",
+     "label": "the newer team member",
+     "portrait": "C1"
+    },
+    {
+     "role": "senior-colleague",
+     "label": "a senior colleague",
+     "portrait": "C5"
+    }
+   ],
+   "version": "supervisors",
+   "level": "intermediate",
+   "title": "Quiet in the meeting",
+   "learner_role": "You supervise a team of eight program staff.",
+   "background": "A newer team member joined two months ago from a county role. Their written work is strong. In meetings, they rarely speak.",
+   "start": "d1",
+   "decisions": [
+    {
+     "id": "d1",
+     "recovery": false,
+     "setup": "In this week's meeting, you ask for ideas on a workload problem. A senior colleague answers first again.",
+     "prompt": "What do you do?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Switch formats: give everyone a minute to write down ideas, then go around the table so each person shares one idea with the group.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The newer team member shares an idea about county handoffs that nobody had raised. Two others build on it.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You changed the conditions instead of singling anyone out. Everyone had a way in."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Rotate who speaks first, and send the agenda ahead so people can prepare."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Say to the group that you would like to hear from someone new this time, and look toward the newer team member to give them an opening to speak.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "medium"
+       },
+       "consequence": "The newer team member flushes and says, \"I don't have anything yet.\" The senior colleague continues.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Inviting is good. Putting one person on the spot in front of the group often makes speaking harder. A structured round invites everyone."
+        },
+        {
+         "style": "another-perspective",
+         "text": "From their side, being called on publicly can feel like a test."
+        }
+       ],
+       "next": "r1"
+      },
+      {
+       "id": "c",
+       "text": "Let the discussion keep running as it is, trusting that people will speak up when they have something to add and are ready to share it with the group.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The meeting ends with the same two voices shaping the plan.",
+       "feedback": [
+        {
+         "style": "normalize-reframe",
+         "text": "Waiting can feel respectful. The cost is that the team keeps hearing the same perspectives."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "Whose ideas are shaping your team's decisions right now?"
+        }
+       ],
+       "next": "r1"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "recovery": true,
+     "setup": "After the meeting, you have a chance to follow up.",
+     "prompt": "What do you do?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "In your next one-to-one, ask how they like to contribute and what would make team meetings work better for them.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "They say they come from a team where junior staff waited to be asked. They would like the agenda early.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Asking privately gave them room to tell you what would help. Their answer was something you could act on."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Act on what you hear quickly, such as sending the next agenda early, so they see that telling you made a difference."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Let them know in your next one-to-one that you value their work and would really like to hear more of their ideas during team meetings from now on.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "They agree, but look uneasy. Nothing changes in the next meeting.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Stating an expectation without asking what gets in the way leaves them to solve it alone."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try: \"What would make it easier to share in meetings?\""
+        }
+       ],
+       "next": "d2"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "recovery": false,
+     "setup": "The senior colleague tells you privately that the newer team member \"doesn't seem confident.\"",
+     "prompt": "How do you respond?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask what they have observed that gives that impression, and mention that the newer team member's written work and ideas have been strong.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The senior colleague pauses and says, \"I guess I haven't seen their writing.\"",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You moved the conversation from impressions to evidence, without shaming your colleague."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For the newer team member, a supervisor who corrects an unfair impression privately can change how the whole team sees them."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "b",
+       "text": "Agree that confidence matters in this work, and suggest that the newer team member could take a presentation skills course to build it over the next few months.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The label sticks. The newer team member is passed over for the next lead role.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Reading a quieter style as low confidence can follow a person into assignments and promotions. Check the evidence first."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "What does confidence look like to you, and where did that picture come from?"
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "c",
+       "text": "Thank them for raising it, say you will keep an eye on how the newer team member is doing, and move on to the next item you needed to discuss.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The conversation ends. The impression stays.",
+       "feedback": [
+        {
+         "style": "feed-forward",
+         "text": "Next time, ask what the impression is based on."
+        },
+        {
+         "style": "compare-coach",
+         "text": "Waiting lets an impression harden. Asking what it is based on takes a minute and can change the picture."
+        }
+       ],
+       "next": "d3"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "recovery": false,
+     "setup": "A stretch assignment is coming up.",
+     "prompt": "How do you decide who leads it?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Share the criteria with the team, invite interest in writing or in person, and weigh written work alongside meeting participation.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The newer team member expresses interest in writing and is chosen. The team sees the process as fair.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Clear criteria and more than one way to apply reduce the advantage of whoever speaks most."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "Which strong team members might your usual process have missed?"
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "b",
+       "text": "Choose the senior colleague, who has been the most visible and vocal in meetings and has a longer track record of leading similar work on the team.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The work goes fine. The newer team member starts looking at jobs elsewhere.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Visibility is not the same as readiness. Opening the process could have surfaced other strong candidates."
+        },
+        {
+         "style": "another-perspective",
+         "text": "From the newer team member's side, being passed over without a chance to apply sends a clear message about who gets ahead."
+        }
+       ],
+       "next": "end"
+      }
+     ]
+    }
+   ],
+   "practiced": [
+    "Separating what you observe from what it means",
+    "Changing meeting conditions so more people contribute",
+    "Asking a team member what helps them contribute",
+    "Questioning impressions about confidence"
+   ],
+   "this_week": [
+    "Try one structured round in your next meeting, where each person shares one idea.",
+    "Ask one team member how they prefer to contribute."
+   ],
+   "sources": [
+    "dc-l74-building-psychological-safety-on-teams",
+    "dc-i33-direct-and-indirect-communication"
+   ]
+  },
+  "briefs": [
+   {
+    "href": "/r/community-minnesota--disability-and-access",
+    "title": "Minnesota culture brief",
+    "note": "Discusses politeness, understatement and indirect speech, and what a word like \"fine\" may or may not mean."
+   },
+   {
+    "href": "/r/gc-using-community-briefs",
+    "title": "Using Community Briefs Well: Questions, Not Descriptions",
+    "note": "Use briefs to prepare questions, never to predict a person's style."
+   }
+  ],
+  "another_person": {
+   "intro": "Same meeting, different team member.",
+   "text": "This time, the quiet team member tells you they are fine with how meetings run and prefer to listen. They contribute through written comments, and their work is excellent. Here, respecting their preference is the right call. The skill is the same: ask, and do not assume silence is a problem to fix."
+  },
+  "reflect": "Who on your team speaks least in meetings? What do you actually know about why?"
+ },
+ {
+  "id": "the-caller-who-said-yes",
+  "units": [
+   "dhs"
+  ],
+  "skills": [
+   "Working with interpreters",
+   "Checking understanding",
+   "System barriers before culture"
+  ],
+  "setting": "Eligibility call",
+  "minutes": 14,
+  "interpret": {
+   "situation": "On a renewal call through an interpreter, the caller says \"yes\" to every question, including whether she understands which documents to send. Two weeks later, nothing has arrived.",
+   "prompt": "What is the most useful explanation to start with?",
+   "options": [
+    {
+     "id": "careless",
+     "text": "She is not taking the renewal seriously.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "normalize-reframe",
+       "text": "When something is missing, blame can come first. It is rarely the most useful starting point."
+      }
+     ]
+    },
+    {
+     "id": "politeness",
+     "text": "Saying yes may be a way of being polite, not agreement.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "compare-coach",
+       "text": "That can happen with anyone. It is still a guess about this caller."
+      }
+     ]
+    },
+    {
+     "id": "barriers",
+     "text": "Something may be getting in the way: the notice, the words used, access to copies, or time off work.",
+     "strong": true,
+     "feedback": [
+      {
+       "style": "affirm-extend",
+       "text": "Checking system barriers first is a strong habit. The Burmese brief makes the same point: before reading a missed step as culture, check access first."
+      }
+     ]
+    },
+    {
+     "id": "language",
+     "text": "The interpreter may not have conveyed the terms clearly.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "another-perspective",
+       "text": "Possible. Program terms can be hard to interpret. Ask the caller and interpreter which words work."
+      }
+     ]
+    }
+   ]
+  },
+  "simulation": {
+   "intro_by": "C4",
+   "intro": "If you work on a call line or with applications, you hear \"yes\" many times a day. In this scenario, you practice checking what yes means.",
+   "cast": [
+    {
+     "role": "caller",
+     "label": "the caller",
+     "portrait": "C7"
+    },
+    {
+     "role": "interpreter",
+     "label": "the interpreter",
+     "portrait": "C1"
+    }
+   ],
+   "version": "eligibility-public",
+   "level": "intermediate",
+   "title": "The caller who said yes",
+   "learner_role": "You work in eligibility operations, handling Medical Assistance renewals by phone.",
+   "background": "The caller is renewing coverage for herself and two children. She asked for an interpreter. Her renewal will close if documents do not arrive in ten days.",
+   "start": "d1",
+   "decisions": [
+    {
+     "id": "d1",
+     "recovery": false,
+     "setup": "You call back about the missing documents. The interpreter is on the line.",
+     "prompt": "How do you start?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Explain why you are calling, then ask her what has made it hard to send the documents so far, and listen to the whole answer.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "After a pause, the caller explains that her employer pays in cash and she does not have pay stubs. She did not know another proof would work.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "An open question about barriers surfaced the real problem in one turn."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Keep questions open and short when working through an interpreter, and pause so each part can be relayed."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Go through the list of required documents again slowly and clearly, one at a time, and then ask her whether she understands what she needs to send in.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "She says \"yes\" again. You are back where you started.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "A yes-or-no question invites the same answer. Asking her to describe the next step tells you what she understood."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try: \"So we're sure I explained it well, can you tell me what you'll send?\""
+        }
+       ],
+       "next": "r1"
+      },
+      {
+       "id": "c",
+       "text": "Remind her clearly that coverage for her and her children will close in ten days if the documents do not arrive, so she understands what is at stake.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "medium"
+       },
+       "consequence": "Her voice tightens. The interpreter relays, \"I am trying.\" The call ends quickly.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "The deadline is real and worth stating. Leading with it before understanding the problem can feel like a threat."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For a parent, losing coverage for her children is frightening. Fear rarely helps someone solve a paperwork problem."
+        }
+       ],
+       "next": "r1"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "recovery": true,
+     "setup": "You realize you still do not know what is in the way.",
+     "prompt": "How do you adjust?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask her to tell you in her own words what she plans to send, and where she would get each document from.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "medium"
+       },
+       "consequence": "She says she would send pay stubs, but she does not get any. Now you know.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "The teach-back showed the gap that \"yes\" had hidden."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Introduce a teach-back as a check on your own explanation, so it does not feel like a test."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Mail her another copy of the renewal notice with the list of documents highlighted, so she has everything written down in one place to work from.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The notice arrives. The same problem remains.",
+       "feedback": [
+        {
+         "style": "reflective-prompt",
+         "text": "If the notice did not work the first time, what would make a second copy work?"
+        },
+        {
+         "style": "compare-coach",
+         "text": "Sending the same notice again repeats the step that did not work. Asking her to describe the next step would show you where it broke down."
+        }
+       ],
+       "next": "d2"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "recovery": false,
+     "setup": "You now know she is paid in cash and has no pay stubs.",
+     "prompt": "What do you offer?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Explain the other accepted proofs, such as an employer statement, in plain words, and check that the interpreter can say them clearly.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The interpreter asks how to say \"employer statement\" clearly. You describe it plainly. The caller says her employer can write one.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Checking the words with the interpreter helped the meaning reach her, not only the terms."
+        },
+        {
+         "style": "feed-forward",
+         "text": "The Karen brief suggests asking the interpreter and the person which words they use for program terms."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "b",
+       "text": "Explain that the program needs pay stubs to verify income, and that without them the renewal cannot be processed before the deadline in ten days.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "She says she cannot get them. The renewal closes.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Other proofs may be accepted. Check what the program allows before closing the door."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For the caller, a requirement she cannot meet feels like being turned away, even when another path exists."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "c",
+       "text": "Suggest that she contact a community organization for help gathering her documents, since they often assist families with paperwork like this.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "She thanks you, but does not know which organization or what to ask for.",
+       "feedback": [
+        {
+         "style": "feed-forward",
+         "text": "A referral works best when it is specific: who, what to ask, and how to reach them."
+        },
+        {
+         "style": "compare-coach",
+         "text": "Explaining the accepted proofs yourself would solve this call. A referral fits best when the problem is outside what you can help with."
+        }
+       ],
+       "next": "d3"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "recovery": false,
+     "setup": "Before ending the call.",
+     "prompt": "How do you close?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask her to describe what she will send and by when, confirm in writing in her language if available, and give a call-back number.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "She repeats the plan clearly. The statement arrives four days later.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You confirmed understanding without talking down, and gave her a way back to you."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Note in the case record what worked, such as the employer statement, so the next worker does not start over."
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "b",
+       "text": "Ask her whether she has any other questions about the renewal before you go, and then thank her for her time and end the call politely.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "She says \"no.\" You hope it worked.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "\"Any questions?\" often gets \"no.\" A teach-back confirms what was understood."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try: \"Just so I know I explained it clearly, what will you send, and by when?\""
+        }
+       ],
+       "next": "end"
+      }
+     ]
+    }
+   ],
+   "practiced": [
+    "Checking system barriers before reaching for culture",
+    "Using teach-back instead of yes-or-no questions",
+    "Working with an interpreter on program terms",
+    "Making a referral specific"
+   ],
+   "this_week": [
+    "Replace one \"Do you understand?\" with \"Can you tell me what you will do next?\"",
+    "Ask an interpreter which program terms are hardest to convey."
+   ],
+   "sources": [
+    "community-based-services-manual-limited-english-proficiency-program-interpreter",
+    "gc-using-community-briefs"
+   ]
+  },
+  "briefs": [
+   {
+    "href": "/r/community-burmese--disability-and-access",
+    "title": "Disability and access, Burmese brief",
+    "note": "Names system barriers such as long waits, eligibility problems and missing interpreters, and advises checking these before reading a missed step as culture."
+   },
+   {
+    "href": "/r/community-karen--disability-and-access",
+    "title": "Disability and access, Karen brief",
+    "note": "Advises asking the interpreter and the person which words they use, and not assuming a written translation will be read."
+   },
+   {
+    "href": "/r/community-cuban--disability-and-access",
+    "title": "Disability and access, Cuban brief",
+    "note": "Cautions against reading a missed step as refusal or lack of need, and suggests checking hours, cost, language and agency rules first."
+   }
+  ],
+  "another_person": {
+   "intro": "Same call, different caller.",
+   "text": "This time, the caller understood exactly what to send. She has been working double shifts and could not get to a copier. Offering a way to send photos of the documents solves it. The barrier was different; the habit of asking was the same."
+  },
+  "reflect": "When did you last take a \"yes\" at face value? What might it have meant?"
+ },
+ {
+  "id": "the-quiet-listening-session",
+  "units": [
+   "dhs",
+   "dsd"
+  ],
+  "skills": [
+   "Community engagement",
+   "Trust and history",
+   "Honest account of influence"
+  ],
+  "setting": "Community listening session",
+  "minutes": 15,
+  "interpret": {
+   "situation": "You host a listening session about a change to a disability service. Thirty people come. Almost no one speaks, and the few comments are brief and polite.",
+   "prompt": "What might be going on?",
+   "options": [
+    {
+     "id": "satisfied",
+     "text": "People are satisfied with the change.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "normalize-reframe",
+       "text": "It is tempting to read quiet as agreement, especially when you hope for it. Quiet tells you little on its own."
+      }
+     ]
+    },
+    {
+     "id": "trust",
+     "text": "People may not trust that speaking up will change anything, or may worry about consequences.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "compare-coach",
+       "text": "That fits what many communities describe after past engagement went nowhere. It is still a possibility to check, not a conclusion."
+      }
+     ]
+    },
+    {
+     "id": "format",
+     "text": "The format may not work: a large room, a microphone, the time of day, or the language of the session.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "another-perspective",
+       "text": "Format shapes who speaks. Worth asking partners what would work better."
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "text": "Any of these could be true. Ask partners and participants what would help them speak.",
+     "strong": true,
+     "feedback": [
+      {
+       "style": "affirm-extend",
+       "text": "You are treating the silence as information to explore, not a verdict."
+      }
+     ]
+    }
+   ]
+  },
+  "simulation": {
+   "intro_by": "C3",
+   "intro": "If you write policy or run workgroups, community input shapes your work. In this scenario, you practice inviting input people believe will matter.",
+   "cast": [
+    {
+     "role": "partner",
+     "label": "a community partner",
+     "portrait": "C6"
+    },
+    {
+     "role": "manager",
+     "label": "your manager",
+     "portrait": "C8"
+    }
+   ],
+   "version": "policy-program",
+   "level": "intermediate",
+   "title": "The quiet listening session",
+   "learner_role": "You are a program consultant leading engagement on a proposed change to a disability service.",
+   "background": "The change affects families across the state. Your manager needs a summary of community input in three weeks.",
+   "start": "d1",
+   "decisions": [
+    {
+     "id": "d1",
+     "recovery": false,
+     "setup": "After the session, a community partner who helped with outreach stays behind.",
+     "prompt": "What do you ask?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask the partner what they noticed during the session, and what would make it easier for people to speak up next time.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The partner says many people came last year to a similar session and never heard what happened. Some also worry that speaking up could affect their services.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Asking a trusted partner for their read gave you context the room could not."
+        },
+        {
+         "style": "another-perspective",
+         "text": "The Minnesota culture brief notes that distrust of the state may come from history, such as the state institutions, as well as recent experience."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Ask the partner whether they think people in the room generally support the change, since they know many of the families who came tonight.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The partner says, \"Hard to say.\" You leave without learning much.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "A yes-or-no question about support skips why people were quiet. Asking what they noticed opens more."
+        },
+        {
+         "style": "another-perspective",
+         "text": "A partner may not want to speak for a whole community. Asking what they noticed lets them share without being put in that position."
+        }
+       ],
+       "next": "r1"
+      },
+      {
+       "id": "c",
+       "text": "Thank the partner warmly for their help with outreach, and tell them you thought the session went well given how many people came out on a weeknight.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The partner looks surprised and leaves. They do not respond to your next email.",
+       "feedback": [
+        {
+         "style": "another-perspective",
+         "text": "From the partner's view, calling a silent room a success may suggest you were not listening."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try: \"It was quieter than I hoped. What did you notice?\""
+        }
+       ],
+       "next": "r1"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "recovery": true,
+     "setup": "You realize you have little real input to report.",
+     "prompt": "How do you adjust?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Go back to the partner, say the session did not surface what you hoped, and ask how the two of you could do better.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The partner offers to co-host small conversations at a familiar community space, with interpreters.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Admitting the gap and asking for help rebuilt the partnership."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Fund or compensate partners for co-hosting when you can. Their time and trust are real contributions."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Send an online survey to everyone who attended, so people who did not feel comfortable speaking in the room can still share their views in writing.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "Few respond. The ones who do are mostly people already comfortable with surveys.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "A survey can add input, but it may reach the same people who already speak. Ask partners what format would reach others."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Ask partners which formats would reach people who did not speak, such as small groups, phone calls or a familiar community space."
+        }
+       ],
+       "next": "d2"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "recovery": false,
+     "setup": "You are planning the next round of conversations.",
+     "prompt": "What do you do first?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Explain plainly what people can still influence, what is already decided, and what happened with the input from last year's session.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "At the next session, people ask pointed questions. Several share stories. The partner says it felt different.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "An honest account of influence, and closing the loop on past input, gives people a reason to speak."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For participants, hearing what happened with last year's input is often what makes this year's input feel worth giving."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "b",
+       "text": "Promise participants that everything they share will shape the final policy, so they feel confident that speaking up this time will be worth their effort.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "medium"
+       },
+       "consequence": "People speak more, but some parts are already fixed by federal rules. Trust drops when the policy comes out.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Overpromising brings short-term input and long-term distrust. Say plainly what is still open."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For families, finding out later that parts were already fixed can feel like being misled, even if that was not the intent."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "c",
+       "text": "Keep the same format, which worked well for logistics, and send more reminders through email and partners to boost attendance at the next session.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "Attendance is similar. The room is quiet again.",
+       "feedback": [
+        {
+         "style": "reflective-prompt",
+         "text": "If the format did not work, what would more of the same change?"
+        },
+        {
+         "style": "compare-coach",
+         "text": "More reminders bring the same people to the same format. Changing the format with partners reaches others."
+        }
+       ],
+       "next": "d3"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "recovery": false,
+     "setup": "Your manager asks for the summary.",
+     "prompt": "How do you report?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Report what you heard, who you heard from and who is missing, and recommend telling participants what happened with their input.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "Your manager adds a step: a short update to participants before the policy is final.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Naming who is missing keeps the summary honest, and planning the follow-up closes the loop."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Share the summary with the partner before it goes up, so they can flag anything missing."
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "b",
+       "text": "Report that the community generally supports the change, since few concerns were raised and no one spoke against it during the session itself.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The policy moves forward. Months later, families raise concerns no one recorded.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Quiet is not support. An honest summary protects the decision as well as the community."
+        },
+        {
+         "style": "reflective-prompt",
+         "text": "Who would read that summary and believe it described them?"
+        }
+       ],
+       "next": "end"
+      }
+     ]
+    }
+   ],
+   "practiced": [
+    "Treating silence as information",
+    "Learning from a community partner",
+    "Being honest about what people can influence",
+    "Closing the loop on input"
+   ],
+   "this_week": [
+    "Before your next engagement, write down what is still open and what is decided.",
+    "Tell one group what happened with input they gave before."
+   ],
+   "sources": [
+    "community-engagement-with-an-honest-account-of-influence",
+    "community-partnership-that-can-influence-a-decision"
+   ]
+  },
+  "briefs": [
+   {
+    "href": "/r/community-minnesota--disability-and-access",
+    "title": "Minnesota culture brief",
+    "note": "Notes that distrust of the state may come from the history of state institutions as well as recent experience, and to ask rather than assume."
+   },
+   {
+    "href": "/r/community-african-american--disability-and-access",
+    "title": "African American and Black brief",
+    "note": "Describes research naming cultural mistrust and system barriers, and advises explaining clearly what information is shared and why."
+   }
+  ],
+  "another_person": {
+   "intro": "Same session, different room.",
+   "text": "In another region, the room is loud and people disagree sharply with the change. That is not hostility to manage; it is input to record. The skill is the same: be clear about what is open, listen fully, and report back."
+  },
+  "reflect": "When you last asked for input, did the people who gave it hear what happened next?"
+ },
+ {
+  "id": "the-blunt-email",
+  "units": [
+   "dhs",
+   "dsd"
+  ],
+  "skills": [
+   "Conflict styles",
+   "Assuming good intent",
+   "Repairing a working relationship"
+  ],
+  "setting": "Working with a colleague",
+  "minutes": 12,
+  "interpret": {
+   "situation": "A colleague on another team replies to your draft with a short email: \"This won't work. Section 3 contradicts the statute. Fix before Friday.\" No greeting, no signature.",
+   "prompt": "How do you read it?",
+   "options": [
+    {
+     "id": "rude",
+     "text": "They are being rude and dismissive.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "normalize-reframe",
+       "text": "Short emails often feel rude. The feeling is real; the reading may not be."
+      }
+     ]
+    },
+    {
+     "id": "direct",
+     "text": "They may simply write directly, saying what they mean with few words.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "compare-coach",
+       "text": "Many people write this way. It is a reasonable possibility, and still a guess about this colleague."
+      }
+     ]
+    },
+    {
+     "id": "pressure",
+     "text": "They may be rushed or under pressure.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "another-perspective",
+       "text": "Possible. Workload shapes tone."
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "text": "You do not know yet. Look at the content, and find out more about how they work.",
+     "strong": true,
+     "feedback": [
+      {
+       "style": "affirm-extend",
+       "text": "Separating the content from the tone lets you respond to the problem they raised."
+      }
+     ]
+    }
+   ]
+  },
+  "simulation": {
+   "intro_by": "C8",
+   "intro": "Everyone works with people whose style differs from their own. In this scenario, you practice responding to the message, not only the tone.",
+   "cast": [
+    {
+     "role": "colleague",
+     "label": "the colleague",
+     "portrait": "C4"
+    },
+    {
+     "role": "teammate",
+     "label": "a teammate",
+     "portrait": "C5"
+    }
+   ],
+   "version": "all-staff",
+   "level": "foundational",
+   "title": "The blunt email",
+   "learner_role": "You are drafting guidance with input from another team.",
+   "background": "The guidance is due to leadership next week. You have not worked with this colleague before.",
+   "start": "d1",
+   "decisions": [
+    {
+     "id": "d1",
+     "recovery": false,
+     "setup": "You read the email twice. You feel irritated.",
+     "prompt": "What do you do?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Check section 3 against the statute first, then reply thanking them for catching it and asking one clarifying question about it.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "They were right about one sentence. They reply quickly: \"Good catch on the rest. Happy to look again.\"",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You responded to the substance. That kept the work moving and showed respect for their expertise."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For the colleague, a reply that engages the substance signals that their expertise was received, whatever the tone."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Forward the email to a trusted teammate with a quick note asking whether they think it came across as rude, before you decide how to reply.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "Your teammate replies with a laughing emoji. Later, the email gets around, and the colleague hears about it.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Venting is human. Forwarding spreads a judgment before you know what was meant."
+        },
+        {
+         "style": "another-perspective",
+         "text": "From the colleague's side, they flagged a legal problem and became the joke."
+        }
+       ],
+       "next": "r1"
+      },
+      {
+       "id": "c",
+       "text": "Reply politely but directly that you would appreciate a more respectful tone in future emails, and that you will look at section 3 when you can.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "medium"
+       },
+       "consequence": "They reply, \"I was being efficient.\" The problem in section 3 goes unaddressed for a day.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Naming tone can be fair later. Leading with it, before the content, can turn a technical issue into a conflict."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Address the content first. If tone still matters after that, raise it one to one, as a preference rather than a correction."
+        }
+       ],
+       "next": "r1"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "recovery": true,
+     "setup": "The relationship feels strained.",
+     "prompt": "How do you repair it?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Call the colleague, thank them for the catch, and ask how they prefer to give and get feedback on shared work.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "They say they write tersely when busy and mean nothing by it. They prefer a quick call for anything complex.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "A short call and a direct question replaced a guess with information."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Share your own preference too, so the adjustment goes both ways."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Leave it alone for now, since the guidance is almost done and raising it could make things more awkward between you before the deadline.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The next time you need their review, they take a week to reply.",
+       "feedback": [
+        {
+         "style": "reflective-prompt",
+         "text": "What will you need from this colleague next quarter?"
+        },
+        {
+         "style": "compare-coach",
+         "text": "A short call now costs little. An unrepaired relationship slows every review that follows."
+        }
+       ],
+       "next": "d2"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "recovery": false,
+     "setup": "You fix section 3. Another section still worries you.",
+     "prompt": "How do you ask for their input?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask them one specific question about the section, and suggest a short call, since they prefer calls for complex issues.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "The call takes ten minutes and solves it.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You adjusted to how they work without giving up your own needs."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Keep a note of how key colleagues prefer to work, and check it before reaching out."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "b",
+       "text": "Send a detailed email laying out the full background on the section, three possible options, and the trade-offs you see between them.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "medium"
+       },
+       "consequence": "They reply, \"Option 2.\" You are not sure why.",
+       "feedback": [
+        {
+         "style": "feed-forward",
+         "text": "Match the format to the question. Complex trade-offs may need a conversation."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A long email suits some readers. For this colleague, a specific question and a short call would get you their reasoning, not only their answer."
+        }
+       ],
+       "next": "d3"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "recovery": false,
+     "setup": "Your teammate asks what the colleague is like to work with.",
+     "prompt": "What do you say?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Say they are direct and quick, they caught a real problem in the draft, and they prefer a call for anything complex.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "Your teammate reaches out with a call. It goes smoothly.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You passed on useful information, not a label."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Describe what someone does and how they prefer to work, rather than what kind of person they are."
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "b",
+       "text": "Say they can be difficult to work with and very blunt over email, so it is worth being prepared before sending them anything for review.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "Your teammate goes in guarded. The working relationship starts tense.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "A label travels further than the facts behind it."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For the colleague, a reputation as difficult can follow them into every new working relationship."
+        }
+       ],
+       "next": "end"
+      }
+     ]
+    }
+   ],
+   "practiced": [
+    "Separating content from tone",
+    "Asking how someone prefers to work",
+    "Repairing a strained relationship",
+    "Describing a colleague's style without labeling them"
+   ],
+   "this_week": [
+    "Before replying to an email that irritates you, address its content first.",
+    "Ask one colleague how they prefer to give and get feedback."
+   ],
+   "sources": [
+    "dc-i72-intercultural-conflict-styles",
+    "dc-i73-direct-and-indirect-approaches-to-conflict"
+   ]
+  },
+  "briefs": [
+   {
+    "href": "/r/community-american",
+    "title": "American culture brief",
+    "note": "Describes American culture, including norms that many U.S. workplaces treat as the default rather than as one culture among many."
+   },
+   {
+    "href": "/r/dc-i33-direct-and-indirect-communication",
+    "title": "Direct and indirect communication",
+    "note": "How directness varies and how to adjust without abandoning your style."
+   }
+  ],
+  "another_person": {
+   "intro": "Same email, different colleague.",
+   "text": "This time, when you call, the colleague apologizes. They were dealing with a family emergency and wrote in a rush. The response that works is the same: address the content, then ask."
+  },
+  "reflect": "Whose communication style do you find hardest to read? What would you like to ask them?"
+ },
+ {
+  "id": "who-speaks-at-the-visit",
+  "units": [
+   "dsd",
+   "dhs"
+  ],
+  "skills": [
+   "Hearing from the person served",
+   "Family roles",
+   "Fair process"
+  ],
+  "setting": "Licensing visit",
+  "minutes": 14,
+  "interpret": {
+   "situation": "At a licensing visit to an adult foster care home, the license holder's father-in-law answers most of your questions, though he is not on the license. The license holder stays mostly quiet.",
+   "prompt": "What might be happening?",
+   "options": [
+    {
+     "id": "hiding",
+     "text": "They are trying to hide something.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "normalize-reframe",
+       "text": "In investigative work, suspicion can come first. It is one possibility, and not the only one."
+      }
+     ]
+    },
+    {
+     "id": "family",
+     "text": "The family may share responsibility differently than the license shows.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "compare-coach",
+       "text": "Possible. It is also a guess until you ask."
+      }
+     ]
+    },
+    {
+     "id": "nerves",
+     "text": "The license holder may be nervous, or more comfortable having someone else speak.",
+     "strong": false,
+     "feedback": [
+      {
+       "style": "another-perspective",
+       "text": "Visits can be stressful. Nerves can look like many things."
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "text": "You do not know yet. Clarify roles and make sure you hear from the license holder and the person served.",
+     "strong": true,
+     "feedback": [
+      {
+       "style": "affirm-extend",
+       "text": "Clarifying roles keeps the visit fair and gets you the information you need."
+      }
+     ]
+    }
+   ]
+  },
+  "simulation": {
+   "intro_by": "C1",
+   "intro": "If you license, investigate or audit, how you run a visit shapes what you learn. In this scenario, you practice getting accurate information while respecting the people involved.",
+   "cast": [
+    {
+     "role": "license-holder",
+     "label": "the license holder",
+     "portrait": "C3"
+    },
+    {
+     "role": "father-in-law",
+     "label": "her father-in-law",
+     "portrait": "C6"
+    },
+    {
+     "role": "resident",
+     "label": "the person served",
+     "portrait": "C8"
+    }
+   ],
+   "version": "licensing-integrity",
+   "level": "intermediate",
+   "title": "Who speaks at the visit",
+   "learner_role": "You are a licensor conducting a routine visit to an adult foster care home.",
+   "background": "The home serves two adults with disabilities. The license holder has held the license for three years with no correction orders.",
+   "start": "d1",
+   "decisions": [
+    {
+     "id": "d1",
+     "recovery": false,
+     "setup": "You ask about medication records. The father-in-law answers.",
+     "prompt": "What do you do?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Thank him, explain that you need to hear from the license holder about her responsibilities, and ask her the question directly.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "She answers clearly. Her father-in-law nods and steps back. She explains he helps with maintenance and often speaks for the family with officials.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "You were clear about why, and respectful to both. The role became clear without conflict."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Explain the purpose of each part of the visit at the start, so roles are clear before questions begin."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Make a note in your file that the license holder did not answer questions about medication records herself, so you can follow up on it later.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "Your notes suggest a concern that may not exist. She never had the chance to answer.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Recording a conclusion before you ask can make the record unfair. Ask her first."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For the license holder, a note she never saw can shape her license history without her having a chance to respond."
+        }
+       ],
+       "next": "r1"
+      },
+      {
+       "id": "c",
+       "text": "Keep directing your questions to the father-in-law, since he seems to know the answers well and the family appears comfortable with him speaking.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "You leave with answers from someone who is not responsible under the license.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "His answers may be accurate, but the license holder is accountable. You need to hear from her."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Try: \"Thank you. I also need to hear from her as the license holder. Could she walk me through the records?\""
+        }
+       ],
+       "next": "r1"
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "recovery": true,
+     "setup": "You realize you have not heard from the license holder.",
+     "prompt": "How do you adjust?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask whether you could speak with her one to one for a few minutes, and explain plainly why that helps.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "medium"
+       },
+       "consequence": "She agrees. One to one, she answers every question and shows you the records.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "A private conversation, explained plainly, often gets clearer answers."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Offer the license holder the option of having someone present if she wants, so the private conversation is her choice."
+        }
+       ],
+       "next": "d2"
+      },
+      {
+       "id": "b",
+       "text": "Schedule a follow-up visit for a later date, when you can plan more time to talk with the license holder about her responsibilities and records.",
+       "measures": {
+        "learning": "medium",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "The follow-up takes three weeks. The same dynamic repeats.",
+       "feedback": [
+        {
+         "style": "feed-forward",
+         "text": "Clarify roles in the moment when you can."
+        },
+        {
+         "style": "compare-coach",
+         "text": "A follow-up delays what a short private conversation could settle today."
+        }
+       ],
+       "next": "d2"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "recovery": false,
+     "setup": "You also need to hear from the person served. She is in the next room.",
+     "prompt": "How do you approach it?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Ask her privately how she would like to talk, whether she wants anyone with her, and what she thinks of living here.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "She asks for her sister on the phone. She says she likes the home but wants more time out in the community.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Asking how she wanted to talk respected her choice and got you real information."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For the person served, being asked how she wants to talk may be the first time a visitor has centered her."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "b",
+       "text": "Ask the license holder how the person served is doing overall, since she sees her every day and can give you a full picture of how things are going.",
+       "measures": {
+        "learning": "low",
+        "trust": "medium",
+        "engagement": "low"
+       },
+       "consequence": "You hear that everything is fine. You did not hear from her.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "The person served is the one whose experience matters most. Ask her directly."
+        },
+        {
+         "style": "another-perspective",
+         "text": "For the person served, having others report on her life can feel like being talked about instead of talked with."
+        }
+       ],
+       "next": "d3"
+      },
+      {
+       "id": "c",
+       "text": "Interview her in the living room with the family present, so she feels comfortable in familiar surroundings with people she knows around her.",
+       "measures": {
+        "learning": "medium",
+        "trust": "low",
+        "engagement": "medium"
+       },
+       "consequence": "She says everything is fine, glancing at the license holder.",
+       "feedback": [
+        {
+         "style": "feed-forward",
+         "text": "Offer a private conversation, and let her choose who joins."
+        },
+        {
+         "style": "compare-coach",
+         "text": "People may not speak freely in front of the people who support them every day. A private conversation, with the support she chooses, opens more."
+        }
+       ],
+       "next": "d3"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "recovery": false,
+     "setup": "You are writing up the visit.",
+     "prompt": "What goes in your notes?",
+     "choices": [
+      {
+       "id": "a",
+       "text": "Record what you observed and heard, who said each thing and where, and the roles each person described, without adding labels.",
+       "measures": {
+        "learning": "high",
+        "trust": "high",
+        "engagement": "high"
+       },
+       "consequence": "Your notes are clear and fair. Your supervisor can follow your reasoning.",
+       "feedback": [
+        {
+         "style": "affirm-extend",
+         "text": "Factual, attributed notes protect the person served, the provider, and your agency."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Note who said what and in what setting, such as one to one or with family present."
+        }
+       ],
+       "next": "end"
+      },
+      {
+       "id": "b",
+       "text": "Record your overall impression that the family seemed evasive during the visit, so the next licensor knows to look more closely at this home.",
+       "measures": {
+        "learning": "low",
+        "trust": "low",
+        "engagement": "low"
+       },
+       "consequence": "The impression shapes the next licensor's visit before they arrive.",
+       "feedback": [
+        {
+         "style": "compare-coach",
+         "text": "Impressions travel. Record what was said and done."
+        },
+        {
+         "style": "feed-forward",
+         "text": "Replace impressions with what was said and done, and by whom."
+        }
+       ],
+       "next": "end"
+      }
+     ]
+    }
+   ],
+   "practiced": [
+    "Clarifying roles without accusing",
+    "Hearing directly from the person accountable",
+    "Offering the person served a private conversation and their choice of support",
+    "Writing fair, factual notes"
+   ],
+   "this_week": [
+    "At your next visit, ask the person served how they would like to talk.",
+    "Review one recent set of notes for impressions that could be facts instead."
+   ],
+   "sources": [
+    "community-based-services-manual-person-centered-practices-policy-summary",
+    "gc-using-community-briefs"
+   ]
+  },
+  "briefs": [
+   {
+    "href": "/r/community-khmer--disability-and-access",
+    "title": "Disability and access, Cambodian (Khmer) brief",
+    "note": "Suggests asking who, if anyone, the person would like involved, rather than assuming a family structure."
+   },
+   {
+    "href": "/r/community-vietnamese--disability-and-access",
+    "title": "Disability and access, Vietnamese brief",
+    "note": "Notes the sources say little about who makes decisions in families with disabled members, and advises asking the person."
+   }
+  ],
+  "another_person": {
+   "intro": "Same visit, different home.",
+   "text": "In another home, the license holder answers everything and the person served is eager to talk. Your process stays the same: clarify roles, hear from the person accountable, and offer the person served a private conversation."
+  },
+  "reflect": "In your work, whose account do you hear first, and whose might you be missing?"
+ }
+]

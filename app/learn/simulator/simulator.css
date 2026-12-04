@@ -1,0 +1,16 @@
+.sim-progress { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 1.2rem 0 1.6rem; }
+.sim-progress button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .9rem; color: var(--ink); cursor: pointer; }
+.sim-progress button:disabled { color: var(--muted); cursor: default; }
+.sim-progress span { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--panel); margin-right: .3rem; font-weight: 600; }
+.sim-progress .now button { border-color: var(--blue); color: var(--blue-dark); font-weight: 600; }
+.sim-progress .now span, .sim-progress .done span { background: var(--blue); color: #fff; }
+.sim-host { display: flex; gap: 1rem; align-items: center; border-left: 4px solid var(--blue); padding-left: 1rem; margin-bottom: 1rem; }
+.sim-host img { width: 70px; height: auto; flex: none; }
+.sim-situation { font-size: 1.1rem; line-height: 1.6; background: var(--panel); border-radius: 12px; padding: 1rem 1.2rem; max-width: 46rem; }
+.sim-cast { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; }
+.sim-cast li { display: flex; flex-direction: column; align-items: center; font-size: .9rem; color: var(--muted); }
+.sim-cast img { width: 60px; height: auto; }
+.culture-sim .coach { border-left: 4px solid var(--blue); padding: .2rem 0 .2rem 1rem; margin: .8rem 0; max-width: 46rem; }
+.sim-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+@media (prefers-color-scheme: dark) { .sim-progress button { background: transparent; } }
+.sim-next { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
