@@ -32,6 +32,9 @@ export function retrievalQuery(request: GenerateRequest): string {
   return [skill?.title, theme?.title, request.workArea, "asking instead of assuming, communication preferences, checking understanding, person-centered practice"].filter(Boolean).join(". ");
 }
 
+/** The first few rejection reasons, shortened, for the service log. They describe fictional practice text only. */
+const brief = (reasons: string[]) => reasons.slice(0, 4).map(r => r.slice(0, 180));
+
 /** The authored situation nearest to a request, for exemplars and for the fallback when generation is rejected. */
 export function closestAuthored(request: GenerateRequest, exclude: string[] = []): Situation {
   const skill = skillById(request.skill);
@@ -176,7 +179,7 @@ export async function generateSituation(request: GenerateRequest, deps: Generate
     const claims = candidate.success ? candidate.data.claims : [];
     const verdict = checkSituation(candidate.success ? candidate.data.situation : raw, { mode: "generated", sources: deps.sources, claims, standingHrefs });
     scores.push(verdict.score);
-    if (!candidate.success || !verdict.accepted) { reasons = verdict.reasons.length ? verdict.reasons : ["The reply was not in the requested shape"]; history.push(reasons); deps.log?.({ event: "navigator_candidate_rejected", attempt, stage: "checks", score: verdict.score, failed: verdict.checks.filter(c => !c.passed).map(c => c.id) }); continue; }
+    if (!candidate.success || !verdict.accepted) { reasons = verdict.reasons.length ? verdict.reasons : ["The reply was not in the requested shape"]; history.push(reasons); deps.log?.({ event: "navigator_candidate_rejected", attempt, stage: "checks", score: verdict.score, failed: verdict.checks.filter(c => !c.passed).map(c => c.id), reasons: brief(reasons) }); continue; }
 
     const clean = candidate.data.situation as Situation;
     const situation: Situation = { ...clean, id: `generated-${existing.has(clean.id) ? `${clean.id}-new` : clean.id}`.slice(0, 90), generated: true, units: undefined };
@@ -184,7 +187,7 @@ export async function generateSituation(request: GenerateRequest, deps: Generate
     try { calls++; verified = parseJson(await (deps.verifier ?? deps.model)({ instructions: VERIFIER_RULES, input: verifierInput(situation, claims, deps.sources), json: true, maxOutputTokens: 2000, timeoutMs: 90_000 })); }
     catch { verified = null; }
     const problems = verifierProblems(verified, claims);
-    if (problems.length) { reasons = problems; history.push(reasons); deps.log?.({ event: "navigator_candidate_rejected", attempt, stage: "verifier", score: verdict.score, problems: problems.length }); continue; }
+    if (problems.length) { reasons = problems; history.push(reasons); deps.log?.({ event: "navigator_candidate_rejected", attempt, stage: "verifier", score: verdict.score, problems: problems.length, reasons: brief(problems) }); continue; }
     deps.log?.({ event: "navigator_candidate_accepted", attempt, score: verdict.score });
     return { ok: true, situation: withBasis(situation, claims, deps.sources), score: verdict.score, attempts: attempt, calls, verdict, history };
   }
