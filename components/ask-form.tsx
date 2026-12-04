@@ -23,6 +23,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
@@ -204,7 +206,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           {fileButton}
           {canDictate ? <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}
             aria-label={dictating ? "Stop dictation" : "Dictate"} title={dictating ? "Stop" : "Dictate"}>{dictating ? stopIcon : mic}</button> : null}
-          <button className="ask-icon ask-send" type="submit" aria-disabled={busy} aria-label="Send" title="Send">{send}</button>
+          <button className="ask-icon ask-send" type="submit" disabled={!ready || busy} aria-disabled={!ready || busy} aria-label="Send" title="Send">{send}</button>
         </span>
       </div>
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
