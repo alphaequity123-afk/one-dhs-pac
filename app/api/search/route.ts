@@ -7,7 +7,8 @@ export async function GET(request: Request) {
  if (q.length < 2) return NextResponse.json({ results: [] });
  if (!databaseConfigured()) return NextResponse.json({ error: "Search is temporarily unavailable. Please try again." }, { status: 503 });
  try {
-  const { passages } = await retrieve(q, { limit: 24, semantic: false });
+  let { passages } = await retrieve(q, { limit: 40, semantic: false, keywordMode: "all" });
+  if (!passages.length) ({ passages } = await retrieve(q, { limit: 40, semantic: false }));
   const seen = new Set<string>();
   const rows = passages.filter(r => !seen.has(r.resourceId) && seen.add(r.resourceId)).slice(0, 8);
   return NextResponse.json({ results: rows.map(r => ({ id: r.slug, title: r.parentTitle ? `${r.parentTitle}: ${r.title}` : r.title, href: `/r/${r.slug}`, excerpt: r.content.slice(0, 240) })) }, { headers: { "cache-control": "private, no-store" } });
