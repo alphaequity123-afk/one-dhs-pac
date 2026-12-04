@@ -89,7 +89,8 @@ describe("research sources in the answer", () => {
     expect(block).toContain("Abstract (the full paper was not read): Psychological safety describes");
     expect(block).toContain("a review article; published 2014");
     expect(block).toContain("free full text available (open access)");
-    expect(block).toContain('"originalSourceUrl":"https://doi.org/10.1146/annurev-orgpsych-031413-091305"');
+    // One DSD's evidence block carries no Navigation line, so the DOI is checked on the passage that becomes the Sources link.
+    expect(passages.map(p => p.sourceUrl)).toEqual(["https://doi.org/10.1146/annurev-orgpsych-031413-091305", "https://openalex.org/W2"]);
     expect(passages[1].content).toContain("a single study or article");
     expect(passages[1].content).not.toContain("open access");
   });
