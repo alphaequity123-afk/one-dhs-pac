@@ -6,11 +6,11 @@ import { staffVisible } from "./staff-visibility";
 import { aiConfigured, embed } from "@/lib/ask/openai";
 
 /** Filter before ranking and limiting, so background material cannot crowd out visible results. */
-export async function searchLibrary(question: string, collection?: string, includeReferences = false) {
+export async function searchLibrary(question: string, collection?: string, includeReferences = false, semantic = true) {
   const db = sql();
   let vector: number[] | null = null;
-  if (aiConfigured()) {
-    try { [vector] = await embed([question]); } catch (error) { console.error("library search: meaning-based search unavailable, using keyword search", error instanceof Error ? error.message : error); }
+  if (semantic && aiConfigured()) {
+    try { [vector] = await embed([question], "query"); } catch (error) { console.error("library search: meaning-based search unavailable, using keyword search", error instanceof Error ? error.message : error); }
   }
   const embedding = vector ? `[${vector.join(",")}]` : null;
   return db<Array<{ passageId: number; resourceId: string; slug: string; title: string; kind: string; tier: string | null; parentTitle: string | null; content: string }>>`

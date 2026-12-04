@@ -45,9 +45,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     setDictating(true);
   }
   function readAloud(turn: Turn, i: number) {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "john");
-    if (reading === i) { speaker.current.stop(); setReading(null); return; }
-    speaker.current.unlock(); setActionNote(null);
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "john", () => setActionNote(null));
+    if (reading === i) { speaker.current.stop(); setReading(null); setActionNote(null); return; }
+    speaker.current.unlock(); setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
     void speaker.current.speak(turn.answer);
     setReading(i);
   }
