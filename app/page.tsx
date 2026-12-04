@@ -1,13 +1,11 @@
-import { IntroductionVideo } from "@/components/introduction-video";
 import Image from "next/image";
 import Link from "next/link";
-import { HeroMotion, type HeroSource } from "@/components/hero-motion";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { currentUnit } from "@/lib/unit";
 import { getStyle, styleHref } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
-import { TaskFinder } from "@/components/task-finder";
+import { LandingActions } from "@/components/landing-actions";
 import { finderTasks } from "@/lib/task-finder";
 
 export const dynamic = "force-dynamic";
@@ -24,35 +22,26 @@ const pathways = [
   { image: "research", alt: "Five colleagues around a table sorting colored note cards beside a laptop, with the State Capitol outside the window.", title: "Research", description: "Find studies, data, laws and community background, and see what kind of evidence each one is.", href: "/research-and-evidence", action: "Open Research" },
 ] as const;
 
-// The same five-second animation at four sizes (2026-11-27). The smaller files are re-encodings of
-// the approved 4K original (SSIM 0.99 at their size); the original still serves the largest screens.
-const heroSources: readonly HeroSource[] = [
-  { src: "/videos/people-access-culture-hero-720.mp4", width: 1280 },
-  { src: "/videos/people-access-culture-hero-1080.mp4", width: 1920 },
-  { src: "/videos/people-access-culture-hero-1440.mp4", width: 2560 },
-  { src: "/videos/people-access-culture-hero.mp4", width: 3840 },
-];
-
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
   const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
   return <div className="dsd-home od">
-    <section className="home-hero" aria-labelledby="home-title">
-      <div className="pilot-wrap home-title">
+    <section className="home-hero home-open" aria-labelledby="home-title">
+      <div className="home-open-text">
         <h1 id="home-title">People, Access and Culture</h1>
         <p className="home-tagline">A place to learn, plan and act.</p>
-        <p>People with disabilities should have a meaningful say in their lives and opportunities to belong, contribute and grow. Together, we can make our services and our workplace more responsive to the people who rely on them.</p>
-        <p><Link className="home-guide-link" href="/start">Begin with equity in practice</Link></p>
-        <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
+        <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
       </div>
-      <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
+      <div className="home-open-picture">{heroImage}</div>
     </section>
-
-      <IntroductionVideo />
-
+    <LandingActions tasks={finderTasks(unit)} />
     <div className="pilot-wrap">
-      <TaskFinder tasks={finderTasks(unit)} />
+      <div className="home-first"><ul className="home-doors">
+        <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
+        <li><Link href="/start"><strong>Begin with equity</strong><span>A starting point for equity in everyday practice.</span></Link></li>
+      </ul></div>
+      <p className="home-approaches landing-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools, communities and research</h2>
