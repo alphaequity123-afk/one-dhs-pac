@@ -14,18 +14,24 @@ export const STAGES = ['Scope the question', 'Context and people', 'Impact and e
 /** Map from the companion's six policy planning stages to toolkit stages. */
 export const COMPANION_STAGE = [0, 1, 2, 3, 4, 5];
 
+/** Reused by every tool and its saved report; assignments are always entered by the user. */
+export const ACTION_PLAN: Part = { type: 'rows', key: 'actionPlan', label: 'Your next steps', hint: 'Turn the analysis into work you can follow up. Name a role rather than a person when sharing outside your team.', columns: [
+  { key: 'action', label: 'What will you do?' }, { key: 'owner', label: 'Who owns it? (role)' },
+  { key: 'timing', label: 'When?' }, { key: 'followup', label: 'What will show progress?' }
+] };
+
 const LEVEL = ['Low', 'Medium', 'High'];
 const FIVE = ['1', '2', '3', '4', '5'];
 
 export const TOOLS: Tool[] = [
   { id: 'needs', name: 'Needs assessment', stage: 0, family: 'Data', calc: 'needs',
-    purpose: 'Compare where things are with where they need to be, then rank the gaps.',
+    purpose: 'Find where a service falls short, then decide which gaps need attention first.',
     when: 'Early, before choosing a solution, or when deciding where limited resources should go first.',
-    basis: 'Gap analysis. Priority combines the size of the gap with how serious it is for people.',
+    basis: 'A discussion score combines the unmet share of a target with a severity rating. It is not a validated priority rule: compare compatible measures, affected people and evidence before deciding.',
     parts: [
       { type: 'text', key: 'scope', label: 'Population and service in scope', multiline: true },
       { type: 'rows', key: 'rows', label: 'Needs', hint: 'Use aggregate measures only. Severity: 1 is minor, 5 is serious harm to health, safety or independence.',
-        columns: [{ key: 'need', label: 'Need' }, { key: 'current', label: 'Current level', type: 'number' }, { key: 'desired', label: 'Desired level', type: 'number' }, { key: 'unit', label: 'Unit' }, { key: 'severity', label: 'Severity', type: 'select', options: FIVE }, { key: 'source', label: 'Source and date' }] },
+        columns: [{ key: 'need', label: 'Need' }, { key: 'current', label: 'Current level', type: 'number' }, { key: 'desired', label: 'Desired level', type: 'number' }, { key: 'direction', label: 'Better is', type: 'select', options: ['Higher', 'Lower'] }, { key: 'unit', label: 'Unit' }, { key: 'severity', label: 'Severity', type: 'select', options: FIVE }, { key: 'source', label: 'Source and date' }] },
       { type: 'list', key: 'voices', label: 'What people receiving services, families and staff told you', hint: 'One point per line.' }
     ] },
   { id: 'rootcause', name: 'Root cause analysis', stage: 0, family: 'Data',
@@ -79,7 +85,7 @@ export const TOOLS: Tool[] = [
   { id: 'equityia', name: 'Equity impact assessment', stage: 2, family: 'Policy',
     purpose: 'Examine how a policy or change could affect different groups, before it is final.',
     when: 'Any policy, rule, notice, budget or program change that affects people served or staff.',
-    basis: 'Common equity impact questions. Use alongside the DHS Equity Analysis Toolkit, which remains the agency’s required process.',
+    basis: 'Common equity impact questions. Use alongside the Equity Analysis Toolkit and confirm the process required for your decision with the responsible agency.',
     parts: [
       { type: 'text', key: 'proposal', label: 'The proposal, in a sentence or two', multiline: true },
       { type: 'text', key: 'benefit', label: 'Who benefits, and how?', multiline: true },
@@ -91,19 +97,19 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'measure', label: 'How you will know: the measure, the groups it is broken down by and the check-in date', multiline: true }
     ] },
   { id: 'equitydash', name: 'Equity data dashboard', stage: 2, family: 'Data', calc: 'equity',
-    purpose: 'See an outcome rate for each group, with a range that shows how certain it is.',
+    purpose: 'Compare the share of people reaching an outcome across groups, then decide what needs a closer look.',
     when: 'Monitoring access or outcomes by race, ethnicity, disability, age, language, geography or other groups.',
-    basis: 'Rates with Wilson 95% ranges and a ratio to a reference group. Small counts are hidden.',
+    basis: 'Outcome percentages with Wilson 95% confidence intervals and a ratio to a reference group. These intervals assume independent yes/no observations; they do not correct for survey weights, clustering, missing data or bias. Display suppression is not a privacy guarantee.',
     parts: [
       { type: 'text', key: 'measure', label: 'Outcome being measured', hint: 'For example: people connected to employment support within 90 days.' },
-      { type: 'text', key: 'reference', label: 'Reference group (must match a group name below)' },
-      { type: 'text', key: 'threshold', label: 'Hide counts below', numeric: true },
-      { type: 'rows', key: 'rows', label: 'Groups', columns: [{ key: 'group', label: 'Group' }, { key: 'numerator', label: 'Reached the outcome', type: 'number' }, { key: 'denominator', label: 'Total in group', type: 'number' }] }
+      { type: 'text', key: 'reference', label: 'Group to compare with', hint: 'Enter a group name exactly as written below. Choose it for a stated reason, not because it is automatically the standard.' },
+      { type: 'text', key: 'threshold', label: 'Hide results when a count is below', hint: '6 is an editable demonstration setting, not an agency release rule. Use your approved data stewardship rules. The downloaded JSON retains all original counts.', numeric: true },
+      { type: 'rows', key: 'rows', label: 'Groups', hint: 'Use non-identifying group labels and aggregate counts for the same outcome and time period. Each person must be counted once within a group. Do not enter weighted survey estimates here.', columns: [{ key: 'group', label: 'Group' }, { key: 'numerator', label: 'Reached the outcome', type: 'number' }, { key: 'denominator', label: 'Total in group', type: 'number' }] }
     ] },
   { id: 'bench', name: 'Benchmarking', stage: 2, family: 'Data', calc: 'bench',
     purpose: 'Compare performance across programs, agencies, regions or time periods against a standard.',
     when: 'Setting targets, finding peers to learn from, or checking progress over time.',
-    basis: 'Comparison to a benchmark with rank and difference. Compare like with like.',
+    basis: 'Comparison to a benchmark with tied ranks and differences. Match definitions, eligibility, reporting periods and population context. These ranks do not account for statistical uncertainty.',
     parts: [
       { type: 'text', key: 'measure', label: 'Measure' },
       { type: 'text', key: 'benchmark', label: 'Benchmark or standard', numeric: true },
@@ -114,23 +120,27 @@ export const TOOLS: Tool[] = [
   { id: 'map', name: 'County map', stage: 2, family: 'Data', calc: 'map',
     purpose: 'See geographic patterns in access, supply or outcomes across Minnesota’s 87 counties.',
     when: 'Planning rollouts, spotting service deserts, or comparing metro and Greater Minnesota.',
-    basis: 'Choropleth in five equal-count classes, with a full data table. Tribal Nations are listed in the table rather than drawn as separate boundaries.',
+    basis: 'County areas shaded in up to five groups based on the entered values, with a full data table. Ties can make groups uneven. Maps describe patterns, not causes or individual circumstances. Tribal Nation entries are separate; county boundaries do not represent Tribal jurisdiction.',
     parts: [
-      { type: 'text', key: 'measure', label: 'Measure shown on the map', hint: 'For example: people served per case manager FTE.' },
+      { type: 'text', key: 'measure', label: 'Measure shown on the map', hint: 'For example: people served per case manager FTE. State the unit, period and source. Use only data approved for this level of geography; do not enter addresses or person-level records.' },
       { type: 'select', key: 'direction', label: 'Darker means', options: ['Higher values', 'Lower values'] },
-      { type: 'text', key: 'csv', label: 'County values (CSV: county,value)', hint: 'One county per line. Download the template for all 87 names.', multiline: true },
+      { type: 'text', key: 'csv', label: 'County values (CSV: county,value)', hint: 'One county per line, with one value for the same measure and period. Example format only: Hennepin,12. Leave missing values blank; do not use 0 for missing data. Download the template for all 87 names.', multiline: true },
       { type: 'rows', key: 'tribal', label: 'Tribal Nation values (optional)', columns: [{ key: 'nation', label: 'Tribal Nation' }, { key: 'value', label: 'Value', type: 'number' }] }
     ] },
   { id: 'cba', name: 'Cost-benefit analysis', stage: 3, family: 'Policy', calc: 'cba',
     purpose: 'Compare the costs and benefits of an option in today’s dollars.',
     when: 'Funding and resource decisions where benefits can reasonably be put in dollars.',
-    basis: 'Net present value and benefit-cost ratio, with low, middle and high estimates. Blank estimates stay open questions.',
+    basis: 'Bring future costs and benefits to the same starting date, then subtract costs from benefits. The benefit-cost ratio divides total discounted benefits by costs. Low, middle and high are matching input estimates, not best- and worst-case bounds. Missing entries make results incomplete.',
     parts: [
       { type: 'text', key: 'option', label: 'Option being analyzed' },
+      { type: 'text', key: 'baseline', label: 'What happens if you keep the current approach?', hint: 'Enter only costs and benefits that change compared with this starting point.', multiline: true },
+      { type: 'text', key: 'scope', label: 'Whose costs and benefits, over what time period?', hint: 'Record the population, start year, number of years, currency and price year. Keep inflation assumptions consistent.', multiline: true },
+      { type: 'text', key: 'evidence', label: 'Where do the estimates come from?', hint: 'Record sources, dates and assumptions. Do not count the same benefit twice.', multiline: true },
       { type: 'text', key: 'rate', label: 'Discount rate (%)', hint: 'Use the rate your budget or finance office specifies.', numeric: true },
       { type: 'rows', key: 'rows', label: 'Costs and benefits', hint: 'Year 0 is now. Record who pays or who receives each item.',
         columns: [{ key: 'item', label: 'Item' }, { key: 'kind', label: 'Type', type: 'select', options: ['Cost', 'Benefit'] }, { key: 'year', label: 'Year', type: 'number' }, { key: 'low', label: 'Low ($)', type: 'number' }, { key: 'mid', label: 'Middle ($)', type: 'number' }, { key: 'high', label: 'High ($)', type: 'number' }, { key: 'who', label: 'Who pays or receives', type: 'select', options: ['State', 'Counties and Tribal Nations', 'Providers', 'People and families', 'Federal', 'Shared'] }] },
-      { type: 'text', key: 'unpriced', label: 'Benefits and costs that cannot fairly be put in dollars', multiline: true }
+      { type: 'text', key: 'unpriced', label: 'Benefits and costs that cannot fairly be put in dollars', multiline: true },
+      { type: 'text', key: 'next', label: 'What needs checking before a decision?', hint: 'Name an owner and check-in date. Consider who gains or loses, affordability and how uncertain estimates could change the choice.', multiline: true }
     ] },
   { id: 'cea', name: 'Cost-effectiveness analysis', stage: 3, family: 'Policy', calc: 'cea',
     purpose: 'Compare what each option costs to achieve the same kind of outcome.',
@@ -138,7 +148,9 @@ export const TOOLS: Tool[] = [
     basis: 'Cost per outcome and the added cost for each added outcome compared with the first option.',
     parts: [
       { type: 'text', key: 'outcome', label: 'Outcome counted (one unit)', hint: 'For example: a transfer completed with no gap in services.' },
-      { type: 'rows', key: 'rows', label: 'Options', hint: 'Put the current approach first; it is the comparison.', columns: [{ key: 'option', label: 'Option' }, { key: 'cost', label: 'Total cost ($)', type: 'number' }, { key: 'outcomes', label: 'Outcomes achieved', type: 'number' }, { key: 'source', label: 'Source of the estimates' }] }
+      { type: 'text', key: 'scope', label: 'Make the options comparable', hint: 'Use the same population, time period, outcome definition, cost perspective and price year. Count beneficial outcomes: more must mean better.', multiline: true },
+      { type: 'rows', key: 'rows', label: 'Options', hint: 'Put the current approach first; it is the comparison. Include the same kinds of costs in each option.', columns: [{ key: 'option', label: 'Option' }, { key: 'cost', label: 'Total cost ($)', type: 'number' }, { key: 'outcomes', label: 'Outcomes achieved', type: 'number' }, { key: 'source', label: 'Source of the estimates' }] },
+      { type: 'text', key: 'next', label: 'What would make an option worth its added cost?', hint: 'Record your decision criteria, uncertainty, effects on different groups and the person who will review them. A lower average cost alone does not select the best option.', multiline: true }
     ] },
   { id: 'toc', name: 'Theory of change', stage: 4, family: 'Program',
     purpose: 'Spell out how and why a change is expected to happen, and what has to be true along the way.',
@@ -208,8 +220,8 @@ export const TOOLS: Tool[] = [
   { id: 'kpi', name: 'Performance dashboard', stage: 5, family: 'Data', calc: 'kpi',
     purpose: 'Track key measures against their targets and see which need attention.',
     when: 'Ongoing monitoring and regular performance reviews.',
-    basis: 'Progress from baseline toward target. On track at 75% of the way or more, watch from 25%, off track below that.',
-    parts: [{ type: 'rows', key: 'rows', label: 'Measures', columns: [{ key: 'kpi', label: 'Measure' }, { key: 'baseline', label: 'Baseline', type: 'number' }, { key: 'target', label: 'Target', type: 'number' }, { key: 'current', label: 'Current', type: 'number' }, { key: 'period', label: 'Period' }, { key: 'owner', label: 'Owner (role)' }] }] },
+    basis: 'Progress = (current - baseline) / (target - baseline). Labels describe movement, not whether work is on schedule. Set a dated target and expected progress with the people responsible; review context before acting.',
+    parts: [{ type: 'rows', key: 'rows', label: 'Measures', columns: [{ key: 'kpi', label: 'Measure' }, { key: 'baseline', label: 'Baseline', type: 'number' }, { key: 'target', label: 'Target', type: 'number' }, { key: 'current', label: 'Current', type: 'number' }, { key: 'period', label: 'Current reporting period' }, { key: 'due', label: 'Target due date' }, { key: 'owner', label: 'Owner (role)' }, { key: 'next', label: 'Next step and review date' }] }] },
   { id: 'trauma', name: 'Trauma-informed evaluation check', stage: 6, family: 'Practice',
     purpose: 'Make sure gathering and using information does not cause harm.',
     when: 'Any interview, survey, focus group, case review or listening session.',

@@ -8,6 +8,7 @@
 .kit button[aria-pressed=true] {background:#17364b;color:#fff}
 .kit button:disabled {opacity:.6;cursor:not-allowed}
 .kit :is(button,input,textarea,select,a,summary,[tabindex]):focus-visible,.kit input:focus-visible+.filebtn {outline:3px solid #06628c;outline-offset:3px}
+.filebtn:has(+ input:focus-visible) {outline:3px solid #06628c;outline-offset:3px}
 .kit a {text-decoration:underline}.kit summary {cursor:pointer;padding:.6rem 0;font-weight:600;min-height:44px}
 .panel {padding:1rem;border:1px solid #b7c5ca;border-radius:.55rem;margin:1rem 0;background:var(--surface,#fff)}
 .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:start}
