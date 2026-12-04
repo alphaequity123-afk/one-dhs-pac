@@ -784,3 +784,22 @@ html body header.site-header .nav.is-open { display: block !important; }
   html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main header[class*="resource-design_hero__"] { padding-block: 0 !important; margin-block: 0 .75rem !important; }
   html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main :is([class*="resource-design_heroInner"], .development-hero, .leadership-hero) h1::before { margin-bottom: .5rem !important; }
 }
+
+/* Owner-approved desktop brand text, beside the rounded logo. */
+@media screen and (min-width: 601px) {
+  html body header.site-header .brand-name {
+    display: block !important;
+    margin-left: 18px !important;
+    padding-left: 18px !important;
+    border-left: 1px solid rgba(255,255,255,.4) !important;
+  }
+  html body header.site-header .brand-name strong {
+    font-size: 1.05rem !important;
+    white-space: nowrap;
+  }
+  html body header.site-header .brand-name > span {
+    display: block !important;
+    font-size: .72rem !important;
+    white-space: nowrap;
+  }
+}
