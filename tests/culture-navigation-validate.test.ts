@@ -125,10 +125,15 @@ describe("culture navigator checks", () => {
   it("reads the verifier's reply strictly", () => {
     const { claims } = goodCandidate();
     expect(verifierProblems(CLEAN_VERDICT(claims.length), claims)).toEqual([]);
-    expect(verifierProblems({ claims: [{ n: 1, supported: true }, { n: 2, supported: false, reason: "the brief does not say this" }] }, claims)[0]).toMatch(/Unsupported claim/);
-    expect(verifierProblems({ claims: [{ n: 1, supported: true }] }, claims)[0]).toMatch(/Unverified claim/);
+    expect(verifierProblems({ unlisted: [], predictions: [], claims: [{ n: 1, supported: true }, { n: 2, supported: false, reason: "the brief does not say this" }] }, claims)[0]).toMatch(/Unsupported claim/);
+    expect(verifierProblems({ unlisted: [], predictions: [], claims: [{ n: 1, supported: true }] }, claims)[0]).toMatch(/Unverified claim/);
     expect(verifierProblems({ ...CLEAN_VERDICT(claims.length), predictions: [{ statement: "She defers because of her background." }] }, claims)[0]).toMatch(/Predicts a person from a group/);
     expect(verifierProblems({ ...CLEAN_VERDICT(claims.length), unlisted: [{ statement: "The program closes renewals after ten days." }] }, claims)[0]).toMatch(/without a source/);
+    expect(verifierProblems({ claims: CLEAN_VERDICT(claims.length).claims }, claims)).not.toEqual([]);
+    expect(verifierProblems({}, [])).not.toEqual([]);
+    const valid = CLEAN_VERDICT(claims.length);
+    expect(verifierProblems({ ...valid, claims: [...valid.claims, { n: 1, supported: false }] }, claims)).not.toEqual([]);
+    expect(verifierProblems({ ...valid, claims: [...valid.claims, { n: claims.length + 1, supported: true }] }, claims)).not.toEqual([]);
     expect(verifierProblems(null, claims)).toHaveLength(1);
     expect(verifierProblems("yes, fine", claims)).toHaveLength(1);
   });
