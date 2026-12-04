@@ -29,7 +29,7 @@ export type RetrievedPassage = {
   semanticRank: number | null;
 };
 
-export type RetrieveOptions = { limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
+export type RetrieveOptions = { semantic?: boolean; limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
 
 export function vectorLiteral(values: number[] | null): string | null {
   return values ? `[${values.join(",")}]` : null;
@@ -46,7 +46,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   if(!options.collections?.length&&!options.tiers?.length){const namedStarted=performance.now();const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false,timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};}
   const embeddingStarted = performance.now();
   let vector: number[] | null = null;
-  if (aiConfigured()) {
+  if (options.semantic !== false && aiConfigured()) {
     try { [vector] = await embed([question], "query"); } catch (error) { console.error("question embedding failed; keyword search only", error); }
   }
   const embeddingMs = Math.round(performance.now() - embeddingStarted);
