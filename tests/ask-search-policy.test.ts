@@ -10,3 +10,6 @@ describe("external research routing", () => {
  it("uses page context directly for a reflection", () => expect(shouldSearchWeb("Help me reflect on this lesson",{pagePath:"/r/example"})).toBe(false));
  it("keeps research available for a broader question", () => expect(shouldSearchWeb("What evidence supports accessible meetings?")).toBe(true));
 });
+
+it("uses simulator context without an unnecessary outside search", () => expect(shouldSearchWeb("Suggest two plausible explanations", {pagePath:"/culture-navigator"})).toBe(false));
+it("can still verify current evidence from the simulator", () => expect(shouldSearchWeb("Verify current guidance", {pagePath:"/culture-navigator"})).toBe(true));
