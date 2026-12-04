@@ -155,6 +155,7 @@ describe("culture navigator generation pipeline", () => {
     // The prompt carries the numbered sources, two authored exemplars without their links, and only fixed choices.
     expect(model.inputs[0]).toContain("[2] Community Engagement With an Honest Account of Influence (href: /r/community-engagement-with-an-honest-account-of-influence)");
     expect(model.inputs[0]).toContain("(community brief)");
+    expect(model.inputs[0]).toContain("JSON object");
     expect(model.inputs[0]).toContain("Skill to practice: Community engagement and honest influence");
     expect(model.inputs[0]).toContain("the-quiet-listening-session");
     expect(model.inputs[0]).not.toContain("/r/community-minnesota--disability-and-access");
