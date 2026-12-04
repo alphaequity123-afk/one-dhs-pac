@@ -217,16 +217,23 @@ export function checkSituation(input: unknown, options: CheckOptions): Verdict {
 
 /** What the verifier is asked to judge, and how its reply is read. Anything missing or unreadable counts against the candidate. */
 export const VerifierShape = z.object({
-  claims: z.array(z.object({ n: z.number().int(), supported: z.boolean(), reason: z.string().max(400).optional() })).default([]),
-  unlisted: z.array(z.object({ statement: z.string().max(600), reason: z.string().max(400).optional() })).default([]),
-  predictions: z.array(z.object({ statement: z.string().max(600), reason: z.string().max(400).optional() })).default([]),
+  claims: z.array(z.object({ n: z.number().int(), supported: z.boolean(), reason: z.string().max(400).optional() })),
+  unlisted: z.array(z.object({ statement: z.string().max(600), reason: z.string().max(400).optional() })),
+  predictions: z.array(z.object({ statement: z.string().max(600), reason: z.string().max(400).optional() })),
 });
 export function verifierProblems(reply: unknown, claims: Claim[]): string[] {
   const parsed = VerifierShape.safeParse(reply);
   if (!parsed.success) return ["The verifier's reply could not be read"];
   const problems: string[] = [];
+  const verdicts = new Map<number, (typeof parsed.data.claims)[number]>();
+  for (const verdict of parsed.data.claims) {
+    if (verdict.n < 1 || verdict.n > claims.length || verdicts.has(verdict.n)) {
+      problems.push("The verifier returned a duplicate or unknown claim number");
+    }
+    verdicts.set(verdict.n, verdict);
+  }
   claims.forEach((claim, i) => {
-    const verdict = parsed.data.claims.find(c => c.n === i + 1);
+    const verdict = verdicts.get(i + 1);
     if (!verdict) problems.push(`Unverified claim: "${claim.quote}"`);
     else if (!verdict.supported) problems.push(`Unsupported claim (source ${claim.source}): "${claim.quote}"${verdict.reason ? ` - ${verdict.reason}` : ""}`);
   });
