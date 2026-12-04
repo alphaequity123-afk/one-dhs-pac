@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
-const source = readFileSync('lib/kb/resources.ts', 'utf8');
+const source = readFileSync('lib/kb/resources.ts', 'utf8').replace(/\r\n/g, '\n');
 
 it('Library and Manage listings leave out the resource body they never display', () => {
   const list = /const LIST_SELECT = [\s\S]*?`;/.exec(source)?.[0] ?? '';
