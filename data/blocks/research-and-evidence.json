@@ -1,0 +1,51 @@
+{
+  "id": "research-and-evidence",
+  "name": "Research and evidence",
+  "kind": "reference",
+  "version": 1,
+  "owner": null,
+  "review_date": "2026-12-04",
+  "sort": 95,
+  "items": [
+    {
+      "id": "research-racioethnic-equity-source",
+      "kind": "reference",
+      "title": "How Racioethnic Equity Contributes to Organizational Functioning",
+      "level": "reference",
+      "topic": "leading-equity-commitment-modeling-and-accountability",
+      "competency": "leading-with-deai",
+      "skill": "Examine access to development and advancement",
+      "priority": "reference",
+      "alignment": "reference",
+      "sequence": 1,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "research-opportunity-at-work",
+          "kind": "related"
+        }
+      ]
+    },
+    {
+      "id": "research-opportunity-at-work",
+      "kind": "reference",
+      "title": "What opportunity looks like at work",
+      "level": "reference",
+      "topic": "leading-equity-commitment-modeling-and-accountability",
+      "competency": "leading-with-deai",
+      "skill": "Examine access to development and advancement",
+      "priority": "reference",
+      "alignment": "reference",
+      "sequence": 2,
+      "all_job_families": true,
+      "job_families": [],
+      "links": [
+        {
+          "to": "research-racioethnic-equity-source",
+          "kind": "cites"
+        }
+      ]
+    }
+  ]
+}
