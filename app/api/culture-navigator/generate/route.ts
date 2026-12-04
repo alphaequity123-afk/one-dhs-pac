@@ -37,7 +37,19 @@ function sameOrigin(request: Request): boolean {
   try { return new URL(origin).host === host; } catch { return false; }
 }
 
-const model = (name: string): Model => request => respond({ model: name, instructions: request.instructions, input: request.input, json: true, maxOutputTokens: request.maxOutputTokens, timeoutMs: request.timeoutMs });
+// A preview smoke request can opt into one paid draft and one verifier. Reject oversized
+// prompts before sending them. UTF-8 byte length conservatively bounds byte-level tokens.
+function modelsForRequest(limited: boolean) {
+  let remaining = 2;
+  return (name: string): Model => async args => {
+    if (limited) {
+      const bytes = Buffer.byteLength(args.instructions) + Buffer.byteLength(args.input);
+      if (!remaining || bytes > 60_000) throw new Error("Preview request allowance reached.");
+      remaining--;
+    }
+    return respond({ ...args, model: name });
+  };
+}
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return json({ error: "Create a practice situation from the Culture Navigator page." }, 403);
@@ -60,8 +72,10 @@ export async function POST(request: Request) {
     const unit = currentUnit().id;
     const generateRequest = { layer: parsed.data.layer, unit, theme: parsed.data.theme, skill: parsed.data.skill as (typeof SKILLS)[number]["id"] | undefined, workArea: JOB_FAMILIES.find(f => f.id === family)?.title, briefHref: parsed.data.brief ? `/r/${parsed.data.brief}` : undefined };
     const sources = await generationSources(generateRequest, family);
+    const singleAttempt = request.headers.get("x-navigator-one-attempt") === "1";
+    const model = modelsForRequest(singleAttempt);
     const result = await generateSituation(generateRequest, {
-      sources, model: model(process.env.CULTURE_NAVIGATOR_MODEL || MODELS.answer()), verifier: model(process.env.CULTURE_NAVIGATOR_VERIFIER_MODEL || MODELS.answer()),
+      sources, singleAttempt, model: model(process.env.CULTURE_NAVIGATOR_MODEL || MODELS.answer()), verifier: model(process.env.CULTURE_NAVIGATOR_VERIFIER_MODEL || MODELS.answer()),
       // Counts and check names only: never the scene, the choices or anything about the person.
       log: event => console.info(JSON.stringify(event)),
     });

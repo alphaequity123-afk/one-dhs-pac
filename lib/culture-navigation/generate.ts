@@ -148,7 +148,7 @@ function withBasis(situation: Situation, claims: Claim[], sources: GenerateSourc
   return { ...situation, moments: situation.moments.map(m => ({ ...m, options: m.options.map(({ basis, ...o }) => { void basis; const found = basisFor(o.coaching, o.reasoning); return found ? { ...o, basis: found } : o; }) })) };
 }
 
-export type GenerateDeps = { model: Model; verifier?: Model; sources: GenerateSource[]; log?: (event: Record<string, unknown>) => void };
+export type GenerateDeps = { model: Model; verifier?: Model; sources: GenerateSource[]; singleAttempt?: boolean; log?: (event: Record<string, unknown>) => void };
 
 /**
  * Generate, check, verify. At most two generation attempts and two verifier passes. A candidate that fails any
@@ -164,7 +164,8 @@ export async function generateSituation(request: GenerateRequest, deps: Generate
   const standingHrefs = STANDING_RESOURCES.map(r => r.href);
   const existing = new Set(SITUATIONS.map(s => s.id));
 
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  const maxAttempts = deps.singleAttempt ? 1 : 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     let parsedReply: unknown;
     try { calls++; parsedReply = parseJson(await deps.model({ instructions: RULES, input: generationInput(request, deps.sources, exemplars, reasons), json: true, maxOutputTokens: 6000, timeoutMs: 120_000 })); }
     catch (error) { reasons = [`The situation could not be written: ${error instanceof Error ? error.message : "model error"}`]; history.push(reasons); deps.log?.({ event: "navigator_generate_error", attempt }); continue; }
@@ -185,5 +186,5 @@ export async function generateSituation(request: GenerateRequest, deps: Generate
     deps.log?.({ event: "navigator_candidate_accepted", attempt, score: verdict.score });
     return { ok: true, situation: withBasis(situation, claims, deps.sources), score: verdict.score, attempts: attempt, calls, verdict, history };
   }
-  return { ok: false, reasons, fallback, attempts: 2, calls, scores, history };
+  return { ok: false, reasons, fallback, attempts: maxAttempts, calls, scores, history };
 }
