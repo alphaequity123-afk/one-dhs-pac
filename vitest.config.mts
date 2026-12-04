@@ -8,5 +8,7 @@ export default defineConfig({
     // Bound worker memory and allow those checks to finish on build machines.
     maxWorkers: 2,
     testTimeout: 60000,
+    // Tests never call the research index; the ones that cover it inject a fake fetch or mock the client.
+    env: { ASK_RESEARCH: "off" },
   },
 });

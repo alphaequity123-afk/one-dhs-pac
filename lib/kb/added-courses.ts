@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import assertiveCommunication from "../../data/kb/source/added-courses/assertive-communication.json" with { type: "json" };
+import interculturalBelonging from "../../data/kb/source/added-courses/intercultural-communication-conflict-and-belonging.json" with { type: "json" };
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 const learningLink = z.object({ title: z.string().min(1), href: z.string().regex(/^(\/r\/[a-z0-9-]+|https:\/\/[^\s]+)$/), note: z.string().min(1) }).strict();
@@ -40,7 +41,7 @@ export const AddedCourseSchema = z.object({
 export type AddedCourse = z.infer<typeof AddedCourseSchema>;
 export type AddedPart = AddedCourse["parts"][number];
 
-export const ADDED_COURSES: AddedCourse[] = [assertiveCommunication].map(c => AddedCourseSchema.parse(c));
+export const ADDED_COURSES: AddedCourse[] = [assertiveCommunication, interculturalBelonging].map(c => AddedCourseSchema.parse(c));
 
 /** The added course a slug belongs to, and the part when the slug is one of its lessons. */
 export function findAddedCourse(slugToFind: string): { course: AddedCourse; part: AddedPart | null } | null {

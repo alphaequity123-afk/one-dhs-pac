@@ -15,7 +15,7 @@ export type FindingInput = {
 export function feedbackTarget(context: string, target: string): boolean {
   if (context === "ask") return target === "ask";
   if (context === "resource") return /^[a-z0-9][a-z0-9-]{0,199}$/.test(target);
-  return context === "page" && /^\/(?:calendar|learn|library|one-dsd|equity-centered-practice|minnesota-communities|community-outreach|courses|practice)(?:\/[a-z0-9-]+)*\/?$/.test(target) && target.length <= 240;
+  return context === "page" && /^\/(?:calendar|culture-navigator|learn|library|one-dsd|equity-centered-practice|minnesota-communities|community-outreach|courses|practice)(?:\/[a-z0-9-]+)*\/?$/.test(target) && target.length <= 240;
 }
 export function validDecision(state: string, note: string): state is Exclude<FindingState,"open"> {
   return ["accepted", "resolved", "dismissed"].includes(state) && note.trim().length >= 12 && note.length <= 2000;

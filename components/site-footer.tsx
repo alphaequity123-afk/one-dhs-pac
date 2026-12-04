@@ -10,6 +10,7 @@ const EXPLORE = [
   { href: "/glossary", label: "Glossary" },
   { href: "/minnesota-communities", label: "Communities" },
   { href: "/calendar", label: "Culture Calendar" },
+  { href: "/dhs-updates", label: "DHS news and providers" },
   { href: "/audio-library", label: "Audio library" },
 ];
 const HELP = [
