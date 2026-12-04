@@ -25,7 +25,7 @@ export type RetrievedPassage = {
   semanticRank: number | null;
 };
 
-export type RetrieveOptions = { semantic?: boolean; limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
+export type RetrieveOptions = { semantic?: boolean; keywordMode?: "all" | "any"; limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
 
 export function vectorLiteral(values: number[] | null): string | null {
   return values ? `[${values.join(",")}]` : null;
@@ -50,7 +50,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   }>>`
     select s.passage_id, s.resource_id, s.score, s.keyword_rank, s.semantic_rank,
            r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
-    from search_passages(${keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
+    from search_passages(${options.keywordMode === "all" ? keywordQuery(discoverySearchText(question)).replaceAll(" | ", " & ") : keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
                          ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text) s
     join passages p on p.id = s.passage_id
     join resources r on r.id = s.resource_id
