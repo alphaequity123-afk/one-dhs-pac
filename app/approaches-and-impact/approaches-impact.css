@@ -57,3 +57,5 @@
 @media print{.aei .layout{display:block;padding:0}.aei details.approach{break-inside:avoid}.aei details.approach .inside{display:block}
 }
 .aei .layout{max-width:1180px;margin:0 auto}
+
+@media (min-width:650px){html body main:has(.aei) .pac-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:12px!important}html body main:has(.aei) .pac-band-text{padding:16px 20px!important}html body main:has(.aei) .pac-band-picture{width:100%!important;height:auto!important;min-height:0!important;max-height:260px!important;object-fit:contain!important;align-self:center!important}html body main:has(.aei) .pac-band h1{font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.1!important;margin-bottom:8px!important}html body main:has(.aei) .pac-band p{font-size:1rem!important;line-height:1.35!important}}

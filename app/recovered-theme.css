@@ -686,7 +686,7 @@ html body header.site-header .nav.is-open { display: block !important; }
   html body main .course-page:has([class*="course-design_hero__"]) [class*="course-design_breadcrumb__"] {
     margin-block: 0 .5rem !important;
   }
-  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] {
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d):not(#course-spacing-e):not(#course-spacing-f) main .course-page [class*="course-design_hero__"] {
     padding-top: 0 !important;
     padding-bottom: 1rem !important;
     margin-top: 0 !important;
@@ -698,13 +698,13 @@ html body header.site-header .nav.is-open { display: block !important; }
   html body main .course-page [class*="course-design_hero__"] > div:first-child::before {
     display: none !important;
   }
-  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] h1 {
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d):not(#course-spacing-e):not(#course-spacing-f) main .course-page [class*="course-design_hero__"] h1 {
     margin-block: 0 .65rem !important;
   }
-  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] h1::before {
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d):not(#course-spacing-e):not(#course-spacing-f) main .course-page [class*="course-design_hero__"] h1::before {
     margin-bottom: .5rem !important;
   }
-  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d) main .course-page [class*="course-design_hero__"] :is([class*="course-design_eyebrow__"], [class*="course-design_description__"], [class*="course-design_duration__"]) {
+  html body:not(#course-spacing-a):not(#course-spacing-b):not(#course-spacing-c):not(#course-spacing-d):not(#course-spacing-e):not(#course-spacing-f) main .course-page [class*="course-design_hero__"] :is([class*="course-design_eyebrow__"], [class*="course-design_description__"], [class*="course-design_duration__"]) {
     margin-block: 0 .65rem !important;
   }
   html body main .course-page [class*="course-design_cover__"] {
@@ -718,59 +718,64 @@ html body header.site-header .nav.is-open { display: block !important; }
 
 /* Resource and leadership spacing. Deliberately excludes pac-band and landing heroes. */
 @media screen {
-  html body main:has([class*="resource-design_heroInner"], .development-hero, .leadership-hero) {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main:has([class*="resource-design_heroInner"], .development-hero, .leadership-hero) {
     padding-top: 0 !important;
   }
-  html body main .internal-page:has([class*="resource-design_heroInner"]),
-  html body main .leadership-shell:has(.development-hero, .leadership-hero) {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main .internal-page:has([class*="resource-design_heroInner"]),
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main .leadership-shell:has(.development-hero, .leadership-hero) {
     padding-top: 0 !important;
   }
-  html body main [class*="resource-design_heroInner"] {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"] {
     padding-block: .5rem 1rem !important;
   }
-  html body main [class*="resource-design_heroInner"] > :is(p, h1) {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"] > :is(p, h1) {
     margin-block: .4rem !important;
   }
-  html body main [class*="resource-design_heroInner"] > [class*="resource-design_resourceActions"],
-  html body main [class*="resource-design_heroInner"] > [class*="resource-design_downloadOptions"] {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"] > [class*="resource-design_resourceActions"],
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"] > [class*="resource-design_downloadOptions"] {
     margin-block: .5rem 0 !important;
   }
-  html body main [class*="resource-design_heroInner"] > [data-program-context-photo] {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"] > [data-program-context-photo] {
     margin-block: .75rem !important;
   }
-  html body main [class*="resource-design_heroInner"] > [data-program-context-photo] img {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"] > [data-program-context-photo] img {
     width: 100% !important;
     height: auto !important;
     max-height: 260px !important;
     aspect-ratio: auto !important;
     object-fit: contain !important;
   }
-  html body main :is(.development-hero, .leadership-hero) {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main :is(.development-hero, .leadership-hero) {
     padding-block: .5rem 1rem !important;
     margin-block: 0 .75rem !important;
   }
-  html body main :is(.development-hero, .leadership-hero) h1 {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main :is(.development-hero, .leadership-hero) h1 {
     margin-block: .4rem .75rem !important;
   }
-  html body main :is(.development-hero, .leadership-hero) .development-actions {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main :is(.development-hero, .leadership-hero) .development-actions {
     margin-block: .75rem 0 !important;
   }
 }
 @media screen and (min-width: 650px) {
-  html body main [class*="resource-design_heroInner"]:has(> [data-program-context-photo]) {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"]:has(> [data-program-context-photo]) {
     display: grid !important;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
     column-gap: clamp(1rem, 3vw, 2rem) !important;
     align-items: start;
   }
-  html body main [class*="resource-design_heroInner"]:has(> [data-program-context-photo]) > * {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"]:has(> [data-program-context-photo]) > * {
     grid-column: 1;
     min-width: 0;
   }
-  html body main [class*="resource-design_heroInner"] > [data-program-context-photo] {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main [class*="resource-design_heroInner"] > [data-program-context-photo] {
     grid-column: 2 !important;
     grid-row: 1 / span 8;
     align-self: center;
     margin: 0 !important;
   }
+}
+
+@media screen {
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main header[class*="resource-design_hero__"] { padding-block: 0 !important; margin-block: 0 .75rem !important; }
+  html body:not(#resource-spacing-1):not(#resource-spacing-2):not(#resource-spacing-3):not(#resource-spacing-4):not(#resource-spacing-5):not(#resource-spacing-6) main :is([class*="resource-design_heroInner"], .development-hero, .leadership-hero) h1::before { margin-bottom: .5rem !important; }
 }
