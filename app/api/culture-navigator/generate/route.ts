@@ -77,7 +77,7 @@ export async function POST(request: Request) {
     const result = await generateSituation(generateRequest, {
       sources, singleAttempt, model: model(process.env.CULTURE_NAVIGATOR_MODEL || MODELS.answer()), verifier: model(process.env.CULTURE_NAVIGATOR_VERIFIER_MODEL || MODELS.answer()),
       // Counts and check names only: never the scene, the choices or anything about the person.
-      log: event => console.info(JSON.stringify(event)),
+      log: event => console.info(`culture-navigator ${JSON.stringify(event)}`),
     });
     if (result.ok) return json({ situation: result.situation, score: result.score });
     return json({ fallback: result.fallback, message: "A new situation could not be prepared to the standard this page keeps. The closest situation already listed is ready instead." });
