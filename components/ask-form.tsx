@@ -1,4 +1,5 @@
 "use client";
+import { withoutInlineCitations } from "@/lib/ask/answer-display";
 import Link from "next/link";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
 import { isWebCitation } from "@/lib/ask/citation-href";
@@ -145,8 +146,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [actionNote, setActionNote] = useState<{ turn: number; text: string } | null>(null);
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
-    const answer = turn.answer.replace(/\s*\[(\d+)\]/g, " [$1]").trim();
-    const sources = turn.citations.map(c => `[${c.n}] ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
+    const answer = withoutInlineCitations(turn.answer);
+    const sources = turn.citations.map(c => `? ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
@@ -235,14 +236,14 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
             {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
               <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommended</span> : null}{f}</button>)}</div> : null}
             {turn.outcome !== "writing" ? (() => { const guides = outreachNavigation(turn.question, turns[i - 1]?.question); return guides.length ? <ul className="ask-links" aria-label="Guides">{guides.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.title}</a></li>)}</ul> : null; })() : null}
-            {turn.citations.length ? <details className="ask-sources"><summary>Sources ({turn.citations.length})</summary><ol>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1} value={c.n}>
+            {turn.citations.length ? <section className="ask-sources" aria-label="Sources"><h3>Sources</h3><ul>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1}>
               {c.slug === DHS_EQUITY_POLICY_SLUG
                 ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF)</a>
                 : isWebCitation(c) ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title.replace(/^Web:\s*/, "")}</a> (web)</>
                 : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
               {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG && !isWebCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
-              <blockquote>{c.excerpt}</blockquote>
-            </li>)}</ol></details> : null}
+              <details><summary>Supporting excerpt</summary><blockquote>{c.excerpt}</blockquote></details>
+            </li>)}</ul></section> : null}
             {turn.related?.length ? <details className="ask-sources"><summary>Read next</summary><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></details> : null}
           </div>
         </article>;
