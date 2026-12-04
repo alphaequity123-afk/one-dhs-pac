@@ -887,3 +887,27 @@ html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#
 html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean > .leadership-continue::after { display:none!important; }
 html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean > .leadership-continue .leadership-continue-arrow { flex:none!important; font-size:1.15rem!important; }
 html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean .home-equity-bar h3::before { color:#334a5e!important; }
+
+/* Owner review: keep learning and practice controls proportionate to the text. */
+html body main :is(.learning-page, .dsd-practice, .work-page) :is(.downloads.downloads .chip-button.chip-button, .dsd-scenario.dsd-scenario > button) {
+  min-height: 40px !important;
+  width: auto !important;
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: .95rem !important;
+  line-height: 1.35 !important;
+}
+html body main :is(.learning-page.learning-page, .work-page.work-page) details > summary {
+  min-height: 40px !important;
+  padding-block: 7px !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+html body main :is(.learning-page.learning-page, .work-page.work-page) details {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* Owner-approved header: keep Your work; Begin with equity stays in the body. */
+html body header.site-header .nav li:has(> a[href="/start"]) { display:none!important; }
