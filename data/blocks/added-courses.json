@@ -22,16 +22,113 @@
    "all_job_families": true,
    "job_families": [],
    "links": [
-    { "to": "dc-i33-direct-and-indirect-communication", "kind": "next_step", "note": "Part two introduces direct and indirect styles; this course goes deeper." },
-    { "to": "dc-i32-high-context-and-low-context-communication", "kind": "next_step", "note": "Part two introduces how much meaning sits in the setting; this course goes deeper." },
-    { "to": "dc-i72-intercultural-conflict-styles", "kind": "next_step", "note": "Builds on handling conflict constructively and on conflict across cultures." },
-    { "to": "intercultural-conflict-styles", "kind": "related", "note": "Conflict styles applied at a DHS desk." },
-    { "to": "dc-i73-direct-and-indirect-approaches-to-conflict", "kind": "related", "note": "Direct and indirect approaches to conflict." },
-    { "to": "dc-i47-honor-face-and-dignity", "kind": "next_step", "note": "Part two introduces face and harmony; this course goes deeper." },
-    { "to": "dc-i36-saying-no-and-disagreeing-across-cultures", "kind": "next_step", "note": "Builds on setting boundaries and on offering more than one way to say no." },
-    { "to": "dc-t64-feedback-across-power-differences", "kind": "next_step", "note": "Builds on rank and speaking up." },
-    { "to": "dc-s86-giving-and-receiving-feedback-across-cultures", "kind": "related", "note": "Feedback across cultures." },
-    { "to": "gc-coaching-conversations", "kind": "related", "note": "For supervisors and leaders: coaching and feedback conversations." }
+    {
+     "to": "dc-i33-direct-and-indirect-communication",
+     "kind": "next_step",
+     "note": "Part two introduces direct and indirect styles; this course goes deeper."
+    },
+    {
+     "to": "dc-i32-high-context-and-low-context-communication",
+     "kind": "next_step",
+     "note": "Part two introduces how much meaning sits in the setting; this course goes deeper."
+    },
+    {
+     "to": "dc-i72-intercultural-conflict-styles",
+     "kind": "next_step",
+     "note": "Builds on handling conflict constructively and on conflict across cultures."
+    },
+    {
+     "to": "intercultural-conflict-styles",
+     "kind": "related",
+     "note": "Conflict styles applied at a DHS desk."
+    },
+    {
+     "to": "dc-i73-direct-and-indirect-approaches-to-conflict",
+     "kind": "related",
+     "note": "Direct and indirect approaches to conflict."
+    },
+    {
+     "to": "dc-i47-honor-face-and-dignity",
+     "kind": "next_step",
+     "note": "Part two introduces face and harmony; this course goes deeper."
+    },
+    {
+     "to": "dc-i36-saying-no-and-disagreeing-across-cultures",
+     "kind": "next_step",
+     "note": "Builds on setting boundaries and on offering more than one way to say no."
+    },
+    {
+     "to": "dc-t64-feedback-across-power-differences",
+     "kind": "next_step",
+     "note": "Builds on rank and speaking up."
+    },
+    {
+     "to": "dc-s86-giving-and-receiving-feedback-across-cultures",
+     "kind": "related",
+     "note": "Feedback across cultures."
+    },
+    {
+     "to": "gc-coaching-conversations",
+     "kind": "related",
+     "note": "For supervisors and leaders: coaching and feedback conversations."
+    }
+   ]
+  },
+  {
+   "id": "intercultural-communication-conflict-and-belonging",
+   "legacy_id": "added:intercultural-communication-conflict-and-belonging",
+   "kind": "course",
+   "title": "Intercultural Communication, Conflict and Belonging",
+   "level": "foundational",
+   "topic": "belonging",
+   "competency": "leading-others",
+   "skill": "intercultural communication and belonging",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i72-intercultural-conflict-styles",
+     "kind": "next_step",
+     "note": "Part one introduces the four conflict styles; this course goes deeper."
+    },
+    {
+     "to": "dc-i33-direct-and-indirect-communication",
+     "kind": "next_step",
+     "note": "Part one introduces direct and indirect styles; this course goes deeper."
+    },
+    {
+     "to": "div-f02-microaggressions",
+     "kind": "next_step",
+     "note": "Part two introduces microaggressions, intent and impact; this course goes deeper."
+    },
+    {
+     "to": "div-i04-code-switching",
+     "kind": "next_step",
+     "note": "Part two introduces code-switching and its costs; this course goes deeper."
+    },
+    {
+     "to": "div-i01-microinterventions",
+     "kind": "next_step",
+     "note": "Part three introduces interrupting a microaggression; this course offers more practice."
+    },
+    {
+     "to": "dc-l74-building-psychological-safety-on-teams",
+     "kind": "related",
+     "note": "Team practices that build psychological safety."
+    },
+    {
+     "to": "dc-t17-belonging-across-race-culture-and-language",
+     "kind": "related",
+     "note": "Belonging across race, culture and language."
+    },
+    {
+     "to": "assertive-communication",
+     "kind": "related",
+     "note": "Speaking up clearly and respectfully."
+    }
    ]
   }
  ]

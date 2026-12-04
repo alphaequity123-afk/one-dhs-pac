@@ -1,10 +1,11 @@
 import { currentUnit } from "../unit.ts";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
+import type { ResearchWork } from "./openalex";
 
 /** Pure prompt building and citation checking for Ask. No network, so it is fully testable. */
 
-export type EvidencePassage = { n: number; passageId: number | null; slug: string; title: string; parentTitle: string | null; heading: string; content: string; sourceUrl: string | null };
-export type Citation = { n: number; passageId: number | null; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
+export type EvidencePassage = { n: number; passageId: number | null; slug: string; title: string; parentTitle: string | null; heading: string; content: string; sourceUrl: string | null; openAccessUrl?: string | null };
+export type Citation = { n: number; passageId: number | null; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null; openAccessUrl?: string | null };
 
 const SUPPORT_GUIDANCE = `
 - Cultural navigation is a core professional function: for practical situations establish observations, consider plausible interpretations, examine culture, power, access and operational conditions where relevant, then offer a useful next step within actual authority. Do not turn a straightforward factual question into a coaching exercise.
@@ -131,6 +132,35 @@ export function connectionsBlock(nodes: GraphNodeLike[], names: { family: (id: s
   }).join("\n");
 }
 
+/** Authors, year and where it appeared, as shown beside a research source: "Amy Edmondson and Zhike Lei (2014). Annual Review". */
+export function researchByline(work: Pick<ResearchWork, "authors" | "year" | "source">): string {
+  const [first, second, third] = work.authors;
+  const names = work.authors.length > 3 ? `${first} et al.` : third ? `${first}, ${second} and ${third}` : second ? `${first} and ${second}` : first ?? "";
+  const who = [names, work.year ? `(${work.year})` : ""].filter(Boolean).join(" ");
+  return [who, work.source ?? ""].filter(Boolean).join(who.endsWith(".") ? " " : ". ");
+}
+
+/** Published research as passages numbered after the library's and the web's, so the answer cites them the same way. */
+export function researchPassages(works: ResearchWork[], first: number): EvidencePassage[] {
+  return works.map((work, i) => {
+    const details = [work.type === "review" ? "a review article" : "a single study or article", work.year ? `published ${work.year}` : "", work.source ? `in ${work.source}` : "", `cited by ${work.citedBy} other works`, work.openAccessUrl ? "free full text available (open access)" : ""].filter(Boolean).join("; ");
+    return { n: first + i, passageId: null, slug: `research-${i + 1}`, title: `Research: ${work.title}`, parentTitle: researchByline(work) || null, heading: "", content: `Abstract (the full paper was not read): ${work.abstract}
+
+Publication details: ${details}.`, sourceUrl: work.url, openAccessUrl: work.openAccessUrl };
+  });
+}
+
+export const RESEARCH_GUIDANCE = `
+Passages whose title starts with "Research:" are published studies found for this question in OpenAlex, an open index of scholarly work. Cite them the same way as any other passage, and name a study by its authors and year.
+- Only the abstract of each study was read, not the full paper. Say so plainly once when you rely on them, and do not describe methods, sample sizes, results or limits that the abstract does not state.
+- Distinguish a single study from a body of evidence. One study suggests; a review, a meta-analysis or several consistent studies carry more weight. These few studies are not a full review of the literature, so do not say "research shows" or "studies prove" on the strength of one of them.
+- Do not overstate. Keep each finding with its own population, setting and conditions, keep association separate from cause, and do not turn a finding into a guarantee for this person's workplace. Do not vouch for a study's quality beyond what its publication details show.
+- Research informs practice; it never overrides a requirement. For a question about DHS policy, procedure, a law or a decision someone has authority over, the official policy and the program's own resources come first and research is background.
+- If the studies do not address what the person asked, say that rather than stretching them.`;
+/** When a research search was wanted and nothing usable came back. */
+export const RESEARCH_UNAVAILABLE_GUIDANCE = `
+A search of published research found nothing usable for this question just now. Do not say or imply that studies were checked. If you mention well-known research from general knowledge, say it comes from general knowledge and was not looked up, and suggest a research database or library to confirm it.`;
+
 export const RERANK_INSTRUCTIONS = `You judge which passages help answer a staff member's question. For each passage id, give a relevance score: 3 = directly answers it, 2 = clearly useful, 1 = loosely related, 0 = not useful. Reply with JSON only: {"scores": {"<id>": <score>, ...}}.`;
 
 export function rerankInput(question: string, candidates: Array<{ id: number; title: string; content: string }>): string {
@@ -180,7 +210,7 @@ export function checkCitations(answer: string, passages: EvidencePassage[]): { t
   }).join("")).replace(/[ \t]+([.,;:])/g, "$1").trim();
   const citations = [...order].map(([n, renumbered]) => {
     const p = byN.get(n)!;
-    return { n: renumbered, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl };
+    return { n: renumbered, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl, ...(p.openAccessUrl ? { openAccessUrl: p.openAccessUrl } : {}) };
   });
   const uncitedSentences = text.split(/(?<=[.!?])\s+/).filter(s => s.length > 60 && !/\[\d+\]/.test(s) && !/\b(could not|did not|cannot|can.t) find|not (covered|found|available|addressed)|(do|does|did)(n.t| not) (say|cover|address|explain|mention)/i.test(s)).length;
   return { text, citations, uncitedSentences, invalidRefs };

@@ -2,7 +2,7 @@
 import { withoutInlineCitations } from "@/lib/ask/answer-display";
 import Link from "next/link";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
-import { isWebCitation } from "@/lib/ask/citation-href";
+import { isResearchCitation, isWebCitation } from "@/lib/ask/citation-href";
 import { outreachNavigation } from "@/lib/ask/outreach-navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
@@ -11,7 +11,7 @@ import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech
 import { captureScreen } from "@/lib/ask/screen-context";
 import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
-type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null };
+type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null; openAccessUrl?: string | null };
 type Related = { slug: string; title: string };
 type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
 
@@ -149,7 +149,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
     const answer = withoutInlineCitations(turn.answer);
-    const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
+    const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) || isResearchCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
@@ -241,9 +241,10 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
             {turn.citations.length ? <section className="ask-sources" aria-label="Sources"><h3>Sources</h3><ul>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1}>
               {c.slug === DHS_EQUITY_POLICY_SLUG
                 ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF)</a>
+                : isResearchCitation(c) ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.title.replace(/^Research:\s*/, "")}</a> (research){c.parentTitle ? <> · {c.parentTitle}</> : null}{/^https:\/\//.test(c.openAccessUrl ?? "") ? <> · <a href={c.openAccessUrl!} target="_blank" rel="noopener noreferrer" aria-label={`Open access full text: ${c.title.replace(/^Research:\s*/, "")}`}>Open access</a></> : null}</>
                 : isWebCitation(c) ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title.replace(/^Web:\s*/, "")}</a> (web)</>
                 : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
-              {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG && !isWebCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
+              {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG && !isWebCitation(c) && !isResearchCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
               <details><summary>Supporting excerpt</summary><blockquote>{c.excerpt}</blockquote></details>
             </li>)}</ul></section> : null}
             {turn.related?.length ? <details className="ask-sources"><summary>Read next</summary><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></details> : null}
