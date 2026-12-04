@@ -1,4 +1,3 @@
-import { IntroductionVideo } from "@/components/introduction-video";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroMotion, type HeroSource } from "@/components/hero-motion";
@@ -37,19 +36,17 @@ const heroSources: readonly HeroSource[] = [
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
-  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} alt="Eight colleagues sharing perspectives around a conference table." priority quality={90} sizes="(max-width: 3840px) 100vw, 3840px" />;
+  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero-dhs.webp" width={3840} height={1748} alt="A colleague stands before a whiteboard that reads Nothing about us without us and speaks with seven colleagues seated around a conference table." priority quality={90} sizes="(min-width: 650px) 50vw, 100vw" />;
   return <div className="dsd-home od">
-    <section className="home-hero" aria-labelledby="home-title">
-      <div className="pilot-wrap home-title">
+    <section className="home-hero home-open" aria-labelledby="home-title">
+      <div className="home-open-text">
         <h1 id="home-title">People, Access and Culture</h1>
         <p className="home-tagline">A place to learn, plan and act.</p>
         <p>Learn, practice and apply ideas that help us understand different perspectives, work together and provide fair, respectful service.</p>
-        <p className="home-guide"><Link className="home-guide-link" href="/user-guide">How to use this site</Link></p>
+        <p className="home-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
       </div>
-      <HeroMotion sources={heroSources}>{heroImage}</HeroMotion>
+      <div className="home-open-picture">{heroImage}</div>
     </section>
-
-      <IntroductionVideo />
 
     <div className="pilot-wrap">
       <TaskFinder tasks={finderTasks(unit)} />
