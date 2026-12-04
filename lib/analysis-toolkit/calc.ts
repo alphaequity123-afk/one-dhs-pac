@@ -29,9 +29,10 @@ export function needsPriority(rows: Row[]): NeedResult[] {
     const sev = num(r.severity, `severity in ${label}`, { min: 1, max: 5, integer: true });
     if (cur === null || des === null) return { need: r.need, gap: 'Add current and desired levels', gapShare: null, priority: null, note: '' };
     const gap = des - cur;
-    const share = des === 0 ? null : Math.min(1, Math.abs(gap) / Math.abs(des));
+    const unmet = Math.max(0, r.direction === 'Lower' ? cur - des : des - cur);
+    const share = unmet === 0 ? 0 : des === 0 ? null : Math.min(1, unmet / Math.abs(des));
     const priority = share === null || sev === null ? null : Math.round(share * sev * 20);
-    return { need: r.need, gap: `${gap > 0 ? '+' : ''}${+gap.toFixed(2)} ${r.unit || ''}`.trim(), gapShare: share, priority, note: sev === null ? 'Add a severity rating to rank this need.' : '' };
+    return { need: r.need, gap: `${gap > 0 ? '+' : ''}${+gap.toFixed(2)} ${r.unit || ''}`.trim(), gapShare: share, priority, note: unmet === 0 ? 'Target met or exceeded in the chosen direction.' : share === null ? 'A zero target cannot produce a relative gap score. Review the absolute gap and severity.' : sev === null ? 'Add a severity rating to compare this need.' : 'Discussion score only; compare measures with compatible scales.' };
   }).sort((a, b) => (b.priority ?? -1) - (a.priority ?? -1));
 }
 
@@ -49,9 +50,10 @@ export function costBenefit(rows: Row[], ratePercent: string): CbaResult[] {
   return (['low', 'mid', 'high'] as Scenario[]).map(s => {
     let pc = 0, pb = 0, missing = 0;
     rows.filter(x => (x.item || '').trim()).forEach((x, i) => {
-      const year = num(x.year, `year in row ${i + 1}`, { max: 50, integer: true }) ?? 0;
+      const year = num(x.year, `year in row ${i + 1}`, { max: 50, integer: true });
+      if (x.kind !== 'Cost' && x.kind !== 'Benefit') throw new Error(`Choose Cost or Benefit in row ${i + 1}.`);
       const v = num(x[s], `${s} estimate in row ${i + 1}`);
-      if (v === null) { missing++; return; }
+      if (v === null || year === null) { missing++; return; }
       const p = presentValue(v, year, r / 100);
       if (x.kind === 'Benefit') pb += p; else pc += p;
     });
@@ -71,7 +73,9 @@ export function costEffectiveness(rows: Row[]): CeaResult[] {
     let dominated = false;
     if (i > 0 && base && o.cost !== null && o.outcomes !== null && base.cost !== null && base.outcomes !== null) {
       const dc = o.cost - base.cost, de = o.outcomes - base.outcomes;
-      if (de <= 0 && dc >= 0) { incremental = 'Costs the same or more for the same or fewer outcomes than the comparison'; dominated = true; }
+      if (de === 0 && dc === 0) incremental = 'Same cost and same number of outcomes as the comparison';
+      else if (de === 0 && dc < 0) incremental = `Saves ${money(-dc)} with the same number of outcomes`;
+      else if (de <= 0 && dc >= 0) { incremental = 'Costs the same or more for the same or fewer outcomes than the comparison'; dominated = true; }
       else if (de > 0 && dc <= 0) incremental = 'More outcomes for the same or less cost than the comparison';
       else if (de > 0) incremental = money(dc / de) + ' for each added outcome';
       else incremental = `Saves ${money(-dc)} with ${Math.abs(de)} fewer outcomes; a judgment call`;
@@ -103,7 +107,7 @@ export function benchmark(rows: Row[], benchmarkValue: string, higherIsBetter: b
   const list = rows.filter(r => (r.unit || '').trim()).map((r, i) => ({ unit: r.unit, period: r.period || '', value: num(r.value, `value in row ${i + 1}`, { min: -1e12 }) }));
   const ranked = [...list].filter(x => x.value !== null).sort((a, z) => higherIsBetter ? z.value! - a.value! : a.value! - z.value!);
   return list.map(x => ({ ...x,
-    rank: x.value === null ? null : ranked.indexOf(x) + 1,
+    rank: x.value === null ? null : ranked.findIndex(r => r.value === x.value) + 1,
     difference: x.value === null || b === null ? null : x.value - b,
     meets: x.value === null || b === null ? null : higherIsBetter ? x.value >= b : x.value <= b,
     ofBenchmark: x.value === null || b === null || b === 0 ? null : x.value / b }));
@@ -128,14 +132,14 @@ export function equityRates(rows: Row[], reference: string, threshold: number): 
 }
 
 // ---------------- KPI / performance dashboard ----------------
-export type KpiStatus = 'On track' | 'Watch' | 'Off track' | 'Add values';
-/** Progress = (current − baseline) / (target − baseline). On track ≥ 75% of the way, Watch ≥ 25%, otherwise Off track. */
+export type KpiStatus = 'Target met' | 'Progress toward target' | 'No change' | 'Moving away from target' | 'Baseline equals target' | 'Add values';
+/** Describes numeric progress only. Without a dated expected trajectory, it cannot judge whether work is on schedule. */
 export function kpiStatus(baseline: string, target: string, current: string): { status: KpiStatus; progress: number | null } {
   const b = num(baseline, 'baseline', { min: -1e12 }), t = num(target, 'target', { min: -1e12 }), c = num(current, 'current value', { min: -1e12 });
   if (b === null || t === null || c === null) return { status: 'Add values', progress: null };
-  if (t === b) return { status: c === t ? 'On track' : 'Watch', progress: null };
+  if (t === b) return { status: c === t ? 'Target met' : 'Baseline equals target', progress: null };
   const p = (c - b) / (t - b);
-  return { status: p >= 0.75 ? 'On track' : p >= 0.25 ? 'Watch' : 'Off track', progress: p };
+  return { status: p >= 1 ? 'Target met' : p > 0 ? 'Progress toward target' : p === 0 ? 'No change' : 'Moving away from target', progress: p };
 }
 
 // ---------------- RE-AIM ----------------
@@ -162,6 +166,6 @@ export function curve(baseline: string, current: string, forecast: string, highe
 export function quantileBreaks(values: number[], k = 5): number[] {
   const v = [...values].filter(Number.isFinite).sort((a, b) => a - b);
   if (!v.length) return [];
-  return Array.from({ length: k }, (_, i) => v[Math.min(v.length - 1, Math.ceil(((i + 1) * v.length) / k) - 1)]);
+  return [...new Set(Array.from({ length: k }, (_, i) => v[Math.min(v.length - 1, Math.ceil(((i + 1) * v.length) / k) - 1)]))];
 }
 export function classOf(value: number, breaks: number[]): number { const i = breaks.findIndex(b => value <= b); return i < 0 ? breaks.length - 1 : i; }

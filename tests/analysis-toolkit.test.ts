@@ -38,8 +38,8 @@ describe('analysis toolkit calculations', () => {
     expect(() => equityRates([{ group: 'X', numerator: '11', denominator: '10' }], 'X', 6)).toThrow(/cannot exceed/);
   });
   it('classifies performance progress', () => {
-    expect(kpiStatus('0', '100', '80').status).toBe('On track'); expect(kpiStatus('0', '100', '30').status).toBe('Watch'); expect(kpiStatus('0', '100', '10').status).toBe('Off track');
-    expect(kpiStatus('20', '10', '12').status).toBe('On track'); expect(kpiStatus('', '1', '1').status).toBe('Add values');
+    expect(kpiStatus('0', '100', '80').status).toBe('Progress toward target'); expect(kpiStatus('0', '100', '30').status).toBe('Progress toward target'); expect(kpiStatus('0', '100', '10').status).toBe('Progress toward target');
+    expect(kpiStatus('20', '10', '12').status).toBe('Progress toward target'); expect(kpiStatus('', '1', '1').status).toBe('Add values');
   });
   it('describes RBA curves and RE-AIM shares', () => {
     expect(curve('10', '15', '12', true)).toMatch(/turning/); expect(curve('10', '8', '', true)).toMatch(/away/);
@@ -69,7 +69,7 @@ describe('analysis toolkit content and workspace', () => {
   it('produces summaries without inventing results', () => {
     const w = emptyToolkit(); expect(fullReport(w)).toMatch(/No tools/);
     w.fields['swot.s'] = 'A\nB'; const swot = TOOLS.find(t => t.id === 'swot')!; expect(toolReport(swot, w)).toContain('- A');
-    const cba = TOOLS.find(t => t.id === 'cba')!; expect(resultLines(cba, w)[1]).toMatch(/Middle estimate/);
+    const cba = TOOLS.find(t => t.id === 'cba')!; expect(resultLines(cba, w)).toEqual([]);
   });
   it('does not send work anywhere, store it in the browser or render raw HTML', () => {
     const c = readFileSync('components/analysis-toolkit.tsx', 'utf8');

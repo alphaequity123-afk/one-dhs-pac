@@ -1,3 +1,4 @@
+import { AnalysisWorkLinks } from "@/components/analysis-work-links";
 import Link from 'next/link';
 import ManualCompanion from '@/components/manual-companion';
 import {databaseConfigured} from '@/lib/db';
@@ -13,5 +14,5 @@ export default async function Page({searchParams}:{searchParams:Promise<{section
   try{const rows=await Promise.all(reviewedManualPages.map(p=>getPublishedResource(manualSlug(p))));publication=companionPublication(rows.filter((r):r is NonNullable<typeof r>=>Boolean(r)));}catch{publication=[];}
  }else if(process.env.NODE_ENV==='development'){publication=undefined;}
  return <div className="shell"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/practice">Practice</Link> › Practice Companion</nav>
- <ManualCompanion initialSection={query.section} initialPage={query.page} publication={publication}/></div>;
+ <ManualCompanion initialSection={query.section} initialPage={query.page} publication={publication}/><AnalysisWorkLinks context="policy" /></div>;
 }

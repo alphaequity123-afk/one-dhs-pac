@@ -4,5 +4,5 @@ export const metadata = { title: 'Analysis toolkit', description: 'Policy, progr
 export default async function Page({ searchParams }: { searchParams: Promise<{ stage?: string; tool?: string }> }) {
   const query = await searchParams;
   return <div className="shell"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/practice/manual-companion">Practice Companion</Link> › Analysis toolkit</nav>
-    <AnalysisToolkit initialStage={query.stage} initialTool={query.tool} /></div>;
+    <AnalysisToolkit organization="One DSD" initialStage={query.stage} initialTool={query.tool} /></div>;
 }

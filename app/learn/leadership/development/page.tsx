@@ -1,3 +1,4 @@
+import { AnalysisWorkLinks } from "@/components/analysis-work-links";
 import Link from "next/link";
 import Image from "next/image";
 import { MODULES, moduleHref } from "@/lib/leadership/development/modules";
@@ -15,7 +16,7 @@ export default function DevelopmentHome() {
       <div className="development-actions"><Link className="button" href={moduleHref(MODULES[0].id)}>Begin the sequence</Link><Link href={`${PROGRAM_ROOT}/framework`}>Explore the intercultural crosswalk</Link><Link href={`${PROGRAM_ROOT}/facilitate`}>Run the program with a team</Link></div>
       </div><figure className="development-intro-image"><Image src="/images/leadership-development/leadership-working-session.png" alt="Four colleagues, two seated and two standing, consider a decision together at a computer while one colleague explains a point on the screen." width={1536} height={1024} priority sizes="(max-width:760px) 94vw, 540px"/><figcaption>Illustrative leadership working session.</figcaption></figure>
     </header>
-    <section><h2>A development sequence with room to enter</h2><p>{PROGRAM_GUIDANCE.sequence}</p><p>{PROGRAM_GUIDANCE.pace}</p>
+    <AnalysisWorkLinks context="implementation" /><section><h2>A development sequence with room to enter</h2><p>{PROGRAM_GUIDANCE.sequence}</p><p>{PROGRAM_GUIDANCE.pace}</p>
       <div className="development-grid">{RESPONSIBILITIES.map(r => <article className="development-card" key={r.id}><h3>{r.title}</h3><p>{r.task}</p></article>)}</div>
     </section>
     <section aria-labelledby="sequence-title"><h2 id="sequence-title">Six stages, twenty-four applied modules</h2><p>Build from everyday decisions to lasting changes in your organization.</p>
