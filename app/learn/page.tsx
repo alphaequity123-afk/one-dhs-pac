@@ -56,6 +56,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
       <p><Link href={pathwayAskHref(task, family?.id)}>Ask about this pathway</Link></p>
       <p><Link href={learningHref({ family: family?.id }) + "#tasks"}>Choose another task</Link> · <Link href={learningHref({ family: family?.id, browse: "all" })}>Browse courses</Link></p>
     </section> : null}
+    <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
     {!task ? <form action="/learn" method="get" className="learning-search" role="search" aria-label="Search courses">
       {family ? <input type="hidden" name="family" value={family.id} /> : null}<input type="hidden" name="browse" value="all" />
       <div><label htmlFor="course-search">Search courses</label><input id="course-search" name="q" type="search" defaultValue={q} placeholder="Try interpreters, data or hiring" maxLength={200} /></div>

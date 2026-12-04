@@ -32,6 +32,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
 
   return <div className="shell">
     <PageBand title={"Your work"} lead="Find learning connected to the role you hold." image="/images/leadership-development/leadership-working-session.png"><p className="reading">Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.</p></PageBand>
+    <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> ? Prepare, practice, and find a next step.</p>
     <p><Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link> is open to anyone who influences a decision, leads a team or is considering a leadership role.</p>
     <p className="meta">Your selected job family helps order resources and gives Ask general work context. It does not define your duties or authority. Choose All staff to remove that context.</p>
     <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />

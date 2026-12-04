@@ -5,7 +5,7 @@ import { AskForm } from "./ask-form";
 
 /** Pages that are Ask itself, or editing screens, have no Ask about the page. */
 // Owner, 2026-12-02: the welcome page carries the slide, Open and the code, and nothing else.
-const WITHOUT_PAGE_ASK = /^\/(ask|embedded-tools|manage|login|owner)(\/|$)|^\/welcome\/?$/;
+const WITHOUT_PAGE_ASK = /^\/(ask|culture-navigator|embedded-tools|manage|login|owner)(\/|$)|^\/welcome\/?$/;
 
 /**
  * Ask on every page (owner, 2026-12-01): the person can question the page they are reading, in place. Each question
