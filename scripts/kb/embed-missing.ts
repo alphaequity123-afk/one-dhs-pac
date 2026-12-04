@@ -3,7 +3,8 @@ import postgres from "postgres";
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set.");
-if (!process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is required to prepare Ask's meaning index.");
+const checkOnly = process.argv.includes("--check-only");
+if (!checkOnly && !process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is required to prepare Ask's meaning index.");
 const db = postgres(url, { max: 2, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : "require" });
 let embedded = 0;
 try {
@@ -16,6 +17,7 @@ try {
     const rows = await db<Array<{ id: number; heading: string; content: string; content_hash: string }>>`
       select id, heading, content, content_hash from passages where embedding is null and id > ${cursor} order by id limit 64`;
     if (!rows.length) break;
+    if (checkOnly) throw new Error("Passages need indexing. Deployment check made no paid API calls; authorize indexing separately.");
     const input = rows.map(row => `${row.heading}\n${row.content}`);
     let response: Response | undefined;
     for (let attempt = 0; attempt < 5; attempt++) {
