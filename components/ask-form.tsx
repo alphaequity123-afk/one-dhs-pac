@@ -147,7 +147,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
     const answer = withoutInlineCitations(turn.answer);
-    const sources = turn.citations.map(c => `? ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
+    const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
