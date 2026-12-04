@@ -1,3 +1,4 @@
+import { researchCompanionResources } from "../../lib/kb/research-companion-resources.ts";
 import {normalizeReviewedSurveyRoleBodies} from '../../lib/kb/workplace-survey-role-editorial.ts';
 import {normalizeReviewedFollowupBodies} from '../../lib/kb/workplace-followup-editorial.ts';
 import { applyWorkplaceEditorial } from "../../lib/kb/workplace-editorial.ts";
@@ -33,7 +34,7 @@ const embedder: Embedder | undefined = withEmbeddings ? async texts => {
 } : undefined;
 
 const imported: ImportResource[] = readFileSync(new URL("../../data/kb/resources.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
-const rows: ImportResource[] = applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies([...imported,...manualCompanionResources().filter(r=>!imported.some(old=>old.slug===r.slug))]))));
+const rows: ImportResource[] = applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies([...imported,...researchCompanionResources().filter(r=>!imported.some(old=>old.slug===r.slug)),...manualCompanionResources().filter(r=>!imported.some(old=>old.slug===r.slug))]))));
 const collections = new Map(rows.map(r => [r.collection_id, r.collection_title]));
 for (const [id, title] of collections) await db`insert into collections (id, title) values (${id}, ${title}) on conflict (id) do update set title = excluded.title`;
 
