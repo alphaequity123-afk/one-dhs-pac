@@ -10,6 +10,7 @@ describe("Ask form (owner, 2026-12-01)", () => {
   it("has no live voice conversation and names the attach button once", async () => {
     const { AskForm } = await import("../components/ask-form");
     const html = renderToStaticMarkup(createElement(AskForm, {}));
+    expect(html).toMatch(/type="submit"[^>]*disabled=""/);
     expect(html).not.toMatch(/aria-label="(Talk|Stop listening|Stop speaking)"/);
     expect(html.match(/aria-label="Attach a file"/g)).toHaveLength(1);
     expect(html).toContain('placeholder="Ask anything. Leave out names and case details."');
