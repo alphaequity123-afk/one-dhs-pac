@@ -79,6 +79,13 @@ describe("POST /api/culture-navigator/generate", () => {
     expect(services.retrieve).toHaveBeenLastCalledWith(expect.any(String), { limit: 16, family: null });
   });
 
+  it("honors a one-attempt preview request even when the first draft fails", async () => {
+    const model = useModel([{}, goodCandidate()]);
+    const response = await post({ layer: "supervisors", skill: "engagement" }, { "x-navigator-one-attempt": "1" });
+    expect((await response.json()).fallback.id).toBeTruthy();
+    expect(model.calls).toEqual(["generate"]);
+  });
+
   it("never returns a rejected candidate: it points to the closest authored situation after one retry", async () => {
     const stereotype = { ...goodCandidate(), situation: { ...goodCandidate().situation, summary: "Somali families always defer to elders, so plan the session around that." } };
     let model = useModel([stereotype]);
