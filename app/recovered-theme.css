@@ -664,3 +664,6 @@ html body header.site-header .utilities .menu-button { display: inline-flex !imp
 html body header.site-header .nav:not(.is-open) { display: none !important; }
 html body header.site-header .nav.is-open { display: block !important; }
 
+
+/* Keep page introductions and next steps visible on desktop. */
+@media (min-width:650px){html body main:has(.pac-band-picture) .pac-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:12px!important}html body main:has(.pac-band-picture) .pac-band-text{padding:16px 20px!important}html body main:has(.pac-band-picture) .pac-band-picture{width:100%!important;height:auto!important;min-height:0!important;max-height:190px!important;object-fit:contain!important;align-self:center!important}html body main:has(.pac-band-picture) .pac-band h1{font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.1!important;margin-bottom:8px!important}html body main:has(.pac-band-picture) .pac-band p{font-size:1rem!important;line-height:1.35!important}}
