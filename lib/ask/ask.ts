@@ -1,5 +1,5 @@
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
-import { shouldSearchWeb } from "./search-policy";
+import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
@@ -13,12 +13,13 @@ import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/deve
 import { sql } from "@/lib/db";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
+import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
 import functionalContexts from "@/data/workforce/functional-context.json";
 import { occupationalContext, workFunctionSignals } from "./occupational-context";
-import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
+import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, RESEARCH_GUIDANCE, RESEARCH_UNAVAILABLE_GUIDANCE, researchPassages, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
   answer: string;
@@ -57,6 +58,8 @@ const HARD_IDENTIFIER = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]
 export const PAGE_TEXT_LIMIT = 24_000;
 /** How long the answer waits for the web after the library search is done. The two run at the same time. */
 const WEB_WAIT_MS = () => Math.max(0, Number(process.env.ASK_WEB_WAIT_MS ?? 8000) || 0);
+/** How long the answer waits for published research. It is searched at the same time as the library and the web. */
+const RESEARCH_WAIT_MS = () => Math.max(0, Number(process.env.ASK_RESEARCH_WAIT_MS ?? 6000) || 0);
 const WEB_GUIDANCE = "\nPassages whose title starts with \"Web:\" come from a public web search run for this question at the same moment. Use them for current facts, figures, laws, dates and outside organizations, and the program's own passages for program guidance and practice. Cite both the same way. When a web source and a program passage disagree, say so and say which is more current. Reason through the material with the person; do not list search results back. Never refer to \"the provided resources\", \"the supplied resource\" or \"the excerpt\"; name a website or resource when it helps.";
 
 /** Web findings as passages numbered after the library's, so the answer cites them the same way. */
@@ -93,6 +96,12 @@ export async function ask(question: string, history: Array<{ question: string; a
   const webPending: Promise<WebFinding[]> = aiConfigured() && wantsWeb
     ? searchWeb(webQuestion(retrievalQuestion(question, history.at(-1)?.question), screen && options.screen ? options.screen.title : undefined))
     : Promise.resolve([]);
+  // Published research is searched only when the person asks what studies show, and never for a question the reviewed
+  // DHS policy answers. Only topic words from the question itself are sent: no attachment, page text or names.
+  const researchTopic = aiConfigured() && researchEnabled() && !policyEvidence(policyQuestion(question, history.at(-1)?.question)) && shouldSearchResearch(question, { attachment: Boolean(options.attachment), pagePath: options.screen?.path })
+    ? researchQuery(question, history.at(-1)?.question) : null;
+  timings.research_requested = researchTopic ? 1 : 0;
+  const researchPending: Promise<ResearchWork[]> = researchTopic ? searchResearch(researchTopic, { timeoutMs: RESEARCH_WAIT_MS() }).catch(() => []) : Promise.resolve([]);
   const baseShape = responseShape(question);
   // A spoken question gets an answer written to be heard: conversational, complete and short enough to listen to.
   const shape = options.spoken ? { ...baseShape, detailed: false, guidance: baseShape.guidance + "\nThe person asked by voice and will hear this answer read aloud. Answer in plain spoken sentences, about 120 to 180 words: no headings, bullet lists or tables. Still add the \"Questions to explore next:\" block at the end." } : baseShape;
@@ -135,15 +144,20 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
   const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => filterPolicyPassages(found.passages, policy), error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
-  const web = await Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), Math.max(0, WEB_WAIT_MS() - (Date.now() - webStarted))))]);
+  const [web, research] = await Promise.all([
+    Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), Math.max(0, WEB_WAIT_MS() - (Date.now() - webStarted))))]),
+    Promise.race([researchPending, new Promise<ResearchWork[]>(resolve => setTimeout(() => resolve([]), Math.max(0, RESEARCH_WAIT_MS() - (Date.now() - webStarted))))]),
+  ]);
+  timings.research_sources = research.length;
   timings.web_ms = Date.now() - webStarted;
   timings.web_sources = web.length;
   console.info(JSON.stringify({ event: "ask_web", web_ms: timings.web_ms, web_sources: web.length }));
   const webGuidance = web.length ? WEB_GUIDANCE : wantsWeb ? "\nExternal research did not provide usable sources within the response window. Do not claim that current facts were verified. If the question needs current verification, say briefly what remains unverified and identify an appropriate official source to check." : "";
-  // A person who asks always gets an answer in words. With nothing in the library or on the web, the answer comes from general knowledge.
-  if (!passages.length && !policy && !web.length) {
+  const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE : "";
+  // A person who asks always gets an answer in words. With nothing in the library, on the web or in published research, the answer comes from general knowledge.
+  if (!passages.length && !policy && !web.length && !research.length) {
     t = Date.now();
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress));
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress));
     general.answer = applyCaseFacts(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
     mark("answer_ms", t);
@@ -204,10 +218,10 @@ export async function ask(question: string, history: Array<{ question: string; a
     connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
   };
   const libraryEvidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
-  const evidence: EvidencePassage[] = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1)];
+  const evidence: EvidencePassage[] = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1), ...researchPassages(research, libraryEvidence.length + web.length + 1)];
   t = Date.now();
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says rather than a notice.
     if (options.attachment) throw error;
