@@ -27,6 +27,11 @@
     color: #fff !important;
   }
   main input:is([type="radio"], [type="checkbox"]) { accent-color: #386716; }
+  /* Other reusable content and choice surfaces share the same quiet edge. */
+  html body:not(#edge1):not(#edge2):not(#edge3):not(#edge4):not(#edge5):not(#edge6):not(#edge7):not(#edge8) main :is(details, .uia-principle, .uia-question, .finder-option, .sim-choice, .planner-option, .moment-situation, .moment-result):not(.rise, .rise *, .dsd-home, .dsd-home *) {
+    border: 1px solid #b5c9a6 !important;
+    border-radius: 8px !important;
+  }
   /* Landing cards and actions use the same fine green edge as the Navigator. */
   html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home :is(.home-doors a, .pilot-pathways li, .pilot-list, .home-framework, .pilot-secondary, .home-approaches-button, .leadership-continue) {
     border: 1px solid #b5c9a6 !important;
