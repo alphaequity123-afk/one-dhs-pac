@@ -43,7 +43,7 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
     <p>Review evidence from both applications, choose useful improvements, and record what changed. Gary Banks owns content maintenance and the quarterly review.</p>
     {params.message?<p role="status">{params.message.slice(0,500)}</p>:null}
     <section aria-labelledby="quality-checks"><h2 id="quality-checks">Automatic checks</h2>
-      <p>{enabled?'Enabled':'Paused'}. Checks inspect catalog health, possible overlap and a small batch of publisher sources. They prepare findings without changing published content. No paid AI calls are made by these checks.</p>
+      <p>{enabled?'Enabled':'Paused'}. Checks inspect catalog health, possible overlap and a small batch of publisher sources. They prepare findings without changing published content. These checks make no paid service calls.</p>
       {process.env.QUALITY_AUTOMATION==='off'?<p>Background scheduling is disabled in the deployment configuration. Owner-triggered checks remain available.</p>:null}
       <p className="meta">Next eligible run: {date(settings[0]?.next_run_at??null)}. Source checks rotate through the registered sources; an untested source has not been verified. Inspecting content does not establish accessibility conformance or community endorsement.</p>
       <form action={setAutomation}><input type="hidden" name="enabled" value={String(!enabled)} /><button className="button secondary">{enabled?'Pause future checks':'Resume checks'}</button></form>

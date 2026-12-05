@@ -4,6 +4,6 @@
  */
 export function answerFailedNotice(error: unknown): string {
   const tooLong = error instanceof Error && /context|window|too long|maximum.*tokens/i.test(error.message);
-  return "**The AI model could not finish writing an answer this time" + (tooLong ? " because the question and its sources were too long for it" : "")
+  return "**Ask could not finish writing an answer this time" + (tooLong ? " because the question and its sources were too long" : "")
     + ". Below are the most relevant library passages, quoted directly rather than summarized. Try asking again, or ask a shorter, more focused question.**\n\n";
 }
