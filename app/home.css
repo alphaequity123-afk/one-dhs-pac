@@ -231,7 +231,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 /* Home banner (owner, 2026-12-05): the whole team photo, never cropped, with the title, tagline and introduction beside
    it on soft silver-gray in navy type, centered on the photo's middle. Replaces the 12-04 full-width photo with the title
    over it, which hid the bottom of the picture. Phones stack the photo above the text. */
-.od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#eef2f6;border-bottom:1px solid #b5c9a6}
+.od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#eef2f6;border-bottom:0}
 .od .pac-fullhero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;object-fit:contain}
 .od .pac-fullhero-title{padding:20px 20px 0}
 .od .pac-fullhero-lead{padding:14px 20px 24px}
