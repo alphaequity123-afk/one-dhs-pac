@@ -1,4 +1,5 @@
 import { JOB_FAMILIES, type JobFamilyId } from "../workforce/matrix";
+import { unitId } from "../unit";
 
 export type LearningStep = { slug: string; purpose: string };
 export type LearningPath = { id: string; title: string; summary: string; families: JobFamilyId[]; steps: LearningStep[]; practice: { href: string; title: string; purpose: string } };
@@ -27,7 +28,7 @@ export function matchingFamilies(query: string) {
   });
 }
 
-export const LEARNING_PATHS: LearningPath[] = [
+const PATHS: LearningPath[] = [
   { id: "interpret-evidence", title: "Interpret data and explain findings", summary: "Interpret findings with attention to the question, the people represented in the data, and the limits of the evidence.", families: ["data-research", "policy-program", "licensing-integrity", "finance-contracts"], steps: [
     { slug: "dc-s93-equity-in-data-analysis", purpose: "Start with the question, population and denominator behind a finding." },
     { slug: "dc-i95-intercultural-skills-for-data-and-research", purpose: "Consider how question wording and the meanings people share can affect your interpretation." },
@@ -73,6 +74,23 @@ export const LEARNING_PATHS: LearningPath[] = [
     { slug: "dc-l43-meaningful-community-engagement-for-leaders", purpose: "Plan accessible contribution and a visible response to what people share." },
   ], practice: { href: "/practice/gp-3", title: "Plan community engagement", purpose: "Identify the open decision, participants and follow-through." } },
 ];
+
+/** One DSD describes each path in disability-services terms (One DSD, 2026-11-21). The paths themselves are shared. */
+const DSD_SUMMARIES: Record<string, string> = {
+  "interpret-evidence": "Examine disability-service and workforce data: who is represented, who is missing and what a result can support.",
+  "write-policy": "Revise DSD guidance so people can understand their options, partners can act and disability access is built into the process.",
+  "design-service": "Design a DSD form, process or service change with people with disabilities; examine choice, communication access and avoidable work for the person.",
+  "hire-fairly": "Plan disability-inclusive outreach, accessible assessments and job-related selection; understand when to involve HR about Connect 700.",
+  "support-team": "Respond to access barriers and workplace concerns while preserving privacy, clear expectations and development opportunities.",
+  "lead-change": "Lead a DSD change with accessible staff participation, clear responsibilities and evidence about effects on people with disabilities.",
+  "communicate-accessibly": "Prepare usable DSD letters, guidance, meetings and training with accessible formats, language support and ways to participate.",
+  "support-choice": "Explain disability-service and employment options in a usable way; begin with the person’s goals and chosen supports.",
+  "review-oversight": "Review disability-services concerns using applicable requirements, communication access, relevant evidence and appropriate routes for rights questions.",
+  "fund-services": "Examine whether DSD budgets and contracts support accessible tools and services, including testing, remediation and people with different support needs.",
+  "engage-community": "Involve people with disabilities and relevant community partners before DSD decisions are fixed; explain what changed because of their input.",
+};
+
+export const LEARNING_PATHS: LearningPath[] = unitId() === "dsd" ? PATHS.map(path => ({ ...path, summary: DSD_SUMMARIES[path.id] ?? path.summary })) : PATHS;
 
 /** A ready-to-use question for the work in each pathway; no personal information is included. */
 export const PATHWAY_ASK_QUESTIONS: Readonly<Record<string, string>> = {

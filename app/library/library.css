@@ -1,0 +1,29 @@
+.library-landing { padding-bottom: 32px; }
+.library-landing .library-search { max-width: none !important; padding: 22px 24px; margin-block: 24px 32px; background: #f3f5f8; border: 1px solid #cdd7e2; border-top: 4px solid var(--blue); border-radius: 10px; }
+.library-search h2 { margin: 0 0 8px; }
+.library-search > p { margin: 0 0 16px; }
+.library-landing .library-search .ask-box { max-width: 48rem; }
+.library-groups-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-block: 16px 24px; }
+.library-groups-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.library-group { margin-top: 28px; scroll-margin-top: 20px; }
+.library-group h3 { margin: 0 0 16px; font-size: 1.25rem; }
+.library-group .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.library-collection { display: flex; flex-direction: column; min-width: 0; border-color: #cdd7e2; }
+.library-collection h4 { margin: 0 0 8px; font-size: 1.1rem; line-height: 1.4; }
+.library-collection p { margin: 0 0 16px; }
+.library-collection .meta { margin-top: auto; margin-bottom: 0; }
+.library-learn { margin-top: 32px; padding: 20px 24px; background: #f3f5f8; border-left: 4px solid var(--blue); border-radius: 8px; }
+.library-learn h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.library-learn p { margin: 0 0 10px; }
+.library-scope { margin-block: 16px 24px; }
+.library-results { scroll-margin-top: 20px; padding-bottom: 24px; }
+.library-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 16px; padding-block: 8px; border-block: 1px solid #cdd7e2; }
+.library-pagination a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+.library-pagination > span { text-align: center; }
+@media (max-width: 950px) { .library-group .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .library-group .cards { grid-template-columns: minmax(0, 1fr); }
+  .library-landing .library-search { padding: 18px; }
+  .library-search .ask-box { flex-wrap: wrap; }
+  .library-search .ask-box input { flex-basis: 100%; min-width: 0; }
+}

@@ -1,26 +1,25 @@
 "use client";
 import { withoutInlineCitations } from "@/lib/ask/answer-display";
 import Link from "next/link";
-import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
-import { isResearchCitation, isWebCitation } from "@/lib/ask/citation-href";
-import { outreachNavigation } from "@/lib/ask/outreach-navigation";
+import type { AskNavigation } from "@/lib/ask/policy-navigation";
+import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitation } from "@/lib/ask/citation-href";
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
 import { captureScreen } from "@/lib/ask/screen-context";
-import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
+import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null; openAccessUrl?: string | null };
 type Related = { slug: string; title: string };
-type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
+type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; navigation?: AskNavigation[]; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
 
 /** While an answer is being written, the suggested questions at its end are held back; they appear as choices when it is finished. */
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality"; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -55,10 +54,10 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     setReading(i);
   }
   const form = useRef<HTMLFormElement>(null);
+  const pendingSubmit = useRef<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [attachment, setAttachment] = useState<{ title: string; text: string; note?: string } | null>(null);
-  const pendingSubmit = useRef<string | null>(null);
   // A question carried over from another page is asked once, then forgotten.
   useEffect(() => {
     if (compact) return;
@@ -76,7 +75,6 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       else setError("The review draft could not be opened. Return to your work and try again.");
     } else if (pending) { pendingSubmit.current = pending; setQuestion(pending); }
   }, [compact, reviewBeforeSend]);
-  // A suggested question is asked once the box shows it, so the question asked is the one chosen.
   useEffect(() => {
     if (pendingSubmit.current && question === pendingSubmit.current) {
       pendingSubmit.current = null;
@@ -89,20 +87,20 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     const q = question.trim();
     if (busy) return;
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
-    // The question travels to the Ask page inside this browser tab only, never in the web address, so it does not
-    // reach server logs or browser history.
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
     listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
     const earlier = turns;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 310_000);
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, followUps, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = [], navigation: AskNavigation[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, followUps, navigation, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
     try {
       let material = attachment;
       if (file && !material) {
         if (file.size > 20 * 1024 * 1024 || !file.size) throw new Error("Choose a nonempty file no larger than 20 MB.");
         const body = new FormData(); body.append("file", file);
-        const read = await fetch("/api/ask-attachment?for=ask", { method: "POST", body });
+        const read = await fetch("/api/ask-attachment?for=ask", { method: "POST", body, signal: controller.signal });
         const data = await read.json().catch(() => ({}));
         if (!read.ok || typeof data.source?.text !== "string" || !data.source.text.trim()) throw new Error(data.error || "The attachment could not be read. Try another file.");
         material = { title: data.source.title, text: data.source.text, ...(data.note ? { note: data.note } : {}) };
@@ -111,7 +109,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         setStatus("Attachment read. Preparing your answer…");
       }
       const screen = screenContext ?? captureScreen();
-      const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json", accept: "application/x-ndjson" },
+      const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
         body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
@@ -125,7 +123,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : []); }
+        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -139,9 +137,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
       setStatus("Answer ready.");
-    } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
+    } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally {
-      setBusy(false);
+      clearTimeout(timeout); setBusy(false);
     }
   }
 
@@ -149,7 +147,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
     const answer = withoutInlineCitations(turn.answer);
-    const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${c.slug === DHS_EQUITY_POLICY_SLUG ? (c.sourceUrl || DHS_EQUITY_POLICY_URL) : (isWebCitation(c) || isResearchCitation(c) ? c.sourceUrl : window.location.origin + "/r/" + c.slug)}`);
+    const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${new URL(askCitationHref(c), window.location.origin).href}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
@@ -176,18 +174,12 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   function bringFeedback(turn: Turn) {
     if (!returnTarget) return;
     if (!turn.answer.trim() || turn.answer.length > 12000) { setError("This answer is too long to carry back. Copy the parts you want to use."); return; }
-    const sources = turn.citations.slice(0, 8).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => {
-      const page = citation.slug === DHS_EQUITY_POLICY_SLUG && citation.sourceUrl?.startsWith(DHS_EQUITY_POLICY_URL + "#page=")
-        ? Number(citation.sourceUrl.slice((DHS_EQUITY_POLICY_URL + "#page=").length)) : undefined;
-      return { n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title,
-        slug: citation.slug, ...(page && Number.isInteger(page) && page >= 1 && page <= 9 ? { policyPage: page } : {}) };
-    });
+    const sources = turn.citations.slice(0, MAX_ASK_FEEDBACK_SOURCES).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => ({ n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title, slug: citation.slug, ...(isEquityPolicyCitation(citation.slug) ? { sourceUrl: askCitationHref(citation) } : {}) }));
     try { sessionStorage.setItem(askFeedbackKey(returnTarget.kind, returnTarget.id), JSON.stringify({ text: turn.answer, sources })); }
     catch { setError("This browser could not carry the feedback back. Copy the parts you want to use."); return; }
     window.location.assign(returnTarget.href);
   }
 
-  // data-ask-panel keeps the conversation itself out of what Ask reads from the page.
   const clip = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg>;
   const fileButton = <>
     <input ref={fileInput} type="file" id="ask-attachment" aria-hidden="true" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" className="ask-hidden-input" tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
@@ -237,14 +229,12 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
             </div> : null}
             {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
               <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommended</span> : null}{f}</button>)}</div> : null}
-            {turn.outcome !== "writing" ? (() => { const guides = outreachNavigation(turn.question, turns[i - 1]?.question); return guides.length ? <ul className="ask-links" aria-label="Guides">{guides.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.title}</a></li>)}</ul> : null; })() : null}
+            {turn.navigation?.length ? <ul className="ask-links" aria-label="Guides">{turn.navigation.map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}
             {turn.citations.length ? <section className="ask-sources" aria-label="Sources"><h3>Sources</h3><ul>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1}>
-              {c.slug === DHS_EQUITY_POLICY_SLUG
-                ? <a href={c.sourceUrl || DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{c.title} (PDF)</a>
-                : isResearchCitation(c) ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.title.replace(/^Research:\s*/, "")}</a> (research){c.parentTitle ? <> · {c.parentTitle}</> : null}{/^https:\/\//.test(c.openAccessUrl ?? "") ? <> · <a href={c.openAccessUrl!} target="_blank" rel="noopener noreferrer" aria-label={`Open access full text: ${c.title.replace(/^Research:\s*/, "")}`}>Open access</a></> : null}</>
-                : isWebCitation(c) ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title.replace(/^Web:\s*/, "")}</a> (web)</>
-                : <Link href={`/r/${c.slug}`}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{c.title}</Link>}
-              {c.sourceUrl && c.slug !== DHS_EQUITY_POLICY_SLUG && !isWebCitation(c) && !isResearchCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
+              {isResearchCitation(c)
+                ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.title.replace(/^Research:\s*/, "")}</a> (research){c.parentTitle ? <> · {c.parentTitle}</> : null}{/^https:\/\//.test(c.openAccessUrl ?? "") ? <> · <a href={c.openAccessUrl!} target="_blank" rel="noopener noreferrer" aria-label={`Open access full text: ${c.title.replace(/^Research:\s*/, "")}`}>Open access</a></> : null}</>
+                : <><Link href={askCitationHref(c)}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{isWebCitation(c) ? c.title.replace(/^Web:\s*/, "") : c.title}</Link>{isWebCitation(c) ? " (web)" : null}</>}
+              {c.sourceUrl && !isEquityPolicyCitation(c.slug) && !isWebCitation(c) && !isResearchCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
               <details><summary>Supporting excerpt</summary><blockquote>{c.excerpt}</blockquote></details>
             </li>)}</ul></section> : null}
             {turn.related?.length ? <details className="ask-sources"><summary>Read next</summary><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></details> : null}

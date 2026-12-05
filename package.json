@@ -16,6 +16,7 @@
     "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/leadership/development-manifest.ts && node scripts/kb/build-import.ts",
     "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",
     "kb:blocks": "node --env-file-if-exists=.env.local scripts/kb/load-blocks.ts && node --env-file-if-exists=.env.local scripts/workforce/load.ts",
+    "kb:audit": "node --env-file-if-exists=.env.local scripts/kb/audit.ts",
     "kb:embed": "node --env-file-if-exists=.env.local scripts/kb/embed-missing.ts",
     "deploy:prepare": "node --env-file-if-exists=.env.local scripts/deploy-prepare.ts",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db/migrate.ts",

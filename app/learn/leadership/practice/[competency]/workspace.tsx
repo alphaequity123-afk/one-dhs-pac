@@ -58,6 +58,7 @@ export function PracticeWorkspace({ scenario }: { scenario: PracticeCase }) {
   }
   return <>
     <noscript><p>Turn on JavaScript to try the decisions and download a plan. You can still read the scenario, reflection questions and worked example below.</p></noscript>
+    <p>{scenario.decisionPrompt}</p>
     <div className="leadership-actions"><a href="#reflect">Go to reflection and planning</a><a href="#related-reading">Explore related readings</a></div>
     {decision ? <section aria-label="Simulation decision">
       <h2 ref={heading} tabIndex={-1}>{stepId === scenario.start ? "Your first decision" : "Your next decision"}</h2>

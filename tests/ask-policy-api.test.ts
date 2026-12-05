@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { DHS_EQUITY_POLICY_URL } from "../lib/ask/policy-evidence";
-import { DSD_OUTREACH_GUIDE } from "../lib/ask/outreach";
+import { OUTREACH_GUIDE } from "../lib/ask/policy-navigation";
 
 vi.mock("server-only", () => ({}));
 const services = vi.hoisted(() => ({
@@ -31,6 +31,8 @@ async function request(question: string, history: { question: string; answer: st
 }
 
 beforeEach(() => {
+  // These are One DHS cases (the outreach guide opens on the One DSD site); the suite runs under both units.
+  vi.stubEnv("PAC_UNIT", "dhs");
   vi.clearAllMocks();
   services.configured.mockReturnValue(true);
   services.retrieve.mockResolvedValue({ passages: [{ passageId: 91, resourceId: "course", slug: "old-course", title:"Growth plan", heading:"Practice", parentTitle:null, sourceUrl:"https://example.org/book", content:stale }] });
@@ -59,7 +61,7 @@ it.each(["unconfigured", "failed"])("returns supported training guidance when th
 it.each([false,true])("sends an actionable division handoff along with the primary policy (%s)", async stream => {
   services.retrieve.mockResolvedValue({ passages: [] });
   const result=await request("I opened One DHS for a DSD change to disability outreach. Which program should I use?",[],stream);
-  expect(result.navigation).toEqual([{title:"One DSD disability outreach guide",href:DSD_OUTREACH_GUIDE},{title:"DHS Equity Policy",href:DHS_EQUITY_POLICY_URL+"#page=1"}]);
+  expect(result.navigation).toEqual([{title:"One DSD disability outreach guide",href:OUTREACH_GUIDE},{title:"DHS Equity Policy",href:DHS_EQUITY_POLICY_URL+"#page=1"}]);
   expect(result.citations[0].sourceUrl).toBe(DHS_EQUITY_POLICY_URL+"#page=1");
 });
 
@@ -206,12 +208,13 @@ it.each([false, true])("corrects both decision scope and suggested questions in 
   });
   const initial = await request(presentDSD, [], stream);
   if (stream) expect(initial.streamedAnswer).toBe(initial.answer);
-  expect(initial.answer).toContain("Your One DHS notes stay in this tab.");
+  // The guide opens inside the same application (owner, 2026-12-05), so no note about another site is added.
+  expect(initial.answer).not.toContain("notes stay in this tab");
   expect(initial.answer).not.toMatch(/receiving area/i);
   expect(initial.answer).toContain("this DSD change meets the DHS Equity Policy");
   expect(initial.followUps.join(" ")).not.toMatch(/receiving|another administration/i);
   expect(initial.followUps).toContain("Who owns this DSD outreach decision?");
-  expect(initial.navigation).toEqual([{title:"One DSD disability outreach guide",href:DSD_OUTREACH_GUIDE}, {title:"DHS Equity Policy",href:DHS_EQUITY_POLICY_URL+"#page=1"}]);
+  expect(initial.navigation).toEqual([{title:"One DSD disability outreach guide",href:OUTREACH_GUIDE}, {title:"DHS Equity Policy",href:DHS_EQUITY_POLICY_URL+"#page=1"}]);
   expect(services.writer.mock.calls[0][0].instructions).not.toMatch(/receiving administration|revisit who can authorize adoption/i);
   services.writer.mockResolvedValueOnce("Confirm who can decide in the receiving administration. [1]\n\nQuestions to explore next:\n- What can the receiving administration decide?");
   const next = await request(receiving, [{question:presentDSD,answer:initial.answer}], stream);

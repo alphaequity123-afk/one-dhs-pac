@@ -15,7 +15,20 @@ export function sentences(text: string): string[] {
 /** Paragraphs when the source has them; otherwise sentence groups. Lists and headings stay with the text that follows them. */
 function blocks(text: string): string[] {
   const paras = normalizeWhitespace(text).split(/\n\s*\n|\n(?=[-•*]\s|\d+\.\s|#{1,4}\s)/).map(p => p.replace(/\n/g, " ").trim()).filter(Boolean);
-  return paras.flatMap(p => (p.length > CHUNK.max ? sentences(p) : [p]));
+  return paras.flatMap(p => (p.length > CHUNK.max ? sentences(p) : [p])).flatMap(part => {
+    const pieces: string[] = [];
+    // Long sentences, tables and unpunctuated transcripts must not lose their tail.
+    while (part.length > CHUNK.max) {
+      const space = part.lastIndexOf(" ", CHUNK.max);
+      let end = space > CHUNK.max / 2 ? space : CHUNK.max;
+      // Avoid separating a UTF-16 surrogate pair when a long token has no spaces.
+      if (/[\uD800-\uDBFF]/.test(part[end - 1])) end--;
+      pieces.push(part.slice(0, end));
+      part = part.slice(end).trimStart();
+    }
+    if (part) pieces.push(part);
+    return pieces;
+  });
 }
 
 /**
@@ -30,7 +43,7 @@ export function chunkResource(input: { title: string; context?: string; body: st
   let current: string[] = [];
   let size = 0;
   for (const part of parts) {
-    const piece = part.length > CHUNK.max ? part.slice(0, CHUNK.max) : part;
+    const piece = part;
     if (size + piece.length > CHUNK.target && size >= CHUNK.min) {
       chunks.push(current.join(" "));
       const carry = sentences(current[current.length - 1]).slice(-1)[0] ?? "";

@@ -31,6 +31,11 @@ export function clarifyPolicyAttribution(answer: string, policy: EvidencePassage
       return sentence.replace(resourceDuty, "[" + policy.n + "]. For this change, ask the decision owner who can authorize staffing or funding and who will carry out the work")
         .replace(/(carry out the work)\.?[ \t]*(?:\[\d+\][ \t]*)+\.?$/, "$1.");
     }
+    // Coaching questions inside a tool do not replace the instrument a qualifying proposal needs (from One DSD, 2026-11-24).
+    const formal = policy.content.includes("Formal equity analysis is required");
+    const treatsPromptsAsException = /\b(?:unless|except (?:if|when)|only if)\b[^.!?\n]{0,100}\b(?:part of|included in|incorporated (?:in|into)|built into|integrated (?:in|into))\b[^.!?\n]{0,75}\b(?:instruments?|tools?|analysis|scan)\b/i.test(sentence);
+    if (formal && treatsPromptsAsException && /\b(?:questions?|prompts?|completing them|answering them)\b/i.test(sentence))
+      return (sentence.match(/^\s*/)?.[0] ?? "") + "Even when coaching questions appear in the tool, complete the applicable instrument and include it with the proposal. [" + policy.n + "]";
     const claim = /\b(?:the |DHS Equity )policy\s+(?:(?:expressly|specifically|explicitly|also)\s+)*(?:says|states|recognizes|names|lists|identifies|prescribes)\b/i.test(sentence)
       || /\bpolicy\b[^.!?\n]{0,180}\band\s+(?:(?:specifically|expressly|explicitly)\s+)?(?:recognizes|names|lists|identifies|prescribes)\b/i.test(sentence);
     if (!claim) return sentence;

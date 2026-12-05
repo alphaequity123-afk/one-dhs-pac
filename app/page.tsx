@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
-import { currentUnit } from "@/lib/unit";
+import { byUnit, currentUnit } from "@/lib/unit";
 import { getStyle, styleHref } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 import { LandingActions } from "@/components/landing-actions";
@@ -15,19 +15,37 @@ export const dynamic = "force-dynamic";
  * Preserve the approved landing imagery. Owner clarification 2026-11-16:
  * show the navigation beneath the agency banner.
  * Owner approved design 2026-11-29: title and tagline first, then the table picture, then the introduction.
+ * Each application's landing was approved separately (2026-12-03); what differs is in HOME below.
  */
-const pathways = [
+type Home = { hero: { src: string; alt: string; sizes: string }; secondDoor: { href: string; title: string; text: string }; practice: string; communities: string };
+const HOME: Record<"dhs" | "dsd", Home> = {
+  dhs: {
+    hero: { src: "/images/home/people-access-culture-hero-dhs.webp", alt: "A colleague stands before a whiteboard that reads Nothing about us without us and speaks with seven colleagues seated around a conference table.", sizes: "(min-width: 650px) 50vw, 100vw" },
+    secondDoor: { href: "/areas", title: "Across DHS", text: "People, programs and partnerships across the agency." },
+    practice: `${DSD_SITE}/practice`,
+    communities: "/library?collection=minnesota-communities",
+  },
+  dsd: {
+    hero: { src: "/images/home/people-access-culture-hero.webp", alt: "Eight colleagues sharing perspectives around a conference table.", sizes: "(max-width: 3840px) 100vw, 3840px" },
+    secondDoor: { href: "/start", title: "Begin with equity", text: "A starting point for equity in everyday practice." },
+    practice: "/practice/disability",
+    communities: "/minnesota-communities",
+  },
+};
+
+const pathways = (home: Home) => [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
-  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: `${DSD_SITE}/practice`, action: "Open Practice" },
-  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: "/library?collection=minnesota-communities", action: "Open Communities" },
+  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: home.practice, action: "Open Practice" },
+  { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: home.communities, action: "Open Communities" },
   { image: "research", alt: "Five colleagues around a table sorting colored note cards beside a laptop, with the State Capitol outside the window.", title: "Research", description: "Find studies, data, laws and community background, and see what kind of evidence each one is.", href: "/research-and-evidence", action: "Open Research" },
 ] as const;
 
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
-  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero-dhs.webp" width={3840} height={1748} alt="A colleague stands before a whiteboard that reads Nothing about us without us and speaks with seven colleagues seated around a conference table." priority quality={90} sizes="(min-width: 650px) 50vw, 100vw" />;
-  return <div className="dsd-home od">
+  const home = byUnit(HOME, unit.id);
+  const heroImage = <Image className="home-hero-image" src={home.hero.src} width={3840} height={1748} alt={home.hero.alt} priority quality={90} sizes={home.hero.sizes} />;
+  return <div className="dsd-home od" data-unit={unit.id}>
     <section className="home-hero home-open" aria-labelledby="home-title">
       <div className="home-open-text">
         <h1 id="home-title">People, Access and Culture</h1>
@@ -40,13 +58,13 @@ export default function HomePage() {
     <div className="pilot-wrap">
       <div className="home-first"><ul className="home-doors">
         <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
-        <li><Link href="/areas"><strong>Across DHS</strong><span>People, programs and partnerships across the agency.</span></Link></li>
+        <li><Link href={home.secondDoor.href}><strong>{home.secondDoor.title}</strong><span>{home.secondDoor.text}</span></Link></li>
       </ul></div>
       <p className="home-approaches landing-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">
         <h2 id="pilot-pathways">Explore learning, tools, communities and research</h2>
-        <ul className="pilot-pathways">{pathways.map(item => <li key={item.title}>
+        <ul className="pilot-pathways">{pathways(home).map(item => <li key={item.title}>
           <Image src={`/images/home/${item.image}.jpg`} alt={item.alt} width={900} height={600} sizes="(min-width: 1100px) 25vw, (min-width: 760px) 50vw, 100vw" />
           <div>
             <h3>{item.title}</h3>
@@ -68,6 +86,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {unit.id === "dsd" ? <>
+      <section className="pilot-section" aria-labelledby="pilot-more">
+        <div className="pilot-section-heading"><h2 id="pilot-more">Coming up and keep learning</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
+        <div className="home-row">
+          <ul className="pilot-list">{upcoming.slice(0, 3).map(entry => <li key={`${entry.id}-${entry.start}`}>
+            <Link className="pilot-calendar-row" href={`/calendar#${entry.id}-${entry.start}`}>
+              <span className="pilot-date" aria-hidden="true"><span>{new Date(`${entry.start}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span><strong>{Number(entry.start.slice(-2))}</strong></span>
+              <span><strong>{entry.name}</strong><span>{observanceDate(entry.start)}{!entry.confirmed ? " · Date to confirm" : ""}</span></span>
+            </Link>
+          </li>)}</ul>
+          <ul className="pilot-list">
+            <li><Link href="/one-dsd/workplace/explore"><strong>Explore at your own pace</strong><span>Choose a reflection for your work or personal growth. Participation is optional; start wherever it helps.</span></Link></li>
+            <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
+            <li><Link href="/minnesota-communities/prepare"><strong>Prepare for a conversation</strong><span>Plan a community meeting or a conversation about services, with questions and access arrangements ready.</span></Link></li>
+            <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
+            <li><Link href="/learning/self-directed/index.html?course=F09"><strong>Disability, Rights, Identity, and Belonging</strong><span>See disability as part of a person&apos;s identity and culture.</span></Link></li>
+          </ul>
+        </div>
+      </section>
+      </> : <>
       <section className="pilot-section" aria-labelledby="pilot-calendar">
         <div className="pilot-section-heading"><h2 id="pilot-calendar">Coming up</h2><Link href="/calendar">Open the {unit.calendar}</Link></div>
         <ul className="pilot-list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`}>
@@ -84,13 +122,12 @@ export default function HomePage() {
         <ul className="pilot-list">
           <li><Link href="/one-dsd/workplace/explore"><strong>Explore at your own pace</strong><span>Choose a reflection for your work or personal growth. Participation is optional; start wherever it helps.</span></Link></li>
             <li><Link href="/work"><strong>Your work</strong><span>Find learning and resources for your responsibilities, with room to explore other roles.</span></Link></li>
-          {unit.id === "dsd"
-            ? <li><Link href="/areas/dsd"><strong>The Disability Services Division</strong><span>The division’s programs, people and partnerships within the agency.</span></Link></li>
-            : <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>}
+          <li><Link href="/areas/dsd"><strong>The DSD example</strong><span>Explore the division’s program within the wider agency.</span></Link></li>
           <li><Link href="/minnesota-communities/prepare"><strong>Prepare for a conversation</strong><span>Plan a community meeting or a conversation about services, with questions and access arrangements ready.</span></Link></li>
           <li><Link href="/trainings/cultural-humility"><strong>Cultural Humility</strong><span>Interactive training with a version for each job family.</span></Link></li>
         </ul>
       </section>
+      </>}
     </div>
   </div>;
 }

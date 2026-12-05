@@ -25,9 +25,20 @@ function describesPartnership(text: string): boolean {
     && /\b(?:implement\w*|partner\w*|joint\w*|together|work(?:s|ing)? with|shar\w* responsibility)\b/i.test(text);
 }
 
-function coversImplementationPartnership(answer: string): boolean {
-  const sentences = answer.split(/(?<=[.!?])\s+|\n+/);
-  return sentences.some((sentence, i) => describesPartnership(sentence + " " + (sentences[i + 1] ?? "")));
+/** The first sentence saying the equity director and the Equity Committee implement the policy and toolkit together (from One DSD, 2026-11-24). */
+function implementationStatement(answer: string): RegExpMatchArray | undefined {
+  let preceding = "";
+  for (const match of answer.matchAll(/[^.!?\n]+(?:[.!?](?:[ \t]*\[\d+\])*)?/g)) {
+    const sentence = match[0].replace(/\*/g, "");
+    const context = /^\s*(?:they|together,? they|both|these partners)\b/i.test(sentence) ? preceding + " " + sentence : sentence;
+    preceding = sentence;
+    const parties = /\bcommittees?\b/i.test(context) && /\bequity directors?\b/i.test(context);
+    const duty = /\bpolic(?:y|ies)\b/i.test(sentence) && /\b(?:toolkits?|tools?)\b/i.test(sentence)
+      && /\bimplement\w*/i.test(sentence);
+    const partnership = /\b(?:joint\w*|together|in partnership|partners? with|work\w* (?:with|alongside)|shar\w* (?:the )?responsibility)\b/i.test(context)
+      || /\b(?:directors?|committees?)\s+(?:and|&)\s+(?:the |their |area |equity )*(?:directors?|committees?)\b/i.test(context);
+    if (parties && duty && partnership && !/\b(?:do not|does not|never|cannot|can’t|don't|doesn't)\s+(?:\w+\s+){0,2}implement/i.test(sentence)) return match;
+  }
 }
 
 function describesRequestedAdvice(text: string): boolean {
@@ -65,7 +76,7 @@ export function completePolicyAnswer(
     text = text.replace(statements, statement => {
       const pages: number[] = [];
       if (describesRequestedAdvice(statement)) pages.push(numberFor(advisoryRole));
-      if (hasRequestedAdvice && describesPartnership(statement)) pages.push(numberFor(responsibilities));
+      if (hasRequestedAdvice && (describesPartnership(statement) || implementationStatement(statement))) pages.push(numberFor(responsibilities));
       if (!pages.length) return statement;
 
       // A single sentence can describe both the p.3 formal instrument and the p.4 advisory role.
@@ -80,8 +91,13 @@ export function completePolicyAnswer(
       const missing = pages.filter(n => !corrected.includes("[" + n + "]"));
       return missing.length ? corrected.trimEnd() + " " + missing.map(n => "[" + n + "]").join("") : corrected;
     });
-    if (!coversImplementationPartnership(text)) {
+    const statement = implementationStatement(text);
+    if (!statement) {
       text = text.trimEnd() + "\n\n" + responsibilities.content + " [" + numberFor(responsibilities) + "]";
+    } else if (!/\[\d+\]/.test(statement[0])) {
+      // Cite the partnership where the learner reads it when the sentence has no citation of its own (from One DSD).
+      const end = statement.index! + statement[0].length;
+      text = text.slice(0, end).trimEnd() + " [" + numberFor(responsibilities) + "]" + text.slice(end);
     }
   }
   if (topics.includes("training") && !/\b(?:annual (?:staff )?(?:commitment|acknowledg\w*)|(?:electronic|signed) agreement to use (?:the )?(?:Equity Analysis )?Toolkit)\b/i.test(text)) {

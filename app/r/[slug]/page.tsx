@@ -38,6 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string }> }) {
+  const requestedSlug = (await params).slug;
+  if (requestedSlug.startsWith("dsd-practice-")) { const { guides } = await import("@/lib/dsd-practice/guides"); const guide = guides.find(g => `dsd-practice-${g.id}` === requestedSlug); if(guide) permanentRedirect(`/practice/disability/${guide.id}`); }
   // A research-based leadership course has its own page; Ask's links to it land there.
   const developmentHref = developmentResourceHref((await params).slug);
   if (developmentHref) permanentRedirect(developmentHref);
@@ -46,7 +48,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   if (!databaseConfigured()) return <Unavailable what="This resource" />;
   const loaded = await getPublishedResource((await params).slug);
   if (!loaded) notFound();
-  if(loaded.slug!==(await params).slug)permanentRedirect(`/r/${loaded.slug}`);
+  if(loaded.slug!==requestedSlug)permanentRedirect(`/r/${loaded.slug}`);
   // Owner decision 2026-11-22: community readings show community content only; researchers' notes are left out.
   const community = loaded.slug.startsWith("community-");
   // Owner rule 2026-11-18: retired leader-competency labels never show, even in text loaded before the rule.
@@ -69,13 +71,13 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
   </div>;
   const trainingHref = trainingResourceHref(resource.legacy_id, trainings());
-  const ownerLink = <><p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
+  const ownerLink = <>{resource.slug === "div-a11-white-supremacy-culture" ? <p><Link href="/learn/leadership/development/organizational-culture-dsd">Explore a DSD practice conversation</Link></p> : null}<p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // A course written after the export has its own layout: video under the title, key points, transcript and sources.
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
   const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={applied} />;
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.

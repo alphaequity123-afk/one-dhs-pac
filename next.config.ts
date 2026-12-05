@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,
+  // One codebase, two applications: PAC_UNIT (dhs or dsd) is fixed when the application is built, and passed to the
+  // browser so interactive components use the same application's wording as the server.
+  env: { NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs" },
   images: { qualities: [75, 90] },
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
   serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
@@ -20,18 +23,40 @@ const nextConfig: NextConfig = {
     return [
       // Lesson addresses from before the toolkit course was rebuilt open the course.
       { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
-      // The division's practice hub belongs to One DSD; One DHS opens its page about the division.
-      { source: "/practice/disability", destination: "/areas/dsd", permanent: false },
       // Collections open in the Library (owner 2026-11-29: no page-not-found).
       { source: "/collections/:id", destination: "/library?collection=:id", permanent: false },
       // Reviewed course introductions use current catalog wording; original interactive lessons remain available.
       ...["stay-and-exit-interviews", "employee-viewpoint-and-wellbeing-surveys", "employee-life-cycle-as-a-system", "dc-t12-psychological-safety-for-team-members", "dc-t75-handoffs-that-work"].map(slug => ({ source: `/courses/${slug}`, destination: `/r/${slug}`, permanent: false })),
-      ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({source,destination:"/one-dsd/workplace/water-we-swim-in",permanent:false})),
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
       // Owner decision 2026-11-22: the leadership films are retired; their addresses open the Leadership page.
       { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },
       { source: "/learn/leadership/courses/feature/:part", destination: "/learn/leadership", permanent: false },
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
+      // Owner decision 2026-11-26: the former course opens its practical reflection replacement.
+      ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({ source, destination: "/one-dsd/workplace/water-we-swim-in", permanent: false })),
+      // Owner decision 2026-11-22, consolidation: one place for each kind of thing; old addresses open that place.
+      ...(process.env.PAC_UNIT === "dsd" ? ([
+        ["/my-work", "/work"],                                        // C: duplicate of Your work
+        ["/leading", "/learn/leadership"],                            // B: one leadership home
+        ["/learn/leadership-styles", "/learn/leadership"],
+        ["/learn/sources", "/library"],                               // E: Library holds readings and sources
+        ["/operationalizing-equity", "/learn"],                       // F: set aside
+        ["/explore", "/learn"],
+        ["/practice-guides", "/learn"],
+        ["/minnesota-agencies", "/library"],
+        ["/administrations", "/library"],
+        ["/communities", "/minnesota-communities"],                  // one Communities page
+      ] as const).flatMap(([from, to]) => [
+        { source: from, destination: to, permanent: false },
+        { source: `${from}/:path*`, destination: to, permanent: false },
+      ]) : []),
+      // A: Learn is the one home for courses. Only the hub pages move; each course, path and collection page stays.
+      ...(process.env.PAC_UNIT === "dsd" ? [
+        { source: "/learn/paths", destination: "/learn#find-courses", permanent: false },
+        { source: "/learn/collections", destination: "/learn#find-courses", permanent: false },
+        { source: "/collections", destination: "/learn#find-courses", permanent: false },
+        { source: "/courses", destination: "/learn?browse=all", permanent: false },
+      ] : []),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
   },

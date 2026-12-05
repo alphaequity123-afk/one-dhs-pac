@@ -10,5 +10,6 @@ export function parseFamily(value: string | null | undefined): JobFamilyId | nul
 /** The family from a raw Cookie header, for route handlers that read the request directly. */
 export function familyFromCookieHeader(header: string | null): JobFamilyId | null {
   const match = header?.match(new RegExp(`(?:^|;\\s*)${FAMILY_COOKIE}=([^;]+)`));
-  return parseFamily(match ? decodeURIComponent(match[1]) : null);
+  try { return parseFamily(match ? decodeURIComponent(match[1]) : null); }
+  catch { return null; }
 }
