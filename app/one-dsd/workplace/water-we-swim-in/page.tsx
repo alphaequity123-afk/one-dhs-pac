@@ -11,7 +11,7 @@ export default async function WaterReflection() {
   try { resource=await getPublishedResource(WATER_SLUG); } catch { return <Unavailable what="This reflection"/>; }
   if(!resource)notFound();
   if(resource.body!==waterBody()||resource.title!==WATER_TITLE||resource.summary!==WATER_SUMMARY)redirect(`/r/${WATER_SLUG}`);
-  return <div className="shell workplace-page" style={{maxWidth:'80ch'}}>
+  return <div className="shell workplace-page water-reflection-page" style={{maxWidth:'80ch'}}>
     <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Reflection</nav>
     <header><p className="meta">Reflection and everyday practice · Staff and leaders</p><h1>{WATER_TITLE}</h1><p className="reading">{WATER_SUMMARY}</p><p>Read at your own pace, use the prompts on their own, or bring one example to a team conversation. No course sequence or submission is required.</p></header>
     <nav aria-label="Reflection sections"><ul><li><a href="#notice">Read the reflection</a></li><li><a href="#prompts">Five practice prompts</a></li><li><a href="#discussion">Optional team conversation</a></li><li><a href="#sources">Sources and context</a></li></ul></nav>
