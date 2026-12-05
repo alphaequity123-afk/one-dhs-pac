@@ -75,5 +75,5 @@ export async function reindexResource(db: postgres.Sql, resourceId: string, embe
       }
     });
   }
-  return { passages: passages.length, embedded };
+  return { passages: passages.length, embedded, ...(changed.length > embedded ? { embeddingPending: true } : {}) };
 }

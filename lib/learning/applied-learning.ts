@@ -28,13 +28,15 @@ export function readAskReviewDraft(raw: string): { question: string; attachment?
   return raw.trim() && raw.length <= 2000 ? { question: raw } : null;
 }
 
-export type AskFeedback = { text: string; sources: Array<{ n: number; title: string; slug: string; policyPage?: number }> };
+export const MAX_ASK_FEEDBACK_SOURCES = 12;
+/** `sourceUrl` is the source's own address (web, research, or a policy page); `policyPage` is kept so feedback saved before 2026-12-05 still opens at its page. */
+export type AskFeedback = { text: string; sources: Array<{ n: number; title: string; slug: string; sourceUrl?: string; policyPage?: number }> };
 export const askFeedbackKey = (kind: "practice" | "resource" | "community", id: string) => `one-dhs-ask-feedback-v1:${kind}:${id}`;
 export function readAskFeedback(raw: string): AskFeedback | null {
   try {
     const value = JSON.parse(raw) as Partial<AskFeedback>;
-    if (typeof value.text !== "string" || !value.text.trim() || value.text.length > 12000 || !Array.isArray(value.sources) || value.sources.length > 8) return null;
-    if (!value.sources.every(item => item && Number.isInteger(item.n) && item.n > 0 && (item.policyPage === undefined || (Number.isInteger(item.policyPage) && item.policyPage >= 1 && item.policyPage <= 9)) && typeof item.title === "string" && item.title.length <= 600 && typeof item.slug === "string" && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(item.slug))) return null;
+    if (typeof value.text !== "string" || !value.text.trim() || value.text.length > 12000 || !Array.isArray(value.sources) || value.sources.length > MAX_ASK_FEEDBACK_SOURCES) return null;
+    if (!value.sources.every(item => item && Number.isInteger(item.n) && item.n > 0 && (item.policyPage === undefined || (Number.isInteger(item.policyPage) && item.policyPage >= 1 && item.policyPage <= 9)) && typeof item.title === "string" && item.title.length <= 600 && (item.sourceUrl === undefined || (typeof item.sourceUrl === "string" && item.sourceUrl.length <= 2048)) && typeof item.slug === "string" && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(item.slug))) return null;
     return { text: value.text, sources: value.sources };
   } catch { return null; }
 }

@@ -19,7 +19,9 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
     help: [
       { href: "/work", label: "Your work" },
       { href: "/ask", label: "Ask a question" },
+      { href: "/start", label: "Begin with equity" },
       { href: "/user-guide", label: "How to use this site" },
+      { href: "/support", label: "Support" },
     ],
   },
   dsd: {
@@ -36,6 +38,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
       { href: "/audio-library", label: "Audio library" },
     ],
     help: [
+      { href: "/equity-centered-practice", label: "Equity-centered practice" },
       { href: "/start", label: "Begin with equity" },
       { href: "/user-guide", label: "How to use this site" },
       { href: "/support", label: "Support" },

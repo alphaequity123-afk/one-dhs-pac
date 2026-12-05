@@ -92,7 +92,7 @@ h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 .35rem; }
   .nav ul { gap: 0; }
   .nav a { padding: .65rem .75rem; font-size: .9rem; }
 }
-/* The menu always stays on one row; on narrow screens it slides sideways instead of wrapping (owner, 2026-11-22). */
+/* The menu always stays on one row; on narrow screens it slides sideways instead of wrapping (owner, 2026-11-21). */
 .nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .nav ul::-webkit-scrollbar { display: none; }
 .nav li { flex: 0 0 auto; }
@@ -273,6 +273,7 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 /* Brief / Working / Full choice above a long reading. */
 .depth-choice { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; }
 .depth-minutes { font-size: .85em; opacity: .85; }
+
 /* Bold text reads in navy, like the headings. Links, buttons and selected controls keep their own colors. */
 main :is(strong, b, dt, th, legend, summary, label, h4, h5, h6) { color: var(--blue); }
 main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) :is(strong, b) { color: inherit; }
@@ -295,15 +296,6 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 .article-figure figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
 @media (max-width: 720px) { .article-head { padding-top: 1rem; } .article-layout p, .article-layout li { font-size: 1.0625rem; } }
 
-/* Ask: suggested next questions (owner decision 2026-11-22) */
-.ask-followups { margin-top: 1.25rem; }
-.ask-followups h3 { margin: 0 0 .5rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5a6b7d; }
-.ask-followups ul { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #dfe6ee; border-radius: 16px; box-shadow: 0 1px 2px rgba(11,42,74,.04), 0 18px 40px -24px rgba(11,42,74,.22); overflow: hidden; }
-.ask-followups li + li { border-top: 1px solid #edf1f5; }
-.ask-followups button { position: relative; display: block; width: 100%; padding: 12px 44px 12px 18px; background: none; border: 0; text-align: left; font: inherit; font-weight: 600; color: #0b2a4a; cursor: pointer; transition: background .15s ease; }
-.ask-followups button::after { content: "\203A"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.15rem; color: #8a9aab; }
-.ask-followups button:hover, .ask-followups button:focus-visible { background: #f3f7fb; }
-.ask-followups button:hover::after { color: #0b2a4a; }
 /* Owner decision 2026-11-22: navy footer with a thin DHS-green top line (matches the green in the DHS logo). */
 .pac-footer { background: var(--blue); color: #fff; border-top: 3px solid #78BE21; margin-top: 0; font-family: Aptos, "Segoe UI", Calibri, system-ui, sans-serif; }
 .pac-footer-inner { max-width: 1040px; margin: 0 auto; padding: 44px 20px 28px; display: grid; gap: 28px 48px; }

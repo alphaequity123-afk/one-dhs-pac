@@ -3,11 +3,12 @@ import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-p
 import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
+import { answerFailedNotice } from "./answer-failed";
 import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
 import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyApplications, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
-import { divisionQuestions, explainOutreachNotes, keepDivisionOutreach, outreachScope } from "./outreach";
+import { divisionQuestions, keepDivisionOutreach, outreachScope } from "./outreach";
 import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availability-update";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
@@ -44,7 +45,7 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
-export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: "tone-policing" | "intercultural-communication" | "community-intersectionality"; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen; spoken?: boolean };
+export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: string; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen; spoken?: boolean };
 
 /**
  * Ask Live (owner decision 2026-11-27): what the person is looking at when they ask, read from the page itself
@@ -117,7 +118,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const outreach = outreachScope(policyContext);
   const updateDue = expectsAvailabilityUpdate(question);
   const applyCaseFacts = (text: string) => {
-    const current = outreach === "division" ? explainOutreachNotes(keepDivisionOutreach(text)) : text;
+    const current = outreach === "division" ? keepDivisionOutreach(text) : text;
     const grounded = requester ? groundOwnership(current, requester, policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=3" ? policy.n : undefined) : current;
     return updateDue && grounded.trim() ? completeAvailabilityUpdate(grounded) : grounded;
   };
@@ -134,7 +135,8 @@ export async function ask(question: string, history: Array<{ question: string; a
     requester ? ownershipGuidance(requester) : "",
     policy ? scopeGuidance(scope) : "",
     curriculum ? DEVELOPMENT_ASK_GUIDANCE : "",
-    outreach ? "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites." : "",
+    // Both applications open the guide in their own site (owner, 2026-12-05), so no cross-site handoff is described.
+    outreach ? "For this disability-outreach task, use the linked One DSD disability outreach guide. The DHS Equity Policy applies across DHS." : "",
     outreach === "division" ? "Keep the answer and suggested questions with the DSD decision described. Identify the division staff who can act. The formal procedure comes from the agency policy." : "",
     outreach === "adoption" ? "Revisit who can authorize adoption in the new administration, its scope and the common policy conditions that apply." : "",
     updateDue ? "Agree a reliable time for the employee to update the person on availability, including if the arrangement cannot yet be confirmed. Give a negotiable example, such as asking whether an update by 4 p.m. would work if the employee can meet that time. Use the person’s actual timing if provided. No call or appointment is guaranteed." : "",
@@ -142,7 +144,10 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
-  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => filterPolicyPassages(found.passages, policy), error => { console.error("search failed; answering without the library", error); return []; });
+  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => {
+    Object.assign(timings, found.timings);
+    return filterPolicyPassages(found.passages, policy);
+  }, error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
   const [web, research] = await Promise.all([
     Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), Math.max(0, WEB_WAIT_MS() - (Date.now() - webStarted))))]),
@@ -157,7 +162,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A person who asks always gets an answer in words. With nothing in the library, on the web or in published research, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length && !research.length) {
     t = Date.now();
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress));
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
     general.answer = applyCaseFacts(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
     mark("answer_ms", t);
@@ -223,13 +228,15 @@ export async function ask(question: string, history: Array<{ question: string; a
   let draft: string;
   try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
-    // Writing failed after every attempt: give what the library itself says rather than a notice.
+    // Writing failed after every attempt: give what the library itself says, and say plainly that this happened,
+    // so the quoted passages are never mistaken for a written answer (owner, 2026-12-04).
     if (options.attachment) throw error;
     console.error("answer writing failed; answering from the library text", error);
     mark("answer_ms", t);
     const library = fromPolicyOrLibrary(chosen);
     if (!library.text) throw error;
-    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
+    timings.answer_failed = 1;
+    return finish(question, { answer: answerFailedNotice(error) + library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);

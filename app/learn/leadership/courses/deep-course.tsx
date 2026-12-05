@@ -32,8 +32,9 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
           </p>
           <h1>{c.title}</h1>
           <p className="lo-intro">{c.objective}</p>
-          {ready(audio) && (
+          {(
             <Listen
+              available={ready(audio)}
               title={
                 (c.media.kind === "conversation"
                   ? "Listen to the conversation: "

@@ -89,10 +89,11 @@ export default async function CoursePage({ params }: Props) {
         <section>
           <h2>What you’ll practice</h2>
           <p>{c.learn.replace(/[.!?]$/, "")}.</p>
-          {lesson && canPlay(audio + "/lesson") && (
+          {lesson && (
             <>
-              <h3>Listen to the lesson</h3>
+              <h3>{canPlay(audio + "/lesson") ? "Listen to the lesson" : "Read the lesson"}</h3>
               <Listen
+                available={canPlay(audio + "/lesson")}
                 title={"Listen to the lesson on " + c.title}
                 src={audio + "/lesson/audio.mp3"}
                 captions={audio + "/lesson/captions.vtt"}
@@ -173,6 +174,7 @@ export default async function CoursePage({ params }: Props) {
               discuss the decision from their different positions.
             </p>
             <Listen
+              available={existsSync(join(process.cwd(), "public/learning-media/leading-others/podcasts", podcast.id + ".mp3")) && existsSync(join(process.cwd(), "public/learning-media/leading-others/podcasts", podcast.id + ".vtt"))}
               title={podcast.title}
               src={
                 "/learning-media/leading-others/podcasts/" + podcast.id + ".mp3"
@@ -212,7 +214,7 @@ export default async function CoursePage({ params }: Props) {
               </li>
             ))}
             <li>
-              <Link href={root + "#courses"}>Browse all 73 courses</Link>
+              <Link href={root + "#courses"}>Browse leadership courses</Link>
             </li>
           </ul>
         </section>

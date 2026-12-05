@@ -7,6 +7,7 @@ vi.mock("@/lib/db", () => ({ databaseConfigured: () => true }));
 vi.mock("@/lib/kb/resources", () => ({ getPublishedResource: async () => ({ title: "Equity guide" }) }));
 import AskPage from "@/app/ask/page";
 import { resourceAskHref } from "@/lib/learning/ask-links";
+import { byUnit } from "@/lib/unit";
 
 describe("Ask return links", () => {
   it("carries a resource and pathway back to the relevant places", async () => {
@@ -14,7 +15,8 @@ describe("Ask return links", () => {
     expect(url.searchParams.has("q")).toBe(false);
     const page = await AskPage({ searchParams: Promise.resolve(Object.fromEntries(url.searchParams)) });
     const html = renderToStaticMarkup(page);
-    expect(html).toContain("How can I apply the guidance in Equity guide to my work?");
+    // Each application words the suggested question for its own readers.
+    expect(html).toContain(byUnit({ dhs: "How can I apply the guidance in Equity guide to my work?", dsd: "How can I apply the guidance in Equity guide to Disability Services Division work, with a concrete example" }));
     expect(html).not.toContain("Auto submit");
     expect(html).toContain('href="/r/equity-guide?path=interpret-evidence&amp;family=data-research"');
     expect(html).toContain('href="/learn?task=interpret-evidence&amp;family=data-research"');

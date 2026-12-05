@@ -1,7 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { currentUnit, unitId } from "../lib/unit";
 
 describe("application unit", () => {
+  // The defaults are checked with no unit configured, whichever unit the suite runs as.
+  beforeEach(() => { vi.stubEnv("PAC_UNIT", ""); vi.stubEnv("NEXT_PUBLIC_PAC_UNIT", ""); });
+  afterEach(() => { vi.unstubAllEnvs(); });
   it("defaults to One DHS when PAC_UNIT is missing or unknown", () => {
     expect(unitId(undefined)).toBe("dhs");
     expect(unitId("")).toBe("dhs");

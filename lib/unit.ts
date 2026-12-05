@@ -36,10 +36,18 @@ const UNITS: Record<UnitId, Unit> = {
   },
 };
 
-export function unitId(value = process.env.PAC_UNIT): UnitId {
+/** The build passes PAC_UNIT to the browser as NEXT_PUBLIC_PAC_UNIT (next.config.ts), so client components agree with the server. */
+const configuredUnit = () => process.env.PAC_UNIT ?? process.env.NEXT_PUBLIC_PAC_UNIT;
+
+export function unitId(value = configuredUnit()): UnitId {
   return value?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs";
 }
 
 export function currentUnit(value?: string): Unit {
-  return UNITS[unitId(value ?? process.env.PAC_UNIT)];
+  return UNITS[unitId(value ?? configuredUnit())];
+}
+
+/** Wording or settings written differently for each application's readers. Everything else is shared. */
+export function byUnit<T>(values: Record<UnitId, T>, unit: UnitId = unitId()): T {
+  return values[unit];
 }
