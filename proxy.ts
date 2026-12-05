@@ -1,13 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { forwardDestination } from "@/lib/forward-address";
 import { unitId } from "@/lib/unit";
+import { zoneIdentityToken } from "./lib/zone-identity";
 
 /**
  * Marks every request that passes through this front door. Pages this app does not own are fetched from the
  * original One DSD app (lib/dsd-zone.ts); the mark tells that app the request came through here, so it can send
  * people who open its old address directly to this site without breaking the pages it still supplies.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // One DSD's own address (PAC_FORWARD_ORIGIN): page visits on any other address move to the same page there.
   const forward = forwardDestination({
     method: request.method,
@@ -24,17 +25,29 @@ export function proxy(request: NextRequest) {
   if (former && !FORMER_PROGRAM_KEEPS.has(former) && unitId() === "dsd") return NextResponse.redirect(new URL("/start", publicBase(request)), 307);
   const headers = new Headers(request.headers);
   headers.set("x-one-dsd-front-door", "1");
+  // The friendly .web.app address forwards only the __session cookie, so choices travel inside it.
+  const kept = new URLSearchParams(request.cookies.get("__session")?.value ?? "");
+  const restored = [...kept].filter(([name]) => !request.cookies.has(name)).map(([name, value]) => `${name}=${encodeURIComponent(value)}`);
+  if (restored.length) headers.set("cookie", [headers.get("cookie"), ...restored].filter(Boolean).join("; "));
+  const welcomed = request.cookies.has("pac_welcomed") || Number(kept.get("welcomed") ?? 0) > Date.now() - 12 * 3600_000;
   // A person arriving at the bare address sees the welcome page first (owner, 2026-11-29). "Open" there remembers
   // the visit for this browser session, so Home then shows the landing page. Automated checks are not redirected.
   if (request.nextUrl.pathname === "/" && request.method === "GET") {
     if (request.nextUrl.searchParams.has("enter")) {
       const response = NextResponse.redirect(new URL("/", publicBase(request)), 303);
       response.cookies.set("pac_welcomed", "1", { path: "/", sameSite: "lax" });
+      kept.set("welcomed", String(Date.now()));
+      response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
-    if (!request.cookies.has("pac_welcomed") && request.headers.get("accept")?.includes("text/html")) {
+    if (!welcomed && request.headers.get("accept")?.includes("text/html")) {
       return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
+  }
+  // Never pass on a visitor's own Google sign-in to the private zone; replace it with this service's.
+  if (process.env.ZONE_AUTH === "google" && process.env.DHS_DSD_ZONE_ORIGIN) {
+    headers.delete("x-serverless-authorization");
+    headers.set("x-serverless-authorization", `Bearer ${await zoneIdentityToken(process.env.DHS_DSD_ZONE_ORIGIN)}`);
   }
   return NextResponse.next({ request: { headers } });
 }

@@ -1,3 +1,4 @@
+import { DSD_FRONT_DOOR } from "../site-origins";
 /**
  * Each area's front door: its own collections and tools, the layout the Disability Services Division page set
  * (owner, 2026-11-15). DSD's is the fullest; each administration decides what it keeps here. An area with no
@@ -17,7 +18,7 @@ export const AREA_DOORS: Record<string, AreaDoor> = {
       ["program-foundation", "The program's purpose, model and plan."],
     ],
     tools: [
-      ["Complete One DSD program", "https://dsd-web-production-3080eb48.up.railway.app/one-dsd", "Open the focused One DSD application for the division’s program, leadership resources and planning tools."],
+      ["Complete One DSD program", `${DSD_FRONT_DOOR}/one-dsd`, "Open the focused One DSD application for the division’s program, leadership resources and planning tools."],
       ["Analyze a document", `${DSD_SITE}/equity-review/analyze`, "Review a draft for barriers to access and implications for the people affected."],
       ["Equity Analysis Toolkit", `${DSD_SITE}/learn/equity-toolkit`, "Examine a decision through evidence, community perspectives and possible alternatives."],
       ["Practice planners", `${DSD_SITE}/practice`, "Develop a plan for a meeting, community engagement or public communication."],

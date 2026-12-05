@@ -149,3 +149,25 @@ the deploy below, which waits for your go-ahead.
 - Production builds: `PAC_UNIT=dhs npm run build` and `PAC_UNIT=dsd npm run build`.
 - No paid service was called. Tests run with no OpenAI key or database address set.
 - Nothing has been deployed, and neither Railway service has been changed.
+
+## 6. The A/B test-version branches (brought in 2026-12-05)
+
+The `web-ab` and `dsd-web-ab` services built from `ab/railway/one-dhs` and `ab/railway/one-dsd`. Their work from
+11-28 to 12-02 was compared with `main` file by file. Most of it had already reached `main`: the Ask redesign
+(#409), web search, attached files, John's voice and the read-aloud buttons, the Library page fixes and the welcome
+page. Where `main` changed the same thing later (the 12-03 approved landing page and header, the 12-04 Ask with
+published research and readiness checks), `main`'s version was kept.
+
+Brought in from the A/B branches:
+- Anonymous page counts and the optional "How useful was this?" question for the quality page (the database tables
+  already exist).
+- Photo headers on resource, topic, HCBS tools and project-practice pages, and hover descriptions on links.
+- The introduction video without the course count, and sized to fit the screen.
+- Ask's first follow-up labelled "Recommend" in DHS navy (#427).
+- Google Cloud preparation (Vertex AI option, Cloud Build file, setup guide, password-free database sign-in, the
+  spoken-Ask relay). None of it is active on Railway, which builds with Railpack and starts the standard server.
+
+Left out, for the owner to decide: the 11-30 "Typography everywhere, no exceptions" rule. It is weighted to override
+every other style, so it would change the 12-03 approved landing and leadership pages; the round header tool sizing
+went with it. One DSD's A/B copy also removed some explanatory sentences on the project-practice page; `main`'s
+sentences ("participation is voluntary", "an illustrative example", owner review of changes) were kept.

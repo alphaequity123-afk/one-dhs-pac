@@ -482,6 +482,7 @@ html body main .pac-band { display: grid; grid-template-columns: 1.05fr .95fr; m
 html body main .pac-band-text { align-self: center; padding: 48px 40px 48px max(24px, calc((100vw - 1040px) / 2)); }
 html body main .pac-band h1 { color: #fff; margin: 0 0 14px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.15; font-weight: 650; max-width: 18ch; }
 html body main .pac-band p { color: #e3eef8; margin: 0; font-size: 1.15rem; line-height: 1.5; max-width: 40ch; }
+html body main .pac-band.pac-band--text-only { grid-template-columns: minmax(0, 1fr); }
 html body main .pac-band-picture { width: 100%; height: 100%; min-height: 240px; max-height: 340px; object-fit: cover; border-radius: 0 !important; }
 html body main .pac-more { margin: 0 0 28px; max-width: 70ch; }
 html body main .pac-more summary { cursor: pointer; font-weight: 650; color: #003865; }
@@ -911,3 +912,36 @@ html body main :is(.learning-page.learning-page, .work-page.work-page) details {
 
 /* Owner-approved header: keep Your work; Begin with equity stays in the body. */
 html body header.site-header .nav li:has(> a[href="/start"]) { display:none!important; }
+
+/* ---------- Hover descriptions and clean cards on inner pages (owner, 2026-11-29) ---------- */
+/* A described link keeps only its name on the page; the description stays readable to screen readers. */
+html body main a[data-hint-kind="own"] > :is(span, p, small):not(.discovery-kind),
+html body main :is(li, article):has(> :is(h2, h3, h4, strong) > a[data-hint-kind="card"], > a[data-hint-kind="card"]:first-child) > p:not(:has(a, button, input, select, textarea)) {
+  position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+  overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+}
+html body main a[data-hint] { text-decoration-thickness: from-font; }
+#link-hint { position: fixed; z-index: 1000; max-width: min(22rem, calc(100vw - 24px)); background: #fff; color: #1d2b3a;
+  border-radius: 14px; border-top: 4px solid #78BE21; padding: .8rem 1rem .9rem; font-size: .95rem; line-height: 1.45; font-weight: 400;
+  box-shadow: 0 1px 2px rgba(11,42,74,.08), 0 18px 40px -16px rgba(11,42,74,.45); pointer-events: none; }
+#link-hint[hidden] { display: none; }
+#link-hint .hint-tap { display: block; margin-top: .45rem; font-size: .85rem; font-weight: 700; color: #003865; }
+
+/* Choice cards on the workplace practice pages: rounded and raised, no box lines. */
+html body main .workplace-explore .explore-choices a { border: 0 !important; border-radius: 20px; background: #fff; color: #003865; font-weight: 700;
+  text-decoration: none; padding: 1.15rem 1.3rem; box-shadow: var(--landing-shadow); transition: box-shadow .15s ease, transform .15s ease; }
+html body main .workplace-explore .explore-choices a:hover, html body main .workplace-explore .explore-choices a:focus-visible { box-shadow: var(--landing-lift); transform: translateY(-2px); }
+html body main .workplace-explore .explore-tool { border-top: 0 !important; background: #fff; border-radius: 20px; padding: 1.4rem 1.5rem; box-shadow: var(--landing-shadow); }
+html body main .workplace-explore .explore-scenario { border-left-color: #78BE21; }
+html body main .pac-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+
+/* Topic pages: titles only on the resource cards. */
+html body main .discovery-card h3 { margin-block: .35rem 0; }
+html body main .discovery-card .discovery-kind { font-size: .8rem; letter-spacing: .02em; color: #43566a; }
+
+/* Introduction video fits the screen (owner, 2026-11-30): on a laptop or desktop the whole picture and its captions
+   are visible at once, with no scrolling inside the video. When it starts playing it centers itself on screen. */
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .home-intro video {
+  width: auto !important; max-width: 100% !important; height: auto !important;
+  max-height: calc(100svh - 6rem) !important; margin-inline: auto !important; scroll-margin: 3rem;
+}

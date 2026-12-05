@@ -1,4 +1,5 @@
 'use client';
+import { PageBand } from "@/components/page-band";
 import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import Link from 'next/link';
 import { CONTEXT, FINDER, FUNNEL_STAGES, HCBS_TOOLS, ROLES, SAMPLES, SHORT, askHref, type HcbsTool } from '@/lib/hcbs-tools/content';
@@ -66,10 +67,8 @@ export function HcbsTools({ initialTool, initialSection }: { initialTool?: strin
   const tool = HCBS_TOOLS.find(t => t.id === toolId) ?? HCBS_TOOLS[0];
 
   return <div className={styles.kit}>
+    <PageBand title="HCBS policy and program analysis tools" lead="Six tools for waiver, rate and program decisions." image="/images/home/research.jpg"><p>Six tools for the decisions HCBS colleagues carry every week, plus a workbench that turns a statute, draft or set of notes into a structured brief, a clarity check and a slide outline. They work alongside the Equity Analysis Toolkit and CLAS planning.</p></PageBand>
     <header>
-      <p className={styles.note}>One DSD Workplace · Project questions and practice</p>
-      <h1>HCBS policy and program analysis tools</h1>
-      <p>Six tools for the decisions HCBS colleagues carry every week, plus a workbench that turns a statute, draft or set of notes into a structured brief, a clarity check and a slide outline. They work alongside the Equity Analysis Toolkit and CLAS planning. Participation is voluntary, with no required sequence, score or submission.</p>
       <p className={styles.note}>Your notes stay in this open tab until you download them. Leave out names, PMI numbers and any case, health or personnel details.</p>
       <div className={styles.field}><label htmlFor="role-lens">Perspective</label>
         <select id="role-lens" value={role.id} onChange={e => set('role', e.target.value)}>{ROLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}</select></div>
