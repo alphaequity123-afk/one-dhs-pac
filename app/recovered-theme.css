@@ -1005,6 +1005,19 @@ html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .utilit
 html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .utilities { gap: .35rem !important; }
 }
 
+/* Phones (owner, 2026-12-05): show the site name beside the logo, as on larger screens. On the narrowest phones the
+   second line wraps rather than running off the screen. */
+@media (max-width:600px){
+html body header.site-header .brand .brand-name { display: block !important; margin-left: 12px !important; padding-left: 12px !important; border-left: 1px solid rgba(255,255,255,.4) !important; min-width: 0 !important; }
+html body header.site-header .brand .brand-name strong { display: block !important; white-space: nowrap !important; }
+html body header.site-header .brand .brand-name > span { display: block !important; white-space: nowrap !important; margin-top: 2px !important; }
+}
+@media (max-width:374px){
+html body header.site-header .brand { min-width: 0 !important; flex-wrap: nowrap !important; }
+html body header.site-header .brand .brand-name { flex: 1 1 auto !important; }
+html body header.site-header .brand .brand-name > span { white-space: normal !important; }
+}
+
 /* Introduction video fits the screen (owner, 2026-11-30): on a laptop or desktop the whole picture and its captions
    are visible at once, with no scrolling inside the video. When it starts playing it centers itself on screen. */
 html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .home-intro video {
