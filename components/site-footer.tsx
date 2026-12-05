@@ -16,6 +16,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
   { href: "/glossary", label: "Glossary" },
       { href: "/library?collection=minnesota-communities", label: "Communities" },
       { href: "/calendar", label: "Culture Calendar" },
+      { href: "/audio-library", label: "Audio library" },
     ],
     help: [
       { href: "/work", label: "Your work" },

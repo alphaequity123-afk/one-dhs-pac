@@ -7,7 +7,9 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "predev": "node scripts/media/assemble-equity-audio.mjs",
     "dev": "next dev --port 8920",
+    "prebuild": "node scripts/media/assemble-equity-audio.mjs",
     "build": "npm run media:check && next build && node scripts/postbuild.mjs",
     "start": "node .next/standalone/server.js",
     "typecheck": "tsc --noEmit",

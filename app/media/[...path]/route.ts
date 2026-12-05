@@ -5,10 +5,35 @@ export const dynamic = "force-dynamic";
 
 // GET /media/<course>/v<N>/<file>: large files redirect to a short-lived presigned bucket URL (the browser streams
 // and seeks from the bucket); captions, transcripts and chapters are returned from this origin.
-export async function GET(_request: Request, ctx: { params: Promise<{ path: string[] }> }) {
+export async function GET(request: Request, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
   const key = mediaKey(path);
   if (!key) return new NextResponse("Not found", { status: 404 });
+  const googleBucket = process.env.GOOGLE_MEDIA_BUCKET;
+  if (googleBucket) {
+    try {
+      const metadata = await fetch("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token", {
+        headers: { "Metadata-Flavor": "Google" }, cache: "no-store", signal: AbortSignal.timeout(5000),
+      });
+      if (!metadata.ok) throw new Error("Service identity unavailable");
+      const token: { access_token: string } = await metadata.json();
+      const headers: Record<string, string> = { Authorization: `Bearer ${token.access_token}` };
+      const range = request.headers.get("range");
+      if (range) headers.Range = range;
+      const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(googleBucket)}/o/${encodeURIComponent(key)}?alt=media`;
+      const upstream = await fetch(url, { headers, cache: "no-store" });
+      if (!upstream.ok) return new NextResponse("Media is temporarily unavailable.", { status: upstream.status === 404 ? 404 : 502 });
+      const responseHeaders = new Headers({ "Cache-Control": "private, max-age=300" });
+      for (const name of ["content-type", "content-length", "content-range", "accept-ranges", "etag", "last-modified"]) {
+        const value = upstream.headers.get(name);
+        if (value) responseHeaders.set(name, value);
+      }
+      return new NextResponse(upstream.body, { status: upstream.status, headers: responseHeaders });
+    } catch (error) {
+      console.error("google_media_fetch_failed", { key, message: error instanceof Error ? error.message.slice(0, 200) : String(error).slice(0, 200) });
+      return new NextResponse("Media is temporarily unavailable.", { status: 502 });
+    }
+  }
   const config = bucketConfig();
   if (!config) return new NextResponse("Media storage is not configured.", { status: 503 });
   const ext = key.split(".").pop() ?? "";

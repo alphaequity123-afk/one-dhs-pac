@@ -2,6 +2,7 @@ import { PageBand } from "@/components/page-band";
 import { byUnit } from "@/lib/unit";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import "./library.css";
 import { COLLECTION_DESCRIPTIONS, groupLibraryCollections, collectionTitle } from "@/lib/kb/library-groups";
 import { databaseConfigured, sql } from "@/lib/db";
@@ -32,8 +33,16 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export const dynamic = "force-dynamic";
 
 export default async function LibraryPage({ searchParams }: { searchParams: Promise<LibraryQuery> }) {
-  if (!databaseConfigured()) return <Unavailable what="The Library" />;
   const params = await searchParams;
+  if (!databaseConfigured()) {
+    if (process.env.NODE_ENV === "development") {
+      const origin = byUnit({ dhs: "https://dhs.peopleaccessculture.com", dsd: "https://dsd.peopleaccessculture.com" });
+      const query = new URLSearchParams();
+      for (const [key, value] of Object.entries(params)) if (typeof value === "string") query.set(key, value);
+      redirect(`${origin}/library${query.size ? `?${query}` : ""}`);
+    }
+    return <Unavailable what="The Library" />;
+  }
   const includeReferences = single(params.scope) === "all";
   const q = single(params.q);
   const collection = single(params.collection);
@@ -61,6 +70,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.", dsd: "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
+    {landing ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
     <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>

@@ -1,5 +1,9 @@
 /* The shared, calm palette approved for Culture Navigator extends to both applications. */
 @media screen {
+  /* Page headers meet the satin background without a dividing green bar. */
+  html body:not(#seam1):not(#seam2):not(#seam3):not(#seam4):not(#seam5):not(#seam6):not(#seam7):not(#seam8) main :is(.pac-band, header:has(h1), .page-intro:has(h1), h1 + p:not(.article-meta, .crumbs), .article-lede, .planner-lede, .equity-lede, .community-opening, .lede-text, .pac-welcome-band):not(.rise, .rise *) {
+    border-bottom: 0 !important;
+  }
   html body:not(#calm1):not(#calm2):not(#calm3):not(#calm4):not(#calm5):not(#calm6):not(#calm7):not(#calm8) main :is(.card, .panel, .reading-panel, .list, .action-list, .learning-search, .discovery-controls, .style-podcast, [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div)):not(.rise, .rise *, .dsd-home, .dsd-home *) {
     background: #fff !important;
     border: 1px solid #b5c9a6 !important;
