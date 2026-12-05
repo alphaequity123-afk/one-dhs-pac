@@ -103,6 +103,11 @@ local edition only, as you asked.
 
 ## 4. What needs your decision
 
+Answered by the owner on 2026-12-05: One DSD is the `dsd/approved-20261121` branch and the division program stays
+separate; One DHS accepts One DSD's newer Library, Work page and role list; the full catalog applies to the Library
+and Learn too, so no per-unit hiding. The items below remain open; the branch keeps One DHS's current behaviour for them.
+
+
 1. **Visible changes on One DHS.** The Library (grouped collections, pages of results), the Work page layout
    and the role list come from One DSD's newer versions. If you prefer One DHS's old layouts, they can be kept per unit.
 2. **Implementation-partnership citations in Ask.** The two applications cited this sentence differently. The
