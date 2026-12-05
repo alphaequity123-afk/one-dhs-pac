@@ -37,6 +37,8 @@
     text-underline-offset: .18em;
   }
   main .workplace-featured a { text-decoration-line: underline; }
+  html body:not(#featured1):not(#featured2):not(#featured3):not(#featured4):not(#featured5):not(#featured6):not(#featured7):not(#featured8) main .workplace-featured article { border: 1px solid #b5c9a6 !important; border-radius: 8px !important; background: #fff !important; }
+  html body:not(#featured1):not(#featured2):not(#featured3):not(#featured4):not(#featured5):not(#featured6):not(#featured7):not(#featured8) main .workplace-featured .workplace-amplify { background: #edf4f8 !important; }
   /* Keep linked titles and their descriptions together in a consistent card. */
   html body:not(#card1):not(#card2):not(#card3):not(#card4):not(#card5):not(#card6):not(#card7):not(#card8) main li:has(> :is(h2, h3, h4) > a, > a:first-child):has(> p):not(.rise *, .dsd-home *) {
     background: #fff !important;
