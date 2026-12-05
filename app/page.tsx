@@ -20,13 +20,13 @@ export const dynamic = "force-dynamic";
 type Home = { hero: { src: string; alt: string; sizes: string }; secondDoor: { href: string; title: string; text: string }; practice: string; communities: string };
 const HOME: Record<"dhs" | "dsd", Home> = {
   dhs: {
-    hero: { src: "/images/home/people-access-culture-hero-dhs.webp", alt: "A colleague stands before a whiteboard that reads Nothing about us without us and speaks with seven colleagues seated around a conference table.", sizes: "(min-width: 650px) 50vw, 100vw" },
+    hero: { src: "/images/home/people-access-culture-hero-team.webp", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
     secondDoor: { href: "/areas", title: "Across DHS", text: "People, programs and partnerships across the agency." },
     practice: `${DSD_SITE}/practice`,
     communities: "/library?collection=minnesota-communities",
   },
   dsd: {
-    hero: { src: "/images/home/people-access-culture-hero.webp", alt: "Eight colleagues sharing perspectives around a conference table.", sizes: "(max-width: 3840px) 100vw, 3840px" },
+    hero: { src: "/images/home/people-access-culture-hero-team.webp", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
     secondDoor: { href: "/start", title: "Begin with equity", text: "A starting point for equity in everyday practice." },
     practice: "/practice/disability",
     communities: "/minnesota-communities",
@@ -44,15 +44,20 @@ export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
   const home = byUnit(HOME, unit.id);
-  const heroImage = <Image className="home-hero-image" src={home.hero.src} width={3840} height={1748} alt={home.hero.alt} priority quality={90} sizes={home.hero.sizes} />;
+  const heroImage = <Image className="pac-fullhero-image" src={home.hero.src} width={2000} height={1333} alt={home.hero.alt} priority quality={90} sizes={home.hero.sizes} />;
   return <div className="dsd-home od" data-unit={unit.id}>
-    <section className="home-hero home-open" aria-labelledby="home-title">
-      <div className="home-open-text">
-        <h1 id="home-title">People, Access and Culture</h1>
-        <p className="home-tagline">A place to learn, plan and act.</p>
+    {/* Owner approved 2026-12-04: full-width team photo, title and tagline in white below everyone's faces. */}
+    <section className="home-hero pac-fullhero" aria-labelledby="home-title">
+      <div className="pac-fullhero-photo">
+        {heroImage}
+        <div className="pac-fullhero-title">
+          <h1 id="home-title">People, Access and Culture</h1>
+          <p className="home-tagline">A place to learn, plan and act.</p>
+        </div>
+      </div>
+      <div className="pac-fullhero-lead">
         <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
       </div>
-      <div className="home-open-picture">{heroImage}</div>
     </section>
     <LandingActions tasks={finderTasks(unit)} />
     <div className="pilot-wrap">

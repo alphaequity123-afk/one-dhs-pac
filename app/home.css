@@ -227,3 +227,14 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .od .home-approaches-button:focus-visible{outline:3px solid #78be20;outline-offset:2px}
 
 @media (min-width:650px){.od .home-open{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:center!important}.od .home-open-picture{min-width:0}.od .home-hero-image{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}}
+
+/* Owner approved 2026-12-04: full-width team photo with the title and tagline in white below everyone's faces. */
+.od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#003865!important;overflow:hidden}
+.od .pac-fullhero-photo{position:relative}
+.od .pac-fullhero-image{display:block;width:100%;max-width:none;height:calc(36.9vw + 150px);object-fit:cover;object-position:50% -3.1vw}
+.od .pac-fullhero-title{position:absolute;left:0;right:0;bottom:0;padding:18px max(24px,calc((100% - 1280px)/2 + 32px)) 10px;background:linear-gradient(to bottom,rgba(0,56,101,0) 0,rgba(0,56,101,.85) 18px,#003865 100%);color:#fff}
+.od .pac-fullhero-lead{background:#003865!important;padding:0 max(24px,calc((100% - 1280px)/2 + 32px)) 16px;color:#fff}
+.od .pac-fullhero h1{color:#fff;margin:0 0 2px;font-size:clamp(2rem,3.2vw,2.7rem);font-weight:600;line-height:1.1}
+.od .pac-fullhero .home-tagline{color:#fff;margin:0;font-weight:600}
+.od .pac-fullhero-lead p{color:#fff;max-width:none;margin:0}
+@media (max-width:820px){.od .pac-fullhero-image{height:auto;aspect-ratio:3/2;object-position:center}.od .pac-fullhero-title{position:static;background:#003865;padding:18px 20px 4px}.od .pac-fullhero-lead{padding:0 20px 22px}}
