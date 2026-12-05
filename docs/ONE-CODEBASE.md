@@ -107,21 +107,21 @@ Answered by the owner on 2026-12-05: One DSD is the `dsd/approved-20261121` bran
 separate; One DHS accepts One DSD's newer Library, Work page and role list; the full catalog applies to the Library
 and Learn too, so no per-unit hiding. Later the same day: One DHS's `/practice` becomes its own practice-guides page (yes); Ask on both applications sends
 people to the outreach guide inside their own application, so the note about notes staying in another tab is no longer
-added; and One DHS's footer lists "Begin with equity" and "Support". Still open: whether One DHS's Ask should use the
-practice guides as evidence (it does not yet), and the policy-citation question below.
+added; and One DHS's footer lists "Begin with equity" and "Support". Then: One DHS's Ask does **not** use the practice
+guides as evidence for now (unchanged), and a sentence naming both the equity director's advice and the
+director–Committee partnership cites **both** page 4 and page 1 of the policy (kept). The only item still open is
+the deploy below, which waits for your go-ahead.
 
 
 1. **Visible changes on One DHS.** The Library (grouped collections, pages of results), the Work page layout
-   and the role list come from One DSD's newer versions. If you prefer One DHS's old layouts, they can be kept per unit.
+   and the role list come from One DSD's newer versions (accepted).
 2. **Implementation-partnership citations in Ask.** The two applications cited this sentence differently. The
    merged code keeps One DHS's page-by-page citations and adds One DSD's stricter check, so a sentence naming both
-   the equity director's advice and the director–Committee partnership now cites page 4 and page 1. If the sentence
-   already cites the policy and mentions no requested advice, it is left as it is, as One DHS did.
-3. **The disability practice guides on One DHS.** The guides at `/practice/disability` are now pages on both
-   applications and can be downloaded on both. On One DHS, `/practice` used to be answered by the division program;
-   it is now One DHS's own page. Two smaller choices are left as they were: Ask on One DHS does not yet use the
-   guides as evidence, and its outreach answer still links to the guide on the One DSD site. Switching either would
-   change One DHS answers.
+   the equity director's advice and the director–Committee partnership cites page 4 and page 1 (confirmed). If the
+   sentence already cites the policy and mentions no requested advice, it is left as it is, as One DHS did.
+3. **The disability practice guides on One DHS.** The guides at `/practice/disability` are pages on both
+   applications and can be downloaded on both. On One DHS, `/practice` is now One DHS's own page, and Ask links to the
+   outreach guide inside One DHS. Ask on One DHS does not use the guides as evidence; that can be switched on later.
 4. **Before the first deploy** (nothing has been deployed):
    - make sure the `dsd-web` service passes `PAC_UNIT=dsd` when it builds;
    - point `dsd-web` at the merged branch, so both services build from one branch;
