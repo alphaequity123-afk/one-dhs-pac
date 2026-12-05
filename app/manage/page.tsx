@@ -24,6 +24,7 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
   return <div className="shell">
     <p className="crumbs">Manage</p>
     <h1>Manage resources</h1>
+    <p><Link href="/manage/inside-dsd">Review Inside DSD ideas and follow-up</Link></p>
     <p><Link href="/manage/quality">Quality checks, staff feedback and improvement queue</Link></p>
     <p>Find a resource to edit its content or change its publication status. Changes to a course can also affect access to its lessons.</p>
     <p>{STATUSES.map(s => <Link key={s} className="tool" style={{ marginRight: ".4rem" }} aria-current={s === status ? "page" : undefined} href={`/manage?status=${s}`}>{s[0].toUpperCase() + s.slice(1)} ({(counts.find(c => c.status === s)?.count ?? 0).toLocaleString("en-US")})</Link>)}</p>
