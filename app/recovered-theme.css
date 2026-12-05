@@ -914,12 +914,7 @@ html body main :is(.learning-page.learning-page, .work-page.work-page) details {
 html body header.site-header .nav li:has(> a[href="/start"]) { display:none!important; }
 
 /* ---------- Hover descriptions and clean cards on inner pages (owner, 2026-11-29) ---------- */
-/* A described link keeps only its name on the page; the description stays readable to screen readers. */
-html body main a[data-hint-kind="own"] > :is(span, p, small):not(.discovery-kind),
-html body main :is(li, article):has(> :is(h2, h3, h4, strong) > a[data-hint-kind="card"], > a[data-hint-kind="card"]:first-child) > p:not(:has(a, button, input, select, textarea)) {
-  position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
-  overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
-}
+/* Card descriptions remain visible alongside their links. */
 html body main a[data-hint] { text-decoration-thickness: from-font; }
 #link-hint { position: fixed; z-index: 1000; max-width: min(22rem, calc(100vw - 24px)); background: #fff; color: #1d2b3a;
   border-radius: 14px; border-top: 4px solid #78BE21; padding: .8rem 1rem .9rem; font-size: .95rem; line-height: 1.45; font-weight: 400;
