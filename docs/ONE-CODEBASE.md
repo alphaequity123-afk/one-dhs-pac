@@ -165,7 +165,11 @@ Brought in from the A/B branches:
 - The introduction video without the course count, and sized to fit the screen.
 - Ask's first follow-up labelled "Recommend" in DHS navy (#427).
 - Google Cloud preparation (Vertex AI option, Cloud Build file, setup guide, password-free database sign-in, the
-  spoken-Ask relay). None of it is active on Railway, which builds with Railpack and starts the standard server.
+  spoken-Ask relay). None of it is active on Railway. Railway builds
+  these apps from the repository's `Dockerfile`, but each service's own start command
+  (`node .next/standalone/server.js`) replaces the Dockerfile's `live-relay.cjs`, so the relay never starts there,
+  and the Vertex and Google sign-in options stay off unless their settings are added. Each service's `PAC_UNIT` is
+  passed into the Dockerfile build, so One DSD still builds as One DSD.
 
 Left out, for the owner to decide: the 11-30 "Typography everywhere, no exceptions" rule. It is weighted to override
 every other style, so it would change the 12-03 approved landing and leadership pages; the round header tool sizing
