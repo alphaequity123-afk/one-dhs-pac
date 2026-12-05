@@ -26,15 +26,6 @@ export function keepDivisionOutreach(text: string): string {
   return scoped || (text.trim() ? "Use the One DSD disability outreach guide for this decision. The DHS Equity Policy applies to the work." : "");
 }
 
-/** Learners opening the external guide keep their working notes in the One DHS tab. */
-export function explainOutreachNotes(answer: string): string {
-  if (!answer.trim()) return answer;
-  const mentionsNote = /\b(?:notes?|drafts?|work(?:ing)? (?:notes?|drafts?))\b/i;
-  const handoff = /\b(?:stay|remain|separate|copy|export|download|not (?:automatically )?(?:transfer|move|carry)|won['’]t (?:transfer|move|carry)|doesn['’]t (?:transfer|move|carry)|don['’]t (?:transfer|move|carry))\b/i;
-  if (answer.split(/[.!?\n]+/).some(line => mentionsNote.test(line) && handoff.test(line))) return answer;
-  return answer.trimEnd() + "\n\nYour One DHS notes stay in this tab. Copy any notes you want to take into One DSD.";
-}
-
 export function divisionQuestions(questions: string[]): string[] {
   const scoped = questions
     .filter(q => !/\b(?:another|second|different|other) (?:administration|division|area|unit)\b|\badopt(?:s|ion|ing)?\b/i.test(q))

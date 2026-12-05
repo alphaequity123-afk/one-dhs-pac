@@ -4,12 +4,11 @@ import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
 import { answerFailedNotice } from "./answer-failed";
-import { currentUnit } from "../unit";
 import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
 import { DHS_EQUITY_POLICY_URL, filterPolicyPassages, policyApplications, policyEvidence, policyPracticeGuidance, policyQuestion, policyTopics, withPolicyEvidence } from "./policy-evidence";
-import { divisionQuestions, explainOutreachNotes, keepDivisionOutreach, outreachScope } from "./outreach";
+import { divisionQuestions, keepDivisionOutreach, outreachScope } from "./outreach";
 import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availability-update";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
@@ -119,8 +118,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const outreach = outreachScope(policyContext);
   const updateDue = expectsAvailabilityUpdate(question);
   const applyCaseFacts = (text: string) => {
-    // The note about notes staying in this tab is true only on One DHS, where the guide opens on the One DSD site.
-    const current = outreach === "division" ? (currentUnit().id === "dhs" ? explainOutreachNotes(keepDivisionOutreach(text)) : keepDivisionOutreach(text)) : text;
+    const current = outreach === "division" ? keepDivisionOutreach(text) : text;
     const grounded = requester ? groundOwnership(current, requester, policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=3" ? policy.n : undefined) : current;
     return updateDue && grounded.trim() ? completeAvailabilityUpdate(grounded) : grounded;
   };
@@ -137,9 +135,8 @@ export async function ask(question: string, history: Array<{ question: string; a
     requester ? ownershipGuidance(requester) : "",
     policy ? scopeGuidance(scope) : "",
     curriculum ? DEVELOPMENT_ASK_GUIDANCE : "",
-    outreach ? (currentUnit().id === "dsd"
-      ? "For this disability-outreach task, use the linked One DSD disability outreach guide. The DHS Equity Policy applies across DHS."
-      : "For this disability-outreach task, use the linked One DSD guide. The DHS Equity Policy applies across DHS. Opening the division guide keeps this tab available; notes do not transfer between sites.") : "",
+    // Both applications open the guide in their own site (owner, 2026-12-05), so no cross-site handoff is described.
+    outreach ? "For this disability-outreach task, use the linked One DSD disability outreach guide. The DHS Equity Policy applies across DHS." : "",
     outreach === "division" ? "Keep the answer and suggested questions with the DSD decision described. Identify the division staff who can act. The formal procedure comes from the agency policy." : "",
     outreach === "adoption" ? "Revisit who can authorize adoption in the new administration, its scope and the common policy conditions that apply." : "",
     updateDue ? "Agree a reliable time for the employee to update the person on availability, including if the arrangement cannot yet be confirmed. Give a negotiable example, such as asking whether an update by 4 p.m. would work if the employee can meet that time. Use the person’s actual timing if provided. No call or appointment is guaranteed." : "",

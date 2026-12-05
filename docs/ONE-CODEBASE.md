@@ -50,8 +50,8 @@ appeared to differ by about 509 lines and `vertex.ts` by about 392. Ignoring Win
 |---|---|---|---|
 | Equity-policy answers (`policy-evidence`, `policy-answer-notes`, `policy-attribution`, `requested-ownership`, `availability-update`) | Drift | One DHS's version, plus three One DSD refinements | The policy work was built separately on each branch. One DHS's is more complete and has about 320 lines of end-to-end tests. Added from One DSD: a stricter check for implementation partnerships, the "questions do not replace the instrument" correction, and recognising "responsibilities" in coaching scope. |
 | `availability-update`, `requested-ownership`, `outreach` scope | Drift | Kept for both | These were missing from One DSD. They are not specific to One DHS. |
-| Outreach guide link | Intentional | Per unit | One DSD links to its own `/practice/disability/outreach`. One DHS still links to that guide on the One DSD site, as it does today (see decision 3). |
-| "Your One DHS notes stay in this tab" note | Intentional | One DHS only | It is only true on One DHS. |
+| Outreach guide link | Drift, now shared | Same for both | Both applications open their own `/practice/disability/outreach` (owner, 2026-12-05). |
+| "Your One DHS notes stay in this tab" note | Removed | Neither | It described opening the guide on the other site, which no longer happens. |
 | Suggested follow-up question on a resource | Intentional | Per unit | One DSD asks about "Disability Services Division work"; One DHS asks about "my work". |
 | Retrieval (`retrieve.ts`) | Drift | One DSD | Includes checks that hide unpublished material, removes duplicates and keeps the timing records. |
 | Ask Live sources, answer timeout, source links in the form | Drift | One DSD | These are newer fixes. |
@@ -105,7 +105,10 @@ local edition only, as you asked.
 
 Answered by the owner on 2026-12-05: One DSD is the `dsd/approved-20261121` branch and the division program stays
 separate; One DHS accepts One DSD's newer Library, Work page and role list; the full catalog applies to the Library
-and Learn too, so no per-unit hiding. The items below remain open; the branch keeps One DHS's current behaviour for them.
+and Learn too, so no per-unit hiding. Later the same day: One DHS's `/practice` becomes its own practice-guides page (yes); Ask on both applications sends
+people to the outreach guide inside their own application, so the note about notes staying in another tab is no longer
+added; and One DHS's footer lists "Begin with equity" and "Support". Still open: whether One DHS's Ask should use the
+practice guides as evidence (it does not yet), and the policy-citation question below.
 
 
 1. **Visible changes on One DHS.** The Library (grouped collections, pages of results), the Work page layout
