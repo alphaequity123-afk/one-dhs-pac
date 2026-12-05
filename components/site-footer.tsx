@@ -5,6 +5,7 @@ type FooterLink = { href: string; label: string };
 const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }> = {
   dhs: {
     explore: [
+      { href: "/understanding-into-action", label: "Understanding into Action" },
       { href: "/learn", label: "Learn" },
       { href: "/one-dsd/workplace", label: "One DSD Workplace" },
       { href: "/learn/leadership", label: "Leadership" },
@@ -26,6 +27,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
   },
   dsd: {
     explore: [
+      { href: "/understanding-into-action", label: "Understanding into Action" },
       { href: "/learn", label: "Learn" },
       { href: "/one-dsd/workplace", label: "One DSD Workplace" },
       { href: "/learn/leadership", label: "Leadership" },

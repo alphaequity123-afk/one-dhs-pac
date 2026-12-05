@@ -65,6 +65,7 @@ export default function HomePage() {
         <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
         <li><Link href={home.secondDoor.href}><strong>{home.secondDoor.title}</strong><span>{home.secondDoor.text}</span></Link></li>
       </ul></div>
+      <section className="pilot-section" aria-labelledby="framework-home"><h2 id="framework-home">Understanding into Action</h2><p>Use cultural understanding to listen, adapt, and follow through in everyday work.</p><Link className="pilot-secondary" href="/understanding-into-action">Explore the seven principles</Link></section>
       <p className="home-approaches landing-approaches"><Link className="home-approaches-button" href="/approaches-and-impact">Approaches to equity and their impact</Link></p>
 
       <section className="pilot-section" aria-labelledby="pilot-pathways">

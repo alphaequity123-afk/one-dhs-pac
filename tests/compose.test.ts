@@ -4,6 +4,12 @@ import { ANSWER_INSTRUCTIONS, applyRerank, checkCitations, connectionsBlock, par
 const passages = [1, 2, 3].map(n => ({ n, passageId: 100 + n, slug: `r${n}`, title: `Resource ${n}`, parentTitle: null, heading: "", content: `Passage ${n} text.`, sourceUrl: null })) satisfies EvidencePassage[];
 
 describe("citations", () => {
+  it("removes invented module markers and validates the remaining citation", () => {
+    const result = checkCitations("Consider access [3, module:participation-before-decision]. Another [99, module:invented]. [module:fake]", passages);
+    expect(result.text).toBe("Consider access [1]. Another.");
+    expect(result.citations.map(c => c.slug)).toEqual(["r3"]);
+    expect(result.invalidRefs).toBe(1);
+  });
   it("drops references to passages the writer was not given and renumbers in order of use", () => {
     const result = checkCitations("Requests can be made in plain words [3]. Supervisors route them [1][7].", passages);
     expect(result.text).toBe("Requests can be made in plain words [1]. Supervisors route them [2].");

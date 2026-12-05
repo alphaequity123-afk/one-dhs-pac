@@ -18,6 +18,7 @@ export default function PracticeIndex() {
   const rest = guides.filter(g => !grouped.has(g.id)).map(g => g.id);
   const groups = rest.length ? [...GROUPS, { title: "More guides", ids: rest }] : GROUPS;
   return <div className="shell dsd-practice"><p className="crumbs"><Link href="/">Home</Link> › Practice</p><h1>Real decisions. Disability-informed practice.</h1><p className="reading">Prepare for the work of the Disability Services Division: supporting choice, improving access, hiring and developing colleagues, and making policy and resource decisions that affect people with disabilities. Start with the task you have. Each guide includes an illustrative scenario, feedback and a draft you can prepare.</p>
+    <p><Link href="/understanding-into-action">Understanding into Action</Link> — Use seven principles to listen, adapt, and follow through in practice.</p>
     <div className="practice-groups">{groups.map((group, i) => <section key={group.title} aria-labelledby={`practice-group-${i}`}><h2 id={`practice-group-${i}`}>{group.title}</h2><ul>{group.ids.flatMap(id => { const g = byId.get(id); return g ? [<li key={g.id}><Link href={`/practice/disability/${g.id}`}>{g.title}</Link></li>] : []; })}</ul></section>)}</div>
     <section className="practice-try" aria-labelledby="practice-try"><h2 id="practice-try">Try it</h2><ul>
       <li><Link href="/practice/manual-companion">Use the Practice Companion</Link><span>Find a CBSM job aid, related training or support for a policy question.</span></li>

@@ -25,6 +25,7 @@ export default function LeadershipHome() {
   return <div className="leadership-focus">
     <PageBand title={section} lead="See how leadership shapes the people you lead, and what to try next." image="/images/home/featured-leadership-v2.4k.webp"><p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself, or <a href="#find-a-style">find a style to explore</a>.</p></PageBand>
 
+    <section className="leadership-card"><h2>Understanding into Action</h2><p>Model listening, make room for different perspectives, remove barriers, and follow through.</p><Link href="/understanding-into-action">Explore the seven principles</Link></section>
     <section className="leadership-card"><h2>Find a tool for your work</h2><p>Choose a practical tool for a decision, conversation, service barrier or change you want to examine.</p><Link href="/learn/tools">Explore tools for staff and leaders</Link></section>
     <section className="leadership-card" aria-labelledby="development-sequence-title">
       <h2 id="development-sequence-title">Develop your inclusive leadership practice</h2>
