@@ -9,6 +9,9 @@ describe("citations", () => {
     expect(result.text).toBe("Consider access [1]. Another.");
     expect(result.citations.map(c => c.slug)).toEqual(["r3"]);
     expect(result.invalidRefs).toBe(1);
+    const spaced = checkCitations("Consider access [3, 7, module participation-before-decision].", passages);
+    expect(spaced.text).toBe("Consider access [1].");
+    expect(spaced.invalidRefs).toBe(1);
   });
   it("drops references to passages the writer was not given and renumbers in order of use", () => {
     const result = checkCitations("Requests can be made in plain words [3]. Supervisors route them [1][7].", passages);

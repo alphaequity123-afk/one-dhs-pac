@@ -213,7 +213,7 @@ export function checkCitations(answer: string, passages: EvidencePassage[]): { t
   // Grouped references such as [3, 7] or [2; 6] are checked one number at a time and written as [1][2],
   // so every number is renumbered, unknown ones are dropped, and each one becomes its own source link.
   // Remove model-invented module annotations, retaining only numeric evidence references for validation.
-  const cleaned = answer.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)(?:\s*[,;]\s*module:[^\]\r\n]+)\]/gi, "[$1]").replace(/\[module:[^\]\r\n]+\]/gi, "");
+  const cleaned = answer.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)(?:\s*[,;]\s*module(?:\s*:\s*|\s+)[^\]\r\n]+)\]/gi, "[$1]").replace(/\[module(?:\s*:\s*|\s+)[^\]\r\n]+\]/gi, "");
   const text = cleaned.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g, (_, raw: string) => raw.split(/[,;]/).map(part => {
     const n = Number(part.trim());
     if (!byN.has(n)) { invalidRefs++; return ""; }
