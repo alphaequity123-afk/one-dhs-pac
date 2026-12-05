@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { heroImage4k } from "@/lib/hero-images";
 
 /**
  * The photo header shared by the inner pages (owner design B, 2026-11-29): navy band, title and one short line beside
@@ -12,7 +13,7 @@ export function PageBand({ title, lead, image, children }: { title: ReactNode; l
         <h1>{title}</h1>
         {lead ? <p>{lead}</p> : null}
       </div>
-      {image ? <Image className="pac-band-picture" src={image} alt="" width={1600} height={1000} sizes="(max-width: 800px) 100vw, 50vw" priority /> : null}
+      {image ? <Image className="pac-band-picture" src={heroImage4k(image)} alt="" width={1600} height={1000} sizes="(max-width: 800px) 100vw, 50vw" priority /> : null}
     </header>
     {children ? <details className="pac-more"><summary>Read more</summary>{children}</details> : null}
   </>;

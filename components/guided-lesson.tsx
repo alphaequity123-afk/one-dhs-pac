@@ -26,7 +26,7 @@ export function GuidedLesson({ part }: { part: AddedPart }) {
           <h4>Act</h4>
           <ul>{section.teaching.actions.map(action => <li key={action}>{action}</li>)}</ul>
         </div>
-        <Image className="teaching-portrait" src={`/images/learning-guides/${section.teaching.portrait}.png`} alt="" width={941} height={1672} sizes="(max-width: 700px) 160px, 300px" />
+        <Image className="teaching-portrait" src={`/images/learning-guides/${section.teaching.portrait}.upscaled-4k.webp`} alt="" width={941} height={1672} sizes="(max-width: 700px) 160px, 300px" />
       </div> : null}
       <div className="reading chapter-explanation">{section.paragraphs.map((paragraph, j) => <p key={j}>{paragraph}</p>)}</div>
       {section.teaching?.practice ? <div className="lesson-practice">

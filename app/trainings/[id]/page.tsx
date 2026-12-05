@@ -11,6 +11,7 @@ import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { heroImage4k } from "@/lib/hero-images";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +38,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     <p className="lede-text">{t.subtitle}</p>
     {/* Media sits right under the title. Before the video is ready, the topic's hero image stands in its place. */}
     {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.title ?? p.chapters[0]?.title ?? t.title }))} />
-      : <Image className="training-hero" src={t.hero.src} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
+      : <Image className="training-hero" src={heroImage4k(t.hero.src)} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
     <ResourceDownloads slug={t.id} title={`${t.title}: ${versionTitle(sim.version)}`} noun="training" download={`/api/downloads/training/${t.id}?version=${sim.version}`} share={`/trainings/${t.id}?version=${sim.version}`} />
 
@@ -63,7 +64,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
           {scene.on_screen.length ? <ul className="on-screen">{scene.on_screen.map(line => <li key={line}>{line}</li>)}</ul> : null}
           <p>{scene.narration}</p>
         </div>
-        <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${scene.figure}.png`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
+        <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${scene.figure}.upscaled-4k.webp`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
       </div>)}
       {seg.check ? <TrainingCheck prompt={seg.check.prompt} options={seg.check.options} /> : null}
       {seg.reflection.length ? <div className="reflect"><h3>Reflect</h3><ul>{seg.reflection.map(r => <li key={r}>{r}</li>)}</ul></div> : null}
@@ -75,10 +76,10 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       <p>{sim.intro}</p>
     </section> : <section className="scene slide version-intro" aria-label="About this version">
       <div className="slide-text"><p className="slide-label">{versionTitle(sim.version)}</p><p>{sim.intro}</p></div>
-      <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${sim.intro_by}.png`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
+      <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${sim.intro_by}.upscaled-4k.webp`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
     </section>}
     <ul className="cast-strip" aria-label="People in this scenario">{sim.cast.map(c => <li key={c.role}>
-      <Image src={`/images/learning-guides/${c.portrait}.png`} loading="eager" alt="" width={941} height={1672} sizes="64px" /><span>{c.label}</span>
+      <Image src={`/images/learning-guides/${c.portrait}.upscaled-4k.webp`} loading="eager" alt="" width={941} height={1672} sizes="64px" /><span>{c.label}</span>
     </li>)}</ul>
     <BranchingSimulation sim={sim} />
 

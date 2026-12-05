@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { dsdZoneRewrites } from "./lib/dsd-zone";
 import { retiredAreaSlugs } from "./lib/leadership/areas";
+import image4k from "./lib/image-4k-map.json";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -17,7 +18,13 @@ const nextConfig: NextConfig = {
     "/api/ask-attachment": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
     "/api/downloads/r/[slug]": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf", "./node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION"],
   },
-  async rewrites() { return dsdZoneRewrites(process.env.DHS_DSD_ZONE_ORIGIN); },
+  async rewrites() {
+    const zone = dsdZoneRewrites(process.env.DHS_DSD_ZONE_ORIGIN);
+    const images = Object.entries(image4k)
+      .filter(([source]) => !source.startsWith("/images/learning-guides/"))
+      .map(([source, destination]) => ({ source, destination }));
+    return { ...zone, beforeFiles: [...images, ...zone.beforeFiles] };
+  },
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
     return [

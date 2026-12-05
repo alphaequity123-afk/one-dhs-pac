@@ -13,7 +13,7 @@ export function GuideDemonstrations() {
     {demonstrations.map(d => <article key={d.id} id={`demo-${d.id}`} style={{ marginBlock: "2.5rem", scrollMarginTop: "1rem" }}>
       <h3>{d.title}</h3>
       <p>{d.description}</p>
-      <video controls playsInline preload="none" width={1600} height={1100} poster={`/guide-videos/${d.id}.png`} style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`${d.title}: narrated screen demonstration`}>
+      <video controls playsInline preload="none" width={1600} height={1100} poster={`/guide-videos/${d.id}.upscaled-4k.webp`} style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`${d.title}: narrated screen demonstration`}>
         <source src={`/guide-videos/${d.id}.mp4`} type="video/mp4" />
         <track kind="captions" srcLang="en" label="English" src={`/guide-videos/${d.id}.vtt`} />
         Your browser cannot play this video. Use the written steps below.

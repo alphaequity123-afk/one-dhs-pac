@@ -20,13 +20,13 @@ export const dynamic = "force-dynamic";
 type Home = { hero: { src: string; alt: string; sizes: string }; secondDoor: { href: string; title: string; text: string }; practice: string; communities: string };
 const HOME: Record<"dhs" | "dsd", Home> = {
   dhs: {
-    hero: { src: "/images/home/people-access-culture-hero-team.webp", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
+    hero: { src: "/images/home/people-access-culture-hero-team-4k.jpg", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
     secondDoor: { href: "/areas", title: "Across DHS", text: "People, programs and partnerships across the agency." },
     practice: `${DSD_SITE}/practice`,
     communities: "/library?collection=minnesota-communities",
   },
   dsd: {
-    hero: { src: "/images/home/people-access-culture-hero-team.webp", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
+    hero: { src: "/images/home/people-access-culture-hero-team-4k.jpg", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
     secondDoor: { href: "/start", title: "Begin with equity", text: "A starting point for equity in everyday practice." },
     practice: "/practice/disability",
     communities: "/minnesota-communities",
@@ -44,7 +44,7 @@ export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
   const home = byUnit(HOME, unit.id);
-  const heroImage = <Image className="pac-fullhero-image" src={home.hero.src} width={2000} height={1333} alt={home.hero.alt} priority quality={90} sizes={home.hero.sizes} />;
+  const heroImage = <Image className="pac-fullhero-image" src={home.hero.src} width={3840} height={2560} alt={home.hero.alt} priority quality={90} sizes={home.hero.sizes} />;
   return <div className="dsd-home od" data-unit={unit.id}>
     {/* Owner, 2026-12-05: the whole team photo, with the title beside it on silver-gray (styles in home.css). */}
     <section className="home-hero pac-fullhero" aria-labelledby="home-title">

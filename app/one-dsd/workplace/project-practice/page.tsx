@@ -16,7 +16,7 @@ export default async function ProjectPracticePage() {
   const {cards,unavailable}=await practiceCards(practice.tools, tool=>projectPracticeSlug(tool.id), projectPracticeBody);
   return <div className="shell workplace-explore">
     <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Project questions and practice</nav>
-    <PageBand title="Bring learning into the next decision" lead="Use a question. Try a practice. Learn from the result." image="/images/home/apply-a-tool.jpg"><p>{practice.introduction}</p></PageBand>
+    <PageBand title="Bring learning into the next decision" lead="Use a question. Try a practice. Learn from the result." image="/images/leading-others/scenes/ic-c.4k.webp"><p>{practice.introduction}</p></PageBand>
     <p>Choose a tool that fits your question. Participation is voluntary; there is no required sequence, completion score or reflection submission.</p>
     {unavailable ? <p role="status">The practice resources are temporarily unavailable. Please try again later.</p> : !cards.length ? <p>No practice tools are currently published here.</p> : null}
     <p className="pac-actions"><Link className="button" href="/one-dsd/workplace/project-practice/policy-tools" data-hint="Six tools for waiver, rate and program changes, with a brief and clarity workbench. They work alongside the Equity Analysis Toolkit and CLAS planning." data-hint-kind="set">HCBS policy and program tools</Link></p>
