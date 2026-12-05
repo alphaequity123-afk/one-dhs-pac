@@ -26,15 +26,19 @@ const pathways = [
 export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
-  const heroImage = <Image className="home-hero-image" src="/images/home/people-access-culture-hero-dhs.webp" width={3840} height={1748} alt="A colleague stands before a whiteboard that reads Nothing about us without us and speaks with seven colleagues seated around a conference table." priority quality={90} sizes="(min-width: 650px) 50vw, 100vw" />;
+  const heroImage = <Image className="pac-fullhero-image" src="/images/home/people-access-culture-hero-team.webp" width={2000} height={1333} alt="Nine colleagues of different ages and backgrounds smile together around a conference table." priority quality={90} sizes="100vw" />;
   return <div className="dsd-home od">
-    <section className="home-hero home-open" aria-labelledby="home-title">
-      <div className="home-open-text">
-        <h1 id="home-title">People, Access and Culture</h1>
-        <p className="home-tagline">A place to learn, plan and act.</p>
+    <section className="home-hero pac-fullhero" aria-labelledby="home-title">
+      <div className="pac-fullhero-photo">
+        {heroImage}
+        <div className="pac-fullhero-title">
+          <h1 id="home-title">People, Access and Culture</h1>
+          <p className="home-tagline">A place to learn, plan and act.</p>
+        </div>
+      </div>
+      <div className="pac-fullhero-lead">
         <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
       </div>
-      <div className="home-open-picture">{heroImage}</div>
     </section>
     <LandingActions tasks={finderTasks(unit)} />
     <div className="pilot-wrap">
