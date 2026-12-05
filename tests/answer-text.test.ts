@@ -24,4 +24,17 @@ describe("Ask reading format", () => {
     expect(html).toContain('<li value="3">Confirm the request.');
     expect(html).toContain('<li value="4">Explain the next step.');
   });
+  it("hides a grouped source mark and prints no asterisks for italics", () => {
+    const html = render('Connect with partners [2, 6]. See *Working respectfully with Somali communities* and _Person-centred teams_.');
+    expect(html).not.toContain('[2, 6]');
+    expect(html).toContain('<em>Working respectfully with Somali communities</em>');
+    expect(html).toContain('<em>Person-centred teams</em>');
+    expect(html).not.toContain('*');
+  });
+  it("leaves ordinary asterisks and underscores in words alone", () => {
+    const html = render('Use 2 * 3 rows in file_name_here and mark it A*.');
+    expect(html).toContain('2 * 3');
+    expect(html).toContain('file_name_here');
+    expect(html).not.toContain('<em>');
+  });
 });

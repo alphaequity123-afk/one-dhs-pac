@@ -10,6 +10,11 @@ export function CookieSelect({ id, label, empty, options, current, cookie, help,
     <label htmlFor={id}>{label}</label>
     <select id={id} aria-describedby={`${id}-help`} value={current ?? ""} onChange={event => {
       const value = event.target.value;
+      // Also keep the choice in __session, the one cookie the friendly .web.app address passes on.
+      const session = document.cookie.split("; ").find(part => part.startsWith("__session="))?.slice("__session=".length) ?? "";
+      const kept = new URLSearchParams(decodeURIComponent(session));
+      if (value) kept.set(cookie, value); else kept.delete(cookie);
+      document.cookie = `__session=${encodeURIComponent(kept.toString())}; path=/; max-age=31536000; samesite=lax`;
       document.cookie = value ? `${cookie}=${value}; path=/; max-age=31536000; samesite=lax` : `${cookie}=; path=/; max-age=0; samesite=lax`;
       if (queryKey) {
         const url = new URL(window.location.href);

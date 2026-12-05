@@ -1,3 +1,4 @@
+import { PageBand, splitLead } from "@/components/page-band";
 import { resourceReferences } from "@/lib/kb/resource-references";
 import { ResourceSources } from "@/components/resource-sources";
 import { EngagementContext } from "@/components/engagement-context";
@@ -15,7 +16,6 @@ import { findAddedCourse } from "@/lib/kb/added-courses";
 import { AddedCourseView } from "@/components/added-course";
 import { ResourceReading } from "@/components/resource-reading";
 import { publishedSourceLinks } from "@/lib/kb/source-links";
-import Image from "next/image";
 import { resourceImage } from "@/lib/kb/resource-images";
 import { trainingResourceHref } from "@/lib/kb/training-resources";
 import { trainings } from "@/lib/trainings/catalog";
@@ -80,6 +80,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
+  const intro = splitLead(resource.summary);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
   const versions = readingVersions(resource.slug, resource.body);
   // Exported readings with no paragraph breaks show their Brief and Working versions in paragraphs too (owner, 2026-12-01).
@@ -95,8 +96,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
-    <h1>{resource.title}</h1>
-    {resource.summary && resource.summary.trim() !== resource.title.trim() ? <p className="reading" style={{ marginTop: "1rem", fontSize: "1.15rem" }}>{resource.summary}</p> : null}
+    <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
     {engagementContext}
     {learningContext}
     {pills}
@@ -105,10 +105,9 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <p><Link href="/courses/stay-and-exit-interviews/se-how">Open the interactive lesson and listen to the practice example</Link></p> : null}
     {resource.legacy_id?.startsWith('manual-companion:') ? <p><Link href={`/practice/manual-companion?section=manual&page=${encodeURIComponent(resource.legacy_id.slice('manual-companion:'.length))}`}>Open this job aid in the Practice Companion</Link></p> : null}
     <ResourceSources references={resourceReferences(resource)} />
-    {hero ? <Image src={hero.src} alt={hero.alt} width={1536} height={1024} sizes="(max-width: 760px) 100vw, 736px" style={{ width: "100%", maxWidth: "46rem", height: "auto", borderRadius: "1rem", marginBlock: "1.5rem" }} /> : null}
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
-      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary)}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
     </> : null}
     {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>

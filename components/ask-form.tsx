@@ -228,7 +228,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
               <span role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</span>
             </div> : null}
             {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
-              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommended</span> : null}{f}</button>)}</div> : null}
+              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommend</span> : null}{f}</button>)}</div> : null}
             {turn.navigation?.length ? <ul className="ask-links" aria-label="Guides">{turn.navigation.map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}
             {turn.citations.length ? <section className="ask-sources" aria-label="Sources"><h3>Sources</h3><ul>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1}>
               {isResearchCitation(c)

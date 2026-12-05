@@ -1,3 +1,4 @@
+import { DSD_FRONT_DOOR } from "../site-origins";
 import { currentUnit } from "../unit";
 import { EVERYDAY_PRACTICE } from "./everyday-practice";
 import type { ResourceRow } from "../kb/resources";
@@ -32,7 +33,7 @@ export function workplaceResource(slug: string): ResourceRow | undefined {
   return { id: `00000000-d5d1-4000-8000-${String(index + 1).padStart(12, "0")}`, slug: entry.slug, kind: "program_guide", title: entry.title, summary: entry.summary,
     body: `${entry.summary}\n\n${entry.detail}\n\n## Find the resources\n\n[Open ${entry.title}](${bodyPath})\n\nThis is One DSD program guidance, not a replacement for official workplace policies, required training or individual concern processes.`,
     collection_id: null, collection_title: "One DSD Workplace", parent_id: null, parent_slug: null, parent_title: null, tier: null, outcome_area_id: null, outcome_title: null,
-    audience: ["all-staff"], source_url: `https://dsd-web-production-3080eb48.up.railway.app${entry.path}`, source_name: "One DSD People, Access and Culture", status: "published", updated_at: new Date("2026-11-26T12:00:00Z"), legacy_id: null, legacy_href: entry.path, origin_unit: "dsd" };
+    audience: ["all-staff"], source_url: `${DSD_FRONT_DOOR}${entry.path}`, source_name: "One DSD People, Access and Culture", status: "published", updated_at: new Date("2026-11-26T12:00:00Z"), legacy_id: null, legacy_href: entry.path, origin_unit: "dsd" };
 }
 
 /** Exact program navigation is local; broader questions retain the database's keyword/vector search. */

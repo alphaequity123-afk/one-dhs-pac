@@ -297,7 +297,7 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 @media (max-width: 720px) { .article-head { padding-top: 1rem; } .article-layout p, .article-layout li { font-size: 1.0625rem; } }
 
 /* Owner decision 2026-11-22: navy footer with a thin DHS-green top line (matches the green in the DHS logo). */
-.pac-footer { background: var(--blue); color: #fff; border-top: 3px solid #78BE21; margin-top: 0; font-family: Aptos, "Segoe UI", Calibri, system-ui, sans-serif; }
+.pac-footer { background: var(--blue); color: #fff; border-top: 3px solid #78BE21; margin-top: 0; font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif; }
 .pac-footer-inner { max-width: 1040px; margin: 0 auto; padding: 44px 20px 28px; display: grid; gap: 28px 48px; }
 @media (min-width: 760px) { .pac-footer-inner { grid-template-columns: 1.4fr 1fr 1fr; } }
 .pac-footer-brand strong { display: block; font-size: 1.15rem; font-weight: 600; color: #fff; }
