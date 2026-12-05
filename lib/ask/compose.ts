@@ -101,8 +101,16 @@ export function evidenceBlock(passages: EvidencePassage[]): string {
     }
     const navigation = applicationPath || originalSourceUrl ? "\nNavigation: " + JSON.stringify({ applicationPath, originalSourceUrl }) : "";
     return "[" + p.n + "] " + (p.parentTitle ? p.parentTitle + " › " : "") + p.title
-      + (p.heading && !p.heading.endsWith(p.title) ? " (" + p.heading + ")" : "") + navigation + "\n" + p.content;
+      + (p.heading && !p.heading.endsWith(p.title) ? " (" + p.heading + ")" : "") + scenarioLabel(p) + navigation + "\n" + p.content;
   }).join("\n\n");
+}
+
+/** Training scenarios, case studies and practice exercises are examples. Label them so the model never treats them as the person's own situation (owner, 2026-12-04). */
+const SCENARIO_PATTERN = /\b(scenarios?|case stud(y|ies)|case examples?|role[- ]?plays?|practice exercises?|vignettes?)\b/i;
+export function scenarioLabel(p: Pick<EvidencePassage, "title" | "parentTitle" | "heading">): string {
+  return SCENARIO_PATTERN.test(`${p.parentTitle ?? ""} ${p.title} ${p.heading ?? ""}`)
+    ? "\nTraining scenario: this passage is an illustrative example, not the person's situation. Do not describe its people, events, dates or details as if they were the person's."
+    : "";
 }
 
 export type AnswerContext = { family?: { title: string; roles: string } | null; area?: string | null; connections?: string; functionalContext?: { functions: string; boundary: string } | null; occupationalContext?: string; functionSignals?: string };

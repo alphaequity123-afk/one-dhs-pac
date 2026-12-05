@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { chooseVoice } from "@/lib/ask/voices";
 
 /**
  * Speaks an Ask answer in the approved Kelly voice (owner, 2026-11-30). The text goes to the program's own voice
@@ -41,7 +42,11 @@ function sameOrigin(request: NextRequest) {
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return new NextResponse(null, { status: 403 });
   if (!allowed(request)) return NextResponse.json({ error: "busy" }, { status: 429 });
-  const body = await request.json().catch(() => null) as { text?: unknown } | null;
+  const body = await request.json().catch(() => null) as { text?: unknown; voice?: unknown } | null;
+  // This route's voice service reads only in Kelly's voice. Any other voice is refused plainly rather than read as
+  // Kelly; John and Geffen are read by /api/ask/read-aloud (owner, 2026-12-04).
+  const voice = chooseVoice(body?.voice, ["kelly"]);
+  if (!voice.ok) return NextResponse.json({ error: voice.error }, { status: 400 });
   const text = typeof body?.text === "string" ? body.text.replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 10_000) : "";
   if (!text) return NextResponse.json({ error: "text required" }, { status: 400 });
   try {

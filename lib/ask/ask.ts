@@ -3,6 +3,7 @@ import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-p
 import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
+import { answerFailedNotice } from "./answer-failed";
 import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
 import { clarifyPolicyAttribution } from "./policy-attribution";
 import { completePolicyAnswer } from "./policy-answer-notes";
@@ -223,13 +224,15 @@ export async function ask(question: string, history: Array<{ question: string; a
   let draft: string;
   try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
-    // Writing failed after every attempt: give what the library itself says rather than a notice.
+    // Writing failed after every attempt: give what the library itself says, and say plainly that this happened,
+    // so the quoted passages are never mistaken for a written answer (owner, 2026-12-04).
     if (options.attachment) throw error;
     console.error("answer writing failed; answering from the library text", error);
     mark("answer_ms", t);
     const library = fromPolicyOrLibrary(chosen);
     if (!library.text) throw error;
-    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
+    timings.answer_failed = 1;
+    return finish(question, { answer: answerFailedNotice(error) + library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
