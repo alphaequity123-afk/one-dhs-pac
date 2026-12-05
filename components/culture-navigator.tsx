@@ -116,6 +116,7 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
       </div>
       <p>{LAYERS.find(l => l.id === layer)?.scope}</p>
       <p className="meta">Your role guides the questions; it does not establish formal authority or assess your intercultural orientation.</p>
+      <p className="culture-continue"><a href="#culture-prepare">Continue to the selected situation <span aria-hidden="true">→</span></a></p>
       <div className="culture-create"><h3 id="culture-create">Create a new practice situation</h3>
         <p>Want something closer to your own work? A new fictional situation can be written for your responsibility and work area, drawing only on this program&apos;s community briefs, courses and policy summaries. It is checked automatically before you see it, and it is not reviewed by a person.</p>
         <label>Skill to practice<select value={skill} disabled={creating === "busy"} onChange={e => setSkill(e.target.value)}><option value="">{theme === "all" ? "Any skill" : `Any skill in ${THEMES.find(t => t.id === theme)?.title}`}</option>{THEMES.map(t => <optgroup key={t.id} label={t.title}>{SKILLS.filter(s => s.theme === t.id).map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</optgroup>)}</select></label>

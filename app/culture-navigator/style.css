@@ -8,3 +8,86 @@
 .culture-generated p{margin:.25rem 0}.culture-report{margin-top:.5rem}.culture-report summary{cursor:pointer;text-decoration:underline;min-height:44px;display:flex;align-items:center}.culture-report fieldset{border:0;padding:0;margin:.5rem 0}.culture-workspace label.culture-check{font-weight:400;margin:.5rem 0}
 .culture-brief-note{display:block}
 @media print{.culture-filter,.culture-create,.culture-report{display:none}}
+
+/* White cards with green outlines make the situations and guidance easy to find. */
+html body main .culture-page .culture-workspace label.culture-situation {
+  background: #fff !important;
+  border: 1px solid #b5c9a6 !important;
+  border-radius: 8px !important;
+  box-shadow: none;
+}
+html body main .culture-page .culture-workspace label.culture-situation.selected {
+  box-shadow: inset 4px 0 0 #4b8617 !important;
+}
+html body main .culture-page .culture-create,
+html body main .culture-page .culture-reasoning {
+  background: #fff !important;
+  border: 1px solid #b5c9a6 !important;
+  border-radius: 8px !important;
+  padding: 1rem 1.2rem;
+}
+
+/* Keep the active filter distinct; outline the other choices in green. */
+html body main .culture-page .culture-filter .chip-button[aria-pressed="false"] {
+  background: #fff !important;
+  border: 1px solid #b5c9a6 !important;
+  border-radius: 8px;
+  color: #003865;
+}
+html body:not(#filter-a):not(#filter-b):not(#filter-c):not(#filter-d):not(#filter-e):not(#filter-f):not(#filter-g):not(#filter-h) main .culture-page .culture-filter .chip-button[aria-pressed="false"] {
+  border: 1px solid #b5c9a6 !important;
+  background: #fff !important;
+  color: #003865 !important;
+}
+html body:not(#filter-a):not(#filter-b):not(#filter-c):not(#filter-d):not(#filter-e):not(#filter-f):not(#filter-g):not(#filter-h) main .culture-page .culture-filter .chip-button[aria-pressed="true"] {
+  border: 1px solid #386716 !important;
+  background: #386716 !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+html body main .culture-page .culture-situation input[type="radio"] {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid #4b8617;
+  border-radius: 50%;
+  background: #fff;
+}
+html body main .culture-page .culture-situation input[type="radio"]:checked {
+  background: radial-gradient(circle, #386716 0 38%, #fff 42%);
+}
+@media (forced-colors: active) {
+  html body main .culture-page .culture-situation input[type="radio"] { appearance: auto; }
+}
+html body main .culture-page .culture-situation:focus-within { outline-color: #4b8617; }
+
+/* A calmer rhythm for selecting and preparing a situation. */
+html body main .culture-page .culture-workspace > section { margin-top: 2.5rem; padding-top: 1.5rem; }
+html body main .culture-page .culture-filter { gap: .6rem; margin-top: 1.25rem; }
+html body main .culture-page .culture-situations { gap: .7rem; margin-top: 1.2rem; }
+html body main .culture-page .culture-workspace label.culture-situation {
+  padding: 1rem 1.15rem !important;
+  align-items: flex-start;
+}
+html body main .culture-page .culture-situation strong { color: #003865; font-size: 1.02rem; }
+html body main .culture-page .culture-situation-summary { color: #46596a; line-height: 1.5; margin-top: .3rem; }
+html body main .culture-page .culture-workspace label.culture-situation.selected {
+  box-shadow: inset 3px 0 0 #4b8617 !important;
+  background: #f8fbf7 !important;
+}
+html body main .culture-page .culture-situation:focus-within { outline: none; }
+html body main .culture-page .culture-situation:has(input:focus-visible) { outline: 3px solid #005ea8; outline-offset: 2px; }
+html body main .culture-page .culture-continue { margin: 1.5rem 0 1rem; }
+html body main .culture-page .culture-continue a { display: inline-flex; align-items: center; gap: .5rem; color: #264f13; font-weight: 700; text-underline-offset: .2em; min-height: 44px; }
+
+/* Consistent navy text, white surfaces, and restrained green accents across the Navigator. */
+html body main .culture-page { --culture-green: #386716; --culture-border: #b5c9a6; }
+html body main .culture-page .culture-role,
+html body main .culture-page .culture-reasoning { border-color: var(--culture-border) !important; }
+html body main .culture-page .culture-workspace select,
+html body main .culture-page .culture-workspace textarea { background: #fff; border-color: #aebbb4; color: #18364d; }
+html body main .culture-page .culture-workspace h2:focus { outline-color: #386716; }
+html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-filter .chip-button { box-shadow: 0 1px 3px rgba(11,42,74,.08) !important; }
+html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button:not(.secondary) { background: #386716 !important; background-image: none !important; border-color: #386716 !important; color: #fff !important; }
+html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button.secondary { background: #fff !important; background-image: none !important; border: 1px solid #b5c9a6 !important; color: #003865 !important; }
+html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button:hover:not(:disabled) { background: #315d17 !important; color: #fff !important; border-color: #315d17 !important; }
