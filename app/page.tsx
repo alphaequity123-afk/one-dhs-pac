@@ -46,7 +46,7 @@ export default function HomePage() {
   const home = byUnit(HOME, unit.id);
   const heroImage = <Image className="pac-fullhero-image" src={home.hero.src} width={2000} height={1333} alt={home.hero.alt} priority quality={90} sizes={home.hero.sizes} />;
   return <div className="dsd-home od" data-unit={unit.id}>
-    {/* Owner approved 2026-12-04: full-width team photo, title and tagline in white below everyone's faces. */}
+    {/* Owner, 2026-12-05: the whole team photo, with the title beside it on silver-gray (styles in home.css). */}
     <section className="home-hero pac-fullhero" aria-labelledby="home-title">
       <div className="pac-fullhero-photo">
         {heroImage}
