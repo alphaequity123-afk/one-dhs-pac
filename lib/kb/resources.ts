@@ -1,10 +1,13 @@
-import { workplaceResource } from "../workplace/evidence";
 import { repairResourceSources } from "./external-link-repairs";
 import { consolidatedSlug } from "./consolidated-slugs";
 import "server-only";
+import { reviseResource, revisedSummary } from "../dsd-practice/resource-revisions";
+import { practiceResource } from "../dsd-practice/resources";
+import { workplaceResource } from "../workplace/evidence";
+import { staffVisible } from "./staff-visibility";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
-import { reindexResource } from "./reindex";
+import { reindexResource, refreshPassageText } from "./reindex";
 
 export type ResourceStatus = "draft" | "published" | "unpublished" | "archived";
 export type ResourceRow = {
@@ -32,12 +35,12 @@ const LIST_SELECT = (db: ReturnType<typeof sql>) => db`
   left join resources parent on parent.id = r.parent_id`;
 
 export async function getPublishedResource(slug: string): Promise<ResourceRow | undefined> {
-  const local = workplaceResource(slug); if (local) return repairResourceSources(local);
+  const local = practiceResource(slug) ?? workplaceResource(slug); if (local) return repairResourceSources(local);
   const db = sql();
   let [row] = await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${slug} and r.status = 'published' and (r.parent_id is null or parent.status = 'published')`;
   const canonical=consolidatedSlug(slug);
   if(!row&&canonical)[row]=await db<ResourceRow[]>`${SELECT(db)} where r.slug = ${canonical} and r.status = 'published' and (r.parent_id is null or parent.status = 'published')`;
-  return row ? repairResourceSources(row) : row;
+  return row ? repairResourceSources(reviseResource(row)) : row;
 }
 
 export async function getResourceById(id: string): Promise<ResourceRow | undefined> {
@@ -47,19 +50,19 @@ export async function getResourceById(id: string): Promise<ResourceRow | undefin
 }
 
 export async function publishedChildren(parentId: string) {
-  if (parentId.startsWith("00000000-d5d3-4000-8000-")) return [];
+  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
   return sql()<Array<{ slug: string; title: string; summary: string; legacy_href: string | null; kind: string }>>`
-    select slug, title, summary, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`;
+    select slug, title, summary, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
 /** A brief's parts with their full text, for a downloaded copy that prints each part in full. */
 export async function publishedChildrenWithText(parentId: string) {
-  if (parentId.startsWith("00000000-d5d3-4000-8000-")) return [];
+  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
   return sql()<Array<{ slug: string; title: string; summary: string; body: string; legacy_href: string | null; kind: string }>>`
-    select slug, title, summary, body, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`;
+    select slug, title, summary, body, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
-export async function browse(filters: { tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
+export async function browse(filters: { staffFacing?: boolean; includeReferences?: boolean; tier?: string; outcome?: string; collection?: string; q?: string; status?: ResourceStatus | "any"; topLevelOnly?: boolean; limit?: number; offset?: number }) {
   const db = sql();
   const status = filters.status ?? "published";
   return db<Array<ResourceListRow & { children: number }>>`
@@ -70,8 +73,8 @@ export async function browse(filters: { tier?: string; outcome?: string; collect
       and (${filters.collection ?? null}::text is null or r.collection_id = ${filters.collection ?? null})
       and (${filters.q ?? null}::text is null or r.title ilike ${"%" + (filters.q ?? "") + "%"})
       and (${filters.topLevelOnly ?? true} = false or r.parent_id is null)
-      and (r.title !~* 'Water We Swim In' or r.slug = 'workplace-water-reflection') and coalesce(parent.title, '') !~* 'Water We Swim In'
-    order by r.title
+      and ${filters.staffFacing ? staffVisible(db, "r", filters.includeReferences) : db`true`}
+    order by r.title, r.id
     limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows);
 }
 
@@ -127,23 +130,31 @@ export async function changeStatus(id: string, action: keyof typeof TRANSITIONS,
 
 export async function editResource(id: string, fields: { title: string; summary: string; body: string; tier: string | null; outcome_area_id: string | null; source_url: string | null }, actor: string, note?: string) {
   const db = sql();
-  const titleChanged = await db.begin(async tx => {
+  const prepared = await db.begin(async tx => {
     const [before] = await tx<Array<{ title: string; summary: string; body: string }>>`select title, summary, body from resources where id = ${id} for update`;
     if (!before) throw new Error("Resource not found.");
     await tx`insert into resource_revisions (resource_id, title, summary, body, changed_by, note) values (${id}, ${before.title}, ${before.summary}, ${before.body}, ${actor}, ${note ?? null})`;
     await tx`update resources set title = ${fields.title}, summary = ${fields.summary}, body = ${fields.body}, tier = ${fields.tier}::resource_tier,
       outcome_area_id = ${fields.outcome_area_id}, source_url = ${fields.source_url} where id = ${id}`;
     await tx`insert into resource_events (resource_id, action, actor, note) values (${id}, 'edited', ${actor}, ${note ?? null})`;
-    return before.title !== fields.title;
+    const children = before.title !== fields.title ? await tx<Array<{ id: string }>>`select id from resources where parent_id = ${id} order by id` : [];
+    const affected = [{ id }, ...children];
+    let passages = 0;
+    for (const resource of affected) passages += await refreshPassageText(tx, resource.id);
+    return { affected, passages };
   });
   // New wording is searchable as soon as it is saved; the meaning index follows when embeddings are available.
-  const children = titleChanged ? await db<Array<{ id: string }>>`select id from resources where parent_id = ${id}` : [];
-  const result = { passages: 0, embedded: 0, embeddingPending: false };
-  for (const resource of [{ id }, ...children]) {
-    const indexed = await reindexResource(db, resource.id, aiConfigured() ? embed : undefined, { allowEmbeddingRetry: true });
-    result.passages += indexed.passages;
-    result.embedded += indexed.embedded;
-    result.embeddingPending ||= Boolean(indexed.embeddingPending);
+  const result = { passages: prepared.passages, embedded: 0, embeddingPending: false };
+  for (const resource of prepared.affected) {
+    try {
+      const indexed = await reindexResource(db, resource.id, aiConfigured() ? embed : undefined, { allowEmbeddingRetry: true });
+      result.embedded += indexed.embedded;
+      result.embeddingPending ||= Boolean(indexed.embeddingPending);
+    } catch {
+      // The edit and current keyword passages are already committed. Do not tell
+      // the owner the save failed, or leave old text searchable, if a follow-up fails.
+      result.embeddingPending = true;
+    }
   }
   return result;
 }

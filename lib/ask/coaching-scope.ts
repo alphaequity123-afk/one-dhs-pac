@@ -29,7 +29,7 @@ export function keepStatedScope(answer: string, scope: CoachingScope): string {
       .replace(/\bIf the decision is settled,\s*(?=[a-z])/gi, "For the approved decision, ");
   }
   if (scope.advisory) {
-    const unassigned = /^\s*(?:[-*>]\s*)?(?:respond by accepting|accept|take on)\s+(?:the\s+)?(?:(?:required|formal|equity)[\s-]+)*analysis(?: and advisory)? (?:work|role|assignment)\b/i;
+    const unassigned = /^\s*(?:[-*>]\s*)?(?:respond by accepting|accept|take on)\s+(?:the\s+)?(?:(?:required|formal|equity)[\s-]+)*analysis(?: and advisory)? (?:work|role|assignment|responsibilit(?:y|ies))\b/i;
     const coordination = /\byou (?:can|should|will|must) (?:also )?(?:coordinate|own|lead|take on|complete)\s+(?:the\s+)?(?:(?:required|formal|equity)\s+)*analysis\b/i;
     text = text.replace(/[^.!?\n]+(?:[.!?](?:[ \t]*\[\d+\])*|(?=\n|$))/g, sentence => {
       if (!unassigned.test(sentence) && !coordination.test(sentence)) return sentence;

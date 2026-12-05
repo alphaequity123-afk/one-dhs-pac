@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true }));
 vi.mock("@/lib/kb/resources", () => ({ outcomeAreas: async () => [{ id: "language-access", title: "Language access", description: "Communication" }] }));
@@ -10,7 +10,9 @@ vi.mock("@/lib/learning/catalog", () => ({
 }));
 import LearnPage from "../app/learn/page";
 const render = async (query: Record<string, string | string[]> = {}) => renderToStaticMarkup(await LearnPage({ searchParams: Promise.resolve(query) }));
-describe("Learn journeys", () => {
+describe("Learn journeys (dhs)", () => {
+  // Each application keeps its own approved Learn landing.
+  beforeEach(() => { vi.stubEnv("PAC_UNIT", "dhs"); });
   it("gives people direct starting points without the old matrix", async () => {
     const html = await render();
     expect(html).toContain("Learning for the work you do");

@@ -15,6 +15,10 @@ export default async function Calendar() {
     <p className="crumbs"><Link href="/">{unit.short}</Link> › Culture Calendar</p>
     <h1>{unit.calendar}</h1>
     <p className="reading">Explore upcoming observances across Minnesota communities. Follow each source for current details; dates and ways of observing can differ among communities and individuals.</p>
+    {currentUnit().id === "dsd" ? <>
+    <p className="reading">For DSD teams, an observance can open a conversation about disability, culture and belonging. Ask people how they want to participate; avoid making anyone represent a whole group. Make activities accessible and connect learning to a change in everyday work.</p>
+    <p><Link href="/practice/disability/intercultural">Examine an assumption</Link> · <Link href="/practice/disability/communication">Plan an accessible meeting</Link></p>
+    </> : null}
     <p><Link href="/minnesota-communities/calendar">Browse the full calendar by community or month</Link>. Observance dates are not announcements of a public event.</p>
     {!upcoming.length ? <p>No later observance dates are loaded yet. Explore the full calendar and check its sources for current dates.</p> : null}
     <ul className="list">{upcoming.map(entry => <li key={`${entry.id}-${entry.start}`} id={`${entry.id}-${entry.start}`}>

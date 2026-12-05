@@ -3,6 +3,7 @@ import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
 import { leadershipStyles, styleHref } from "@/lib/leadership/styles";
 import { retrieve } from "@/lib/ask/retrieve";
+import { askCitationHref } from "@/lib/ask/citation-href";
 
 /**
  * Spoken Ask (owner, 2026-11-30): one live voice conversation per visit, run by Google's live voice model.
@@ -135,7 +136,7 @@ export async function runLiveTool(name: string, args: unknown, context: { family
       .catch(async error => { if (!collection) throw error; return retrieve(query, { limit: 6, family: context.family, area: context.area }); });
     const seen = new Set<string>();
     const results = found.passages.filter(p => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 5)
-      .map(p => ({ title: p.parentTitle ? `${p.parentTitle}: ${p.title}` : p.title, page: `/r/${p.slug}`, summary: compact(`${p.heading ? `${p.heading}. ` : ""}${p.content}`, 700) }));
+      .map(p => ({ title: p.parentTitle ? `${p.parentTitle}: ${p.title}` : p.title, page: askCitationHref({ slug: p.slug, sourceUrl: p.sourceUrl }), summary: compact(`${p.heading ? `${p.heading}. ` : ""}${p.content}`, 700) }));
     return { response: results.length ? { results } : { results: [], note: "Nothing relevant was found in the program's library." }, links: results.map(r => ({ title: r.title, href: r.page })) };
   }
   if (name === "get_leadership_style") {

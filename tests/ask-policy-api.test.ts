@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { DHS_EQUITY_POLICY_URL } from "../lib/ask/policy-evidence";
-import { DSD_OUTREACH_GUIDE } from "../lib/ask/outreach";
+import { DSD_OUTREACH_GUIDE } from "../lib/ask/policy-navigation";
 
 vi.mock("server-only", () => ({}));
 const services = vi.hoisted(() => ({
@@ -31,6 +31,8 @@ async function request(question: string, history: { question: string; answer: st
 }
 
 beforeEach(() => {
+  // These are One DHS cases (the outreach guide opens on the One DSD site); the suite runs under both units.
+  vi.stubEnv("PAC_UNIT", "dhs");
   vi.clearAllMocks();
   services.configured.mockReturnValue(true);
   services.retrieve.mockResolvedValue({ passages: [{ passageId: 91, resourceId: "course", slug: "old-course", title:"Growth plan", heading:"Practice", parentTitle:null, sourceUrl:"https://example.org/book", content:stale }] });

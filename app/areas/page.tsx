@@ -1,5 +1,7 @@
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
+import { currentUnit } from "@/lib/unit";
+import { redirect } from "next/navigation";
 import { databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
 import { AREAS } from "@/lib/workforce/areas";
@@ -10,6 +12,7 @@ export const dynamic = "force-dynamic";
 
 /** The administrations, offices and divisions, each with what concerns its work. */
 export default async function AreasPage() {
+  if (currentUnit().id === "dsd") redirect("/start");
   if (!databaseConfigured()) return <Unavailable what="Across DHS" />;
   const counts = await areaCounts();
   const groups: Array<[string, typeof AREAS[number][]]> = [

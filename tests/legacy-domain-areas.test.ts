@@ -1,4 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+// One DHS behaviour: One DSD sends its own /areas/dsd to Begin with equity instead.
+beforeEach(() => { vi.stubEnv("PAC_UNIT", "dhs"); });
 import { AREAS } from "../lib/workforce/areas";
 import { LEGACY_DOMAIN_AREAS, legacyDomainDestination } from "../lib/workforce/legacy-domains";
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("NOT_FOUND"); }, permanentRedirect: (href: string) => { throw new Error(`REDIRECT:${href}`); } }));

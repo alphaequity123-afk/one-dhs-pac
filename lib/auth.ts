@@ -20,6 +20,7 @@ export function ownerControlsConfigured(): boolean {
 }
 
 export function passwordMatches(candidate: string): boolean {
+  if (!ownerControlsConfigured()) return false;
   const expected = process.env.OWNER_PASSWORD ?? "";
   const a = Buffer.from(sign(candidate)), b = Buffer.from(sign(expected));
   return expected.length > 0 && a.length === b.length && timingSafeEqual(a, b);
@@ -43,8 +44,8 @@ export async function currentOwner(): Promise<string | undefined> {
   const at = raw.lastIndexOf(".");
   const value = raw.slice(0, at), signature = raw.slice(at + 1);
   const expected = sign(value);
-  if (signature.length !== expected.length || !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return undefined;
+  if (!/^[a-f0-9]{64}$/.test(signature) || !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return undefined;
   const [name, expires] = value.split(".");
-  if (Number(expires) < Date.now()) return undefined;
+  if (!name || !/^\d+$/.test(expires ?? "") || !Number.isSafeInteger(Number(expires)) || Number(expires) <= Date.now()) return undefined;
   return Buffer.from(name, "base64url").toString("utf8");
 }

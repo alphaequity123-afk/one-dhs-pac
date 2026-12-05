@@ -43,5 +43,3 @@ export function divisionQuestions(questions: string[]): string[] {
   return questions.length && !scoped.length ? ["Who can decide how DSD carries out this outreach?"] : [...new Set(scoped)];
 }
 
-/** This is the division-owned route available from One DHS. Browser drafts belong to each site. */
-export const DSD_OUTREACH_GUIDE = "https://dsd-web-production-3080eb48.up.railway.app/practice/disability/outreach";

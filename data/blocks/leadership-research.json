@@ -1,0 +1,1022 @@
+{
+ "id": "leadership-research",
+ "name": "Research-based leadership courses",
+ "kind": "courses",
+ "version": 1,
+ "owner": null,
+ "review_date": null,
+ "sort": 44,
+ "items": [
+  {
+   "id": "lo-c01",
+   "legacy_id": "leadership:lo-c01",
+   "kind": "course",
+   "title": "Feedback that changes the next attempt",
+   "level": "advanced",
+   "topic": "feedback-across-difference",
+   "competency": "leading-others",
+   "skill": "Trust and difficult conversations",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": false,
+   "job_families": [
+    "data-research",
+    "eligibility-public",
+    "enterprise-services",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "ipe-17-responding-to-feedback",
+     "kind": "related",
+     "note": "Related material on feedback across difference."
+    }
+   ]
+  },
+  {
+   "id": "lo-c02",
+   "legacy_id": "leadership:lo-c02",
+   "kind": "course",
+   "title": "Psychological safety in daily work",
+   "level": "advanced",
+   "topic": "trust-and-psychological-safety",
+   "competency": "leading-others",
+   "skill": "Trust and difficult conversations",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 2,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-043",
+     "kind": "related",
+     "note": "Related material on trust and psychological safety."
+    }
+   ]
+  },
+  {
+   "id": "lo-c03",
+   "legacy_id": "leadership:lo-c03",
+   "kind": "course",
+   "title": "Working through conflict",
+   "level": "advanced",
+   "topic": "conflict-across-cultures",
+   "competency": "leading-others",
+   "skill": "Trust and difficult conversations",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 3,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "licensing-integrity",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-037",
+     "kind": "related",
+     "note": "Related material on conflict across cultures."
+    }
+   ]
+  },
+  {
+   "id": "lo-c04",
+   "legacy_id": "leadership:lo-c04",
+   "kind": "course",
+   "title": "Earning and repairing trust",
+   "level": "advanced",
+   "topic": "trust-and-psychological-safety",
+   "competency": "leading-others",
+   "skill": "Trust and difficult conversations",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 4,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "executive",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-043",
+     "kind": "related",
+     "note": "Related material on trust and psychological safety."
+    }
+   ]
+  },
+  {
+   "id": "lo-c05",
+   "legacy_id": "leadership:lo-c05",
+   "kind": "course",
+   "title": "Empathy and emotional intelligence, without the hype",
+   "level": "advanced",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-self",
+   "skill": "Trust and difficult conversations",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 5,
+   "all_job_families": false,
+   "job_families": [
+    "eligibility-public",
+    "enterprise-services",
+    "licensing-integrity",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-029",
+     "kind": "related",
+     "note": "Related material on what an inclusive team culture is."
+    }
+   ]
+  },
+  {
+   "id": "lo-c06",
+   "legacy_id": "leadership:lo-c06",
+   "kind": "course",
+   "title": "Onboarding through the first year",
+   "level": "advanced",
+   "topic": "onboarding",
+   "competency": "leading-others",
+   "skill": "Growth and fair opportunity",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 6,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "enterprise-services",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "gc-new-supervisor-inclusive-leadership",
+     "kind": "related",
+     "note": "Related material on onboarding."
+    }
+   ]
+  },
+  {
+   "id": "lo-c07",
+   "legacy_id": "leadership:lo-c07",
+   "kind": "course",
+   "title": "Why people stay",
+   "level": "advanced",
+   "topic": "retention-age-and-the-employee-life-cycle",
+   "competency": "leading-others",
+   "skill": "Teams and the work they carry",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 7,
+   "all_job_families": false,
+   "job_families": [
+    "executive",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "employee-life-cycle-as-a-system",
+     "kind": "related",
+     "note": "Related material on retention age and the employee life cycle."
+    }
+   ]
+  },
+  {
+   "id": "lo-c08",
+   "legacy_id": "leadership:lo-c08",
+   "kind": "course",
+   "title": "Preventing burnout",
+   "level": "advanced",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-others",
+   "skill": "Teams and the work they carry",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 8,
+   "all_job_families": false,
+   "job_families": [
+    "eligibility-public",
+    "enterprise-services",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-163",
+     "kind": "related",
+     "note": "Related material on wellbeing and sustainable workloads."
+    }
+   ]
+  },
+  {
+   "id": "lo-c09",
+   "legacy_id": "leadership:lo-c09",
+   "kind": "course",
+   "title": "Managing workload",
+   "level": "advanced",
+   "topic": "forming-teams-and-sharing-work-fairly",
+   "competency": "getting-work-done",
+   "skill": "Teams and the work they carry",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 9,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "enterprise-services",
+    "finance-contracts",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-031",
+     "kind": "related",
+     "note": "Related material on forming teams and sharing work fairly."
+    }
+   ]
+  },
+  {
+   "id": "lo-c10",
+   "legacy_id": "leadership:lo-c10",
+   "kind": "course",
+   "title": "Delegating real authority",
+   "level": "advanced",
+   "topic": "forming-teams-and-sharing-work-fairly",
+   "competency": "leading-others",
+   "skill": "Teams and the work they carry",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 10,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "licensing-integrity",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-031",
+     "kind": "related",
+     "note": "Related material on forming teams and sharing work fairly."
+    }
+   ]
+  },
+  {
+   "id": "lo-c11",
+   "legacy_id": "leadership:lo-c11",
+   "kind": "course",
+   "title": "Real participation inside the team",
+   "level": "advanced",
+   "topic": "inclusive-meetings-and-shared-decisions",
+   "competency": "leading-others",
+   "skill": "Teams and the work they carry",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 11,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "enterprise-services",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-032",
+     "kind": "related",
+     "note": "Related material on inclusive meetings and shared decisions."
+    }
+   ]
+  },
+  {
+   "id": "lo-c12",
+   "legacy_id": "leadership:lo-c12",
+   "kind": "course",
+   "title": "Developing people on purpose",
+   "level": "advanced",
+   "topic": "mentoring-career-growth-and-coaching",
+   "competency": "leading-others",
+   "skill": "Growth and fair opportunity",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 12,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "enterprise-services",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-028",
+     "kind": "related",
+     "note": "Related material on mentoring career growth and coaching."
+    }
+   ]
+  },
+  {
+   "id": "lo-c13",
+   "legacy_id": "leadership:lo-c13",
+   "kind": "course",
+   "title": "Owning your development",
+   "level": "advanced",
+   "topic": "mentoring-career-growth-and-coaching",
+   "competency": "leading-self",
+   "skill": "Growth and fair opportunity",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 13,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "data-research",
+    "eligibility-public",
+    "enterprise-services",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-028",
+     "kind": "related",
+     "note": "Related material on mentoring career growth and coaching."
+    }
+   ]
+  },
+  {
+   "id": "lo-c14",
+   "legacy_id": "leadership:lo-c14",
+   "kind": "course",
+   "title": "Opening opportunity fairly",
+   "level": "advanced",
+   "topic": "performance-assignments-and-promotion",
+   "competency": "leading-others",
+   "skill": "Growth and fair opportunity",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 14,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "enterprise-services",
+    "executive",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "before-you-correct-a-one-page-checklist",
+     "kind": "related",
+     "note": "Related material on performance assignments and promotion."
+    }
+   ]
+  },
+  {
+   "id": "lo-c15",
+   "legacy_id": "leadership:lo-c15",
+   "kind": "course",
+   "title": "Leading people through change",
+   "level": "advanced",
+   "topic": "leading-change-and-responding-to-resistance",
+   "competency": "leading-organization",
+   "skill": "Teams and the work they carry",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 15,
+   "all_job_families": false,
+   "job_families": [
+    "enterprise-services",
+    "executive",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-070",
+     "kind": "related",
+     "note": "Related material on leading change and responding to resistance."
+    }
+   ]
+  },
+  {
+   "id": "lo-c16",
+   "legacy_id": "leadership:lo-c16",
+   "kind": "course",
+   "title": "Diagnosing problems before fixing them",
+   "level": "advanced",
+   "topic": "designing-programs-services-and-training",
+   "competency": "getting-work-done",
+   "skill": "Decisions across programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 16,
+   "all_job_families": false,
+   "job_families": [
+    "data-research",
+    "eligibility-public",
+    "executive",
+    "licensing-integrity",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-131",
+     "kind": "related",
+     "note": "Related material on designing programs services and training."
+    }
+   ]
+  },
+  {
+   "id": "lo-c17",
+   "legacy_id": "leadership:lo-c17",
+   "kind": "course",
+   "title": "From vision to plan",
+   "level": "advanced",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-organization",
+   "skill": "Decisions across programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 17,
+   "all_job_families": false,
+   "job_families": [
+    "data-research",
+    "executive",
+    "managers",
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "1-leadership-approaches-and-authority",
+     "kind": "related",
+     "note": "Related material on leading equity commitment modeling and accountability."
+    }
+   ]
+  },
+  {
+   "id": "lo-c18",
+   "legacy_id": "leadership:lo-c18",
+   "kind": "course",
+   "title": "Evaluating a program while it can still change",
+   "level": "advanced",
+   "topic": "equity-data-disparities-and-measurement",
+   "competency": "leading-others",
+   "skill": "Decisions across programs",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 18,
+   "all_job_families": false,
+   "job_families": [
+    "data-research",
+    "executive",
+    "finance-contracts",
+    "managers"
+   ],
+   "links": [
+    {
+     "to": "average-yearly-income-in-the-first-year-after-leaving-vocational-rehabilitation",
+     "kind": "related",
+     "note": "Related material on equity data disparities and measurement."
+    }
+   ]
+  },
+  {
+   "id": "lo-c19",
+   "legacy_id": "leadership:lo-c19",
+   "kind": "course",
+   "title": "Engaging the public while decisions are open",
+   "level": "advanced",
+   "topic": "community-engagement-and-designing-with-people",
+   "competency": "leading-others",
+   "skill": "Participation, culture, and public service",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 19,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "executive",
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "book-reading-066",
+     "kind": "related",
+     "note": "Related material on community engagement and designing with people."
+    }
+   ]
+  },
+  {
+   "id": "lo-c20",
+   "legacy_id": "leadership:lo-c20",
+   "kind": "course",
+   "title": "Person-centered decisions: who decides",
+   "level": "advanced",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "leading-others",
+   "skill": "Participation, culture, and public service",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 20,
+   "all_job_families": false,
+   "job_families": [
+    "eligibility-public",
+    "executive",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "related",
+     "note": "Related material on person centered practice and informed choice."
+    }
+   ]
+  },
+  {
+   "id": "lo-c21",
+   "legacy_id": "leadership:lo-c21",
+   "kind": "course",
+   "title": "Accessible documents and meetings",
+   "level": "advanced",
+   "topic": "accessible-documents-and-digital-accessibility",
+   "competency": "leading-others",
+   "skill": "Participation, culture, and public service",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 21,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "enterprise-services"
+   ],
+   "links": [
+    {
+     "to": "book-reading-019",
+     "kind": "related",
+     "note": "Related material on accessible documents and digital accessibility."
+    }
+   ]
+  },
+  {
+   "id": "lo-c22",
+   "legacy_id": "leadership:lo-c22",
+   "kind": "course",
+   "title": "Inclusive leadership in daily practice",
+   "level": "advanced",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-others",
+   "skill": "Participation, culture, and public service",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 22,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "enterprise-services",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-029",
+     "kind": "related",
+     "note": "Related material on what an inclusive team culture is."
+    }
+   ]
+  },
+  {
+   "id": "ic-c01",
+   "legacy_id": "leadership:ic-c01",
+   "kind": "course",
+   "title": "Why culture matters in leading DHS work",
+   "level": "advanced",
+   "topic": "leading-multicultural-and-multilingual-teams",
+   "competency": "leading-others",
+   "skill": "Orientation",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 23,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-050",
+     "kind": "related",
+     "note": "Related material on leading multicultural and multilingual teams."
+    }
+   ]
+  },
+  {
+   "id": "ic-c02",
+   "legacy_id": "leadership:ic-c02",
+   "kind": "course",
+   "title": "Who DHS serves, and who is on your team",
+   "level": "advanced",
+   "topic": "minnesota-communities",
+   "competency": "leading-others",
+   "skill": "From Denial to Polarization",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 24,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "data-research",
+    "eligibility-public",
+    "enterprise-services",
+    "executive",
+    "finance-contracts",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-128",
+     "kind": "related",
+     "note": "Related material on minnesota communities."
+    }
+   ]
+  },
+  {
+   "id": "ic-c03",
+   "legacy_id": "leadership:ic-c03",
+   "kind": "course",
+   "title": "When the same rule is not fair",
+   "level": "advanced",
+   "topic": "how-systems-and-neutral-rules-create-unequal-outcomes",
+   "competency": "leading-others",
+   "skill": "From Denial to Polarization",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 25,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "data-research",
+    "eligibility-public",
+    "licensing-integrity",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-021",
+     "kind": "related",
+     "note": "Related material on how systems and neutral rules create unequal outcomes."
+    }
+   ]
+  },
+  {
+   "id": "ic-c04",
+   "legacy_id": "leadership:ic-c04",
+   "kind": "course",
+   "title": "Curiosity before conclusions",
+   "level": "advanced",
+   "topic": "cultural-humility-and-curiosity",
+   "competency": "leading-others",
+   "skill": "From Denial to Polarization",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 26,
+   "all_job_families": false,
+   "job_families": [
+    "data-research",
+    "eligibility-public",
+    "licensing-integrity",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "dc-s31-cultural-humility-in-public-service",
+     "kind": "related",
+     "note": "Related material on cultural humility and curiosity."
+    }
+   ]
+  },
+  {
+   "id": "ic-c05",
+   "legacy_id": "leadership:ic-c05",
+   "kind": "course",
+   "title": "When difference feels like a threat",
+   "level": "advanced",
+   "topic": "intercultural-development-the-continuum-from-denial-to-adaptation",
+   "competency": "leading-others",
+   "skill": "From Polarization to Minimization",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 27,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "enterprise-services",
+    "licensing-integrity",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-072",
+     "kind": "related",
+     "note": "Related material on intercultural development the continuum from denial to adaptation."
+    }
+   ]
+  },
+  {
+   "id": "ic-c06",
+   "legacy_id": "leadership:ic-c06",
+   "kind": "course",
+   "title": "Common ground, and every group's blind spots",
+   "level": "advanced",
+   "topic": "generalizations-stereotypes-and-prejudice",
+   "competency": "leading-others",
+   "skill": "From Polarization to Minimization",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 28,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "data-research",
+    "eligibility-public",
+    "enterprise-services",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-009",
+     "kind": "related",
+     "note": "Related material on generalizations stereotypes and prejudice."
+    }
+   ]
+  },
+  {
+   "id": "ic-c07",
+   "legacy_id": "leadership:ic-c07",
+   "kind": "course",
+   "title": "Your own culture, made visible",
+   "level": "advanced",
+   "topic": "what-culture-is-and-your-own-cultural-identity",
+   "competency": "leading-others",
+   "skill": "From Minimization to Acceptance",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 29,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "enterprise-services",
+    "finance-contracts",
+    "managers",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "ipe-01-intercultural-practice",
+     "kind": "related",
+     "note": "Related material on what culture is and your own cultural identity."
+    }
+   ]
+  },
+  {
+   "id": "ic-c08",
+   "legacy_id": "leadership:ic-c08",
+   "kind": "course",
+   "title": "Patterns of difference, not profiles",
+   "level": "advanced",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-others",
+   "skill": "From Minimization to Acceptance",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 30,
+   "all_job_families": false,
+   "job_families": [
+    "eligibility-public",
+    "licensing-integrity",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-135",
+     "kind": "related",
+     "note": "Related material on cultural value frameworks individualism power distance time and others."
+    }
+   ]
+  },
+  {
+   "id": "ic-c09",
+   "legacy_id": "leadership:ic-c09",
+   "kind": "course",
+   "title": "Disability as culture and identity",
+   "level": "advanced",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-others",
+   "skill": "From Minimization to Acceptance",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 31,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-085",
+     "kind": "related",
+     "note": "Related material on culture and disability together."
+    }
+   ]
+  },
+  {
+   "id": "ic-c10",
+   "legacy_id": "leadership:ic-c10",
+   "kind": "course",
+   "title": "Values in tension, and the history behind trust",
+   "level": "advanced",
+   "topic": "cultural-value-frameworks-individualism-power-distance-time-and-others",
+   "competency": "leading-others",
+   "skill": "From Acceptance to Adaptation",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 32,
+   "all_job_families": false,
+   "job_families": [
+    "eligibility-public",
+    "enterprise-services",
+    "executive",
+    "licensing-integrity",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-135",
+     "kind": "related",
+     "note": "Related material on cultural value frameworks individualism power distance time and others."
+    }
+   ]
+  },
+  {
+   "id": "ic-c11",
+   "legacy_id": "leadership:ic-c11",
+   "kind": "course",
+   "title": "Power in the room",
+   "level": "advanced",
+   "topic": "privilege-class-and-unearned-advantage",
+   "competency": "leading-others",
+   "skill": "From Acceptance to Adaptation",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 33,
+   "all_job_families": false,
+   "job_families": [
+    "data-research",
+    "executive",
+    "finance-contracts",
+    "managers",
+    "policy-program"
+   ],
+   "links": [
+    {
+     "to": "book-reading-010",
+     "kind": "related",
+     "note": "Related material on privilege class and unearned advantage."
+    }
+   ]
+  },
+  {
+   "id": "ic-c12",
+   "legacy_id": "leadership:ic-c12",
+   "kind": "course",
+   "title": "Adapting without losing yourself, and leading as a bridge",
+   "level": "advanced",
+   "topic": "intercultural-communication",
+   "competency": "leading-others",
+   "skill": "From Adaptation to Integration",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 34,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "eligibility-public",
+    "enterprise-services",
+    "executive",
+    "finance-contracts",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-016",
+     "kind": "related",
+     "note": "Related material on intercultural communication."
+    }
+   ]
+  },
+  {
+   "id": "ic-c13",
+   "legacy_id": "leadership:ic-c13",
+   "kind": "course",
+   "title": "Designing services that adapt",
+   "level": "advanced",
+   "topic": "designing-programs-services-and-training",
+   "competency": "leading-others",
+   "skill": "From Adaptation to Integration",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 35,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "data-research",
+    "eligibility-public",
+    "finance-contracts",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-131",
+     "kind": "related",
+     "note": "Related material on designing programs services and training."
+    }
+   ]
+  },
+  {
+   "id": "ic-c14",
+   "legacy_id": "leadership:ic-c14",
+   "kind": "course",
+   "title": "Capstone: leading intercultural change",
+   "level": "advanced",
+   "topic": "leading-change-and-responding-to-resistance",
+   "competency": "leading-organization",
+   "skill": "Capstone",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 36,
+   "all_job_families": false,
+   "job_families": [
+    "admin-support",
+    "data-research",
+    "eligibility-public",
+    "enterprise-services",
+    "executive",
+    "finance-contracts",
+    "licensing-integrity",
+    "managers",
+    "policy-program",
+    "supervisors"
+   ],
+   "links": [
+    {
+     "to": "book-reading-070",
+     "kind": "related",
+     "note": "Related material on leading change and responding to resistance."
+    }
+   ]
+  }
+ ]
+}

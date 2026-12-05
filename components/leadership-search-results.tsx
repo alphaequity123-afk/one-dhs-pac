@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { leadershipPages, pageHref } from "@/lib/leadership/program";
-import { courses, courseHref, root } from "@/lib/leadership/collection";
 import { currentUnit } from "@/lib/unit";
+import { leadershipPages, pageHref, readingTitle } from "@/lib/leadership/program";
+import { dsdLeadershipReading } from "@/lib/dsd-practice/leadership-readings";
+import { courses, courseHref, root } from "@/lib/leadership/collection";
 
 const normalize = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -11,7 +12,8 @@ export function LeadershipSearchResults({ query }: { query: string }) {
   if (!words.length) return null;
   const matches = leadershipPages.filter(page => {
     if (page.type !== "article") return false;
-    const keywords = normalize([page.title, page.contentsTitle, page.competencyId, String(page.number)].filter(Boolean).join(" "));
+    const revised = dsdLeadershipReading(page.id);
+    const keywords = normalize([page.title, readingTitle(page), revised?.opening, page.contentsTitle, page.competencyId, String(page.number)].filter(Boolean).join(" "));
     return words.every(word => keywords.includes(word));
   });
   const programMatch = words.every(word => "one dhs leadership development program self directed learning".includes(word));
@@ -30,9 +32,9 @@ export function LeadershipSearchResults({ query }: { query: string }) {
       {courseMatches.length > 6 && <details><summary>Show {courseMatches.length - 6} more matching courses</summary><ul className="list">{courseMatches.slice(6).map(c=><li key={c.id}><Link href={courseHref(c.id)}>{c.title}</Link></li>)}</ul></details>}
     </>}
     {matches.length > 0 && <><h3>Matching leadership articles</h3>
-      <ul className="list">{matches.slice(0, 6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{page.title}</Link></li>)}</ul>
+      <ul className="list">{matches.slice(0, 6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{readingTitle(page)}</Link></li>)}</ul>
       {matches.length > 6 && <details><summary>Show {matches.length - 6} more matching articles</summary>
-        <ul className="list">{matches.slice(6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{page.title}</Link></li>)}</ul>
+        <ul className="list">{matches.slice(6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{readingTitle(page)}</Link></li>)}</ul>
       </details>}
     </>}
   </section>;

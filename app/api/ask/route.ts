@@ -1,7 +1,9 @@
-import { outreachNavigation } from "@/lib/ask/outreach-navigation";
+import { lessonForTopic } from "@/lib/racism/lessons";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ask, type AskProgress } from "@/lib/ask/ask";
+import { currentUnit } from "@/lib/unit";
+import { policyNavigation } from "@/lib/ask/policy-navigation";
 import { databaseConfigured } from "@/lib/db";
 import { familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
@@ -14,15 +16,14 @@ export const maxDuration = 300;
 // the program sources and the answer.
 const MAX_ATTACHMENT_CHARACTERS = 4_800_000;
 const Body = z.object({
-  learningTopic: z.enum(["tone-policing", "intercultural-communication", "community-intersectionality"]).optional(),
+  learningTopic: z.string().max(100).refine(value => ["tone-policing", "intercultural-communication", "community-intersectionality", "organizational-culture-dsd"].includes(value) || Boolean(lessonForTopic(value)), "Unknown learning topic").optional(),
   leadershipModule: z.string().max(100).refine(id => Boolean(moduleById(id)), "Unknown leadership module").optional(),
   question: z.string().trim().min(2).max(2000),
   /** Asked by voice: the answer is written to be heard (owner, 2026-11-30). */
   spoken: z.boolean().optional(),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
-  attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(MAX_ATTACHMENT_CHARACTERS), note: z.string().max(2000).optional() }).optional(),
-  /** Ask Live: what is on the person's screen. Used for this answer only, never stored. */
   screen: z.object({ path: z.string().regex(/^\/\S{0,299}$/), title: z.string().max(300), focus: z.string().max(1500).optional(), text: z.string().max(24000).optional() }).strict().optional(),
+  attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(MAX_ATTACHMENT_CHARACTERS), note: z.string().max(2000).optional() }).optional(),
 });
 
 const STREAM_TYPE = "application/x-ndjson";
@@ -50,10 +51,11 @@ export async function POST(request: Request) {
   if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
   const parsed = Body.safeParse(await readBody(request));
   if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
+  const navigation = policyNavigation(parsed.data.question, parsed.data.history.at(-1)?.question, currentUnit().id);
+  const links = navigation.length ? { navigation } : {};
   // The selected family informs source ordering and tentative work context; it does not establish authority.
   const family = familyFromCookieHeader(request.headers.get("cookie"));
   const area = areaFromCookieHeader(request.headers.get("cookie"));
-  const navigation = outreachNavigation(parsed.data.question, parsed.data.history.at(-1)?.question);
 
   // A page that asks for it gets the answer line by line as it is written; anything else gets one finished reply.
   if (request.headers.get("accept")?.includes(STREAM_TYPE)) {
@@ -64,7 +66,7 @@ export async function POST(request: Request) {
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
           const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
-          send({ type: "done", answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
+          send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
           send({ type: "error", error: "An answer could not be completed. Please try again." });
@@ -76,7 +78,7 @@ export async function POST(request: Request) {
 
   try {
     const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
-    return NextResponse.json({ answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings, ...(navigation.length ? { navigation } : {}) });
+    return NextResponse.json({ ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);
     return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });

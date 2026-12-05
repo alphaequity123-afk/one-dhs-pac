@@ -7,17 +7,20 @@ export default function Listen({
   captions,
   title,
   children,
+  available = true,
 }: {
   src: string;
   captions: string;
   title: string;
   children: ReactNode;
+  available?: boolean;
 }) {
   const ref = useRef<HTMLTrackElement>(null);
   const region = useId();
   const [show, setShow] = useState(false);
   const [cue, setCue] = useState("");
   const [failed, setFailed] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
   useEffect(() => {
     const track = ref.current?.track;
     if (!track) return;
@@ -41,11 +44,14 @@ export default function Listen({
   }, [captions]);
   return (
     <div className="lo-listen">
+      {!available || audioFailed ? <p role="status">Audio is unavailable. You can read the complete transcript below.</p> : null}
+      {available && !audioFailed && <>
       <audio
         controls
         preload="none"
         aria-label={title}
         src={src}
+        onError={() => setAudioFailed(true)}
         onPlay={(event) => {
           const current = event.currentTarget;
           current
@@ -79,7 +85,8 @@ export default function Listen({
           ? "Captions could not load. The transcript is available below."
           : cue || "Captions appear here during playback."}
       </div>
-      <details>
+      </>}
+      <details open={!available || audioFailed ? true : undefined}>
         <summary>Read the transcript</summary>
         {children}
       </details>

@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useId, useState } from "react";
+import { byUnit } from "@/lib/unit";
 import { ASK_REVIEW_DRAFT_KEY, appliedLearningQuestion, askFeedbackKey, readAskFeedback, type AskFeedback } from "@/lib/learning/applied-learning";
 import Link from "next/link";
-import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "@/lib/ask/policy-evidence";
+import { AskFeedbackContent } from "./ask-feedback-content";
 import { resourceAskHref } from "@/lib/learning/ask-links";
 
 export function AppliedLearning({ title, slug, path, family }: { title: string; slug: string; path?: string; family?: string }) {
@@ -47,8 +48,8 @@ export function AppliedLearning({ title, slug, path, family }: { title: string; 
   return <section className="card" style={{ marginBlock: "1.5rem" }}>
     <button type="button" className="button secondary" aria-expanded={expanded} aria-controls={`${id}-content`} onClick={() => setExpanded(value => !value)}>Try this in your work</button>
     <div id={`${id}-content`} hidden={!expanded}>
-    <p>Consider a task or decision, then review your approach with Ask.</p>
-    {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><p style={{ whiteSpace: "pre-wrap" }}>{feedback.text}</p>{feedback.sources.length ? <ol>{feedback.sources.map(source => <li key={`${source.n}-${source.slug}`} value={source.n}>{source.slug === DHS_EQUITY_POLICY_SLUG ? <a href={source.policyPage ? DHS_EQUITY_POLICY_URL + "#page=" + source.policyPage : DHS_EQUITY_POLICY_URL} target="_blank" rel="noopener noreferrer">{source.title} (PDF, new tab)</a> : <Link href={`/r/${source.slug}`}>{source.title}</Link>}</li>)}</ol> : null}</section> : null}
+    <p>{byUnit({ dhs: "Consider a task or decision, then review your approach with Ask.", dsd: "Choose a disability-services task: explain an option, revise guidance, remove an access barrier or improve a workplace decision. Describe who needs to contribute and the next step you want to examine." })}</p>
+    {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><AskFeedbackContent feedback={feedback} /></section> : null}
     <div style={{ display: "grid", gap: ".65rem", maxWidth: "45rem" }}>
       <label htmlFor={`${id}-task`}>Your task or decision</label>
       <textarea id={`${id}-task`} rows={3} maxLength={450} value={task} onChange={event => setTask(event.target.value)} />

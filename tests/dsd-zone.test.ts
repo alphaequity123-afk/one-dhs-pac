@@ -4,7 +4,7 @@ describe("division zone routing", () => {
   it("keeps agency routes ahead of the complete legacy program", () => {
     const rules = dsdZoneRewrites("https://division.example");
     expect(rules.afterFiles).toEqual([]);
-    expect(rules.beforeFiles.map(r => r.source)).toEqual(['/one-dsd/amplify/ideas', '/one-dsd/amplify/co-leads', '/one-dsd/amplify/well-being', '/dsd-static/:path*', '/dsd-api/ask']);
+    expect(rules.beforeFiles.map(r => r.source)).toEqual(['/one-dsd/amplify/ideas', '/one-dsd/amplify/co-leads', '/one-dsd/amplify/well-being', '/dsd-static/:path*', '/dsd-api/ask', '/practice/clas', '/practice/clas/:path*', '/practice/requirements', '/practice/requirements/:path*']);
     expect(rules.fallback).toEqual([{ source: '/:path*', destination: 'https://division.example/:path*' }]);
   });
   it("remains inactive until the division service is configured", () => {

@@ -1,0 +1,25 @@
+.work-page { padding-bottom: 32px; }
+.work-selection { margin-block: 24px; padding: 24px; background: #f3f5f8; border: 1px solid #cdd7e2; border-top: 4px solid var(--blue); border-radius: 10px; }
+.work-selection h2 { margin: 0 0 8px; }
+.work-selection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.work-selection .family-picker { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; }
+.work-selection select { width: 100%; min-height: 44px; }
+.work-selection > p:last-child { margin-bottom: 0; }
+.work-context { margin-block: 24px; padding-left: 16px; border-left: 4px solid var(--blue); }
+.work-context h2 { margin-bottom: 8px; }
+.work-context a { display: inline-flex; align-items: center; min-height: 44px; }
+.work-starts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work-starts .card { min-width: 0; border-color: #cdd7e2; }
+.work-competencies { margin-top: 32px; }
+.work-competency { border: 1px solid #cdd7e2; border-radius: 8px; padding: 16px 20px; margin-block: 12px; }
+.work-competency summary { cursor: pointer; color: var(--blue); font-weight: 600; padding-block: 6px; }
+.work-competency summary .meta { display: inline-block; margin-left: 16px; font-weight: 400; }
+.work-across, .work-leadership { margin-top: 32px; }
+.work-leadership { padding: 20px 24px; background: #f3f5f8; border-left: 4px solid var(--blue); border-radius: 8px; }
+.work-leadership h2 { margin: 0 0 8px; }
+#job-family { scroll-margin-top: 24px; }
+@media (max-width: 700px) {
+  .work-selection-grid, .work-starts { grid-template-columns: minmax(0, 1fr); }
+  .work-selection-grid { gap: 8px; }
+  .work-selection { padding: 18px; }
+}

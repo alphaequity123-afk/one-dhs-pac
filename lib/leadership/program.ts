@@ -1,4 +1,5 @@
 import source from "@/data/leadership/source.json";
+import { dsdLeadershipReading } from "../dsd-practice/leadership-readings";
 
 export type LeadershipSpan = {
   text: string;
@@ -45,6 +46,8 @@ export function pageHref(id: string) {
 
 /** Titles for printed continuations need enough context to stand alone as web links. */
 export function readingTitle(page: LeadershipPage): string {
+  const revised = dsdLeadershipReading(page.id);
+  if (revised) return revised.title;
   if (page.type === "crosswalk") {
     const start = Number(page.id.split("_")[1] ?? 0) + 1;
     return `Article and course crosswalk, articles ${start}–${Math.min(start + 7, 51)}`;

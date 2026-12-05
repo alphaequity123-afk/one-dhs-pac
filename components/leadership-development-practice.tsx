@@ -1,4 +1,6 @@
 "use client";
+import type { AskFeedback } from "@/lib/learning/applied-learning";
+import { AskFeedbackContent } from "./ask-feedback-content";
 import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DevelopmentModule } from "@/lib/leadership/development/modules";
@@ -12,7 +14,7 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
   const key = `leadership-development:${m.id}:v1`;
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(m));
   const [ready, setReady] = useState(false); const [notice, setNotice] = useState("");
-  const [feedback, setFeedback] = useState(""); const [exporting, setExporting] = useState(false);
+  const [feedback, setFeedback] = useState<AskFeedback | null>(null); const [exporting, setExporting] = useState(false);
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(key);
@@ -21,7 +23,7 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
         if (Array.isArray(d.fields) && d.fields.length === m.tool.fields.length && d.fields.every(f => typeof f === "string" && f.length <= 5000) && typeof d.response === "string" && d.response.length <= 5000 && typeof d.review === "string" && d.review.length <= 5000 && RESPONSIBILITIES.some(r => r.id === d.role) && (d.choice === null || (typeof d.choice === "number" && Number.isInteger(d.choice) && d.choice >= 0 && d.choice < m.choices.length)) && typeof d.revealed === "boolean") setDraft(d as Draft);
       }
       const raw = sessionStorage.getItem(askFeedbackKey("practice", `leadership:${m.id}`));
-      if (raw) { const f = readAskFeedback(raw); if (f) setFeedback(f.text); }
+      if (raw) { const f = readAskFeedback(raw); if (f) setFeedback(f); }
     } catch { setNotice("Your earlier draft could not be opened. You can continue here or download your work."); }
     setReady(true);
   }, [key, m.id, m.tool.fields.length, m.choices.length]);
@@ -53,7 +55,7 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
     } catch { setNotice("This browser could not carry your draft to Ask. Download or copy the parts you want to discuss."); }
   }
   function clear() {
-    setDraft(emptyDraft(m)); setFeedback("");
+    setDraft(emptyDraft(m)); setFeedback(null);
     try { sessionStorage.removeItem(key); sessionStorage.removeItem(askFeedbackKey("practice", `leadership:${m.id}`)); } catch { /* in-memory draft still cleared */ }
     setNotice("This module's draft and returned feedback have been cleared from this tab.");
   }
@@ -72,7 +74,7 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
       {m.tool.fields.map((field, i) => <div key={field}><label htmlFor={`${uid}-field-${i}`}>{field}</label><textarea id={`${uid}-field-${i}`} maxLength={5000} value={draft.fields[i]} onChange={e => update({ fields: draft.fields.map((value, j) => i === j ? e.target.value : value) })} /></div>)}
       <h3>Use it in your work</h3><p>{m.transfer}</p><p>Confirm the required authority and support before changing an actual process.</p>
       <label htmlFor={`${uid}-review`}>Return to what happened</label><p>{m.review}</p><textarea id={`${uid}-review`} maxLength={5000} value={draft.review} onChange={e => update({ review: e.target.value })} />
-      {feedback ? <details open><summary>Feedback brought back from Ask</summary><p style={{whiteSpace:"pre-wrap"}}>{feedback}</p><p>Review suggestions against the relevant evidence and responsible decision process before acting.</p></details> : null}
+      {feedback ? <details open><summary>Feedback brought back from Ask</summary><AskFeedbackContent feedback={feedback} /><p>Review suggestions against the relevant evidence and responsible decision process before acting.</p></details> : null}
       <div className="development-actions"><button type="button" onClick={askForReview}>Ask for feedback on this draft</button><button type="button" onClick={downloadWord} disabled={exporting}>{exporting ? "Preparing Word draft…" : "Download Word draft"}</button><button type="button" onClick={() => download(new Blob([workText()], {type:"text/plain;charset=utf-8"}), `${m.id}-practice.txt`)}>Download text draft</button><button type="button" onClick={clear}>Clear this module's draft</button></div>
       <p role="status">{notice}</p>
     </section>

@@ -118,7 +118,8 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .dsd-home .pilot-section > h2::before, .dsd-home .pilot-section-heading h2::before, .home-equity-bar h3::before, .home-featured-kicker { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--u-muted); margin: 0 0 6px; }
 #pilot-pathways::before { content: "Start here"; }
 #pilot-calendar::before { content: "This month"; }
-#pilot-more::before { content: "Keep learning"; }
+[data-unit="dhs"] #pilot-more::before { content: "Keep learning"; }
+[data-unit="dsd"] #pilot-more::before { content: "This month"; }
 .home-equity-bar h3::before { content: "Leadership styles"; }
 .dsd-home .pilot-section h2 { font-size: 1.5rem; letter-spacing: -.01em; color:#003865; }
 
