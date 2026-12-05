@@ -27,4 +27,19 @@
     color: #fff !important;
   }
   main input:is([type="radio"], [type="checkbox"]) { accent-color: #386716; }
+  /* Landing cards and actions use the same fine green edge as the Navigator. */
+  html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home :is(.home-doors a, .pilot-pathways li, .pilot-list, .home-framework, .pilot-secondary, .home-approaches-button, .leadership-continue) {
+    border: 1px solid #b5c9a6 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: #003865;
+  }
+  html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home .home-framework { padding: 1.25rem 1.4rem; }
+  html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home :is(.home-doors a, .pilot-secondary, .home-approaches-button, .leadership-continue):hover {
+    border-color: #386716 !important;
+  }
+  html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home :is(.pilot-secondary, .home-approaches-button, .leadership-continue):hover {
+    background: #315d17 !important;
+    color: #fff !important;
+  }
 }
