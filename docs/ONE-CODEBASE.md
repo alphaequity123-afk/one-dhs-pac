@@ -122,14 +122,24 @@ the deploy below, which waits for your go-ahead.
 3. **The disability practice guides on One DHS.** The guides at `/practice/disability` are pages on both
    applications and can be downloaded on both. On One DHS, `/practice` is now One DHS's own page, and Ask links to the
    outreach guide inside One DHS. Ask on One DHS does not use the guides as evidence; that can be switched on later.
-4. **Before the first deploy** (nothing has been deployed):
+4. **Read-only checks run on 2026-12-05** against the shared database (read-only session, no AI calls):
+   - `kb:audit`: 9,340 resources, 12,958 links, **0 issues**, so the stricter loader will not stop a deploy.
+   - Migrations 0001–0016 are applied, plus `0003_reading_depths` (added and undone on 11-15; harmless) and
+     `0017_anonymous_page_counts` (from the A/B branches, below). This branch's new `0017_related_resources_depth` has
+     a different name, so it will run once; the runner tracks migrations by file name, not by number.
+   - Only the `web` service runs `npm run deploy:prepare` (migrations and catalog load) before it deploys. `dsd-web`
+     has no pre-deploy step, so it never changes the database. With one codebase, the catalog that `web` loads is the
+     full catalog for both apps. Deploy `web` first, then `dsd-web`.
+   - Two more services share this database: `web-ab` (branch `ab/railway/one-dhs`) and `dsd-web-ab` (branch
+     `ab/railway/one-dsd`). Their branches hold work this merge does not include: anonymous page counts, Listen /
+     Pause / Stop read-aloud buttons, John's read-aloud voice, and Google Cloud preparation. Bringing that work in is a
+     separate decision.
+5. **Before the first deploy** (nothing has been deployed):
    - make sure the `dsd-web` service passes `PAC_UNIT=dsd` when it builds;
    - point `dsd-web` at the merged branch, so both services build from one branch;
-   - run the read-only checks `select name from app_migrations` and `npm run kb:audit` against the shared database.
-     The stricter loader can stop a deploy if any resource has no block or any link target is missing.
-   - Deploy both applications close together. Until both run the merged code, each deploy overwrites the other's
-     catalog details in the shared database.
-5. **The local edition** is a separate, older copy. It can be rebuilt from this branch later, with its local-only
+   - the read-only checks are done (item 4); rerun `npm run kb:audit` if the catalog changes before the deploy;
+   - deploy `web` first (it runs the migrations and loads the full catalog), then `dsd-web`, close together.
+6. **The local edition** is a separate, older copy. It can be rebuilt from this branch later, with its local-only
    pieces (local Qwen provider, local speech and transcription routes, warm-up) added behind a local setting.
 
 ## 5. How this was checked
