@@ -996,6 +996,15 @@ html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .utilities .tool
   width: 4.25rem !important; height: 4.25rem !important; min-width: 4.25rem !important; white-space: nowrap !important;
 }
 
+/* Phones (owner, 2026-12-05): the round header tools above are too large on a phone. There they become compact
+   pills, 40px tall, keeping the standard 16px labels. Seven ids so this outweighs the six-id rule above. */
+@media (max-width:600px){
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .utilities .tool {
+  width: auto !important; min-width: 0 !important; height: 2.5rem !important; padding: 0 .7rem !important; border-radius: 999px !important;
+}
+html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .utilities { gap: .35rem !important; }
+}
+
 /* Introduction video fits the screen (owner, 2026-11-30): on a laptop or desktop the whole picture and its captions
    are visible at once, with no scrolling inside the video. When it starts playing it centers itself on screen. */
 html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .home-intro video {

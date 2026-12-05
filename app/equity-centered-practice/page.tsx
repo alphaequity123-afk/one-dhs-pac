@@ -26,7 +26,7 @@ export default function EquityCenteredPractice(){return <div className="shell re
     <li><strong>Consultation</strong> requires actual input on an open decision.</li>
     <li><strong>Co-design</strong> requires people affected to help develop and revise options with meaningful influence.</li>
   </ul>
-  <p>Community profiles and AI-generated perspectives cannot substitute for people affected.</p>
+  <p>Community profiles and simulated or invented perspectives cannot substitute for people affected.</p>
   <h3>Before you invite participation</h3>
   <p>Start with one bounded decision, such as a confusing letter or referral, and identify what remains changeable. Then confirm:</p>
   <ul>

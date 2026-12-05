@@ -28,11 +28,11 @@ describe("training scenarios are labelled as examples", () => {
 describe("a failed answer says so", () => {
   it("starts with a bold notice that the passages are quoted", () => {
     const notice = answerFailedNotice(new Error("timeout"));
-    expect(notice).toMatch(/^\*\*The AI model could not finish writing an answer this time\. Below are the most relevant library passages, quoted directly/);
+    expect(notice).toMatch(/^\*\*Ask could not finish writing an answer this time\. Below are the most relevant library passages, quoted directly/);
     expect(notice.endsWith("**\n\n")).toBe(true);
   });
   it("explains when the question was too long", () => {
-    expect(answerFailedNotice(new Error("This model's maximum context length is 8192 tokens"))).toContain("too long for it");
+    expect(answerFailedNotice(new Error("This model's maximum context length is 8192 tokens"))).toContain("because the question and its sources were too long.");
   });
 });
 
