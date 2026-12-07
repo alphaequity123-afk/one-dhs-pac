@@ -1,0 +1,8 @@
+/* Program walkthrough: the landing page's navy and silver-gray, one readable column. */
+.walkthrough-page { max-width: 1100px; }
+.walkthrough-page video { border-radius: 8px; margin-block: 1rem .5rem; }
+.walkthrough-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .5rem; padding-left: 1.25rem; }
+.walkthrough-chapters .tool { text-align: left; width: 100%; }
+.walkthrough-chapter { background: #eef2f6; border-left: 4px solid #003865; border-radius: 8px; padding: 1.1rem 1.4rem; margin-block: 1.1rem; }
+.walkthrough-chapter h3 { color: #003865; margin-top: 0; }
+.walkthrough-goto { margin-top: .6rem; }

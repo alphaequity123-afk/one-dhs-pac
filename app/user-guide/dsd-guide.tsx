@@ -66,6 +66,7 @@ export function DsdGuide() {
       <p className="eyebrow">Welcome</p>
       <h1>How to use {unit.short}</h1>
       <p className="guide-lede">{unit.name} brings together learning, practical guidance and trusted sources for the work of the Disability Services Division. Here&apos;s how to find your way around, and how to get the most from it.</p>
+      <p><strong>New here?</strong> <Link href="/walkthrough">Watch the four-minute program walkthrough</Link>: ten short chapters, each with a page to try.</p>
     </header>
 
     <section aria-labelledby="doorways-title" className="guide-section">
