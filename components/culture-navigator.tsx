@@ -6,6 +6,7 @@ import { generationEndpoint } from "@/lib/culture-navigation/cors";
 import { AskForm } from "./ask-form";
 import { LAYERS, REASONING, SKILLS, THEMES, parseLayer, practicePlan, reachedContext, situationsFor } from "@/lib/culture-navigation";
 import type { Layer, Reasoning, Situation, Theme } from "@/lib/culture-navigation";
+import { currentUnit } from "@/lib/unit";
 import { FEEDBACK_CATEGORIES, type FeedbackCategory } from "@/lib/quality/model";
 
 /** The kind of reasoning a coaching step uses, in plain words. A label for thinking, never a grade. */
@@ -85,7 +86,7 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
   }
   async function create() {
     if (creating !== "idle") return;
-    setCreating("busy"); setCreateError(""); setCreateStatus("Writing a new situation and checking it against the program's sources. This can take a minute or two.");
+    setCreating("busy"); setCreateError(""); setCreateStatus("Preparing a new situation for your role. This can take a minute or two.");
     try {
       const endpoint = generationEndpoint(window.location.origin, unit);
       const response = await fetch(endpoint, { method: "POST", credentials: endpoint.startsWith("https://") ? "omit" : "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ layer, ...(family ? { family } : {}), ...(skill ? { skill } : theme !== "all" ? { theme } : {}) }) });
@@ -99,7 +100,7 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
     } catch (error) { setCreating("idle"); setCreateStatus(""); setCreateError(error instanceof Error ? error.message : "A new situation could not be created. Please try again."); }
   }
   const stepLabel = phase === "interpret" ? "Your first reading" : phase === "moment" ? `Moment ${index + 1} of ${situation.moments.length}` : phase === "variation" ? "A different person or condition" : "Reflection";
-  const generatedNote = situation.generated ? <div className="notice culture-generated"><p><strong>Generated fictional practice — not reviewed by a person.</strong> It was written on request from the program&apos;s own sources and passed automatic checks. Use your judgment, and report anything that reads as inaccurate or unfair.</p><ReportSituation focus={skill || situation.theme || "situation"} /></div> : null;
+  const generatedNote = situation.generated ? <div className="notice culture-generated"><p><strong>Fictional practice situation shaped to your role.</strong> Use your judgment, and report anything that reads as inaccurate or unfair.</p><ReportSituation focus={skill || situation.theme || "situation"} /></div> : null;
   return <div className="culture-workspace">
     {!started ? <section aria-labelledby="culture-start"><h2 id="culture-start">What are you working through?</h2>
       <p>Prepare for a situation, explore a fictional example, and leave with a next step. Begin wherever it helps; there is no score or required pace.</p>
@@ -108,7 +109,7 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
       </div>
       <p className="meta" role="status">Showing {shown.length} of {all.length} situations.</p>
       <fieldset className="culture-situations"><legend>Situation</legend>
-        {shown.map(s => <label key={s.id} className={`culture-situation${s.id === selected ? " selected" : ""}`}><input type="radio" name="culture-situation" value={s.id} checked={s.id === selected} onChange={() => choose(s.id)} /><span><strong>{s.title}</strong>{s.setting ? <span className="meta"> · {s.setting}</span> : null}{s.generated ? <span className="pill"> Generated</span> : null}<span className="culture-situation-summary">{s.summary}</span></span></label>)}
+        {shown.map(s => <label key={s.id} className={`culture-situation${s.id === selected ? " selected" : ""}`}><input type="radio" name="culture-situation" value={s.id} checked={s.id === selected} onChange={() => choose(s.id)} /><span><strong>{s.title}</strong>{s.setting ? <span className="meta"> · {s.setting}</span> : null}{s.generated ? <span className="pill"> New</span> : null}<span className="culture-situation-summary">{s.summary}</span></span></label>)}
       </fieldset>
       <div className="culture-selectors">
         <label>Your responsibility<select value={layer} onChange={e => setLayer(parseLayer(e.target.value))}>{LAYERS.map(l => <option key={l.id} value={l.id}>{l.title}</option>)}</select></label>
@@ -118,7 +119,7 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
       <p className="meta">Your role guides the questions; it does not establish formal authority or assess your intercultural orientation.</p>
       <p className="culture-continue"><a href="#culture-prepare">Continue to the selected situation <span aria-hidden="true">→</span></a></p>
       <div className="culture-create"><h3 id="culture-create">Create a new practice situation</h3>
-        <p>Want something closer to your own work? A new fictional situation can be written for your responsibility and work area, drawing only on this program&apos;s community briefs, courses and policy summaries. It is checked automatically before you see it, and it is not reviewed by a person.</p>
+        <p>Want something closer to your own work? Create a new fictional situation shaped to your responsibility and work area, drawing on the community briefs, courses and policy summaries in {currentUnit(unit).name}. Use your judgment, and report anything that reads as inaccurate or unfair.</p>
         <label>Skill to practice<select value={skill} disabled={creating === "busy"} onChange={e => setSkill(e.target.value)}><option value="">{theme === "all" ? "Any skill" : `Any skill in ${THEMES.find(t => t.id === theme)?.title}`}</option>{THEMES.map(t => <optgroup key={t.id} label={t.title}>{SKILLS.filter(s => s.theme === t.id).map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</optgroup>)}</select></label>
         <button type="button" className="button secondary" onClick={create} disabled={creating !== "idle"} aria-describedby="culture-create-status">{creating === "busy" ? "Creating…" : "Create a situation"}</button>
         <p id="culture-create-status" role="status" aria-live="polite">{createStatus}</p>
@@ -131,7 +132,7 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
       <p>Ideas to explore: {situation.lenses.join(" · ")}.</p>
       <button className="button" onClick={begin}>Try the situation</button>
     </section> : <section aria-labelledby="culture-moment">
-      <p className="meta">{situation.generated ? "Generated fictional practice" : "Fictional practice"} · {situation.title} · {LAYERS.find(l => l.id === layer)?.title} · {stepLabel}</p>
+      <p className="meta">{situation.generated ? "Fictional practice shaped to your role" : "Fictional practice"} · {situation.title} · {LAYERS.find(l => l.id === layer)?.title} · {stepLabel}</p>
       {generatedNote}
       <h2 id="culture-moment" ref={heading} tabIndex={-1}>{phase === "interpret" ? situation.interpret!.question : phase === "moment" ? moment.question : phase === "variation" ? "The same moment, a different person or condition" : "Carry the learning into your work"}</h2>
       {phase === "interpret" ? <><p>{situation[unit]}</p><p><strong>What has been seen so far:</strong> {situation.interpret!.observation}</p><p className="culture-role">Before you decide what to do, say what you think is happening. There is no score here; every reading gets a response.</p>

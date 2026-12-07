@@ -99,7 +99,7 @@ async function generate(request: Request) {
       log: event => console.info(`culture-navigator ${JSON.stringify(event)}`),
     });
     if (result.ok) return json({ situation: result.situation, score: result.score });
-    return json({ fallback: result.fallback, message: "A new situation could not be prepared to the standard this page keeps. The closest situation already listed is ready instead." });
+    return json({ fallback: result.fallback, message: "A new situation could not be prepared just now. The closest situation already listed is ready instead." });
   } catch (error) {
     console.error("culture navigator generation failed", error instanceof Error ? error.message : error);
     return json({ error: "A new situation could not be created. Please try again, or use one of the situations already listed." }, 502);

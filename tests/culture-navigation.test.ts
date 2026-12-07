@@ -124,7 +124,7 @@ describe("cultural navigation", () => {
     expect(plan).toContain("It does not predict what a person believes, needs or prefers.");
     expect(plan).toContain("https://example.test/r/community-khmer--disability-and-access");
     expect(plan).toContain("I moved on too quickly."); expect(plan).toContain("Fictional practice, not an assessment");
-    expect(practicePlan({ situation: { ...s, generated: true }, layer: "staff", path: [], reflection: "", nextStep: "", origin: "" })).toContain("Generated fictional practice, not reviewed by a person.");
+    expect(practicePlan({ situation: { ...s, generated: true }, layer: "staff", path: [], reflection: "", nextStep: "", origin: "" })).toContain("Fictional practice situation shaped to your role.");
     // A situation without the new fields still produces a plan.
     const { interpret, briefs, ...plain } = s; void interpret; void briefs;
     expect(practicePlan({ situation: plain, layer: "staff", path: [0], reflection: "", nextStep: "", origin: "" })).toContain(s.moments[0].question);
