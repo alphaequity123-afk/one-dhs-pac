@@ -1,0 +1,164 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { existsSync } from "node:fs";
+import type { ReactElement } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/db", () => ({ databaseConfigured: () => false, sql: () => { throw new Error("no database in tests"); } }));
+import Hub, { generateMetadata as hubTitle } from "@/app/learn/equity-toolkit/page";
+import Goals, { generateMetadata as goalsTitle } from "@/app/learn/equity-toolkit/goals/page";
+import Practice from "@/app/learn/equity-toolkit/practice/page";
+import Apply from "@/app/learn/equity-toolkit/apply/page";
+import PolicyReview from "@/app/learn/equity-toolkit/policy-review/page";
+import Curriculum from "@/app/learn/equity-toolkit/curriculum/page";
+import Lesson from "@/app/learn/equity-toolkit/curriculum/[lesson]/page";
+import InPractice from "@/app/learn/equity-in-practice/page";
+import Communities from "@/app/minnesota-communities/page";
+import CommunityPart from "@/app/minnesota-communities/[id]/[part]/page";
+import FullCalendar, { generateMetadata as calendarTitle } from "@/app/minnesota-communities/calendar/page";
+import About, { generateMetadata as aboutTitle } from "@/app/about/page";
+import SiteMap from "@/app/site-map/page";
+import Charter from "@/app/program-foundation/page";
+import Structural from "@/app/equity-review/structural/page";
+import WorkingGroup from "@/app/equity-review/working-group-plan/page";
+import { siteMapGroups } from "@/lib/site-map";
+import { calendarIcs, publishedCalendar } from "@/lib/communities/cultural-calendar";
+
+afterEach(() => vi.unstubAllEnvs());
+
+type Unit = "dhs" | "dsd";
+const as = (unit: Unit) => vi.stubEnv("PAC_UNIT", unit);
+const html = async (page: ReactElement | Promise<ReactElement>) => renderToStaticMarkup(await page);
+const redirectOf = async (run: () => unknown) => {
+  try { await run(); } catch (error) { return String((error as { digest?: string }).digest ?? error); }
+  return "";
+};
+/** Owner rules: the site is never called a program, and One DHS pages never carry One DSD branding. */
+const noProgramNaming = (text: string, name = "") => {
+  // Calendar entries describe festivals' programs of events ("announces the program each year"); that is not the site.
+  if (name === "full calendar") return;
+  const found = /\b(?:this|the|our) program\b(?! (?:area|staff|leadership))/i.exec(text);
+  expect(found ? text.slice(Math.max(0, found.index - 100), found.index + 40) : null, name).toBeNull();
+};
+
+const pages = (): Array<[string, () => Promise<string>]> => [
+  ["hub", () => html(Hub())],
+  ["goals", () => html(Goals())],
+  ["practice", () => html(Practice())],
+  ["policy review", () => html(PolicyReview())],
+  ["curriculum", () => html(Curriculum())],
+  ["lesson", () => html(Lesson({ params: Promise.resolve({ lesson: "01" }) }))],
+  ["equity in practice", () => html(InPractice())],
+  ["full calendar", () => html(FullCalendar({ searchParams: Promise.resolve({ month: "all" }) }))],
+  ["about", () => html(About())],
+  ["site map", () => html(SiteMap())],
+  ["structural", () => html(Structural())],
+  ["working group", () => html(WorkingGroup({ searchParams: Promise.resolve({ view: "complete" }) }))],
+];
+
+describe("pages moved from the original One DSD app (zone retirement phase 1)", () => {
+  it("render on One DHS without One DSD branding or program naming", async () => {
+    as("dhs");
+    for (const [name, render] of pages()) {
+      const text = await render();
+      expect(text, name).not.toMatch(/One DSD/);
+      noProgramNaming(text, name);
+    }
+  });
+  it("render on One DSD without program naming", async () => {
+    as("dsd");
+    for (const [name, render] of pages()) noProgramNaming(await render(), name);
+  });
+
+  it("frames the toolkit hub for each unit", async () => {
+    as("dhs");
+    const dhs = await html(Hub());
+    expect(hubTitle().title).toBe("Equity Analysis Toolkit");
+    expect(dhs).toContain("Department of Human Services Equity Policy");
+    expect(dhs).toContain('href="/practice/analysis-toolkit"');
+    expect(dhs).not.toContain('href="/practice/clas"');
+    expect(dhs).not.toContain('href="/equity-review/toolkit"');
+    as("dsd");
+    const dsd = await html(Hub());
+    expect(hubTitle().title).toBe("Equity analysis for your work");
+    expect(dsd).toContain('href="/equity-review/toolkit"');
+    expect(dsd).toContain('href="/practice/clas"');
+  });
+
+  it("presents the six goals as ADSA's on One DHS and keeps the work plan anchor on both", async () => {
+    as("dhs");
+    const dhs = await html(Goals());
+    expect(goalsTitle().title).toBe("ADSA’s six equity goals");
+    expect(dhs).toContain("not department-wide DHS goals");
+    expect(dhs).toContain('id="equity-work-plan"');
+    expect(dhs).not.toContain("One DSD Team");
+    expect(dhs).not.toContain('href="/learn/equity-toolkit/apply"');
+    as("dsd");
+    const dsd = await html(Goals());
+    expect(goalsTitle().title).toBe("Six equity goals and work plan");
+    expect(dsd).toContain('id="equity-work-plan"');
+    expect(dsd).toContain("One DSD Team");
+    expect(dsd).toContain('href="/learn/equity-toolkit/apply"');
+  });
+
+  it("keeps the apply page and the Minnesota Communities page on One DSD only", async () => {
+    as("dhs");
+    expect(await redirectOf(() => Apply())).toContain("/learn/equity-toolkit/practice");
+    expect(await redirectOf(() => Communities({ searchParams: Promise.resolve({}) }))).toContain("/library?collection=minnesota-communities");
+    expect(await redirectOf(() => Charter())).toContain("/user-guide");
+    as("dsd");
+    expect(await html(Apply())).toContain('href="/toolkit-work/Equity-Analysis-Toolkit-HCBS-Node.html"');
+    const hub = await html(Communities({ searchParams: Promise.resolve({ q: "hmong" }) }));
+    expect(hub).toContain('href="/minnesota-communities/hmong"');
+    expect(await html(Charter())).toContain("Article 1.");
+  });
+
+  it("labels the equity-in-practice examples as Disability Services Division examples on One DHS", async () => {
+    as("dhs");
+    const dhs = await html(InPractice());
+    expect(dhs).toContain("Examples from the Disability Services Division");
+    expect(dhs).not.toContain('href="/practice/clas"');
+    expect(dhs).toContain('id="put-it-into-practice"');
+    as("dsd");
+    expect(await html(InPractice())).toContain('href="/practice/clas"');
+  });
+
+  it("opens a community brief from any of its former parts", async () => {
+    expect(await redirectOf(() => CommunityPart({ params: Promise.resolve({ id: "somali", part: "history" }) }))).toContain("/minnesota-communities/somali");
+  });
+
+  it("names the full calendar for each site", async () => {
+    as("dhs");
+    expect(calendarTitle().title).toBe("DHS Culture Calendar (Minnesota Communities)");
+    expect(await html(FullCalendar({ searchParams: Promise.resolve({}) }))).toContain("<h1>DHS Culture Calendar</h1>");
+    as("dsd");
+    expect(calendarTitle().title).toBe("One DSD Culture Calendar (Minnesota Communities)");
+    const file = calendarIcs(await publishedCalendar(), "20261207T000000Z", "DHS Culture Calendar");
+    expect(file).toContain("X-WR-CALNAME:DHS Culture Calendar");
+    expect(file).not.toContain("One DSD");
+  });
+
+  it("names About for each site", async () => {
+    as("dhs");
+    expect(aboutTitle().title).toBe("About One DHS");
+    expect(await html(About())).toContain("staff across the Minnesota Department of Human Services");
+    as("dsd");
+    expect(aboutTitle().title).toBe("About One DSD");
+    expect(await html(About())).toContain('href="/program-foundation"');
+  });
+
+  it("lists only pages of this application in the site map", () => {
+    for (const unit of ["dhs", "dsd"] as const) for (const group of siteMapGroups(unit)) for (const [, href] of group.links) {
+      const path = href.split("?")[0];
+      expect(existsSync(`app${path === "/" ? "" : path}/page.tsx`), `${unit} ${href}`).toBe(true);
+    }
+    expect(siteMapGroups("dhs").flatMap(group => group.links).some(([, href]) => href === "/program-foundation")).toBe(false);
+  });
+
+  it("serves the policy review slides and downloads from this application", async () => {
+    const page = await html(PolicyReview());
+    for (const file of ["/documents/program-evidence/one-dsd-equity-analysis-policy.pptx", "/documents/program-evidence/one-dsd-equity-analysis-policy.pdf", "/documents/program-evidence/policy-slides/slide-01.png"]) {
+      expect(existsSync(`public${file}`), file).toBe(true);
+    }
+    expect(page).toContain('href="/documents/program-evidence/one-dsd-equity-analysis-policy.pptx"');
+  });
+});
