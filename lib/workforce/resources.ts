@@ -41,13 +41,16 @@ export async function crossFamilyResources(family: string): Promise<CrossFamilyR
     ) x order by family`;
 }
 
+/** The most resources an area page lists. */
+export const AREA_RESOURCE_LIMIT = 60;
+
 export type AreaResource = { slug: string; title: string; summary: string; origin_unit: string | null; area_id: string };
 
 /**
  * What concerns an administration, office or division: the resources specifically about it (a division's own
  * material shows under its administration too), the reader's job family deepest first.
  */
-export async function areaResources(area: string, family: string | null, max = 60): Promise<AreaResource[]> {
+export async function areaResources(area: string, family: string | null, max = AREA_RESOURCE_LIMIT): Promise<AreaResource[]> {
   return sql()<AreaResource[]>`
     select r.slug, r.title, left(coalesce(r.summary, ''), 240) as summary, r.origin_unit, min(ra.area_id) as area_id
     from resource_areas ra
@@ -59,10 +62,20 @@ export async function areaResources(area: string, family: string | null, max = 6
     limit ${max}`;
 }
 
-/** How many resources each area holds, for the list of areas. */
-export async function areaCounts(): Promise<Map<string, number>> {
-  const rows = await sql()<Array<{ area_id: string; n: number }>>`select area_id, count(*)::int as n from resource_areas group by area_id`;
-  return new Map(rows.map(r => [r.area_id, r.n]));
+/**
+ * How many resources each area's page lists, for the list of areas. It counts exactly what areaResources shows:
+ * published, top-level, staff-visible resources of the area and its divisions, each once, up to the page's limit.
+ * (It used to count every mapping row, including archived and retired resources, so the numbers ran high.)
+ */
+export async function areaCounts(max = AREA_RESOURCE_LIMIT): Promise<Map<string, number>> {
+  const rows = await sql()<Array<{ area_id: string; n: number }>>`
+    select a.id as area_id, count(distinct r.id)::int as n
+    from org_areas a
+    join resource_areas ra on ra.area_id = a.id or ra.area_id in (select c.id from org_areas c where c.parent_id = a.id)
+    join resources r on r.id = ra.resource_id and r.status = 'published' and r.parent_id is null
+    where ${staffVisible(sql())}
+    group by a.id`;
+  return new Map(rows.map(r => [r.area_id, Math.min(r.n, max)]));
 }
 
 export type AreaCollection = { id: string; title: string; count: number };
