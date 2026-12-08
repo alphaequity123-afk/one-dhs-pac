@@ -1,0 +1,25 @@
+import { currentUnit, type UnitId } from "@/lib/unit";
+
+type Group = { title: string; links: Array<[string, string]> };
+
+/**
+ * Moved from the original One DSD app on 2026-12-07 and written for both sites. Owner decision 2026-11-22: the site
+ * map mirrors the menu and lists only live pages. Every address listed is a page of this application.
+ */
+export function siteMapGroups(unit: UnitId): Group[] {
+  const dsd = unit === "dsd";
+  return [
+    { title: "Start", links: [["Home", "/"], ["Your work", "/work"], ["Begin with equity", "/start"], ["How to use this site", "/user-guide"]] },
+    { title: "Learn", links: [["Learn", "/learn"], ["Tools for your work", "/learn/tools"], ["Equity Analysis Toolkit", "/learn/equity-toolkit"], ["Equity in everyday decisions", "/learn/equity-toolkit/curriculum"], ["People, Access and Culture in Practice", "/learn/equity-in-practice"], ["Disability services in practice", "/practice/disability"], ["Audio library", "/audio-library"]] },
+    { title: "Leadership", links: [[dsd ? "One DSD Leadership" : "One DHS Leadership", "/learn/leadership"], ["Leadership courses", "/learn/leadership/courses"], ["Simulations", "/learn/leadership/practice"], ["Areas of practice", "/learn/leadership/areas"], ["About this section", "/learn/leadership/about"]] },
+    { title: "Library and topics", links: [["Library", "/library"], ["Topics A–Z", "/topics"], ["Glossary", "/glossary"], ...(dsd ? [] : [["Across DHS", "/areas"]] as Array<[string, string]>)] },
+    { title: "Communities", links: [
+      dsd ? ["Minnesota Communities", "/minnesota-communities"] : ["Minnesota communities", "/library?collection=minnesota-communities"],
+      ["Prepare for a conversation", "/minnesota-communities/prepare"], ["Check your assumptions", "/minnesota-communities/assumptions"],
+      [currentUnit(unit).calendar, "/calendar"], [dsd ? "One DSD Culture Calendar by month" : "DHS Culture Calendar by month", "/minnesota-communities/calendar"],
+    ] },
+    { title: "Prepare and review a piece of work", links: [["Analysis toolkit", "/practice/analysis-toolkit"], ["Structural equity analysis", "/equity-review/structural"], ["Plan a legislatively required working group", "/equity-review/working-group-plan"], [dsd ? "ADSA goals planner" : "ADSA’s six equity goals", "/learn/equity-toolkit/goals"], ["Equity analysis for policy review", "/learn/equity-toolkit/policy-review"]] },
+    { title: "Help and information", links: [["Support", "/support"], ["Ask a question", "/ask"], ["About", "/about"], ...(dsd ? [["Program charter", "/program-foundation"]] as Array<[string, string]> : [])] },
+  ];
+}
+
