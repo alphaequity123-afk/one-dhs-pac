@@ -34,7 +34,7 @@ export function ProgramWalkthrough() {
     </ul>
     <p id="walkthrough-help">The walkthrough runs about four minutes in ten short chapters. Use the video controls to pause, adjust volume, hide or show captions, or view fullscreen. Every chapter is also written out below, with links to the pages it mentions.</p>
     <video ref={player} controls playsInline preload="none" width={1600} height={900} poster={`${media}/poster.png`}
-      style={{ width: "100%", height: "auto", background: "#003865" }} aria-label="One DSD People, Access and Culture program walkthrough"
+      style={{ width: "100%", height: "auto", background: "#003865" }} aria-label="A tour of One DSD People, Access and Culture"
       aria-describedby="walkthrough-help"
       onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }}
       onError={() => setMessage("The video could not be loaded. You can read the written walkthrough below or try loading the page again.")}>
@@ -42,7 +42,7 @@ export function ProgramWalkthrough() {
       <track kind="captions" srcLang="en" label="English" src={`${media}/captions.vtt`} default />
       Your browser cannot play this video. Read the written walkthrough below.
     </video>
-    <CaptionsBelow media={player} label="Program walkthrough" />
+    <CaptionsBelow media={player} label="Tour" />
     <p role="status" aria-live="polite">{message}</p>
     <nav aria-label="Walkthrough chapters"><h2>Choose a chapter</h2><ol className="walkthrough-chapters">
       {walkthrough.chapters.map(c => <li key={c.number}><button type="button" className="tool" onClick={() => void playFrom(c.start, c.title)}
