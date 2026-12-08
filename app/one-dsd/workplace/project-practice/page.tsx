@@ -4,6 +4,7 @@ import { projectPracticeBody } from "@/lib/workplace/project-practice-body";
 import { CurrentPracticeReading } from "@/components/current-practice-reading";
 import bookPractice from "@/lib/workplace/practice-pilot.json";
 import Link from "next/link";
+import { equityToolkitHref } from "@/lib/unit-redirects";
 import practice from "@/lib/workplace/project-practice.json";
 import { projectPracticeAskHref, projectPracticeSlug, projectPracticeSources } from "@/lib/workplace/project-practice-evidence";
 import { ResourceSources } from "@/components/resource-sources";
@@ -40,6 +41,6 @@ export default async function ProjectPracticePage() {
       <p>Proposed resource changes go to the application owner for review. Using a tool does not automatically change published content or establish that an approach worked.</p>
     </section>
     <section className="explore-tool"><h2>Keep exploring</h2><p>These program-authored book summaries offer additional perspectives; they are not the full books.</p><ul>{bookPractice.pilots.map(item => item.books[0]).map(book => <li key={book.id}><Link href={`/r/${book.resource_slug}`}>{book.title}</Link> — {book.authors}</li>)}</ul></section>
-    <p><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> · <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> · <Link href="/one-dsd/workplace/explore">Books into everyday practice</Link> · <Link href="/one-dsd/workplace/practice">More workplace practices</Link> · <Link href="/topics">Browse topics</Link></p>
+    <p><Link href={equityToolkitHref()}>Equity Analysis Toolkit</Link> · <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> · <Link href="/one-dsd/workplace/explore">Books into everyday practice</Link> · <Link href="/one-dsd/workplace/practice">More workplace practices</Link> · <Link href="/topics">Browse topics</Link></p>
   </div>;
 }
