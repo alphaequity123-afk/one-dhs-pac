@@ -64,6 +64,7 @@ export default function HomePage() {
       <div className="home-first"><ul className="home-doors">
         <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
         <li><Link href={home.secondDoor.href}><strong>{home.secondDoor.title}</strong><span>{home.secondDoor.text}</span></Link></li>
+        {unit.id === "dsd" ? <li><Link href="/walkthrough"><strong>Take the tour</strong><span>Four minutes on what's here and why it matters.</span></Link></li> : null}
       </ul></div>
       {unit.id === "dsd" ? <section className="pilot-section home-framework" aria-labelledby="inside-dsd-home"><h2 id="inside-dsd-home">Inside DSD</h2><p>Stories, ideas and connections from across our division.</p><Link className="pilot-secondary" href="/one-dsd/amplify/inside-dsd">Explore Inside DSD</Link></section> : null}
       <section className="pilot-section home-framework" aria-labelledby="framework-home"><h2 id="framework-home">Understanding into Action</h2><p>Use cultural understanding to listen, adapt, and follow through in everyday work.</p><Link className="pilot-secondary" href="/understanding-into-action">Explore the seven principles</Link></section>

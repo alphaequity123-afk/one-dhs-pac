@@ -125,8 +125,11 @@ first automatic deploy would create it with the wrong account and no settings.
 ```bash
 COMMON="--region=us-central1 --service-account=pac-run@PROJECT_ID.iam.gserviceaccount.com \
   --network=pac --subnet=pac-us-central1 --no-allow-unauthenticated --memory=2Gi --max-instances=2 --timeout=300"
-# Zone: reachable only from inside the network.
-gcloud run deploy one-dsd-pac-zone --image=IMAGE --ingress=internal --min-instances=1 $COMMON
+# Zone: open to any network but sign-in required; only pac-run may call it (binding below).
+# Not --ingress=internal: the front doors run with private-ranges-only egress (the network has no
+# Cloud NAT, and all-traffic would cut off outside services), so an internal-only zone answers every
+# fallback page "not found". Changed on the live service 2026-12-07.
+gcloud run deploy one-dsd-pac-zone --image=IMAGE --ingress=all --min-instances=1 $COMMON
 # Front doors: send all traffic through the network so they can reach the zone.
 gcloud run deploy one-dhs-pac-web --image=IMAGE --vpc-egress=all-traffic $COMMON
 gcloud run services add-iam-policy-binding one-dsd-pac-zone --region=us-central1 \
