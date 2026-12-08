@@ -14,6 +14,7 @@
 .inside-card { padding: 1.4rem; }
 .inside-card h3 { margin: .7rem 0; }
 .inside-ideas { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; padding: clamp(1.4rem, 3vw, 2.5rem); border: 1px solid #b5c9a6; border-radius: 8px; background: #f8fbf6; }
+.inside-ideas-single { grid-template-columns: 1fr; max-width: 48rem; }
 .inside-heard { padding: 1.3rem; border: 1px solid #b5c9a6; border-radius: 8px; background: white; }
 .inside-ideas button { padding: .8rem 1.1rem; border: 1px solid #b5c9a6; border-radius: 8px; background: #e9eee6; color: #4b5c47; }
 @media (max-width: 760px) { .inside-feature, .inside-ideas, .inside-grid { grid-template-columns: 1fr; } .inside-section-heading { display: block; } .inside-feature img { max-height: 300px; } }
