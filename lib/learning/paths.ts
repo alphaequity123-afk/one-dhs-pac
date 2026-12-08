@@ -68,7 +68,7 @@ const PATHS: LearningPath[] = [
   { id: "fund-services", title: "Review budgets, grants and contracts", summary: "Consider who can access funding, how requirements affect participation, and what the evidence shows about distribution.", families: ["finance-contracts", "executive", "policy-program"], steps: [
     { slug: "dc-l26-equity-in-grants-and-contracting", purpose: "Examine who can reach an opportunity and how requirements and review choices work." },
     { slug: "dc-l23-equity-in-rate-setting-and-budget-decisions", purpose: "Compare a proposed payment's distribution and identify missing evidence." },
-  ], practice: { href: "/practice/gp-7", title: "Analyze a funding proposal", purpose: "Organize alternatives, supporting evidence and open decisions for review." } },
+  ], practice: { href: "/practice/disability/funding", title: "Analyze a funding proposal", purpose: "Organize alternatives, supporting evidence and open decisions for review." } },
   { id: "engage-community", title: "Plan meaningful community engagement", summary: "Plan accessible opportunities for people to shape decisions and understand how their contributions will be used.", families: ["policy-program", "executive", "enterprise-services"], steps: [
     { slug: "ipe-15-stakeholder-partnership", purpose: "Examine who participates, when they enter the work and what partnership requires." },
     { slug: "dc-l43-meaningful-community-engagement-for-leaders", purpose: "Plan accessible contribution and a visible response to what people share." },
