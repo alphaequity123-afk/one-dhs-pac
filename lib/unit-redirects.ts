@@ -16,8 +16,8 @@ export const DHS_EQUITY_TOOLKIT = "/r/dhs-equity-analysis-toolkit";
  * One DHS counterpart is genuinely another page (/minnesota-communities, /program-foundation).
  */
 const DHS_ONLY: Array<[string, string]> = [
-  ["/equity-review", DHS_EQUITY_TOOLKIT],
-  ["/equity-review/toolkit", DHS_EQUITY_TOOLKIT],
+  ["/equity-review", "/learn/equity-toolkit"],
+  ["/equity-review/toolkit", "/learn/equity-toolkit"],
   ["/equity-policy", "/r/department-of-human-services-equity-policy-policy-summary"],
   ["/minnesota-communities", "/library?collection=minnesota-communities"],
   ["/program-foundation", "/user-guide"],
@@ -34,7 +34,7 @@ export function unitRedirects(unit: UnitId = unitId()): Redirect[] {
   return pairs.map(([source, destination]) => ({ source, destination, permanent: false }));
 }
 
-/** Where each site's Equity Analysis Toolkit link opens: the One DSD program's toolkit, or the department's toolkit on One DHS. */
-export function equityToolkitHref(unit: UnitId = unitId()) {
-  return unit === "dsd" ? "/learn/equity-toolkit" : DHS_EQUITY_TOOLKIT;
+/** Where each site's Equity Analysis Toolkit link opens. Since phase 1 (2026-12-08) both sites have their own toolkit page. */
+export function equityToolkitHref(_unit: UnitId = unitId()) {
+  return "/learn/equity-toolkit";
 }

@@ -24,6 +24,8 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
       { href: "/start", label: "Begin with equity" },
       { href: "/user-guide", label: "How to use this site" },
       { href: "/support", label: "Support" },
+      { href: "/about", label: "About" },
+      { href: "/site-map", label: "Site map" },
     ],
   },
   dsd: {

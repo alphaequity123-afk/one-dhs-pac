@@ -16,8 +16,8 @@ const target = (unit: "dhs" | "dsd", path: string) => unitRedirects(unit).find(r
 
 describe("site addresses that would fall through to the One DSD program", () => {
   it("sends One DHS readers to One DHS pages", () => {
-    expect(target("dhs", "/equity-review")).toBe(DHS_EQUITY_TOOLKIT);
-    expect(target("dhs", "/equity-review/toolkit")).toBe(DHS_EQUITY_TOOLKIT);
+    expect(target("dhs", "/equity-review")).toBe("/learn/equity-toolkit");
+    expect(target("dhs", "/equity-review/toolkit")).toBe("/learn/equity-toolkit");
     expect(target("dhs", "/equity-policy")).toBe("/r/department-of-human-services-equity-policy-policy-summary");
     expect(target("dhs", "/minnesota-communities")).toBe("/library?collection=minnesota-communities");
     expect(target("dhs", "/program-foundation")).toBe("/user-guide");
@@ -52,10 +52,10 @@ describe("site addresses that would fall through to the One DSD program", () => 
     expect(dsd.some(r => r.source === "/trainings" && r.destination === "/learn")).toBe(true);
   });
   it("points the fairness task and toolkit links at each unit's toolkit", () => {
-    expect(equityToolkitHref("dhs")).toBe(DHS_EQUITY_TOOLKIT);
+    expect(equityToolkitHref("dhs")).toBe("/learn/equity-toolkit");
     expect(equityToolkitHref("dsd")).toBe("/learn/equity-toolkit");
     const pick = (id: "dhs" | "dsd") => finderTasks(currentUnit(id)).find(t => t.id === "decision")!.picks[0].href;
-    expect(pick("dhs")).toBe(DHS_EQUITY_TOOLKIT);
+    expect(pick("dhs")).toBe("/learn/equity-toolkit");
     expect(pick("dsd")).toBe("/learn/equity-toolkit");
   });
   it("links both calendars to the full calendar, which is now a page of this application", () => {
