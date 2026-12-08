@@ -1,4 +1,5 @@
 import { PageBand, splitLead } from "@/components/page-band";
+import { isPortedLesson } from "@/lib/courses/catalog";
 import { resourceReferences } from "@/lib/kb/resource-references";
 import { ResourceSources } from "@/components/resource-sources";
 import { EngagementContext } from "@/components/engagement-context";
@@ -107,7 +108,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     <ResourceSources references={resourceReferences(resource)} />
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
-      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p>{child.kind === "lesson" && child.legacy_href && isPortedLesson(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
     </> : null}
     {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>

@@ -1,0 +1,61 @@
+/* Course and lesson pages moved from the original One DSD app (zone retirement phase 2 part B, 2026-12-07). They use the
+   shared layout and theme; only course-specific layout is here. Courses in the newer lesson structure use rise.css. */
+.course-page { padding-bottom: 3rem; }
+.course-page--rise .rise-cover-photo:not(img) { display: none; }
+.course-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin: 1rem 0 2rem; }
+.course-hero h1 { margin: .3rem 0 .8rem; }
+.course-cover img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+.course-duration { color: var(--muted); }
+.course-resume { margin: 1rem 0; }
+.course-intro, .course-outcomes { margin: 2rem 0; padding: 1.2rem; border: 1px solid var(--line); border-left: 5px solid var(--blue, #003865); }
+.course-intro h2, .course-outcomes h2 { margin-top: 0; }
+.course-audio { width: 100%; max-width: 36rem; }
+.course-media-note { padding: .6rem .8rem; background: #f4f7f9; border-left: 4px solid #637f90; }
+.course-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.course-outline { padding-left: 1.6rem; }
+.course-outline li { padding: .8rem 0; border-bottom: 1px solid var(--line); max-width: 52rem; }
+.course-outline h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
+.course-outline p { margin: .2rem 0; }
+.course-more { border-block: 1px solid var(--line); padding: .8rem 0; margin: 1.2rem 0; max-width: 52rem; }
+.course-more summary { font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.course-credit { color: var(--muted); font-size: .95rem; max-width: 52rem; margin-top: 2rem; }
+.course-lesson-layout { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 2rem; align-items: start; }
+.course-lesson { max-width: 52rem; }
+.course-lesson h1 { margin: .3rem 0 .8rem; }
+.course-lesson figure { margin: 1.5rem 0; }
+.course-lesson figure img { display: block; max-width: 100%; height: auto; }
+.course-lesson figcaption, .course-image-note { color: var(--muted); font-size: .95rem; }
+.course-lesson details { border-bottom: 1px solid var(--line); padding: .5rem 0; }
+.course-lesson summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.course-statement { margin: 1.5rem 0; padding: 1rem 1.2rem; background: #f4f7f9; border-left: 5px solid var(--blue, #003865); font-size: 1.1rem; }
+.course-check { margin: 1.5rem 0; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: .3rem; }
+.course-check legend { font-weight: 600; padding: 0 .3rem; }
+.course-choice { display: flex; gap: .75rem; align-items: baseline; padding: .5rem 0; cursor: pointer; }
+.course-choice .course-rich > :first-child { margin-top: 0; }
+.course-sort { display: grid; gap: .4rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.course-sort select { min-height: 44px; max-width: 24rem; padding: .4rem; font: inherit; }
+.course-buttons { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1rem 0; }
+.course-buttons button, .course-lesson section > button { min-height: 44px; }
+.course-tablist { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
+.course-tablist [role="tab"] { min-height: 44px; padding: .4rem .9rem; border: 1px solid #637f90; background: #fff; border-radius: .3rem; font: inherit; cursor: pointer; }
+.course-tablist [role="tab"][aria-selected="true"] { background: var(--blue, #003865); color: #fff; border-color: var(--blue, #003865); }
+.course-timeline { padding-left: 1.4rem; }
+.course-finish { margin: 2rem 0; padding: 1.2rem; border: 1px solid var(--line); }
+.course-finish h2 { margin-top: 0; }
+.course-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: 2rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.course-pager a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.course-lesson-list ol { padding-left: 1.4rem; }
+.course-lesson-list li { margin: .4rem 0; }
+.course-lesson-list a[aria-current="page"] { font-weight: 700; }
+.course-video { margin: 0 0 1.5rem; }
+.course-video video { display: block; width: 100%; background: #000; }
+.rise-pager { display: flex; flex-direction: column; gap: 1rem; }
+.rise .sr-only, .course-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 800px) {
+  .course-hero, .course-lesson-layout { grid-template-columns: 1fr; }
+  .course-cover { order: -1; }
+}
+@media print {
+  .course-resume, .course-pager, .course-buttons, .course-lesson-list { display: none; }
+  .course-more, .course-lesson details { display: block; }
+}

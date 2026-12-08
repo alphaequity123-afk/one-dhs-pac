@@ -62,10 +62,16 @@ export function presignGet(config: BucketConfig, key: string, expiresSeconds = 3
 
 const KEY = /^[a-z0-9-]+\/v\d+\/(video\.mp4|audio\.mp3|poster\.png|captions\.vtt|transcript\.txt|chapters\.json)$/;
 
+/**
+ * Media moved from the original One DSD app keep their original path under zone/ (data/courses/media-manifest.json,
+ * lib/media/course-media.ts). Every segment starts with a letter, digit or underscore, so ".." cannot appear.
+ */
+const ZONE_KEY = /^zone\/(?:images|learning|learning-media|audio|videos)(?:\/[A-Za-z0-9_][A-Za-z0-9_.-]*)+\.(?:mp3|mp4|m4a|webm|vtt|webp|jpg|jpeg|png|svg|gif)$/i;
+
 /** Only course media files of the known shapes may be requested. */
 export function mediaKey(segments: string[]): string | null {
   const key = segments.join("/");
-  return KEY.test(key) ? key : null;
+  return KEY.test(key) || ZONE_KEY.test(key) ? key : null;
 }
 
 export const TEXT_TYPES: Record<string, string> = {

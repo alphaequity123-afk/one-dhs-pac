@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     // Ask reads attached PDFs with pdf.js, which loads its worker file at run time.
     "/api/ask-attachment": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
     "/api/downloads/r/[slug]": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf", "./node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION"],
+    // Course pages moved from the original One DSD app read their course files at run time (lib/courses/catalog.ts).
+    "/courses/[courseId]": ["./data/courses/packs/*.json", "./data/courses/rise/*.json"],
+    "/courses/[courseId]/[lessonId]": ["./data/courses/packs/*.json", "./data/courses/rise/*.json"],
   },
   async rewrites() {
     const zone = dsdZoneRewrites(process.env.DHS_DSD_ZONE_ORIGIN);
