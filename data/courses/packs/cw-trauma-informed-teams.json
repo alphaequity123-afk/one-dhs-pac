@@ -1,0 +1,596 @@
+{
+ "id": "cw-trauma-informed-teams",
+ "title": "Trauma-Informed Practice for Teams and Leaders",
+ "seriesLabel": "Culture and Well-Being · Advanced",
+ "summary": "Apply the six principles of a trauma-informed approach to how a division runs its spaces, processes and meetings, and support staff who are exposed to others' trauma every day.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cw-trauma-informed-teams.webp",
+  "alt": "A program manager, a case manager and a county partner from the recurring cast stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cw-trauma-informed-teams/episode.mp3?v=05816b06403c",
+  "transcript": "A Lobby Like a Police Station\n\nJohn: A county partner tells a program manager that families describe the lobby as like a police station. The security check is required, and several families have left before their interviews.\n\nKelly: So the check stays. The question is everything around it. SAMHSA's trauma-informed approach has six principles: safety, trustworthiness and transparency, peer support, collaboration, empowerment and choice, and attention to cultural, historical and gender issues.\n\nJohn: Run the lobby through those, and you get practical ideas. A sign that explains why the check exists. A greeting before the screening, not after. A place to wait that doesn't feel like a holding area.\n\nKelly: None of that weakens security. It just stops security from being the first and only message.\n\nKelly: Here's the appointment letter a case manager is asked to revise. You must appear at the office on the date below. Failure to appear will result in case closure.\n\nJohn: Accurate. And frightening, if you've had bad experiences with systems.\n\nKelly: Keep the facts and change the stance. Lead with what the appointment is for, offer a way to reschedule and say who to call. The consequence can still be there, stated plainly, near the end.\n\nJohn: Now the staff side. A team handled a child fatality review this week. Several people were closely involved. The program manager wants to respond.\n\nKelly: Secondary traumatic stress is real. The National Child Traumatic Stress Network describes it as the emotional duress that results when a person hears about the firsthand trauma experiences of another.\n\nJohn: So a cheerful team lunch isn't the answer.\n\nKelly: Not on its own. Acknowledge what happened, offer some flexibility with the next few days, and remind people about the Employee Assistance Program, which is confidential. Then check in again next week, not just once.\n\nJohn: Last one is mine to lead. A leadership meeting will cover a staff assault from last month. Some people in the room were there when it happened.\n\nKelly: Tell people beforehand what will be discussed, so nobody is surprised. Say at the start that stepping out is fine. Keep the focus on what the division is changing, not on reliving the details.\n\nJohn: Choice and transparency again.\n\nKelly: Exactly. The six principles work for staff as much as for families. That's the heart of this course.\n",
+  "seconds": 136.03,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Describe a trauma-informed approach using SAMHSA's four Rs: realize, recognize, respond and resist re-traumatization.",
+   "Walk through a client process step by step using three questions: is it safe, is it clear, is there a choice?",
+   "Describe secondary traumatic stress as a known effect of hearing about others' trauma.",
+   "Share agendas ahead of time, especially when hard topics will come up."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "For your next meeting that includes a difficult topic, send the agenda ahead, flag the topic and write the opening sentence you will use."
+ },
+ "lessons": [
+  {
+   "id": "cw-trauma-informed-teams-1",
+   "number": 1,
+   "title": "What a trauma-informed approach means",
+   "summary": "Describe a trauma-informed approach using SAMHSA's four Rs: realize, recognize, respond and resist re-traumatization.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe a trauma-informed approach using SAMHSA's four Rs: realize, recognize, respond and resist re-traumatization.",
+    "objectives": [
+     "Describe a trauma-informed approach using SAMHSA's four Rs: realize, recognize, respond and resist re-traumatization.",
+     "Name SAMHSA's six key principles of a trauma-informed approach.",
+     "Explain why leaders' choices about spaces, policies and schedules matter most.",
+     "Distinguish a trauma-informed approach from trauma-specific treatment."
+    ],
+    "takeaways": [
+     "Many of the people we serve, and many of our own staff, carry the effects of trauma.",
+     "SAMHSA names six key principles: safety; trustworthiness and transparency; peer support; collaboration and mutuality; empowerment, voice and choice; and cultural, historical and gender issues.",
+     "A trauma-informed approach is different from trauma-specific treatment.",
+     "Leaders matter most here because they decide most of the conditions: how a lobby is arranged, how a letter is worded, how much time staff have between intense cases."
+    ],
+    "evidence": "Read SAMHSA's six principles. For each, write one place in your division where it is already practiced and one where it is missing.",
+    "appliedNextStep": "Read SAMHSA's six principles. For each, write one place in your division where it is already practiced and one where it is missing."
+   },
+   "scenario": {
+    "context": "Practice case: The county partner tells the program manager that families describe the lobby as \"like a police station.\" The security check is required, and several families have left before their interviews.",
+    "prompt": "What should the program manager do?",
+    "options": [
+     {
+      "label": "Explain that the security setup is required.",
+      "response": "It may be required, and the explanation leaves families' experience unchanged.",
+      "recommended": false
+     },
+     {
+      "label": "Walk through the lobby with the county partner and two parents, and ask what would help them feel safer within the security rules.",
+      "response": "This uses collaboration and choice, and finds changes that can work within security rules.",
+      "recommended": true
+     },
+     {
+      "label": "Order new lobby furniture right away.",
+      "response": "It may help, and it skips asking the people affected what matters most.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Where in your division might a person feel least safe? How would you find out?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "What a trauma-informed approach means",
+     "body": "<p>Many of the people we serve, and many of our own staff, carry the effects of trauma. SAMHSA, the federal Substance Abuse and Mental Health Services Administration, describes a trauma-informed approach as one that realizes how widespread trauma is, recognizes its signs in clients, families and staff, responds by building that knowledge into policies, procedures and practices, and actively seeks to resist re-traumatization.</p><p>SAMHSA names six key principles: safety; trustworthiness and transparency; peer support; collaboration and mutuality; empowerment, voice and choice; and cultural, historical and gender issues. SAMHSA stresses that these are principles, not a fixed set of procedures. They can guide any setting, from a lobby to a leadership meeting.</p><p>A trauma-informed approach is different from trauma-specific treatment. It does not require knowing anyone's history, and leaders are not asked to diagnose anyone. It is a way to set up work so it does less harm and helps people take in the help being offered.</p><p>Leaders matter most here because they decide most of the conditions: how a lobby is arranged, how a letter is worded, how much time staff have between intense cases. Policies, spaces and schedules can calm people or put them on alert. People cannot take in help while they feel threatened.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "A trauma-informed approach realizes, recognizes, responds and resists re-traumatization. Leaders shape it through spaces, policies and schedules."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Trauma-informed approach",
+       "back": "Realizes how widespread trauma is, recognizes its signs, responds through policies and practices, and resists re-traumatization."
+      },
+      {
+       "front": "Six principles (SAMHSA)",
+       "back": "Safety; trustworthiness and transparency; peer support; collaboration and mutuality; empowerment, voice and choice; cultural, historical and gender issues."
+      },
+      {
+       "front": "Three process questions",
+       "back": "Is it safe? Is it clear? Is there a choice?"
+      },
+      {
+       "front": "Secondary traumatic stress",
+       "back": "Emotional duress from hearing about another person's firsthand trauma. A known effect of the work, not a weakness."
+      },
+      {
+       "front": "Trauma-informed vs. trauma-specific",
+       "back": "A trauma-informed approach shapes how an organization works. Trauma-specific services treat the effects of trauma and are delivered by clinicians."
+      },
+      {
+       "front": "Meeting habits",
+       "back": "Share agendas ahead, flag hard topics, say what will be covered and let people step out without explaining."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-trauma-informed-teams-1.webp",
+     "alt": "The program manager, a woman with locs in a coral blouse, stands beside the county partner, a man with glasses in a sage shirt.",
+     "caption": "The program manager and the county partner."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The county partner tells the program manager that families describe the lobby as \"like a police station.\" The security check is required, and several families have left before their interviews.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Read SAMHSA's six principles. For each, write one place in your division where it is already practiced and one where it is missing.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Where in your division might a person feel least safe? How would you find out?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-trauma-informed-teams-1-check",
+     "question": "Which is one of SAMHSA's six key principles of a trauma-informed approach?",
+     "options": [
+      {
+       "text": "Empowerment, voice and choice.",
+       "correct": true
+      },
+      {
+       "text": "Mandatory disclosure of trauma history.",
+       "correct": false
+      },
+      {
+       "text": "Strict uniformity in every interaction.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The six principles are safety; trustworthiness and transparency; peer support; collaboration and mutuality; empowerment, voice and choice; and cultural, historical and gender issues. A trauma-informed approach never requires people to disclose their history.",
+     "feedbackIncorrect": "The six principles are safety; trustworthiness and transparency; peer support; collaboration and mutuality; empowerment, voice and choice; and cultural, historical and gender issues. A trauma-informed approach never requires people to disclose their history."
+    }
+   ],
+   "objectives": [
+    "Describe a trauma-informed approach using SAMHSA's four Rs: realize, recognize, respond and resist re-traumatization.",
+    "Name SAMHSA's six key principles of a trauma-informed approach.",
+    "Explain why leaders' choices about spaces, policies and schedules matter most.",
+    "Distinguish a trauma-informed approach from trauma-specific treatment."
+   ]
+  },
+  {
+   "id": "cw-trauma-informed-teams-2",
+   "number": 2,
+   "title": "Reviewing a process through the principles",
+   "summary": "Walk through a client process step by step using three questions: is it safe, is it clear, is there a choice?",
+   "minutes": 12,
+   "learning": {
+    "objective": "Walk through a client process step by step using three questions: is it safe, is it clear, is there a choice?",
+    "objectives": [
+     "Walk through a client process step by step using three questions: is it safe, is it clear, is there a choice?",
+     "Rewrite a letter so it is clear, calm and offers a choice where one exists.",
+     "Involve people who use the process in the review.",
+     "Name history and culture as part of how a process feels to people."
+    ],
+    "takeaways": [
+     "Pick one process, such as a client's first visit, and walk through it step by step.",
+     "Letters are a common place to start.",
+     "Involve people who use the process.",
+     "SAMHSA's sixth principle asks organizations to address cultural, historical and gender issues."
+    ],
+    "evidence": "Choose one client process or staff routine. Walk through it with the three questions, ideally with someone who uses it, and list two changes.",
+    "appliedNextStep": "Choose one client process or staff routine. Walk through it with the three questions, ideally with someone who uses it, and list two changes."
+   },
+   "scenario": {
+    "context": "Practice case: The case manager is asked to help revise the standard appointment letter. It currently reads: \"You must appear at the office on the date below. Failure to appear will result in case closure.\"",
+    "prompt": "Which revision best applies the principles?",
+    "options": [
+     {
+      "label": "Keep the letter as is, since it is legally accurate.",
+      "response": "Accuracy matters, and this wording puts people on alert and offers no choice.",
+      "recommended": false
+     },
+     {
+      "label": "\"We have scheduled your interview for the date below. If that time does not work, call us to choose another. If we do not hear from you, your case may close, so please contact us either way.\"",
+      "response": "This keeps the requirement and the consequence, explains what to do and offers a real choice. Have the responsible office confirm any required wording before use.",
+      "recommended": true
+     },
+     {
+      "label": "Remove the information about case closure so the letter feels friendlier.",
+      "response": "Friendlier, and it removes information families need to protect their case. Transparency is one of the six principles.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Which step in your division's client process would feel hardest if you were walking through it for the first time?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Reviewing a process through the principles",
+     "body": "<p>Pick one process, such as a client's first visit, and walk through it step by step. At each step, ask three questions. Is it safe, physically and emotionally? Is it clear what is happening and what comes next? Is there a choice, even a small one? The answers often point to changes that cost little: a calmer greeting, a clear sign, a choice of interview room or time.</p><p>Letters are a common place to start. \"You must appear at the office on the date below. Failure to appear will result in case closure.\" is accurate and alarming. A trauma-informed version keeps the requirement and changes the tone: \"We have scheduled your interview for the date below. If that time does not work, call us to choose another. If we do not hear from you, your case may close, so please contact us either way.\" Required wording and appeal rights still stay in.</p><p>Involve people who use the process. Staff at the front desk and families who have been through it know where it feels harsh. SAMHSA's principle of collaboration and mutuality means designing with people, not only for them.</p><p>SAMHSA's sixth principle asks organizations to address cultural, historical and gender issues. Trauma is shaped by racism, ableism, colonization and other harms, including harms that public systems have caused. Naming that history helps explain why a process that feels routine to staff can feel threatening to others.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "At each step ask: Is it safe? Is it clear? Is there a choice? Keep required wording, and change the tone."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-trauma-informed-teams-2.webp",
+     "alt": "The case manager, a woman in a royal blue blouse, stands with an open-handed gesture.",
+     "caption": "The case manager."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The case manager is asked to help revise the standard appointment letter. It currently reads: \"You must appear at the office on the date below. Failure to appear will result in case closure.\"</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Choose one client process or staff routine. Walk through it with the three questions, ideally with someone who uses it, and list two changes.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Which step in your division's client process would feel hardest if you were walking through it for the first time?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-trauma-informed-teams-2-check",
+     "question": "When revising a required notice to be trauma-informed, what should stay the same?",
+     "options": [
+      {
+       "text": "The exact tone and wording.",
+       "correct": false
+      },
+      {
+       "text": "Required information, such as deadlines, consequences and appeal rights.",
+       "correct": true
+      },
+      {
+       "text": "Nothing; everything can be changed.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "A trauma-informed revision changes tone, clarity and choice while keeping the information people need to protect their rights. Confirm required wording with the responsible office.",
+     "feedbackIncorrect": "A trauma-informed revision changes tone, clarity and choice while keeping the information people need to protect their rights. Confirm required wording with the responsible office."
+    }
+   ],
+   "objectives": [
+    "Walk through a client process step by step using three questions: is it safe, is it clear, is there a choice?",
+    "Rewrite a letter so it is clear, calm and offers a choice where one exists.",
+    "Involve people who use the process in the review.",
+    "Name history and culture as part of how a process feels to people."
+   ]
+  },
+  {
+   "id": "cw-trauma-informed-teams-3",
+   "number": 3,
+   "title": "Secondary traumatic stress and supporting staff",
+   "summary": "Describe secondary traumatic stress as a known effect of hearing about others' trauma.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe secondary traumatic stress as a known effect of hearing about others' trauma.",
+    "objectives": [
+     "Describe secondary traumatic stress as a known effect of hearing about others' trauma.",
+     "Recognize common signs without diagnosing anyone.",
+     "Offer support after an intense event that gives staff real choices.",
+     "Build supervision that includes how people are doing, not only what they did."
+    ],
+    "takeaways": [
+     "Staff who hear about trauma every day can be affected by it.",
+     "Leaders can reduce the impact.",
+     "Choice matters here too.",
+     "SAMHSA's resources for crisis counselors describe compassion fatigue and practical self-care, and they also place responsibility on organizations and supervisors."
+    ],
+    "evidence": "Write a short plan your division can use after an intense event: who offers a debrief, what lighter options are possible and how people are reminded of support.",
+    "appliedNextStep": "Write a short plan your division can use after an intense event: who offers a debrief, what lighter options are possible and how people are reminded of support."
+   },
+   "scenario": {
+    "context": "Practice case: The supervisor's team handled a child fatality review this week. Several people were closely involved. The program manager wants to respond.",
+    "prompt": "What should the program manager do?",
+    "options": [
+     {
+      "label": "Send a thank-you email.",
+      "response": "Thanks matter, and an email alone may not reach what people are carrying.",
+      "recommended": false
+     },
+     {
+      "label": "Offer a facilitated debrief, lighter assignments for a few days where possible and a reminder about the Employee Assistance Program, with each one optional.",
+      "response": "This treats the effect of the work as real and gives people choices about support.",
+      "recommended": true
+     },
+     {
+      "label": "Ask the supervisor to check that everyone is okay.",
+      "response": "Delegating care is reasonable, and the supervisor was exposed too and may need support as well.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "After the hardest day in your division this year, what support did people receive? What would you add next time?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Secondary traumatic stress and supporting staff",
+     "body": "<p>Staff who hear about trauma every day can be affected by it. The National Child Traumatic Stress Network describes secondary traumatic stress as the emotional duress that results when a person hears about the firsthand trauma experiences of another. Signs it lists include hypervigilance, avoidance of clients, sleeplessness, chronic exhaustion, anger and cynicism. It is a known result of the work, not a weakness.</p><p>Leaders can reduce the impact. Debrief after hard calls or events, with a skilled facilitator when the event was severe. Give people time between intense cases where the work allows it. Make sure supervision includes how people are doing, not only what they did. Remind people of support such as LifeMatters, the state Employee Assistance Program, without pressing anyone to use it.</p><p>Choice matters here too. Some people want to talk after a hard event; others want space or a lighter day. Offering options respects that difference. Delegating care to a supervisor is reasonable, and remember that the supervisor was often exposed as well.</p><p>SAMHSA's resources for crisis counselors describe compassion fatigue and practical self-care, and they also place responsibility on organizations and supervisors. Individual self-care is part of the answer. How the work is organized is the larger part.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Secondary traumatic stress is a known result of the work. Offer debriefs, time and choices, and include well-being in supervision."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-trauma-informed-teams-3.webp",
+     "alt": "The program manager, a woman with locs in a coral blouse, stands beside the supervisor, a man in a maroon polo shirt.",
+     "caption": "The program manager and the supervisor."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The supervisor's team handled a child fatality review this week. Several people were closely involved. The program manager wants to respond.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write a short plan your division can use after an intense event: who offers a debrief, what lighter options are possible and how people are reminded of support.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>After the hardest day in your division this year, what support did people receive? What would you add next time?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-trauma-informed-teams-3-check",
+     "question": "How does the National Child Traumatic Stress Network describe secondary traumatic stress?",
+     "options": [
+      {
+       "text": "A personal weakness that affects people who are not suited to the work.",
+       "correct": false
+      },
+      {
+       "text": "A diagnosis that supervisors should assign to staff who seem stressed.",
+       "correct": false
+      },
+      {
+       "text": "Emotional duress that results when a person hears about the firsthand trauma experiences of another.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "Secondary traumatic stress is a known effect of the work. It is not a weakness, and leaders do not diagnose anyone. Their role is to organize the work and offer support.",
+     "feedbackIncorrect": "Secondary traumatic stress is a known effect of the work. It is not a weakness, and leaders do not diagnose anyone. Their role is to organize the work and offer support."
+    }
+   ],
+   "objectives": [
+    "Describe secondary traumatic stress as a known effect of hearing about others' trauma.",
+    "Recognize common signs without diagnosing anyone.",
+    "Offer support after an intense event that gives staff real choices.",
+    "Build supervision that includes how people are doing, not only what they did."
+   ]
+  },
+  {
+   "id": "cw-trauma-informed-teams-4",
+   "number": 4,
+   "title": "Trauma-informed leadership in meetings",
+   "summary": "Share agendas ahead of time, especially when hard topics will come up.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Share agendas ahead of time, especially when hard topics will come up.",
+    "objectives": [
+     "Share agendas ahead of time, especially when hard topics will come up.",
+     "Open a difficult discussion by saying what will be covered and why.",
+     "Let people step out without explaining.",
+     "Address safety issues directly rather than avoiding them."
+    ],
+    "takeaways": [
+     "Meetings can apply the same principles.",
+     "Open a difficult discussion by saying what will be covered, why and what will happen next.",
+     "Avoiding hard topics is not trauma-informed.",
+     "Small habits add up."
+    ],
+    "evidence": "For your next meeting that includes a difficult topic, send the agenda ahead, flag the topic and write the opening sentence you will use.",
+    "appliedNextStep": "For your next meeting that includes a difficult topic, send the agenda ahead, flag the topic and write the opening sentence you will use."
+   },
+   "scenario": {
+    "context": "Practice case: A leadership meeting will cover a staff assault that happened last month. Some attendees were present when it happened. The program manager is leading the meeting.",
+    "prompt": "How should the program manager open?",
+    "options": [
+     {
+      "label": "Go straight to the details.",
+      "response": "Efficient, and it can catch people off guard.",
+      "recommended": false
+     },
+     {
+      "label": "Say what will be discussed, why, what will happen next and that anyone can step out without explaining.",
+      "response": "Transparency and choice let people take part without being overwhelmed, and the safety issue still gets addressed.",
+      "recommended": true
+     },
+     {
+      "label": "Skip the topic to avoid upsetting anyone.",
+      "response": "Avoidance leaves people without answers and the safety issue unaddressed.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think of a meeting where a hard topic came up without warning. What would have helped people take part?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Trauma-informed leadership in meetings",
+     "body": "<p>Meetings can apply the same principles. Share agendas ahead of time so people know what is coming. When hard material will be discussed, such as a serious incident, a death or an assault, say so in advance. Transparency lets people prepare.</p><p>Open a difficult discussion by saying what will be covered, why and what will happen next. Let people know they can step out without explaining. Most will stay. Knowing they can leave helps them stay present.</p><p>Avoiding hard topics is not trauma-informed. Skipping a discussion of a staff assault to avoid upsetting people leaves them without answers and leaves the safety issue unaddressed. The principle of safety includes acting on risks, through the agency's workplace safety processes.</p><p>Small habits add up. Start and end on time. Leave space for questions. Follow up in writing so people do not have to remember everything they heard in a hard moment. Everyone can treat people with care; leaders control the spaces, policies and schedules, so a trauma-informed division depends most on their choices.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Say what will be covered and why, let people step out without explaining, and address safety directly."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-trauma-informed-teams-4.webp",
+     "alt": "Three colleagues stand together: the program manager in a coral blouse, a colleague wearing a mauve hijab and a colleague in a navy polo shirt.",
+     "caption": "A leadership meeting."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: A leadership meeting will cover a staff assault that happened last month. Some attendees were present when it happened. The program manager is leading the meeting.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>For your next meeting that includes a difficult topic, send the agenda ahead, flag the topic and write the opening sentence you will use.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think of a meeting where a hard topic came up without warning. What would have helped people take part?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-trauma-informed-teams-4-check",
+     "question": "Which opening best applies trauma-informed principles to a meeting about a serious incident?",
+     "options": [
+      {
+       "text": "\"Today we'll review last month's incident and the safety changes that follow. You're welcome to step out at any point without explaining.\"",
+       "correct": true
+      },
+      {
+       "text": "\"Let's get into the details right away so we don't waste time.\"",
+       "correct": false
+      },
+      {
+       "text": "\"We'll skip that topic today so no one gets upset.\"",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Saying what will be covered and offering choice reflects transparency and empowerment. Avoiding the topic leaves the safety issue unresolved.",
+     "feedbackIncorrect": "Saying what will be covered and offering choice reflects transparency and empowerment. Avoiding the topic leaves the safety issue unresolved."
+    }
+   ],
+   "objectives": [
+    "Share agendas ahead of time, especially when hard topics will come up.",
+    "Open a difficult discussion by saying what will be covered and why.",
+    "Let people step out without explaining.",
+    "Address safety issues directly rather than avoiding them."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Trauma-Informed Practice for Teams and Leaders: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Apply the six principles of a trauma-informed approach to how a division runs its spaces, processes and meetings, and support staff who are exposed to others' trauma every day.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "For your next meeting that includes a difficult topic, send the agenda ahead, flag the topic and write the opening sentence you will use."
+  },
+  "sections": [
+   {
+    "heading": "Walk a process",
+    "items": [
+     "Is it safe, physically and emotionally?",
+     "Is it clear what is happening and what comes next?",
+     "Is there a choice, even a small one?",
+     "Who uses this process, and have we asked them?"
+    ]
+   },
+   {
+    "heading": "Rewrite a letter",
+    "items": [
+     "Keep required information, deadlines and appeal rights.",
+     "Say what will happen and what the person can do.",
+     "Offer a choice where one exists.",
+     "Confirm required wording with the responsible office."
+    ]
+   },
+   {
+    "heading": "After an intense event",
+    "items": [
+     "Offer a facilitated debrief.",
+     "Offer lighter assignments where possible.",
+     "Remind people about LifeMatters without pressure.",
+     "Check on the supervisor too."
+    ]
+   },
+   {
+    "heading": "Meetings with hard topics",
+    "items": [
+     "Share the agenda ahead and flag the topic.",
+     "Open with what, why and what comes next.",
+     "Let people step out without explaining.",
+     "Follow up in writing."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "For your next meeting that includes a difficult topic, send the agenda ahead, flag the topic and write the opening sentence you will use.",
+     "Think of a meeting where a hard topic came up without warning. What would have helped people take part?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "SAMHSA — Concept of Trauma and Guidance for a Trauma-Informed Approach (HHS Publication SMA14-4884, 2014)",
+   "note": "Defines a trauma-informed approach, the four Rs and the six key principles, and distinguishes it from trauma-specific treatment.",
+   "href": "https://library.samhsa.gov/product/samhsas-concept-trauma-and-guidance-trauma-informed-approach/sma14-4884"
+  },
+  {
+   "title": "SAMHSA — Practical Guide for Implementing a Trauma-Informed Approach (PEP23-06-05-005, 2023)",
+   "note": "SAMHSA's 2023 guide that builds on the 2014 concept paper with implementation guidance for organizations.",
+   "href": "https://library.samhsa.gov/product/practical-guide-implementing-trauma-informed-approach/pep23-06-05-005"
+  },
+  {
+   "title": "National Child Traumatic Stress Network — Secondary Traumatic Stress for Child-Serving Professionals (fact sheet)",
+   "note": "Describes secondary traumatic stress, who is at risk, signs and organizational and individual strategies.",
+   "href": "https://www.nctsn.org/sites/default/files/resources/fact-sheet/secondary_traumatic_stress_child_serving_professionals.pdf"
+  },
+  {
+   "title": "SAMHSA — Compassion Fatigue and Self-care Resources for Crisis Counselors",
+   "note": "Describes compassion fatigue and practical support for crisis counselors and supervisors.",
+   "href": "https://www.samhsa.gov/technical-assistance/dtac/ccp/self-care"
+  },
+  {
+   "title": "MMB: Lifestyle Benefits and counseling FAQ",
+   "note": "Describes LifeMatters, the state Employee Assistance Program, its voluntary and confidential support and stated exceptions.",
+   "href": "https://mn.gov/mmb/segip/life-and-well-being/help-with-everyday-life/faq.jsp"
+  }
+ ]
+}

@@ -1,0 +1,699 @@
+{
+ "id": "ls-10-empowering",
+ "title": "Empowering leadership and equity",
+ "eyebrow": "Leadership styles and equity",
+ "presentation": "video",
+ "reviewed": "2026-11-28",
+ "summary": "How handing over real authority grows people and improves service, and why it matters who gets trusted and what backing comes with it.",
+ "description": [
+  "On the curriculum's scale, this style is a strong foundation, used with care. It advances equity when trust and backing are shared fairly.",
+  "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cn-navigators-and-system-change.webp",
+  "alt": "Three colleagues standing together, ready to talk."
+ },
+ "outcomes": [
+  "Describe empowering leadership and how it differs from leaving people alone.",
+  "Explain how real authority opens paths to advancement.",
+  "Notice uneven trust and assignments that set people up to fail.",
+  "Hand over, or accept, authority with the goals, limits and backing it needs."
+ ],
+ "sections": [
+  {
+   "title": "The style",
+   "lessons": [
+    {
+     "id": "ls-10-empowering-1",
+     "title": "Real authority",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Handing over the decision. Authority, not just tasks. Clear goals and limits. The leader stays available.",
+        "Yours to run. A real project. Stated limits. An open door.",
+        "Why that is not abandonment. The goal was clear. The limits were stated. Support was named."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You want to hand a project to a capable colleague.",
+       "question": "What must come with it?",
+       "options": [
+        {
+         "text": "Just the project. They are capable.",
+         "feedback": "Capable people still need to know the goal, the limits and where to turn. Without those, this is drift, not trust."
+        },
+        {
+         "text": "The goal, the limits, the resources, and your availability.",
+         "feedback": "Yes. Authority with support is what makes it empowering.",
+         "best": true
+        },
+        {
+         "text": "A detailed plan for how to do it.",
+         "feedback": "That keeps the method with you. You have delegated the labor, not the authority."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "flashcards",
+       "heading": "What a real handover includes",
+       "intro": "Select a card to turn it over.",
+       "cards": [
+        {
+         "front": "The goal",
+         "back": "What success looks like."
+        },
+        {
+         "front": "The limits",
+         "back": "What must not change, and what is yours to decide."
+        },
+        {
+         "front": "The resources",
+         "back": "Time, budget, access and information."
+        },
+        {
+         "front": "The backing",
+         "back": "A leader who is available and will stand behind your decisions."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What separates empowering from laissez-faire leadership?",
+       "options": [
+        {
+         "text": "Authority comes with goals, limits, resources and support.",
+         "correct": true
+        },
+        {
+         "text": "The leader is friendlier."
+        },
+        {
+         "text": "There are no limits at all."
+        }
+       ],
+       "right": "Structure and support are what make handed-over authority usable.",
+       "wrong": "Think about what comes with the authority."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Hand over the decision, not only the work.",
+        "State the limits.",
+        "The scale describes styles and choices, never people."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Empowering leadership",
+       "step": "What it looks like",
+       "href": "/learn/leadership/styles/empowering",
+       "text": "Read the patterns on the style page and name one decision you could hand over, or would like to hold."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-10-empowering/ls-10-empowering-1/lesson.mp4",
+      "captions": "/learning-media/rise/ls-10-empowering/ls-10-empowering-1/captions.vtt",
+      "poster": "/learning-media/rise/ls-10-empowering/ls-10-empowering-1/poster.jpg",
+      "seconds": 67,
+      "transcript": [
+       "Handing over the decision",
+       "Takoda: We covered hands-off leadership early on. Is this the polite version?",
+       "John: It is the opposite. Laissez-faire steps away. Empowering leadership hands over real authority on purpose, with goals, limits, resources and a leader who stays reachable.",
+       "Takoda: So the person can actually decide things.",
+       "John: Yes. Not carry out someone else's decisions with a nicer title.",
+       "Yours to run",
+       "Supervisor: I would like you to own the redesign of the home visit checklist. The content must still meet the rule. How it is laid out and tested is yours.",
+       "Case manager: Can I involve two families in testing it?",
+       "Supervisor: Yes. You have six hours a week for this and a small budget for their time. Bring me anything that touches the rule.",
+       "Case manager: Then I know where the edges are.",
+       "Why that is not abandonment",
+       "John: Listen to how much structure was in that handover.",
+       "Takoda: What must hold, what is theirs, how much time, and when to come back.",
+       "John: That is why the case manager can move with confidence.",
+       "John: And the people closest to the work are now shaping it. That usually makes it better."
+      ]
+     }
+    },
+    {
+     "id": "ls-10-empowering-2",
+     "title": "Set up to succeed, or to fail",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Delegation that is not a gift. Authority without resources. High risk, little backing. Blame waiting at the end.",
+        "The committee. An equity effort needs a lead. No time is set aside. No authority is given.",
+        "What was missing. Time. Authority. Someone standing behind it."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You are offered leadership of an important effort with no budget, no time and unclear authority.",
+       "question": "What is the honest response?",
+       "options": [
+        {
+         "text": "Accept gratefully. Opportunities are rare.",
+         "feedback": "They are. This one, as offered, is likely to fail with your name on it."
+        },
+        {
+         "text": "\"I want to do this. To succeed I need these three things. Can we agree on them?\"",
+         "feedback": "Yes. Naming conditions is not ingratitude. It is how the work gets done.",
+         "best": true
+        },
+        {
+         "text": "Decline without explaining.",
+         "feedback": "It protects you and teaches nobody what the assignment was missing."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "Checks before you hand something over",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "Is the person resourced?",
+         "body": "Time removed from other work, a budget if needed, and access to information."
+        },
+        {
+         "title": "Is the authority real?",
+         "body": "Can they decide, or only recommend?"
+        },
+        {
+         "title": "Is there backing?",
+         "body": "Will you say publicly that they speak for this work?"
+        },
+        {
+         "title": "Would you take it?",
+         "body": "If you would refuse these terms, change the terms."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "sorting",
+       "heading": "Empowering or exposed?",
+       "intro": "Sort each handover.",
+       "categories": [
+        "Empowering",
+        "Exposed"
+       ],
+       "items": [
+        {
+         "text": "A project with protected hours and a clear decision right.",
+         "category": 0
+        },
+        {
+         "text": "\"Lead this on top of everything else.\"",
+         "category": 1
+        },
+        {
+         "text": "A public announcement that you speak for the effort.",
+         "category": 0
+        },
+        {
+         "text": "Responsibility for results other units control.",
+         "category": 1
+        },
+        {
+         "text": "A regular check-in you can use or skip.",
+         "category": 0
+        },
+        {
+         "text": "No one to call when it gets difficult.",
+         "category": 1
+        }
+       ],
+       "done": "Authority without resources or backing leaves a person exposed."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Ask what comes with the assignment.",
+        "Naming conditions is professional.",
+        "Would you accept these terms?"
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Empowering leadership",
+       "step": "What you might notice",
+       "href": "/learn/leadership/styles/empowering",
+       "text": "Look at one assignment near you and check it for time, authority and backing."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-10-empowering/ls-10-empowering-2/lesson.mp4",
+      "captions": "/learning-media/rise/ls-10-empowering/ls-10-empowering-2/captions.vtt",
+      "poster": "/learning-media/rise/ls-10-empowering/ls-10-empowering-2/poster.jpg",
+      "seconds": 84,
+      "transcript": [
+       "Delegation that is not a gift",
+       "Robert: Not every handover is empowering. Some are a problem being passed along.",
+       "Kelly: Here, you fix it. No time, no money, no authority.",
+       "Robert: And when it fails, the failure has an owner.",
+       "The committee",
+       "Team lead: I would like you to lead the accessibility working group. You are the natural choice.",
+       "Program specialist: Thank you. How many hours do I have for it?",
+       "Team lead: It would be alongside your current work. And the group cannot direct other units, only recommend.",
+       "Program specialist: Then I would be answerable for results I have no means to produce.",
+       "What was missing",
+       "Kelly: The team lead meant it as a compliment.",
+       "Robert: I think so. But look at the terms. Extra work, no relief, and no power to make anything happen.",
+       "Kelly: And it is an equity task handed to the person assumed to care most about it.",
+       "Robert: That pattern is common enough to have a name. People from underrepresented groups are handed difficult, under-resourced efforts and then judged on the outcome.",
+       "Robert: An honest handover asks, would I accept this on these terms?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Equity",
+   "lessons": [
+    {
+     "id": "ls-10-empowering-3",
+     "title": "Who gets trusted",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Why it helps. Autonomy is how people advance. Frontline staff can adapt service. Different ways of working are respected.",
+        "Checked twice. Two colleagues, similar records. One is trusted. One is reviewed line by line.",
+        "The trust gap. Trust goes faster to the familiar. Scrutiny goes to others. It compounds over time."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You notice you check one colleague's work closely and wave another's through. Their records are similar.",
+       "question": "What do you do with that?",
+       "options": [
+        {
+         "text": "Nothing. It is probably coincidence.",
+         "feedback": "It might be. You will not know unless you look, and the closely checked colleague is paying for your uncertainty."
+        },
+        {
+         "text": "Ask yourself what the difference is based on, and even it out if you cannot name a reason.",
+         "feedback": "Yes. This takes honesty, not guilt. Finding the pattern is the hard part, and you have done it.",
+         "best": true
+        },
+        {
+         "text": "Start checking both closely.",
+         "feedback": "Even-handed, and now two capable people are under scrutiny neither needs."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Helps, and what to watch",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Opens advancement",
+         "body": "Real decisions build the record that leads to leadership roles."
+        },
+        {
+         "label": "Fits the community",
+         "body": "People close to the work can adjust it when it fails someone."
+        },
+        {
+         "label": "Uneven trust",
+         "body": "Autonomy can go faster to people the leader finds familiar."
+        },
+        {
+         "label": "Set up to fail",
+         "body": "Hard, under-resourced efforts can be handed to people with the least backing."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "Two colleagues have similar records. One is closely reviewed and one is not. What should a leader do?",
+       "options": [
+        {
+         "text": "Ask what the difference rests on, and even it out without a reason.",
+         "correct": true
+        },
+        {
+         "text": "Assume there must be a reason."
+        },
+        {
+         "text": "Review both more."
+        }
+       ],
+       "right": "Unexplained differences in trust deserve a second look.",
+       "wrong": "Look for the answer that tests the pattern."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Count who gets autonomy.",
+        "Trust should follow the record.",
+        "Small differences compound."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Empowering leadership",
+       "step": "What it means for equity",
+       "href": "/learn/leadership/styles/empowering",
+       "text": "Use the style page to list who has made an independent decision on your team lately."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-10-empowering/ls-10-empowering-3/lesson.mp4",
+      "captions": "/learning-media/rise/ls-10-empowering/ls-10-empowering-3/captions.vtt",
+      "poster": "/learning-media/rise/ls-10-empowering/ls-10-empowering-3/poster.jpg",
+      "seconds": 71,
+      "transcript": [
+       "Why it helps",
+       "LaToya: Make the case for equity.",
+       "Susan: Advancement runs through experience. If you are never given a real decision, you never get the record that leads to the next role.",
+       "Susan: Staff close to a community can adjust a process when they see it failing someone.",
+       "Susan: And judging by results, not by method, leaves room for people who work differently, including disabled and neurodivergent colleagues.",
+       "Checked twice",
+       "Community liaison: My reports go through two reviews before they are sent. A colleague who started the same month sends theirs directly.",
+       "Management analyst: Is there a difference in error rates?",
+       "Community liaison: Not that anyone has shown me.",
+       "Management analyst: Then it is worth asking what the extra review is based on. I can pull the figures so the conversation starts from facts.",
+       "The trust gap",
+       "Susan: Leaders tend to extend trust more quickly to people who seem like them.",
+       "LaToya: Without meaning to.",
+       "Susan: And closer checking for others. Each instance is small.",
+       "LaToya: Over years, one person has a record of independent work and the other has a record of being supervised.",
+       "Susan: Which is why it is worth counting who gets autonomy, not just trusting your sense of it."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Choosing well",
+   "lessons": [
+    {
+     "id": "ls-10-empowering-4",
+     "title": "Trust with backing",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Three habits. Look at who gets trusted. Give backing in public. Ask what support they want.",
+        "The committee, revisited. Hours are protected. Authority is stated. Backing is public.",
+        "Wherever you sit. Ask for the terms. Ask for more room with evidence. Use the authority you have."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "Someone you empowered makes a reasonable decision that a senior person dislikes.",
+       "question": "What do you do?",
+       "options": [
+        {
+         "text": "Reverse it quietly to keep the peace.",
+         "feedback": "The peace is kept and your colleague learns the authority was never real."
+        },
+        {
+         "text": "Stand behind the decision publicly, and discuss any concerns with them privately.",
+         "feedback": "Yes. Backing is the test of whether you meant it.",
+         "best": true
+        },
+        {
+         "text": "Say it was their call and step aside.",
+         "feedback": "True, and it leaves them alone at the moment they most need you."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "process",
+       "title": "A handover conversation",
+       "intro": "Cover these, whichever side you are on.",
+       "steps": [
+        {
+         "title": "The goal",
+         "body": "What does success look like, and by when?"
+        },
+        {
+         "title": "The decision rights",
+         "body": "What is mine to decide, and what must come back?"
+        },
+        {
+         "title": "The resources",
+         "body": "What time, budget and access come with this?"
+        },
+        {
+         "title": "The backing",
+         "body": "Who will be told, and what happens if someone objects?"
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What is the real test of empowering leadership?",
+       "options": [
+        {
+         "text": "Standing behind the person when their decision is challenged.",
+         "correct": true
+        },
+        {
+         "text": "How generous the offer sounded."
+        },
+        {
+         "text": "How rarely you check in."
+        }
+       ],
+       "right": "Backing under pressure shows the authority was real.",
+       "wrong": "Think about the moment it is tested."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Make the authority public.",
+        "Back the decision under pressure.",
+        "Ask what support the person wants."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Empowering leadership",
+       "step": "What to try",
+       "href": "/learn/leadership/styles/empowering",
+       "text": "Use the four points in your next handover conversation."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-10-empowering/ls-10-empowering-4/lesson.mp4",
+      "captions": "/learning-media/rise/ls-10-empowering/ls-10-empowering-4/captions.vtt",
+      "poster": "/learning-media/rise/ls-10-empowering/ls-10-empowering-4/poster.jpg",
+      "seconds": 57,
+      "transcript": [
+       "Three habits",
+       "Robert: How do I do this well?",
+       "Noor: Look at your own pattern. Who decides things on your team, and who only carries them out?",
+       "Noor: When you hand over authority, say so where others can hear it.",
+       "Noor: And ask the person what check-ins they want. Do not assume someone needs more supervision, or less.",
+       "The committee, revisited",
+       "Team lead: I thought about what you said. Four hours a week come off your caseload for the working group.",
+       "Program specialist: And the authority?",
+       "Team lead: I will tell the unit heads that the group's standards for documents are requirements, and that you speak for them.",
+       "Program specialist: On those terms, yes. I would be glad to lead it.",
+       "Wherever you sit",
+       "Noor: If you are offered something, ask about time, authority and backing before you say yes.",
+       "Robert: If you want more room, point to your record and ask what would earn it.",
+       "Noor: And when you are given authority, use it. That is how it becomes normal."
+      ]
+     }
+    },
+    {
+     "id": "ls-10-empowering-5",
+     "title": "Your next step and knowledge check",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "What we have seen. A real handover. An assignment with nothing behind it. Trust that was uneven.",
+        "One small step. Hand over one real decision. Or ask for the terms. Keep it yours.",
+        "Check your understanding. Five questions follow. Each one explains its answer. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What does empowering leadership hand over?",
+       "options": [
+        {
+         "text": "Real decision-making authority, with support.",
+         "correct": true
+        },
+        {
+         "text": "Only extra tasks."
+        },
+        {
+         "text": "All responsibility, with no contact."
+        }
+       ],
+       "right": "Authority plus structure.",
+       "wrong": "Look for authority and support together."
+      },
+      {
+       "kind": "check",
+       "question": "Why does autonomy matter for advancement?",
+       "options": [
+        {
+         "text": "Independent decisions build the record that leads to bigger roles.",
+         "correct": true
+        },
+        {
+         "text": "It reduces workload."
+        },
+        {
+         "text": "It does not matter."
+        }
+       ],
+       "right": "Experience is the path upward.",
+       "wrong": "Think about what a promotion panel looks for."
+      },
+      {
+       "kind": "check",
+       "question": "What is a sign of being set up to fail?",
+       "options": [
+        {
+         "text": "Responsibility without time, authority or backing.",
+         "correct": true
+        },
+        {
+         "text": "A clear goal."
+        },
+        {
+         "text": "A regular check-in."
+        }
+       ],
+       "right": "Accountability without means is exposure.",
+       "wrong": "Look at what comes with the task."
+      },
+      {
+       "kind": "check",
+       "question": "How can trust become unequal?",
+       "options": [
+        {
+         "text": "It is extended faster to people the leader finds familiar.",
+         "correct": true
+        },
+        {
+         "text": "It is always equal."
+        },
+        {
+         "text": "It depends only on skill."
+        }
+       ],
+       "right": "Counting who gets autonomy reveals the pattern.",
+       "wrong": "Consider who gets waved through."
+      },
+      {
+       "kind": "check",
+       "question": "What should you ask before accepting a leadership assignment?",
+       "options": [
+        {
+         "text": "What time, authority and backing come with it.",
+         "correct": true
+        },
+        {
+         "text": "Nothing."
+        },
+        {
+         "text": "Who else declined."
+        }
+       ],
+       "right": "The terms decide whether success is possible.",
+       "wrong": "Look for the question about conditions."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished this course.",
+       "text": "Keep one question close: does this person have what they need to succeed, and would I accept these terms?"
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Empowering leadership",
+       "step": "What next",
+       "href": "/learn/leadership/styles/empowering",
+       "text": "Return to the style page for the guardrails, and choose the one step that fits your role."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-10-empowering/ls-10-empowering-5/lesson.mp4",
+      "captions": "/learning-media/rise/ls-10-empowering/ls-10-empowering-5/captions.vtt",
+      "poster": "/learning-media/rise/ls-10-empowering/ls-10-empowering-5/poster.jpg",
+      "seconds": 55,
+      "transcript": [
+       "What we have seen",
+       "Brian: We started with a checklist handed over with clear edges.",
+       "Noor: Then a committee offered with no hours and no authority.",
+       "Brian: The difference was not the size of the task. It was what came with it.",
+       "One small step",
+       "Noor: I am going to hand over one decision this month, with the limits spelled out.",
+       "Brian: Or, before accepting something, ask what time and authority come with it.",
+       "Brian: Your next step can stay private.",
+       "Check your understanding",
+       "Noor: Five questions are under this video.",
+       "Brian: Each one explains why an answer fits.",
+       "Brian: There is no score. Use them to test your own thinking."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Leadership styles guide: empowering leadership",
+   "href": "/learn/leadership/styles/empowering",
+   "note": "This site's description of the style, its effects and practical guardrails, on which this course is built."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct for respectful treatment at work."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Covers harassment, discrimination and retaliation, and the formal routes for reporting them."
+  }
+ ]
+}

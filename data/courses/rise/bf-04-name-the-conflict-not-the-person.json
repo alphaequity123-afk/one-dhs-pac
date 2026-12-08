@@ -1,0 +1,534 @@
+{
+ "id": "bf-04-name-the-conflict-not-the-person",
+ "title": "Name the conflict, not the person",
+ "eyebrow": "Before it becomes formal · Course 4 of 7",
+ "reviewed": "2026-11-28",
+ "summary": "Most stuck conflicts are stuck because of how they are described. Describe the thing instead of the person and it usually becomes ordinary work.",
+ "description": [
+  "Two people can want the same outcome and still be locked in a disagreement, because each has described the problem as the other person. A conflict about a person has only two endings: someone changes who they are, or someone leaves.",
+  "A conflict about a thing — a rule, a sequence, a shared resource, an expectation nobody wrote down — has many endings, and most of them are available to the people involved. This course is about making that switch deliberately."
+ ],
+ "cover": {
+  "src": "/images/covers/cw-everyday-norms.webp",
+  "alt": "Two colleagues talking at a table in a shared workspace."
+ },
+ "outcomes": [
+  "Restate a conflict as a problem about a thing rather than a person.",
+  "Separate what someone wants from the position they are defending.",
+  "Tell an obligation apart from a habit that has hardened into one.",
+  "Find the smallest change that would make the next instance go differently.",
+  "Notice when a conflict is actually about an unwritten expectation."
+ ],
+ "sections": [
+  {
+   "title": "Describing it differently",
+   "lessons": [
+    {
+     "id": "bf-04-1",
+     "title": "Positions and what is behind them",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "A position is what someone says they want. What is behind it is why they want it. People argue about positions, which are fixed and incompatible, while the reasons behind them are often compatible and sometimes identical.",
+        "\"I need the file two days earlier\" is a position. Behind it might be a reviewer who cannot absorb three files in one afternoon, or a county call that always comes on a Thursday, or one bad experience of being blamed for a late decision. Each of those has more than one remedy. The position has only one."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "Ask what the position is for. The answer usually has more solutions than the position did."
+      },
+      {
+       "kind": "twoColumn",
+       "columns": [
+        {
+         "heading": "Arguing positions",
+         "text": "\"Two days earlier.\" \"Impossible.\" Both true, neither movable. The conversation becomes about who gives in."
+        },
+        {
+         "heading": "Asking what it is for",
+         "text": "\"What happens if it arrives on the day?\" \"Three at once and I cannot do them properly.\" Now you are solving a scheduling problem, which has several answers."
+        }
+       ]
+      },
+      {
+       "kind": "accordion",
+       "heading": "Four questions that get behind a position",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "\"What happens if it does not?\"",
+         "body": "Asks for the consequence the person is protecting against. Often the real constraint turns out to be narrower than the position implies — it applies to some files, or one day of the week, or one step of the process."
+        },
+        {
+         "title": "\"What has to be true for this to work for you?\"",
+         "body": "Invites them to describe a condition rather than defend a demand. Several conditions can usually be met at once, where two demands cannot."
+        },
+        {
+         "title": "\"Where does that requirement come from?\"",
+         "body": "Sometimes a statute or a policy, which settles it. Sometimes a preference that has been repeated long enough to feel like a rule. Both answers are useful, and people are often relieved to be asked."
+        },
+        {
+         "title": "\"What would make the next one go differently?\"",
+         "body": "Moves the conversation from the past, where you will not agree, to the next instance, where you can. This is the most useful question in the course."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C6.webp",
+        "alt": "A case manager, in this course.",
+        "role": "A case manager"
+       },
+       "title": "Two days earlier",
+       "setup": "A case manager insists on receiving complex files two days before the deadline. A program specialist says that is impossible given when the information arrives.",
+       "lines": [
+        {
+         "cast": 6,
+         "role": "A case manager",
+         "text": "I need them two days out. That is not negotiable for me.",
+         "audio": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-1/line-5-0.mp3"
+        },
+        {
+         "cast": 2,
+         "role": "A program specialist",
+         "text": "I cannot do two days. Tell me what goes wrong when they come in on the day, and let us see if there is another way to fix that.",
+         "audio": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-1/line-5-1.mp3"
+        }
+       ],
+       "question": "What did the second speaker do?",
+       "options": [
+        {
+         "text": "Refused and moved on.",
+         "feedback": "They refused the position, and then opened the question of what it was protecting. The second half is what makes this different."
+        },
+        {
+         "text": "Asked what the position was for, which opens remedies the position did not allow.",
+         "feedback": "Yes. \"Two days\" has one solution. \"I cannot review three at once\" has several, including staggering, flagging the complex ones early, or a different order.",
+         "best": true
+        },
+        {
+         "text": "Agreed to a compromise.",
+         "feedback": "No compromise was offered. Splitting the difference between two positions usually satisfies neither."
+        }
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Why is arguing about positions usually unproductive?",
+       "options": [
+        {
+         "text": "Because people are stubborn."
+        },
+        {
+         "text": "Because positions are fixed and incompatible, while the reasons behind them often are not.",
+         "correct": true
+        },
+        {
+         "text": "Because compromise is always available."
+        }
+       ],
+       "right": "Two positions give you one question: who yields. Two sets of reasons usually give you several workable arrangements.",
+       "wrong": "This is rarely about stubbornness, and splitting the difference between positions is not the same as solving the problem."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Next time you hear a firm position, ask what it is for before you answer it."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-1/narration.mp3",
+      "seconds": 58,
+      "script": "Positions and what is behind them.\n\nA position is what someone says they want. What is behind it is why they want it. People argue about positions, which are fixed and incompatible, while the reasons behind them are often compatible and sometimes identical.\n\n\"I need the file two days earlier\" is a position. Behind it might be a reviewer who cannot absorb three files in one afternoon, or a county call that always comes on a Thursday, or one bad experience of being blamed for a late decision. Each of those has more than one remedy. The position has only one.\n\nAsk what the position is for. The answer usually has more solutions than the position did.\n\nArguing positions: \"Two days earlier.\" \"Impossible.\" Both true, neither movable. The conversation becomes about who gives in.\n\nAsking what it is for: \"What happens if it arrives on the day?\" \"Three at once and I cannot do them properly.\" Now you are solving a scheduling problem, which has several answers."
+     }
+    },
+    {
+     "id": "bf-04-2",
+     "title": "Obligation, or habit that hardened",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "In a long-running process, some steps exist because the law, a records duty, an accuracy standard or a service commitment requires them. Others exist because someone decided it that way once, and nobody has revisited it since.",
+        "Both feel the same from inside. That is the problem. When the two are mixed together, any question about the habit sounds like an attack on the obligation, and the person defending the process cannot tell the difference either."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "Ask where a requirement comes from. If nobody can say, you have probably found the part that can change."
+      },
+      {
+       "kind": "text",
+       "heading": "The same move the Toolkit series uses",
+       "paragraphs": [
+        "This is the requirement-and-route distinction applied to people instead of processes. Name the obligation and its source, and it stops being contested. What remains is the route: how people are asked to meet it, who designed that, and whether a step in it is doing avoidable harm.",
+        "It lowers the temperature as well as finding the answer. Nobody has to defend the whole arrangement to defend the part that matters."
+       ]
+      },
+      {
+       "kind": "sorting",
+       "heading": "Sort it out",
+       "intro": "One column has a source you could cite. The other was a decision someone made. Place each card.",
+       "categories": [
+        "Obligation with a source",
+        "Habit that hardened"
+       ],
+       "items": [
+        {
+         "text": "The decision and its reasons are recorded.",
+         "category": 0
+        },
+        {
+         "text": "Requests are only accepted by email.",
+         "category": 1
+        },
+        {
+         "text": "The determination has to be accurate.",
+         "category": 0
+        },
+        {
+         "text": "Drafts go to the whole team before the lead sees them.",
+         "category": 1
+        },
+        {
+         "text": "Personal data is kept only as long as the schedule allows.",
+         "category": 0
+        },
+        {
+         "text": "Meetings are at eight in the morning.",
+         "category": 1
+        }
+       ],
+       "done": "The left column is not up for negotiation and does not need to be defended. The right column was designed, which means it can be redesigned."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C7.webp",
+        "alt": "A records and accessibility lead, in this course.",
+        "role": "A records and accessibility lead"
+       },
+       "title": "\"That is how it has to be done\"",
+       "setup": "A team lead questions why every draft circulates to the whole unit first. The records and accessibility lead has been asked to check whether anything requires it.",
+       "lines": [
+        {
+         "cast": 1,
+         "role": "A team lead",
+         "text": "I was told the full circulation is required. Required by what?",
+         "audio": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-2/line-5-0.mp3"
+        },
+        {
+         "cast": 7,
+         "role": "A records and accessibility lead",
+         "text": "Nothing I can find. The record requirement is that the final version is filed with its reasons. The circulation is something we started doing, and it can change.",
+         "audio": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-2/line-5-1.mp3"
+        }
+       ],
+       "question": "What has this conversation produced?",
+       "options": [
+        {
+         "text": "An argument about who introduced the step.",
+         "feedback": "Nobody needed to establish that, and asking would have made the conversation worse."
+        },
+        {
+         "text": "A clear obligation, and a separate step that is now open to change.",
+         "feedback": "Yes. The requirement is named and safe; the habit is identified and movable. Most process conflicts dissolve at exactly this point.",
+         "best": true
+        },
+        {
+         "text": "Proof the process was badly designed.",
+         "feedback": "Not proof of anything of the kind. A step that made sense once and was never revisited is ordinary, not a failing."
+        }
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Why separate the obligation from the habit before discussing a conflict about a process?",
+       "options": [
+        {
+         "text": "To find out which rules can be ignored."
+        },
+        {
+         "text": "So a question about the habit is not heard as an attack on the obligation.",
+         "correct": true
+        },
+        {
+         "text": "Because habits matter more than obligations."
+        }
+       ],
+       "right": "It protects the requirement and makes the problem specific enough to solve. It also means nobody has to defend everything at once.",
+       "wrong": "This is not a way around obligations, and it does not rank one above the other. It locates the part that can actually move."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Pick one step in a process you work with and try to name its source."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-2/narration.mp3",
+      "seconds": 61,
+      "script": "Obligation, or habit that hardened.\n\nIn a long-running process, some steps exist because the law, a records duty, an accuracy standard or a service commitment requires them. Others exist because someone decided it that way once, and nobody has revisited it since.\n\nBoth feel the same from inside. That is the problem. When the two are mixed together, any question about the habit sounds like an attack on the obligation, and the person defending the process cannot tell the difference either.\n\nAsk where a requirement comes from. If nobody can say, you have probably found the part that can change.\n\nThe same move the Toolkit series uses.\n\nThis is the requirement-and-route distinction applied to people instead of processes. Name the obligation and its source, and it stops being contested. What remains is the route: how people are asked to meet it, who designed that, and whether a step in it is doing avoidable harm.\n\nIt lowers the temperature as well as finding the answer. Nobody has to defend the whole arrangement to defend the part that matters."
+     }
+    }
+   ]
+  },
+  {
+   "title": "The unwritten part",
+   "lessons": [
+    {
+     "id": "bf-04-3",
+     "title": "Expectations nobody wrote down",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "A large share of workplace conflict is a collision between two reasonable expectations that were never stated. How quickly a message should be answered. Whether you copy the supervisor. Whether a draft means \"tell me what you think\" or \"approve this.\" Whether a meeting decision is final or a proposal.",
+        "Nobody is wrong in these collisions, which is exactly why they repeat. Each person is behaving correctly according to a rule they have never had reason to say out loud, and each reads the other's behavior as carelessness or disrespect."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "If a conflict keeps recurring with different people, you are probably looking at an unwritten expectation rather than a person."
+      },
+      {
+       "kind": "tabs",
+       "heading": "Three that cause most of it",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Response time",
+         "body": "One person treats a same-day reply as basic courtesy; another answers messages in a block twice a day and considers that organized. Both are defensible. Neither has said so. The repair is a sentence: what counts as urgent here, and how do we mark it."
+        },
+        {
+         "label": "What a draft means",
+         "body": "Sending a draft can mean \"check my thinking\" or \"this is ready, sign it.\" Receiving the wrong one produces either unwanted rewriting or an unreviewed document going out. Say which you are sending; it takes four words."
+        },
+        {
+         "label": "Who is in the loop",
+         "body": "Copying a supervisor can be routine transparency or an escalation, depending on who you learned the habit from. This one causes real offense, and almost never by intent. Agree it explicitly and it stops."
+        }
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C5.webp",
+        "alt": "A supervisor, in this course.",
+        "role": "A supervisor"
+       },
+       "title": "The third time this month",
+       "setup": "A supervisor notices the same friction between two staff for the third time, with the same shape and no progress.",
+       "lines": [
+        {
+         "cast": 5,
+         "role": "A supervisor",
+         "text": "You have each told me the other is being difficult. I think you are both following a rule, and they are different rules.",
+         "audio": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-3/line-3-0.mp3"
+        },
+        {
+         "cast": 1,
+         "role": "A team lead",
+         "text": "Mine is that a decision in a meeting is final. I think theirs is that it is a proposal until it is written down.",
+         "audio": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-3/line-3-1.mp3"
+        }
+       ],
+       "question": "What should happen next?",
+       "options": [
+        {
+         "text": "Decide which of them is right.",
+         "feedback": "Both practices are defensible, so a ruling just makes one of them the loser of an argument they did not know they were having."
+        },
+        {
+         "text": "State the expectation explicitly for this team and write it where people can see it.",
+         "feedback": "Yes. The conflict is not between the people; it is between two unstated rules. Stating one removes the cause.",
+         "best": true
+        },
+        {
+         "text": "Ask them to be more flexible with each other.",
+         "feedback": "Flexibility without clarity means they will keep colliding, just more politely."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "numbered",
+       "heading": "How to surface one",
+       "items": [
+        "Describe what you expected and what happened, without saying what it meant about anyone.",
+        "Ask what they expected. Expect it to be reasonable, because it usually is.",
+        "Agree one explicit rule for the next instance, and write it somewhere you both see."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "A friction keeps repeating between different pairs of people. What does that suggest?",
+       "options": [
+        {
+         "text": "The team has a personality problem."
+        },
+        {
+         "text": "An expectation is unstated, and people are colliding with it rather than with each other.",
+         "correct": true
+        },
+        {
+         "text": "Someone needs to be reassigned."
+        }
+       ],
+       "right": "Recurrence across different people is the clearest sign that the cause is structural rather than personal.",
+       "wrong": "When the same shape recurs with different people, the common factor is not a person."
+      },
+      {
+       "kind": "note",
+       "lead": "Try it this week.",
+       "text": "Name one expectation your team runs on that has never been written down. Say it out loud at the next meeting and see whether everyone agreed with it."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Write down one unwritten expectation and bring it to your team."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-3/narration.mp3",
+      "seconds": 64,
+      "script": "Expectations nobody wrote down.\n\nA large share of workplace conflict is a collision between two reasonable expectations that were never stated. How quickly a message should be answered. Whether you copy the supervisor. Whether a draft means \"tell me what you think\" or \"approve this.\" Whether a meeting decision is final or a proposal.\n\nNobody is wrong in these collisions, which is exactly why they repeat. Each person is behaving correctly according to a rule they have never had reason to say out loud, and each reads the other's behavior as carelessness or disrespect.\n\nIf a conflict keeps recurring with different people, you are probably looking at an unwritten expectation rather than a person.\n\nTo keep in mind. Describe what you expected and what happened, without saying what it meant about anyone. Ask what they expected. Expect it to be reasonable, because it usually is. Agree one explicit rule for the next instance, and write it somewhere you both see.\n\nTry it this week. Name one expectation your team runs on that has never been written down. Say it out loud at the next meeting and see whether everyone agreed with it."
+     }
+    },
+    {
+     "id": "bf-04-4",
+     "title": "Knowledge check",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Four questions. Each explains why the answer fits. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What is wrong with describing a conflict as being about a person?",
+       "options": [
+        {
+         "text": "It is impolite."
+        },
+        {
+         "text": "It leaves only two endings: someone changes who they are, or someone leaves.",
+         "correct": true
+        },
+        {
+         "text": "It is usually inaccurate."
+        }
+       ],
+       "right": "A problem described as a person has almost no workable solutions. The same situation described as a thing usually has several.",
+       "wrong": "The issue is not courtesy or accuracy. It is that the description removes every available remedy."
+      },
+      {
+       "kind": "check",
+       "question": "Someone states a firm position. What is the most useful next question?",
+       "options": [
+        {
+         "text": "Why are you being inflexible?"
+        },
+        {
+         "text": "What happens if it does not go that way — what is the position protecting?",
+         "correct": true
+        },
+        {
+         "text": "Can we split the difference?"
+        }
+       ],
+       "right": "The reason behind a position usually has more remedies than the position itself allows.",
+       "wrong": "Challenging their flexibility invites a defense, and splitting the difference often satisfies nobody."
+      },
+      {
+       "kind": "check",
+       "question": "Why ask where a requirement comes from?",
+       "options": [
+        {
+         "text": "To find rules that can be ignored."
+        },
+        {
+         "text": "To tell a real obligation from a habit, so the habit can change without threatening the obligation.",
+         "correct": true
+        },
+        {
+         "text": "To find out who to blame for it."
+        }
+       ],
+       "right": "Naming the source protects what must stay and frees what can move.",
+       "wrong": "Neither ignoring obligations nor attributing the habit to someone gets you anywhere useful."
+      },
+      {
+       "kind": "check",
+       "question": "The same friction recurs between different people. What is the likely cause?",
+       "options": [
+        {
+         "text": "A difficult individual."
+        },
+        {
+         "text": "An unwritten expectation that people keep colliding with.",
+         "correct": true
+        },
+        {
+         "text": "Insufficient training."
+        }
+       ],
+       "right": "Recurrence across different pairs points at the structure, not the people in it.",
+       "wrong": "If the common factor were a person, the pattern would follow that person rather than the situation."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished course 4.",
+       "text": "The next course is about conflict across difference, and the care it needs: how people disagree varies, and what that does and does not tell you."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Try the four questions on something small this week."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-04-name-the-conflict-not-the-person/bf-04-4/narration.mp3",
+      "seconds": 15,
+      "script": "Knowledge check.\n\nFour questions. Each explains why the answer fits. There is no score.\n\nYou have finished course 4. The next course is about conflict across difference, and the care it needs: how people disagree varies, and what that does and does not tell you."
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct this series is built on."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Where a conflict turns out to involve a protected class, this policy governs and a supervisor must report it. Describing a conflict as being about a thing never means recasting that kind of allegation as a process problem."
+  }
+ ]
+}

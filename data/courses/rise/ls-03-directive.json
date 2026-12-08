@@ -1,0 +1,711 @@
+{
+ "id": "ls-03-directive",
+ "title": "Directive leadership and equity",
+ "eyebrow": "Leadership styles and equity",
+ "presentation": "video",
+ "reviewed": "2026-11-28",
+ "summary": "When clear, firm direction protects fairness and access, when it starts to shut people out, and how to tell which one is happening.",
+ "description": [
+  "On the curriculum's scale, this style is double-edged. It can protect people or hold them back, depending on when and how it is used.",
+  "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cw-pace-pressure-decisions.webp",
+  "alt": "Three colleagues standing together, ready to talk."
+ },
+ "outcomes": [
+  "Describe directive leadership and tell it apart from authoritarian control.",
+  "Name the moments when firm direction protects staff and the public.",
+  "Notice when direction has become a habit that leaves knowledge unused.",
+  "Give or ask for direction in a way that keeps reasons and feedback in view."
+ ],
+ "sections": [
+  {
+   "title": "The style",
+   "lessons": [
+    {
+     "id": "ls-03-directive-1",
+     "title": "When someone has to call it",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "A morning with no time. Some moments need one clear voice. Confusion is the real danger. Direction can be a kindness.",
+        "The outage. The intake system fails. One person sets the order of work. Everyone knows their part.",
+        "Why that was not control for its own sake. A reason everyone can see. A way to raise an exception. A promise to explain."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "The phones are down and people are arriving for appointments. You are the most senior person present.",
+       "question": "What does the moment need?",
+       "options": [
+        {
+         "text": "Gather everyone to discuss options.",
+         "feedback": "On a normal day, good instinct. Right now it leaves people waiting while the confusion grows."
+        },
+        {
+         "text": "Give clear instructions, say where exceptions go, and promise to explain later.",
+         "feedback": "Yes. Clear direction is a kindness in an emergency, as long as there is a route for the case that does not fit.",
+         "best": true
+        },
+        {
+         "text": "Wait for someone above you to decide.",
+         "feedback": "It avoids overstepping, but the people in the lobby pay for the delay."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "flashcards",
+       "heading": "Four parts of healthy direction",
+       "intro": "Select a card to turn it over.",
+       "cards": [
+        {
+         "front": "A visible reason",
+         "back": "People can see why speed or accuracy matters right now."
+        },
+        {
+         "front": "A clear instruction",
+         "back": "Who does what, in what order, by when."
+        },
+        {
+         "front": "A route for exceptions",
+         "back": "Somewhere to take the case that does not fit."
+        },
+        {
+         "front": "An end point",
+         "back": "A time when the urgent mode stops and the reasons are explained."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What most separates healthy direction from authoritarian control?",
+       "options": [
+        {
+         "text": "The volume of the instructions."
+        },
+        {
+         "text": "It serves the situation, allows exceptions and steps back afterward.",
+         "correct": true
+        },
+        {
+         "text": "It is always popular."
+        }
+       ],
+       "right": "The words can sound the same. The difference is purpose, a route for exceptions and stepping back.",
+       "wrong": "Tone and popularity do not settle it. Look at purpose and what happens afterward."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Clear direction can protect people.",
+        "Keep a route for the case that does not fit.",
+        "The scale describes styles and choices, never people."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Directive leadership",
+       "step": "What it looks like",
+       "href": "/learn/leadership/styles/directive",
+       "text": "Read the patterns on the style page and think of a recent moment when clear direction helped."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-03-directive/ls-03-directive-1/lesson.mp4",
+      "captions": "/learning-media/rise/ls-03-directive/ls-03-directive-1/captions.vtt",
+      "poster": "/learning-media/rise/ls-03-directive/ls-03-directive-1/poster.jpg",
+      "seconds": 72,
+      "transcript": [
+       "A morning with no time",
+       "Kelly: I will say it plainly. Sometimes I just want someone to tell me what to do.",
+       "Robert: So do I, on the right day. When the system is down and people are waiting, a discussion is not what anyone needs.",
+       "Kelly: In that moment, not knowing is the danger.",
+       "Robert: Yes. Clear direction then is a form of care for the team and for the people waiting.",
+       "The outage",
+       "Team lead: The intake system is down. Here is what we do for the next two hours.",
+       "Team lead: Paper forms at the front desk. Call back anyone with an appointment today, starting with people who need an interpreter.",
+       "Program specialist: Who decides if a case cannot wait?",
+       "Team lead: Bring those to me. I will explain the rest when we are back up.",
+       "Why that was not control for its own sake",
+       "Kelly: That sounded a lot like the authoritarian course. One person, giving orders.",
+       "Robert: It sounds alike. Look at what surrounds it.",
+       "Robert: There was a reason anyone could see, and a route for the case that did not fit.",
+       "Kelly: And a promise to explain afterward.",
+       "Robert: Directive leadership sets the goal, the method and the deadline, and checks the work. What keeps it healthy is that it serves the situation and then steps back."
+      ]
+     }
+    },
+    {
+     "id": "ls-03-directive-2",
+     "title": "When direction becomes a habit",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "After the emergency. The urgent mode stays on. Every step is specified. Experience goes unused.",
+        "The checklist. A skilled worker has a better way. The answer is the script. The idea goes nowhere.",
+        "What the team learns. Waiting to be told. Good ideas kept quiet. Readiness to lead is never tested.",
+        "Who gets the tight leash. Close direction is not spread evenly. Autonomy is how people get noticed. Check the pattern, not one case."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You supervise an experienced worker and notice you still review every letter they send.",
+       "question": "What is the fair question to ask yourself?",
+       "options": [
+        {
+         "text": "\"Has anything gone wrong lately?\"",
+         "feedback": "Useful, but it only looks backward. It does not tell you whether the checking is still needed."
+        },
+        {
+         "text": "\"Does this person still need this, or have I just not stopped?\"",
+         "feedback": "Yes. Direction should ease as skill is shown. If you cannot name the reason, the checking has become a habit.",
+         "best": true
+        },
+        {
+         "text": "\"Would they tell me if they minded?\"",
+         "feedback": "Probably not. People rarely tell the person who controls their review that the oversight feels like distrust."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "Signs direction has become the default",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "The method is always specified",
+         "body": "People are told how, even for work they know well."
+        },
+        {
+         "title": "Questions slow things down",
+         "body": "Asking why is treated as a delay."
+        },
+        {
+         "title": "Checking never eases",
+         "body": "Close review continues long after someone has shown their skill."
+        },
+        {
+         "title": "Ideas arrive late or never",
+         "body": "People have stopped suggesting better ways."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "sorting",
+       "heading": "Fits the moment, or habit?",
+       "intro": "Sort each one.",
+       "categories": [
+        "Fits the moment",
+        "Habit"
+       ],
+       "items": [
+        {
+         "text": "Step-by-step instructions during a system outage.",
+         "category": 0
+        },
+        {
+         "text": "Step-by-step instructions for an expert, every week.",
+         "category": 1
+        },
+        {
+         "text": "Close guidance for someone in their first month, with a plan to ease off.",
+         "category": 0
+        },
+        {
+         "text": "Reviewing every email a senior colleague sends.",
+         "category": 1
+        },
+        {
+         "text": "A fixed method because the law requires it.",
+         "category": 0
+        },
+        {
+         "text": "A fixed method because it is how the leader would do it.",
+         "category": 1
+        }
+       ],
+       "done": "Direction fits when the situation or the person needs it. It becomes habit when neither does."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Direction should ease as skill is shown.",
+        "Unused knowledge is a cost.",
+        "Notice who is trusted with room."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Directive leadership",
+       "step": "What you might notice",
+       "href": "/learn/leadership/styles/directive",
+       "text": "Pick one task you direct closely, or are directed in, and ask whether the reason still holds."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-03-directive/ls-03-directive-2/lesson.mp4",
+      "captions": "/learning-media/rise/ls-03-directive/ls-03-directive-2/captions.vtt",
+      "poster": "/learning-media/rise/ls-03-directive/ls-03-directive-2/poster.jpg",
+      "seconds": 73,
+      "transcript": [
+       "After the emergency",
+       "John: The trouble starts when the outage ends and the instructions do not.",
+       "Takoda: Every task comes with the method attached.",
+       "John: And a person with fifteen years of experience is treated like it is their first week.",
+       "The checklist",
+       "Case manager: For this family, I would start with the housing question. It decides everything else.",
+       "Supervisor: Please follow the order on the checklist.",
+       "Case manager: The checklist puts housing last. They may not stay for the whole meeting.",
+       "Supervisor: I need them all done the same way.",
+       "What the team learns",
+       "Takoda: The supervisor wants consistency. That is not unreasonable.",
+       "John: It is not. But notice what the case manager knows that the checklist does not.",
+       "Takoda: That the family might leave before the question that matters.",
+       "John: When that knowledge is turned away often enough, people stop offering it. They wait for instructions.",
+       "Takoda: And nobody finds out who could have led.",
+       "Who gets the tight leash",
+       "John: One more question, and it is an uncomfortable one. Who gets directed closely, and who gets trusted?",
+       "Takoda: You mean it might follow something other than skill.",
+       "John: It can. If some people are always told how while others are given room, the second group collects the experience that leads to promotion."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Equity",
+   "lessons": [
+    {
+     "id": "ls-03-directive-3",
+     "title": "Two edges for equity",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Where firmness protects. Some standards are not up for a vote. Accessibility is one. So are civil rights duties.",
+        "Where explicit helps. Unwritten rules favor insiders. Spelling it out levels the start. Especially for newer staff.",
+        "Designed without them. A plan arrives finished. The people closest were not asked. A known problem is built in.",
+        "Where firmness harms. Use direction to carry out. Use listening to design. A mandate without reasons breeds resistance."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "A new schedule has been announced. You know it removes the only time working families could attend.",
+       "question": "What do you do with that knowledge?",
+       "options": [
+        {
+         "text": "Nothing. It was decided above you.",
+         "feedback": "That keeps you out of trouble, and the people who made the decision still do not know what you know."
+        },
+        {
+         "text": "Describe the effect on families, in writing, to someone who can revisit it.",
+         "feedback": "Yes. You are not challenging authority. You are supplying information the decision was missing.",
+         "best": true
+        },
+        {
+         "text": "Tell families to complain.",
+         "feedback": "It shifts the work onto the people already shut out, and it is slower than telling the decision makers yourself."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Helps or harms",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Holds the floor",
+         "body": "Firm direction can enforce accessibility and civil rights standards that should not depend on agreement."
+        },
+        {
+         "label": "Levels the start",
+         "body": "Explicit steps reduce the advantage of people who already know the unwritten rules."
+        },
+        {
+         "label": "Shuts out experience",
+         "body": "Plans made without the people affected can build barriers in."
+        },
+        {
+         "label": "Narrows the pipeline",
+         "body": "People who are only ever directed do not gather the experience that leads to advancement."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "When is firm direction most useful for equity?",
+       "options": [
+        {
+         "text": "When designing a new service."
+        },
+        {
+         "text": "When holding a non-negotiable access standard.",
+         "correct": true
+        },
+        {
+         "text": "When choosing who gets autonomy."
+        }
+       ],
+       "right": "Standards such as accessibility should not depend on a vote. Design needs the people affected.",
+       "wrong": "Design needs listening. Firmness fits best when a standard must be met."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Be firm about the standard.",
+        "Be open about the design.",
+        "Give reasons with every rule."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Directive leadership",
+       "step": "What it means for equity",
+       "href": "/learn/leadership/styles/directive",
+       "text": "Use the style page to find one standard that should be firm and one decision that needs more voices."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-03-directive/ls-03-directive-3/lesson.mp4",
+      "captions": "/learning-media/rise/ls-03-directive/ls-03-directive-3/captions.vtt",
+      "poster": "/learning-media/rise/ls-03-directive/ls-03-directive-3/poster.jpg",
+      "seconds": 80,
+      "transcript": [
+       "Where firmness protects",
+       "Susan: Here is where this style earns its place in equity work.",
+       "LaToya: Go on.",
+       "Susan: Whether a notice works with a screen reader is not a matter for debate. Someone has to say, this is the standard, and we meet it.",
+       "LaToya: So the firm voice protects the person who would otherwise be left out.",
+       "Where explicit helps",
+       "LaToya: I had not thought of clear instructions as fair.",
+       "Susan: Think about your first month anywhere. Some people already know how things are done. Others are guessing.",
+       "Susan: Saying it out loud, step by step, gives everyone the same start.",
+       "Designed without them",
+       "Community liaison: The new outreach schedule came out this morning. Evening sessions are gone.",
+       "Management analyst: It was set by the leadership group. The numbers showed low attendance in the evenings.",
+       "Community liaison: Evenings were when working families could come. Nobody asked us.",
+       "Management analyst: Then the schedule fixed the wrong problem.",
+       "Where firmness harms",
+       "Susan: That is the other edge. Direction is good at carrying a decision out. It is poor at designing one.",
+       "LaToya: Because the people who know the barrier are not in the room.",
+       "Susan: And when equity itself is only ever announced as a rule, with no reasons and no questions, people can experience it as policing.",
+       "LaToya: They comply and do not believe in it."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Choosing well",
+   "lessons": [
+    {
+     "id": "ls-03-directive-4",
+     "title": "Directing well",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Three habits. Say why. Check who gets room. Look back together.",
+        "The same checklist, another way. The reason is given. Judgment has a place. The change is captured.",
+        "If you are the one being directed. Ask for the reason. Offer what you see. Ask when it will ease."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You need a team to follow a fixed method that some of them dislike.",
+       "question": "How do you say it?",
+       "options": [
+        {
+         "text": "\"This is how we do it. No discussion.\"",
+         "feedback": "Clear, and it invites quiet resistance. People follow rules they understand far more reliably."
+        },
+        {
+         "text": "\"This part is required by law, and here is why. Tell me where it causes a problem.\"",
+         "feedback": "Yes. Firm on the requirement, open about the effects. That is direction people can respect.",
+         "best": true
+        },
+        {
+         "text": "\"Do whatever works for you.\"",
+         "feedback": "It avoids the tension and drops a legal requirement. That is not kindness. It exposes the people served."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "process",
+       "title": "Before you direct",
+       "intro": "Step through these when you are about to give a firm instruction.",
+       "steps": [
+        {
+         "title": "Name the reason",
+         "body": "Law, safety, a deadline or an access standard. Say which."
+        },
+        {
+         "title": "Say what is fixed",
+         "body": "Separate the requirement from the method."
+        },
+        {
+         "title": "Leave a route",
+         "body": "Say where exceptions and concerns go."
+        },
+        {
+         "title": "Set a look-back",
+         "body": "Name when you will ask how it went."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "A supervisor says, \"Cover every item, in the order that serves the family, and note changes.\" What does that keep?",
+       "options": [
+        {
+         "text": "Only the worker's freedom."
+        },
+        {
+         "text": "The requirement, with room for judgment and a record to learn from.",
+         "correct": true
+        },
+        {
+         "text": "Only the checklist."
+        }
+       ],
+       "right": "The requirement stays firm while method and learning stay open.",
+       "wrong": "Look for both: a firm requirement and room for judgment."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "A reason turns an order into an explanation.",
+        "Separate what is required from how.",
+        "Ask the people who did the work."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Directive leadership",
+       "step": "What to try",
+       "href": "/learn/leadership/styles/directive",
+       "text": "Choose one of the three habits and try it once this week."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-03-directive/ls-03-directive-4/lesson.mp4",
+      "captions": "/learning-media/rise/ls-03-directive/ls-03-directive-4/captions.vtt",
+      "poster": "/learning-media/rise/ls-03-directive/ls-03-directive-4/poster.jpg",
+      "seconds": 67,
+      "transcript": [
+       "Three habits",
+       "Noor: Suppose I really do need to direct. How do I do it well?",
+       "Brian: Start with the reason. Is it the law, safety, or access? Say which.",
+       "Brian: Then look at who you direct closely and who you trust, and ask whether skill explains the difference.",
+       "Brian: And afterward, ask the people who did the work what you should change.",
+       "The same checklist, another way",
+       "Supervisor: The checklist order is there so nothing required gets missed. That part stays.",
+       "Program specialist: Could I start with housing when a family may need to leave early?",
+       "Supervisor: Yes. Cover every item, in the order that serves them, and note when you change it.",
+       "Program specialist: I will. I think we will see a pattern.",
+       "Supervisor: If we do, we change the checklist.",
+       "If you are the one being directed",
+       "Noor: And when I am on the receiving end?",
+       "Brian: You can ask what the instruction is protecting. Most leaders have an answer.",
+       "Brian: Then offer what you see, tied to the people affected.",
+       "Brian: And it is fair to ask when you might have more room, and what would show you are ready."
+      ]
+     }
+    },
+    {
+     "id": "ls-03-directive-5",
+     "title": "Your next step and knowledge check",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "What we have seen. Direction that protects. Direction that becomes habit. Two edges for equity.",
+        "One small step. If you lead: add the reason. If you are led: ask what it protects. Keep it yours.",
+        "Check your understanding. Five questions follow. Each one explains its answer. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Which describes directive leadership?",
+       "options": [
+        {
+         "text": "The leader sets the goal, method and deadline and checks the work.",
+         "correct": true
+        },
+        {
+         "text": "The leader gives no guidance."
+        },
+        {
+         "text": "The team votes on every decision."
+        }
+       ],
+       "right": "It centers the what, how and when in the leader.",
+       "wrong": "Look for who sets the goal, the method and the deadline."
+      },
+      {
+       "kind": "check",
+       "question": "When does this style help most?",
+       "options": [
+        {
+         "text": "When time is short and confusion is risky.",
+         "correct": true
+        },
+        {
+         "text": "When experienced staff are redesigning a service."
+        },
+        {
+         "text": "When trust is being built over years."
+        }
+       ],
+       "right": "It fits urgent, unclear moments.",
+       "wrong": "Think about when not knowing is the main danger."
+      },
+      {
+       "kind": "check",
+       "question": "What is a sign that direction has become a habit?",
+       "options": [
+        {
+         "text": "The method is specified even for experts.",
+         "correct": true
+        },
+        {
+         "text": "Instructions come with reasons."
+        },
+        {
+         "text": "Close guidance eases over time."
+        }
+       ],
+       "right": "Specifying the method for people who know the work leaves their knowledge unused.",
+       "wrong": "Look for direction that no longer matches the person or situation."
+      },
+      {
+       "kind": "check",
+       "question": "How can firm direction support equity?",
+       "options": [
+        {
+         "text": "By holding access standards that should not be debated.",
+         "correct": true
+        },
+        {
+         "text": "By designing services without input."
+        },
+        {
+         "text": "By limiting who gets autonomy."
+        }
+       ],
+       "right": "Accessibility and civil rights duties are floors, and firmness protects them.",
+       "wrong": "Firmness protects standards. It does not replace listening in design."
+      },
+      {
+       "kind": "check",
+       "question": "You are closely directed and want more room. What is a fair step?",
+       "options": [
+        {
+         "text": "Ask what would show you are ready, and when it can be reviewed.",
+         "correct": true
+        },
+        {
+         "text": "Ignore the instructions."
+        },
+        {
+         "text": "Say nothing."
+        }
+       ],
+       "right": "Asking for the measure and a review date keeps it about the work.",
+       "wrong": "Look for a step that makes the path to more room clear."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished this course.",
+       "text": "Keep one question close: does this moment need a firm voice, or more voices?"
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Directive leadership",
+       "step": "What next",
+       "href": "/learn/leadership/styles/directive",
+       "text": "Return to the style page for the guardrails, and choose the one step that fits your role."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-03-directive/ls-03-directive-5/lesson.mp4",
+      "captions": "/learning-media/rise/ls-03-directive/ls-03-directive-5/captions.vtt",
+      "poster": "/learning-media/rise/ls-03-directive/ls-03-directive-5/poster.jpg",
+      "seconds": 36,
+      "transcript": [
+       "What we have seen",
+       "Robert: We began with an outage, where one clear voice helped everyone.",
+       "Kelly: Then we saw the same voice turn away what an experienced person knew.",
+       "Robert: The skill is knowing which moment you are in.",
+       "One small step",
+       "Kelly: Next time I give an instruction, I am going to add the reason in one sentence.",
+       "Robert: And if you receive one, try asking what it is protecting.",
+       "Robert: Your next step can stay private.",
+       "Check your understanding",
+       "Kelly: Five questions are under this video.",
+       "Robert: Each one explains why an answer fits.",
+       "Robert: There is no score. Use them to test your own thinking."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Leadership styles guide: directive leadership",
+   "href": "/learn/leadership/styles/directive",
+   "note": "This site's description of the style, its effects and practical guardrails, on which this course is built."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct for respectful treatment at work."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Covers harassment, discrimination and retaliation, and the formal routes for reporting them."
+  }
+ ]
+}

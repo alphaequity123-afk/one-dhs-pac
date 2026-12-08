@@ -1,0 +1,868 @@
+{
+ "id": "anti-racism-resource",
+ "title": "Anti-Racism as Ordinary Work",
+ "seriesLabel": "Curriculum II · Racial equity",
+ "summary": "See anti-racism as ordinary daily work rather than a poster on the wall. Privilege does the education, structure does the change, and the work moves along a continuum.",
+ "duration": "Course 50–70 minutes",
+ "cover": {
+  "src": "/images/covers/catalog/season-P640.webp",
+  "alt": "Four staff of different ages and backgrounds mark up printed packets at a table."
+ },
+ "intro": {
+  "transcript": "Anti-racism is ordinary work at Minnesota DHS, not a poster. Privilege does the education — the people who hold the default learn the history and the present. Structure does the change — a hire, a rule, a public comment, a meeting. This title uses a published continuum as a map, not a score. You will not be ranked. You will place one live piece of work and name who owns it.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how anti-racism as ordinary work affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "Four staff of different ages and backgrounds mark up printed packets at a table.",
+     "caption": "The guide is blunt: those with racial privilege do the education. BIPOC staff are not the curriculum.",
+     "src": "/images/covers/catalog/season-P640.webp",
+     "type": "image"
+    },
+    {
+     "body": "<p>Institutional and structural racism is not a personal failing you fix in the hallway. It is everyone’s work. It can be perpetrated by anyone of any race. Dismantling it is predominantly the work of people who hold racial privilege and power inside the institution.</p><p>BIPOC staff already live the harm. They are then asked to prove it happened and to teach the room how racism works. That double shift is not Inclusion. It is extraction.</p>",
+     "heading": "What the guide actually says",
+     "type": "text"
+    },
+    {
+     "body": "Racial stamina is a practice. It is not a request that the person harmed keep explaining.",
+     "type": "statement"
+    },
+    {
+     "heading": "What stamina looks like on a Tuesday",
+     "items": [
+      {
+       "body": "<p>How race was explained in your family, school, and first job. Sameness-as-fairness is a curriculum. Name it.</p>",
+       "title": "What you were taught"
+      },
+      {
+       "body": "<p>Who can lock the packet. Who can only comment. Who will be asked to “give the race lens” with no time on the clock.</p>",
+       "title": "Power in the room"
+      },
+      {
+       "body": "<p>This stage includes failure. Repeating the same miss after it is named is the problem. Leading by how you repair is the work.</p>",
+       "title": "Mistakes"
+      }
+     ],
+     "type": "accordion"
+    },
+    {
+     "feedbackCorrect": "Correct. Privilege does the homework. When someone is harmed, use the appropriate reporting or support process.",
+     "feedbackIncorrect": "The guide does not make BIPOC staff the educator-of-record for the institution.",
+     "id": "ar-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Inclusion. Lived experience is the analysis."
+      },
+      {
+       "correct": true,
+       "text": "Extraction. The process owner does the analysis. Lived experience is not unpaid expertise."
+      },
+      {
+       "correct": false,
+       "text": "Skip race. It makes the room tense."
+      },
+      {
+       "correct": false,
+       "text": "Send it to EOAD. Every racial question is a complaint."
+      }
+     ],
+     "question": "A chair looks at the only Black staff person: “Walk us through how this lands for communities of color.” The toolkit is blank. What is the strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ar-whose-work",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Whose work this is” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "takeaways": [
+     "Dismantling racism is not unpaid teaching by the person who already pays the cost.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 8,
+   "number": 1,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Dismantling racism is not unpaid teaching by the person who already pays the cost.",
+   "title": "Whose work this is",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Whose work this is?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Whose work this is” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Whose work this is: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>Organizational culture is a pattern of basic behaviors, espoused values, and assumptions that shape how people perceive, think, and feel — until those patterns become shared meaning. Values that never become practice are theater.</p><p>Managers and leaders are responsible for programs and practices that advance a diverse, equitable, and inclusive workplace. Sustainable change means: break barriers that constrain BIPOC staff engagement and effectiveness; improve structures, policies, and practices; then the culture follows. Representation without that work is a photo.</p>",
+     "heading": "Schein, without the seminar",
+     "type": "text"
+    },
+    {
+     "body": "If the default did not move, the values sentence did not work.",
+     "type": "statement"
+    },
+    {
+     "cards": [
+      {
+       "back": "<p>What we say on the wall and in the Equity Policy. Allowed. Not a finding.</p>",
+       "front": "Espoused value"
+      },
+      {
+       "back": "<p>Who is hired, who is believed, who waits, who writes the rule. This is culture.</p>",
+       "front": "Daily practice"
+      },
+      {
+       "back": "<p>Barriers down. Structure rewritten. Not a heritage-month campaign in place of a policy.</p>",
+       "front": "Sustainable change"
+      }
+     ],
+     "heading": "What actually changes culture",
+     "type": "flashcards"
+    },
+    {
+     "feedbackCorrect": "Correct. Shared meaning is in the default.",
+     "feedbackIncorrect": "Schein is not a poster theory.",
+     "id": "ar-l2-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Culture work is done."
+      },
+      {
+       "correct": true,
+       "text": "Theater. Culture is what the engine still does."
+      },
+      {
+       "correct": false,
+       "text": "Paragraphs are forbidden."
+      },
+      {
+       "correct": false,
+       "text": "Only the Commissioner owns culture."
+      }
+     ],
+     "question": "A unit rewrites the equity paragraph and leaves the eligibility engine. What is the strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ar-culture",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Organizational culture” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "takeaways": [
+     "Culture is the pattern that turns values into Tuesday — not the all-staff slide.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 8,
+   "number": 2,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Culture is the pattern that turns values into Tuesday — not the all-staff slide.",
+   "title": "Organizational culture",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Organizational culture?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Organizational culture” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Organizational culture: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>Tokenism is including a person as a symbolic effort — to prevent criticism — so the group can look diverse. The invitation is often not about the work. It is about the identity the institution wants to display: race, ethnicity, gender, disability.</p><p>It shows up as: diversity at the entry level, not in leadership. Events without policies. Black and Latinx faces in marketing for an organization that does not retain them. A diversity council with no diversity at the table that decides. Hiring without retention. Asking one person to be the voice of the agency when an equity concern hits the news. Heritage-month branding as the year’s racial-equity work.</p>",
+     "heading": "What tokenism is",
+     "type": "text"
+    },
+    {
+     "body": "One person is not a people. One seat is not Adaptation. One campaign is not a structure.",
+     "type": "statement"
+    },
+    {
+     "heading": "Questions that separate optics from infrastructure",
+     "items": [
+      {
+       "body": "<p>Or only in the photo and the listening session after the lock?</p>",
+       "title": "Are marginalized staff in the strategy?"
+      },
+      {
+       "body": "<p>If past hiring did not change retention, a new poster is not a new effort.</p>",
+       "title": "Is this the beginning, or a repeat of a failed initiative?"
+      },
+      {
+       "body": "<p>If the only product is a council, an event, or a month, you are looking at tokenism until a rule, a budget, or a gate moves.</p>",
+       "title": "Are there policies?"
+      }
+     ],
+     "type": "accordion"
+    },
+    {
+     "body": "<p>Being the only one is isolating. Support may not appear when a microaggression happens. Visibility becomes pressure to represent an entire group — or invisibility as a figurehead. Stress, depression, and anxiety are not a private failing. They are a predictable result of a structural setup.</p>",
+     "heading": "Cost to the person used as proof",
+     "type": "text"
+    },
+    {
+     "feedbackCorrect": "Correct. Intention beyond optics is the distinction.",
+     "feedbackIncorrect": "The guide names this pattern. Presence is not power.",
+     "id": "ar-l3-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Representation. The flyer is the outcome."
+      },
+      {
+       "correct": true,
+       "text": "Tokenism until hiring, retention, and decision rights move."
+      },
+      {
+       "correct": false,
+       "text": "Flyers are forbidden."
+      },
+      {
+       "correct": false,
+       "text": "Marketing owns racial equity."
+      }
+     ],
+     "question": "An administration puts Black and Latinx staff on the recruitment flyer. Leadership and the 90-day process are unchanged. What is the strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ar-tokenism",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Tokenism” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "takeaways": [
+     "A symbolic seat is not diversity. Optics without infrastructure isolate the person used as proof.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 10,
+   "number": 3,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "A symbolic seat is not diversity. Optics without infrastructure isolate the person used as proof.",
+   "title": "Tokenism",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Tokenism?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Tokenism” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Tokenism: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>As an institution improves anti-racist effort, it moves along an action continuum toward an anti-racist, multicultural organization. The map runs: monocultural → multicultural → anti-racist → anti-racist multicultural. Differences seen as deficits → tolerated → seen as assets.</p><p>This course does not score employees. The continuum is a reading of systems — policies, teaching, decision-making, who holds power. An agency can be in different stages toward different communities at the same time. Ask: what is this unit actually doing? Whom did we consult?</p>",
+     "heading": "Crossroads, rebuilt for an agency that defaults to sameness-as-fairness",
+     "type": "text"
+    },
+    {
+     "body": "You do not IDI the building. You read the decision, the hire, and the rule.",
+     "type": "statement"
+    },
+    {
+     "events": [
+      {
+       "body": "Open exclusion or segregation. Racist status quo as policy. Dominant-group power maintained in the open.",
+       "title": "Exclusive",
+       "year": "1"
+      },
+      {
+       "body": "A limited number of “token” people allowed in with the “right” views. “We don’t have a problem.” Business as usual is the White norm.",
+       "title": "Club",
+       "year": "2"
+      },
+      {
+       "body": "Official multicultural policy. Open doors. Recruitment onto committees. Little change in culture, policy, or decision-making. Tokens must assimilate.",
+       "title": "Compliance",
+       "year": "3"
+      },
+      {
+       "body": "Names systemic racism. Trains. Recruits. Builds some accountability. Identity as anti-racist. White advantage in structure still largely intact.",
+       "title": "Affirming",
+       "year": "4"
+      },
+      {
+       "body": "Audits and restructures institutional life. Inclusive decision-making and power-sharing. Anti-racist diversity as an asset, not a program.",
+       "title": "Transforming",
+       "year": "5"
+      },
+      {
+       "body": "A future vision — not a claim. Full participation and shared power. Allies against other oppressions. Work beyond the building.",
+       "title": "Fully inclusive",
+       "year": "6"
+      }
+     ],
+     "heading": "Six stages — Jackson, Hardiman, Crossroads",
+     "type": "timeline"
+    },
+    {
+     "feedbackCorrect": "Correct. Voluntary. No scores. The map is for the work in front of you.",
+     "feedbackIncorrect": "This course does not sit people. It sits work.",
+     "id": "ar-l4-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Score colleagues and publish a ranking."
+      },
+      {
+       "correct": true,
+       "text": "Read the institution — this policy, this hire, this community — without scoring people."
+      },
+      {
+       "correct": false,
+       "text": "Declare the agency Stage 6 because the Equity Policy exists."
+      },
+      {
+       "correct": false,
+       "text": "Ignore it. Continuums are academic."
+      }
+     ],
+     "question": "How should a DHS employee use this continuum?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ar-continuum",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “A continuum, not a score” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "takeaways": [
+     "The institution can sit in more than one stage at once. You do not sit people.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 8,
+   "number": 4,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "The institution can sit in more than one stage at once. You do not sit people.",
+   "title": "A continuum, not a score",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after A continuum, not a score?"
+   },
+   "objectives": [
+    "Identify the practical implication of “A continuum, not a score” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for A continuum, not a score: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>A Club institution tolerates a few people with the “proper” credentials, may still exclude in practice, and treats dominant-culture norms as the right way. Diversity is engaged only on club members’ terms and inside their comfort zone.</p><p>A Compliance organization makes pronouncements, recruits onto committees, expands the list of groups it names, and remains relatively unaware of privilege, paternalism, and control. Tokens must assimilate. That is Minimization with a policy cover sheet.</p>",
+     "heading": "Where Minimization sits on this map",
+     "type": "text"
+    },
+    {
+     "heading": "Three failure modes that look like fairness",
+     "tabs": [
+      {
+       "body": "<p>“We don’t have a problem.” A limited number of people allowed in. Business as usual is unnamed Whiteness. Issues taken up only inside comfort.</p>",
+       "label": "Club"
+      },
+      {
+       "body": "<p>Open-door language. Committee seats. Little contextual change. Assimilation still required. Unaware of continuing control.</p>",
+       "label": "Compliance"
+      },
+      {
+       "body": "<p>Process that does not sting. Sameness-as-fairness. A values sentence that never enters the eligibility engine, the posting, or the 90-day.</p>",
+       "label": "Minnesota Nice"
+      }
+     ],
+     "type": "tabs"
+    },
+    {
+     "categories": [
+      "Club / compliance",
+      "Structure moving",
+      "Required reporting or consultation"
+     ],
+     "heading": "Sort these",
+     "id": "ar-l5-sort",
+     "items": [
+      {
+       "category": "Club / compliance",
+       "text": "“We hired two people of color onto the council. The bylaws are unchanged.”"
+      },
+      {
+       "category": "Structure moving",
+       "text": "Toolkit before the lock; owner named; who is affected is written."
+      },
+      {
+       "category": "Required reporting or consultation",
+       "text": "A staff person reports racial harassment."
+      },
+      {
+       "category": "Club / compliance",
+       "text": "Heritage-month branding with no retention plan."
+      },
+      {
+       "category": "Required reporting or consultation",
+       "text": "Tribal consultation when a Nation is affected."
+      },
+      {
+       "category": "Structure moving",
+       "text": "The posting no longer dresses extras as requirements."
+      }
+     ],
+     "type": "sorting"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ar-club-compliance",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a completed sort and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Club and compliance” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "takeaways": [
+     "Sameness-as-fairness lives here: we don’t have a problem; the door is open; the default did not move.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 9,
+   "number": 5,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Sameness-as-fairness lives here: we don’t have a problem; the door is open; the default did not move.",
+   "title": "Club and compliance",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Club and compliance?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Club and compliance” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Club and compliance: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>An Affirming institution develops an analysis of systemic racism, sponsors anti-racism training, recruits and promotes people historically denied access, and begins accountability to racially oppressed communities. It still often leaves the structures that maintain White power and privilege relatively untouched.</p><p>A Transforming institution commits to intentional restructuring. It audits institutional life so People of Color participate fully — including worldview, culture, and how power is shared. Anti-racist multicultural diversity becomes an asset of the institution, not a side program.</p><p>Stage 6 is a future vision of a transformed society. It is not a banner you hang after a training cycle.</p>",
+     "heading": "The split the guide will not let you blur",
+     "type": "text"
+    },
+    {
+     "body": "Awareness is the on-ramp. Structure is the work. Training is not a substitute for a changed operating environment.",
+     "type": "statement"
+    },
+    {
+     "feedbackCorrect": "Correct. The guide names this: structures remain intact.",
+     "feedbackIncorrect": "Affirming work is real. It is not the same as transforming the gates.",
+     "id": "ar-l6-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Stage 6. Training is transformation."
+      },
+      {
+       "correct": true,
+       "text": "Affirming at best. Identity and training without restructuring the gates."
+      },
+      {
+       "correct": false,
+       "text": "Exclusive. Training is segregation."
+      },
+      {
+       "correct": false,
+       "text": "You cannot place work on a continuum."
+      }
+     ],
+     "question": "An administration completes anti-racism training for managers and does not audit the posting, the panel, or the 90-day. Where does that sit?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ar-transform",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Affirming is not transforming” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "takeaways": [
+     "Training and identity statements can leave White advantage intact. Restructuring is the next stage.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 8,
+   "number": 6,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Training and identity statements can leave White advantage intact. Restructuring is the next stage.",
+   "title": "Affirming is not transforming",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Affirming is not transforming?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Affirming is not transforming” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Affirming is not transforming: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>The guide asks: What work is the institution doing, and where would you place it? Which communities are supported, and which are not? Did you consult those communities?</p><p>For this title, pick one live piece of work — a hire, a policy, a public comment, a meeting. Name the community it lands on. Place that object on the continuum. If you cannot name a structural move, you are still in compliance or club, whatever the poster says.</p>",
+     "heading": "Do not diagnose the whole agency in an hour",
+     "type": "text"
+    },
+    {
+     "heading": "A working sequence",
+     "items": [
+      {
+       "body": "<p>Policy, budget, hire, IT change, comment period — something that will lock.</p>",
+       "title": "1. Name the object"
+      },
+      {
+       "body": "<p>Not “diverse communities.” A people, a Nation, a language, a disability group. Variation inside the group still applies.</p>",
+       "title": "2. Name who it lands on"
+      },
+      {
+       "body": "<p>Exclusive, Club, Compliance, Affirming, Transforming — for this object. Not for the employee’s soul.</p>",
+       "title": "3. Place it"
+      },
+      {
+       "body": "<p>A barrier, a routine practice, a consultation, or a required reporting process. If you will not move it, write that. Theater is the unnamed skip.</p>",
+       "title": "4. Move or write why not"
+      }
+     ],
+     "type": "accordion"
+    },
+    {
+     "body": "Hearts and Minds through institutional and structural equity. Awareness is the on-ramp. Structure is the work. No scores.",
+     "type": "statement"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ar-place",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Place one live piece of work” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "takeaways": [
+     "Look at a specific work decision and examine how its criteria, information or participation routes might affect people differently.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 9,
+   "number": 7,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "One live object. One community. One stage reading. Then a move or a written why-not.",
+   "title": "Place one live piece of work",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Anti-Racism as Ordinary Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Place one live piece of work?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Place one live piece of work” and apply it to one live DHS decision connected to Anti-Racism as Ordinary Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Place one live piece of work: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "Dismantling racism is predominantly the work of those with racial privilege and power inside the institution.",
+  "sections": [
+   {
+    "heading": "Before you ask a BIPOC colleague to teach",
+    "items": [
+     "Who owns this decision?",
+     "Is this analysis, or unpaid education?",
+     "Does this require a reporting or consultation process through EOAD, labor relations, or Tribal consultation?"
+    ]
+   },
+   {
+    "heading": "Tokenism test",
+    "items": [
+     "Are marginalized staff in the strategy, or only in the photo?",
+     "Is this new, or a repeat of a failed initiative?",
+     "Did a policy, budget, or gate move — or only a month, a council, a flyer?"
+    ]
+   },
+   {
+    "heading": "Continuum — this object, not a person",
+    "items": [
+     "1 Exclusive — open exclusion as policy.",
+     "2 Club — tokens with the “right” views; we don’t have a problem.",
+     "3 Compliance — open door, little contextual change; assimilate.",
+     "4 Affirming — training and identity; structure still largely intact.",
+     "5 Transforming — audit and restructure; shared power.",
+     "6 Fully inclusive — a future vision, not a claim."
+    ]
+   },
+   {
+    "heading": "This week",
+    "items": [
+     "Name one hire, rule, or meeting.",
+     "Name who it lands on.",
+     "Place it.",
+     "Move a default or write why you will not."
+    ]
+   }
+  ],
+  "subtitle": "Privilege does the education. The continuum reads systems. Tokenism is not a seat.",
+  "title": "Anti-racism — place one live piece of work",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Anti-Racism as Ordinary Work to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "Dismantling racism is predominantly the work of those with racial privilege and power inside the institution.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Anti-Racism Resource Guide — institutional/structural continuum",
+   "note": "Evidence for stamina, culture, tokenism, and the Crossroads continuum. Rebuilt as original One DHS staff learning."
+  },
+  {
+   "title": "Continuum on Becoming an Anti-Racist Multicultural Organization (Crossroads Ministry)",
+   "note": "Jackson, Hardiman, later adaptations. Map of institutions, not a test of employees.",
+   "href": "https://ncwwi.org/files/Cultural_Responsiveness__Disproportionality/Continuum_AntiRacist.pdf"
+  },
+  {
+   "title": "Minnesota DHS Equity Policy",
+   "note": "Antiracist, multicultural, and intercultural as related outcomes. Not a score.",
+   "href": "https://mn.gov/dhs/"
+  },
+  {
+   "title": "Race Forward — Racial Equity Impact Assessment",
+   "note": "Method cousin to the DHS Equity Analysis Toolkit.",
+   "href": "https://www.raceforward.org/sites/default/files/RacialJusticeImpactAssessment_v5.pdf"
+  }
+ ]
+}

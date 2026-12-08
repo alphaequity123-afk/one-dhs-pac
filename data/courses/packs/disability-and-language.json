@@ -1,0 +1,396 @@
+{
+ "id": "disability-and-language",
+ "title": "Disability and Language Together",
+ "seriesLabel": "Curriculum III · Access and practice",
+ "summary": "Disability access and language access are two gates, and a person can need both at once. Plan for both together instead of relying on a culture capsule.",
+ "duration": "35–45 minutes",
+ "cover": {
+  "src": "/images/covers/catalog/other-P792.webp",
+  "alt": "A young man using a wheelchair and his mother talk with a county staff member through an interpreter, with a translated form on the table."
+ },
+ "intro": {
+  "transcript": "Disability access and language access are two gates. A person can need both. Minnesota DHS work that only books an interpreter and forgets captions, or only ramps the door and forgets the form in Somali, still closed a life. This course is compounded access — not a culture capsule. Voluntary. This course does not assign a score.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how disability and language together affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "A waiting room where a man signs with an interpreter, a mother sits with her young child and an older man waits in a wheelchair.",
+     "caption": "ASL is both language and disability. A Somali-speaking parent of a disabled child is two channels, not a type.",
+     "src": "/images/covers/catalog/season-P654.webp",
+     "type": "image"
+    },
+    {
+     "body": "Minimization: we already have an interpreter contract, so access is done. Adaptation: name both groups of people who need access. Book both. Or write which one you will not provide.",
+     "type": "statement"
+    },
+    {
+     "feedbackCorrect": "Correct. Compounded access means both gates.",
+     "feedbackIncorrect": "Do not collapse ASL, ramps, and Somali into one vendor.",
+     "id": "cdl-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Language access is complete, so the meeting is accessible."
+      },
+      {
+       "correct": true,
+       "text": "One gate opened. Disability access did not. Both still have a who."
+      },
+      {
+       "correct": false,
+       "text": "Only ADA offices handle steps, so this unit has no duty."
+      },
+      {
+       "correct": false,
+       "text": "Captions replace interpreters."
+      }
+     ],
+     "question": "An interpreter is booked. The meeting has no captions and the building has a step. What is the strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "dl-two",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Two gates” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "takeaways": [
+     "Opening one gate is not Adaptation if the other remains closed.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 1,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Opening one gate is not Adaptation if the other remains closed.",
+   "title": "Two gates",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Two gates?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Two gates” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Two gates: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>MDH’s 2014 report to the legislature is a qualitative study of families of children with autism in the Somali community, compared with other immigrant groups (University of Minnesota, Confederation of Somali Community, SoLaHmo). Families named how they meet systems — language, delay, who is believed. That is <strong>evidence of gates</strong>.</p><p>It is not a personality profile. Do not teach “Somali beliefs about disability” as a module. Ask this family what they need, book the interpreter, and run the disability door. Hmong, Karen, and Latino guides are the same: evidence, not a capsule.</p>",
+     "type": "text"
+    },
+    {
+     "feedbackCorrect": "Correct. Evidence, not a course on a people.",
+     "feedbackIncorrect": "Naming a community in data is allowed. Reducing that community to a briefing is theater.",
+     "id": "cdl-l2-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Hold the briefing. That is cultural competence."
+      },
+      {
+       "correct": true,
+       "text": "No capsule. Read the report as evidence of barriers. Change the wait, the interpreter, and who is believed — or write that you will not."
+      },
+      {
+       "correct": false,
+       "text": "Only MDH may serve Somali families."
+      },
+      {
+       "correct": false,
+       "text": "Never mention Somali in a packet."
+      }
+     ],
+     "question": "A unit wants a one-hour “Somali autism culture” briefing instead of changing wait time and language access. What is the strongest move?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "dl-evidence",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “What the Minnesota evidence is — and is not” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "takeaways": [
+     "MDH 2014: immigrant families of children with autism named barriers. That is a who in the system. It is not a script for “how Somalis are.”.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 2,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "MDH 2014: immigrant families of children with autism named barriers. That is a who in the system. It is not a script for “how Somalis are.”",
+   "title": "What the Minnesota evidence is — and is not",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after What the Minnesota evidence is — and is not?"
+   },
+   "objectives": [
+    "Identify the practical implication of “What the Minnesota evidence is — and is not” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for What the Minnesota evidence is — and is not: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Before the meeting",
+     "items": [
+      "Language: a qualified interpreter (not the child).",
+      "Disability: the ADA process if they asked; captions, space, time, and plain materials if you already know the channel.",
+      "Time: compounded meetings run longer. Design for that.",
+      "Doors: ADA separate from EOAD separate from the interpreter vendor."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "dl-book",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Book both” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "takeaways": [
+     "Interpreter plus accommodation. Do not make the parent carry both.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 3,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Interpreter plus accommodation. Do not make the parent carry both.",
+   "title": "Book both",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Book both?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Book both” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Book both: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Apply this",
+     "items": [
+      "Name one case or lobby that needs both gates.",
+      "Name what you will book.",
+      "Name what you will not reduce to a culture briefing.",
+      "Set a date for the change or identify the required reporting or consultation process."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "dl-one",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “One person, two channels” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "takeaways": [
+     "Language assistance and disability access can interact. Ask about actual communication needs and check both parts of the service route.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 5,
+   "number": 4,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Then you are done with this title unless a live decision still has no who.",
+   "title": "One person, two channels",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Disability and Language Together.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after One person, two channels?"
+   },
+   "objectives": [
+    "Identify the practical implication of “One person, two channels” and apply it to one live DHS decision connected to Disability and Language Together.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for One person, two channels: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "An interpreter and a step are not the same channel.",
+  "sections": [
+   {
+    "heading": "Both",
+    "items": [
+     "Language booked.",
+     "Disability booked / ADA door.",
+     "Time doubled.",
+     "The child is not the interpreter."
+    ]
+   },
+   {
+    "heading": "Not",
+    "items": [
+     "A people briefing instead of a wait-time change.",
+     "One vendor for every access need.",
+     "Merging Tribal consultation into this."
+    ]
+   }
+  ],
+  "subtitle": "Two gates. Book both. No culture capsule.",
+  "title": "Compounded Access Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Disability and Language Together to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "An interpreter and a step are not the same channel.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "MDH — Families of children with autism in the Somali community (2014)",
+   "note": "Evidence of compounded barriers. Not a culture capsule. (Misfiled in the zip as “language access law.”)",
+   "href": "https://www.health.state.mn.us/"
+  },
+  {
+   "title": "Accessibility as Leadership Responsibility (this hub)",
+   "note": "Disability access as a design.",
+   "href": "/courses/accessibility-as-leadership-responsibility"
+  },
+  {
+   "title": "Language access as a design (this hub)",
+   "note": "The other gate.",
+   "href": "/courses/language-access-as-a-design"
+  }
+ ]
+}

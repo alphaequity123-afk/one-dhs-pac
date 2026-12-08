@@ -1,0 +1,382 @@
+{
+ "id": "intercultural-conflict-styles",
+ "title": "Intercultural Conflict Styles at a DHS Desk",
+ "seriesLabel": "Curriculum I · Intercultural",
+ "summary": "Conflict styles can be direct, indirect, expressive or restrained. This course helps you notice which style is in the room during everyday work at a DHS desk.",
+ "duration": "35–45 minutes",
+ "cover": {
+  "src": "/images/covers/intercultural-conflict-styles.jpg?v=still",
+  "alt": "Two colleagues have a tense professional conversation at a desk."
+ },
+ "intro": {
+  "transcript": "People disagree in different styles. Direct, indirect, emotionally expressive, restrained. That is not a test. This course is a DHS desk: a delay, a packet, a family meeting. Notice the style in the room without ranking who understands the work, and do not run an inventory on your colleagues. Voluntary. This course does not assign a score.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how intercultural conflict styles at a dhs desk affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "Two colleagues of different generations talk through a disagreement about a draft at a desk while two others work nearby.",
+     "caption": "Direct is not “honest.” Indirect is not “evasive.” Those rankings are Polarization.",
+     "src": "/images/covers/catalog/owner-P651.webp",
+     "type": "image"
+    },
+    {
+     "body": "<p>Intercultural conflict-style research (including Hammer’s ICS work) describes two axes people often use: <strong>direct vs. indirect</strong> about the disagreement, and <strong>emotionally expressive vs. restrained</strong>. Useful as a noticing tool. The inventory itself is an assessment. This course will not give it. It will not put a style on a performance review.</p>",
+     "heading": "What the evidence is",
+     "type": "text"
+    },
+    {
+     "feedbackCorrect": "Correct. Style is not character.",
+     "feedbackIncorrect": "No inventory. Directness is not the definition of leadership.",
+     "id": "ccs-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "That is honest feedback about leadership potential."
+      },
+      {
+       "correct": true,
+       "text": "A ranking. Notice how the disagreement is happening, then stay on the work. Do not make style into character."
+      },
+      {
+       "correct": false,
+       "text": "Give them the ICS inventory so the style is documented."
+      },
+      {
+       "correct": false,
+       "text": "Only Human Resources may notice conflict."
+      }
+     ],
+     "question": "A supervisor says a staff person is “too indirect to be a leader.” What is the strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "cs-notice",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Style is not character” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "takeaways": [
+     "How someone disagrees is not how evolved they are.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 1,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "How someone disagrees is not how evolved they are.",
+   "title": "Style is not character",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Style is not character?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Style is not character” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Style is not character: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Notice, then the process",
+     "tabs": [
+      {
+       "body": "<p>The miss is named out loud, with feeling. Your job: do not treat volume as a threat unless it is. The object is the delay.</p>",
+       "label": "Direct + expressive"
+      },
+      {
+       "body": "<p>The miss is named, flat. Your job: do not treat calm as agreement.</p>",
+       "label": "Direct + restrained"
+      },
+      {
+       "body": "<p>The miss is in what is not said, or said to a third person. Your job: ask a process question. Do not demand “say it to my face” as a loyalty test.</p>",
+       "label": "Indirect + restrained"
+      },
+      {
+       "body": "<p>Feeling is high; the point may travel through story. Your job: listen for the process inside the story. Do not call it drama.</p>",
+       "label": "Indirect + expressive"
+      }
+     ],
+     "type": "tabs"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "cs-desk",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “At this desk” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "takeaways": [
+     "A delay, a family meeting, a packet fight.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 2,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "A delay, a family meeting, a packet fight.",
+   "title": "At this desk",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after At this desk?"
+   },
+   "objectives": [
+    "Identify the practical implication of “At this desk” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for At this desk: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>Conflict at Work already mapped chair / EAP / HR / EOAD. This course does not re-teach that map. If it is a complaint, stop noticing “style.” If it is a packet fight, stay on the process and do not rank the style.</p>",
+     "type": "text"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "cs-door",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “When style is not the issue” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "takeaways": [
+     "Different communication preferences can inform understanding. They do not excuse harassment or replace the proper route for an actual concern.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 5,
+   "number": 3,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Harassment is not a style. Use the door.",
+   "title": "When style is not the issue",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after When style is not the issue?"
+   },
+   "objectives": [
+    "Identify the practical implication of “When style is not the issue” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for When style is not the issue: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Apply this",
+     "items": [
+      "Name one live disagreement.",
+      "Write what you noticed about how it was said — without a score.",
+      "Name the process object.",
+      "Name the door if this is no longer a matter of style."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "cs-one",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “One disagreement” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "takeaways": [
+     "Name the style in the room. Do not name a villain.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 5,
+   "number": 4,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Name the style in the room. Do not name a villain.",
+   "title": "One disagreement",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Conflict Styles at a DHS Desk.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after One disagreement?"
+   },
+   "objectives": [
+    "Identify the practical implication of “One disagreement” and apply it to one live DHS decision connected to Intercultural Conflict Styles at a DHS Desk.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for One disagreement: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "Direct is not honest. Indirect is not evasive.",
+  "sections": [
+   {
+    "heading": "Notice",
+    "items": [
+     "Direct / indirect.",
+     "Expressive / restrained.",
+     "Process object."
+    ]
+   },
+   {
+    "heading": "Stop",
+    "items": [
+     "Style as character.",
+     "ICS as a quiz.",
+     "EOAD if it is a complaint."
+    ]
+   }
+  ],
+  "subtitle": "Notice how it is said. Stay on the work. No inventory.",
+  "title": "Conflict Styles Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Intercultural Conflict Styles at a DHS Desk to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "Direct is not honest. Indirect is not evasive.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Intercultural conflict styles (Stanford & ICS literature)",
+   "note": "Evidence for the axes. Inventory not given here.",
+   "href": "/courses/intercultural-conflict-styles"
+  },
+  {
+   "title": "Conflict at work (this hub)",
+   "note": "The door map.",
+   "href": "/courses/conflict-at-work"
+  },
+  {
+   "title": "Teams in Minimization (this hub)",
+   "note": "The meeting.",
+   "href": "/courses/teams-in-minimization"
+  }
+ ]
+}

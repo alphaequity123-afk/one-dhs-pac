@@ -1,0 +1,994 @@
+{
+ "id": "employee-life-cycle-as-a-system",
+ "title": "The Employee Life Cycle as a System",
+ "seriesLabel": "Curriculum IV · Employee life cycle",
+ "summary": "See the employee life cycle as one connected system: who we attract, hire, onboard, develop, sponsor, hear and exit. At each gate, ask who it was built for.",
+ "duration": "45–60 minutes",
+ "cover": {
+  "src": "/images/covers/employee-life-cycle.jpg?v=still",
+  "alt": "State employees walk a government corridor."
+ },
+ "intro": {
+  "transcript": "The employee life cycle is a system, not a poster. At the Minnesota Department of Human Services, equity lives in the posting, the panel, the first ninety days, the survey blend, who gets a sponsor, and who leaves. This course is the map for every employee — classified staff, intern, contractor, appointee. Voluntary. No score. You will name which gate you actually touch, who it was built for, and which doors you will not improvise.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how the employee life cycle as a system affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "Six staff of different ages and backgrounds at work in an open office.",
+     "caption": "A posting, a panel, a 90-day, a survey. Those are designs. They already have a who.",
+     "src": "/images/covers/catalog/season-P689.webp",
+     "type": "image"
+    },
+    {
+     "body": "<p>People, Access and Culture already has three spines: intercultural development, racial equity and anti-racism, and access in service practice. The shared method is the toolkit. What was missing is the <strong>people system</strong> — the gates every employee walks, whether they hire anyone or not.</p><p>The Equity Policy asks for a lens on actions. Hiring, onboarding, who is visible, who leaves — those are actions. This course is the map. Later courses go gate by gate. You do not have to take them in order. You do not get a score for taking them.</p>",
+     "heading": "Why a people-system title",
+     "type": "text"
+    },
+    {
+     "body": "Minimization in this work: we treat every employee the same, so the people system is fair. Adaptation: name who a gate was built for, then change it or leave it identical on purpose.",
+     "type": "statement"
+    },
+    {
+     "heading": "In this lesson",
+     "items": [
+      "Separate the people system from service practice.",
+      "Know this curriculum is for all employees, not only HR.",
+      "Know this course will not score you."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "feedbackCorrect": "Correct. A poster is allowed. It is not the system.",
+     "feedbackIncorrect": "Service practice is how Minnesotans meet DHS. The people system is the posting, the panel, the 90-day, the survey, who leaves.",
+     "id": "clc-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "The people system moved. Culture is the poster."
+      },
+      {
+       "correct": true,
+       "text": "The sentence moved. The gates did not. This curriculum is the gates."
+      },
+      {
+       "correct": false,
+       "text": "Only HR may look at gates."
+      },
+      {
+       "correct": false,
+       "text": "Posters are forbidden."
+      }
+     ],
+     "question": "A unit hangs a belonging poster and leaves the posting, the panel, and the 90-day unchanged. What is the strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-people-system",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “This is the people system” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Examine what an employee needs at each transition, from recruitment through development and departure. A helpful handoff makes responsibilities visible.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 7,
+   "number": 1,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Other titles are how Minnesotans meet DHS. This title is how employees meet DHS.",
+   "title": "This is the people system",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after This is the people system?"
+   },
+   "objectives": [
+    "Identify the practical implication of “This is the people system” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for This is the people system: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Who this map includes",
+     "tabs": [
+      {
+       "body": "<p>The full cycle: posting, panel, probation, survey, stay, exit, labor door. Most courses in this curriculum land here first.</p>",
+       "label": "Classified staff"
+      },
+      {
+       "body": "<p>A short cycle that still has a who: how you recruit, who gets the desk, who is asked to fetch. Not a lesser person. A shorter gate.</p>",
+       "label": "Interns"
+      },
+      {
+       "body": "<p>They meet DHS defaults (badge, portal, meeting, who is in the room). They often do not get stay interviews, bargaining, or the same onboarding. Name the boundary. Do not pretend the default is not yours.</p>",
+       "label": "Contractors"
+      },
+      {
+       "body": "<p>A different door. Still a who in how they are briefed, whose time they take, whose work they erase. This curriculum does not teach political appointment. It names the default they walk into.</p>",
+       "label": "Appointees"
+      }
+     ],
+     "type": "tabs"
+    },
+    {
+     "body": "<p>Write your status in one word. Then write one gate you actually walk this month — as the person in it, or as the person who designs it.</p>",
+     "heading": "Apply this",
+     "type": "text"
+    },
+    {
+     "feedbackCorrect": "Correct. Boundary is real. So is the default they hit.",
+     "feedbackIncorrect": "All means all people who work here. It does not mean you improvise HR.",
+     "id": "clc-l2-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Contractors are outside equity."
+      },
+      {
+       "correct": true,
+       "text": "They may not get the classified gates. They still meet the portal you designed. Look at that lever. Do not invent a labor rule."
+      },
+      {
+       "correct": false,
+       "text": "Give them the union contract."
+      },
+      {
+       "correct": false,
+       "text": "Only procurement may speak to them."
+      }
+     ],
+     "question": "A contractor cannot log the portal and is told “not our employee.” What is the strongest people-system sentence?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-who-counts",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “All employees — and what you can actually change” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Classified staff, intern, contractor, appointee. The same default can meet all of them. The gates they get are not identical.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 2,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Classified staff, intern, contractor, appointee. The same default can meet all of them. The gates they get are not identical.",
+   "title": "All employees — and what you can actually change",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after All employees — and what you can actually change?"
+   },
+   "objectives": [
+    "Identify the practical implication of “All employees — and what you can actually change” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for All employees — and what you can actually change: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "events": [
+      {
+       "body": "Essential functions vs. “fit.” Compensation folded here. Who can even apply.",
+       "title": "Job design and the posting",
+       "year": "1"
+      },
+      {
+       "body": "Where we look. Same boards ≠ same pool.",
+       "title": "Sourcing and outreach",
+       "year": "2"
+      },
+      {
+       "body": "Rubric, panel, unpaid sample. Identical-by-law vs. sameness-as-fairness.",
+       "title": "Screening and selection",
+       "year": "3"
+      },
+      {
+       "body": "Belonging without theater. Access of the new job.",
+       "title": "Onboarding and the first 90 days",
+       "year": "4"
+      },
+      {
+       "body": "Coach without scoring. This course never enters a review as character.",
+       "title": "Performance and development",
+       "year": "5"
+      },
+      {
+       "body": "Advice vs. a gate that opens. Not unpaid education by identity.",
+       "title": "Mentorship and sponsorship",
+       "year": "6"
+      },
+      {
+       "body": "Who is visible. Who is “ready.”",
+       "title": "Mobility, acting, promotion",
+       "year": "7"
+      },
+      {
+       "body": "Read the instrument as a who, not a trophy. Do not write a new survey.",
+       "title": "Viewpoint and well-being surveys",
+       "year": "8"
+      },
+      {
+       "body": "Hear before and after someone leaves. Then move a gate.",
+       "title": "Stay interviews and exit interviews",
+       "year": "9"
+      },
+      {
+       "body": "Distinguish a disagreement that can be resolved together from a concern that requires a reporting process. Do not replace a complaint process with an informal restorative activity.",
+       "title": "Conflict at work",
+       "year": "10"
+      },
+      {
+       "body": "EOAD as a door and as a lens. Both. You will not improvise an investigation.",
+       "title": "Equal opportunity in employment",
+       "year": "11"
+      }
+     ],
+     "heading": "Walk the cycle — not as a grade",
+     "type": "timeline"
+    },
+    {
+     "body": "<p>Take the gate you touch. The hire practice in <strong>From noticing to shifting</strong> stays — this curriculum goes deeper at that gate. Leadership and Culture without theater stay. You do not collect all eleven.</p>",
+     "heading": "How to use the map",
+     "type": "text"
+    },
+    {
+     "feedbackCorrect": "Correct. Grain follows the job you have.",
+     "feedbackIncorrect": "No gate is a badge. Choose the one in your hands.",
+     "id": "clc-l3-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "You must start at job design."
+      },
+      {
+       "correct": true,
+       "text": "Stay interviews and exit interviews. The map is a menu, not a ladder."
+      },
+      {
+       "correct": false,
+       "text": "Only HR takes people-system titles."
+      },
+      {
+       "correct": false,
+       "text": "Skip to equal opportunity so you look finished."
+      }
+     ],
+     "question": "You do not sit on panels. You do stay interviews. Which course is yours next?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-gates",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Eleven gates — the rest of this curriculum” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Each later course is one gate. This lesson is the map so you can choose by the work you actually touch.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 8,
+   "number": 3,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Each later course is one gate. This lesson is the map so you can choose by the work you actually touch.",
+   "title": "Eleven gates — the rest of this curriculum",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Eleven gates — the rest of this curriculum?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Eleven gates — the rest of this curriculum” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Eleven gates — the rest of this curriculum: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "alt": "A blank folder, a simple bar chart and a closed laptop on an office table.",
+     "caption": "If the people decision has no who, the people system is running on a blend.",
+     "src": "/images/covers/catalog/owner-P668.webp",
+     "type": "image",
+     "withheld": true
+    },
+    {
+     "heading": "What sameness-as-fairness sounds like here",
+     "items": [
+      "“We use the same posting template.”",
+      "“Everyone gets the same 90-day.”",
+      "“The survey says we are at 72 percent engaged.”",
+      "“Fit.”",
+      "“We don’t see race in hiring — that’s how we stay legal.”"
+     ],
+     "ordered": false,
+     "type": "list"
+    },
+    {
+     "body": "<p>Some workdays, identical treatment <strong>is</strong> the law or the contract: veterans’ preference, a bargaining rule, a required qualification. That is a constraint. Write it. Do not use it as blindness. The lens still asks who the remaining channel was built for — hours, language, unpaid homework, who is on the panel.</p>",
+     "type": "text"
+    },
+    {
+     "body": "Polarization in this work: ranking who “gets it” on the panel or in the stay interview. The object is the gate, not a soul.",
+     "type": "statement"
+    },
+    {
+     "feedbackCorrect": "Correct. Constraint is not blindness.",
+     "feedbackIncorrect": "Do not improvise a racial rule. Do not skip the who.",
+     "id": "clc-l4-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Correct. Sameness is the legal safe harbor for every workday."
+      },
+      {
+       "correct": true,
+       "text": "Sometimes identical is required. That still is not a pass on naming who the posting and panel were built for. Toolkit before the lock, or write the constraint."
+      },
+      {
+       "correct": false,
+       "text": "Invent a different rubric by race."
+      },
+      {
+       "correct": false,
+       "text": "Only EOAD may look at a hire."
+      }
+     ],
+     "question": "A manager says “we treat everyone the same, so we don’t need an equity look on this hire.” What is the strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-min",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Minimization in people work” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Sameness-as-fairness at a posting, a panel, a 90-day, a survey blend.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 4,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Sameness-as-fairness at a posting, a panel, a 90-day, a survey blend.",
+   "title": "Minimization in people work",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Minimization in people work?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Minimization in people work” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Minimization in people work: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p><strong>Acceptance:</strong> this posting was built for someone who can wait unpaid, write in this English, attend at this hour. <strong>Adaptation:</strong> change a requirement that is not essential, add a channel, change who sits on the panel — or write that the essential function stays and why.</p><p>Noticing without a dated move is incomplete. A values paragraph on the hire packet is not a move.</p>",
+     "heading": "The same spine, on a people gate",
+     "type": "text"
+    },
+    {
+     "heading": "Apply this — one sentence",
+     "items": [
+      "Name a gate you walk or design.",
+      "Built for someone who can ____.",
+      "Harder for someone who ____.",
+      "What you will change, or the honest identical default — dated."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "feedbackCorrect": "Correct. Adaptation is the gate, dated.",
+     "feedbackIncorrect": "Acceptance without a move leaves the sample. Tokenism is not the move.",
+     "id": "clc-l5-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Noticing is enough. You are evolved."
+      },
+      {
+       "correct": true,
+       "text": "Date a change (paid time, shorter sample, different hour) or write that the sample is essential and why. Toolkit on the packet before the lock."
+      },
+      {
+       "correct": false,
+       "text": "Cancel all work samples."
+      },
+      {
+       "correct": false,
+       "text": "Ask a colleague of color to explain it to the panel."
+      }
+     ],
+     "question": "You noticed the unpaid work sample screens out people with caregiving hours. You did not change it. What is the strongest next Adaptation?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-adapt",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Notice the gate — then change it or leave it” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Acceptance names who the 90-day was built for. Adaptation moves a channel, or writes why it stays identical.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 5,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Acceptance names who the 90-day was built for. Adaptation moves a channel, or writes why it stays identical.",
+   "title": "Notice the gate — then change it or leave it",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Notice the gate — then change it or leave it?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Notice the gate — then change it or leave it” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Notice the gate — then change it or leave it: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "cards": [
+      {
+       "back": "<p>HR and labor. Name the door. This curriculum does not teach you to write a racial rule into discipline.</p>",
+       "front": "Discipline / a PIP"
+      },
+      {
+       "back": "<p>Statute. Use the door. The lens still looks at channels you control around it.</p>",
+       "front": "Veterans’ preference"
+      },
+      {
+       "back": "<p>Reasonable accommodation is a legal process. Do not replace it with a hallway favor. Do not skip it because “we treat everyone the same.”</p>",
+       "front": "ADA in employment"
+      },
+      {
+       "back": "<p>Labor and compensation rules. Pay is folded into job design as a who, not as a homemade scale.</p>",
+       "front": "Bargaining / classification / pay"
+      },
+      {
+       "back": "<p>EOAD. Stop the stay interview as investigation. The later course teaches the door and the lens — not how to be the investigator.</p>",
+       "front": "A civil-rights complaint"
+      },
+      {
+       "back": "<p>This curriculum. Toolkit. Date.</p>",
+       "front": "A posting you can still edit"
+      }
+     ],
+     "heading": "Whose door",
+     "type": "flashcards"
+    },
+    {
+     "body": "Equal opportunity includes responding to harm through the required reporting process and improving practices before someone needs to complain. The later course explores both responsibilities. Keep each process clear and use the responsible office when needed.",
+     "type": "statement"
+    },
+    {
+     "feedbackCorrect": "Correct. That is the door.",
+     "feedbackIncorrect": "Conflict courses and stay interviews stop when it is a complaint.",
+     "id": "clc-l6-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Keep going. Stay interviews are confidential coaching."
+      },
+      {
+       "correct": true,
+       "text": "Stop using this as a stay interview. EOAD. You are not the investigator. Do not make the speaker the curriculum."
+      },
+      {
+       "correct": false,
+       "text": "Call a conflict-resolution workshop."
+      },
+      {
+       "correct": false,
+       "text": "Only the union may hear it."
+      }
+     ],
+     "question": "A stay interview names harassment. What is the strongest move?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-doors",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Doors you will not improvise” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Discipline, labor, veterans’ preference, ADA in employment: use the door. EOAD is a door and a later course.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 6,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Discipline, labor, veterans’ preference, ADA in employment: use the door. EOAD is a door and a later course.",
+   "title": "Doors you will not improvise",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Doors you will not improvise?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Doors you will not improvise” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Doors you will not improvise: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Same north star — different object",
+     "tabs": [
+      {
+       "body": "<p>Map of orientations. Minimization as a work habit. This curriculum uses that map on people gates. It is not a second IDI.</p>",
+       "label": "I Intercultural"
+      },
+      {
+       "body": "<p>The record and measurable change. People-system disparities (who is hired, who leaves) are racial equity when the numbers say so. Not a loyalty test. Not a substitute for the record.</p>",
+       "label": "II Racial equity"
+      },
+      {
+       "body": "<p>How Minnesotans meet DHS. Disability and access in employment still matter here — as ADA door and as job design — without collapsing service practice into HR.</p>",
+       "label": "III Access / service"
+      },
+      {
+       "body": "<p>From noticing to shifting (a hire). Equity-centered leadership (the chair). Culture without theater (tokenism). Champion workflow. Keep them. IV does not replace them.</p>",
+       "label": "Already live"
+      }
+     ],
+     "type": "tabs"
+    },
+    {
+     "cite": "People, Access and Culture · north star — now including the people system",
+     "text": "Help a Minimization-default culture practice Adaptation: notice difference without ranking it, then change the work.",
+     "type": "quote"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-sit",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “How this sits with I, II, and III” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Related, not identical. Keep the hire practice you already have. Go deeper here.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 5,
+   "number": 7,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Related, not identical. Keep the hire practice you already have. Go deeper here.",
+   "title": "How this sits with I, II, and III",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after How this sits with I, II, and III?"
+   },
+   "objectives": [
+    "Identify the practical implication of “How this sits with I, II, and III” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for How this sits with I, II, and III: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "categories": [
+      "People-system Adaptation",
+      "Poster / blend",
+      "Required reporting or consultation"
+     ],
+     "heading": "Sort these moves",
+     "id": "clc-l8-sort",
+     "items": [
+      {
+       "category": "People-system Adaptation",
+       "text": "Change an unpaid sample to paid time."
+      },
+      {
+       "category": "Poster / blend",
+       "text": "Hang a belonging poster and leave the posting."
+      },
+      {
+       "category": "Required reporting or consultation",
+       "text": "EOAD — a complaint was named."
+      },
+      {
+       "category": "People-system Adaptation",
+       "text": "Break out the engagement survey or write “no breakout.”"
+      },
+      {
+       "category": "Required reporting or consultation",
+       "text": "Veterans’ preference as written."
+      },
+      {
+       "category": "Poster / blend",
+       "text": "Celebrate a 72 percent engagement score with no who."
+      }
+     ],
+     "type": "sorting"
+    },
+    {
+     "heading": "Apply this",
+     "items": [
+      "One gate.",
+      "Who it was built for.",
+      "Change or honest identical default — dated.",
+      "Door if any."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "body": "<p>Open the Life Cycle Job Aid and keep it beside the hire, the 90-day, or the survey in your hands. When the next gate course is live, take the one in your hands. If you write decisions that lock, the toolkit still comes before the lock.</p>",
+     "heading": "What to do next",
+     "type": "text"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "lc-one-gate",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a completed sort and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “One gate this quarter” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "takeaways": [
+     "Choose. Toolkit before the lock if it is a packet. Then the gate course when it is live.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 8,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Choose. Toolkit before the lock if it is a packet. Then the gate course when it is live.",
+   "title": "One gate this quarter",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to The Employee Life Cycle as a System.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after One gate this quarter?"
+   },
+   "objectives": [
+    "Identify the practical implication of “One gate this quarter” and apply it to one live DHS decision connected to The Employee Life Cycle as a System.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for One gate this quarter: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "A poster is allowed. It is not the posting, the panel, or the 90-day.",
+  "sections": [
+   {
+    "heading": "The gates",
+    "items": [
+     "Job design / posting (pay folded here).",
+     "Sourcing.",
+     "Screening and selection.",
+     "Onboarding / 90 days.",
+     "Performance and development — no scores from this course.",
+     "Mentorship vs sponsorship.",
+     "Mobility / acting / promotion.",
+     "Surveys — read as a who, not a trophy.",
+     "Stay and exit.",
+     "Conflict — until it is a door.",
+     "Equal opportunity — door and lens."
+    ]
+   },
+   {
+    "heading": "This quarter",
+    "items": [
+     "One gate you walk or design.",
+     "Built for / harder for.",
+     "Dated change or honest identical default.",
+     "Toolkit before the lock if it is a packet."
+    ]
+   },
+   {
+    "heading": "Doors — do not improvise",
+    "items": [
+     "EOAD — complaints.",
+     "HR / labor — discipline, classification, bargaining.",
+     "Veterans’ preference — statute.",
+     "ADA in employment — accommodation process.",
+     "This course never enters a performance review as character."
+    ]
+   }
+  ],
+  "subtitle": "The people system is the gates. Name the who. Change or leave identical on purpose. Use the door.",
+  "title": "Employee Life Cycle Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying The Employee Life Cycle as a System to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "A poster is allowed. It is not the posting, the panel, or the 90-day.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "DHS Equity Policy (4 Aug 2023)",
+   "note": "Lens on actions. Measurable change. People decisions are actions.",
+   "href": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf"
+  },
+  {
+   "title": "DHS Equity Analysis Toolkit (this hub)",
+   "note": "Use on a hire packet, a 90-day design, or a survey response before the lock.",
+   "href": "/courses/dhs-equity-analysis-toolkit"
+  },
+  {
+   "title": "From noticing to shifting (this hub)",
+   "note": "The hire already lives here. The life-cycle titles go deeper. Both stay.",
+   "href": "/courses/from-noticing-to-shifting"
+  },
+  {
+   "title": "Culture without theater (this hub)",
+   "note": "Tokenism in mentorship and who is asked to educate — a people-system trap.",
+   "href": "/courses/culture-without-theater"
+  },
+  {
+   "title": "MMB Enterprise-Wide Mentorship Matching Program",
+   "note": "Statewide evidence for a later gate. Not the staff-facing file.",
+   "href": "https://mn.gov/mmb/leadership-learning-hub/resources/mentorship/"
+  }
+ ]
+}

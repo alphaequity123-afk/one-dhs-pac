@@ -1,0 +1,414 @@
+{
+ "id": "stay-and-exit-interviews",
+ "title": "Stay Interviews and Exit Interviews",
+ "seriesLabel": "Curriculum IV · Employee life cycle",
+ "summary": "Stay interviews let you hear from staff before a resignation, and exit interviews let you hear after. Then use what you hear to move a gate by changing one real barrier.",
+ "duration": "35–45 minutes",
+ "cover": {
+  "src": "/images/covers/stay-exit-interviews.jpg?v=still",
+  "alt": "Two women sit at a small table with notebooks."
+ },
+ "intro": {
+  "transcript": "A stay interview is Adaptation before the resignation. An exit interview is data after. Both fail if they are theater: collected, blended, never returned to a posting or a panel. This course is two skills, one title. If a complaint surfaces, you stop and use Equal Opportunity and Access. Voluntary. Confidential. No score.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how stay interviews and exit interviews affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "A supervisor listens as a staff member in her 50s speaks in a small office.",
+     "caption": "If you only exit-interview, you are studying a door that already closed.",
+     "src": "/images/covers/catalog/season-P722.webp",
+     "type": "image"
+    },
+    {
+     "heading": "Two skills",
+     "tabs": [
+      {
+       "body": "<p>While they still work here. Pattern sentence. What gate would keep them. Date a change or write you will not.</p>",
+       "label": "Stay"
+      },
+      {
+       "body": "<p>After. Who leaves. Why in their words. Breakout if you have enough to protect confidentiality. Return it to posting, panel, 90-day, acting.</p>",
+       "label": "Exit"
+      }
+     ],
+     "type": "tabs"
+    },
+    {
+     "feedbackCorrect": "Correct. Two skills. Both have to return to a gate.",
+     "feedbackIncorrect": "Collecting is not Adaptation.",
+     "id": "cse-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Efficient offboarding."
+      },
+      {
+       "correct": true,
+       "text": "Theater after the fact. Stay is Adaptation before. Exit without a returned gate is a blend in a folder."
+      },
+      {
+       "correct": false,
+       "text": "Stay interviews are not allowed."
+      },
+      {
+       "correct": false,
+       "text": "Only Human Resources may hear anyone."
+      }
+     ],
+     "question": "Exits are filed. No stay interviews. Survey blend is fine. Strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "se-two",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Before and after” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "takeaways": [
+     "Stay and exit conversations can reveal questions about work conditions. Explain the purpose, handling of information and follow-up actually available.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 6,
+   "number": 1,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Stay is a chance to change a gate. Exit is a who in who left.",
+   "title": "Before and after",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Stay Interviews and Exit Interviews.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Before and after?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Before and after” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Before and after: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Design the conversation",
+     "items": [
+      "Confidential enough to be real.",
+      "Not the person they are leaving if that is the harm.",
+      "Do not assign “you interview all the people like you.”",
+      "Same starter questions, then curiosity — not a trap."
+     ],
+     "ordered": false,
+     "type": "list"
+    },
+    {
+     "heading": "Pattern, not a villain",
+     "items": [
+      "What was built for someone who can ____.",
+      "What was harder for you.",
+      "Which gate would have to move."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "se-how",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “How you ask — and who asks” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "takeaways": [
+     "Not the supervisor if that is the problem. Not identity as interviewer.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 2,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Not the supervisor if that is the problem. Not identity as interviewer.",
+   "title": "How you ask — and who asks",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Stay Interviews and Exit Interviews.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after How you ask — and who asks?"
+   },
+   "objectives": [
+    "Identify the practical implication of “How you ask — and who asks” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for How you ask — and who asks: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "feedbackCorrect": "Correct. The conflict title and this title both stop here.",
+     "feedbackIncorrect": "A complaint is a door. Not a listening tour.",
+     "id": "cse-l3-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Keep going. Stay is confidential coaching."
+      },
+      {
+       "correct": true,
+       "text": "Stop using this as a stay interview. Equal Opportunity and Access. You are not the investigator. Do not make them the curriculum."
+      },
+      {
+       "correct": false,
+       "text": "Call a conflict workshop."
+      },
+      {
+       "correct": false,
+       "text": "Only the union may hear it."
+      }
+     ],
+     "question": "In a stay interview they name harassment. Strongest move?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "se-door",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “When you stop and use a door” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "takeaways": [
+     "Harassment, discrimination, safety — not a stay interview anymore.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 3,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Harassment, discrimination, safety — not a stay interview anymore.",
+   "title": "When you stop and use a door",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Stay Interviews and Exit Interviews.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after When you stop and use a door?"
+   },
+   "objectives": [
+    "Identify the practical implication of “When you stop and use a door” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for When you stop and use a door: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Your turn",
+     "items": [
+      "Choose one stay or exit you can do or have heard.",
+      "Name the gate they named.",
+      "Write what you will not spread — confidentiality.",
+      "Date a change, use a door, or write the honest identical."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "se-return",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Return it to a gate” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "takeaways": [
+     "A folder of stories is a blend. A dated posting change is Adaptation.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 4,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "A folder of stories is a blend. A dated posting change is Adaptation.",
+   "title": "Return it to a gate",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Stay Interviews and Exit Interviews.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Return it to a gate?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Return it to a gate” and apply it to one live DHS decision connected to Stay Interviews and Exit Interviews.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Return it to a gate: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "Collected, blended, never returned — that is theater.",
+  "sections": [
+   {
+    "heading": "Stay",
+    "items": [
+     "While they are here.",
+     "Pattern sentence.",
+     "Date a change."
+    ]
+   },
+   {
+    "heading": "Exit",
+    "items": [
+     "Who leaves.",
+     "Breakout if you can protect them.",
+     "Return to posting / panel / 90-day / acting."
+    ]
+   },
+   {
+    "heading": "Stop",
+    "items": [
+     "EOAD — complaint.",
+     "HR — discipline.",
+     "Staff are colleagues, not the curriculum. Do not assign interviewers by identity."
+    ]
+   }
+  ],
+  "subtitle": "Hear before and after. Return it to a gate. Stop for Equal Opportunity and Access.",
+  "title": "Stay and Exit Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Stay Interviews and Exit Interviews to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "Collected, blended, never returned — that is theater.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Employee viewpoint and well-being surveys (this hub)",
+   "note": "The census. This title is the conversation.",
+   "href": "/courses/employee-viewpoint-and-wellbeing-surveys"
+  },
+  {
+   "title": "Equal opportunity in employment (this hub)",
+   "note": "When a stay interview becomes a complaint.",
+   "href": "/courses/equal-opportunity-in-employment"
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "id": "plain-language-in-human-services",
+ "title": "Plain Language in Human Services",
+ "seriesLabel": "Curriculum III · Access and practice",
+ "summary": "A form only a lawyer can finish is a closed gate. Plain language in human services keeps that gate open, so people can understand and complete what they need.",
+ "duration": "30–40 minutes",
+ "cover": {
+  "src": "/images/covers/plain-language.jpg?v=still",
+  "alt": "An older man fills out a form while a staff member points to a sentence."
+ },
+ "intro": {
+  "transcript": "Plain language is access. A form that only a lawyer can finish is a closed gate. This course is how Minnesota DHS employees write so a person can act — short sentences, one idea, the real word for the thing. It is not dumbing down. It is not a substitute for an interpreter. Voluntary. No score.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how plain language in human services affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "Editing a form is Adaptation.",
+     "caption": "CLAS also asks for easy-to-understand materials in the languages people use.",
+     "src": "/images/course-pl/cover-plain.jpg",
+     "type": "image"
+    },
+    {
+     "body": "Minimization: the legal language is the same for everyone, so it is fair. Adaptation: name who can finish this form, then rewrite or add a channel.",
+     "type": "statement"
+    },
+    {
+     "feedbackCorrect": "Correct. Counsel is a door if they own the words. The who is still yours to name.",
+     "feedbackIncorrect": "Plain English is not Somali. You still book the interpreter.",
+     "id": "cpl-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Legal wins. Access is extra."
+      },
+      {
+       "correct": true,
+       "text": "Legal can still be plain. If they cannot act, the gate closed. Rewrite, or write why counsel will not."
+      },
+      {
+       "correct": false,
+       "text": "Only communications may edit letters."
+      },
+      {
+       "correct": false,
+       "text": "Plain language replaces interpreters."
+      }
+     ],
+     "question": "A denial letter is legally complete and unreadable. Strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "pl-gate",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “The sentence is a gate” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "takeaways": [
+     "If they cannot act on the letter, the process already chose.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 1,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "If they cannot act on the letter, the process already chose.",
+   "title": "The sentence is a gate",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Plain Language in Human Services.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after The sentence is a gate?"
+   },
+   "objectives": [
+    "Identify the practical implication of “The sentence is a gate” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for The sentence is a gate: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Moves",
+     "items": [
+      "Put the action first: what they must do, by when.",
+      "One idea per sentence.",
+      "The real word: “food support,” not a string of program codes — unless the code is what they will see, and then say both.",
+      "Cut the throat-clearing (“It has come to our attention”).",
+      "Read it out loud. If you need a breath, split it."
+     ],
+     "ordered": false,
+     "type": "list"
+    },
+    {
+     "heading": "Your turn",
+     "items": [
+      "Choose one letter or form you own.",
+      "Write the action in one sentence.",
+      "Name one word you will stop using."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "pl-how",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “How to write so someone can act” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "takeaways": [
+     "One idea. The word they use. The action first.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 2,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "One idea. The word they use. The action first.",
+   "title": "How to write so someone can act",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Plain Language in Human Services.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after How to write so someone can act?"
+   },
+   "objectives": [
+    "Identify the practical implication of “How to write so someone can act” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for How to write so someone can act: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>Plain language in English helps people who read English, including many who also use another language. It does not replace translation of vital documents or an interpreter in the room. Literacy, language, and disability can all close the same form. Next title if the problem is a whole plan; disability-and-language if both gates fail.</p>",
+     "type": "text"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "pl-not",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “What this is not” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "takeaways": [
+     "Clear wording supports understanding while language assistance and accessible formats may also be needed. Check the reader’s actual next action.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 5,
+   "number": 3,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Not translation. Not dumbing down. Not a pass on ASL or captions.",
+   "title": "What this is not",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Plain Language in Human Services.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after What this is not?"
+   },
+   "objectives": [
+    "Identify the practical implication of “What this is not” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for What this is not: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Done when",
+     "items": [
+      "They can say what to do by when.",
+      "You did not skip the interpreter because the English got shorter.",
+      "Date the rewrite, or write that counsel owns the identical legal text."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "pl-one",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Rewrite one page” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "takeaways": [
+     "Then the language-access plan if the channel is bigger than a letter.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 5,
+   "number": 4,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Then the language-access plan if the channel is bigger than a letter.",
+   "title": "Rewrite one page",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Plain Language in Human Services.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Rewrite one page?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Rewrite one page” and apply it to one live DHS decision connected to Plain Language in Human Services.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Rewrite one page: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "A form only a lawyer can finish is a closed gate.",
+  "sections": [
+   {
+    "heading": "Write",
+    "items": [
+     "Action and date first.",
+     "One idea per sentence.",
+     "Read it out loud."
+    ]
+   },
+   {
+    "heading": "Still",
+    "items": [
+     "Translate vital documents.",
+     "Book the interpreter.",
+     "Captions and ASL are not “plain English.”"
+    ]
+   }
+  ],
+  "subtitle": "Action first. One idea. The real word. Not a substitute for an interpreter.",
+  "title": "Plain Language Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Plain Language in Human Services to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "A form only a lawyer can finish is a closed gate.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Center for Health Care Strategies — Health Literacy / plain language",
+   "note": "Health-literacy evidence. Not the staff file.",
+   "href": "https://www.chcs.org/"
+  },
+  {
+   "title": "HHS CLAS Standard 8",
+   "note": "Easy-to-understand materials in the languages people use.",
+   "href": "https://thinkculturalhealth.hhs.gov/clas"
+  },
+  {
+   "title": "Working with an interpreter (this hub)",
+   "note": "Plain English does not replace this room.",
+   "href": "/courses/working-with-an-interpreter"
+  }
+ ]
+}

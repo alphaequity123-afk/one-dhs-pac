@@ -1,0 +1,588 @@
+{
+ "id": "cn-culture-in-informed-choice",
+ "title": "Culture in Informed Choice",
+ "seriesLabel": "Cultural Navigation · Intermediate",
+ "summary": "Identify a person's cultural needs without guessing from their background, find and offer culturally responsive providers, and record and follow through on what you learn, as Minnesota's informed decision-making law asks.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cn-culture-in-informed-choice.webp",
+  "alt": "Three people from the recurring cast, the assessor, case manager and supervisor, stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cn-culture-in-informed-choice/episode.mp3?v=cc867b5ce0c6",
+  "transcript": "Cultural Needs: None?\n\nKelly: I want to start with a field on a form. Cultural needs. And the answer, again and again, is none identified.\n\nJohn: Honestly, that question feels awkward to ask. People usually mention what matters to them.\n\nKelly: Usually they don't, at least not to someone from an agency. And Minnesota law treats it as part of the process. For people using waiver services, informed decision making includes identification of the person's cultural needs and access to culturally responsive services and providers.\n\nJohn: So how do you ask without it being awkward or stereotyping?\n\nKelly: Open questions about what matters. What's important to you in how people help you at home? Anything about your faith, food or routines helpers should know? Who do you want with you when decisions are made? Which language are you most comfortable in?\n\nJohn: And not, people from that community usually prefer this.\n\nKelly: Exactly. Background can suggest a question. It never answers it.\n\nJohn: Say the person wants helpers who speak their language, and there aren't any in the county.\n\nKelly: Widen the search. Ask navigators and community organizations what they know. Ask providers specific questions about what they could adapt. Bring the options back and let the person choose. And record honestly what you looked for and didn't find.\n\nJohn: Why record the gap?\n\nKelly: Because a hidden gap never gets fixed. One record is a person's story. A pattern of the same gap is something the program can act on.\n\nJohn: And in the plan itself?\n\nKelly: Be specific, in the person's words. Prefers family tells a new helper almost nothing. Wants their sister present for decisions, prefers a female helper for bathing, tells them what to do. And ask again when life changes.\n",
+  "seconds": 99.41,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Describe informed choice and informed decision making as Minnesota law uses them for disability services.",
+   "Ask open questions about what matters to the person in daily life and care.",
+   "Describe what makes a provider culturally responsive for a particular person.",
+   "Record cultural needs specifically and in the person's own words."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Choose one plan and rewrite its cultural needs section in specific, plain words. Check the new version with the person at your next contact."
+ },
+ "lessons": [
+  {
+   "id": "cn-culture-in-informed-choice-1",
+   "number": 1,
+   "title": "What the law asks, and why it matters",
+   "summary": "Describe informed choice and informed decision making as Minnesota law uses them for disability services.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe informed choice and informed decision making as Minnesota law uses them for disability services.",
+    "objectives": [
+     "Describe informed choice and informed decision making as Minnesota law uses them for disability services.",
+     "Quote the part of Minnesota Statutes 256B.4905, subdivision 3a, that names cultural needs.",
+     "Explain why cultural needs are part of making a real choice, not an extra.",
+     "Recognize when a cultural needs question is being treated as a checkbox."
+    ],
+    "takeaways": [
+     "Minnesota's policy for home and community-based services, in Minnesota Statutes, section 256B.4905, says people with disabilities should be able to make informed choices about their services.",
+     "For people using waiver services, subdivision 3a describes informed decision making, the process that supports that choice.",
+     "Culture is in the law because it changes what a good choice looks like.",
+     "The risk is that this becomes a checkbox."
+    ],
+    "evidence": "Look at three plans you have written or reviewed recently. Note how cultural needs were recorded, and whether the words came from the person.",
+    "appliedNextStep": "Look at three plans you have written or reviewed recently. Note how cultural needs were recorded, and whether the words came from the person."
+   },
+   "scenario": {
+    "context": "Practice case: The assessor notices that most plans on the team list \"cultural needs: none identified.\" Asked about it, a colleague says the question feels awkward, so they usually skip it unless the person brings something up.",
+    "prompt": "What should the assessor suggest to the team?",
+    "options": [
+     {
+      "label": "Keep skipping it, since people will mention anything important.",
+      "response": "Many people will not raise these needs with an agency unless asked. Skipping the question can leave real needs out of the plan.",
+      "recommended": false
+     },
+     {
+      "label": "Fill in cultural needs based on each person's background, to save time.",
+      "response": "Guessing from background is stereotyping. Two people from the same community can have very different needs.",
+      "recommended": false
+     },
+     {
+      "label": "Agree on two or three open, respectful ways to ask about what matters to the person, and try them for a month.",
+      "response": "This makes the question easier to ask and treats it as part of informed decision making, as the law expects.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Which parts of your own culture would matter to you if someone came into your home to help every day?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "What the law asks, and why it matters",
+     "body": "<p>Minnesota's policy for home and community-based services, in Minnesota Statutes, section 256B.4905, says people with disabilities should be able to make informed choices about their services. An informed choice depends on the person having, in a way that fits their needs, the tools, information and opportunities to understand all their options.</p><p>For people using waiver services, subdivision 3a describes informed decision making, the process that supports that choice. Among the things it must address is \"identification of the person's cultural needs and access to culturally responsive services and providers.\" It sits alongside the person's own preferences and goals, accommodations they need, all available options, visits, peers and enough time to decide.</p><p>Culture is in the law because it changes what a good choice looks like. A provider can be excellent and still be the wrong fit if no one speaks the person's language, if staff cannot honor their faith practices or diet, or if the person's family expects to be part of decisions and the provider shuts them out. A choice made without those things in view is a choice between options that may not really be available to that person.</p><p>The risk is that this becomes a checkbox. A field marked \"cultural needs: none\" usually means nobody asked well, not that the person has none. Everyone has a culture: a language, family roles, routines, beliefs, foods, holidays, ways of talking about disability. The question is which of those matter for their services, and only the person and those close to them can answer that.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Minnesota law makes cultural needs part of informed decision making. A blank or \"none\" usually means nobody asked well."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Informed choice",
+       "back": "A choice the person makes with the tools, information and opportunities they need to understand all their options."
+      },
+      {
+       "front": "Cultural needs in the law",
+       "back": "Minn. Stat. 256B.4905, subd. 3a: \"identification of the person's cultural needs and access to culturally responsive services and providers.\""
+      },
+      {
+       "front": "Ask, don't assume",
+       "back": "Background can suggest a question. Only the person can answer it."
+      },
+      {
+       "front": "Culturally responsive provider",
+       "back": "One that can meet this person's needs: language, practices, family involvement and willingness to adapt."
+      },
+      {
+       "front": "National CLAS Standards",
+       "back": "Federal standards whose principal standard begins: \"Provide effective, understandable, and respectful quality care and services.\""
+      },
+      {
+       "front": "Record specifically",
+       "back": "Write needs in the person's words, document options discussed and ask again when life changes."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-culture-in-informed-choice-1.webp",
+     "alt": "The assessor, a woman in a mauve hijab and a black cardigan, stands in a bright studio.",
+     "caption": "The assessor."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The assessor notices that most plans on the team list \"cultural needs: none identified.\" Asked about it, a colleague says the question feels awkward, so they usually skip it unless the person brings something up.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Look at three plans you have written or reviewed recently. Note how cultural needs were recorded, and whether the words came from the person.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Which parts of your own culture would matter to you if someone came into your home to help every day?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-culture-in-informed-choice-1-check",
+     "question": "What does Minnesota Statutes 256B.4905, subdivision 3a, say informed decision making must include about culture?",
+     "options": [
+      {
+       "text": "Identification of the person's cultural needs and access to culturally responsive services and providers.",
+       "correct": true
+      },
+      {
+       "text": "A record of the person's race and ethnicity.",
+       "correct": false
+      },
+      {
+       "text": "A provider from the same community as the person.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The law names cultural needs and access to culturally responsive services and providers. It does not reduce culture to a demographic field or require a provider from any particular community.",
+     "feedbackIncorrect": "The law names cultural needs and access to culturally responsive services and providers. It does not reduce culture to a demographic field or require a provider from any particular community."
+    }
+   ],
+   "objectives": [
+    "Describe informed choice and informed decision making as Minnesota law uses them for disability services.",
+    "Quote the part of Minnesota Statutes 256B.4905, subdivision 3a, that names cultural needs.",
+    "Explain why cultural needs are part of making a real choice, not an extra.",
+    "Recognize when a cultural needs question is being treated as a checkbox."
+   ]
+  },
+  {
+   "id": "cn-culture-in-informed-choice-2",
+   "number": 2,
+   "title": "Asking about cultural needs without guessing",
+   "summary": "Ask open questions about what matters to the person in daily life and care.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Ask open questions about what matters to the person in daily life and care.",
+    "objectives": [
+     "Ask open questions about what matters to the person in daily life and care.",
+     "Avoid assuming a person's needs from their name, language or community.",
+     "Include the people the person wants involved in decisions, at the person's choice.",
+     "Use the National CLAS Standards' principal standard as a guide for respectful, understandable services."
+    ],
+    "takeaways": [
+     "Asking about cultural needs well starts with curiosity, not a list of facts about groups.",
+     "Open questions work better than labels.",
+     "Family and community roles deserve care.",
+     "The National Standards for Culturally and Linguistically Appropriate Services, known as the National CLAS Standards, are published by the federal Office of Minority Health."
+    ],
+    "evidence": "Write three open questions about cultural needs that you are comfortable asking. Use at least one in your next assessment or planning meeting.",
+    "appliedNextStep": "Write three open questions about cultural needs that you are comfortable asking. Use at least one in your next assessment or planning meeting."
+   },
+   "scenario": {
+    "context": "Practice case: Preparing for a planning meeting, the newer colleague tells the case manager, \"The family is from a community where women always handle care at home, so I'll note that the mother is the main helper.\"",
+    "prompt": "What should the case manager say?",
+    "options": [
+     {
+      "label": "\"Good idea, that will save time in the meeting.\"",
+      "response": "This records an assumption about a whole community as a fact about one family, and it may be wrong.",
+      "recommended": false
+     },
+     {
+      "label": "\"Let's ask the family who helps and who they want involved. Each family is different.\"",
+      "response": "This turns a guess into a question, so the plan reflects this family, in their words.",
+      "recommended": true
+     },
+     {
+      "label": "\"Leave family roles out of the plan entirely, so we don't make assumptions.\"",
+      "response": "Avoiding assumptions is right, but leaving family roles out can miss real needs. Ask instead of guessing or ignoring.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When have you made an assumption about someone based on their background that turned out to be wrong? What did you learn?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Asking about cultural needs without guessing",
+     "body": "<p>Asking about cultural needs well starts with curiosity, not a list of facts about groups. Two people from the same community can differ completely in language, faith, family roles and what they want from services. Background can suggest a question to ask. It never answers it.</p><p>Open questions work better than labels. What is important to you in how people help you at home? Is there anything about your faith, your food or your routines that helpers should know? Who do you like to have with you when decisions are made? Are there things a helper could do that would make you uncomfortable? Is there a language you are most comfortable in? These questions let the person tell you what matters, in their words.</p><p>Family and community roles deserve care. In some families, decisions are made together, and leaving relatives out would feel disrespectful. In others, the person wants more independence than their family expects. Ask the person who they want involved, and respect their answer. The choice of services is theirs.</p><p>The National Standards for Culturally and Linguistically Appropriate Services, known as the National CLAS Standards, are published by the federal Office of Minority Health. Their principal standard begins: \"Provide effective, understandable, and respectful quality care and services.\" That is a useful test for any question you ask about culture. Is it respectful? Will the person understand why you are asking? Will the answer change their services for the better?</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Ask what matters, in open questions and in the person's own words. Background can suggest a question; it never answers it."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-culture-in-informed-choice-2.webp",
+     "alt": "The case manager, a woman in a royal blue blouse, stands beside the newer colleague, a man in an olive shirt with his hair tied back.",
+     "caption": "The case manager and the newer colleague."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Preparing for a planning meeting, the newer colleague tells the case manager, \"The family is from a community where women always handle care at home, so I'll note that the mother is the main helper.\"</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write three open questions about cultural needs that you are comfortable asking. Use at least one in your next assessment or planning meeting.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When have you made an assumption about someone based on their background that turned out to be wrong? What did you learn?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-culture-in-informed-choice-2-check",
+     "question": "Which is the best way to learn a person's cultural needs?",
+     "options": [
+      {
+       "text": "Look up common practices for their community and apply them.",
+       "correct": false
+      },
+      {
+       "text": "Ask open questions about what matters to them, and record their answers in their own words.",
+       "correct": true
+      },
+      {
+       "text": "Assume needs are the same as the last person you served from that community.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Community information can help you know what to ask about, but only the person can say what applies to them. Recording their own words keeps the plan accurate.",
+     "feedbackIncorrect": "Community information can help you know what to ask about, but only the person can say what applies to them. Recording their own words keeps the plan accurate."
+    }
+   ],
+   "objectives": [
+    "Ask open questions about what matters to the person in daily life and care.",
+    "Avoid assuming a person's needs from their name, language or community.",
+    "Include the people the person wants involved in decisions, at the person's choice.",
+    "Use the National CLAS Standards' principal standard as a guide for respectful, understandable services."
+   ]
+  },
+  {
+   "id": "cn-culture-in-informed-choice-3",
+   "number": 3,
+   "title": "Finding and offering culturally responsive providers",
+   "summary": "Describe what makes a provider culturally responsive for a particular person.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe what makes a provider culturally responsive for a particular person.",
+    "objectives": [
+     "Describe what makes a provider culturally responsive for a particular person.",
+     "Ask providers specific questions about language, practices and flexibility.",
+     "Use navigators, community organizations and Disability Hub MN to widen the search.",
+     "Respond honestly when no responsive provider is available, and record the gap."
+    ],
+    "takeaways": [
+     "A culturally responsive provider is not defined by a label on a website.",
+     "Ask providers specific questions, based on what the person told you.",
+     "Widen the search beyond the usual list.",
+     "Sometimes no responsive provider is available, especially outside the metro area or for smaller language communities."
+    ],
+    "evidence": "Write four specific questions you would ask a provider about meeting a person's cultural needs. Keep them for your next search.",
+    "appliedNextStep": "Write four specific questions you would ask a provider about meeting a person's cultural needs. Keep them for your next search."
+   },
+   "scenario": {
+    "context": "Practice case: The person wants a home care provider whose staff speak their language. The case manager finds none in the county and tells the navigator there is nothing to be done.",
+    "prompt": "What is the best next step?",
+    "options": [
+     {
+      "label": "Ask the navigator and community organizations what they know, ask likely providers what they could adapt, bring the options to the person and record any gap.",
+      "response": "This widens the search, asks what is possible and leaves the choice with the person, while recording the gap for the program.",
+      "recommended": true
+     },
+     {
+      "label": "Offer the first available provider and close the question.",
+      "response": "This gets services started but may ignore a need the person named. They may not realize other options exist.",
+      "recommended": false
+     },
+     {
+      "label": "Put services on hold until a provider who speaks the language is found.",
+      "response": "Holding services can leave the person without help. The person should decide whether to wait or start with the best available option.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Where do you usually look for providers? Who might know about options you have never seen?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Finding and offering culturally responsive providers",
+     "body": "<p>A culturally responsive provider is not defined by a label on a website. It is a provider that can meet this person's needs: staff who speak their language or work well with interpreters, practices that respect their faith, food and routines, a willingness to include family the way the person wants and a willingness to adapt.</p><p>Ask providers specific questions, based on what the person told you. Do you have staff who speak this language? How do you handle prayer times, dietary needs or a preference for a helper of a particular gender? How would you include the person's family in decisions? What would you change to make this work? A provider's answers, and how they answer, tell you a lot.</p><p>Widen the search beyond the usual list. Navigators and community organizations often know providers that serve their community well. Disability Hub MN, a free statewide resource network, can help people and families find information and resources. Bring what you find back to the person, and let them choose.</p><p>Sometimes no responsive provider is available, especially outside the metro area or for smaller language communities. Say so honestly. Then look at what can be done: a provider willing to train or adapt, interpreter support or a different service arrangement the person's program allows. Record what was looked for and what was not found. That record matters to the person, and it shows the program where the gaps are.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "A responsive provider meets this person's needs. Ask specific questions, widen the search and record gaps honestly when nothing fits."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-culture-in-informed-choice-3.webp",
+     "alt": "The case manager, a woman in a royal blue blouse, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The case manager and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The person wants a home care provider whose staff speak their language. The case manager finds none in the county and tells the navigator there is nothing to be done.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write four specific questions you would ask a provider about meeting a person's cultural needs. Keep them for your next search.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Where do you usually look for providers? Who might know about options you have never seen?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-culture-in-informed-choice-3-check",
+     "question": "No provider in the area meets a person's language need. What should happen?",
+     "options": [
+      {
+       "text": "Record the language need as met, since there was no other choice.",
+       "correct": false
+      },
+      {
+       "text": "Remove the language need from the plan so it does not appear unmet.",
+       "correct": false
+      },
+      {
+       "text": "Tell the person honestly, explore what providers could adapt and record what was looked for and not found.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "An honest record helps the person and shows the program where gaps are. Hiding the gap, or recording it as met, keeps it from ever being fixed.",
+     "feedbackIncorrect": "An honest record helps the person and shows the program where gaps are. Hiding the gap, or recording it as met, keeps it from ever being fixed."
+    }
+   ],
+   "objectives": [
+    "Describe what makes a provider culturally responsive for a particular person.",
+    "Ask providers specific questions about language, practices and flexibility.",
+    "Use navigators, community organizations and Disability Hub MN to widen the search.",
+    "Respond honestly when no responsive provider is available, and record the gap."
+   ]
+  },
+  {
+   "id": "cn-culture-in-informed-choice-4",
+   "number": 4,
+   "title": "Recording it, and following through",
+   "summary": "Record cultural needs specifically and in the person's own words.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Record cultural needs specifically and in the person's own words.",
+    "objectives": [
+     "Record cultural needs specifically and in the person's own words.",
+     "Document the options discussed, as the law expects.",
+     "Revisit cultural needs when life or services change.",
+     "Pass patterns of unmet needs to someone who can address them."
+    ],
+    "takeaways": [
+     "A good record makes the next conversation easier.",
+     "Minnesota's informed choice policy also expects documentation, in a manner the commissioner prescribes, of each option discussed.",
+     "Cultural needs are not fixed.",
+     "Finally, look up from the single case."
+    ],
+    "evidence": "Choose one plan and rewrite its cultural needs section in specific, plain words. Check the new version with the person at your next contact.",
+    "appliedNextStep": "Choose one plan and rewrite its cultural needs section in specific, plain words. Check the new version with the person at your next contact."
+   },
+   "scenario": {
+    "context": "Practice case: Reviewing plans, the supervisor finds one that says only \"cultural needs: prefers family.\" The assessor who wrote it remembers that the person talked about wanting their sister present for decisions and a female helper for personal care.",
+    "prompt": "What should the supervisor ask the assessor to do?",
+    "options": [
+     {
+      "label": "Leave it, since the gist is captured.",
+      "response": "The gist is not enough for a helper who has never met the person. Specific needs are what change the care.",
+      "recommended": false
+     },
+     {
+      "label": "Delete the note, since it is too vague to use.",
+      "response": "Deleting the note loses information. Making it specific is better than removing it.",
+      "recommended": false
+     },
+     {
+      "label": "Update the plan with the specific needs the person described, in their words, and check them with the person at the next contact.",
+      "response": "This turns a vague note into guidance a helper can follow, and checks it with the person rather than relying on memory alone.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "If a new worker read your last plan with no other information, would they know what matters most to the person?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Recording it, and following through",
+     "body": "<p>A good record makes the next conversation easier. Write cultural needs specifically and, where you can, in the person's words. \"Prefers family care\" says very little. \"Wants their sister present when care decisions are made; prefers a female helper for bathing; needs time for prayer before noon\" tells the next worker what to do.</p><p>Minnesota's informed choice policy also expects documentation, in a manner the commissioner prescribes, of each option discussed. Recording the options you offered, and why the person chose as they did, protects the person and shows that the choice was real. It also helps when the person's situation changes and the choice needs another look.</p><p>Cultural needs are not fixed. A person's language needs can change after a stroke. Family roles shift when a parent ages. A person may become more or less connected to their faith community. Ask again at renewals and whenever services change, rather than copying last year's answer forward.</p><p>Finally, look up from the single case. When you keep seeing the same unmet need, such as no providers who speak a language, or providers unable to meet a common dietary need, pass that pattern to your supervisor or program manager. One record is a person's story. A pattern is information the program can act on.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Record cultural needs specifically and in the person's words, document the options discussed, ask again when things change and pass patterns on."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-culture-in-informed-choice-4.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, stands beside the assessor, a woman in a mauve hijab and a black cardigan.",
+     "caption": "The supervisor and the assessor."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Reviewing plans, the supervisor finds one that says only \"cultural needs: prefers family.\" The assessor who wrote it remembers that the person talked about wanting their sister present for decisions and a female helper for personal care.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Choose one plan and rewrite its cultural needs section in specific, plain words. Check the new version with the person at your next contact.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>If a new worker read your last plan with no other information, would they know what matters most to the person?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-culture-in-informed-choice-4-check",
+     "question": "Why record the options discussed with a person, not only the option chosen?",
+     "options": [
+      {
+       "text": "It shows the choice was informed, follows the state's informed choice policy and helps when the choice needs another look.",
+       "correct": true
+      },
+      {
+       "text": "So the person cannot change their mind later.",
+       "correct": false
+      },
+      {
+       "text": "It is only needed when the person refuses services.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Minnesota's informed choice policy expects documentation of each option discussed. The record supports the person's choice and makes it easier to revisit, not harder.",
+     "feedbackIncorrect": "Minnesota's informed choice policy expects documentation of each option discussed. The record supports the person's choice and makes it easier to revisit, not harder."
+    }
+   ],
+   "objectives": [
+    "Record cultural needs specifically and in the person's own words.",
+    "Document the options discussed, as the law expects.",
+    "Revisit cultural needs when life or services change.",
+    "Pass patterns of unmet needs to someone who can address them."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Culture in Informed Choice: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Identify a person's cultural needs without guessing from their background, find and offer culturally responsive providers, and record and follow through on what you learn, as Minnesota's informed decision-making law asks.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Choose one plan and rewrite its cultural needs section in specific, plain words. Check the new version with the person at your next contact."
+  },
+  "sections": [
+   {
+    "heading": "Ask",
+    "items": [
+     "What is important to you in how people help you?",
+     "Anything about your faith, food or routines helpers should know?",
+     "Who do you want with you when decisions are made?",
+     "Which language are you most comfortable in?"
+    ]
+   },
+   {
+    "heading": "Find",
+    "items": [
+     "Ask providers specific questions about language, practices and family involvement.",
+     "Ask navigators and community organizations what they know.",
+     "Point families to Disability Hub MN for free help with resources.",
+     "Bring the options back to the person to choose."
+    ]
+   },
+   {
+    "heading": "Record",
+    "items": [
+     "Write cultural needs specifically, in the person's words.",
+     "Document each option discussed and why the person chose.",
+     "Record what was looked for and not found."
+    ]
+   },
+   {
+    "heading": "Follow through",
+    "items": [
+     "Ask again at renewals and when services change.",
+     "Pass patterns of unmet needs to your supervisor or program manager."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Choose one plan and rewrite its cultural needs section in specific, plain words. Check the new version with the person at your next contact.",
+     "If a new worker read your last plan with no other information, would they know what matters most to the person?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Minnesota Statutes 2025, section 256B.4905 — Home and Community-Based Services Policy Statement",
+   "note": "Section 256B.4905 sets Minnesota's informed choice policy for home and community-based services, including documentation of each option discussed. Subdivision 3a, Informed decision making, includes \"identification of the person's cultural needs and access to culturally responsive services and providers\" among the items the process must address for waiver participants.",
+   "href": "https://www.revisor.mn.gov/statutes/2025/2025-10-19%2012:22:57+00:00/cite/256B.4905/pdf"
+  },
+  {
+   "title": "U.S. Department of Health and Human Services, Office of Minority Health — Cultural and Linguistic Competence (National CLAS Standards)",
+   "note": "Describes the National CLAS Standards as 15 actionable steps under a principal standard that begins \"Provide effective, understandable, and respectful quality care and services.\"",
+   "href": "https://minorityhealth.hhs.gov/cultural-and-linguistic-competence"
+  },
+  {
+   "title": "Disability Hub MN",
+   "note": "Disability Hub MN describes itself as a free statewide resource network that helps people with disabilities solve problems and plan for the future.",
+   "href": "https://www.disabilityhubmn.org/"
+  },
+  {
+   "title": "Yali Pang and Dana V. Yarbrough — The Promising Practice of Cultural Brokering Support with Culturally Diverse Families of Children with Developmental Disabilities, Developmental Disabilities Network Journal (2023)",
+   "note": "Recommends that providers work closely with families to decide how cultural brokering support is offered and who serves each community.",
+   "href": "https://digitalcommons.usu.edu/ddnj/vol3/iss1/7"
+  }
+ ]
+}

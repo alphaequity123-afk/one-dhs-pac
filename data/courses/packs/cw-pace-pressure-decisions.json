@@ -1,0 +1,588 @@
+{
+ "id": "cw-pace-pressure-decisions",
+ "title": "Pace, Pressure and Decision Quality",
+ "seriesLabel": "Culture and Well-Being · Intermediate",
+ "summary": "Tell a true deadline from a habit of urgency, look past output to outcomes, and protect the quality of decisions that affect people's lives when the pressure is on.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cw-pace-pressure-decisions.webp",
+  "alt": "A program manager, a supervisor and a county partner from the recurring cast stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cw-pace-pressure-decisions/episode.mp3?v=b6eb2968adf5",
+  "transcript": "Is It Really Due Today?\n\nJohn: Four in the afternoon. A supervisor gets a request: send updated guidance to every case manager by end of day. The guidance changes how a form is filled out, and the supervisor hasn't read it closely.\n\nKelly: First question: who set the end of day, and what happens if it goes out tomorrow morning instead?\n\nJohn: Sometimes the answer is, a law says so. Often it's, someone just said by end of day.\n\nKelly: And that difference matters. Research on decisions under time pressure finds people shift to shortcuts. They look at less information and lean on what's quick. Fine for low stakes. Risky for guidance a whole division will follow.\n\nKelly: Here's another. The monthly report shows four hundred cases closed, a record. The program manager is preparing remarks.\n\nJohn: Celebrate it, surely. People worked hard.\n\nKelly: Celebrate the effort, yes. But ask what four hundred closures means for people. How many closed because services started, and how many because a form wasn't returned?\n\nJohn: Ah. A closed case isn't the same as a family that got help.\n\nKelly: Output is what we produce. Outcomes are what changes for people. Under pressure, output is easier to count, so it quietly becomes the goal.\n\nJohn: So what do you actually do in the moment? End of day, a case manager is about to close a case because a form never came back.\n\nKelly: A short pause routine. Three questions: who does this affect, what would I need to know to be confident, and is anything about this situation unusual?\n\nJohn: And in this case a colleague mentions the household's preferred language isn't English, and the reminder went out in English only.\n\nKelly: Then the pause just did its job. The right next step is a reminder they can read, not a closure.\n\nJohn: But some deadlines can't move. A new eligibility process launches on a date set by law, and notices in Somali and Hmong won't be ready for two more weeks.\n\nKelly: Then you protect quality another way. A quick premortem helps: imagine it's a month after launch and it went badly for families who read Somali or Hmong. What happened?\n\nJohn: They never heard about the change. Or they heard and didn't know what to do.\n\nKelly: So you plan for that now: community partners, interpreters on the phone line, extra time to respond. The date holds. The harm doesn't have to.\n\nJohn: That's the whole course: tell a true deadline from a habit, and protect the decisions that matter most.\n",
+  "seconds": 142.82,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Distinguish a true deadline, set by law, a person's need or a real consequence, from a habit of urgency.",
+   "Distinguish output, such as cases closed, from outcomes, such as families who got what they needed.",
+   "Use a short pause routine before a decision that affects a client or community.",
+   "Name a gap honestly when a fixed deadline arrives before the work is complete."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "For your next deadline, keep a short list of anything that will launch late, who needs to know and the date it will be done."
+ },
+ "lessons": [
+  {
+   "id": "cw-pace-pressure-decisions-1",
+   "number": 1,
+   "title": "True deadlines and habits of urgency",
+   "summary": "Distinguish a true deadline, set by law, a person's need or a real consequence, from a habit of urgency.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Distinguish a true deadline, set by law, a person's need or a real consequence, from a habit of urgency.",
+    "objectives": [
+     "Distinguish a true deadline, set by law, a person's need or a real consequence, from a habit of urgency.",
+     "Ask one question that shows whether a deadline is fixed.",
+     "Explain how a constant sense of urgency can crowd out checking, consulting and thinking.",
+     "Use Tema Okun's description of a sense of urgency as a lens on habits, not a label for people."
+    ],
+    "takeaways": [
+     "Public service runs on deadlines, and many of them are real.",
+     "Other deadlines are habits.",
+     "One question often shows the difference: \"What happens if this goes out tomorrow morning instead of today?\" If the answer is \"a family misses a deadline,\" the date is real.",
+     "Urgency has a cost even when the work gets done."
+    ],
+    "evidence": "For one week, sort each urgent request you receive into true deadline or habit of urgency, using the one-question test. Notice the pattern without naming anyone.",
+    "appliedNextStep": "For one week, sort each urgent request you receive into true deadline or habit of urgency, using the one-question test. Notice the pattern without naming anyone."
+   },
+   "scenario": {
+    "context": "Practice case: At 4 p.m., the supervisor gets a request to send updated guidance to all case managers by the end of the day. The guidance changes how a form is filled out, and the supervisor has not had time to read it closely.",
+    "prompt": "What should the supervisor do first?",
+    "options": [
+     {
+      "label": "Send it out as is to meet the deadline.",
+      "response": "The deadline is met, and nobody checked whether it had to be today or whether the guidance is clear.",
+      "recommended": false
+     },
+     {
+      "label": "Ask the sender what happens if it goes out at 10 a.m. tomorrow.",
+      "response": "One question shows whether the deadline is fixed, and buys time to check the guidance if it is not.",
+      "recommended": true
+     },
+     {
+      "label": "Stay late to rewrite it fully before sending.",
+      "response": "Dedicated, and it may not be needed. Pace set this way is hard to sustain and teaches the team that every request is an emergency.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think about last week's urgent requests. How many had a real consequence if they waited a day?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "True deadlines and habits of urgency",
+     "body": "<p>Public service runs on deadlines, and many of them are real. A statute sets a date. A family needs a decision before a lease ends. A hearing is scheduled. Missing those dates causes harm, and meeting them is part of the work.</p><p>Other deadlines are habits. A request arrives marked urgent because everything on the team is marked urgent. A same-day turnaround becomes the norm because it happened once. Tema Okun's widely used list of organizational habits names a constant sense of urgency as one pattern that can make it hard to take time to be inclusive, think long-term or consider consequences. Okun offers the list as a tool for reflection. Use it here to look at habits, not to judge the person who sent the request.</p><p>One question often shows the difference: \"What happens if this goes out tomorrow morning instead of today?\" If the answer is \"a family misses a deadline,\" the date is real. If the answer is \"nothing, I just wanted it off my list,\" there may be time to check the work first.</p><p>Urgency has a cost even when the work gets done. Under time pressure, people use quicker rules of thumb. Research by John Payne, James Bettman and Eric Johnson found that people adapt their decision strategies to the time available, often by looking at fewer factors. That can work well for simple choices. For decisions that affect people's lives, the factor left out may be the one that mattered.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Ask what happens if it goes out tomorrow. A true deadline has a real consequence; a habit of urgency usually does not."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "True deadline",
+       "back": "A date with a real consequence: set by law, by a person's need or by a scheduled decision."
+      },
+      {
+       "front": "Habit of urgency",
+       "back": "Treating requests as urgent by default. Test it: what happens if it goes out tomorrow?"
+      },
+      {
+       "front": "Output",
+       "back": "What a team produces, such as cases closed or notices sent."
+      },
+      {
+       "front": "Outcome",
+       "back": "What changes for people, such as families who keep coverage or do not need to return."
+      },
+      {
+       "front": "Pause routine",
+       "back": "Who is affected? Who have we not heard from? What would we check with one more hour?"
+      },
+      {
+       "front": "Premortem",
+       "back": "Imagine the plan has failed, then list why. It surfaces risks while there is still time to act."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-pace-pressure-decisions-1.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, speaks with an open-handed gesture.",
+     "caption": "The supervisor."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: At 4 p.m., the supervisor gets a request to send updated guidance to all case managers by the end of the day. The guidance changes how a form is filled out, and the supervisor has not had time to read it closely.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>For one week, sort each urgent request you receive into true deadline or habit of urgency, using the one-question test. Notice the pattern without naming anyone.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think about last week's urgent requests. How many had a real consequence if they waited a day?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-pace-pressure-decisions-1-check",
+     "question": "Which situation is a true deadline?",
+     "options": [
+      {
+       "text": "A notice must be mailed by a date set in statute so a family keeps its appeal rights.",
+       "correct": true
+      },
+      {
+       "text": "A manager wants a summary today because it was requested at the morning meeting.",
+       "correct": false
+      },
+      {
+       "text": "A report is always sent on Fridays because that is how the team has done it.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "A true deadline has a real consequence, such as a legal requirement or a person's rights. Preferences and routines can be valuable, and they can usually move when quality is at stake.",
+     "feedbackIncorrect": "A true deadline has a real consequence, such as a legal requirement or a person's rights. Preferences and routines can be valuable, and they can usually move when quality is at stake."
+    }
+   ],
+   "objectives": [
+    "Distinguish a true deadline, set by law, a person's need or a real consequence, from a habit of urgency.",
+    "Ask one question that shows whether a deadline is fixed.",
+    "Explain how a constant sense of urgency can crowd out checking, consulting and thinking.",
+    "Use Tema Okun's description of a sense of urgency as a lens on habits, not a label for people."
+   ]
+  },
+  {
+   "id": "cw-pace-pressure-decisions-2",
+   "number": 2,
+   "title": "Output and outcomes",
+   "summary": "Distinguish output, such as cases closed, from outcomes, such as families who got what they needed.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Distinguish output, such as cases closed, from outcomes, such as families who got what they needed.",
+    "objectives": [
+     "Distinguish output, such as cases closed, from outcomes, such as families who got what they needed.",
+     "Explain how counting only output can reward speed over quality.",
+     "Pair a count with an outcome question.",
+     "Recognize staff in ways tied to outcomes, not only volume."
+    ],
+    "takeaways": [
+     "Output is what a team produces: cases closed, notices sent, calls answered.",
+     "Counting only output can quietly reward the wrong thing.",
+     "A simple practice helps: pair every count with an outcome question.",
+     "Recognition shapes behavior."
+    ],
+    "evidence": "Choose one number your team reports. Write one outcome question to pair with it, and bring it to your next team meeting.",
+    "appliedNextStep": "Choose one number your team reports. Write one outcome question to pair with it, and bring it to your next team meeting."
+   },
+   "scenario": {
+    "context": "Practice case: The division's monthly report shows 400 cases closed, a record. The program manager is preparing remarks for the team meeting.",
+    "prompt": "What should the program manager ask?",
+    "options": [
+     {
+      "label": "\"Can we hit 450 next month?\"",
+      "response": "It rewards the count, and the count may already be hiding a problem.",
+      "recommended": false
+     },
+     {
+      "label": "\"How many of those families came back within 30 days?\"",
+      "response": "This pairs the count with an outcome and shows whether closing fast meant closing well.",
+      "recommended": true
+     },
+     {
+      "label": "\"Great work, everyone.\"",
+      "response": "Recognition matters, and it is stronger when it is tied to outcomes the team can learn from.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "What does your team count most often? What outcome would tell you whether that count means good work?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Output and outcomes",
+     "body": "<p>Output is what a team produces: cases closed, notices sent, calls answered. Outcomes are what changes for people: a family keeps its coverage, a person gets the right service, a problem stays solved. Both matter. Output is easier to count, so it often gets the attention.</p><p>Counting only output can quietly reward the wrong thing. Okun's list names \"quantity over quality\" as another common habit, where things that can be measured are valued more than things that cannot, such as the quality of relationships or a sense of fairness. If closing cases fast is all that gets noticed, people learn to close fast, even when a case is not really resolved.</p><p>A simple practice helps: pair every count with an outcome question. Four hundred cases closed is a number. How many of those families came back within 30 days is an outcome. The second question does not cancel the first. It tells you whether closing fast meant closing well.</p><p>Recognition shapes behavior. \"Great work, everyone\" is kind. \"Great work, and fewer families had to come back this month\" teaches the team what good work looks like.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Pair every count with an outcome question. Closing fast is only good if it means closing well."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-pace-pressure-decisions-2.webp",
+     "alt": "The program manager, a woman with locs in a coral blouse, stands with an open-handed gesture.",
+     "caption": "The program manager."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The division's monthly report shows 400 cases closed, a record. The program manager is preparing remarks for the team meeting.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Choose one number your team reports. Write one outcome question to pair with it, and bring it to your next team meeting.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>What does your team count most often? What outcome would tell you whether that count means good work?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-pace-pressure-decisions-2-check",
+     "question": "Which pair best shows output and outcome?",
+     "options": [
+      {
+       "text": "Cases closed this month, and cases closed last month.",
+       "correct": false
+      },
+      {
+       "text": "Cases closed this month, and the share of families who returned within 30 days.",
+       "correct": true
+      },
+      {
+       "text": "Calls answered, and average call length.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "An outcome shows what changed for people. Comparing one output with another output can show speed, but not whether people were well served.",
+     "feedbackIncorrect": "An outcome shows what changed for people. Comparing one output with another output can show speed, but not whether people were well served."
+    }
+   ],
+   "objectives": [
+    "Distinguish output, such as cases closed, from outcomes, such as families who got what they needed.",
+    "Explain how counting only output can reward speed over quality.",
+    "Pair a count with an outcome question.",
+    "Recognize staff in ways tied to outcomes, not only volume."
+   ]
+  },
+  {
+   "id": "cw-pace-pressure-decisions-3",
+   "number": 3,
+   "title": "A pause routine before decisions that affect people",
+   "summary": "Use a short pause routine before a decision that affects a client or community.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Use a short pause routine before a decision that affects a client or community.",
+    "objectives": [
+     "Use a short pause routine before a decision that affects a client or community.",
+     "Ask who is affected and who has not been heard.",
+     "Use a premortem to surface risks before a plan is final.",
+     "Keep a pause short enough that it fits inside a real deadline."
+    ],
+    "takeaways": [
+     "A pause does not have to be long to be useful.",
+     "The second question often matters most.",
+     "Gary Klein's premortem is another quick tool.",
+     "A pause routine fits inside a real deadline."
+    ],
+    "evidence": "Write the three pause questions on a card or in your notes. Use them before the next decision you make that affects a client or community.",
+    "appliedNextStep": "Write the three pause questions on a card or in your notes. Use them before the next decision you make that affects a client or community."
+   },
+   "scenario": {
+    "context": "Practice case: Near the end of the day, the case manager is about to close a case because a required form was not returned. A colleague mentions that the household's preferred language is not English, and the reminder letter was sent in English only.",
+    "prompt": "What should the case manager do?",
+    "options": [
+     {
+      "label": "Close the case, since the rules are clear and the form was not returned.",
+      "response": "The rule may be clear, and the decision may rest on a notice the household could not read. The pause question \"who have we not heard from\" applies here.",
+      "recommended": false
+     },
+     {
+      "label": "Pause, check whether the reminder reached the household in a language they read, and follow the agency's language access steps before deciding.",
+      "response": "This takes a few minutes, follows the required steps and protects both the household and the decision. It is the strongest choice.",
+      "recommended": true
+     },
+     {
+      "label": "Keep the case open indefinitely to be safe.",
+      "response": "Leaving a case open without a plan creates a different problem. The aim is a sound decision, not an indefinite delay.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think of a recent decision your team made quickly. Who was affected, and who was not heard from?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "A pause routine before decisions that affect people",
+     "body": "<p>A pause does not have to be long to be useful. Before a decision that affects a client or a community, three questions take a few minutes: Who is affected by this? Who have we not heard from? What would we check if we had one more hour?</p><p>The second question often matters most. Notices that only go out in English, forms that assume a computer, meetings scheduled during work hours for people paid by the hour: these are common gaps that a rushed decision misses. Asking who has not been heard brings them into view while there is still time to act.</p><p>Gary Klein's premortem is another quick tool. Before a plan is final, the team imagines it is a few months later and the plan has failed. Each person writes down why. Klein describes this as a way to make it safe for people with doubts to speak, because the exercise asks for problems instead of treating them as disloyalty.</p><p>A pause routine fits inside a real deadline. It is not a reason to miss one. Ten minutes on the three questions, or twenty on a premortem, is often all a decision needs to catch the problem that would have cost a family weeks.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Before a decision that affects people, ask: Who is affected? Who have we not heard from? What would we check with one more hour?"
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-pace-pressure-decisions-3.webp",
+     "alt": "The case manager, a woman in a royal blue blouse, stands beside a colleague, a man in a navy polo shirt.",
+     "caption": "The case manager and a colleague."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Near the end of the day, the case manager is about to close a case because a required form was not returned. A colleague mentions that the household's preferred language is not English, and the reminder letter was sent in English only.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write the three pause questions on a card or in your notes. Use them before the next decision you make that affects a client or community.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think of a recent decision your team made quickly. Who was affected, and who was not heard from?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-pace-pressure-decisions-3-check",
+     "question": "What is the purpose of a premortem?",
+     "options": [
+      {
+       "text": "To review what went wrong after a project has ended.",
+       "correct": false
+      },
+      {
+       "text": "To delay a decision until everyone agrees.",
+       "correct": false
+      },
+      {
+       "text": "To surface risks before a plan is final by imagining it has already failed and asking why.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "A premortem looks ahead. Imagining failure makes it easier for people to name doubts while there is still time to change the plan.",
+     "feedbackIncorrect": "A premortem looks ahead. Imagining failure makes it easier for people to name doubts while there is still time to change the plan."
+    }
+   ],
+   "objectives": [
+    "Use a short pause routine before a decision that affects a client or community.",
+    "Ask who is affected and who has not been heard.",
+    "Use a premortem to surface risks before a plan is final.",
+    "Keep a pause short enough that it fits inside a real deadline."
+   ]
+  },
+  {
+   "id": "cw-pace-pressure-decisions-4",
+   "number": 4,
+   "title": "When the deadline cannot move",
+   "summary": "Name a gap honestly when a fixed deadline arrives before the work is complete.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Name a gap honestly when a fixed deadline arrives before the work is complete.",
+    "objectives": [
+     "Name a gap honestly when a fixed deadline arrives before the work is complete.",
+     "Tell partners what is late and when it will be ready.",
+     "Plan a follow-up so a gap closes instead of being forgotten.",
+     "Avoid creating a new risk by breaking a legal requirement."
+    ],
+    "takeaways": [
+     "Some deadlines cannot move.",
+     "Naming the gap means telling the people who rely on the work what is missing and when it will be ready.",
+     "Set a date for closing the gap and put it where the team will see it.",
+     "Afterward, ask what would have made the gap smaller."
+    ],
+    "evidence": "For your next deadline, keep a short list of anything that will launch late, who needs to know and the date it will be done.",
+    "appliedNextStep": "For your next deadline, keep a short list of anything that will launch late, who needs to know and the date it will be done."
+   },
+   "scenario": {
+    "context": "Practice case: The program manager's division must launch a new eligibility process on a date set by law. Notices in Somali and Hmong will not be ready for two more weeks. The county partner asks how families who read those languages will learn about the change.",
+    "prompt": "What should the program manager do?",
+    "options": [
+     {
+      "label": "Launch and say nothing about the gap.",
+      "response": "Families who cannot read the notice will not know what they missed, and partners cannot help.",
+      "recommended": false
+     },
+     {
+      "label": "Launch, tell county partners which languages are late, share interim support and set a date for the rest.",
+      "response": "The legal date is met and the gap is named, so partners can help families in the meantime. This is the strongest choice.",
+      "recommended": true
+     },
+     {
+      "label": "Delay the launch until every translation is ready.",
+      "response": "This breaks a legal requirement and creates a new risk for everyone, including families who were ready.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When has your team met a deadline by leaving something out? Did anyone outside the team know?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "When the deadline cannot move",
+     "body": "<p>Some deadlines cannot move. A launch date set by law, a federal reporting date, a court order. When the work will not be fully ready, the choice is not between perfect and late. It is between hiding the gap and naming it.</p><p>Naming the gap means telling the people who rely on the work what is missing and when it will be ready. If translated notices are late, county partners and community organizations can help families in the meantime, but only if they know. A gap that is named can be managed. A gap that is hidden lands on the people least able to absorb it.</p><p>Set a date for closing the gap and put it where the team will see it. Urgent work has a way of crowding out the follow-up. A short list of \"what we launched without\" keeps it visible.</p><p>Afterward, ask what would have made the gap smaller. Was translation started late because it was scheduled last? Did the team learn about the date late? These questions improve the next launch more than working harder on this one.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "When the deadline cannot move, name the gap, tell partners when it will be ready and track the follow-up."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-pace-pressure-decisions-4.webp",
+     "alt": "The program manager, a woman with locs in a coral blouse, stands beside the county partner, a man with glasses in a sage shirt.",
+     "caption": "The program manager and the county partner."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The program manager's division must launch a new eligibility process on a date set by law. Notices in Somali and Hmong will not be ready for two more weeks. The county partner asks how families who read those languages will learn about the change.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>For your next deadline, keep a short list of anything that will launch late, who needs to know and the date it will be done.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When has your team met a deadline by leaving something out? Did anyone outside the team know?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-pace-pressure-decisions-4-check",
+     "question": "A fixed legal deadline arrives before translated notices are ready. What is the best approach?",
+     "options": [
+      {
+       "text": "Meet the deadline, tell partners which languages are late and when they will be ready, and track the follow-up.",
+       "correct": true
+      },
+      {
+       "text": "Delay the launch until everything is ready.",
+       "correct": false
+      },
+      {
+       "text": "Launch and fix the translations quietly later.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Naming the gap lets partners support families in the meantime. Quietly fixing it later leaves families unaware; delaying breaks the legal requirement.",
+     "feedbackIncorrect": "Naming the gap lets partners support families in the meantime. Quietly fixing it later leaves families unaware; delaying breaks the legal requirement."
+    }
+   ],
+   "objectives": [
+    "Name a gap honestly when a fixed deadline arrives before the work is complete.",
+    "Tell partners what is late and when it will be ready.",
+    "Plan a follow-up so a gap closes instead of being forgotten.",
+    "Avoid creating a new risk by breaking a legal requirement."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Pace, Pressure and Decision Quality: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Tell a true deadline from a habit of urgency, look past output to outcomes, and protect the quality of decisions that affect people's lives when the pressure is on.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "For your next deadline, keep a short list of anything that will launch late, who needs to know and the date it will be done."
+  },
+  "sections": [
+   {
+    "heading": "Test a deadline",
+    "items": [
+     "What happens if this goes out tomorrow morning?",
+     "Is the date set by law, a person's need or a scheduled decision?",
+     "What would we check with one more hour?"
+    ]
+   },
+   {
+    "heading": "Pair counts with outcomes",
+    "items": [
+     "Name the number the team reports.",
+     "Write one outcome question beside it.",
+     "Recognize outcomes, not only volume."
+    ]
+   },
+   {
+    "heading": "Pause before decisions that affect people",
+    "items": [
+     "Who is affected?",
+     "Who have we not heard from, including people who read other languages?",
+     "What would a premortem find?"
+    ]
+   },
+   {
+    "heading": "When the deadline cannot move",
+    "items": [
+     "Name the gap.",
+     "Tell partners what is late and when it will be ready.",
+     "Track the follow-up where the team will see it.",
+     "Ask afterward what would have made the gap smaller."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "For your next deadline, keep a short list of anything that will launch late, who needs to know and the date it will be done.",
+     "When has your team met a deadline by leaving something out? Did anyone outside the team know?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "John W. Payne, James R. Bettman and Eric J. Johnson — Adaptive Strategy Selection in Decision Making (1988)",
+   "note": "Journal of Experimental Psychology: Learning, Memory, and Cognition. Supports the finding that people shift decision strategies under time pressure, often by considering fewer factors.",
+   "href": "https://doi.org/10.1037/0278-7393.14.3.534"
+  },
+  {
+   "title": "Tema Okun, White Supremacy Culture: Characteristics (updated 2025)",
+   "note": "Source for sense of urgency and quantity over quality as organizational habits. Okun describes the list as a tool for reflection and cautions against using it to accuse people; it is not an empirical diagnostic instrument.",
+   "href": "https://www.whitesupremacyculture.info/characteristics.html"
+  },
+  {
+   "title": "Gary Klein — Performing a Project Premortem, Harvard Business Review (2007)",
+   "note": "Describes the premortem: imagine a project has failed and list plausible reasons, making it safer for people with doubts to speak.",
+   "href": "https://hbr.org/2007/09/performing-a-project-premortem"
+  },
+  {
+   "title": "U.S. Office of the Surgeon General — Framework for Workplace Mental Health and Well-Being",
+   "note": "Supports the link between sustainable work practices, autonomy over how work is done, and worker well-being.",
+   "href": "https://www.hhs.gov/sites/default/files/workplace-mental-health-well-being.pdf"
+  }
+ ]
+}

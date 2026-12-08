@@ -1,0 +1,595 @@
+{
+ "id": "cw-everyday-norms",
+ "title": "Culture: How Everyday Norms Shape the Work",
+ "seriesLabel": "Culture and Well-Being · Foundation",
+ "summary": "Notice the unwritten habits that shape how your team works, tell a standard from a habit of perfectionism, and respond to mistakes in a way that keeps people willing to speak up.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cw-everyday-norms.webp",
+  "alt": "Three colleagues from the recurring cast, a supervisor, a case manager and a newer colleague, stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cw-everyday-norms/episode.mp3?v=ac1f35dc04a8",
+  "transcript": "The Typo That Changed a Team\n\nKelly: Picture a newer colleague three months into the job. They send a client letter with one typo. Within an hour it comes up in a team chat, in a reply-all and in a one-on-one. Nobody is unkind. So what did that colleague just learn?\n\nJohn: That a typo is a big deal here. Probably bigger than the policy says. And that the safest move is to have three people check every routine letter from now on.\n\nKelly: Right. Nobody wrote that rule down. The team taught it in an afternoon. That is what culture is: the shared habits and assumptions that tell people what really matters, mostly without words.\n\nJohn: But accuracy matters. A wrong address on a notice can mean someone misses an appointment. I don't want us to get casual about that.\n\nKelly: Neither do I. The question isn't whether to keep a high standard. It's whether the response matches the stakes. A clear check for things that can hurt someone is a standard. Treating every small slip as a crisis is a habit, and it has costs.\n\nJohn: Like the three reviewers for a routine letter. That's time those reviewers aren't spending with families.\n\nKelly: And something quieter. When mistakes feel dangerous, people stop mentioning them. Research on team learning has found that stronger teams sometimes report more errors, not fewer, because people feel safe enough to say so.\n\nJohn: So the number of mistakes you hear about isn't the same as the number that happen.\n\nKelly: Exactly. Silence can look like quality from the outside.\n\nJohn: Say a notice did go out with the wrong office address, and a client traveled to the old location. What does a good response sound like?\n\nKelly: Start with the person affected: fix it for them first. Then ask what about the process let it happen, before asking who. Was the address stored in three places? Did the template pull an old value?\n\nJohn: And the person who sent it is in the room, probably feeling awful.\n\nKelly: Which is why the supervisor goes first if they can. Something like, here's what happened, here's what we've already fixed for the client, and here's the part of our process I want us to look at together.\n\nJohn: Here's the harder one for me. What if the mistake is the supervisor's? A wrong deadline in the team update, and you're the newest person there.\n\nKelly: Keep it short, private and about the work. I think the report deadline in the update might be the 15th, not the 20th. Want me to check? That's it. No apology tour.\n\nJohn: And if the supervisor thanks them for it, in front of the team, the next person speaks up faster.\n\nKelly: That's how a norm shifts. Not with a poster. With what happens the next time someone says, I think we got this wrong.\n\nJohn: In the course, you'll practice telling standards from habits, and responding to mistakes in a way that keeps people talking.\n",
+  "seconds": 155.6,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Describe workplace culture as the shared habits people follow when policy is silent.",
+   "Distinguish a standard, which describes good work, from perfectionism, which treats any flaw as failure.",
+   "Explain why most mistakes point to something in the process, not only to the person who made them.",
+   "Raise a concern by describing what you saw, why it matters and a question."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Pick one norm you noticed during this course. Write one sentence on whether it still serves the people your team supports, and one small act you will try."
+ },
+ "lessons": [
+  {
+   "id": "cw-everyday-norms-1",
+   "number": 1,
+   "title": "What culture means on a team",
+   "summary": "Describe workplace culture as the shared habits people follow when policy is silent.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe workplace culture as the shared habits people follow when policy is silent.",
+    "objectives": [
+     "Describe workplace culture as the shared habits people follow when policy is silent.",
+     "Identify three places where a team's norms show: who speaks first, what gets praised and what gets quietly corrected.",
+     "Explain why a new colleague learns a team's norms by watching long before anyone explains them.",
+     "Recognize that the same habit can protect the people we serve in one place and slow the work in another."
+    ],
+    "takeaways": [
+     "Culture is what people do when the policy is silent.",
+     "You can see a team's culture in a few ordinary places.",
+     "New colleagues learn culture by watching.",
+     "Norms are not good or bad by themselves."
+    ],
+    "evidence": "In your next team meeting, notice one moment that shows a team norm, such as who speaks first or how a question is received. Write it down in neutral words without naming anyone.",
+    "appliedNextStep": "In your next team meeting, notice one moment that shows a team norm, such as who speaks first or how a question is received. Write it down in neutral words without naming anyone."
+   },
+   "scenario": {
+    "context": "Practice case: Three months into the job, the new colleague sends a client letter with one typo. Within an hour it comes up in a team chat, a reply-all and a one-on-one. Nobody is unkind. Since then, the new colleague asks three people to review every routine email before sending it. The case manager has noticed.",
+    "prompt": "What should the case manager do?",
+    "options": [
+     {
+      "label": "Say nothing, since extra checking cannot hurt.",
+      "response": "Extra checking has a cost. The new colleague's work slows, other people's time is used, and the habit of fear goes unnamed.",
+      "recommended": false
+     },
+     {
+      "label": "Tell the new colleague that routine emails are fine to send without review.",
+      "response": "This is clear and kind. It may not reach the reason the new colleague started checking, so the fear can stay in place.",
+      "recommended": false
+     },
+     {
+      "label": "Ask the new colleague what prompted the extra checks, then share which messages truly need a second look.",
+      "response": "This names the norm, finds where it came from and gives the new colleague a clear line between a real standard and a fear of small mistakes.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think about your first months on your current team. What did you learn by watching that nobody told you directly?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "What culture means on a team",
+     "body": "<p>Culture is what people do when the policy is silent. Every team has written rules, and every team also has habits nobody wrote down: how fast you are expected to answer email, whether you can question a decision in a meeting, what happens when someone makes a small mistake. Edgar Schein, one of the best-known researchers on organizational culture, describes these habits as shared assumptions a group learns as it solves problems. Because they worked once, people stop noticing them.</p><p>You can see a team's culture in a few ordinary places. Who speaks first in a meeting, and who waits. What gets praised out loud, and what gets corrected in a side conversation. What a new person would be afraid to ask. None of these appear in a position description, yet they shape how the work gets done every day.</p><p>New colleagues learn culture by watching. They notice how a supervisor reacts to bad news and how coworkers talk about the people they serve. A single reaction, repeated a few times, can teach more than an orientation binder. That is why small moments matter so much.</p><p>Norms are not good or bad by themselves. Double-checking a benefits letter protects a family from a wrong amount or a missed deadline. Double-checking every routine email slows the team and teaches people to fear small errors. The useful question is not whether a habit is right, but whether it still serves the people the team supports.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Culture is what people do when the policy is silent. Notice the habit first, then ask whether it still serves the people your team supports."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Workplace culture",
+       "back": "The shared habits and assumptions people follow when written policy does not say what to do."
+      },
+      {
+       "front": "Standard",
+       "back": "A clear description of what good work looks like, such as the right amount, date and appeal rights on a notice."
+      },
+      {
+       "front": "Perfectionism",
+       "back": "Treating any flaw as failure. It teaches people to hide mistakes instead of learning from them."
+      },
+      {
+       "front": "Defensiveness",
+       "back": "Explaining why a concern is not a problem before understanding it. Common and human, and costly as a team habit."
+      },
+      {
+       "front": "Psychological safety",
+       "back": "A shared belief on a team that it is safe to take interpersonal risks, such as admitting a mistake or asking a question."
+      },
+      {
+       "front": "Process question",
+       "back": "\"What made this easy to miss?\" It looks for the fix that protects the next person."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-everyday-norms-1.webp",
+     "alt": "The case manager, a woman in a royal blue blouse, stands beside the new colleague, a man in an olive shirt with his hair tied back.",
+     "caption": "The case manager and the new colleague, two of the program's recurring cast."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Three months into the job, the new colleague sends a client letter with one typo. Within an hour it comes up in a team chat, a reply-all and a one-on-one. Nobody is unkind. Since then, the new colleague asks three people to review every routine email before sending it. The case manager has noticed.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>In your next team meeting, notice one moment that shows a team norm, such as who speaks first or how a question is received. Write it down in neutral words without naming anyone.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think about your first months on your current team. What did you learn by watching that nobody told you directly?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-everyday-norms-1-check",
+     "question": "Which statement best describes workplace culture as this course uses the term?",
+     "options": [
+      {
+       "text": "The shared habits and assumptions people follow when written policy does not say what to do.",
+       "correct": true
+      },
+      {
+       "text": "The official mission statement and values posted by the agency.",
+       "correct": false
+      },
+      {
+       "text": "The personal attitudes of the most senior person on a team.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Culture lives in everyday habits, especially where policy is silent. Mission statements matter, and leaders influence culture strongly, but culture is shared and learned by everyone on the team.",
+     "feedbackIncorrect": "Culture lives in everyday habits, especially where policy is silent. Mission statements matter, and leaders influence culture strongly, but culture is shared and learned by everyone on the team."
+    }
+   ],
+   "objectives": [
+    "Describe workplace culture as the shared habits people follow when policy is silent.",
+    "Identify three places where a team's norms show: who speaks first, what gets praised and what gets quietly corrected.",
+    "Explain why a new colleague learns a team's norms by watching long before anyone explains them.",
+    "Recognize that the same habit can protect the people we serve in one place and slow the work in another."
+   ]
+  },
+  {
+   "id": "cw-everyday-norms-2",
+   "number": 2,
+   "title": "Standards, perfectionism and defensiveness",
+   "summary": "Distinguish a standard, which describes good work, from perfectionism, which treats any flaw as failure.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Distinguish a standard, which describes good work, from perfectionism, which treats any flaw as failure.",
+    "objectives": [
+     "Distinguish a standard, which describes good work, from perfectionism, which treats any flaw as failure.",
+     "Describe how defensiveness can close a conversation before anyone learns what the concern is.",
+     "Explain how fear of mistakes can delay decisions for the people a team serves.",
+     "Use Tema Okun's description of perfectionism and defensiveness as a lens on habits, not as a label for a person."
+    ],
+    "takeaways": [
+     "A standard says what good work looks like.",
+     "Perfectionism is different.",
+     "Defensiveness shows up when a concern is raised and the first move is to explain why it is not a problem.",
+     "The people we serve feel these habits even when they never see them."
+    ],
+    "evidence": "The next time someone raises a concern with you, ask one question before you explain anything. Notice what you learn.",
+    "appliedNextStep": "The next time someone raises a concern with you, ask one question before you explain anything. Notice what you learn."
+   },
+   "scenario": {
+    "context": "Practice case: The county partner tells the program manager that families say the team's letters are hard to understand. The letters follow the required template, and the program manager helped write it.",
+    "prompt": "What is the program manager's best first response?",
+    "options": [
+     {
+      "label": "Explain that the letters follow the required template.",
+      "response": "This is true, and it closes the conversation before the program manager learns what families struggle with.",
+      "recommended": false
+     },
+     {
+      "label": "Thank the county partner and ask which parts families find hard.",
+      "response": "This keeps the concern open and gets the detail needed to act. Disagreement, if any, can come later, after understanding.",
+      "recommended": true
+     },
+     {
+      "label": "Promise to rewrite every letter right away.",
+      "response": "Well meant, but it commits before anyone understands the problem, and it may not be possible within the template rules.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When someone raises a concern about work you care about, what is your first reaction? What helps you stay curious instead of explaining?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Standards, perfectionism and defensiveness",
+     "body": "<p>A standard says what good work looks like. A benefits notice must show the right amount, the right date and the right appeal rights. Standards protect people, and lowering them is not the goal of this course.</p><p>Perfectionism is different. It treats any flaw as a sign of failure, notices what is wrong far more than what is right, and links a person's worth to an error-free record. Tema Okun's widely used list of organizational habits names perfectionism and defensiveness among the patterns that can shape workplaces without anyone choosing them. Okun presents the list as a tool for reflection, not a way to accuse people. Read it here as a lens on habits, and keep the focus on what a team does rather than who someone is.</p><p>Defensiveness shows up when a concern is raised and the first move is to explain why it is not a problem. That reaction is human. When it becomes a team's habit, people stop raising concerns, and problems surface later and cost more.</p><p>The people we serve feel these habits even when they never see them. When staff fear mistakes, they slow down, hold decisions and avoid asking for help. A family waiting on an answer feels that delay. A test that helps: after a mistake, does the team learn, or does someone hide?</p>"
+    },
+    {
+     "type": "statement",
+     "body": "A standard describes good work. Perfectionism treats any flaw as failure. The test is what happens after a mistake: does the team learn, or does someone hide?"
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-everyday-norms-2.webp",
+     "alt": "The county partner, a man with glasses in a sage shirt, stands beside the program manager, a woman with locs in a coral blouse.",
+     "caption": "The county partner and the program manager."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The county partner tells the program manager that families say the team's letters are hard to understand. The letters follow the required template, and the program manager helped write it.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>The next time someone raises a concern with you, ask one question before you explain anything. Notice what you learn.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When someone raises a concern about work you care about, what is your first reaction? What helps you stay curious instead of explaining?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-everyday-norms-2-check",
+     "question": "Which response is the clearest example of perfectionism rather than a standard?",
+     "options": [
+      {
+       "text": "Checking a benefit amount against the case record before a notice goes out.",
+       "correct": false
+      },
+      {
+       "text": "Treating a single typo in a routine email as evidence that a colleague is careless.",
+       "correct": true
+      },
+      {
+       "text": "Agreeing as a team which documents need a second review.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Checking amounts and agreeing on review points are standards that protect people. Treating one small error as proof of a person's character is perfectionism, and it teaches people to hide mistakes.",
+     "feedbackIncorrect": "Checking amounts and agreeing on review points are standards that protect people. Treating one small error as proof of a person's character is perfectionism, and it teaches people to hide mistakes."
+    }
+   ],
+   "objectives": [
+    "Distinguish a standard, which describes good work, from perfectionism, which treats any flaw as failure.",
+    "Describe how defensiveness can close a conversation before anyone learns what the concern is.",
+    "Explain how fear of mistakes can delay decisions for the people a team serves.",
+    "Use Tema Okun's description of perfectionism and defensiveness as a lens on habits, not as a label for a person."
+   ]
+  },
+  {
+   "id": "cw-everyday-norms-3",
+   "number": 3,
+   "title": "Mistakes as information",
+   "summary": "Explain why most mistakes point to something in the process, not only to the person who made them.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain why most mistakes point to something in the process, not only to the person who made them.",
+    "objectives": [
+     "Explain why most mistakes point to something in the process, not only to the person who made them.",
+     "Ask a question that looks for what made an error easy to make.",
+     "Describe the gap Amy Edmondson found between how many failures are truly blameworthy and how many are treated that way.",
+     "Recognize when an error does call for individual accountability."
+    ],
+    "takeaways": [
+     "A mistake tells you something about the work.",
+     "Amy Edmondson, who studies team learning, describes a spectrum of reasons things go wrong, from deliberate rule-breaking at one end to thoughtful experiments at the other.",
+     "Edmondson's earlier research on hospital and work teams found that teams with a climate of psychological safety, a shared belief that it is safe to take interpersonal risks such as admitting an error, reported more errors and learned more from them.",
+     "None of this removes accountability."
+    ],
+    "evidence": "Choose one recurring error on your team. Write down the step where it usually happens and one change that would make it harder to make.",
+    "appliedNextStep": "Choose one recurring error on your team. Write down the step where it usually happens and one change that would make it harder to make."
+   },
+   "scenario": {
+    "context": "Practice case: A client's appointment notice went out with the wrong office address. The client traveled to the old location and missed the appointment. The supervisor raises it at the next team meeting.",
+    "prompt": "What should the supervisor ask first?",
+    "options": [
+     {
+      "label": "\"Who sent this?\"",
+      "response": "It finds the person, but not the step that made the error easy. The same error may happen again with someone else.",
+      "recommended": false
+     },
+     {
+      "label": "\"What in our process made this easy to miss?\"",
+      "response": "This treats the error as information and points the team toward a fix that protects the next client. The person who sent it can still be part of the conversation without being singled out.",
+      "recommended": true
+     },
+     {
+      "label": "\"Let's all just be more careful.\"",
+      "response": "It sounds reasonable, but it changes nothing in the process and adds pressure to everyone.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think of the last mistake on your team. Was the conversation about the person or the process? What would a process question have found?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Mistakes as information",
+     "body": "<p>A mistake tells you something about the work. A wrong address on a notice may mean the template pulled from an old field, two systems disagree, or the step that should catch it was skipped during a rush. Asking what made the error easy to make leads to a fix that protects the next person. Asking who made it usually leads to more care for a week and then the same error again.</p><p>Amy Edmondson, who studies team learning, describes a spectrum of reasons things go wrong, from deliberate rule-breaking at one end to thoughtful experiments at the other. When she asks managers how many failures in their organizations are truly blameworthy, they usually say only a small share. When asked how many are treated as blameworthy, they say most. That gap teaches people to hide problems.</p><p>Edmondson's earlier research on hospital and work teams found that teams with a climate of psychological safety, a shared belief that it is safe to take interpersonal risks such as admitting an error, reported more errors and learned more from them. Better teams were not making more mistakes; they were more willing to talk about them.</p><p>None of this removes accountability. Choosing to skip a required step, or a pattern that continues after support, still calls for a direct conversation and, when needed, the formal process. The point is to start with the process, so that individual accountability is used where it belongs.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Ask what made the error easy to make before you ask who made it. Most fixes live in the process."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-everyday-norms-3.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, speaks with an open-handed gesture.",
+     "caption": "The supervisor."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: A client's appointment notice went out with the wrong office address. The client traveled to the old location and missed the appointment. The supervisor raises it at the next team meeting.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Choose one recurring error on your team. Write down the step where it usually happens and one change that would make it harder to make.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think of the last mistake on your team. Was the conversation about the person or the process? What would a process question have found?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-everyday-norms-3-check",
+     "question": "In Edmondson's research, what did teams with stronger psychological safety tend to do?",
+     "options": [
+      {
+       "text": "Make fewer errors because members were more afraid of consequences.",
+       "correct": false
+      },
+      {
+       "text": "Avoid talking about errors so the team could stay positive.",
+       "correct": false
+      },
+      {
+       "text": "Report and discuss more errors, which helped them learn and improve.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "Teams with more psychological safety were more willing to report errors, not more careless. Open discussion made learning possible.",
+     "feedbackIncorrect": "Teams with more psychological safety were more willing to report errors, not more careless. Open discussion made learning possible."
+    }
+   ],
+   "objectives": [
+    "Explain why most mistakes point to something in the process, not only to the person who made them.",
+    "Ask a question that looks for what made an error easy to make.",
+    "Describe the gap Amy Edmondson found between how many failures are truly blameworthy and how many are treated that way.",
+    "Recognize when an error does call for individual accountability."
+   ]
+  },
+  {
+   "id": "cw-everyday-norms-4",
+   "number": 4,
+   "title": "Raising concerns and shifting a norm",
+   "summary": "Raise a concern by describing what you saw, why it matters and a question.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Raise a concern by describing what you saw, why it matters and a question.",
+    "objectives": [
+     "Raise a concern by describing what you saw, why it matters and a question.",
+     "Receive a concern by thanking the person, asking one question and deciding what will change.",
+     "Rewrite a corrective message so it fixes the error and keeps learning open.",
+     "Name small, repeated actions that can shift a team norm over time."
+    ],
+    "takeaways": [
+     "Raising a concern goes better with a simple pattern.",
+     "Receiving a concern is a skill too.",
+     "Corrective messages matter.",
+     "Norms change through small acts repeated over time."
+    ],
+    "evidence": "Pick one norm you noticed during this course. Write one sentence on whether it still serves the people your team supports, and one small act you will try.",
+    "appliedNextStep": "Pick one norm you noticed during this course. Write one sentence on whether it still serves the people your team supports, and one small act you will try."
+   },
+   "scenario": {
+    "context": "Practice case: In last week's team update, the supervisor listed the wrong deadline for a report. The new colleague noticed but is not sure whether to say anything to someone more senior.",
+    "prompt": "What is the best way for the new colleague to raise it?",
+    "options": [
+     {
+      "label": "Stay quiet, since the supervisor will probably notice.",
+      "response": "Staying quiet protects the moment and risks people missing the real deadline.",
+      "recommended": false
+     },
+     {
+      "label": "Message the supervisor: \"I think the update says the 12th, but the form says the 15th. Should we send a correction?\"",
+      "response": "This describes what was seen, why it matters and asks a question. It gives the supervisor an easy way to correct it, and it builds the habit of speaking up.",
+      "recommended": true
+     },
+     {
+      "label": "Reply-all to the team with the correct date.",
+      "response": "The correction is right, and doing it publicly before checking may embarrass the supervisor and confuse the team if the form is the one that is wrong.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "What is one norm on your team you would keep, and one you would question? What small act could you try this month?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Raising concerns and shifting a norm",
+     "body": "<p>Raising a concern goes better with a simple pattern. Describe what you saw, say why it matters and ask a question. For example: \"I noticed the letter went out with the old date. Families might miss the deadline. Can we look at how that step works?\" This keeps the focus on the work and invites the other person into the fix.</p><p>Receiving a concern is a skill too. Thank the person, ask one question before you explain and decide what you will change. You can disagree later, after you understand. A supervisor who receives concerns this way teaches the whole team that speaking up is worth it.</p><p>Corrective messages matter. \"This is the second time this week. Please be more careful.\" fixes nothing and adds fear. A better version names the issue, the impact and a next step: \"The date on today's notice was last month's. Can you correct and resend it by noon? Let's look Thursday at why the template keeps pulling the old date.\"</p><p>Norms change through small acts repeated over time. Saying \"I got that wrong\" in a meeting. Thanking someone who catches your error. Asking a new colleague what surprised them about the team. What a supervisor praises, corrects or ignores teaches the most, but everyone on a team shapes its culture.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Describe what you saw, say why it matters and ask a question. Norms change through small, repeated acts."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-everyday-norms-4.webp",
+     "alt": "The new colleague, a man in an olive shirt with his hair tied back, stands beside the supervisor, a man in a maroon polo shirt.",
+     "caption": "The new colleague and the supervisor."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: In last week's team update, the supervisor listed the wrong deadline for a report. The new colleague noticed but is not sure whether to say anything to someone more senior.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Pick one norm you noticed during this course. Write one sentence on whether it still serves the people your team supports, and one small act you will try.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>What is one norm on your team you would keep, and one you would question? What small act could you try this month?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-everyday-norms-4-check",
+     "question": "Which message best fixes an error while keeping learning open?",
+     "options": [
+      {
+       "text": "\"The date on today's notice was last month's. Can you resend it by noon? Let's look Thursday at why the template keeps pulling the old date.\"",
+       "correct": true
+      },
+      {
+       "text": "\"This is the second time this week. Please be more careful.\"",
+       "correct": false
+      },
+      {
+       "text": "\"No worries, mistakes happen.\"",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "A good corrective message names the issue, the impact and a next step, and looks at the process. Blame adds fear; brushing it off leaves the problem in place.",
+     "feedbackIncorrect": "A good corrective message names the issue, the impact and a next step, and looks at the process. Blame adds fear; brushing it off leaves the problem in place."
+    }
+   ],
+   "objectives": [
+    "Raise a concern by describing what you saw, why it matters and a question.",
+    "Receive a concern by thanking the person, asking one question and deciding what will change.",
+    "Rewrite a corrective message so it fixes the error and keeps learning open.",
+    "Name small, repeated actions that can shift a team norm over time."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Culture: How Everyday Norms Shape the Work: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Notice the unwritten habits that shape how your team works, tell a standard from a habit of perfectionism, and respond to mistakes in a way that keeps people willing to speak up.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Pick one norm you noticed during this course. Write one sentence on whether it still serves the people your team supports, and one small act you will try."
+  },
+  "sections": [
+   {
+    "heading": "Notice your team's norms",
+    "items": [
+     "What happens when someone makes a mistake?",
+     "Who gets credit, and for what?",
+     "What would a new person be afraid to ask?",
+     "Where did this habit start, and does that reason still apply?"
+    ]
+   },
+   {
+    "heading": "Raise a concern",
+    "items": [
+     "Describe what you saw.",
+     "Say why it matters for the people we serve.",
+     "Ask a question that invites a fix.",
+     "Choose a private channel first when the concern is about one person."
+    ]
+   },
+   {
+    "heading": "Receive a concern",
+    "items": [
+     "Thank the person.",
+     "Ask one question before you explain.",
+     "Decide what you will change, and say when.",
+     "Disagree later, after you understand."
+    ]
+   },
+   {
+    "heading": "After a mistake",
+    "items": [
+     "Ask what made it easy to make.",
+     "Fix the step, not just the instance.",
+     "Use individual accountability for deliberate or repeated choices, through the right process."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Pick one norm you noticed during this course. Write one sentence on whether it still serves the people your team supports, and one small act you will try.",
+     "What is one norm on your team you would keep, and one you would question? What small act could you try this month?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Edgar H. Schein — Organizational Culture, American Psychologist (1990)",
+   "note": "Defines organizational culture as shared basic assumptions a group learns while solving problems. Supports the idea that habits persist after the problem they solved fades.",
+   "href": "https://doi.org/10.1037/0003-066X.45.2.109"
+  },
+  {
+   "title": "Amy Edmondson — Psychological Safety and Learning Behavior in Work Teams",
+   "note": "The 1999 Administrative Science Quarterly article, hosted by MIT. Supports the definition of psychological safety and its link to team learning behavior.",
+   "href": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Organizational_Learning_and_Change/Edmondson_1999_Psychological_safety.pdf"
+  },
+  {
+   "title": "Amy C. Edmondson — Strategies for Learning from Failure, Harvard Business Review (2011)",
+   "note": "Describes a spectrum of reasons for failure and the gap between failures that are truly blameworthy and those treated as blameworthy.",
+   "href": "https://hbr.org/2011/04/strategies-for-learning-from-failure"
+  },
+  {
+   "title": "Tema Okun, White Supremacy Culture: Characteristics (updated 2025)",
+   "note": "Source for perfectionism and defensiveness as organizational habits. Okun describes the list as a tool for reflection and cautions against using it to accuse people; it is not an empirical diagnostic instrument.",
+   "href": "https://www.whitesupremacyculture.info/characteristics.html"
+  },
+  {
+   "title": "Minnesota Management and Budget — Respectful Workplace Policy 1432",
+   "note": "Statewide expectations for respectful conduct and routes for raising concerns. The course's conversation patterns support, and do not replace, these routes.",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectful-workplace-policy.pdf"
+  }
+ ]
+}

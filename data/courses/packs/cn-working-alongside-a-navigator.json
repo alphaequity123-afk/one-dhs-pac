@@ -1,0 +1,596 @@
+{
+ "id": "cn-working-alongside-a-navigator",
+ "title": "Working Alongside a Cultural Navigator",
+ "seriesLabel": "Cultural Navigation · Intermediate",
+ "summary": "Prepare a navigator with the right information, run a meeting where everyone has a clear role, handle disagreement with respect and close the loop afterward.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cn-working-alongside-a-navigator.webp",
+  "alt": "Three people from the recurring cast, the navigator, case manager and assessor, stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cn-working-alongside-a-navigator/episode.mp3?v=01475be4f998",
+  "transcript": "Three People, One Meeting\n\nKelly: Here's a common call. A navigator rings a case manager before a planning meeting and says, send me everything in the file so I can be ready. What do you do?\n\nJohn: My instinct is to send it. The family asked for the navigator, so they must be fine with it.\n\nKelly: Asking for a navigator isn't the same as agreeing to share everything. In Minnesota, releasing someone's private data to another person takes their informed consent, which is written permission. So check the release first, and then share what the meeting needs, not the whole file.\n\nJohn: What does the meeting usually need?\n\nKelly: What the meeting is for, what decisions might come up, any deadlines, who's interpreting and what the person wants help with. And five minutes agreeing on roles. Who explains, who interprets, who supports the person and who decides.\n\nJohn: Then the meeting starts, and I ask the person about their day, and the navigator answers for them. It's helpful. It's also not the person.\n\nKelly: Thank the navigator and turn back to the person. Something like, that helps me understand, I'd like to hear from you too. A good navigator welcomes that. Their job is to help the person speak, not to speak for them.\n\nJohn: And at the end?\n\nKelly: Ask the person to tell you in their own words what happens next. If it's not what you expected, the gap is in your explanation, not in them.\n\nJohn: What about when the navigator pushes back? Says the provider list leaves out options that fit the family.\n\nKelly: That's often a sign the role is working. Brokers and navigators advocate. Ask what they're seeing, separate what the rules require from what's just habit and check whether there are options you didn't know about. Talk privately first, unless the choice is the family's. Then the family belongs in the conversation.\n\nJohn: And afterward I send the family a plain-language note of what happens next.\n\nKelly: And with their agreement, keep the navigator informed. Families often call the navigator first. If the navigator knows the request was approved, they can share good news instead of guessing.\n\nJohn: Consent first, clear roles, the person at the center, and close the loop. I can do that.\n",
+  "seconds": 118.65,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Explain why the person's written informed consent comes before sharing private information with a navigator.",
+   "Speak to the person, not to the navigator or the interpreter.",
+   "Recognize that a navigator may advocate for the person in ways that create tension with staff.",
+   "Tell the navigator what happened next, with the person's agreement."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "After your next meeting with a navigator, send a short plain-language summary of what was decided and what happens next, to the person and, with their agreement, to the navigator."
+ },
+ "lessons": [
+  {
+   "id": "cn-working-alongside-a-navigator-1",
+   "number": 1,
+   "title": "Before the meeting: consent and a good briefing",
+   "summary": "Explain why the person's written informed consent comes before sharing private information with a navigator.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain why the person's written informed consent comes before sharing private information with a navigator.",
+    "objectives": [
+     "Explain why the person's written informed consent comes before sharing private information with a navigator.",
+     "Share the minimum a navigator needs for the meeting ahead, not the whole file.",
+     "Agree on roles with the navigator before the person arrives.",
+     "Prepare a short briefing that a navigator can use to help the person take part."
+    ],
+    "takeaways": [
+     "A good meeting with a navigator starts days before it, with the person's agreement.",
+     "Once the person agrees, share what the navigator needs for the meeting ahead, and no more.",
+     "Agree on roles before the meeting starts.",
+     "A useful briefing is short and plain."
+    ],
+    "evidence": "Before your next meeting with a navigator, write a three-line briefing: what the meeting is for, what might be hard to understand and what the person needs to leave knowing.",
+    "appliedNextStep": "Before your next meeting with a navigator, write a three-line briefing: what the meeting is for, what might be hard to understand and what the person needs to leave knowing."
+   },
+   "scenario": {
+    "context": "Practice case: The case manager has a planning meeting next week. The person has asked for a navigator from a community organization to come. The navigator calls and asks the case manager to send over everything in the file so they can be fully prepared.",
+    "prompt": "What should the case manager do?",
+    "options": [
+     {
+      "label": "Send the full file, since the person asked for the navigator.",
+      "response": "Asking for a navigator is not the same as agreeing to share everything. The person decides what is shared, and the meeting rarely needs the whole file.",
+      "recommended": false
+     },
+     {
+      "label": "Decline to share anything, since the navigator is not agency staff.",
+      "response": "This protects data, but it leaves the navigator unprepared and the person without the help they asked for. A signed release lets you share what is needed.",
+      "recommended": false
+     },
+     {
+      "label": "Check that the person has signed a release, then share what the meeting needs and talk through roles with the navigator.",
+      "response": "This respects the person's choice, gives the navigator what they need to help and prevents the role confusion that derails these meetings.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When you prepare for a meeting, what do you assume the other people already know? What would a navigator need to hear from you?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Before the meeting: consent and a good briefing",
+     "body": "<p>A good meeting with a navigator starts days before it, with the person's agreement. In Minnesota, a government entity can release private data about a person to someone else when that person gives informed consent. The Department of Administration's Data Practices Office explains that informed consent is written permission, and that valid consent must be voluntary, explain why the release is needed and say what the known consequences are. Use your program's release form and follow its rules. A navigator from a community organization is outside the agency, even when everyone trusts them.</p><p>Once the person agrees, share what the navigator needs for the meeting ahead, and no more. Usually that is the purpose of the meeting, what decisions might come up, any deadlines, which interpreter is booked and what the person has said they want help with. The navigator rarely needs a full case history, and the person may not want them to have it.</p><p>Agree on roles before the meeting starts. Who explains the program? Who interprets? Who helps the person follow along and ask questions? Who makes or records the decision? Five minutes on a phone call can prevent the most common problem in these meetings, which is two people trying to do the same job, or nobody doing one.</p><p>A useful briefing is short and plain. It tells the navigator what the meeting is for, what might be hard to understand and what the person needs to leave knowing. The navigator brings what you cannot: how this process is likely to land for this family, and what questions they may be too uncomfortable to ask.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Get the person's written consent, share only what the meeting needs and agree on roles before anyone sits down."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Informed consent",
+       "back": "Written, voluntary permission from the person to release their private data, explaining why the release is needed and its known consequences."
+      },
+      {
+       "front": "A good briefing",
+       "back": "What the meeting is for, what might be hard to understand and what the person needs to leave knowing."
+      },
+      {
+       "front": "Agree on roles",
+       "back": "Before the meeting: who explains, who interprets, who supports the person and who decides."
+      },
+      {
+       "front": "Check understanding",
+       "back": "Ask the person to say in their own words what happens next. A gap means the explanation needs another try."
+      },
+      {
+       "front": "Rules and habits",
+       "back": "Separate what a law or rule requires from how your team usually does things. Habits can often bend."
+      },
+      {
+       "front": "Close the loop",
+       "back": "A plain-language note to the person, and an update to the navigator with the person's agreement."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-working-alongside-a-navigator-1.webp",
+     "alt": "The case manager, a woman in a royal blue blouse, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The case manager and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The case manager has a planning meeting next week. The person has asked for a navigator from a community organization to come. The navigator calls and asks the case manager to send over everything in the file so they can be fully prepared.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Before your next meeting with a navigator, write a three-line briefing: what the meeting is for, what might be hard to understand and what the person needs to leave knowing.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When you prepare for a meeting, what do you assume the other people already know? What would a navigator need to hear from you?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-working-alongside-a-navigator-1-check",
+     "question": "Under Minnesota's data practices guidance, what is informed consent to release private data?",
+     "options": [
+      {
+       "text": "Written permission from the person, given voluntarily, that explains why the release is needed and its known consequences.",
+       "correct": true
+      },
+      {
+       "text": "A spoken yes at the start of the meeting.",
+       "correct": false
+      },
+      {
+       "text": "The person's choice to bring a navigator to the meeting.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The Data Practices Office describes informed consent as written permission that is voluntary and explains why the release is needed and its consequences. Bringing a navigator is a choice about support, not consent to share data.",
+     "feedbackIncorrect": "The Data Practices Office describes informed consent as written permission that is voluntary and explains why the release is needed and its consequences. Bringing a navigator is a choice about support, not consent to share data."
+    }
+   ],
+   "objectives": [
+    "Explain why the person's written informed consent comes before sharing private information with a navigator.",
+    "Share the minimum a navigator needs for the meeting ahead, not the whole file.",
+    "Agree on roles with the navigator before the person arrives.",
+    "Prepare a short briefing that a navigator can use to help the person take part."
+   ]
+  },
+  {
+   "id": "cn-working-alongside-a-navigator-2",
+   "number": 2,
+   "title": "Running a three-way meeting",
+   "summary": "Speak to the person, not to the navigator or the interpreter.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Speak to the person, not to the navigator or the interpreter.",
+    "objectives": [
+     "Speak to the person, not to the navigator or the interpreter.",
+     "Pace a meeting so the person can follow, ask questions and decide.",
+     "Check understanding by asking the person to say what happens next in their own words.",
+     "Notice when a navigator starts answering for the person, and bring the conversation back to them."
+    ],
+    "takeaways": [
+     "A meeting with a person, a navigator and a staff member is really a meeting for the person.",
+     "Slow down.",
+     "Check understanding without testing anyone.",
+     "Sometimes a navigator, trying to help, starts answering for the person."
+    ],
+    "evidence": "At the end of your next meeting, ask the person to tell you in their own words what happens next. Note anything you would explain differently.",
+    "appliedNextStep": "At the end of your next meeting, ask the person to tell you in their own words what happens next. Note anything you would explain differently."
+   },
+   "scenario": {
+    "context": "Practice case: During a meeting, the assessor asks the person about their daily routine. Before the person can answer, the navigator explains the routine in detail. The person nods along and says nothing.",
+    "prompt": "What should the assessor do?",
+    "options": [
+     {
+      "label": "Thank the navigator, then ask the person directly to describe their day in their own words.",
+      "response": "This values the navigator's help and returns the conversation to the person, who is the one whose life and services are being discussed.",
+      "recommended": true
+     },
+     {
+      "label": "Thank the navigator and record their answer, since it was detailed.",
+      "response": "The detail may be accurate, but the answer needs to come from the person. Nodding is not the same as agreeing.",
+      "recommended": false
+     },
+     {
+      "label": "Ask the navigator to stay quiet for the rest of the meeting.",
+      "response": "This may embarrass the navigator and the person, and it loses the help the person asked for. A gentle redirect usually works.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "In meetings, who do you tend to look at when you ask a question? What would change if you looked at the person every time?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Running a three-way meeting",
+     "body": "<p>A meeting with a person, a navigator and a staff member is really a meeting for the person. Face them and speak to them, even when an interpreter is carrying your words or the navigator knows the answer. If you turn to the navigator to ask about the person, you teach everyone in the room that the person is not the one who decides.</p><p>Slow down. Explain one step at a time and stop after each one. Leave silence for questions, because many people will not interrupt someone from an agency. A navigator can help here by asking the questions the person may not ask: What happens if we say no? How long will this take? Who do we call?</p><p>Check understanding without testing anyone. A simple way is to ask the person to tell you, in their own words, what happens next and what they need to do. If the answer is not what you expected, the gap is in the explanation, not the person. Try again in plainer words, or ask the navigator whether another way of explaining might help.</p><p>Sometimes a navigator, trying to help, starts answering for the person. Gently bring the conversation back. You might say, \"Thank you, that helps me understand. I'd like to hear from you too,\" and ask the person directly. A good navigator welcomes this, because their job is to help the person speak, not to speak for them.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Speak to the person, go one step at a time and check understanding by asking what happens next. The navigator helps the person speak; they do not speak for them."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-working-alongside-a-navigator-2.webp",
+     "alt": "The assessor, a woman in a mauve hijab and a black cardigan, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The assessor and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: During a meeting, the assessor asks the person about their daily routine. Before the person can answer, the navigator explains the routine in detail. The person nods along and says nothing.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>At the end of your next meeting, ask the person to tell you in their own words what happens next. Note anything you would explain differently.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>In meetings, who do you tend to look at when you ask a question? What would change if you looked at the person every time?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-working-alongside-a-navigator-2-check",
+     "question": "Which is the best way to check that a person understood the next steps?",
+     "options": [
+      {
+       "text": "Ask, \"Do you have any questions?\" and move on if they say no.",
+       "correct": false
+      },
+      {
+       "text": "Ask them to say in their own words what happens next and what they need to do.",
+       "correct": true
+      },
+      {
+       "text": "Ask the navigator whether the person understood.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Many people say they have no questions even when they are unsure. Hearing the next steps in the person's own words shows what landed and what needs another try.",
+     "feedbackIncorrect": "Many people say they have no questions even when they are unsure. Hearing the next steps in the person's own words shows what landed and what needs another try."
+    }
+   ],
+   "objectives": [
+    "Speak to the person, not to the navigator or the interpreter.",
+    "Pace a meeting so the person can follow, ask questions and decide.",
+    "Check understanding by asking the person to say what happens next in their own words.",
+    "Notice when a navigator starts answering for the person, and bring the conversation back to them."
+   ]
+  },
+  {
+   "id": "cn-working-alongside-a-navigator-3",
+   "number": 3,
+   "title": "When you and the navigator disagree",
+   "summary": "Recognize that a navigator may advocate for the person in ways that create tension with staff.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Recognize that a navigator may advocate for the person in ways that create tension with staff.",
+    "objectives": [
+     "Recognize that a navigator may advocate for the person in ways that create tension with staff.",
+     "Raise a disagreement with a navigator respectfully, and privately first when possible.",
+     "Separate what the rules require from what is habit or convenience.",
+     "Keep the person's choice at the center when staff and navigator see things differently."
+    ],
+    "takeaways": [
+     "Navigators and staff will sometimes disagree, and that is a sign the role is working.",
+     "Start by asking what the navigator is seeing.",
+     "Raise disagreements privately first when you can.",
+     "When you cannot resolve it, say so plainly and name the next step: who decides, how the person can appeal or ask for review and when you will follow up."
+    ],
+    "evidence": "List two things in your process that are habits rather than rules. Next time a navigator questions one of them, start by asking what they are seeing.",
+    "appliedNextStep": "List two things in your process that are habits rather than rules. Next time a navigator questions one of them, start by asking what they are seeing."
+   },
+   "scenario": {
+    "context": "Practice case: After a meeting, the navigator tells the case manager that the family was only offered providers who do not speak their language. The case manager believes there are no other providers nearby. The supervisor joins the conversation.",
+    "prompt": "What should the supervisor suggest?",
+    "options": [
+     {
+      "label": "Tell the navigator the list is the list, and move on.",
+      "response": "This ends the disagreement but may keep a real option from the family. The navigator may know providers your list does not.",
+      "recommended": false
+     },
+     {
+      "label": "Ask the navigator which providers they know of, check whether any could serve the family and tell the family what was found.",
+      "response": "This takes the concern seriously, checks it against what is actually possible and brings the result back to the family, who make the choice.",
+      "recommended": true
+     },
+     {
+      "label": "Agree to change providers right away, before checking anything.",
+      "response": "This responds quickly, but a change made before checking may not be possible and could disrupt services that are working.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think of a time someone pushed back on how you do your work. What helped you hear it, and what made it harder?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "When you and the navigator disagree",
+     "body": "<p>Navigators and staff will sometimes disagree, and that is a sign the role is working. The National Center for Cultural Competence quotes Jezewski and Sotnik's description of a cultural broker as \"a go-between, one who advocates on behalf of another individual or group.\" Advocacy means the navigator will sometimes push. They may say a provider list leaves out options that fit the family, or that a deadline is unfair given what the family is dealing with.</p><p>Start by asking what the navigator is seeing. Often they know something you do not, about the family or about how a step lands in their community. Then be honest about what you can and cannot change. Separate what a law or program rule requires from what is simply how your team usually does things. Habits can often bend. Rules usually cannot, but there may be an exception process, a supervisor who can decide or a different path to the same goal.</p><p>Raise disagreements privately first when you can. Arguing in front of a family can frighten them or make them feel they have caused trouble. If the disagreement is about the family's own choices, though, the family belongs in the conversation, because the choice is theirs, not yours or the navigator's.</p><p>When you cannot resolve it, say so plainly and name the next step: who decides, how the person can appeal or ask for review and when you will follow up. A disagreement handled with respect often builds more trust than an easy meeting.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Ask what the navigator is seeing, separate rules from habits and keep the person's choice at the center. Disagree privately first when you can."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-working-alongside-a-navigator-3.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The supervisor and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: After a meeting, the navigator tells the case manager that the family was only offered providers who do not speak their language. The case manager believes there are no other providers nearby. The supervisor joins the conversation.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>List two things in your process that are habits rather than rules. Next time a navigator questions one of them, start by asking what they are seeing.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think of a time someone pushed back on how you do your work. What helped you hear it, and what made it harder?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-working-alongside-a-navigator-3-check",
+     "question": "A navigator and a case manager disagree about a family's service choice. Whose decision is it?",
+     "options": [
+      {
+       "text": "The case manager's, because they are responsible for the plan.",
+       "correct": false
+      },
+      {
+       "text": "The navigator's, because they know the family's culture.",
+       "correct": false
+      },
+      {
+       "text": "The family's, with clear information from both about the options and the rules.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "Staff hold the rules and the plan, and the navigator helps the family understand and speak. The choice among available options belongs to the person and their family.",
+     "feedbackIncorrect": "Staff hold the rules and the plan, and the navigator helps the family understand and speak. The choice among available options belongs to the person and their family."
+    }
+   ],
+   "objectives": [
+    "Recognize that a navigator may advocate for the person in ways that create tension with staff.",
+    "Raise a disagreement with a navigator respectfully, and privately first when possible.",
+    "Separate what the rules require from what is habit or convenience.",
+    "Keep the person's choice at the center when staff and navigator see things differently."
+   ]
+  },
+  {
+   "id": "cn-working-alongside-a-navigator-4",
+   "number": 4,
+   "title": "Closing the loop and keeping the partnership",
+   "summary": "Tell the navigator what happened next, with the person's agreement.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Tell the navigator what happened next, with the person's agreement.",
+    "objectives": [
+     "Tell the navigator what happened next, with the person's agreement.",
+     "Send written follow-up in plain language that the person and navigator can both use.",
+     "Treat a navigator's time as real work that deserves credit and planning.",
+     "Build a working agreement with the organizations that provide navigation."
+    ],
+    "takeaways": [
+     "The meeting is not the end of the work.",
+     "Close the loop with the navigator too.",
+     "A navigator's time is real work.",
+     "Where your program works with navigators often, a short written agreement with the partner organization helps."
+    ],
+    "evidence": "After your next meeting with a navigator, send a short plain-language summary of what was decided and what happens next, to the person and, with their agreement, to the navigator.",
+    "appliedNextStep": "After your next meeting with a navigator, send a short plain-language summary of what was decided and what happens next, to the person and, with their agreement, to the navigator."
+   },
+   "scenario": {
+    "context": "Practice case: Three weeks after a meeting, the navigator calls the newer colleague. The family has heard nothing and is worried their request was denied. In fact, it was approved a week ago, and the letter is still being processed.",
+    "prompt": "What should the newer colleague do?",
+    "options": [
+     {
+      "label": "Tell the navigator the letter will arrive soon and end the call.",
+      "response": "This is accurate but leaves the navigator and the family without the reassurance and detail they need, and it misses the pattern.",
+      "recommended": false
+     },
+     {
+      "label": "Call the family directly and ask them why they contacted the navigator instead of the office.",
+      "response": "People often go first to someone they trust. Questioning that choice can damage trust in the office.",
+      "recommended": false
+     },
+     {
+      "label": "Confirm the family has agreed to updates being shared, tell the navigator the request was approved and what happens next, and ask the program manager about telling families sooner.",
+      "response": "This gives the family good news through someone they trust, within their consent, and raises the gap so the next family does not wait in silence.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "After a meeting, who in your work is most likely to be left wondering what happened? How could one short message change that?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Closing the loop and keeping the partnership",
+     "body": "<p>The meeting is not the end of the work. After it, the person needs a clear note of what was decided, what happens next and who to call. Write it in plain language, and when the person needs another language, use your program's translation process. With the person's agreement, send the navigator what they need to follow up, such as dates and contacts.</p><p>Close the loop with the navigator too. If a service was approved, a provider called or a step fell through, the navigator often hears about it from the family first. When they are kept informed, they can explain what is happening instead of guessing. When they are left out, they lose standing with the family, and the family may lose trust in both of you.</p><p>A navigator's time is real work. Navigators often work for community organizations with small budgets and big caseloads. Plan meetings around their schedule as well as yours, give notice when something changes and credit their help when you describe how a case was resolved. M Health Fairview's cultural brokers, for example, spend much of their time based at trusted community organizations. That kind of partnership works best when both sides know what to expect.</p><p>Where your program works with navigators often, a short written agreement with the partner organization helps. It can cover how referrals happen, how consent is handled, how to reach each other and how you will talk about problems. The agreement keeps the partnership from depending on one good relationship between two people.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "After the meeting, give the person a plain-language note of what happens next, keep the navigator informed with consent and treat the partnership as real, planned work."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-working-alongside-a-navigator-4.webp",
+     "alt": "The newer colleague, a man in an olive shirt with his hair tied back, stands beside the program manager, a woman with locs in a coral blouse.",
+     "caption": "The newer colleague and the program manager."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Three weeks after a meeting, the navigator calls the newer colleague. The family has heard nothing and is worried their request was denied. In fact, it was approved a week ago, and the letter is still being processed.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>After your next meeting with a navigator, send a short plain-language summary of what was decided and what happens next, to the person and, with their agreement, to the navigator.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>After a meeting, who in your work is most likely to be left wondering what happened? How could one short message change that?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-working-alongside-a-navigator-4-check",
+     "question": "Why does keeping a navigator informed after a meeting matter?",
+     "options": [
+      {
+       "text": "The family often asks the navigator first, and an informed navigator can explain what is happening instead of guessing.",
+       "correct": true
+      },
+      {
+       "text": "So the navigator can make the next decision about services.",
+       "correct": false
+      },
+      {
+       "text": "Because navigators must approve every step in the plan.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Navigators do not decide or approve services. They help families understand what is happening, which they can only do when they are kept informed, with the person's agreement.",
+     "feedbackIncorrect": "Navigators do not decide or approve services. They help families understand what is happening, which they can only do when they are kept informed, with the person's agreement."
+    }
+   ],
+   "objectives": [
+    "Tell the navigator what happened next, with the person's agreement.",
+    "Send written follow-up in plain language that the person and navigator can both use.",
+    "Treat a navigator's time as real work that deserves credit and planning.",
+    "Build a working agreement with the organizations that provide navigation."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Working Alongside a Cultural Navigator: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Prepare a navigator with the right information, run a meeting where everyone has a clear role, handle disagreement with respect and close the loop afterward.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "After your next meeting with a navigator, send a short plain-language summary of what was decided and what happens next, to the person and, with their agreement, to the navigator."
+  },
+  "sections": [
+   {
+    "heading": "Before the meeting",
+    "items": [
+     "Confirm the person's written release, using your program's form.",
+     "Share only what the meeting needs.",
+     "Book a qualified interpreter if one is needed.",
+     "Agree on roles: who explains, interprets, supports and decides.",
+     "Send the navigator a three-line briefing."
+    ]
+   },
+   {
+    "heading": "During the meeting",
+    "items": [
+     "Face and speak to the person.",
+     "Go one step at a time and leave room for questions.",
+     "If the navigator answers for the person, thank them and ask the person directly.",
+     "Ask the person to say what happens next in their own words."
+    ]
+   },
+   {
+    "heading": "When you disagree",
+    "items": [
+     "Ask what the navigator is seeing.",
+     "Separate rules from habits.",
+     "Talk privately first, unless the choice is the family's to make.",
+     "Name who decides and how to ask for review."
+    ]
+   },
+   {
+    "heading": "After the meeting",
+    "items": [
+     "Send a plain-language note of what happens next.",
+     "Update the navigator with the person's agreement.",
+     "Raise any delay or confusing step with your supervisor or program manager."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "After your next meeting with a navigator, send a short plain-language summary of what was decided and what happens next, to the person and, with their agreement, to the navigator.",
+     "After a meeting, who in your work is most likely to be left wondering what happened? How could one short message change that?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Minnesota Department of Administration, Data Practices Office — Informed Consent",
+   "note": "Describes informed consent under Minnesota Statutes, section 13.05, subdivision 4, as written permission to release private data, and lists what valid consent requires under Minnesota Rules 1205.1400: voluntary, in writing, explaining why the release is needed and its known consequences.",
+   "href": "https://mn.gov/admin/data-practices/data/warnings/consent/"
+  },
+  {
+   "title": "National Center for Cultural Competence, Georgetown University — What Is the Role of Cultural Brokers in Health Care Delivery?",
+   "note": "Source for Jezewski and Sotnik's description of a cultural broker as \"a go-between, one who advocates on behalf of another individual or group.\"",
+   "href": "https://nccc.georgetown.edu/culturalbroker/2_role/index.html"
+  },
+  {
+   "title": "California Department of Social Services — Cultural Broker Resources",
+   "note": "Describes cultural brokers assisting with team meetings, attending appointments and court with families, and encouraging families to work with case managers.",
+   "href": "https://www.cdss.ca.gov/inforesources/cdss-programs/peer-partners/cultural-broker-resources"
+  },
+  {
+   "title": "M Health Fairview — Celebrating the M Health Fairview cultural brokers program (January 2023)",
+   "note": "Describes cultural brokers who are part of M Health Fairview and spend most of their time at trusted community organizations.",
+   "href": "https://www.mhealthfairview.org/blog/cultural-brokers-program-celebrates-fifth-anniversary"
+  },
+  {
+   "title": "Yali Pang and Dana V. Yarbrough — The Promising Practice of Cultural Brokering Support with Culturally Diverse Families of Children with Developmental Disabilities, Developmental Disabilities Network Journal (2023)",
+   "note": "Recommends that providers work closely with families to decide brokers' roles and how support is offered.",
+   "href": "https://digitalcommons.usu.edu/ddnj/vol3/iss1/7"
+  }
+ ]
+}

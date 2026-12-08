@@ -1,0 +1,600 @@
+{
+ "id": "cw-workload-burnout",
+ "title": "Workload, Burnout and Team Practices That Help",
+ "seriesLabel": "Culture and Well-Being · Intermediate",
+ "summary": "Spot the workplace conditions that drive burnout, hold workload conversations that lead to real change, and set up team practices that spread the load fairly and protect recovery time.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cw-workload-burnout.webp",
+  "alt": "A supervisor, a case manager and a newer colleague from the recurring cast stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cw-workload-burnout/episode.mp3?v=35486fb65c11",
+  "transcript": "The Person Who Always Says Yes\n\nJohn: A team lost two positions last year, and the work stayed the same. Two people are on leave. Then a difficult new case comes in, the kind one case manager always handles well.\n\nKelly: And that case manager is already covering more than anyone. So it goes to them. Again.\n\nJohn: It's efficient, though.\n\nKelly: Today. The burnout research points to six areas of work life that matter: workload, control, reward, community, fairness and values. Giving the hard case to the same person every time touches at least three of them.\n\nJohn: So the supervisor raises it in a one-on-one, and the case manager says, I'm fine, it's just a busy season.\n\nKelly: But the supervisor has seen late-night emails for most of the month. The mistake would be to argue about whether they're fine.\n\nJohn: Because they'll just dig in.\n\nKelly: Right. Name what you've noticed, without judgment, and make it about the work. I've seen a lot of late emails this month. That tells me the load isn't working. What's one thing I could take off or move?\n\nJohn: So the supervisor owns the problem, instead of asking the person to admit they're struggling.\n\nKelly: Exactly. Workload is a design problem. The supervisor has the levers.\n\nJohn: Here's where I get nervous. A supervisor proposes a shared weekly view of caseloads. As a newer person, I'd worry it'll be used to judge whoever is slower.\n\nKelly: That worry is the whole design question. Say clearly what the view is for: spotting when one person is overloaded and moving work. Not ranking anyone. Agree it as a team, and review it after a month.\n\nJohn: And notice who doesn't speak. If someone with years on the team stays silent, that's worth a private follow-up.\n\nKelly: Last piece. The program manager asks the supervisor how the team is doing. Caseloads up thirty percent, two people on leave, two reports late.\n\nJohn: The instinct is to say, we're managing.\n\nKelly: And then nothing changes above you. Give the facts plainly, say what's at risk, and bring a choice: here's what we can keep on time, here's what will slip, which would you protect?\n\nJohn: That's not complaining. That's giving your manager something to decide.\n\nKelly: And it protects your team. That's what this course practices: seeing the drivers, holding the conversation, and changing how the work is shared.\n",
+  "seconds": 132.02,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Describe burnout as a response to chronic workplace stress, as the World Health Organization frames it.",
+   "Name what you have observed without judging or diagnosing.",
+   "Make a team's workload visible so it can be shared fairly.",
+   "Describe a team's workload to a manager with facts and a specific request."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Draft a three-sentence update for your manager: what has changed, what is at risk and two choices you need them to consider."
+ },
+ "lessons": [
+  {
+   "id": "cw-workload-burnout-1",
+   "number": 1,
+   "title": "What drives burnout",
+   "summary": "Describe burnout as a response to chronic workplace stress, as the World Health Organization frames it.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe burnout as a response to chronic workplace stress, as the World Health Organization frames it.",
+    "objectives": [
+     "Describe burnout as a response to chronic workplace stress, as the World Health Organization frames it.",
+     "Name the six areas of worklife that Christina Maslach and Michael Leiter link to burnout.",
+     "Explain why relying on the most reliable person is a common driver of uneven load.",
+     "Distinguish fixing the work from asking individuals to cope better."
+    ],
+    "takeaways": [
+     "Burnout is mostly a work problem, not a personal one.",
+     "Christina Maslach and Michael Leiter, whose research on burnout spans decades and many human service settings, describe six areas of worklife where a poor match between people and their work raises the risk: workload, control, reward, community, fairness and values.",
+     "One pattern shows up on many teams.",
+     "Self-care advice has its place, and it cannot fix a workload problem."
+    ],
+    "evidence": "Look at the six areas of worklife. Pick the one that most affects your team right now and write one change within your control.",
+    "appliedNextStep": "Look at the six areas of worklife. Pick the one that most affects your team right now and write one change within your control."
+   },
+   "scenario": {
+    "context": "Practice case: The supervisor's team lost two positions last year and the work stayed the same. Two people are on leave. A difficult new case comes in, the kind the case manager always handles well. The case manager is already covering more than anyone else.",
+    "prompt": "What should the supervisor do?",
+    "options": [
+     {
+      "label": "Give the case to the case manager, who handles these best.",
+      "response": "The case gets handled well, and the case manager's load grows again. The pattern continues.",
+      "recommended": false
+     },
+     {
+      "label": "Check the team's caseload tracker and offer the case to the person with the most room, with the case manager available to advise.",
+      "response": "This spreads the load and still uses the case manager's skill, without making it the case manager's case. It also builds skill across the team.",
+      "recommended": true
+     },
+     {
+      "label": "Take the case on themselves.",
+      "response": "Generous, and it pulls the supervisor away from the supervising the team needs right now.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "On your team, who catches the most when work piles up? How did that pattern start?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "What drives burnout",
+     "body": "<p>Burnout is mostly a work problem, not a personal one. The World Health Organization describes it as an occupational phenomenon resulting from chronic workplace stress that has not been successfully managed, with three dimensions: exhaustion, mental distance from or negative feelings about one's job, and reduced professional efficacy. It is not classified as a medical condition, and this course is not a way to assess anyone.</p><p>Christina Maslach and Michael Leiter, whose research on burnout spans decades and many human service settings, describe six areas of worklife where a poor match between people and their work raises the risk: workload, control, reward, community, fairness and values. A heavy workload matters, and so does having little say in how work is done, feeling unrecognized, being isolated, sensing that decisions are unfair or being asked to work against one's values.</p><p>One pattern shows up on many teams. When positions go unfilled, the work is spread across whoever is left, and the most reliable person catches the most. It feels efficient. Over time it concentrates the load on the people the team can least afford to lose.</p><p>Self-care advice has its place, and it cannot fix a workload problem. Supervisors and managers control assignments, deadlines and staffing requests. This course focuses on what they can change, and on how everyone can make the load visible.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Burnout grows from a poor match between people and their work. Fix the work, not just the worker."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Burnout (WHO)",
+       "back": "An occupational phenomenon from chronic workplace stress that has not been successfully managed. Not a medical diagnosis."
+      },
+      {
+       "front": "Six areas of worklife",
+       "back": "Workload, control, reward, community, fairness and values."
+      },
+      {
+       "front": "Reliable-person trap",
+       "back": "Giving extra work to the most dependable person until the load concentrates on the people the team can least afford to lose."
+      },
+      {
+       "front": "Observation, not judgment",
+       "back": "\"I've noticed emails after 9 p.m.\" rather than \"You seem burned out.\""
+      },
+      {
+       "front": "One thing off the plate",
+       "back": "A check-in question that invites a specific change the supervisor can make."
+      },
+      {
+       "front": "Managing up",
+       "back": "What has changed, what is at risk and two choices your manager can act on."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-workload-burnout-1.webp",
+     "alt": "Four members of a team stand together: the supervisor in a maroon polo shirt, the case manager in a royal blue blouse, a colleague wearing a mauve hijab and the new colleague in an olive shirt.",
+     "caption": "The supervisor's team."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The supervisor's team lost two positions last year and the work stayed the same. Two people are on leave. A difficult new case comes in, the kind the case manager always handles well. The case manager is already covering more than anyone else.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Look at the six areas of worklife. Pick the one that most affects your team right now and write one change within your control.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>On your team, who catches the most when work piles up? How did that pattern start?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-workload-burnout-1-check",
+     "question": "Which list matches the six areas of worklife in Maslach and Leiter's research?",
+     "options": [
+      {
+       "text": "Workload, control, reward, community, fairness and values.",
+       "correct": true
+      },
+      {
+       "text": "Sleep, exercise, nutrition, hobbies, family and rest.",
+       "correct": false
+      },
+      {
+       "text": "Salary, benefits, title, office space, schedule and travel.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The six areas describe the match between people and their work. Personal habits and pay matter too, but the burnout research centers on these six areas of the work itself.",
+     "feedbackIncorrect": "The six areas describe the match between people and their work. Personal habits and pay matter too, but the burnout research centers on these six areas of the work itself."
+    }
+   ],
+   "objectives": [
+    "Describe burnout as a response to chronic workplace stress, as the World Health Organization frames it.",
+    "Name the six areas of worklife that Christina Maslach and Michael Leiter link to burnout.",
+    "Explain why relying on the most reliable person is a common driver of uneven load.",
+    "Distinguish fixing the work from asking individuals to cope better."
+   ]
+  },
+  {
+   "id": "cw-workload-burnout-2",
+   "number": 2,
+   "title": "Workload conversations that lead to change",
+   "summary": "Name what you have observed without judging or diagnosing.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Name what you have observed without judging or diagnosing.",
+    "objectives": [
+     "Name what you have observed without judging or diagnosing.",
+     "Turn a check-in toward one specific change.",
+     "Follow up so a conversation becomes a change.",
+     "Respect a colleague's privacy while still acting on workload."
+    ],
+    "takeaways": [
+     "A workload conversation is useful when it ends in a change.",
+     "Name what you have seen, not what you think it means.",
+     "Then turn toward a change.",
+     "People decide what to share about their own lives."
+    ],
+    "evidence": "In your next one-on-one, ask \"What's one thing we could take off your plate this month?\" Write down what you agree to and the date you will check back.",
+    "appliedNextStep": "In your next one-on-one, ask \"What's one thing we could take off your plate this month?\" Write down what you agree to and the date you will check back."
+   },
+   "scenario": {
+    "context": "Practice case: In a one-on-one, the case manager says, \"I'm fine, it's just a busy season.\" The supervisor has seen emails sent late at night for most of the month.",
+    "prompt": "What should the supervisor say?",
+    "options": [
+     {
+      "label": "\"Okay, let me know if that changes.\"",
+      "response": "It respects the case manager's answer and leaves the real issue untouched.",
+      "recommended": false
+     },
+     {
+      "label": "\"I've noticed you're working late a lot. What's one thing we could take off your plate this month?\"",
+      "response": "It names what the supervisor has seen, without judgment, and turns the talk toward a change the supervisor can make.",
+      "recommended": true
+     },
+     {
+      "label": "\"You need to take better care of yourself.\"",
+      "response": "Kind in intent, and it puts the problem back on the case manager.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When someone has asked you how you are doing at work, what made it easy or hard to give a real answer?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Workload conversations that lead to change",
+     "body": "<p>A workload conversation is useful when it ends in a change. Many end with \"let me know if that changes,\" and nothing does. A short structure helps: say what you have noticed, ask what would help and agree on one thing.</p><p>Name what you have seen, not what you think it means. \"I've noticed emails from you after 9 p.m. most nights this month\" is an observation. \"You seem burned out\" is a judgment the other person may not share and does not need to defend. Observations keep the conversation about the work.</p><p>Then turn toward a change. \"What's one thing we could take off your plate this month?\" is easier to answer than \"How can I help?\" It invites a specific answer, and it shows the supervisor is ready to act. Agree on one change, and set a date to check whether it helped.</p><p>People decide what to share about their own lives. A supervisor does not need to know why someone is stretched to adjust their workload. If personal matters come up, listen, keep it private and point to support such as LifeMatters, the state Employee Assistance Program.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Say what you have noticed, ask for one thing to change and follow up on a set date."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-workload-burnout-2.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, stands beside the case manager, a woman in a royal blue blouse.",
+     "caption": "The supervisor and the case manager."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: In a one-on-one, the case manager says, \"I'm fine, it's just a busy season.\" The supervisor has seen emails sent late at night for most of the month.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>In your next one-on-one, ask \"What's one thing we could take off your plate this month?\" Write down what you agree to and the date you will check back.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When someone has asked you how you are doing at work, what made it easy or hard to give a real answer?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-workload-burnout-2-check",
+     "question": "Which opening is an observation rather than a judgment?",
+     "options": [
+      {
+       "text": "\"You seem burned out.\"",
+       "correct": false
+      },
+      {
+       "text": "\"I've noticed emails from you after 9 p.m. most nights this month.\"",
+       "correct": true
+      },
+      {
+       "text": "\"You're not managing your time well.\"",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "An observation describes what you saw. Judgments ask the other person to defend themselves and can shut the conversation down.",
+     "feedbackIncorrect": "An observation describes what you saw. Judgments ask the other person to defend themselves and can shut the conversation down."
+    }
+   ],
+   "objectives": [
+    "Name what you have observed without judging or diagnosing.",
+    "Turn a check-in toward one specific change.",
+    "Follow up so a conversation becomes a change.",
+    "Respect a colleague's privacy while still acting on workload."
+   ]
+  },
+  {
+   "id": "cw-workload-burnout-3",
+   "number": 3,
+   "title": "Team practices that spread the load and protect recovery",
+   "summary": "Make a team's workload visible so it can be shared fairly.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Make a team's workload visible so it can be shared fairly.",
+    "objectives": [
+     "Make a team's workload visible so it can be shared fairly.",
+     "Set up a fair way to assign difficult or unexpected work.",
+     "Agree on team norms that protect recovery time.",
+     "Cross-train so knowledge does not sit with one person."
+    ],
+    "takeaways": [
+     "A load you cannot see is hard to share.",
+     "Decide how hard or unexpected work gets assigned before it arrives.",
+     "Protect recovery time as a team.",
+     "Cross-train on purpose."
+    ],
+    "evidence": "Propose one team practice in your next meeting: a shared view of the load, a rotation for hard cases or a meeting-free block. Agree on how you will know if it helps.",
+    "appliedNextStep": "Propose one team practice in your next meeting: a shared view of the load, a rotation for hard cases or a meeting-free block. Agree on how you will know if it helps."
+   },
+   "scenario": {
+    "context": "Practice case: The supervisor proposes a shared weekly view of caseloads. The new colleague worries it will be used to judge people who are slower. A colleague who has been on the team for years says nothing.",
+    "prompt": "What is the best way for the supervisor to respond?",
+    "options": [
+     {
+      "label": "Drop the idea to avoid conflict.",
+      "response": "The worry is useful information, and dropping the idea leaves the load invisible.",
+      "recommended": false
+     },
+     {
+      "label": "Explain that the view is for sharing work, not rating people, agree as a team on what it shows and invite the quieter colleague's view.",
+      "response": "This takes the concern seriously, sets a clear purpose and makes room for a voice that has not been heard. The tool is more likely to be used well.",
+      "recommended": true
+     },
+     {
+      "label": "Introduce it anyway, since the supervisor has the authority.",
+      "response": "The supervisor may have the authority, and a tool imposed over a worry may be avoided or misused.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Which team habit most protects recovery time on your team now? Which one is missing?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Team practices that spread the load and protect recovery",
+     "body": "<p>A load you cannot see is hard to share. A simple shared view of caseloads, open tasks or coverage, updated weekly, lets a team see who has room. It also lets people say \"I'm full\" with facts instead of feelings.</p><p>Decide how hard or unexpected work gets assigned before it arrives. A rotation, or a rule that the person with the most room takes it with an experienced colleague advising, is fairer than whoever is fastest or most willing. Fairness is one of the six areas of worklife for a reason.</p><p>Protect recovery time as a team. Agree on when messages can wait until morning. Hold one meeting-free block each week. Plan coverage before someone goes on leave, not after. These norms work best when the supervisor follows them too.</p><p>Cross-train on purpose. When only one person knows how to handle a type of case, that person can never fully step away. Pairing that person with a colleague on the next few cases spreads both the knowledge and the load.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Make the load visible, decide in advance how hard work is assigned and protect recovery time as a team."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-workload-burnout-3.webp",
+     "alt": "The new colleague, a man in an olive shirt with his hair tied back, stands beside a colleague, a man in a navy polo shirt.",
+     "caption": "The new colleague and a longtime colleague."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The supervisor proposes a shared weekly view of caseloads. The new colleague worries it will be used to judge people who are slower. A colleague who has been on the team for years says nothing.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Propose one team practice in your next meeting: a shared view of the load, a rotation for hard cases or a meeting-free block. Agree on how you will know if it helps.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Which team habit most protects recovery time on your team now? Which one is missing?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-workload-burnout-3-check",
+     "question": "Why decide in advance how difficult or unexpected work will be assigned?",
+     "options": [
+      {
+       "text": "So the supervisor never has to make judgment calls.",
+       "correct": false
+      },
+      {
+       "text": "So the most experienced person always gets the hardest work.",
+       "correct": false
+      },
+      {
+       "text": "So assignments are fair and predictable, instead of falling on whoever is fastest or most willing.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "A clear rule spreads the load fairly. Supervisors still use judgment, and experience can be shared through advising without concentrating the load.",
+     "feedbackIncorrect": "A clear rule spreads the load fairly. Supervisors still use judgment, and experience can be shared through advising without concentrating the load."
+    }
+   ],
+   "objectives": [
+    "Make a team's workload visible so it can be shared fairly.",
+    "Set up a fair way to assign difficult or unexpected work.",
+    "Agree on team norms that protect recovery time.",
+    "Cross-train so knowledge does not sit with one person."
+   ]
+  },
+  {
+   "id": "cw-workload-burnout-4",
+   "number": 4,
+   "title": "Raising workload with your own manager",
+   "summary": "Describe a team's workload to a manager with facts and a specific request.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe a team's workload to a manager with facts and a specific request.",
+    "objectives": [
+     "Describe a team's workload to a manager with facts and a specific request.",
+     "Avoid hiding risk to protect a team's image.",
+     "Offer clear choices a manager can act on.",
+     "Recognize that sustainable pace is a shared leadership responsibility."
+    ],
+    "takeaways": [
+     "Supervisors often protect their teams by absorbing problems.",
+     "A short, factual update gives a manager something to act on.",
+     "A long list of every problem is honest and hard to act on.",
+     "The U.S."
+    ],
+    "evidence": "Draft a three-sentence update for your manager: what has changed, what is at risk and two choices you need them to consider.",
+    "appliedNextStep": "Draft a three-sentence update for your manager: what has changed, what is at risk and two choices you need them to consider."
+   },
+   "scenario": {
+    "context": "Practice case: The program manager asks the supervisor how the team is doing. Caseloads are up 30 percent, two people are on leave and two reports are late.",
+    "prompt": "What should the supervisor say?",
+    "options": [
+     {
+      "label": "\"We're managing.\"",
+      "response": "It protects the team's image and hides the risk from the person who can help.",
+      "recommended": false
+     },
+     {
+      "label": "\"Caseloads are up 30 percent and two people are out. I need one of two things from you.\"",
+      "response": "Clear facts and a specific ask give the program manager something to act on.",
+      "recommended": true
+     },
+     {
+      "label": "Send the program manager a long email listing every problem.",
+      "response": "Honest, and hard to act on without a clear request.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "What makes it hard to tell your own manager that the team is stretched? What would make it easier?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Raising workload with your own manager",
+     "body": "<p>Supervisors often protect their teams by absorbing problems. \"We're managing\" sounds loyal. It also hides the risk from the person who could help.</p><p>A short, factual update gives a manager something to act on. What has changed, what is at risk and what you need. \"Caseloads are up 30 percent and two people are out. Reports are now late. I need one of two things: a temporary reassignment from another unit, or approval to move the quarterly report deadline.\" Offering two choices makes it easier to say yes to one.</p><p>A long list of every problem is honest and hard to act on. Lead with the most important risk and the most useful request. Keep the rest ready if asked.</p><p>The U.S. Surgeon General's framework for workplace well-being puts worker voice at the center. Raising workload honestly is part of that voice. Managers and senior leaders control staffing, priorities and deadlines, so a sustainable pace is a shared leadership responsibility, not a test of how much a team can absorb.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Bring your manager what has changed, what is at risk and two choices they can act on."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/culture-wellbeing/cw-workload-burnout-4.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, stands beside the program manager, a woman with locs in a coral blouse.",
+     "caption": "The supervisor and the program manager."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The program manager asks the supervisor how the team is doing. Caseloads are up 30 percent, two people are on leave and two reports are late.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Draft a three-sentence update for your manager: what has changed, what is at risk and two choices you need them to consider.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>What makes it hard to tell your own manager that the team is stretched? What would make it easier?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cw-workload-burnout-4-check",
+     "question": "Which update is most useful to a manager?",
+     "options": [
+      {
+       "text": "\"Caseloads are up 30 percent and two people are out. Could we borrow one person from another unit or move the quarterly report deadline?\"",
+       "correct": true
+      },
+      {
+       "text": "\"We're managing.\"",
+       "correct": false
+      },
+      {
+       "text": "\"Everything is falling apart.\"",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Facts and specific choices let a manager act. Understating hides the risk; overstating without detail is hard to act on.",
+     "feedbackIncorrect": "Facts and specific choices let a manager act. Understating hides the risk; overstating without detail is hard to act on."
+    }
+   ],
+   "objectives": [
+    "Describe a team's workload to a manager with facts and a specific request.",
+    "Avoid hiding risk to protect a team's image.",
+    "Offer clear choices a manager can act on.",
+    "Recognize that sustainable pace is a shared leadership responsibility."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Workload, Burnout and Team Practices That Help: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Spot the workplace conditions that drive burnout, hold workload conversations that lead to real change, and set up team practices that spread the load fairly and protect recovery time.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Draft a three-sentence update for your manager: what has changed, what is at risk and two choices you need them to consider."
+  },
+  "sections": [
+   {
+    "heading": "Spot the drivers",
+    "items": [
+     "Workload: is it more than the time available?",
+     "Control: do people have a say in how work is done?",
+     "Reward and fairness: is effort noticed and shared fairly?",
+     "Community and values: are people connected and able to work in line with their values?"
+    ]
+   },
+   {
+    "heading": "Workload conversation",
+    "items": [
+     "Say what you have noticed.",
+     "Ask: what's one thing we could take off your plate this month?",
+     "Agree on one change.",
+     "Set a date to check back."
+    ]
+   },
+   {
+    "heading": "Team practices",
+    "items": [
+     "A shared weekly view of the load, used for sharing work, not rating people.",
+     "A rule or rotation for hard or unexpected work.",
+     "After-hours and meeting-free norms the supervisor follows too.",
+     "Cross-training so knowledge does not sit with one person."
+    ]
+   },
+   {
+    "heading": "Update your manager",
+    "items": [
+     "What has changed.",
+     "What is at risk.",
+     "Two choices you need them to consider."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Draft a three-sentence update for your manager: what has changed, what is at risk and two choices you need them to consider.",
+     "What makes it hard to tell your own manager that the team is stretched? What would make it easier?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Christina Maslach and Michael P. Leiter — Understanding the burnout experience, World Psychiatry (2016)",
+   "note": "Reviews burnout research, much of it in human service occupations, and describes the six areas of worklife and person-job match.",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911781/"
+  },
+  {
+   "title": "Michael P. Leiter and Christina Maslach — Six areas of worklife: a model of the organizational context of burnout (1999)",
+   "note": "Original description of workload, control, reward, community, fairness and values as the main areas linked to burnout.",
+   "href": "https://pubmed.ncbi.nlm.nih.gov/10621016/"
+  },
+  {
+   "title": "WHO: Burnout as an occupational phenomenon",
+   "note": "Explains the occupational classification, its three dimensions and its limits; it is not a staff diagnostic instrument.",
+   "href": "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases"
+  },
+  {
+   "title": "NIOSH (CDC archive) — Burnout and Public Health Workers training series",
+   "note": "Archived NIOSH training for supervisors and managers framing burnout as a mismatch between demands and resources, with organizational prevention. Archived page; content may not be updated.",
+   "href": "https://archive.cdc.gov/www_cdc_gov/niosh/learning/publichealthburnoutprevention/module-11/outline.html"
+  },
+  {
+   "title": "U.S. Office of the Surgeon General — Framework for Workplace Mental Health and Well-Being",
+   "note": "The 2022 framework naming five essentials with worker voice and equity at the center. Written mainly for employers and leaders.",
+   "href": "https://www.hhs.gov/sites/default/files/workplace-mental-health-well-being.pdf"
+  },
+  {
+   "title": "MMB: Lifestyle Benefits and counseling FAQ",
+   "note": "Describes LifeMatters, the state Employee Assistance Program, its voluntary and confidential support and stated exceptions.",
+   "href": "https://mn.gov/mmb/segip/life-and-well-being/help-with-everyday-life/faq.jsp"
+  }
+ ]
+}

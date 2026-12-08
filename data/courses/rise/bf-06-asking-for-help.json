@@ -1,0 +1,479 @@
+{
+ "id": "bf-06-asking-for-help",
+ "title": "Asking for help before it is formal",
+ "eyebrow": "Before it becomes formal · Course 6 of 7",
+ "reviewed": "2026-11-28",
+ "summary": "The conversation did not work, or you cannot have it. Here is who you can turn to, what each of them actually is, and what nobody can promise you.",
+ "description": [
+  "Between working it out yourself and making a formal complaint there is more room than most people know about. A supervisor, their supervisor, a facilitated conversation, a steward where you are represented, the state's mediation resource, or simply a question to the people who administer the policies.",
+  "This course describes each one plainly, including its limits. Using any of them is voluntary, none of them is a precondition for anything, and the formal and external routes stay open throughout."
+ ],
+ "cover": {
+  "src": "/images/covers/cw-everyday-norms.webp",
+  "alt": "Two colleagues talking at a table in a shared workspace."
+ },
+ "outcomes": [
+  "Name several places to turn before a matter becomes formal.",
+  "Say what a facilitated conversation is and is not.",
+  "Ask for help in a way that makes it easy to give.",
+  "Understand what nobody can promise you about confidentiality.",
+  "Know that representation is a right where you have it."
+ ],
+ "sections": [
+  {
+   "title": "Who you can ask",
+   "lessons": [
+    {
+     "id": "bf-06-1",
+     "title": "The room between working it out and filing",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "People often believe there are two options: handle it alone or make it official. That belief is the main reason small things become official. There are several steps in between, and none of them starts a process that cannot be stopped.",
+        "Which one fits depends on what you need: an explanation, a decision, a change in how two people work together, or simply advice about whether this is even a policy matter."
+       ]
+      },
+      {
+       "kind": "accordion",
+       "heading": "Where to turn",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "Your own supervisor",
+         "body": "The usual first stop, and the one with the most ability to change how work is arranged. Best when the issue touches the work itself: sequence, workload, who is told what. Remember that if what you describe involves a protected class, they are required to report it, and they should tell you that before you go further."
+        },
+        {
+         "title": "Their supervisor, or yours one level up",
+         "body": "Appropriate when the concern is about your supervisor, or when you have raised something twice and nothing came back. Going up a level is not an escalation to a process; it is asking a different person. Say plainly that you raised it already and what happened."
+        },
+        {
+         "title": "A facilitated conversation",
+         "body": "A third person helps two people have a conversation they are not managing alone. The facilitator does not decide anything, does not investigate and does not make findings. Their job is to keep the conversation useful. Most matters that reach this point end here."
+        },
+        {
+         "title": "A steward, where you are represented",
+         "body": "If you are in a bargaining unit, you are entitled to representation, and asking for it does not commit you to a grievance. A steward also knows the contract, which sometimes settles a question immediately."
+        },
+        {
+         "title": "Human resources, as a question",
+         "body": "You can ask what your options are without starting anything. \"I want to understand what happens if I raise this\" is a normal question. Be aware of the one limit: if what you describe is an allegation involving a protected class, they will have to act on it."
+        },
+        {
+         "title": "The state's mediation resource",
+         "body": "Minnesota's Bureau of Mediation Services works on public employment disputes and assists agencies through mediation, facilitation, education and training. It is the enterprise resource for situations larger than one pair of colleagues — a team, a unit, a recurring structural conflict."
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "None of these starts a process you cannot stop. That is the whole point of them."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What is the main reason small matters become formal?",
+       "options": [
+        {
+         "text": "People prefer having a record."
+        },
+        {
+         "text": "People believe the only options are handling it alone or making it official.",
+         "correct": true
+        },
+        {
+         "text": "Supervisors refer things too readily."
+        }
+       ],
+       "right": "Most of the room in the middle is unknown rather than unavailable, which is exactly what this course is for.",
+       "wrong": "Few people want a formal process. They take it because they do not know what else exists."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Find out who your supervisor's supervisor is, before you need to know.",
+       "also": [
+        {
+         "label": "Minnesota Bureau of Mediation Services",
+         "href": "https://mn.gov/bms/"
+        }
+       ]
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-06-asking-for-help/bf-06-1/narration.mp3",
+      "seconds": 29,
+      "script": "The room between working it out and filing.\n\nPeople often believe there are two options: handle it alone or make it official. That belief is the main reason small things become official. There are several steps in between, and none of them starts a process that cannot be stopped.\n\nWhich one fits depends on what you need: an explanation, a decision, a change in how two people work together, or simply advice about whether this is even a policy matter.\n\nNone of these starts a process you cannot stop. That is the whole point of them."
+     }
+    },
+    {
+     "id": "bf-06-2",
+     "title": "What a facilitated conversation is",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "The phrase makes people uneasy, usually because they imagine a hearing. It is nearly the opposite. Two people who have not managed a conversation on their own have it with a third person present whose only job is to keep it useful.",
+        "The facilitator does not decide who is right, does not investigate, does not produce findings, and has no authority over either person. They keep both accounts in the room, slow the conversation when it speeds up, and make sure it ends with something specific rather than a feeling."
+       ]
+      },
+      {
+       "kind": "twoColumn",
+       "columns": [
+        {
+         "heading": "What it is",
+         "text": "A conversation with help. Voluntary for both people. Aimed at how the next instance will go, not at a verdict about the last one."
+        },
+        {
+         "heading": "What it is not",
+         "text": "An investigation, a hearing, a disciplinary step, or a finding about anyone. Nobody is judged and nothing is proved."
+        }
+       ]
+      },
+      {
+       "kind": "text",
+       "heading": "What nobody can promise you",
+       "paragraphs": [
+        "Be clear-eyed about confidentiality. A facilitated conversation is private in the ordinary sense: people do not repeat it. It is not privileged, and two things override it.",
+        "If an allegation involving a protected class comes up, it must be reported. And records held by a public agency are governed by state data practices law, which no promise in a room can set aside. Anyone offering to facilitate should say this at the start rather than when it becomes relevant."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C4.webp",
+        "alt": "A unit manager, in this course.",
+        "role": "A unit manager"
+       },
+       "title": "Setting it up honestly",
+       "setup": "Two colleagues agree to a facilitated conversation. The facilitator opens by saying what the session is and is not.",
+       "lines": [
+        {
+         "cast": 4,
+         "role": "A unit manager",
+         "text": "I am not deciding anything today and I am not finding out who was right. We are working out how the next one goes.",
+         "audio": "/learning-media/rise/bf-06-asking-for-help/bf-06-2/line-3-0.mp3"
+        },
+        {
+         "cast": 6,
+         "role": "A case manager",
+         "text": "And if something comes up that you have to report?",
+         "audio": "/learning-media/rise/bf-06-asking-for-help/bf-06-2/line-3-1.mp3"
+        }
+       ],
+       "question": "What should the facilitator say to that question?",
+       "options": [
+        {
+         "text": "That everything in the room stays in the room.",
+         "feedback": "That is a promise they cannot keep, and making it is how trust actually breaks later."
+        },
+        {
+         "text": "That an allegation involving a protected class would have to be reported, and records law applies regardless.",
+         "feedback": "Yes. Said at the start, it lets both people choose what to bring. Said afterwards, it feels like a trap.",
+         "best": true
+        },
+        {
+         "text": "That they would use their judgment at the time.",
+         "feedback": "The obligation is not a matter of judgment, and implying it is leaves everyone unclear."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "numbered",
+       "heading": "What a good session produces",
+       "items": [
+        "Each person's account, heard by the other without interruption.",
+        "One or two specific things that will be different next time.",
+        "An agreement on what happens if it recurs, including who to tell."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What does a facilitator do?",
+       "options": [
+        {
+         "text": "Decide which person is right."
+        },
+        {
+         "text": "Keep the conversation useful, without deciding, investigating or making findings.",
+         "correct": true
+        },
+        {
+         "text": "Record the conversation for HR."
+        }
+       ],
+       "right": "No authority, no verdict. The value is in the conversation becoming possible, and most matters that get this far end here.",
+       "wrong": "A facilitator who decided or investigated would be doing someone else's job, and doing it without the safeguards that job requires."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "If you would find a third person helpful, ask your supervisor or their supervisor to arrange one."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-06-asking-for-help/bf-06-2/narration.mp3",
+      "seconds": 89,
+      "script": "What a facilitated conversation is.\n\nThe phrase makes people uneasy, usually because they imagine a hearing. It is nearly the opposite. Two people who have not managed a conversation on their own have it with a third person present whose only job is to keep it useful.\n\nThe facilitator does not decide who is right, does not investigate, does not produce findings, and has no authority over either person. They keep both accounts in the room, slow the conversation when it speeds up, and make sure it ends with something specific rather than a feeling.\n\nWhat it is: A conversation with help. Voluntary for both people. Aimed at how the next instance will go, not at a verdict about the last one.\n\nWhat it is not: An investigation, a hearing, a disciplinary step, or a finding about anyone. Nobody is judged and nothing is proved.\n\nWhat nobody can promise you.\n\nBe clear-eyed about confidentiality. A facilitated conversation is private in the ordinary sense: people do not repeat it. It is not privileged, and two things override it.\n\nIf an allegation involving a protected class comes up, it must be reported. And records held by a public agency are governed by state data practices law, which no promise in a room can set aside. Anyone offering to facilitate should say this at the start rather than when it becomes relevant.\n\nTo keep in mind. Each person's account, heard by the other without interruption. One or two specific things that will be different next time. An agreement on what happens if it recurs, including who to tell."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Asking well",
+   "lessons": [
+    {
+     "id": "bf-06-3",
+     "title": "Making it easy to help you",
+     "minutes": 7,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "How you ask shapes what you get. The most common pattern is a long account of everything that has happened, ending without a request — which leaves the other person guessing what you want, and they usually guess wrong.",
+        "Three sentences do better: what has happened, what you have already tried, and what you are asking for. If you do not know what you are asking for, say that too — it is a legitimate answer and it tells them where to start."
+       ]
+      },
+      {
+       "kind": "process",
+       "title": "Three sentences",
+       "intro": "Then stop and let them respond.",
+       "steps": [
+        {
+         "title": "What is happening",
+         "body": "One or two specific instances, recent, with dates if you have them. Not the full history, which buries the point."
+        },
+        {
+         "title": "What you have tried",
+         "body": "\"I raised it with them directly on the fourteenth.\" This saves the other person from suggesting the thing you already did, which is the commonest way these conversations stall."
+        },
+        {
+         "title": "What you are asking for",
+         "body": "An explanation, a decision, a change in process, a conversation with help, or advice about options. Or honestly: \"I do not know what I want yet, I need to think it through with someone.\""
+        }
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C5.webp",
+        "alt": "A supervisor, in this course.",
+        "role": "A supervisor"
+       },
+       "title": "Two ways of asking",
+       "setup": "A program specialist needs help with a recurring problem and tries two openings.",
+       "lines": [
+        {
+         "cast": 2,
+         "role": "A program specialist",
+         "text": "First try: this has been going on for months and I am at the end of it.",
+         "audio": "/learning-media/rise/bf-06-asking-for-help/bf-06-3/line-2-0.mp3"
+        },
+        {
+         "cast": 2,
+         "role": "A program specialist",
+         "text": "Second try: twice this month I found out about list changes from the county. I raised it with them on the fourteenth and nothing changed. I am asking whether you can set the notification order.",
+         "audio": "/learning-media/rise/bf-06-asking-for-help/bf-06-3/line-2-1.mp3"
+        }
+       ],
+       "question": "Why is the second version more likely to produce help?",
+       "options": [
+        {
+         "text": "It is less emotional.",
+         "feedback": "Emotion is not the problem, and the first version is a fair description of how someone feels after months."
+        },
+        {
+         "text": "It names instances, what was already tried, and a specific thing to do.",
+         "feedback": "Yes. The listener now knows what happened, what not to suggest, and what is being asked of them.",
+         "best": true
+        },
+        {
+         "text": "It is shorter.",
+         "feedback": "Length is incidental. A long version with those three elements would work too."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "Two things to know before you ask",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "Ask about confidentiality first",
+         "body": "If you want to know what will happen with what you say, ask before you say it. \"Before I tell you this — what would you have to do with it?\" is a reasonable question and a good listener will answer it straight. It also protects you from an answer you did not expect."
+        },
+        {
+         "title": "You can bring someone",
+         "body": "Where you are represented, a steward can be with you. Elsewhere, there is usually no reason you cannot bring a colleague to a difficult conversation if you say so in advance. Being accompanied is not an escalation."
+        }
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What is the most common reason an ask for help stalls?",
+       "options": [
+        {
+         "text": "The listener does not care."
+        },
+        {
+         "text": "The account arrives without a request, so the listener guesses what is wanted.",
+         "correct": true
+        },
+        {
+         "text": "It was raised with the wrong person."
+        }
+       ],
+       "right": "Naming what you are asking for — including that you do not know yet — is the single thing that most improves the odds.",
+       "wrong": "Indifference and misrouting both happen, but the usual failure is simply that nobody said what they wanted."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Write the three sentences for something you have been carrying. Then decide whether to send them."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-06-asking-for-help/bf-06-3/narration.mp3",
+      "seconds": 23,
+      "script": "Making it easy to help you.\n\nHow you ask shapes what you get. The most common pattern is a long account of everything that has happened, ending without a request — which leaves the other person guessing what you want, and they usually guess wrong.\n\nThree sentences do better: what has happened, what you have already tried, and what you are asking for. If you do not know what you are asking for, say that too — it is a legitimate answer and it tells them where to start."
+     }
+    },
+    {
+     "id": "bf-06-4",
+     "title": "Knowledge check",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Four questions. Each explains why the answer fits. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Is a facilitated conversation an investigation?",
+       "options": [
+        {
+         "text": "Yes, a light one."
+        },
+        {
+         "text": "No. The facilitator does not decide, investigate or make findings.",
+         "correct": true
+        },
+        {
+         "text": "Only if a supervisor attends."
+        }
+       ],
+       "right": "It is a conversation with help, aimed at how the next instance goes rather than at a verdict on the last one.",
+       "wrong": "A facilitator with findings would be doing an investigator's job without an investigator's safeguards."
+      },
+      {
+       "kind": "check",
+       "question": "What can nobody promise you about an informal conversation?",
+       "options": [
+        {
+         "text": "That it will be useful."
+        },
+        {
+         "text": "Complete confidentiality: protected-class allegations must be reported, and records law applies.",
+         "correct": true
+        },
+        {
+         "text": "That both people will attend."
+        }
+       ],
+       "right": "An honest facilitator says this at the start. Hearing it afterwards is what makes people feel misled.",
+       "wrong": "Those are real limits too, but the one that matters here is the promise about confidentiality that cannot be made."
+      },
+      {
+       "kind": "check",
+       "question": "Which three sentences make help easiest to give?",
+       "options": [
+        {
+         "text": "The history, the impact, and how you feel."
+        },
+        {
+         "text": "What is happening, what you have already tried, and what you are asking for.",
+         "correct": true
+        },
+        {
+         "text": "The policy, the breach, and the remedy."
+        }
+       ],
+       "right": "The second sentence is the one people leave out, and it is what stops the listener suggesting what you already did.",
+       "wrong": "Feelings and policy both have a place. What the listener needs first is the specifics and the request."
+      },
+      {
+       "kind": "check",
+       "question": "Does asking a steward for help commit you to filing a grievance?",
+       "options": [
+        {
+         "text": "Yes."
+        },
+        {
+         "text": "No. Representation is a right, and asking for it starts nothing.",
+         "correct": true
+        },
+        {
+         "text": "Only if the steward agrees."
+        }
+       ],
+       "right": "A steward also knows the contract, which sometimes answers the question on the spot.",
+       "wrong": "Asking is not filing. Where you are represented, representation is available whenever you want it."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished course 6.",
+       "text": "The last course is the boundary: the situations where none of this applies and the matter goes on immediately."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Note down the two or three routes that would make sense for your situation."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-06-asking-for-help/bf-06-4/narration.mp3",
+      "seconds": 14,
+      "script": "Knowledge check.\n\nFour questions. Each explains why the answer fits. There is no score.\n\nYou have finished course 6. The last course is the boundary: the situations where none of this applies and the matter goes on immediately."
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct this series is built on."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Sets out the reporting obligation that limits what can be kept confidential in any informal conversation, and the routes available including the external agencies."
+  },
+  {
+   "title": "Minnesota Bureau of Mediation Services",
+   "href": "https://mn.gov/bms/",
+   "note": "The state's public employment mediation resource, which assists agencies through mediation, facilitation, education and training."
+  }
+ ]
+}

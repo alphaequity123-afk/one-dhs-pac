@@ -1,0 +1,683 @@
+{
+ "id": "ls-08-transformational",
+ "title": "Transformational leadership and equity",
+ "eyebrow": "Leadership styles and equity",
+ "presentation": "video",
+ "reviewed": "2026-11-28",
+ "summary": "How shared purpose and real investment in people build fairness, and what to watch so the vision includes everyone and the pace is livable.",
+ "description": [
+  "On the curriculum's scale, this style is a strong foundation, used with care. It builds equity when its blind spots are watched.",
+  "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cn-culture-in-informed-choice.webp",
+  "alt": "Three colleagues standing together, ready to talk."
+ },
+ "outcomes": [
+  "Describe transformational leadership and how it differs from charisma alone.",
+  "Explain how purpose and individual development support equity.",
+  "Notice a vision that leaves out who is affected, and development that is unevenly shared.",
+  "Take a step that ties purpose to evidence and a sustainable pace."
+ ],
+ "sections": [
+  {
+   "title": "The style",
+   "lessons": [
+    {
+     "id": "ls-08-transformational-1",
+     "title": "Work that means something",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "More than a task. Daily work tied to purpose. People are developed, not just used. Old habits can be questioned.",
+        "The renewal pile. Routine work feels endless. The leader connects it to a person. And asks for ideas.",
+        "Three things happened. The work was given meaning. The person was seen. A better way was invited."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "A colleague says, \"I just process forms. None of it matters.\"",
+       "question": "What is the most useful reply?",
+       "options": [
+        {
+         "text": "\"Everyone feels that way sometimes.\"",
+         "feedback": "True, and it leaves them exactly where they were."
+        },
+        {
+         "text": "Tell them about one person whose outcome changed because their form was handled well.",
+         "feedback": "Yes. Purpose lands when it is specific and true. One real example does more than a mission statement.",
+         "best": true
+        },
+        {
+         "text": "\"That is the job. It pays the bills.\"",
+         "feedback": "Honest, and it confirms their worst reading of the work."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "flashcards",
+       "heading": "The working parts",
+       "intro": "Select a card to turn it over.",
+       "cards": [
+        {
+         "front": "Shared purpose",
+         "back": "People can say why the work matters and for whom."
+        },
+        {
+         "front": "Being a model",
+         "back": "The leader acts on the values they describe."
+        },
+        {
+         "front": "Room to question",
+         "back": "Staff are invited to challenge how things have always been done."
+        },
+        {
+         "front": "Individual attention",
+         "back": "Each person's growth is noticed and supported."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What does transformational leadership add to inspiration?",
+       "options": [
+        {
+         "text": "Sustained development of people and openness to questioning habits.",
+         "correct": true
+        },
+        {
+         "text": "Stricter rules."
+        },
+        {
+         "text": "Less contact with staff."
+        }
+       ],
+       "right": "It pairs purpose with investment in people and a habit of rethinking.",
+       "wrong": "Look for what continues after the inspiring moment."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Purpose is strongest when it is specific.",
+        "Notice the individual.",
+        "The scale describes styles and choices, never people."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transformational leadership",
+       "step": "What it looks like",
+       "href": "/learn/leadership/styles/transformational",
+       "text": "Read the patterns on the style page and name one way your work reaches a real person."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-08-transformational/ls-08-transformational-1/lesson.mp4",
+      "captions": "/learning-media/rise/ls-08-transformational/ls-08-transformational-1/captions.vtt",
+      "poster": "/learning-media/rise/ls-08-transformational/ls-08-transformational-1/poster.jpg",
+      "seconds": 67,
+      "transcript": [
+       "More than a task",
+       "Brian: We just did charisma. How is this different? It sounds like inspiration again.",
+       "Kelly: It shares the inspiration. What it adds is discipline. Transformational leadership ties daily work to a purpose, and then invests in the people doing it.",
+       "Brian: So it is not about the leader being impressive.",
+       "Kelly: It is about the team becoming more capable. And it invites people to question how things have always been done.",
+       "The renewal pile",
+       "Case manager: Forty renewals today. Some days I feel like a stamp.",
+       "Supervisor: The Nguyen renewal you caught last month kept a child's therapy going without a gap. That was you.",
+       "Supervisor: What would make these renewals easier to get right?",
+       "Case manager: Honestly, the reminder letter. Half the families do not understand it.",
+       "Three things happened",
+       "Kelly: Count what the supervisor did in thirty seconds.",
+       "Brian: Connected a dull task to a real child.",
+       "Kelly: Named the case manager's own contribution.",
+       "Brian: And asked a question that turned a complaint into an improvement.",
+       "Kelly: Purpose, attention to the individual, and an invitation to think. Those are the working parts of this style."
+      ]
+     }
+    },
+    {
+     "id": "ls-08-transformational-2",
+     "title": "When the vision runs ahead",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Always one more change. Purpose can become pressure. Change piles on change. People tire.",
+        "The fifth initiative. A new effort is launched. The last one is unfinished. Speaking up feels disloyal.",
+        "The cost of constant change. Frontline staff absorb it. Quality drops quietly. The most committed burn out first."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "Your team is on its fourth major change this year. A fifth is announced, and it is a good idea.",
+       "question": "What do you say?",
+       "options": [
+        {
+         "text": "Nothing. It is a good idea.",
+         "feedback": "It is. And a good idea handed to exhausted people is often done badly."
+        },
+        {
+         "text": "\"I support this. To do it well, what can we pause or finish first?\"",
+         "feedback": "Yes. Supportive and honest. Pace is part of doing right by the people served.",
+         "best": true
+        },
+        {
+         "text": "\"We cannot take any more change.\"",
+         "feedback": "The feeling is fair. A flat no ends the conversation that could have fixed the timing."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "Signs the pace is too high",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "Unfinished changes",
+         "body": "New efforts start before earlier ones work properly."
+        },
+        {
+         "title": "Quiet workarounds",
+         "body": "People build their own fixes to cope."
+        },
+        {
+         "title": "The same volunteers",
+         "body": "A few committed people carry every initiative."
+        },
+        {
+         "title": "No one says stop",
+         "body": "Raising workload feels like questioning the mission."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "Why can constant change harm the people a service is for?",
+       "options": [
+        {
+         "text": "Half-finished changes can leave the service worse and staff worn down.",
+         "correct": true
+        },
+        {
+         "text": "Change is always harmful."
+        },
+        {
+         "text": "People dislike new ideas."
+        }
+       ],
+       "right": "Pace is part of quality. Unfinished change has a cost for the public.",
+       "wrong": "Think about what an unfinished change does to service."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "A good cause still needs a livable pace.",
+        "Finish before starting.",
+        "Saying \"not yet\" can be loyalty to the mission."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transformational leadership",
+       "step": "What you might notice",
+       "href": "/learn/leadership/styles/transformational",
+       "text": "List the changes under way in your area and mark which are actually finished."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-08-transformational/ls-08-transformational-2/lesson.mp4",
+      "captions": "/learning-media/rise/ls-08-transformational/ls-08-transformational-2/captions.vtt",
+      "poster": "/learning-media/rise/ls-08-transformational/ls-08-transformational-2/poster.jpg",
+      "seconds": 58,
+      "transcript": [
+       "Always one more change",
+       "John: The weakness of this style is a generous one. It asks a lot, because the cause is good.",
+       "Takoda: And nobody wants to be the person who says they are tired of helping people.",
+       "John: So the pace keeps rising until someone breaks.",
+       "The fifth initiative",
+       "Team lead: I am excited about this one. A new family portal by spring. It is exactly what our mission calls for.",
+       "Program specialist: We are still fixing the scheduling change from the fall.",
+       "Team lead: I know it is a lot. But think what it will mean for families.",
+       "Program specialist: I do. I also think about what half-finished changes mean for them.",
+       "The cost of constant change",
+       "Takoda: The team lead is right about the mission.",
+       "John: And the specialist is right about the families. An unfinished change can leave a service worse than before.",
+       "Takoda: Who pays when the pace is too high?",
+       "John: Often the people doing the most emotional work already. They care, so they stretch.",
+       "John: A purpose worth serving is worth pacing."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Equity",
+   "lessons": [
+    {
+     "id": "ls-08-transformational-3",
+     "title": "A vision that includes everyone",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Why this style helps equity. Equity becomes part of the purpose. Old norms can be challenged. People are developed one by one.",
+        "Service for all. An inspiring goal. No one has looked at who is missed. The numbers are averages.",
+        "Two blind spots. A vision can skip power and gaps. Development can go to the familiar. Both are fixable."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "Your unit's vision says \"excellent service for all.\" Data by group has never been reviewed.",
+       "question": "What would strengthen it most?",
+       "options": [
+        {
+         "text": "Add the word \"equity\" to the statement.",
+         "feedback": "A better word on the wall does not show who is being left out."
+        },
+        {
+         "text": "Look at results by group and by access need, then say what the vision means for the gaps.",
+         "feedback": "Yes. Evidence turns a warm statement into a commitment that can be checked.",
+         "best": true
+        },
+        {
+         "text": "Leave it. \"All\" already includes everyone.",
+         "feedback": "It includes everyone in principle. Without looking, nobody knows whether it does in practice."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Helps, and what to watch",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Purpose",
+         "body": "Fairness becomes part of why the work matters."
+        },
+        {
+         "label": "Questioning",
+         "body": "Inherited practices can be examined and changed."
+        },
+        {
+         "label": "A vision without evidence",
+         "body": "A unifying goal can overlook who is not reached unless results are examined by group."
+        },
+        {
+         "label": "Uneven development",
+         "body": "Mentoring and stretch work can flow to people the leader finds familiar."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What keeps an inspiring vision honest about equity?",
+       "options": [
+        {
+         "text": "Checking results by group and access need.",
+         "correct": true
+        },
+        {
+         "text": "Repeating it more often."
+        },
+        {
+         "text": "Making it shorter."
+        }
+       ],
+       "right": "Evidence shows whether \"for all\" is true in practice.",
+       "wrong": "Look for the step that tests the claim."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Ask \"for whom?\" of every good result.",
+        "Track who gets developed.",
+        "Evidence keeps purpose honest."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transformational leadership",
+       "step": "What it means for equity",
+       "href": "/learn/leadership/styles/transformational",
+       "text": "Use the style page to find one result near you that has only been reported as an average."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-08-transformational/ls-08-transformational-3/lesson.mp4",
+      "captions": "/learning-media/rise/ls-08-transformational/ls-08-transformational-3/captions.vtt",
+      "poster": "/learning-media/rise/ls-08-transformational/ls-08-transformational-3/poster.jpg",
+      "seconds": 69,
+      "transcript": [
+       "Why this style helps equity",
+       "LaToya: This one sits higher on the scale. Why?",
+       "Susan: Three reasons. It can make fairness part of why the work matters, not a checklist.",
+       "Susan: It gives people permission to question inherited practices, like a credential nobody needs.",
+       "Susan: And attention to each person counters the habit of sponsoring only people who resemble the sponsor.",
+       "Service for all",
+       "Community liaison: The new vision statement says we deliver excellent service for all Minnesotans.",
+       "Management analyst: Our satisfaction score is high. That is in the report.",
+       "Community liaison: High for whom? I hear something different from families who need interpreters.",
+       "Management analyst: We have only ever looked at the overall number. I can break it out.",
+       "Two blind spots",
+       "Susan: That is the first blind spot. A vision can unite a team and never ask who is not being reached.",
+       "LaToya: And the second?",
+       "Susan: Individual attention depends on the leader's judgment of who has potential.",
+       "LaToya: Which can lean toward people who remind them of themselves.",
+       "Susan: So check both. Look at results by group, and look at who is getting the stretch assignments."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Choosing well",
+   "lessons": [
+    {
+     "id": "ls-08-transformational-4",
+     "title": "Purpose with evidence and pace",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Three anchors. Tie the vision to evidence. Share development on purpose. Sequence the change.",
+        "The fifth initiative, revisited. The purpose stands. The timing is reworked. The team is asked.",
+        "Wherever you sit. Ask \"for whom?\". Ask what can pause. Ask how to grow."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You can offer one stretch assignment. Your first thought is the colleague who reminds you of yourself at that stage.",
+       "question": "What is the fair next step?",
+       "options": [
+        {
+         "text": "Go with your instinct. You know talent.",
+         "feedback": "You may be right. Instinct also tends to pick the familiar, and you would never see who you missed."
+        },
+        {
+         "text": "Check who has had stretch work recently, state what the assignment needs, and consider everyone against it.",
+         "feedback": "Yes. This keeps your judgment and removes its easiest bias.",
+         "best": true
+        },
+        {
+         "text": "Give it to whoever asks first.",
+         "feedback": "It rewards confidence, which is not the same as readiness."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "process",
+       "title": "Before the next big idea",
+       "intro": "Walk through these.",
+       "steps": [
+        {
+         "title": "State the purpose",
+         "body": "Who will be better off, specifically?"
+        },
+        {
+         "title": "Check the evidence",
+         "body": "Who is not being reached now?"
+        },
+        {
+         "title": "Check the load",
+         "body": "What is unfinished, and what can pause?"
+        },
+        {
+         "title": "Share the growth",
+         "body": "Who has not yet had a chance to lead?"
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "A leader delays a good initiative to finish an earlier one. What does that show?",
+       "options": [
+        {
+         "text": "Respect for pace as part of serving people well.",
+         "correct": true
+        },
+        {
+         "text": "Lack of commitment."
+        },
+        {
+         "text": "Poor planning."
+        }
+       ],
+       "right": "Sequencing protects both staff and service quality.",
+       "wrong": "Consider what unfinished change costs."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Purpose, evidence, pace.",
+        "Share stretch work on purpose.",
+        "Say how you want to grow."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transformational leadership",
+       "step": "What to try",
+       "href": "/learn/leadership/styles/transformational",
+       "text": "Run your next idea through the four steps."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-08-transformational/ls-08-transformational-4/lesson.mp4",
+      "captions": "/learning-media/rise/ls-08-transformational/ls-08-transformational-4/captions.vtt",
+      "poster": "/learning-media/rise/ls-08-transformational/ls-08-transformational-4/poster.jpg",
+      "seconds": 58,
+      "transcript": [
+       "Three anchors",
+       "Robert: How do I keep the best of this style?",
+       "Noor: Anchor the vision in what the evidence shows, group by group.",
+       "Noor: Keep a simple record of who gets coaching and stretch work.",
+       "Noor: And put changes in an order people can survive.",
+       "The fifth initiative, revisited",
+       "Team lead: I still believe in the portal. I also heard you about the scheduling fix.",
+       "Program specialist: If we finish scheduling by January, the portal will have something solid to connect to.",
+       "Team lead: Then the portal starts in February. And I would like you to help lead the design.",
+       "Program specialist: I would like that. I will need two of my current tasks covered.",
+       "Team lead: Fair. Let us name which two.",
+       "Wherever you sit",
+       "Noor: You can practice this without a title.",
+       "Robert: Ask who a good result is true for. Ask what can pause before something new starts.",
+       "Noor: And tell your supervisor how you want to grow. Development is easier to share fairly when people have said what they want."
+      ]
+     }
+    },
+    {
+     "id": "ls-08-transformational-5",
+     "title": "Your next step and knowledge check",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "What we have seen. Work given meaning. A pace that wore people down. A vision tested by evidence.",
+        "One small step. Name one real person your work reached. Ask \"for whom?\" once. Keep it yours.",
+        "Check your understanding. Five questions follow. Each one explains its answer. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Which best describes transformational leadership?",
+       "options": [
+        {
+         "text": "Connecting work to shared purpose while developing people.",
+         "correct": true
+        },
+        {
+         "text": "Trading rewards for results."
+        },
+        {
+         "text": "Leaving people alone."
+        }
+       ],
+       "right": "Purpose plus development.",
+       "wrong": "Look for both purpose and growth."
+      },
+      {
+       "kind": "check",
+       "question": "What is its most common cost?",
+       "options": [
+        {
+         "text": "Overextension from constant change.",
+         "correct": true
+        },
+        {
+         "text": "Too many rules."
+        },
+        {
+         "text": "Too little meaning."
+        }
+       ],
+       "right": "A good cause can drive an unsustainable pace.",
+       "wrong": "Think about pace."
+      },
+      {
+       "kind": "check",
+       "question": "What is a \"vision without evidence\" risk?",
+       "options": [
+        {
+         "text": "Uniting people around a goal without checking who is left out.",
+         "correct": true
+        },
+        {
+         "text": "Having no goal."
+        },
+        {
+         "text": "Using too much data."
+        }
+       ],
+       "right": "Without results by group, gaps stay hidden.",
+       "wrong": "Ask who the result is true for."
+      },
+      {
+       "kind": "check",
+       "question": "How can individual attention go wrong?",
+       "options": [
+        {
+         "text": "It can flow mostly to people the leader finds familiar.",
+         "correct": true
+        },
+        {
+         "text": "It always helps equally."
+        },
+        {
+         "text": "It takes no time."
+        }
+       ],
+       "right": "Tracking who is developed keeps it fair.",
+       "wrong": "Think about who gets noticed."
+      },
+      {
+       "kind": "check",
+       "question": "What is a loyal way to raise workload concerns?",
+       "options": [
+        {
+         "text": "\"I support this. What can pause so we do it well?\"",
+         "correct": true
+        },
+        {
+         "text": "Silence."
+        },
+        {
+         "text": "\"No more changes.\""
+        }
+       ],
+       "right": "It backs the purpose and is honest about capacity.",
+       "wrong": "Look for support and honesty together."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished this course.",
+       "text": "Keep one question close: for whom is this true, and at what pace can we do it well?"
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Transformational leadership",
+       "step": "What next",
+       "href": "/learn/leadership/styles/transformational",
+       "text": "Return to the style page for the guardrails, and choose the one step that fits your role."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-08-transformational/ls-08-transformational-5/lesson.mp4",
+      "captions": "/learning-media/rise/ls-08-transformational/ls-08-transformational-5/captions.vtt",
+      "poster": "/learning-media/rise/ls-08-transformational/ls-08-transformational-5/poster.jpg",
+      "seconds": 39,
+      "transcript": [
+       "What we have seen",
+       "Susan: We started with forty renewals and one child whose therapy did not lapse.",
+       "LaToya: Then a fifth initiative that nearly buried a team.",
+       "Susan: Purpose is powerful. It works best with evidence and a livable pace.",
+       "One small step",
+       "LaToya: I am going to tell one colleague exactly whose life their work improved.",
+       "Susan: Or take one good result and ask who it is true for.",
+       "Susan: Your next step can stay private.",
+       "Check your understanding",
+       "LaToya: Five questions are under this video.",
+       "Susan: Each one explains why an answer fits.",
+       "Susan: There is no score. Use them to test your own thinking."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Leadership styles guide: transformational leadership",
+   "href": "/learn/leadership/styles/transformational",
+   "note": "This site's description of the style, its effects and practical guardrails, on which this course is built."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct for respectful treatment at work."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Covers harassment, discrimination and retaliation, and the formal routes for reporting them."
+  }
+ ]
+}

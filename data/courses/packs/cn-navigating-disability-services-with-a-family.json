@@ -1,0 +1,596 @@
+{
+ "id": "cn-navigating-disability-services-with-a-family",
+ "title": "Navigating Disability Services with a Family",
+ "seriesLabel": "Cultural Navigation · Intermediate",
+ "summary": "Walk a family through first contact, assessment, informed choice and services starting, with plain-language questions for each step and a clear sense of where a navigator helps and where staff decide.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cn-navigating-disability-services-with-a-family.webp",
+  "alt": "Three people from the recurring cast, the navigator, peer supporter and case manager, stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cn-navigating-disability-services-with-a-family/episode.mp3?v=1d028ecc5e1f",
+  "transcript": "A Map, One Step at a Time\n\nKelly: A parent hands a navigator a stack of papers and says, I don't know what any of this is. Where do you start?\n\nJohn: Not with all of it, I hope.\n\nKelly: Right. Find the one paper that matters now, explain it and write down the next step. The whole path has five parts: first contact, assessment, planning and choice, services starting, and renewals and changes. But a family only needs the next step today.\n\nJohn: Who does the assessment in Minnesota?\n\nKelly: Lead agencies: counties, tribal nations and managed care organizations, using the state's MnCHOICES system and certified assessors. A navigator doesn't assess. A navigator helps the family get ready.\n\nJohn: Some families want to show they're doing fine, so nobody thinks they can't cope.\n\nKelly: That's very human. The navigator can explain that the assessment is how the agency learns what help might make life easier, and talk through a real week with them, hard nights included. Then the family decides what to share, in their own words. Preparing, never scripting.\n\nJohn: Then they get a list of providers and a deadline.\n\nKelly: And this is where the law helps. For people on waivers, Minnesota's informed decision-making process includes things like all available options, cultural needs, visits or hands-on experiences, talking with peers and enough time to decide. A family who knows they can ask for a visit is in a much stronger position.\n\nJohn: And once services are approved, it's done?\n\nKelly: Not quite. That's when things quietly stall. Help the family know what should happen next, follow up with the case manager when they agree, read every letter together for dates and appeal rights, and keep a simple record.\n\nJohn: And free help along the way?\n\nKelly: Disability Hub MN is a free statewide resource. For health coverage, MNsure navigators help for free too. A navigator doesn't have to know everything. They have to know where to go.\n",
+  "seconds": 111.85,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Describe the general path through Minnesota disability services: first contact, assessment, planning and choice, services starting, and renewals and changes.",
+   "Explain to a family what an assessment is for and why honest, specific answers matter.",
+   "Explain what informed decision making includes under Minnesota law for people on disability waivers.",
+   "Help a family know what should happen after services are approved, and when to ask if it has not."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Make a one-page template a family could use to record dates, contacts and next steps, and try it with one family who wants it."
+ },
+ "lessons": [
+  {
+   "id": "cn-navigating-disability-services-with-a-family-1",
+   "number": 1,
+   "title": "The road ahead, one step at a time",
+   "summary": "Describe the general path through Minnesota disability services: first contact, assessment, planning and choice, services starting, and renewals and changes.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe the general path through Minnesota disability services: first contact, assessment, planning and choice, services starting, and renewals and changes.",
+    "objectives": [
+     "Describe the general path through Minnesota disability services: first contact, assessment, planning and choice, services starting, and renewals and changes.",
+     "Explain what a lead agency is and who does the assessment.",
+     "Name free places a family can go for help, such as Disability Hub MN and MNsure navigators.",
+     "Explain the path to a family one step at a time, without overwhelming them."
+    ],
+    "takeaways": [
+     "Families often meet disability services all at once: a referral, a phone call, a letter, a form and a new set of words.",
+     "In Minnesota, assessments for long-term services and supports are done by lead agencies: counties, tribal nations and managed care organizations.",
+     "Families do not have to do this alone, and they should know where free help is.",
+     "Share the map in pieces."
+    ],
+    "evidence": "Write the five steps of the path in your own plain words, as you would explain them to a family. Keep it to one sentence per step.",
+    "appliedNextStep": "Write the five steps of the path in your own plain words, as you would explain them to a family. Keep it to one sentence per step."
+   },
+   "scenario": {
+    "context": "Practice case: The navigator meets a family whose child was just referred for disability services. The parent has a stack of papers and says, \"I don't know what any of this is or what I am supposed to do.\"",
+    "prompt": "What should the navigator do first?",
+    "options": [
+     {
+      "label": "Find the paper that matters most right now, explain what it is and what the next step is, and write that step down for the parent.",
+      "response": "This turns a stack of paper into one clear next step and leaves the parent with something they can act on.",
+      "recommended": true
+     },
+     {
+      "label": "Go through every paper in the stack and explain each program the child might qualify for.",
+      "response": "Thorough, but likely to overwhelm. Eligibility details belong to the lead agency, and a long explanation is hard to hold onto.",
+      "recommended": false
+     },
+     {
+      "label": "Tell the parent to call the county and ask them to explain everything.",
+      "response": "The county is the right place for eligibility questions, but sending the parent away without help repeats the problem they just described.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think about a system you had to learn quickly, such as a new job or a medical process. What did you need to know first, and what could have waited?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "The road ahead, one step at a time",
+     "body": "<p>Families often meet disability services all at once: a referral, a phone call, a letter, a form and a new set of words. A navigator's first gift is a map. The general path has five parts. There is first contact, where someone asks for help or is referred. There is an assessment, where a trained assessor learns about the person's life and needs. There is planning and choice, where options are explained and the person chooses. Services start. Then come renewals and changes, which keep services going as life changes.</p><p>In Minnesota, assessments for long-term services and supports are done by lead agencies: counties, tribal nations and managed care organizations. The Department of Human Services describes MnCHOICES as Minnesota's assessment and support planning system used by those lead agencies. The person doing the assessment is a certified assessor. The details of eligibility and programs belong to the lead agency, and a navigator should send families there rather than guess.</p><p>Families do not have to do this alone, and they should know where free help is. Disability Hub MN describes itself as a free statewide resource network that helps people with disabilities solve problems and plan for the future. For health coverage, MNsure-certified navigators give free help with applying for, enrolling in and renewing Medical Assistance and MinnesotaCare.</p><p>Share the map in pieces. Tell the family where they are now, what comes next and what they need to do for that next step only. Write it down in plain language, or in their language with the program's translation help. A family that knows the next step will take it. A family handed the whole map at once may put it in a drawer.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Give the family a map, but hand it over one step at a time: where they are, what comes next and what they need to do now."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "The path",
+       "back": "First contact, assessment, planning and choice, services starting, and renewals and changes."
+      },
+      {
+       "front": "Lead agency",
+       "back": "In Minnesota, the county, tribal nation or managed care organization that does assessments and support planning."
+      },
+      {
+       "front": "MnCHOICES",
+       "back": "Minnesota's assessment and support planning system used by lead agencies."
+      },
+      {
+       "front": "Prepare, don't script",
+       "back": "Help a family describe a real week in their own words. Never suggest answers."
+      },
+      {
+       "front": "Informed decision making",
+       "back": "Includes all available options, cultural needs, visits, peers and enough time to decide (Minn. Stat. 256B.4905, subd. 3a)."
+      },
+      {
+       "front": "Free help",
+       "back": "Disability Hub MN for disability services questions, and MNsure navigators for health coverage."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigating-disability-services-with-a-family-1.webp",
+     "alt": "The navigator, a man in a sage shirt and glasses, stands in a bright studio.",
+     "caption": "The navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The navigator meets a family whose child was just referred for disability services. The parent has a stack of papers and says, \"I don't know what any of this is or what I am supposed to do.\"</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write the five steps of the path in your own plain words, as you would explain them to a family. Keep it to one sentence per step.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think about a system you had to learn quickly, such as a new job or a medical process. What did you need to know first, and what could have waited?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigating-disability-services-with-a-family-1-check",
+     "question": "In Minnesota, who does assessments for long-term services and supports?",
+     "options": [
+      {
+       "text": "Lead agencies, which include counties, tribal nations and managed care organizations, using certified assessors.",
+       "correct": true
+      },
+      {
+       "text": "Cultural navigators, after they meet the family.",
+       "correct": false
+      },
+      {
+       "text": "The person's doctor, during a regular appointment.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The Department of Human Services describes MnCHOICES as the assessment and support planning system used by counties, tribal nations and managed care organizations. Navigators help families prepare and take part; they do not assess.",
+     "feedbackIncorrect": "The Department of Human Services describes MnCHOICES as the assessment and support planning system used by counties, tribal nations and managed care organizations. Navigators help families prepare and take part; they do not assess."
+    }
+   ],
+   "objectives": [
+    "Describe the general path through Minnesota disability services: first contact, assessment, planning and choice, services starting, and renewals and changes.",
+    "Explain what a lead agency is and who does the assessment.",
+    "Name free places a family can go for help, such as Disability Hub MN and MNsure navigators.",
+    "Explain the path to a family one step at a time, without overwhelming them."
+   ]
+  },
+  {
+   "id": "cn-navigating-disability-services-with-a-family-2",
+   "number": 2,
+   "title": "Preparing for the assessment",
+   "summary": "Explain to a family what an assessment is for and why honest, specific answers matter.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain to a family what an assessment is for and why honest, specific answers matter.",
+    "objectives": [
+     "Explain to a family what an assessment is for and why honest, specific answers matter.",
+     "Help a family think through daily life before the assessment, including the hard parts.",
+     "Tell a family they can bring support, ask for an interpreter and ask questions.",
+     "Avoid coaching a family toward particular answers."
+    ],
+    "takeaways": [
+     "An assessment asks about everyday life: getting ready in the morning, eating, moving around, staying safe, managing money and appointments, and what help the person has now.",
+     "A navigator can explain why the questions are asked.",
+     "Make sure the family knows what they can ask for.",
+     "Preparing is not coaching."
+    ],
+    "evidence": "Write three plain-language questions you could use to help a family think through a real week before an assessment, such as what happens on the nights a helper is not there.",
+    "appliedNextStep": "Write three plain-language questions you could use to help a family think through a real week before an assessment, such as what happens on the nights a helper is not there."
+   },
+   "scenario": {
+    "context": "Practice case: Before an assessment, the parent tells the navigator and the peer supporter that the family plans to \"show we are doing fine,\" because they do not want the county to think they cannot care for their adult son.",
+    "prompt": "What should the navigator say?",
+    "options": [
+     {
+      "label": "\"That's your choice. Just answer however you feel comfortable.\"",
+      "response": "It respects the family's choice, but it leaves out why honest answers matter. The family may not know a fine-looking picture can mean less support.",
+      "recommended": false
+     },
+     {
+      "label": "\"You should say things are worse than they are, so he gets more hours.\"",
+      "response": "This is coaching toward an answer, and it could harm the family's trust and the fairness of the process. A navigator never scripts answers.",
+      "recommended": false
+     },
+     {
+      "label": "\"The assessment is how they learn what help might make life easier. Can we talk through a real week, including the hard nights, so you can decide what to share?\"",
+      "response": "This explains the purpose, respects the family's worry and helps them make an informed choice about what to share, in their own words.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "What might make a family hesitate to describe the hard parts of their week to someone from an agency? What would help them feel safer?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Preparing for the assessment",
+     "body": "<p>An assessment asks about everyday life: getting ready in the morning, eating, moving around, staying safe, managing money and appointments, and what help the person has now. For many families, these are private things they do not usually say out loud, especially to someone from the government. Some want to show that they are coping well. Others worry that saying too much will lead to the wrong kind of attention.</p><p>A navigator can explain why the questions are asked. The assessment is how the lead agency learns what support might help. If the answers describe only the good days, the plan may be built for the good days. Help the family think through a typical week before the assessment, including the hard days and the nights, and what happens when a helper is not available.</p><p>Make sure the family knows what they can ask for. They can ask for an interpreter. They can bring a person they trust. They can ask the assessor to repeat or explain a question, and they can say, \"I don't understand.\" A peer supporter, someone with lived experience of disability services, can be a powerful help here, because they have sat in the same chair.</p><p>Preparing is not coaching. A navigator should never tell a family what to say or suggest answers that make the person seem to need more or less than they do. The goal is an honest picture, in the family's own words. If the family is unsure how to describe something, help them find words for what actually happens, not words that sound right.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Help the family describe a real week, including the hard days, and know what they can ask for. Prepare them; never script their answers."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigating-disability-services-with-a-family-2.webp",
+     "alt": "The peer supporter, a man in a navy polo shirt, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The peer supporter and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Before an assessment, the parent tells the navigator and the peer supporter that the family plans to \"show we are doing fine,\" because they do not want the county to think they cannot care for their adult son.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write three plain-language questions you could use to help a family think through a real week before an assessment, such as what happens on the nights a helper is not there.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>What might make a family hesitate to describe the hard parts of their week to someone from an agency? What would help them feel safer?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigating-disability-services-with-a-family-2-check",
+     "question": "Which is the best description of a navigator's role before an assessment?",
+     "options": [
+      {
+       "text": "Tell the family which answers will lead to more services.",
+       "correct": false
+      },
+      {
+       "text": "Help the family understand the purpose and think through a real week, so they can describe it honestly in their own words.",
+       "correct": true
+      },
+      {
+       "text": "Fill out the assessment questions with the family ahead of time.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "A navigator prepares a family to take part fully and honestly. Suggesting answers, or filling in the assessment for them, turns preparation into coaching.",
+     "feedbackIncorrect": "A navigator prepares a family to take part fully and honestly. Suggesting answers, or filling in the assessment for them, turns preparation into coaching."
+    }
+   ],
+   "objectives": [
+    "Explain to a family what an assessment is for and why honest, specific answers matter.",
+    "Help a family think through daily life before the assessment, including the hard parts.",
+    "Tell a family they can bring support, ask for an interpreter and ask questions.",
+    "Avoid coaching a family toward particular answers."
+   ]
+  },
+  {
+   "id": "cn-navigating-disability-services-with-a-family-3",
+   "number": 3,
+   "title": "Informed choice in plain words",
+   "summary": "Explain what informed decision making includes under Minnesota law for people on disability waivers.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain what informed decision making includes under Minnesota law for people on disability waivers.",
+    "objectives": [
+     "Explain what informed decision making includes under Minnesota law for people on disability waivers.",
+     "Help a family ask for every available option, a chance to see options in person and time to decide.",
+     "Use plain-language questions that help a family compare options.",
+     "Recognize when a choice is being rushed, and help the family slow it down."
+    ],
+    "takeaways": [
+     "After the assessment, the person and family are offered options and asked to choose.",
+     "That list is a navigator's best friend.",
+     "Plain-language questions help families compare options.",
+     "Sometimes a choice gets rushed because a slot is open, a form is due or staff are busy."
+    ],
+    "evidence": "Turn the informed decision making list into five plain-language questions a family could take into a planning meeting.",
+    "appliedNextStep": "Turn the informed decision making list into five plain-language questions a family could take into a planning meeting."
+   },
+   "scenario": {
+    "context": "Practice case: The case manager gives the family a list of providers and asks them to choose one by Friday. The family tells the navigator they have never heard of any of them and do not know how to pick.",
+    "prompt": "What should the navigator help the family do?",
+    "options": [
+     {
+      "label": "Pick the provider closest to home, since they have to choose by Friday.",
+      "response": "Distance matters, but choosing only by distance under time pressure is not an informed choice. The family has not had a chance to compare.",
+      "recommended": false
+     },
+     {
+      "label": "Ask the case manager what the Friday deadline is for, whether they can visit one or two providers first and whether anyone on the list serves families in their language.",
+      "response": "This uses what the law says informed decision making should include: visits, culturally responsive options and enough time, and it checks what the deadline really is.",
+      "recommended": true
+     },
+     {
+      "label": "Tell the family to refuse all the options until better ones appear.",
+      "response": "Refusing everything may leave the person without services. The family can ask for more information without saying no to everything.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When you have made an important choice for yourself or your family, what information did you need before you felt ready?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Informed choice in plain words",
+     "body": "<p>After the assessment, the person and family are offered options and asked to choose. Minnesota law sets out what informed decision making should include for people using waiver services. Under Minnesota Statutes, section 256B.4905, subdivision 3a, the process should address, among other things, the person's own preferences and goals, the person's cultural needs and access to culturally responsive services and providers, presenting and discussing all available options, arranging visits or hands-on experiences, connecting with peers who have different arrangements, and allowing enough time to consider options before choosing.</p><p>That list is a navigator's best friend. A family who knows they can ask to visit a provider, talk with someone who has made a different choice or take time to think is in a much stronger position than a family handed a list and a deadline.</p><p>Plain-language questions help families compare options. What would a normal day look like with this choice? Who would come to the house, and could we meet them first? Does anyone there speak our language? What happens if it does not work out? Can we change our minds later, and how? Encourage the family to write the answers down, or offer to do it with them.</p><p>Sometimes a choice gets rushed because a slot is open, a form is due or staff are busy. A navigator can help the family say, kindly and clearly, that they need more time or more information. If there is a real deadline, ask what it is and what happens if it passes. Many deadlines have more room than they first appear to.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Families can ask to see all available options, visit, meet peers and take time to decide. A navigator helps them know they can ask."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigating-disability-services-with-a-family-3.webp",
+     "alt": "The case manager, a woman in a royal blue blouse, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The case manager and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The case manager gives the family a list of providers and asks them to choose one by Friday. The family tells the navigator they have never heard of any of them and do not know how to pick.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Turn the informed decision making list into five plain-language questions a family could take into a planning meeting.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When you have made an important choice for yourself or your family, what information did you need before you felt ready?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigating-disability-services-with-a-family-3-check",
+     "question": "Under Minnesota Statutes 256B.4905, subdivision 3a, which of these is part of informed decision making for waiver participants?",
+     "options": [
+      {
+       "text": "Choosing the first provider with an opening.",
+       "correct": false
+      },
+      {
+       "text": "Letting the case manager choose when the family is unsure.",
+       "correct": false
+      },
+      {
+       "text": "Arranging visits or hands-on experiences and allowing enough time to consider options before choosing.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "The statute lists visits or hands-on experiences, connecting with peers, discussing all available options, cultural needs and enough time to decide. The choice stays with the person.",
+     "feedbackIncorrect": "The statute lists visits or hands-on experiences, connecting with peers, discussing all available options, cultural needs and enough time to decide. The choice stays with the person."
+    }
+   ],
+   "objectives": [
+    "Explain what informed decision making includes under Minnesota law for people on disability waivers.",
+    "Help a family ask for every available option, a chance to see options in person and time to decide.",
+    "Use plain-language questions that help a family compare options.",
+    "Recognize when a choice is being rushed, and help the family slow it down."
+   ]
+  },
+  {
+   "id": "cn-navigating-disability-services-with-a-family-4",
+   "number": 4,
+   "title": "When services start, and what comes after",
+   "summary": "Help a family know what should happen after services are approved, and when to ask if it has not.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Help a family know what should happen after services are approved, and when to ask if it has not.",
+    "objectives": [
+     "Help a family know what should happen after services are approved, and when to ask if it has not.",
+     "Read notices and letters with a family, including deadlines and how to ask for a review or appeal.",
+     "Follow up with staff, with the family's agreement, when a step stalls.",
+     "Help a family keep a simple record of dates, contacts and next steps."
+    ],
+    "takeaways": [
+     "Approval is not the finish line.",
+     "A navigator can help the family know what should happen next and roughly when, and encourage them to ask if it does not.",
+     "Letters keep coming after services start, about renewals, changes and decisions.",
+     "Help the family keep a simple record: a notebook or a phone note with dates, names, phone numbers and what was said."
+    ],
+    "evidence": "Make a one-page template a family could use to record dates, contacts and next steps, and try it with one family who wants it.",
+    "appliedNextStep": "Make a one-page template a family could use to record dates, contacts and next steps, and try it with one family who wants it."
+   },
+   "scenario": {
+    "context": "Practice case: Six weeks after the family's services were approved, nobody has started. The parent tells the navigator they are embarrassed to call again because they have already called twice.",
+    "prompt": "What should the navigator do?",
+    "options": [
+     {
+      "label": "With the parent's agreement, call the case manager with the approval date and a specific question about the provider and start date, and note the answer in the family's record.",
+      "response": "This lifts the burden from the parent, asks a specific question that gets a real answer and builds the family's record.",
+      "recommended": true
+     },
+     {
+      "label": "Tell the parent to keep waiting, since these things take time.",
+      "response": "Some delays are normal, but six weeks with no word is worth a question. Waiting quietly can mean the case has stalled.",
+      "recommended": false
+     },
+     {
+      "label": "Find a provider for the family directly and tell them to start next week.",
+      "response": "Arranging services is not the navigator's role, and going around the case manager can cause problems with approval and payment.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "What makes it hard for families to call an agency a second or third time? How could you make it easier?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "When services start, and what comes after",
+     "body": "<p>Approval is not the finish line. After services are approved, a provider has to be found or confirmed, schedules set and paperwork completed. This is where many families quietly lose ground. Weeks pass, nobody calls and the family assumes something went wrong, or that they did something wrong.</p><p>A navigator can help the family know what should happen next and roughly when, and encourage them to ask if it does not. With the family's agreement, the navigator can also contact the case manager to find out where things stand. A short, specific question works best: The services were approved on this date. Has a provider been confirmed, and when should the family expect a call?</p><p>Letters keep coming after services start, about renewals, changes and decisions. Read them together. Find the date, what the letter asks the family to do and what happens if they do not. When a letter tells a family about a decision, look for the part that explains how to ask for a review or an appeal, and note the deadline. A navigator does not decide whether to appeal, but can make sure the family knows the option exists and the clock is running.</p><p>Help the family keep a simple record: a notebook or a phone note with dates, names, phone numbers and what was said. When something goes wrong, a record turns \"they never called us\" into a clear account that staff can act on. It also helps the family feel in charge of their own case, which is what navigation is for.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "After approval, help the family know what should happen next, read every letter together for dates and appeal rights, and keep a simple record."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigating-disability-services-with-a-family-4.webp",
+     "alt": "The navigator, a man in a sage shirt and glasses; the case manager, a woman in a royal blue blouse; and the peer supporter, a man in a navy polo shirt stand together in a bright studio.",
+     "caption": "The navigator, the case manager and the peer supporter."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Six weeks after the family's services were approved, nobody has started. The parent tells the navigator they are embarrassed to call again because they have already called twice.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Make a one-page template a family could use to record dates, contacts and next steps, and try it with one family who wants it.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>What makes it hard for families to call an agency a second or third time? How could you make it easier?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigating-disability-services-with-a-family-4-check",
+     "question": "A family receives a letter about a decision they disagree with. What is the navigator's most important first step?",
+     "options": [
+      {
+       "text": "Read the letter with the family, find the part about asking for a review or appeal and note the deadline.",
+       "correct": true
+      },
+      {
+       "text": "Decide for the family whether they should appeal.",
+       "correct": false
+      },
+      {
+       "text": "Set the letter aside until the next planning meeting.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Whether to appeal is the family's decision. The navigator's job is to make sure they understand the letter, know the option exists and do not miss the deadline.",
+     "feedbackIncorrect": "Whether to appeal is the family's decision. The navigator's job is to make sure they understand the letter, know the option exists and do not miss the deadline."
+    }
+   ],
+   "objectives": [
+    "Help a family know what should happen after services are approved, and when to ask if it has not.",
+    "Read notices and letters with a family, including deadlines and how to ask for a review or appeal.",
+    "Follow up with staff, with the family's agreement, when a step stalls.",
+    "Help a family keep a simple record of dates, contacts and next steps."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Navigating Disability Services with a Family: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Walk a family through first contact, assessment, informed choice and services starting, with plain-language questions for each step and a clear sense of where a navigator helps and where staff decide.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Make a one-page template a family could use to record dates, contacts and next steps, and try it with one family who wants it."
+  },
+  "sections": [
+   {
+    "heading": "First contact",
+    "items": [
+     "Find the one paper that matters now.",
+     "Explain the next step only, and write it down.",
+     "Point eligibility questions to the lead agency.",
+     "Mention free help: Disability Hub MN and, for coverage, MNsure navigators."
+    ]
+   },
+   {
+    "heading": "Before the assessment",
+    "items": [
+     "Explain why the questions are asked.",
+     "Talk through a real week, including hard days and nights.",
+     "Remind the family they can ask for an interpreter, bring support and ask questions.",
+     "Prepare them; never script answers."
+    ]
+   },
+   {
+    "heading": "Planning and choice",
+    "items": [
+     "Ask for all available options.",
+     "Ask about visits and talking with peers.",
+     "Ask what a deadline is for and what happens if it passes.",
+     "Ask whether options serve families in their language."
+    ]
+   },
+   {
+    "heading": "After approval",
+    "items": [
+     "Know what should happen next and when.",
+     "Follow up with the case manager, with the family's agreement.",
+     "Read every letter together for dates and appeal rights.",
+     "Keep a simple record of dates, names and what was said."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Make a one-page template a family could use to record dates, contacts and next steps, and try it with one family who wants it.",
+     "What makes it hard for families to call an agency a second or third time? How could you make it easier?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Minnesota Department of Human Services — MnCHOICES",
+   "note": "Describes MnCHOICES as Minnesota's assessment and support planning system used by counties, tribal nations and managed care organizations, which lets lead agencies do assessments and support planning in one application.",
+   "href": "https://www.dhs.state.mn.us/mnchoices/"
+  },
+  {
+   "title": "Minnesota Statutes 2025, section 256B.4905 — Home and Community-Based Services Policy Statement",
+   "note": "Subdivision 3a, Informed decision making, lists what the process must address for people using waiver services, including preferences and goals, cultural needs and culturally responsive services and providers, all available options, visits or hands-on experiences, connecting with peers and enough time to consider options.",
+   "href": "https://www.revisor.mn.gov/statutes/2025/2025-10-19%2012:22:57+00:00/cite/256B.4905/pdf"
+  },
+  {
+   "title": "Disability Hub MN",
+   "note": "Disability Hub MN describes itself as a free statewide resource network that helps people with disabilities solve problems and plan for the future.",
+   "href": "https://www.disabilityhubmn.org/"
+  },
+  {
+   "title": "MNsure — Find a Navigator",
+   "note": "MNsure-certified navigators give free help with applications, enrollment and renewals for Medical Assistance and MinnesotaCare, through community organizations.",
+   "href": "https://www.mnsure.org/help/find-assister/find-navigator.jsp"
+  },
+  {
+   "title": "Yali Pang and Dana V. Yarbrough — The Promising Practice of Cultural Brokering Support with Culturally Diverse Families of Children with Developmental Disabilities, Developmental Disabilities Network Journal (2023)",
+   "note": "Describes brokers acting as listeners, interpreters, educators, liaisons and mediators for families of children with developmental disabilities, and parents' high ratings of the service.",
+   "href": "https://digitalcommons.usu.edu/ddnj/vol3/iss1/7"
+  }
+ ]
+}

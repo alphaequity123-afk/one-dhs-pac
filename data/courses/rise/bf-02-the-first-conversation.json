@@ -1,0 +1,541 @@
+{
+ "id": "bf-02-the-first-conversation",
+ "title": "The first conversation",
+ "eyebrow": "Before it becomes formal · Course 2 of 7",
+ "reviewed": "2026-11-28",
+ "summary": "What to do in the first few minutes and the first few days, when someone brings you something or you take something to someone.",
+ "description": [
+  "The first conversation decides most of what follows. Not because people need it to go perfectly, but because they need it to happen, and then to be followed by something.",
+  "This course covers both sides: receiving a concern, and raising one. It assumes you have no authority you did not already have, and no process to put anyone into. Taking part is voluntary, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cw-everyday-norms.webp",
+  "alt": "Two colleagues talking at a table in a shared workspace."
+ },
+ "outcomes": [
+  "Hold a first conversation without solving, defending or investigating.",
+  "Capture what you were told accurately enough to act on it.",
+  "Say what happens next, and by when, even when you do not know the answer.",
+  "Open a conversation with someone you disagree with, in a way they can respond to.",
+  "Recognize when a first conversation has told you something that must go on."
+ ],
+ "sections": [
+  {
+   "title": "Receiving something",
+   "lessons": [
+    {
+     "id": "bf-02-1",
+     "title": "The first five minutes",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "When someone brings you a problem, three instincts arrive before you can think: solve it, defend the decision, or establish what really happened. All three are reasonable, and all three make the first conversation worse.",
+        "Solving too early means you are answering a problem you have only half heard. Defending means the person now has to argue before they have finished explaining. Investigating on the spot turns a conversation into an interview, and people stop talking when that happens."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "The job in the first five minutes is to understand what you are being told. Nothing else."
+      },
+      {
+       "kind": "twoColumn",
+       "columns": [
+        {
+         "heading": "What helps",
+         "text": "\"Tell me what happened.\" \"What did that mean for your work?\" \"What would a good outcome look like to you?\" Then say what you will do next."
+        },
+        {
+         "heading": "What does not",
+         "text": "\"I am sure they did not mean it.\" \"Have you tried talking to them?\" \"Is there anything you did that might have contributed?\" All three move the weight back onto the person who spoke."
+        }
+       ]
+      },
+      {
+       "kind": "accordion",
+       "heading": "Three instincts, and what to do with them",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "The urge to solve",
+         "body": "It comes from wanting to help, and it usually produces a fix for the wrong problem. Hold it. If a solution is obvious to you after two minutes, it is usually because you have substituted a familiar problem for the one being described. Ask one more question than feels necessary."
+        },
+        {
+         "title": "The urge to defend",
+         "body": "Especially strong if you made the decision being questioned. Defending is not wrong later; it is wrong now, because it ends the account. You can say: \"There was a reason, and I will explain it. First I want to hear the whole thing.\""
+        },
+        {
+         "title": "The urge to investigate",
+         "body": "Pressing for dates, witnesses and proof in the first conversation signals disbelief whether you mean it or not. Get enough to act. If the matter turns out to need a real inquiry, that inquiry belongs to people whose job it is, and your notes will be enough for them to start."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C5.webp",
+        "alt": "A supervisor, in this course.",
+        "role": "A supervisor"
+       },
+       "title": "\"Can I talk to you about something?\"",
+       "setup": "A case manager comes to their supervisor about a decision that changed how their work is reviewed. They are clearly uncomfortable raising it.",
+       "lines": [
+        {
+         "cast": 6,
+         "role": "A case manager",
+         "text": "I do not want to make this a big thing. It is just that the new review step means my work goes back twice before anything moves.",
+         "audio": "/learning-media/rise/bf-02-the-first-conversation/bf-02-1/line-5-0.mp3"
+        },
+        {
+         "cast": 5,
+         "role": "A supervisor",
+         "text": "That is worth knowing. Tell me how it actually runs, start to finish, and then I will tell you what I know about why it is there.",
+         "audio": "/learning-media/rise/bf-02-the-first-conversation/bf-02-1/line-5-1.mp3"
+        }
+       ],
+       "question": "Why did the supervisor hold back the explanation?",
+       "options": [
+        {
+         "text": "To avoid committing to anything.",
+         "feedback": "Nothing was being withheld. The explanation is coming; it is the order that matters."
+        },
+        {
+         "text": "So the person could finish their account before having to take in a justification.",
+         "feedback": "Yes. An explanation offered first turns the conversation into a defense, and the detail you needed never arrives.",
+         "best": true
+        },
+        {
+         "text": "Because supervisors should not explain decisions.",
+         "feedback": "They should. The point is sequence, not secrecy."
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Understand first. Solve, explain and verify later.",
+        "Ask one more question than feels necessary.",
+        "You can promise to explain without explaining yet."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Read what the policy asks of everyone, then notice how much of it is about how people are heard."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-02-the-first-conversation/bf-02-1/narration.mp3",
+      "seconds": 61,
+      "script": "The first five minutes.\n\nWhen someone brings you a problem, three instincts arrive before you can think: solve it, defend the decision, or establish what really happened. All three are reasonable, and all three make the first conversation worse.\n\nSolving too early means you are answering a problem you have only half heard. Defending means the person now has to argue before they have finished explaining. Investigating on the spot turns a conversation into an interview, and people stop talking when that happens.\n\nThe job in the first five minutes is to understand what you are being told. Nothing else.\n\nWhat helps: \"Tell me what happened.\" \"What did that mean for your work?\" \"What would a good outcome look like to you?\" Then say what you will do next.\n\nWhat does not: \"I am sure they did not mean it.\" \"Have you tried talking to them?\" \"Is there anything you did that might have contributed?\" All three move the weight back onto the person who spoke.\n\nTo keep in mind. Understand first. Solve, explain and verify later. Ask one more question than feels necessary. You can promise to explain without explaining yet."
+     }
+    },
+    {
+     "id": "bf-02-2",
+     "title": "Write it down, and say what happens next",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Two small acts prevent most escalation, and neither requires authority. Write down what you were told. Tell the person what happens next and when.",
+        "The writing matters because memory reshapes an account within days, usually in the direction of whoever is doing the remembering. The timeline matters because without one, silence is the only information the person has, and silence reads as refusal."
+       ]
+      },
+      {
+       "kind": "text",
+       "heading": "What to capture",
+       "paragraphs": [
+        "The date, who told you, and what they said in their words rather than your summary of it. What they said the effect on the work was. What they asked for, if they asked for anything. What you said you would do.",
+        "Keep it factual and keep it brief. You are writing so that you and they can rely on the same account in two weeks, not building a file on anyone."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "\"I do not know yet, and you will hear from me by Thursday\" is a complete and honest answer."
+      },
+      {
+       "kind": "tabs",
+       "heading": "Saying what happens next",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "When you know",
+         "body": "Say what you will do, who else needs to be involved, and when you will come back. Then come back on that day even if nothing has moved, because the message that nothing has moved is still the message that you did not forget."
+        },
+        {
+         "label": "When you do not know",
+         "body": "Say that, and give a date for the next contact rather than for the answer. People can wait a long time with a date. They cannot wait a week with nothing."
+        },
+        {
+         "label": "When it is not yours",
+         "body": "Say who it belongs with and whether you will pass it on or they will. Do not leave them to guess which of you is acting. More things fall down this gap than any other."
+        }
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C1.webp",
+        "alt": "A team lead, in this course.",
+        "role": "A team lead"
+       },
+       "title": "The handover that was not one",
+       "setup": "A team lead told a colleague that a workload issue was \"with the supervisor now.\" Three weeks later nobody has heard anything, and neither of them knows who was supposed to follow up.",
+       "lines": [
+        {
+         "cast": 2,
+         "role": "A program specialist",
+         "text": "I thought you were taking it. You said it was with the supervisor.",
+         "audio": "/learning-media/rise/bf-02-the-first-conversation/bf-02-2/line-4-0.mp3"
+        },
+        {
+         "cast": 1,
+         "role": "A team lead",
+         "text": "I said it badly. I passed it on and never said who would come back to you. That was mine to be clear about.",
+         "audio": "/learning-media/rise/bf-02-the-first-conversation/bf-02-2/line-4-1.mp3"
+        }
+       ],
+       "question": "What would have prevented this?",
+       "options": [
+        {
+         "text": "A formal referral process.",
+         "feedback": "No process was needed. One clear sentence about who acts next was."
+        },
+        {
+         "text": "Naming who would come back to them, and by when.",
+         "feedback": "Yes. \"With the supervisor now\" names a destination, not a responsibility. The gap between those two is where most of this is lost.",
+         "best": true
+        },
+        {
+         "text": "The colleague following up sooner.",
+         "feedback": "They might have, but the obligation to be clear sat with the person who passed it on."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "You have no answer yet and no idea when you will. What do you say?",
+       "options": [
+        {
+         "text": "Nothing until you have something useful."
+        },
+        {
+         "text": "That you do not know yet, and give a date when you will make contact again.",
+         "correct": true
+        },
+        {
+         "text": "That it is being looked at, without specifics."
+        }
+       ],
+       "right": "A date for contact is different from a date for the answer, and it is almost always available. Silence is the one option that reliably makes things worse.",
+       "wrong": "Waiting for something useful and offering a vague reassurance both leave the person with no information, which is what they will act on."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Write down what you were told, in their words, with the date.",
+        "Give a date for the next contact, not only for the answer.",
+        "When passing something on, name who comes back to them."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Pick one thing someone raised with you recently and send the message you owe them."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-02-the-first-conversation/bf-02-2/narration.mp3",
+      "seconds": 63,
+      "script": "Write it down, and say what happens next.\n\nTwo small acts prevent most escalation, and neither requires authority. Write down what you were told. Tell the person what happens next and when.\n\nThe writing matters because memory reshapes an account within days, usually in the direction of whoever is doing the remembering. The timeline matters because without one, silence is the only information the person has, and silence reads as refusal.\n\nWhat to capture.\n\nThe date, who told you, and what they said in their words rather than your summary of it. What they said the effect on the work was. What they asked for, if they asked for anything. What you said you would do.\n\nKeep it factual and keep it brief. You are writing so that you and they can rely on the same account in two weeks, not building a file on anyone.\n\n\"I do not know yet, and you will hear from me by Thursday\" is a complete and honest answer.\n\nTo keep in mind. Write down what you were told, in their words, with the date. Give a date for the next contact, not only for the answer. When passing something on, name who comes back to them."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Raising something",
+   "lessons": [
+    {
+     "id": "bf-02-3",
+     "title": "Taking it to the person",
+     "minutes": 9,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Going directly to the person is often the fastest route and almost always the one people dread. It helps to know that you are not required to, that it is not the only legitimate option, and that there is a way to open it that makes a useful reply likely.",
+        "The structure that works is plain: name the specific thing, say its effect on the work, ask a question, and stop. The most common mistake is not harshness. It is generality — a complaint about a pattern that gives the other person nothing to answer."
+       ]
+      },
+      {
+       "kind": "twoColumn",
+       "columns": [
+        {
+         "heading": "Hard to answer",
+         "text": "\"You always go around me.\" It describes a pattern and a character. There is no single thing to confirm, explain or change."
+        },
+        {
+         "heading": "Possible to answer",
+         "text": "\"The intake list changed on Tuesday and I found out from the county. Can we agree I hear about changes to that list first?\" One event, one effect, one request."
+        }
+       ]
+      },
+      {
+       "kind": "process",
+       "title": "Four sentences",
+       "intro": "This is the whole structure.",
+       "steps": [
+        {
+         "title": "The specific thing",
+         "body": "One event, recent enough to remember accurately. Not a summary of several."
+        },
+        {
+         "title": "The effect on the work",
+         "body": "What it cost: rework, a call you could not answer, a decision you made without information you needed. Keep it about the work, which is what you both have in common."
+        },
+        {
+         "title": "The question",
+         "body": "Ask something they can actually respond to. \"Was there a reason it changed?\" invites an explanation. \"Why do you keep doing this?\" invites a defense."
+        },
+        {
+         "title": "Stop",
+         "body": "Let them answer. The silence after the question is the part that does the work, and filling it is the commonest way to lose the conversation."
+        }
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C8.webp",
+        "alt": "A management analyst, in this course.",
+        "role": "A management analyst"
+       },
+       "title": "Two versions of the same opening",
+       "setup": "An analyst has been left out of a decision that changed their work. They draft two ways of raising it.",
+       "lines": [
+        {
+         "cast": 8,
+         "role": "A management analyst",
+         "text": "First try: you clearly do not think I need to be in these decisions.",
+         "audio": "/learning-media/rise/bf-02-the-first-conversation/bf-02-3/line-3-0.mp3"
+        },
+        {
+         "cast": 1,
+         "role": "A team lead",
+         "text": "Second try: the review order changed last week and I heard after the fact. Was there a reason? I would like to know before it changes again.",
+         "audio": "/learning-media/rise/bf-02-the-first-conversation/bf-02-3/line-3-1.mp3"
+        }
+       ],
+       "question": "Why is the second version more likely to work?",
+       "options": [
+        {
+         "text": "It is more polite.",
+         "feedback": "Politeness is not the difference, and the first version is not rude. The difference is that the second can be answered."
+        },
+        {
+         "text": "It names one event, its effect, and a question the other person can respond to.",
+         "feedback": "Yes. The first asks someone to defend their opinion of you. The second asks about a decision, which is a thing with reasons.",
+         "best": true
+        },
+        {
+         "text": "It avoids saying what the person wants.",
+         "feedback": "It says exactly what they want: to know before the next change."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "When it does not go well",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "They get defensive",
+         "body": "Common, and not the end of it. Say the thing that is true: you are not accusing them, you want to sort out one piece of process. If it stays heated, end it civilly and come back another day, or take it to a supervisor. One bad conversation is not a failed attempt."
+        },
+        {
+         "title": "They disagree about the facts",
+         "body": "Likely, and often both accounts are honest. You do not need agreement about the past to agree about the next time. Move to that: what will we each do when this comes up again?"
+        },
+        {
+         "title": "Nothing changes",
+         "body": "Then you have learned something useful and you have standing to take it further. Having tried directly is not a requirement, but it does make the next conversation shorter."
+        }
+       ]
+      },
+      {
+       "kind": "note",
+       "lead": "You never have to do this first.",
+       "text": "Going to the person is one option. Going to your supervisor, their supervisor, or the formal route is equally legitimate, and if what happened involves a protected class, the formal route is the right one."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Draft the four sentences for something small before you need them for something large."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-02-the-first-conversation/bf-02-3/narration.mp3",
+      "seconds": 64,
+      "script": "Taking it to the person.\n\nGoing directly to the person is often the fastest route and almost always the one people dread. It helps to know that you are not required to, that it is not the only legitimate option, and that there is a way to open it that makes a useful reply likely.\n\nThe structure that works is plain: name the specific thing, say its effect on the work, ask a question, and stop. The most common mistake is not harshness. It is generality — a complaint about a pattern that gives the other person nothing to answer.\n\nHard to answer: \"You always go around me.\" It describes a pattern and a character. There is no single thing to confirm, explain or change.\n\nPossible to answer: \"The intake list changed on Tuesday and I found out from the county. Can we agree I hear about changes to that list first?\" One event, one effect, one request.\n\nYou never have to do this first. Going to the person is one option. Going to your supervisor, their supervisor, or the formal route is equally legitimate, and if what happened involves a protected class, the formal route is the right one."
+     }
+    },
+    {
+     "id": "bf-02-4",
+     "title": "Knowledge check",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Five questions. Each explains why the answer fits. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What is the job in the first five minutes of receiving a concern?",
+       "options": [
+        {
+         "text": "Solve it."
+        },
+        {
+         "text": "Understand what you are being told.",
+         "correct": true
+        },
+        {
+         "text": "Establish whether it is true."
+        }
+       ],
+       "right": "Solving, explaining and verifying all come later. Each of them, done first, ends the account early.",
+       "wrong": "A fix built on half an account usually addresses the wrong problem, and verifying on the spot reads as disbelief."
+      },
+      {
+       "kind": "check",
+       "question": "You have no answer and no timeline for one. What do you tell the person?",
+       "options": [
+        {
+         "text": "Nothing yet."
+        },
+        {
+         "text": "That you do not know, and when you will be in contact again.",
+         "correct": true
+        },
+        {
+         "text": "That it is in hand."
+        }
+       ],
+       "right": "A contact date is nearly always available even when an answer is not, and it is what lets someone wait without concluding they were dismissed.",
+       "wrong": "Silence and vague reassurance leave the same impression, and it is the wrong one."
+      },
+      {
+       "kind": "check",
+       "question": "What makes an opening easy for the other person to answer?",
+       "options": [
+        {
+         "text": "Describing the pattern you have noticed over months."
+        },
+        {
+         "text": "One specific event, its effect on the work, and a question.",
+         "correct": true
+        },
+        {
+         "text": "Starting with what you think their motive is."
+        }
+       ],
+       "right": "A single event has reasons that can be explained. A pattern and a motive can only be denied.",
+       "wrong": "Generality is the usual reason these conversations go nowhere, even when everyone is well behaved."
+      },
+      {
+       "kind": "check",
+       "question": "You pass a concern to someone else. What must you say?",
+       "options": [
+        {
+         "text": "That it is with them now."
+        },
+        {
+         "text": "Who will come back to the person, and by when.",
+         "correct": true
+        },
+        {
+         "text": "Nothing; the handover is enough."
+        }
+       ],
+       "right": "Naming a destination is not naming a responsibility. The gap between the two is where most concerns are lost.",
+       "wrong": "\"It is with them now\" is exactly the sentence that produces three weeks of silence."
+      },
+      {
+       "kind": "check",
+       "question": "Must someone try talking to the person directly before raising it elsewhere?",
+       "options": [
+        {
+         "text": "Yes, that is the expected first step."
+        },
+        {
+         "text": "No. It is one option, and other routes are equally legitimate.",
+         "correct": true
+        },
+        {
+         "text": "Only if they are comfortable."
+        }
+       ],
+       "right": "Direct conversation is often effective and never required. Treating it as a precondition would turn this material into a barrier, which is the opposite of its purpose.",
+       "wrong": "Nothing here is a gate. For anything involving a protected class, the formal route is the right first step."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished course 2.",
+       "text": "The next course is about the step most often skipped: telling the person what happened to what they raised."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Keep the four sentences and the contact date. They are most of the practical content of this series."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-02-the-first-conversation/bf-02-4/narration.mp3",
+      "seconds": 13,
+      "script": "Knowledge check.\n\nFive questions. Each explains why the answer fits. There is no score.\n\nYou have finished course 2. The next course is about the step most often skipped: telling the person what happened to what they raised."
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct this series is built on."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Requires managers and supervisors to report allegations involving a protected class. The reason a first conversation sometimes ends in a referral rather than a plan."
+  },
+  {
+   "title": "U.S. Equal Employment Opportunity Commission, effectiveness of alternative dispute resolution in the federal sector",
+   "href": "https://www.eeoc.gov/federal-sector/reports/effectiveness-alternative-dispute-resolution-federal-sector",
+   "note": "Finds resolution markedly more likely early, and that employees and managers often judge the same process very differently. This course is written from the position of the person raising the concern."
+  }
+ ]
+}

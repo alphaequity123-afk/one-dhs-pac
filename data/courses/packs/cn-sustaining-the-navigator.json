@@ -1,0 +1,341 @@
+{
+ "id": "cn-sustaining-the-navigator",
+ "title": "Sustaining the Navigator",
+ "seriesLabel": "Cultural Navigation · Micro",
+ "summary": "Recognize the weight navigators carry, including secondary traumatic stress and boundary strain, and set the personal and organizational supports that help the work last.",
+ "duration": "About 24 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cn-sustaining-the-navigator.webp",
+  "alt": "Three people from the recurring cast, the navigator, supervisor and peer supporter, stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cn-sustaining-the-navigator/episode.mp3?v=6b7a10d72760",
+  "transcript": "Carrying It\n\nKelly: Navigators hear hard stories all day, often from their own community. That has a name: secondary traumatic stress. The National Child Traumatic Stress Network describes it as distress that comes from hearing about someone else's trauma.\n\nJohn: What does it look like?\n\nKelly: Exhaustion, trouble sleeping, hopelessness, getting cynical, avoiding the people you serve. And the risk goes up with things that fit this work: heavy caseloads, isolation, a lot of empathy and feeling unprepared.\n\nJohn: And then there's the phone. Community members calling at night, on weekends, at the grocery store.\n\nKelly: Boundary strain. Saying no can feel like letting your own people down. But a kind boundary protects the relationship. Something like, I want to help with this. I'm off now, so let's talk tomorrow at nine. If it's an emergency, call this number.\n\nJohn: Is this mostly on the navigator, then? Self-care?\n\nKelly: Most of it is on the organization. The fact sheet names balanced caseloads, flexible scheduling, ongoing training and supervision. Nobody can self-care their way out of a caseload that doubled.\n\nJohn: So if I supervise a navigator who's gone quiet and is missing follow-ups?\n\nKelly: Meet privately, say what you've noticed without labeling, ask how they're carrying it and look at the caseload together. And make sure they know about confidential help, like the Employee Assistance Program.\n\nJohn: Notice early, share the load and set boundaries kindly. That's how the work lasts.\n",
+  "seconds": 85.32,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Describe secondary traumatic stress and some of its common signs.",
+   "Name organizational supports that reduce secondary traumatic stress, such as balanced caseloads and supervision."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Choose one boundary sentence you could use with a community member after hours, and one organizational change you would ask your supervisor for."
+ },
+ "lessons": [
+  {
+   "id": "cn-sustaining-the-navigator-1",
+   "number": 1,
+   "title": "The weight navigators carry",
+   "summary": "Describe secondary traumatic stress and some of its common signs.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe secondary traumatic stress and some of its common signs.",
+    "objectives": [
+     "Describe secondary traumatic stress and some of its common signs.",
+     "Recognize risk factors that fit navigation work, such as heavy caseloads and isolation.",
+     "Describe boundary strain: being expected to be available to a community at all hours.",
+     "Notice early signs in yourself or a colleague without labeling anyone."
+    ],
+    "takeaways": [
+     "Navigators often hear hard stories: families in crisis, people afraid of the system, experiences of discrimination or loss.",
+     "The network's fact sheet lists signs such as hopelessness, avoiding the people you serve, anger and cynicism, trouble sleeping, chronic exhaustion and physical ailments.",
+     "Navigators also face boundary strain.",
+     "Noticing early helps."
+    ],
+    "evidence": "Write down one sign that tells you work is weighing on you, and one person you would talk to when you notice it.",
+    "appliedNextStep": "Write down one sign that tells you work is weighing on you, and one person you would talk to when you notice it."
+   },
+   "scenario": {
+    "context": "Practice case: The navigator has been taking calls from community members late at night and on weekends for months. Lately they feel exhausted, short-tempered with families and dread checking their phone.",
+    "prompt": "What would help most to start?",
+    "options": [
+     {
+      "label": "Keep answering every call, since the community depends on them.",
+      "response": "The commitment is real, but this pace is not sustainable, and the signs suggest it is already taking a toll.",
+      "recommended": false
+     },
+     {
+      "label": "Stop answering community calls entirely, without telling anyone.",
+      "response": "Pulling back is understandable, but doing it silently may leave families without a path for urgent needs and the navigator without support.",
+      "recommended": false
+     },
+     {
+      "label": "Talk with their supervisor about what they are noticing, and agree on hours, an after-hours message and where urgent calls should go.",
+      "response": "This names what is happening, gets support and sets boundaries that protect both the navigator and the families, with a clear path for urgent needs.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "What helps you notice when work is starting to weigh on you? Who would you tell?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "The weight navigators carry",
+     "body": "<p>Navigators often hear hard stories: families in crisis, people afraid of the system, experiences of discrimination or loss. Many navigators serve their own community, so those stories can feel personal. The National Child Traumatic Stress Network describes secondary traumatic stress as \"emotional duress that results when an individual hears about the firsthand trauma experiences of another.\"</p><p>The network's fact sheet lists signs such as hopelessness, avoiding the people you serve, anger and cynicism, trouble sleeping, chronic exhaustion and physical ailments. It also names risk factors, several of which fit navigation work closely: being highly empathetic, carrying a heavy caseload, being socially or organizationally isolated, having unresolved personal trauma and feeling unprepared because of too little training.</p><p>Navigators also face boundary strain. Community members may call at night or on weekends, stop them at the grocery store or a place of worship, or expect them to fix things they have no power over. Saying no can feel like letting down their own people. Over time, being always available can wear down even the most committed navigator.</p><p>Noticing early helps. These signs are common responses to hard work, not personal failings or diagnoses. If you see them in yourself, take them seriously. If you supervise a navigator, ask about the work and how it is landing, rather than labeling the person. A simple, private \"How are you carrying all this?\" can open the door.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Hearing hard stories, often from your own community, has a cost. Notice the signs early, in yourself and others, without labeling anyone."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Secondary traumatic stress",
+       "back": "Emotional distress from hearing about another person's firsthand trauma."
+      },
+      {
+       "front": "Risk factors",
+       "back": "High empathy, heavy caseloads, isolation, unresolved personal trauma and too little training."
+      },
+      {
+       "front": "Boundary strain",
+       "back": "Being expected to be available to a community at all hours."
+      },
+      {
+       "front": "Organizational supports",
+       "back": "Balanced caseloads, flexible scheduling, ongoing training and supervision."
+      },
+      {
+       "front": "A kind boundary",
+       "back": "\"I want to help. I'm off now, so let's talk tomorrow at nine. If it's an emergency, call this number.\""
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-sustaining-the-navigator-1.webp",
+     "alt": "The navigator, a man in a sage shirt and glasses, stands in a bright studio.",
+     "caption": "The navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The navigator has been taking calls from community members late at night and on weekends for months. Lately they feel exhausted, short-tempered with families and dread checking their phone.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write down one sign that tells you work is weighing on you, and one person you would talk to when you notice it.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>What helps you notice when work is starting to weigh on you? Who would you tell?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-sustaining-the-navigator-1-check",
+     "question": "What is secondary traumatic stress?",
+     "options": [
+      {
+       "text": "Emotional distress that results from hearing about another person's firsthand trauma.",
+       "correct": true
+      },
+      {
+       "text": "A diagnosis that means someone should stop doing navigation work.",
+       "correct": false
+      },
+      {
+       "text": "Stress that only affects people who are new to the job.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The National Child Traumatic Stress Network describes it as emotional duress from hearing about others' trauma. It is a common response to the work, not a verdict on a person. The fact sheet notes that longer experience is protective, and that feeling unprepared because of too little training raises the risk.",
+     "feedbackIncorrect": "The National Child Traumatic Stress Network describes it as emotional duress from hearing about others' trauma. It is a common response to the work, not a verdict on a person. The fact sheet notes that longer experience is protective, and that feeling unprepared because of too little training raises the risk."
+    }
+   ],
+   "objectives": [
+    "Describe secondary traumatic stress and some of its common signs.",
+    "Recognize risk factors that fit navigation work, such as heavy caseloads and isolation.",
+    "Describe boundary strain: being expected to be available to a community at all hours.",
+    "Notice early signs in yourself or a colleague without labeling anyone."
+   ]
+  },
+  {
+   "id": "cn-sustaining-the-navigator-2",
+   "number": 2,
+   "title": "Supports that help the work last",
+   "summary": "Name organizational supports that reduce secondary traumatic stress, such as balanced caseloads and supervision.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Name organizational supports that reduce secondary traumatic stress, such as balanced caseloads and supervision.",
+    "objectives": [
+     "Name organizational supports that reduce secondary traumatic stress, such as balanced caseloads and supervision.",
+     "Name personal practices that help, such as rest, peer support and clear boundaries.",
+     "Use simple words to set a boundary with a community member kindly.",
+     "Know where to turn for confidential support."
+    ],
+    "takeaways": [
+     "The most important supports come from the organization, not the individual.",
+     "Good supervision includes time to talk about how the work is landing, not only what got done.",
+     "Personal practices matter as well.",
+     "Know where confidential support is."
+    ],
+    "evidence": "Choose one boundary sentence you could use with a community member after hours, and one organizational change you would ask your supervisor for.",
+    "appliedNextStep": "Choose one boundary sentence you could use with a community member after hours, and one organizational change you would ask your supervisor for."
+   },
+   "scenario": {
+    "context": "Practice case: The supervisor notices the navigator has become withdrawn in meetings and has missed several follow-ups, which is unlike them. The navigator's caseload has nearly doubled in three months.",
+    "prompt": "What should the supervisor do first?",
+    "options": [
+     {
+      "label": "Meet privately, say what they have noticed without labeling, ask how the navigator is doing and look together at the caseload and what support would help.",
+      "response": "This opens a caring, private conversation and addresses the conditions the supervisor controls, such as caseload and support.",
+      "recommended": true
+     },
+     {
+      "label": "Address the missed follow-ups as a performance problem.",
+      "response": "The missed follow-ups matter, but treating them only as performance misses the likely cause: a caseload that doubled.",
+      "recommended": false
+     },
+     {
+      "label": "Tell the navigator to take care of themselves and leave it there.",
+      "response": "Encouraging self-care is kind, but it puts the whole burden on the navigator and leaves the doubled caseload in place.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Which support would make the biggest difference for you or your team right now: caseload, schedule, supervision, peers or rest?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Supports that help the work last",
+     "body": "<p>The most important supports come from the organization, not the individual. The National Child Traumatic Stress Network's fact sheet names organizational strategies such as a balanced caseload, flexible scheduling and ongoing skills training, alongside supervision and peer support. A navigator cannot self-care their way out of an impossible caseload. Supervisors and managers can change the conditions.</p><p>Good supervision includes time to talk about how the work is landing, not only what got done. Some programs use reflective supervision, where the supervisor helps the worker think through hard cases and their own reactions. Peer support helps too: other navigators understand the work in a way most colleagues cannot.</p><p>Personal practices matter as well. The fact sheet mentions exercise, good nutrition, rest and stress reduction, and having someone who checks in with you about your own self-care. Clear boundaries are part of this. A navigator might say, \"I want to help with this. I'm off work now, so let's talk tomorrow at nine. If it's an emergency, call this number.\" Kind, clear words protect the relationship and the navigator.</p><p>Know where confidential support is. State employees and many other workers have an Employee Assistance Program. A health care provider, a faith leader or a trusted friend can also help. Reaching out is part of doing this work well for a long time, and it is a strength, not a weakness.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Organizations carry most of the responsibility: caseloads, schedules, training and supervision. Navigators add rest, peer support, clear boundaries and confidential help when they need it."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-sustaining-the-navigator-2.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The supervisor and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The supervisor notices the navigator has become withdrawn in meetings and has missed several follow-ups, which is unlike them. The navigator's caseload has nearly doubled in three months.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Choose one boundary sentence you could use with a community member after hours, and one organizational change you would ask your supervisor for.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Which support would make the biggest difference for you or your team right now: caseload, schedule, supervision, peers or rest?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-sustaining-the-navigator-2-check",
+     "question": "According to the National Child Traumatic Stress Network fact sheet, which is an organizational strategy against secondary traumatic stress?",
+     "options": [
+      {
+       "text": "Asking staff to handle their stress on their own time.",
+       "correct": false
+      },
+      {
+       "text": "Creating a balanced caseload, along with flexible scheduling and ongoing training.",
+       "correct": true
+      },
+      {
+       "text": "Increasing caseloads so staff stay busy and distracted.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The fact sheet names balanced caseloads, flexible scheduling and ongoing skills training as organizational strategies, alongside supervision and individual self-care.",
+     "feedbackIncorrect": "The fact sheet names balanced caseloads, flexible scheduling and ongoing skills training as organizational strategies, alongside supervision and individual self-care."
+    }
+   ],
+   "objectives": [
+    "Name organizational supports that reduce secondary traumatic stress, such as balanced caseloads and supervision.",
+    "Name personal practices that help, such as rest, peer support and clear boundaries.",
+    "Use simple words to set a boundary with a community member kindly.",
+    "Know where to turn for confidential support."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Sustaining the Navigator: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Recognize the weight navigators carry, including secondary traumatic stress and boundary strain, and set the personal and organizational supports that help the work last.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Choose one boundary sentence you could use with a community member after hours, and one organizational change you would ask your supervisor for."
+  },
+  "sections": [
+   {
+    "heading": "Notice",
+    "items": [
+     "Exhaustion, trouble sleeping, dread of the phone.",
+     "Hopelessness, cynicism or avoiding the people you serve.",
+     "Ask, privately: How are you carrying all this?"
+    ]
+   },
+   {
+    "heading": "For supervisors",
+    "items": [
+     "Check caseloads and spread them fairly.",
+     "Allow flexible scheduling where possible.",
+     "Make time in supervision for how the work is landing.",
+     "Connect navigators with each other."
+    ]
+   },
+   {
+    "heading": "For navigators",
+    "items": [
+     "Set work hours and an after-hours message.",
+     "Agree where urgent calls should go.",
+     "Rest, move and eat well.",
+     "Use your Employee Assistance Program or another trusted source of support."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Choose one boundary sentence you could use with a community member after hours, and one organizational change you would ask your supervisor for.",
+     "Which support would make the biggest difference for you or your team right now: caseload, schedule, supervision, peers or rest?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "National Child Traumatic Stress Network — Secondary Traumatic Stress: A Fact Sheet for Child-Serving Professionals (2011)",
+   "note": "Defines secondary traumatic stress and lists signs, risk factors and individual and organizational strategies, including supervision, balanced caseloads, flexible scheduling, ongoing training, rest and a self-care accountability partner.",
+   "href": "https://www.nctsn.org/sites/default/files/resources/fact-sheet/secondary_traumatic_stress_child_serving_professionals.pdf"
+  },
+  {
+   "title": "C3 Project — Community Health Worker Roles and Scope of Practice (2018), as published by Wayne State University",
+   "note": "Lists cultural mediation, advocacy and outreach among community health worker roles, the kinds of work that bring navigators close to people's hardest experiences.",
+   "href": "https://www.c3council.org/resources?pgid=m0ufzxlh-f1ace223-1684-4a9d-b08c-bf4ddbac4a7e"
+  }
+ ]
+}

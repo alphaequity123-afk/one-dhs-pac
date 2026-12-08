@@ -1,0 +1,580 @@
+{
+ "id": "cpn-05-building-cultures-of-belonging",
+ "title": "Building Cultures of Belonging",
+ "seriesLabel": "Culture, Power, and Organizational Norms · Module 5 of 6",
+ "summary": "Use the belonging lens from Okun's framework, alongside research on psychological safety, to make speaking up, honest conversation, listening and nuance part of ordinary practice inside teams and with communities.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/generated/cpn-05-building-cultures-of-belonging.jpg",
+  "alt": "Coworkers of several backgrounds laugh together while sharing homemade lunch dishes around a table in an office break room."
+ },
+ "learning": {
+  "objectives": [
+   "Explain team psychological safety as a shared belief about interpersonal risk, as Amy Edmondson defined it.",
+   "Describe how a norm of comfort can steer a team away from concerns that are hard to hear.",
+   "Recognize common defensive responses to feedback, such as explaining intent, citing effort or questioning the messenger.",
+   "Recognize either/or framing in team decisions and in work with communities."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Pick one belonging routine to try for a month, such as collecting written input before meetings or rotating facilitation. Before you start, write down what you expect it to change, such as who contributes or what the team learns. At the end of the month, compare what happened with what you expected, and decide whether to keep, adjust or drop the routine."
+ },
+ "lessons": [
+  {
+   "id": "cpn-05-building-cultures-of-belonging-1",
+   "number": 1,
+   "title": "Fear, silence and the conditions for speaking up",
+   "summary": "Explain team psychological safety as a shared belief about interpersonal risk, as Amy Edmondson defined it.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain team psychological safety as a shared belief about interpersonal risk, as Amy Edmondson defined it.",
+    "objectives": [
+     "Explain team psychological safety as a shared belief about interpersonal risk, as Amy Edmondson defined it.",
+     "Recognize how fear can show up in a team or community setting as silence, softened concerns or late bad news.",
+     "Distinguish psychological safety from comfort, agreement or lower standards.",
+     "Plan one routine behavior that makes it easier for others to raise a concern."
+    ],
+    "takeaways": [
+     "Okun's framework names fear among the patterns that can become normal in organizations, and the updated version gives it more attention than the original list did.",
+     "Amy Edmondson's 1999 study of 51 work teams in a manufacturing company introduced the idea of team psychological safety, defined as \"a shared belief held by members of a team that the team is safe for interpersonal risk taking.\" In that study, psychological safety predicted team learning behavior, and learning behavior helped explain the link between safety and team performance.",
+     "Psychological safety is not the same as comfort, since a team can be warm and still avoid hard topics, and a team can disagree sharply and still be safe, because people trust that disagreement will not be held against them.",
+     "Belonging also reaches beyond the team."
+    ],
+    "evidence": "At your next meeting where a draft or plan is reviewed, ask one specific invitation question, such as \"What might we be missing for the people who receive this?\" When someone answers, thank them before responding to the content, and let them know later what happened with their point.",
+    "appliedNextStep": "At your next meeting where a draft or plan is reviewed, ask one specific invitation question, such as \"What might we be missing for the people who receive this?\" When someone answers, thank them before responding to the content, and let them know later what happened with their point."
+   },
+   "scenario": {
+    "context": "Practice case: During a team review of a revised service notice, the newer colleague notices that the notice tells people to respond within 10 days while the enclosed form says 14. The draft came from the supervisor, and the meeting is running late. The newer colleague says nothing in the meeting. Afterward, the newer colleague mentions the mismatch to the case manager and adds that it did not seem like the right moment to question the supervisor's draft in front of everyone.",
+    "prompt": "What is the most useful response from the case manager?",
+    "options": [
+     {
+      "label": "Correct the dates quietly so that the newer colleague does not have to raise the issue at all.",
+      "response": "The error gets fixed, but the team learns nothing about why a clear catch went unspoken, and the newer colleague's contribution stays invisible.",
+      "recommended": false
+     },
+     {
+      "label": "Tell the newer colleague that the meeting was the right place to speak up and that they should be braver next time.",
+      "response": "This places the whole burden on the person with the least standing. Courage matters, but the conditions that made the meeting feel risky stay the same.",
+      "recommended": false
+     },
+     {
+      "label": "Thank the newer colleague, offer to raise the catch with the supervisor together, and later suggest that draft reviews open by asking what the team sees that the author missed.",
+      "response": "This credits the catch, offers a lower-risk way to raise it, and points to a routine the supervisor controls that invites the next correction during the meeting itself.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately recall a time you noticed something at work and waited to mention it, or use the practice case. What did you expect would happen if you spoke up, and what would have made it easier?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Fear, silence and the conditions for speaking up",
+     "body": "<p>Okun's framework names fear among the patterns that can become normal in organizations, and the updated version gives it more attention than the original list did. In this pathway, fear is the first belonging question. When people expect that raising a problem will cost them standing, a working relationship or a future opportunity, they tend to stay quiet, and the team loses information it needs. Silence rarely looks like fear from the outside; it can look like a quiet meeting, a serious concern framed as a small question, an error that surfaces only after a notice has gone out, or a community partner who stops attending without saying why. None of those signs proves that fear is at work, but each one is worth noticing.</p><p>Amy Edmondson's 1999 study of 51 work teams in a manufacturing company introduced the idea of team psychological safety, defined as \"a shared belief held by members of a team that the team is safe for interpersonal risk taking.\" In that study, psychological safety predicted team learning behavior, and learning behavior helped explain the link between safety and team performance. Interpersonal risk is the important phrase: asking a question that shows you do not know something, pointing out an error in a supervisor's draft, or saying that a process seems to work less well for some families are all risks to how others see you. A research summary from the federal Agency for Healthcare Research and Quality describes hierarchy and authoritarian leadership, in which leaders devalue ideas from team members, as barriers to psychological safety. It describes inclusive leader behavior, such as encouraging input, explaining key decisions and admitting uncertainty, as associated with greater safety. Most of that research comes from health care teams, so read it as a strong signal about teams in general rather than a finding about DSD.</p><p>Psychological safety is not the same as comfort, since a team can be warm and still avoid hard topics, and a team can disagree sharply and still be safe, because people trust that disagreement will not be held against them. Safety also does not lower standards. The same research summary notes that high psychological safety can bring its own problems, such as a decision maker receiving more input than they can use, which is a reminder that safety is a condition for good work rather than a substitute for clear expectations and decisions. DSD's work has real consequences for people with disabilities and their families, so standards stay high. The point is that people can tell the truth about how the work is going.</p><p>Belonging also reaches beyond the team. When DSD staff work with self-advocates, families, providers, and county or Tribal partners, the risk of speaking up is often unequal. A person who relies on a service, or an organization that depends on a contract, may weigh what candor could cost. Staff cannot erase that difference, but they can name it, offer more than one way to give input, including written and, where appropriate, anonymous options, and show what happened with what people said. Inside a team, the most telling signals are routine: who is asked first, how a leader responds to the first piece of bad news, and whether the person who raised a concern ever hears what came of it. A concern about discrimination, harassment or retaliation is different from a team practice; it goes to Human Resources or the DHS Equal Opportunity and Access Division.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Psychological safety is a shared belief that a team is safe for interpersonal risk. It grows from routine responses to questions, errors and bad news, and it is not the same as comfort or lower standards."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Team psychological safety",
+       "back": "A shared belief held by members of a team that the team is safe for interpersonal risk taking (Edmondson, 1999)."
+      },
+      {
+       "front": "Interpersonal risk",
+       "back": "Speaking up in ways that could affect how others see you, such as asking a question, admitting an error or questioning a leader's draft."
+      },
+      {
+       "front": "Fear (belonging lens)",
+       "back": "When people expect speaking up to cost them, silence follows. Watch how the team responds to questions, errors and bad news."
+      },
+      {
+       "front": "Right to comfort (belonging lens)",
+       "back": "Keeping a conversation comfortable for the people with the most say becomes more important than the concern raised. The alternative is a courageous conversation."
+      },
+      {
+       "front": "Clear is kind",
+       "back": "Brené Brown's phrase for leadership candor: comforting half-truths and unstated expectations feel gentle but leave people without what they need."
+      },
+      {
+       "front": "Receiving feedback",
+       "back": "Thank, ask, reflect back, then share context and a next step. Tell the person what happened with what they raised."
+      },
+      {
+       "front": "Either/or thinking and nuance",
+       "back": "Name the tension, look for a way to honor both values, and ask the people affected rather than guessing what a group thinks."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: During a team review of a revised service notice, the newer colleague notices that the notice tells people to respond within 10 days while the enclosed form says 14. The draft came from the supervisor, and the meeting is running late. The newer colleague says nothing in the meeting. Afterward, the newer colleague mentions the mismatch to the case manager and adds that it did not seem like the right moment to question the supervisor's draft in front of everyone.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>At your next meeting where a draft or plan is reviewed, ask one specific invitation question, such as \"What might we be missing for the people who receive this?\" When someone answers, thank them before responding to the content, and let them know later what happened with their point.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately recall a time you noticed something at work and waited to mention it, or use the practice case. What did you expect would happen if you spoke up, and what would have made it easier?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cpn-05-building-cultures-of-belonging-1-check",
+     "question": "Which statement best matches Edmondson's definition of team psychological safety?",
+     "options": [
+      {
+       "text": "Team members share a belief that it is safe to take interpersonal risks, such as admitting an error or asking a question.",
+       "correct": true
+      },
+      {
+       "text": "Everyone on the team feels comfortable and the team avoids conflict.",
+       "correct": false
+      },
+      {
+       "text": "The team has agreed to relax its standards so that no one feels pressure.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Edmondson defined psychological safety as a shared belief that the team is safe for interpersonal risk taking. It concerns what people expect will happen when they speak up. It does not mean the absence of conflict, and it does not mean lower standards.",
+     "feedbackIncorrect": "Edmondson defined psychological safety as a shared belief that the team is safe for interpersonal risk taking. It concerns what people expect will happen when they speak up. It does not mean the absence of conflict, and it does not mean lower standards."
+    }
+   ],
+   "objectives": [
+    "Explain team psychological safety as a shared belief about interpersonal risk, as Amy Edmondson defined it.",
+    "Recognize how fear can show up in a team or community setting as silence, softened concerns or late bad news.",
+    "Distinguish psychological safety from comfort, agreement or lower standards.",
+    "Plan one routine behavior that makes it easier for others to raise a concern."
+   ]
+  },
+  {
+   "id": "cpn-05-building-cultures-of-belonging-2",
+   "number": 2,
+   "title": "From a right to comfort to courageous conversations",
+   "summary": "Describe how a norm of comfort can steer a team away from concerns that are hard to hear.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Describe how a norm of comfort can steer a team away from concerns that are hard to hear.",
+    "objectives": [
+     "Describe how a norm of comfort can steer a team away from concerns that are hard to hear.",
+     "Distinguish discomfort in a conversation from treatment that is harmful or calls for a formal report.",
+     "Use the idea that clear is kind to plan a direct, respectful conversation.",
+     "Prepare a conversation that names an observation, its effect and a specific request."
+    ],
+    "takeaways": [
+     "Okun's framework lists a right to comfort among its characteristics.",
+     "Brené Brown's leadership research, summarized in an excerpt adapted from the book Dare to Lead, reports that the leaders interviewed for it ranked avoiding tough conversations, including giving honest and productive feedback, as the greatest barrier to courage in their organizations.",
+     "A courageous conversation is not a confrontational one.",
+     "With communities, the comfort question often becomes a choice about what to share."
+    ],
+    "evidence": "Choose one conversation you have been putting off. Write it in three sentences: what you observed, the effect it has on the work or on people, and the specific request you are making. Add one open question that invites the other person's view, then set a date to have the conversation.",
+    "appliedNextStep": "Choose one conversation you have been putting off. Write it in three sentences: what you observed, the effect it has on the work or on people, and the specific request you are making. Add one open question that invites the other person's view, then set a date to have the conversation."
+   },
+   "scenario": {
+    "context": "Practice case: At a quarterly meeting with county partners, the community partner reports that several families who use interpreters have told county staff that DSD's new online feedback form does not seem meant for them. The program manager feels the room tense. A colleague suggests thanking the community partner and moving to the next agenda item, since the form was approved last month and the meeting is short on time.",
+    "prompt": "What should the program manager do?",
+    "options": [
+     {
+      "label": "Stay with the concern for a few minutes, ask what families said about the form, say plainly what can and cannot change now, and set a date to follow up.",
+      "response": "This accepts some discomfort to learn what the concern actually is, stays honest about limits, and commits to a next step that the partner can hold the team to.",
+      "recommended": true
+     },
+     {
+      "label": "Thank the community partner and move on, then look at the form privately if there is time later.",
+      "response": "Moving on protects the comfort of the meeting at the cost of the concern. Partners learn that raising a problem in this setting leads nowhere.",
+      "recommended": false
+     },
+     {
+      "label": "Explain how much work went into the form and that it was reviewed for accessibility before approval.",
+      "response": "The effort and the review may both be real, but leading with them answers a question no one asked. It signals defense rather than interest in what families experienced.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately consider a topic at work that tends to get postponed or softened, or use the practice case. Whose comfort does the postponing protect, and what does it cost the people who raised it?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "From a right to comfort to courageous conversations",
+     "body": "<p>Okun's framework lists a right to comfort among its characteristics. In this pathway, it points to a familiar pattern: keeping a conversation comfortable, especially for the people with the most say, becomes more important than dealing with what someone has raised. The pattern rarely announces itself. It sounds like \"let's take that offline\" when offline never comes, a concern about race or disability recast as a question of tone, or a hard agenda item moved to next month for the third time. Over time, people learn which subjects are welcome and which ones cost something to bring up. The people who carry that cost most often are those whose experience differs from the group that sets the norms.</p><p>Brené Brown's leadership research, summarized in an excerpt adapted from the book Dare to Lead, reports that the leaders interviewed for it ranked avoiding tough conversations, including giving honest and productive feedback, as the greatest barrier to courage in their organizations. More than half pointed to a cultural norm of being \"nice and polite\" that is used as a reason to avoid those conversations. Brown's phrase \"clear is kind, unclear is unkind\" describes the alternative. Comforting half-truths and expectations that were never stated may feel gentle in the moment, but they leave people without what they need, and holding someone accountable for an expectation no one made clear is its own kind of unkindness. Brown's work draws on interviews and practice rather than controlled trials, so treat it as a useful frame for leaders rather than a measured effect.</p><p>A courageous conversation is not a confrontational one. It names something observable, describes its effect on the work or on people, and asks for something specific, while staying curious about what the other person sees. Discomfort is often part of it, and discomfort is not the same as harm. A colleague who feels uneasy on hearing that a meeting practice leaves out families who need interpreters is being asked to learn, not being attacked. A colleague who is demeaned, threatened or harassed is in a different situation. That belongs with a supervisor, Human Resources or the DHS Equal Opportunity and Access Division, not with a team conversation. Keeping that line clear protects both the learning and the people involved.</p><p>With communities, the comfort question often becomes a choice about what to share. A team may hesitate to tell an advisory group that its recommendation cannot be adopted, or may describe a change in softer terms than the facts support. People usually notice. Saying plainly what was decided, what limits applied and what remains open treats partners as capable adults and makes the next conversation easier to trust. Inside a team, leaders can make courageous conversations more ordinary by placing the hard item early on the agenda, sending it ahead so people can prepare, and being the first to name a concern about their own work. None of that makes the conversation comfortable, but it does make honest conversation expected rather than exceptional.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Comfort is not the goal of a conversation about how the work affects people. Clear, specific and respectful candor treats colleagues and partners as capable adults, while demeaning or threatening treatment goes to the responsible office."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: At a quarterly meeting with county partners, the community partner reports that several families who use interpreters have told county staff that DSD's new online feedback form does not seem meant for them. The program manager feels the room tense. A colleague suggests thanking the community partner and moving to the next agenda item, since the form was approved last month and the meeting is short on time.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Choose one conversation you have been putting off. Write it in three sentences: what you observed, the effect it has on the work or on people, and the specific request you are making. Add one open question that invites the other person's view, then set a date to have the conversation.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately consider a topic at work that tends to get postponed or softened, or use the practice case. Whose comfort does the postponing protect, and what does it cost the people who raised it?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cpn-05-building-cultures-of-belonging-2-check",
+     "question": "Which situation belongs with a supervisor, Human Resources or the DHS Equal Opportunity and Access Division rather than with a team conversation?",
+     "options": [
+      {
+       "text": "A colleague feels uneasy after hearing that a meeting format leaves some families out.",
+       "correct": false
+      },
+      {
+       "text": "A colleague is repeatedly demeaned or threatened because of their disability.",
+       "correct": true
+      },
+      {
+       "text": "Two colleagues disagree about whether a notice is written plainly enough.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Discomfort while learning is part of honest conversation and can be worked through within the team. Demeaning or threatening treatment based on disability, race or another protected trait is a possible conduct concern, and it goes to the responsible office.",
+     "feedbackIncorrect": "Discomfort while learning is part of honest conversation and can be worked through within the team. Demeaning or threatening treatment based on disability, race or another protected trait is a possible conduct concern, and it goes to the responsible office."
+    }
+   ],
+   "objectives": [
+    "Describe how a norm of comfort can steer a team away from concerns that are hard to hear.",
+    "Distinguish discomfort in a conversation from treatment that is harmful or calls for a formal report.",
+    "Use the idea that clear is kind to plan a direct, respectful conversation.",
+    "Prepare a conversation that names an observation, its effect and a specific request."
+   ]
+  },
+  {
+   "id": "cpn-05-building-cultures-of-belonging-3",
+   "number": 3,
+   "title": "Defensiveness, listening and receiving feedback",
+   "summary": "Recognize common defensive responses to feedback, such as explaining intent, citing effort or questioning the messenger.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Recognize common defensive responses to feedback, such as explaining intent, citing effort or questioning the messenger.",
+    "objectives": [
+     "Recognize common defensive responses to feedback, such as explaining intent, citing effort or questioning the messenger.",
+     "Use listening steps that separate understanding a concern from agreeing with all of it.",
+     "Respond to feedback from a colleague or community partner in a way that keeps the conversation open.",
+     "Close the loop by telling people what happened with their feedback."
+    ],
+    "takeaways": [
+     "Defensiveness appears in Okun's list and in this pathway's belonging lens because it is one of the quickest ways a concern disappears, yet it is also an ordinary human reaction.",
+     "The Agency for Healthcare Research and Quality's guide to creating psychological safety in teams gives plain advice that transfers well to DSD work.",
+     "Defensiveness can also be organizational.",
+     "The step that most often goes missing is the last one: telling people what happened."
+    ],
+    "evidence": "The next time you receive feedback, practice the four steps: thank, ask, reflect back, then respond. Within two weeks, send the person a short note about what happened with what they raised, even if the answer is that nothing has changed yet and when you expect to know more.",
+    "appliedNextStep": "The next time you receive feedback, practice the four steps: thank, ask, reflect back, then respond. Within two weeks, send the person a short note about what happened with what they raised, even if the answer is that nothing has changed yet and when you expect to know more."
+   },
+   "scenario": {
+    "context": "Practice case: After a listening session on respite services, the community partner emails the program manager to say that several parents left early because the session was held on a weekday afternoon and the materials arrived the night before. The program manager starts drafting a reply explaining that the room was the only one available and that the materials were held up in review.",
+    "prompt": "What should the reply do first?",
+    "options": [
+     {
+      "label": "Explain the room and review constraints in detail, so the partner understands the session was not designed to exclude anyone.",
+      "response": "The constraints may be real, and they can be shared later. Leading with them centers the team's intent and makes it harder for the partner to say more.",
+      "recommended": false
+     },
+     {
+      "label": "Thank the community partner, ask what the parents said they would need, acknowledge the effect of the timing, and commit to sharing what changes for the next session.",
+      "response": "This keeps the conversation open, treats the feedback as useful information, separates understanding from agreeing, and commits to a report back.",
+      "recommended": true
+     },
+     {
+      "label": "Ask the community partner how many parents actually left and whether they said so directly, before deciding whether there is a problem.",
+      "response": "Asking for proof before listening tells the partner that the burden is theirs. Details can help later, once the concern has been received.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately recall the last time you received feedback that stung, or use the practice case. What did you want to say first, and what might the other person have needed to hear before that?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Defensiveness, listening and receiving feedback",
+     "body": "<p>Defensiveness appears in Okun's list and in this pathway's belonging lens because it is one of the quickest ways a concern disappears, yet it is also an ordinary human reaction. When someone says that a notice confused families, that a meeting left people out, or that a comment landed badly, most of us feel an urge to explain. The explanation is often true: the deadline was set in statute, the meeting was planned in a hurry, the comment was meant kindly. The difficulty is timing and direction: an explanation offered before the concern is understood tells the other person that the conversation is about the listener's intent rather than about what happened to them.</p><p>The Agency for Healthcare Research and Quality's guide to creating psychological safety in teams gives plain advice that transfers well to DSD work. It suggests responding to someone who speaks up with appreciation, treating the observation as a team issue rather than a personal accusation, and meeting concerns with openness rather than defensiveness. A practical sequence follows from that advice: first, thank the person, because raising the issue took effort and some risk. Second, ask a question to understand, such as \"What did you notice?\" or \"Can you say more about how it affected families?\" Third, reflect back what you heard and check that you have it right. Only then share context, including your intent or the constraints you faced, and say what you will do next. Understanding a concern is not the same as agreeing with every part of it, and a listener can still disagree after listening well.</p><p>Defensiveness can also be organizational. A program may answer every complaint with a description of its procedures, or a team may treat repeated feedback from one community as a communication problem on the community's side. Watch for patterns such as asking the person who raised a concern to prove it before anyone looks, routing feedback to an inbox no one reads, or replying with a policy citation when someone described a barrier. None of these requires bad intent. Each one teaches people that feedback is not worth the effort of giving, and the people who stop giving it are often the ones the program most needs to hear.</p><p>The step that most often goes missing is the last one: telling people what happened. The DHS Equity Policy calls for authentic, meaningful and ongoing community engagement, and engagement that never reports back is hard to call ongoing. Inside a team, closing the loop can be a short note: \"You caught the deadline mismatch, and we corrected it before the mailing.\" With a community partner, it means reporting what changed, what did not and why, and what remains under review. People can often accept a decision they disagree with more easily than they can accept silence. Closing the loop is also how a team learns whether its listening is working, because the response tells you whether people felt heard.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Listen to understand before you explain. Thank the person, ask, reflect back, then share context and a next step, and always tell people what happened with what they said."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: After a listening session on respite services, the community partner emails the program manager to say that several parents left early because the session was held on a weekday afternoon and the materials arrived the night before. The program manager starts drafting a reply explaining that the room was the only one available and that the materials were held up in review.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>The next time you receive feedback, practice the four steps: thank, ask, reflect back, then respond. Within two weeks, send the person a short note about what happened with what they raised, even if the answer is that nothing has changed yet and when you expect to know more.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately recall the last time you received feedback that stung, or use the practice case. What did you want to say first, and what might the other person have needed to hear before that?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cpn-05-building-cultures-of-belonging-3-check",
+     "question": "In the listening sequence from this lesson, when should you share your intent or the constraints you faced?",
+     "options": [
+      {
+       "text": "Immediately, so the person knows there was no bad intent.",
+       "correct": false
+      },
+      {
+       "text": "Never, because explaining constraints is always defensive.",
+       "correct": false
+      },
+      {
+       "text": "After you have thanked the person, asked a question and checked that you understood the concern.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "Context and intent can be useful, and leaving them out entirely can be unclear. Sharing them after the concern is understood keeps the focus on what happened and keeps the conversation open.",
+     "feedbackIncorrect": "Context and intent can be useful, and leaving them out entirely can be unclear. Sharing them after the concern is understood keeps the focus on what happened and keeps the conversation open."
+    }
+   ],
+   "objectives": [
+    "Recognize common defensive responses to feedback, such as explaining intent, citing effort or questioning the messenger.",
+    "Use listening steps that separate understanding a concern from agreeing with all of it.",
+    "Respond to feedback from a colleague or community partner in a way that keeps the conversation open.",
+    "Close the loop by telling people what happened with their feedback."
+   ]
+  },
+  {
+   "id": "cpn-05-building-cultures-of-belonging-4",
+   "number": 4,
+   "title": "Either/or thinking, nuance and belonging as practice",
+   "summary": "Recognize either/or framing in team decisions and in work with communities.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Recognize either/or framing in team decisions and in work with communities.",
+    "objectives": [
+     "Recognize either/or framing in team decisions and in work with communities.",
+     "Use the Cultural Tensions pairs to keep two legitimate values in view.",
+     "Practice perspective-taking without assuming what a group thinks.",
+     "Choose one belonging routine and a way to check whether it is working."
+    ],
+    "takeaways": [
+     "Either/or thinking, which Okun's framework names among its characteristics, reduces a complicated situation to two options and asks people to pick a side.",
+     "This pathway uses a reframing it calls Cultural Tensions in Public Service: efficiency and participation, expertise and lived experience, standardization and accessibility, productivity and well-being, control and shared leadership, and speed and thoughtfulness.",
+     "Perspective-taking is the skill that makes nuance possible.",
+     "Belonging is built through routines more than statements."
+    ],
+    "evidence": "Pick one belonging routine to try for a month, such as collecting written input before meetings or rotating facilitation. Before you start, write down what you expect it to change, such as who contributes or what the team learns. At the end of the month, compare what happened with what you expected, and decide whether to keep, adjust or drop the routine.",
+    "appliedNextStep": "Pick one belonging routine to try for a month, such as collecting written input before meetings or rotating facilitation. Before you start, write down what you expect it to change, such as who contributes or what the team learns. At the end of the month, compare what happened with what you expected, and decide whether to keep, adjust or drop the routine."
+   },
+   "scenario": {
+    "context": "Practice case: A DSD team is planning community input on changes to a waiver service. The supervisor hears the team splitting into two camps. One group says the timeline allows only an online survey, and the other says anything less than in-person sessions in several regions will leave people out. The case manager says quietly that both groups are describing real limits and that some self-advocates on their caseload would prefer to give input by phone.",
+    "prompt": "How should the supervisor move the discussion forward?",
+    "options": [
+     {
+      "label": "Ask the team to vote between the survey and the sessions so the plan can move ahead.",
+      "response": "A vote settles the split but keeps the either/or frame, and the people who would use a phone option or another method are still not part of the choice.",
+      "recommended": false
+     },
+     {
+      "label": "Choose in-person sessions, because more participation is always the more equitable option.",
+      "response": "Participation matters, but treating one side as always right is still either/or thinking. A plan the timeline cannot support may end with less input, not more.",
+      "recommended": false
+     },
+     {
+      "label": "Name the tension between speed and participation, check what the timeline actually requires, and work with partners on a mix of methods, such as a survey, phone input and a few sessions, with a plan to look at who took part.",
+      "response": "This holds both values, tests the constraint instead of assuming it, includes the option the case manager raised, and builds in a way to see whether the approach reached people.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately think of a current disagreement at work that has settled into two sides, or use the practice case. Which Cultural Tensions pair does it involve, and what might a third option look like?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Either/or thinking, nuance and belonging as practice",
+     "body": "<p>Either/or thinking, which Okun's framework names among its characteristics, reduces a complicated situation to two options and asks people to pick a side. In public service it often sounds reasonable: either we meet the deadline or we engage the community; either we use the standard form or we start making exceptions; either people support this change or they oppose it. Binary framing can make a decision feel faster, but it tends to push people into camps, and it makes it harder for anyone to say \"some of both\" without seeming disloyal. It also narrows who belongs, because people whose experience does not fit either side have nowhere to stand.</p><p>This pathway uses a reframing it calls Cultural Tensions in Public Service: efficiency and participation, expertise and lived experience, standardization and accessibility, productivity and well-being, control and shared leadership, and speed and thoughtfulness. Each pair names two things public service genuinely needs. Neither value is the problem. The problem is what happens when one side always wins. A team that always chooses efficiency may stop hearing from the people most affected, and a team that always chooses participation may never reach a decision. Naming the pair helps a team ask a better question: for this decision, what would it take to honor both values, and if we have to lean one way, how will we limit the cost to the other?</p><p>Perspective-taking is the skill that makes nuance possible. It means asking how a decision looks from the position of a person who must live with it, such as a self-advocate reading a notice, a family member arranging an interpreter, a county case manager with a heavy caseload, or a newer colleague who is not sure the team welcomes questions. It does not mean guessing what a group thinks from its identity. People within any community disagree, and one person cannot speak for everyone who shares their background. The most reliable perspective-taking combines imagination with asking: inviting the people affected, in accessible ways, and treating their accounts as information to weigh rather than as a vote to count.</p><p>Belonging is built through routines more than statements. Teams can rotate who facilitates, offer more than one way to contribute (speaking, writing, or adding ideas before or after a meeting), make accommodations easy to request, and pause before a decision to ask whose view is missing. With communities, belonging grows when partners see their input change something and when they are invited early rather than asked to react to a finished product. The evidence on interventions meant to increase psychological safety and speaking up is mixed; a systematic review by O'Donovan and McAuliffe found varied results across studies. That is a reason to try one routine, look at whether it changed who speaks and what the team learns, and adjust, rather than assume a new practice works because it sounds right.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Either/or framing narrows who belongs. Name the tension, look for a way to honor both values, ask the people affected instead of guessing, and check whether a belonging routine actually changes who speaks."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: A DSD team is planning community input on changes to a waiver service. The supervisor hears the team splitting into two camps. One group says the timeline allows only an online survey, and the other says anything less than in-person sessions in several regions will leave people out. The case manager says quietly that both groups are describing real limits and that some self-advocates on their caseload would prefer to give input by phone.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Pick one belonging routine to try for a month, such as collecting written input before meetings or rotating facilitation. Before you start, write down what you expect it to change, such as who contributes or what the team learns. At the end of the month, compare what happened with what you expected, and decide whether to keep, adjust or drop the routine.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately think of a current disagreement at work that has settled into two sides, or use the practice case. Which Cultural Tensions pair does it involve, and what might a third option look like?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cpn-05-building-cultures-of-belonging-4-check",
+     "question": "According to the Cultural Tensions reframing, what is the main problem with a pair such as efficiency and participation?",
+     "options": [
+      {
+       "text": "One side consistently dominating, so the other value is lost.",
+       "correct": true
+      },
+      {
+       "text": "Efficiency is a harmful value that public service should give up.",
+       "correct": false
+      },
+      {
+       "text": "The pair shows that public agencies cannot serve communities well.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Each pair names two things public service needs. The reframing asks what happens when one side always wins and how a team can honor both, rather than declaring either value wrong.",
+     "feedbackIncorrect": "Each pair names two things public service needs. The reframing asks what happens when one side always wins and how a team can honor both, rather than declaring either value wrong."
+    }
+   ],
+   "objectives": [
+    "Recognize either/or framing in team decisions and in work with communities.",
+    "Use the Cultural Tensions pairs to keep two legitimate values in view.",
+    "Practice perspective-taking without assuming what a group thinks.",
+    "Choose one belonging routine and a way to check whether it is working."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Building Cultures of Belonging: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Use the belonging lens from Okun's framework, alongside research on psychological safety, to make speaking up, honest conversation, listening and nuance part of ordinary practice inside teams and with communities.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Pick one belonging routine to try for a month, such as collecting written input before meetings or rotating facilitation. Before you start, write down what you expect it to change, such as who contributes or what the team learns. At the end of the month, compare what happened with what you expected, and decide whether to keep, adjust or drop the routine."
+  },
+  "sections": [
+   {
+    "heading": "Invite people to speak up",
+    "items": [
+     "Before a decision, ask a specific invitation question, such as what the team might be missing for the people who receive this.",
+     "Respond to the first concern or error with thanks before you respond to its content.",
+     "Offer more than one way to give input, including written and, where appropriate, anonymous options.",
+     "Name your own uncertainty or a mistake in your own work."
+    ]
+   },
+   {
+    "heading": "Hold a courageous conversation",
+    "items": [
+     "Name what you observed, its effect on the work or on people, and a specific request.",
+     "Add one open question that invites the other person's view.",
+     "Put the hard item early on the agenda and send it ahead so people can prepare.",
+     "Bring demeaning treatment, harassment or retaliation concerns to a supervisor, Human Resources or the DHS Equal Opportunity and Access Division."
+    ]
+   },
+   {
+    "heading": "Receive feedback",
+    "items": [
+     "Thank, ask, reflect back, and only then share context and intent.",
+     "Separate understanding a concern from agreeing with all of it.",
+     "Watch for organizational defensiveness, such as asking for proof first or replying only with a policy citation.",
+     "Tell the person what changed, what did not and why."
+    ]
+   },
+   {
+    "heading": "Work with nuance",
+    "items": [
+     "Name the Cultural Tensions pair involved in the decision.",
+     "Check whether a constraint is real and who set it.",
+     "Ask the people affected rather than inferring their views from identity.",
+     "Try one belonging routine, predict what it will change, and check the result."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Pick one belonging routine to try for a month, such as collecting written input before meetings or rotating facilitation. Before you start, write down what you expect it to change, such as who contributes or what the team learns. At the end of the month, compare what happened with what you expected, and decide whether to keep, adjust or drop the routine.",
+     "Privately think of a current disagreement at work that has settled into two sides, or use the practice case. Which Cultural Tensions pair does it involve, and what might a third option look like?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Amy C. Edmondson — Psychological Safety and Learning Behavior in Work Teams, Administrative Science Quarterly 44(2), 1999 (Harvard DASH record)",
+   "note": "Supports the definition of team psychological safety and the study's finding, from 51 teams in one manufacturing company, that safety predicted learning behavior (lesson 1). One setting and one era; the course does not claim the same effect sizes for DSD.",
+   "href": "https://dash.harvard.edu/entities/publication/13a7b031-0fdd-45ec-a7e0-2b80e2bc679f"
+  },
+  {
+   "title": "Agency for Healthcare Research and Quality, Patient Safety Network — Annual Perspective: Psychological Safety of Healthcare Staff (2022)",
+   "note": "Supports hierarchy and authoritarian leadership as barriers, inclusive leader behavior as associated with safety, and possible downsides of high safety (lesson 1). Health care setting; a contractor-written summary of research.",
+   "href": "https://psnet.ahrq.gov/perspective/annual-perspective-psychological-safety-healthcare-staff"
+  },
+  {
+   "title": "AHRQ — Creating Psychological Safety in Teams",
+   "note": "Supports the practice advice to respond to people who speak up with appreciation, treat observations as team issues and meet concerns with openness rather than defensiveness (lessons 1 and 3). A practice tool written for health care teams, not a research finding.",
+   "href": "https://www.ahrq.gov/sites/default/files/wysiwyg/evidencenow/tools-and-materials/psychological-safety.pdf"
+  },
+  {
+   "title": "Brené Brown — Clear Is Kind. Unclear Is Unkind. (adapted from Dare to Lead, 2018)",
+   "note": "Supports the interview finding that leaders named avoiding tough conversations as a leading barrier, the \"nice and polite\" norm, and the phrase clear is kind (lesson 2). Based on interviews and practice, not controlled studies.",
+   "href": "https://brenebrown.com/blog/2018/10/15/clear-is-kind-unclear-is-unkind"
+  },
+  {
+   "title": "Tema Okun, White Supremacy Culture: Characteristics (updated 2025)",
+   "note": "The framework behind this pathway's belonging lens. The course uses its fear, defensiveness, right to comfort and either/or characteristics as prompts for reflection about workplace patterns, not as labels for people. Okun describes the list as drawn from practice and reflection rather than formal research (all lessons).",
+   "href": "https://www.whitesupremacyculture.info/characteristics.html"
+  },
+  {
+   "title": "O'Donovan and McAuliffe, systematic review of speaking-up and psychological-safety interventions",
+   "note": "A peer-reviewed review finding mixed results from interventions to improve psychological safety and voice. Supports testing a belonging routine and checking its effects rather than assuming it works (lesson 4).",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7011517/"
+  },
+  {
+   "title": "Minnesota Department of Human Services, Equity Policy",
+   "note": "Agency policy (version 2.0, effective August 4, 2023) calling for authentic, meaningful and ongoing community engagement (lesson 3). This course is learning material, not a substitute for the policy.",
+   "href": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf"
+  }
+ ]
+}

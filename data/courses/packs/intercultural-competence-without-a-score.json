@@ -1,0 +1,385 @@
+{
+ "id": "intercultural-competence-without-a-score",
+ "title": "Intercultural Competence without a Score",
+ "seriesLabel": "Curriculum I · Intercultural",
+ "summary": "UNESCO, Bennett and the continuum offer maps for thinking about intercultural competence. A quiz in this hub is not such a map, and your competence is not reduced to a score.",
+ "duration": "30–40 minutes",
+ "cover": {
+  "src": "/images/covers/catalog/other-P866.webp",
+  "alt": "Five colleagues of different ages and backgrounds talk over coffee in an office hallway."
+ },
+ "intro": {
+  "transcript": "Intercultural competence is a map, not a badge. UNESCO, Bennett, the continuum you already met — useful. A quiz in this hub is not. This course is what those maps are, what they are not, and how Minimization still hides who a process was built for. Voluntary. You will not be scored. The IDI stays where it already lives.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how intercultural competence without a score affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "Six colleagues of different ages and backgrounds talk around a table covered with papers.",
+     "caption": "If you leave this course with a stage assigned, the design failed.",
+     "src": "/images/covers/catalog/season-P686.webp",
+     "type": "image"
+    },
+    {
+     "heading": "What these maps actually are",
+     "tabs": [
+      {
+       "body": "<p>A developmental model of intercultural sensitivity. Denial, Defense, Minimization, Acceptance, Adaptation. The IDI (Hammer) is a proprietary assessment on a related continuum. This course uses the <strong>idea</strong> as a map. It does not administer the instrument here.</p>",
+       "label": "Bennett / DMIS"
+      },
+      {
+       "body": "<p>Intercultural competences as a set of ways of relating across difference. Useful language. Not a DHS scorecard.</p>",
+       "label": "UNESCO"
+      },
+      {
+       "body": "<p>What Minimization does; Acceptance; From noticing to shifting. Those are the practice courses. This one is the legend on the map.</p>",
+       "label": "This hub"
+      }
+     ],
+     "type": "tabs"
+    },
+    {
+     "feedbackCorrect": "Correct. That is the contract of this course.",
+     "feedbackIncorrect": "We attribute the map. We do not imitate the instrument.",
+     "id": "cic-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Proceed. That is useful measurement."
+      },
+      {
+       "correct": true,
+       "text": "No. Staff who took the IDI already did so elsewhere. This hub does not score. The map is for the work."
+      },
+      {
+       "correct": false,
+       "text": "Only IDI, LLC may speak of stages, so do not mention the continuum."
+      },
+      {
+       "correct": false,
+       "text": "Maps are forbidden in this course."
+      }
+     ],
+     "question": "A supervisor wants a homemade quiz “like the IDI” at the end of this course. What is the strongest reply?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ic-maps",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Maps, not badges” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "takeaways": [
+     "You already have Minimization and Acceptance. This is why those maps exist — and where they stop.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 1,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "You already have Minimization and Acceptance. This is why those maps exist — and where they stop.",
+   "title": "Maps, not badges",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Competence without a Score.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Maps, not badges?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Maps, not badges” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Maps, not badges: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Keep related things distinct",
+     "items": [
+      "Race and racial equity have their own titles. Intercultural maps can hide race as “culture.” Do not.",
+      "A competence framework is not a Somali fact sheet.",
+      "You can be “culturally aware” and still ship an English-only form. That is Minimization with a certificate."
+     ],
+     "ordered": false,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ic-not",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “What these maps are not” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "takeaways": [
+     "Not race. Not a people. Not a pass on the toolkit.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 2,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Not race. Not a people. Not a pass on the toolkit.",
+   "title": "What these maps are not",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Competence without a Score.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after What these maps are not?"
+   },
+   "objectives": [
+    "Identify the practical implication of “What these maps are not” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for What these maps are not: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>Ask: is this process treating difference as a problem to erase (Minimization), a ranking (Polarization), or a who we can name and then a channel we can change (Acceptance → Adaptation)? Write the process. Do not write “Jordan is in Denial.”</p>",
+     "type": "text"
+    },
+    {
+     "heading": "Apply this",
+     "items": [
+      "Name one live process.",
+      "Name which orientation the process is using.",
+      "Name what you will not write about a person."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ic-use",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “How to use a map on an ordinary workday” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "takeaways": [
+     "Use cultural frameworks to ask more precise questions about a situation. Do not use them to assign a colleague a developmental score.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 6,
+   "number": 3,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Notice the orientation in the process — not in a colleague’s character.",
+   "title": "How to use a map on an ordinary workday",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Competence without a Score.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after How to use a map on an ordinary workday?"
+   },
+   "objectives": [
+    "Identify the practical implication of “How to use a map on an ordinary workday” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for How to use a map on an ordinary workday: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>If the workday is a disagreement, take Conflict Styles. If something already went sideways, take Critical Incidents. If you are reaching for a fact sheet, take Humility vs. Checklist.</p>",
+     "type": "text"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ic-next",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Next on this spine” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "takeaways": [
+     "Conflict styles, critical incidents, humility vs. checklist — still no score.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 4,
+   "number": 4,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Conflict styles, critical incidents, humility vs. checklist — still no score.",
+   "title": "Next on this spine",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Intercultural Competence without a Score.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Next on this spine?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Next on this spine” and apply it to one live DHS decision connected to Intercultural Competence without a Score.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Next on this spine: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "You can be culturally aware and still ship an English-only form.",
+  "sections": [
+   {
+    "heading": "Use",
+    "items": [
+     "Orientation of the process, not the person.",
+     "Minimization / Polarization / Acceptance / Adaptation as work habits."
+    ]
+   },
+   {
+    "heading": "Do not",
+    "items": [
+     "Homemade IDI.",
+     "A stage in a performance review.",
+     "Collapse race into culture."
+    ]
+   }
+  ],
+  "subtitle": "Maps for the process. No quiz. Race is not “culture.”",
+  "title": "Competence Map Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Intercultural Competence without a Score to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "You can be culturally aware and still ship an English-only form.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Bennett — Developmental Model of Intercultural Sensitivity",
+   "note": "Map. Not administered here.",
+   "href": "/courses/what-minimization-does-in-dhs-work"
+  },
+  {
+   "title": "UNESCO — Intercultural Competences",
+   "note": "Evidence. Not a DHS badge.",
+   "href": "https://unesdoc.unesco.org/"
+  },
+  {
+   "title": "What Minimization does in DHS work (this hub)",
+   "note": "The floor this legend belongs to.",
+   "href": "/courses/what-minimization-does-in-dhs-work"
+  }
+ ]
+}

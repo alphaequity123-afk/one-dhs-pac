@@ -1,0 +1,463 @@
+{
+ "id": "onboarding-and-first-90-days",
+ "title": "Onboarding and the First 90 Days",
+ "seriesLabel": "Curriculum IV · Employee life cycle",
+ "summary": "The desk, the badge, the buddy and probation together form a design for a new employee’s first 90 days. Ask who each part was built for, and who it may leave out.",
+ "duration": "35–45 minutes",
+ "cover": {
+  "src": "/images/covers/onboarding-90-days.jpg?v=still",
+  "alt": "A new employee unpacks at a desk on the first day."
+ },
+ "intro": {
+  "transcript": "Onboarding is the first ninety days as a design, not a vibe. Who gets a desk that works, a badge that works, a buddy who is not unpaid by identity, and a probation that was built for one kind of Tuesday. Voluntary. All employees. Name who your ninety-day was built for, and one channel you will change or leave identical on purpose.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how onboarding and the first 90 days affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "A staff member in his 50s helps a new colleague in her 20s get set up at her desk while another colleague works nearby.",
+     "caption": "If the portal, the desk, or the buddy fails, the 90-day already has a who.",
+     "src": "/images/covers/catalog/season-P713.webp",
+     "type": "image"
+    },
+    {
+     "body": "Minimization: everyone gets the same orientation, so it is fair. Adaptation: name who this 90-day was built for — hours, language, access, who is asked to be the buddy.",
+     "type": "statement"
+    },
+    {
+     "feedbackCorrect": "Correct. Design, not vibe.",
+     "feedbackIncorrect": "A poster is allowed. It is not access.",
+     "id": "con-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Culture was delivered."
+      },
+      {
+       "correct": true,
+       "text": "The channel failed. Onboarding is the badge, the desk, the system access — then the sentence."
+      },
+      {
+       "correct": false,
+       "text": "Only IT owns onboarding."
+      },
+      {
+       "correct": false,
+       "text": "The first weeks never matter."
+      }
+     ],
+     "question": "New staff get a slideshow and a poster. The badge does not work for a week. Strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "on-design",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Ninety days is a design” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "takeaways": [
+     "Belonging posters do not badge the door.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 1,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Belonging posters do not badge the door.",
+   "title": "Ninety days is a design",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Onboarding and the First 90 Days.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Ninety days is a design?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Ninety days is a design” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Ninety days is a design: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Before they arrive",
+     "items": [
+      "Access that was requested — not hoped.",
+      "A desk and tools that work.",
+      "A named owner for the first week — not “the team.”",
+      "ADA door if they asked for accommodation. Do not replace it with a favor."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "on-access",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “The job has to be usable on day one” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "takeaways": [
+     "Captions, desk, software, interpreter, building. Book them before anyone asks.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 2,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Captions, desk, software, interpreter, building. Book them before anyone asks.",
+   "title": "The job has to be usable on day one",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Onboarding and the First 90 Days.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after The job has to be usable on day one?"
+   },
+   "objectives": [
+    "Identify the practical implication of “The job has to be usable on day one” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for The job has to be usable on day one: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>A buddy can be a good channel. It becomes theater when the only person who “looks like” the new hire is asked to carry them — unpaid, on top of the caseload. Culture without theater named this. Schedule the teaching or it does not happen.</p>",
+     "type": "text"
+    },
+    {
+     "feedbackCorrect": "Correct. Offered, scheduled — not assigned by identity.",
+     "feedbackIncorrect": "Lived experience may be offered. It is not the onboarding budget.",
+     "id": "con-l3-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Yes. That is representation."
+      },
+      {
+       "correct": true,
+       "text": "Buddy is scheduled work with an owner. Identity is not a staffing plan. Offer; do not assign by language or race."
+      },
+      {
+       "correct": false,
+       "text": "Never use buddies."
+      },
+      {
+       "correct": false,
+       "text": "Only Human Resources may welcome anyone."
+      }
+     ],
+     "question": "A new Hmong staff member starts. Leadership asks the one Hmong employee on another floor to be buddy. Unpaid. Strongest move?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "on-buddy",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Buddy is not unpaid by identity” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "takeaways": [
+     "Teaching a new colleague the work is a planned responsibility. Discuss who can provide support and the time needed rather than assigning it from identity.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 6,
+   "number": 3,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Teaching the job is work. Do not assign it by race or disability.",
+   "title": "Buddy is not unpaid by identity",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Onboarding and the First 90 Days.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Buddy is not unpaid by identity?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Buddy is not unpaid by identity” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Buddy is not unpaid by identity: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Two Tuesdays",
+     "tabs": [
+      {
+       "body": "<p>Probation length and process can be classified or bargained. Use the door. This title does not teach you to freelance a PIP.</p>",
+       "label": "The door"
+      },
+      {
+       "body": "<p>Who gets clear work, a mid-point check, and time that matches the actual job — versus who is left to sink on a 90-day built for a different desk.</p>",
+       "label": "The design"
+      }
+     ],
+     "type": "tabs"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "on-probation",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Probation is a door and a design” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "takeaways": [
+     "The rule may be identical. The 30-60-90 still has a who.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 4,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "The rule may be identical. The 30-60-90 still has a who.",
+   "title": "Probation is a door and a design",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Onboarding and the First 90 Days.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Probation is a door and a design?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Probation is a door and a design” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Probation is a door and a design: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Your turn",
+     "items": [
+      "Choose one 90-day you run or remember.",
+      "It was built for someone who can ____.",
+      "Name one channel to change or leave — dated.",
+      "Buddy: scheduled, not assigned by identity."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "on-one",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “One channel this month” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "takeaways": [
+     "Badge, buddy, check-in, or honest identical. Then performance.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 5,
+   "number": 5,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Badge, buddy, check-in, or honest identical. Then performance.",
+   "title": "One channel this month",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Onboarding and the First 90 Days.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after One channel this month?"
+   },
+   "objectives": [
+    "Identify the practical implication of “One channel this month” and apply it to one live DHS decision connected to Onboarding and the First 90 Days.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for One channel this month: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "A poster is allowed. It is not a badge that works on Monday.",
+  "sections": [
+   {
+    "heading": "Before day one",
+    "items": [
+     "Access booked.",
+     "Owner named.",
+     "Tools work.",
+     "ADA door if asked."
+    ]
+   },
+   {
+    "heading": "During",
+    "items": [
+     "Buddy scheduled, not assigned by identity.",
+     "Mid-point on the work.",
+     "Probation process is a door."
+    ]
+   }
+  ],
+  "subtitle": "Ninety days is a design. Access first. Buddy is work.",
+  "title": "Onboarding Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Onboarding and the First 90 Days to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "A poster is allowed. It is not a badge that works on Monday.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "The Employee Life Cycle as a System (this hub)",
+   "note": "The map.",
+   "href": "/courses/employee-life-cycle-as-a-system"
+  },
+  {
+   "title": "Culture without theater (this hub)",
+   "note": "Who is asked to educate — including as buddy.",
+   "href": "/courses/culture-without-theater"
+  }
+ ]
+}

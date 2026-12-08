@@ -1,0 +1,696 @@
+{
+ "id": "ls-13-coaching",
+ "title": "Coaching leadership and equity",
+ "eyebrow": "Leadership styles and equity",
+ "presentation": "video",
+ "reviewed": "2026-11-28",
+ "summary": "How questions, honest feedback and stretch work grow people, and why it matters who gets that attention and what they are coached toward.",
+ "description": [
+  "On the curriculum's scale, this style is a strong foundation, used with care. It is one of the most practical levers for fairness, when it is shared fairly.",
+  "It is written for people who lead and for people who are led. It describes a style and the situations it creates. It does not ask you to label or diagnose anyone, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cn-working-alongside-a-navigator.webp",
+  "alt": "Three colleagues standing together, ready to talk."
+ },
+ "outcomes": [
+  "Describe coaching leadership and when it fits.",
+  "Explain why specific, honest feedback is an equity issue.",
+  "Notice coaching that goes to a few, or that pushes people to fit one mold.",
+  "Ask for, or give, feedback that is specific and useful."
+ ],
+ "sections": [
+  {
+   "title": "The style",
+   "lessons": [
+    {
+     "id": "ls-13-coaching-1",
+     "title": "Questions before answers",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Growing people on purpose. Everyday problems become practice. The leader asks before telling. Skill builds over time.",
+        "What would you try?. A hard conversation ahead. The supervisor asks, not tells. The plan becomes the worker's own.",
+        "What the questions did. The worker found the answer. It will be used again. It took a few minutes more."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "A colleague brings you a problem you could solve in thirty seconds.",
+       "question": "When is it better to ask them a question instead?",
+       "options": [
+        {
+         "text": "Always. Never give answers.",
+         "feedback": "Not when a client is waiting or safety is involved. A question at the wrong time is a delay."
+        },
+        {
+         "text": "When there is time and they would gain from working it out.",
+         "feedback": "Yes. Coaching is a choice about growth. In an urgent moment, just help.",
+         "best": true
+        },
+        {
+         "text": "Never. Answers are faster.",
+         "feedback": "Faster today. They will be back tomorrow with the next one, no better equipped."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "flashcards",
+       "heading": "Coaching questions",
+       "intro": "Select a card to turn it over.",
+       "cards": [
+        {
+         "front": "What have you tried?",
+         "back": "Starts from what the person already knows."
+        },
+        {
+         "front": "What do you think is going on?",
+         "back": "Invites their reading of the situation."
+        },
+        {
+         "front": "What would you do next?",
+         "back": "Lets them propose a step."
+        },
+        {
+         "front": "What support would help?",
+         "back": "Offers help without taking over."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "When is coaching the wrong tool?",
+       "options": [
+        {
+         "text": "In an urgent moment that needs an immediate answer.",
+         "correct": true
+        },
+        {
+         "text": "When someone wants to grow."
+        },
+        {
+         "text": "When there is time to think."
+        }
+       ],
+       "right": "Coaching needs time. Urgent situations need direct help.",
+       "wrong": "Think about what the moment allows."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Ask before you tell, when there is time.",
+        "People keep what they work out.",
+        "The scale describes styles and choices, never people."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Coaching leadership",
+       "step": "What it looks like",
+       "href": "/learn/leadership/styles/coaching",
+       "text": "Read the patterns on the style page and recall a question that helped you think."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-13-coaching/ls-13-coaching-1/lesson.mp4",
+      "captions": "/learning-media/rise/ls-13-coaching/ls-13-coaching-1/captions.vtt",
+      "poster": "/learning-media/rise/ls-13-coaching/ls-13-coaching-1/poster.jpg",
+      "seconds": 61,
+      "transcript": [
+       "Growing people on purpose",
+       "John: I am a fixer. Someone brings me a problem, I solve it. Is that so bad?",
+       "LaToya: It is generous. It also means every problem keeps coming to you.",
+       "John: So what does a coach do?",
+       "LaToya: Asks what you have tried, what you think is going on, and what you would do next. Then helps you test it.",
+       "What would you try?",
+       "Case manager: I have to tell a family their request was denied. I do not know how to start.",
+       "Supervisor: What worries you most about it?",
+       "Case manager: That they will hear no and stop listening before I explain the appeal.",
+       "Supervisor: So what could you say first?",
+       "Case manager: That there is a next step, and I will walk them through it. Then the decision.",
+       "What the questions did",
+       "LaToya: The supervisor never told the case manager what to say.",
+       "John: And the answer was better than what I would have handed over.",
+       "LaToya: Because it came from the person who knows that family.",
+       "LaToya: The cost is time and patience. In a true emergency, you just answer."
+      ]
+     }
+    },
+    {
+     "id": "ls-13-coaching-2",
+     "title": "The feedback gap",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "\"You are doing great\". Vague praise feels kind. It teaches nothing. It is not given evenly.",
+        "The review. Praise without detail. A request for specifics. Discomfort in the way.",
+        "Why this is an equity issue. Some people get detail. Others get reassurance. Only detail leads to promotion."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You need to give feedback to a colleague from a different background than yours. You worry about saying it wrong.",
+       "question": "What is the fair choice?",
+       "options": [
+        {
+         "text": "Keep it vague and positive, to be safe.",
+         "feedback": "Safe for you. They lose the specific information they need to advance, and others are getting it."
+        },
+        {
+         "text": "Give the same specific, honest feedback you would give anyone, with respect.",
+         "feedback": "Yes. Withholding honest feedback is not kindness. It is a quiet form of unequal treatment.",
+         "best": true
+        },
+        {
+         "text": "Skip it this time.",
+         "feedback": "Then a problem they could fix goes unmentioned until it appears in a review."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "sorting",
+       "heading": "Usable or vague?",
+       "intro": "Sort each piece of feedback.",
+       "categories": [
+        "Usable",
+        "Vague"
+       ],
+       "items": [
+        {
+         "text": "\"Your case notes are clear. Add the next step at the top.\"",
+         "category": 0
+        },
+        {
+         "text": "\"Great job as always.\"",
+         "category": 1
+        },
+        {
+         "text": "\"In meetings, state your recommendation first, then the reasons.\"",
+         "category": 0
+        },
+        {
+         "text": "\"You just need more confidence.\"",
+         "category": 1
+        },
+        {
+         "text": "\"The budget section needs figures for each quarter.\"",
+         "category": 0
+        },
+        {
+         "text": "\"Keep doing what you are doing.\"",
+         "category": 1
+        }
+       ],
+       "done": "Usable feedback names something specific a person can do."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "Why is vague, purely positive feedback an equity problem?",
+       "options": [
+        {
+         "text": "It withholds what people need to advance, and it is not given evenly.",
+         "correct": true
+        },
+        {
+         "text": "It takes too long."
+        },
+        {
+         "text": "It is always untrue."
+        }
+       ],
+       "right": "Specific feedback is how people grow, and some receive far less of it.",
+       "wrong": "Consider who leaves with a plan."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Kind is not the same as useful.",
+        "Give everyone the specifics.",
+        "Ask for specifics if you are not getting them."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Coaching leadership",
+       "step": "What you might notice",
+       "href": "/learn/leadership/styles/coaching",
+       "text": "Recall the last feedback you gave or got, and whether it named something to do."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-13-coaching/ls-13-coaching-2/lesson.mp4",
+      "captions": "/learning-media/rise/ls-13-coaching/ls-13-coaching-2/captions.vtt",
+      "poster": "/learning-media/rise/ls-13-coaching/ls-13-coaching-2/poster.jpg",
+      "seconds": 60,
+      "transcript": [
+       "\"You are doing great\"",
+       "Robert: I want to talk about a sentence that sounds harmless. You are doing great.",
+       "Kelly: I say that all the time.",
+       "Robert: It is pleasant, and it tells the person nothing they can use.",
+       "The review",
+       "Team lead: Honestly, no concerns. You are doing great. Keep it up.",
+       "Program specialist: Thank you. What would I need to do to be ready for the senior role?",
+       "Team lead: Just keep doing what you are doing.",
+       "Program specialist: A colleague told me you walked them through three specific things to work on. I would like that too.",
+       "Why this is an equity issue",
+       "Kelly: The team lead was being nice.",
+       "Robert: And the specialist left with nothing. Their colleague left with a plan.",
+       "Kelly: Why would a leader do that?",
+       "Robert: Often out of discomfort. A supervisor worries about seeming biased, or about a reaction, and softens everything.",
+       "Robert: The result is that some people are coached toward the next role and others are simply told they are fine. Over years, that decides who advances."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Equity",
+   "lessons": [
+    {
+     "id": "ls-13-coaching-3",
+     "title": "Who gets coached",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Why it helps. Unwritten rules get explained. Honest feedback reaches more people. Growth fits the person.",
+        "The lunch. Informal mentoring. Offered to a few. Never announced.",
+        "Two risks. Coaching time is limited. It drifts to the familiar. It can push toward one mold."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "A talented colleague is quiet and analytical. Their coach keeps advising them to be louder in meetings.",
+       "question": "What is the better coaching question?",
+       "options": [
+        {
+         "text": "\"How can you be more assertive?\"",
+         "feedback": "It assumes one right style and asks them to perform it."
+        },
+        {
+         "text": "\"What does the role need you to deliver, and what way of doing that plays to your strengths?\"",
+         "feedback": "Yes. Coach toward the result, not toward resembling the coach.",
+         "best": true
+        },
+        {
+         "text": "\"Have you thought about a different career?\"",
+         "feedback": "It gives up on a capable person because of style."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Helps, and what to watch",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Explains unwritten rules",
+         "body": "What insiders know is said out loud."
+        },
+        {
+         "label": "Closes the feedback gap",
+         "body": "More people get specifics."
+        },
+        {
+         "label": "Rationed attention",
+         "body": "Coaching time can flow to people the leader finds familiar."
+        },
+        {
+         "label": "Coaching to fit in",
+         "body": "People can be pushed toward one style instead of toward results."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What keeps coaching from pushing people into one mold?",
+       "options": [
+        {
+         "text": "Separating what the job requires from personal style.",
+         "correct": true
+        },
+        {
+         "text": "Using the same advice for everyone."
+        },
+        {
+         "text": "Avoiding feedback."
+        }
+       ],
+       "right": "Coach toward results, and leave room for different ways of reaching them.",
+       "wrong": "Ask whether it is a requirement or a preference."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Count who gets your coaching time.",
+        "Requirement or style?",
+        "Say the unwritten rules out loud."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Coaching leadership",
+       "step": "What it means for equity",
+       "href": "/learn/leadership/styles/coaching",
+       "text": "Use the style page to list who you have had a development conversation with this year."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-13-coaching/ls-13-coaching-3/lesson.mp4",
+      "captions": "/learning-media/rise/ls-13-coaching/ls-13-coaching-3/captions.vtt",
+      "poster": "/learning-media/rise/ls-13-coaching/ls-13-coaching-3/poster.jpg",
+      "seconds": 66,
+      "transcript": [
+       "Why it helps",
+       "Brian: You called this one of the most practical levers. Why?",
+       "Kelly: So much advancement depends on rules nobody writes down. How to prepare for an interview panel, how to write for executives.",
+       "Kelly: A good coach says those things out loud.",
+       "Kelly: And because coaching is individual, it can fit different ways of learning and communicating.",
+       "The lunch",
+       "Community liaison: I learned today that the director takes two analysts to lunch each month and talks through their careers.",
+       "Management analyst: I am one of them. I did not know it was not everyone.",
+       "Community liaison: I have been here longer than both of you. I was never asked.",
+       "Management analyst: You should be. I will say so, and I will ask how people are chosen.",
+       "Two risks",
+       "Kelly: Coaching takes time, so leaders ration it, usually without noticing how.",
+       "Brian: And it goes to the people they find easy to talk to.",
+       "Kelly: That is the first risk. The second is subtler. Coaching someone to look and sound like the people already in charge.",
+       "Brian: Speak up more. Be less direct. Be more direct.",
+       "Kelly: Useful coaching separates what the job requires from what is only a matter of style."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Choosing well",
+   "lessons": [
+    {
+     "id": "ls-13-coaching-4",
+     "title": "Coaching everyone",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Three habits. A development conversation with everyone. Specific feedback for everyone. Track who gets stretch work.",
+        "The review, revisited. Specifics are given. A requirement is separated from style. A next step is agreed.",
+        "Wherever you sit. Ask a specific question. Offer specifics to peers. Ask how people are chosen."
+       ]
+      },
+      {
+       "kind": "scenario",
+       "title": "What would you do?",
+       "setup": "You want feedback that will help you advance, and your supervisor keeps saying you are doing fine.",
+       "question": "What do you ask?",
+       "options": [
+        {
+         "text": "\"Am I doing okay?\"",
+         "feedback": "You will hear yes again."
+        },
+        {
+         "text": "\"What are the two things I should do differently to be ready for the next level?\"",
+         "feedback": "Yes. A specific question is hard to answer vaguely.",
+         "best": true
+        },
+        {
+         "text": "Nothing. Wait for the annual review.",
+         "feedback": "A year is a long time to go without the information you need."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "process",
+       "title": "A development conversation",
+       "intro": "Use these with every person, not only a few.",
+       "steps": [
+        {
+         "title": "Ask where they want to go",
+         "body": "Do not assume."
+        },
+        {
+         "title": "Name two specifics",
+         "body": "One strength to build on, one thing to change."
+        },
+        {
+         "title": "Offer one opportunity",
+         "body": "A task that would show the skill."
+        },
+        {
+         "title": "Set a time to look again",
+         "body": "Follow up on what you agreed."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What makes coaching fair across a team?",
+       "options": [
+        {
+         "text": "Everyone gets a development conversation and specific feedback.",
+         "correct": true
+        },
+        {
+         "text": "Only top performers are coached."
+        },
+        {
+         "text": "Coaching happens by chance."
+        }
+       ],
+       "right": "A shared minimum keeps coaching from depending on who the leader clicks with.",
+       "wrong": "Think about who is left out when it is informal."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Everyone gets the conversation.",
+        "Two specifics.",
+        "Ask a specific question to get a specific answer."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Coaching leadership",
+       "step": "What to try",
+       "href": "/learn/leadership/styles/coaching",
+       "text": "Use the four steps with one person, or ask for them yourself."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-13-coaching/ls-13-coaching-4/lesson.mp4",
+      "captions": "/learning-media/rise/ls-13-coaching/ls-13-coaching-4/captions.vtt",
+      "poster": "/learning-media/rise/ls-13-coaching/ls-13-coaching-4/poster.jpg",
+      "seconds": 65,
+      "transcript": [
+       "Three habits",
+       "Susan: How do I make this fair?",
+       "Takoda: Have a real development conversation with every person you supervise. Not only the ones who ask.",
+       "Takoda: Give each of them something specific to work on.",
+       "Takoda: And keep a simple note of who gets the stretch assignments.",
+       "The review, revisited",
+       "Team lead: I owe you a better answer. For the senior role, two things. Lead one project start to finish, and present results to the directors.",
+       "Program specialist: I have not been offered either.",
+       "Team lead: That is on me. The spring review is yours to lead. And you do not need to present the way I do. Your written briefings are the clearest we have.",
+       "Program specialist: Then I will brief in writing first and take questions.",
+       "Team lead: Good. That works for the directors too.",
+       "Wherever you sit",
+       "Takoda: You do not have to wait to be coached.",
+       "Susan: Ask for two specific things. Offer a colleague one specific thing when they ask you.",
+       "Takoda: And where mentoring is informal, it is fair to ask how people come to be included."
+      ]
+     }
+    },
+    {
+     "id": "ls-13-coaching-5",
+     "title": "Your next step and knowledge check",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "What we have seen. Questions that built skill. Praise that taught nothing. Coaching that reached a few.",
+        "One small step. Give one specific piece of feedback. Or ask for two. Keep it yours.",
+        "Check your understanding. Five questions follow. Each one explains its answer. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What does a coaching leader do first?",
+       "options": [
+        {
+         "text": "Asks questions that help the person think.",
+         "correct": true
+        },
+        {
+         "text": "Gives the answer."
+        },
+        {
+         "text": "Assigns a training."
+        }
+       ],
+       "right": "Questions before answers, when time allows.",
+       "wrong": "Think about who does the thinking."
+      },
+      {
+       "kind": "check",
+       "question": "What is the \"feedback gap\"?",
+       "options": [
+        {
+         "text": "Some people receive vague reassurance instead of specifics.",
+         "correct": true
+        },
+        {
+         "text": "A delay in annual reviews."
+        },
+        {
+         "text": "Too much feedback."
+        }
+       ],
+       "right": "Specific feedback is not evenly given.",
+       "wrong": "Consider who gets detail."
+      },
+      {
+       "kind": "check",
+       "question": "How can coaching time become unfair?",
+       "options": [
+        {
+         "text": "It drifts toward people the leader finds familiar.",
+         "correct": true
+        },
+        {
+         "text": "It is always equal."
+        },
+        {
+         "text": "It is scheduled."
+        }
+       ],
+       "right": "Informal coaching follows comfort.",
+       "wrong": "Think about who gets invited."
+      },
+      {
+       "kind": "check",
+       "question": "What is coaching toward \"fitting in\"?",
+       "options": [
+        {
+         "text": "Pushing someone to match the dominant style instead of the job's needs.",
+         "correct": true
+        },
+        {
+         "text": "Teaching the job."
+        },
+        {
+         "text": "Explaining the rules."
+        }
+       ],
+       "right": "Requirements and style should be kept apart.",
+       "wrong": "Ask whether it is the job or a preference."
+      },
+      {
+       "kind": "check",
+       "question": "What is a strong way to ask for feedback?",
+       "options": [
+        {
+         "text": "\"What two things should I do differently to be ready for the next level?\"",
+         "correct": true
+        },
+        {
+         "text": "\"Am I okay?\""
+        },
+        {
+         "text": "\"Any thoughts?\""
+        }
+       ],
+       "right": "Specific questions get specific answers.",
+       "wrong": "Look for the specific question."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished this course.",
+       "text": "Keep one question close: who has had my honest, specific feedback, and who has not?"
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Coaching leadership",
+       "step": "What next",
+       "href": "/learn/leadership/styles/coaching",
+       "text": "Return to the style page for the guardrails, and choose the one step that fits your role."
+      }
+     ],
+     "video": {
+      "src": "/learning-media/rise/ls-13-coaching/ls-13-coaching-5/lesson.mp4",
+      "captions": "/learning-media/rise/ls-13-coaching/ls-13-coaching-5/captions.vtt",
+      "poster": "/learning-media/rise/ls-13-coaching/ls-13-coaching-5/poster.jpg",
+      "seconds": 53,
+      "transcript": [
+       "What we have seen",
+       "Brian: We started with a supervisor who asked, what could you say first.",
+       "Noor: Then a team lead whose only feedback was, you are doing great.",
+       "Brian: Coaching changes careers. The question is whose.",
+       "One small step",
+       "Noor: I am going to replace one \"great job\" with something specific.",
+       "Brian: Or ask your supervisor for two things to work on.",
+       "Brian: Your next step can stay private.",
+       "Check your understanding",
+       "Noor: Five questions are under this video.",
+       "Brian: Each one explains why an answer fits.",
+       "Brian: There is no score. Use them to test your own thinking."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Leadership styles guide: coaching leadership",
+   "href": "/learn/leadership/styles/coaching",
+   "note": "This site's description of the style, its effects and practical guardrails, on which this course is built."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct for respectful treatment at work."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Covers harassment, discrimination and retaliation, and the formal routes for reporting them."
+  }
+ ]
+}

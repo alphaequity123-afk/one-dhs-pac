@@ -1,0 +1,400 @@
+{
+ "id": "employee-viewpoint-and-wellbeing-surveys",
+ "title": "Employee Viewpoint and Well-Being Surveys",
+ "seriesLabel": "Curriculum IV · Employee life cycle",
+ "summary": "Read the viewpoint and well-being surveys you already have as evidence about who is affected and how, not as a trophy to display.",
+ "duration": "35–45 minutes",
+ "cover": {
+  "src": "/images/covers/viewpoint-wellbeing-surveys.jpg?v=still",
+  "alt": "A man fills a survey on a laptop in a cubicle."
+ },
+ "intro": {
+  "transcript": "An engagement score without a who is a Minimization dashboard. This course teaches how to read the employee viewpoint and well-being survey you already have — not how to write a new one. Breakout or write missing. One dated change, or write unfunded. Do not rank units. Do not score people. Voluntary.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how employee viewpoint and well-being surveys affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "A tablet, paper survey cards, and a feedback box sit on a table.",
+     "caption": "“We’re at 72 percent engaged” is a trophy until you ask who is not.",
+     "src": "/images/lessons/viewpoint-surveys.webp",
+     "type": "image"
+    },
+    {
+     "body": "Minimization: the index is up, so we are well. Adaptation: break out race, disability, language, bargaining unit, worksite if the data exist — or write we don’t have it.",
+     "type": "statement"
+    },
+    {
+     "feedbackCorrect": "Correct. Read as a who.",
+     "feedbackIncorrect": "You will not write a new survey. You will not treat a blend as Adaptation.",
+     "id": "cvs-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Culture improved."
+      },
+      {
+       "correct": true,
+       "text": "A blend moved. Who is missing is unknown. Ask for the breakout or write the gap. Do not rank units on the index."
+      },
+      {
+       "correct": false,
+       "text": "Surveys are not allowed."
+      },
+      {
+       "correct": false,
+       "text": "Only MMB may read results."
+      }
+     ],
+     "question": "Leadership celebrates a three-point rise. No breakout. Strongest read?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "vs-blend",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “A score without a who is a blend” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "takeaways": [
+     "Same lesson as Outcomes, not intentions — applied inward.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 7,
+   "number": 1,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Same lesson as Outcomes, not intentions — applied inward.",
+   "title": "A score without a who is a blend",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Employee Viewpoint and Well-Being Surveys.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after A score without a who is a blend?"
+   },
+   "objectives": [
+    "Identify the practical implication of “A score without a who is a blend” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for A score without a who is a blend: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>At DHS, psychological well-being is caseload, who carries racialized or access extra labor, and whether you can name a miss without becoming the curriculum. A well-being item that only reports a blend hides who is not well. Yoga while the default stays is theater.</p>",
+     "type": "text"
+    },
+    {
+     "heading": "Your turn",
+     "items": [
+      "Choose one well-being or engagement item you have seen.",
+      "Mark it: blend, breakout, or missing.",
+      "Write what extra labor it does not measure."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "vs-well",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Well-being is not a meditation poster” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "takeaways": [
+     "Workload, extra labor, secondary trauma — then the app.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 2,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Workload, extra labor, secondary trauma — then the app.",
+   "title": "Well-being is not a meditation poster",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Employee Viewpoint and Well-Being Surveys.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Well-being is not a meditation poster?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Well-being is not a meditation poster” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for Well-being is not a meditation poster: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Hard stops",
+     "items": [
+      "Do not rank units as evolved.",
+      "Do not put response rates in a review as character.",
+      "Do not build a homemade inventory because the official one has no who.",
+      "Do not assign “you explain the low scores” by identity."
+     ],
+     "ordered": false,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "vs-not",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “What you will not do with a survey” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "takeaways": [
+     "No unit ranking. No person score. No new instrument.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 5,
+   "number": 3,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "No unit ranking. No person score. No new instrument.",
+   "title": "What you will not do with a survey",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Employee Viewpoint and Well-Being Surveys.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after What you will not do with a survey?"
+   },
+   "objectives": [
+    "Identify the practical implication of “What you will not do with a survey” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for What you will not do with a survey: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "feedbackCorrect": "Correct. Action or honest unfunded.",
+     "feedbackIncorrect": "This title does not write a new instrument.",
+     "id": "cvs-l4-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Hide the breakout."
+      },
+      {
+       "correct": true,
+       "text": "Name the who. Date a change you control (hours, channel, stop unpaid extra) or write unfunded. Do not pretend a poster closed it."
+      },
+      {
+       "correct": false,
+       "text": "Rank that worksite publicly."
+      },
+      {
+       "correct": false,
+       "text": "Launch a new survey."
+      }
+     ],
+     "question": "Breakout shows one worksite is not well. No money for staffing. Strongest Adaptation?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "heading": "Your turn",
+     "items": [
+      "Choose one result you can see.",
+      "Mark breakout or missing.",
+      "Write one change or unfunded line — dated."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "vs-act",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “One dated change — or write unfunded” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "takeaways": [
+     "Surveys can identify questions worth examining. Follow up appropriately rather than treating a response count as proof that workplace experience changed.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 6,
+   "number": 4,
+   "scenario": {
+    "context": "A team is preparing a decision about the work described in this lesson. The usual process is ready, but the people affected, access needs, burden and follow-through have not been checked.",
+    "options": [
+     {
+      "label": "Use the usual process now and ask for feedback after implementation.",
+      "response": "Feedback after the lock may identify harm, but it does not give affected people or evidence a chance to change the design."
+     },
+     {
+      "label": "Ask one colleague with relevant lived experience to approve the plan.",
+      "response": "A colleague can contribute expertise, but should not carry a whole community, access plan, or decision owner’s responsibility."
+     },
+     {
+      "label": "Name the live object, affected people, access and formal requirements, alternatives, owner, and review date.",
+      "recommended": true,
+      "response": "Correct. The learning becomes useful when it changes a specific, still-movable process and leaves an accountable record."
+     }
+    ],
+    "prompt": "What should happen before the work is locked?"
+   },
+   "summary": "Read. Then move a gate. Stay interviews if the who is about to leave.",
+   "title": "One dated change — or write unfunded",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Employee Viewpoint and Well-Being Surveys.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after One dated change — or write unfunded?"
+   },
+   "objectives": [
+    "Identify the practical implication of “One dated change — or write unfunded” and apply it to one live DHS decision connected to Employee Viewpoint and Well-Being Surveys.",
+    "Compare the responses to this question and explain your choice: What should happen before the work is locked?",
+    "Document a next step for One dated change — or write unfunded: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "An engagement score without a who is a Minimization dashboard.",
+  "sections": [
+   {
+    "heading": "Read",
+    "items": [
+     "Blend or breakout.",
+     "Missing is a finding.",
+     "Well-being is not a poster."
+    ]
+   },
+   {
+    "heading": "Then",
+    "items": [
+     "One dated change or unfunded.",
+     "No unit ranking.",
+     "No person score.",
+     "Stay interviews if they are leaving."
+    ]
+   }
+  ],
+  "subtitle": "Read as a who. Do not write a new survey. Do not rank units.",
+  "title": "Survey Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Employee Viewpoint and Well-Being Surveys to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "An engagement score without a who is a Minimization dashboard.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Outcomes, not intentions (this hub)",
+   "note": "The blend trap — applied here to people data.",
+   "href": "/courses/outcomes-not-intentions"
+  },
+  {
+   "title": "MMB: fostering motivation and engagement",
+   "note": "Enterprise evidence that surveys exist. Not the staff file.",
+   "href": "https://mn.gov/mmb/leadership-learning-hub/leading-others/fostering-motivation-and-engagement/"
+  }
+ ]
+}

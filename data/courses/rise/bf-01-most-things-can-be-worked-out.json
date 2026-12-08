@@ -1,0 +1,698 @@
+{
+ "id": "bf-01-most-things-can-be-worked-out",
+ "title": "Most things can be worked out",
+ "eyebrow": "Before it becomes formal · Course 1 of 7",
+ "reviewed": "2026-11-28",
+ "summary": "Ordinary workplace conflict is ordinary. This course helps you tell what kind of thing you are dealing with, and what can usually be done about it early.",
+ "description": [
+  "Most of what goes wrong between people at work is not a policy violation. It is a misread message, a decision nobody explained, a workload that shifted without warning, two people who are each certain they are being reasonable.",
+  "Those things can usually be worked out, and they are far easier to work out early. This course is about recognizing what kind of situation you are in, what the Respectful Workplace Policy actually asks of everyone, and the small number of situations that have to go straight on to someone else. Taking part is voluntary, and nothing here asks you to describe a personal experience."
+ ],
+ "cover": {
+  "src": "/images/covers/cw-everyday-norms.webp",
+  "alt": "Two colleagues talking at a table in a shared workspace."
+ },
+ "outcomes": [
+  "Tell the difference between a conflict, a concern and an allegation.",
+  "Say what the Respectful Workplace Policy asks of everyone, in your own words.",
+  "Recognize the situations that must go on immediately, and what to do then.",
+  "Name what usually makes an ordinary disagreement harden into something formal.",
+  "Choose a first step you can actually take this week."
+ ],
+ "sections": [
+  {
+   "title": "What kind of thing is this?",
+   "lessons": [
+    {
+     "id": "bf-01-1",
+     "title": "Conflict, concern, allegation",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "People use one word, \"issue\", for three very different situations, and the word hides the thing that matters most: who has to do something about it.",
+        "A conflict is a disagreement between people — about a decision, a process, a tone, a share of the work. A concern is something that worries you about how the work is going, which may not involve a person at all. An allegation is a claim that someone did something the agency prohibits."
+       ]
+      },
+      {
+       "kind": "twoColumn",
+       "columns": [
+        {
+         "heading": "Most of what happens",
+         "text": "Conflicts and concerns. Both can usually be taken up directly, early, by the people involved or their supervisor. There is no form and no file."
+        },
+        {
+         "heading": "A small share",
+         "text": "Allegations of harassment or discrimination based on a protected class. These do not stay local: a manager or supervisor who hears one is required to report it."
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "Knowing which of the three you are holding tells you what to do next. It is the most useful thing in this course."
+      },
+      {
+       "kind": "accordion",
+       "heading": "The three, with examples",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "A conflict",
+         "body": "A colleague reassigns part of your work without telling you and you find out from someone else. You are annoyed, they are puzzled that you are annoyed, and both of you have a reasonable account of what happened. Nothing here is a policy matter. It is a conversation that has not happened yet, and it gets harder to have the longer it waits."
+        },
+        {
+         "title": "A concern",
+         "body": "You think a new review step is slowing responses to families and nobody has said why it was added. There is no villain. This belongs with whoever owns the process, as a question about the work, and it is usually welcome when it arrives as a question rather than an accusation."
+        },
+        {
+         "title": "An allegation",
+         "body": "Someone repeats a remark about a colleague's race, religion, disability or another protected class, or you are told about conduct of that kind. This is not yours to resolve quietly, and a supervisor who hears it must report it. Moving it on promptly is the respectful act, not a failure to handle it."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "sorting",
+       "heading": "Sort it out",
+       "intro": "Place each situation. If you are unsure between the first two, that is normal — the important boundary is the third column.",
+       "categories": [
+        "A conflict between people",
+        "A concern about the work",
+        "Must go on immediately"
+       ],
+       "items": [
+        {
+         "text": "A teammate talks over you in every planning meeting.",
+         "category": 0
+        },
+        {
+         "text": "A new form is confusing the people who have to fill it in.",
+         "category": 1
+        },
+        {
+         "text": "A colleague makes repeated remarks about another person's accent.",
+         "category": 2
+        },
+        {
+         "text": "Two units disagree about who answers a kind of question.",
+         "category": 0
+        },
+        {
+         "text": "Responses are slower since a step was added, and nobody knows why.",
+         "category": 1
+        },
+        {
+         "text": "Someone says they were passed over because of their disability.",
+         "category": 2
+        }
+       ],
+       "done": "The first two columns are what this series is for. The third column goes on immediately, and the rest of this course covers how."
+      },
+      {
+       "kind": "check",
+       "question": "What makes the third category different?",
+       "options": [
+        {
+         "text": "It is more serious, so it needs a more serious conversation."
+        },
+        {
+         "text": "It is not the local parties' to resolve: a supervisor who hears it is required to report it.",
+         "correct": true
+        },
+        {
+         "text": "It should be kept quiet until there is proof."
+        }
+       ],
+       "right": "The difference is about who is responsible, not how upset anyone is. Reporting it promptly is what the policy requires and what protects the person who raised it.",
+       "wrong": "The difference is not a matter of degree, and it is never a matter of waiting for proof. Those allegations go to the people whose job it is to look into them."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Three different situations wear the same word.",
+        "Conflicts and concerns are usually workable, and easier early.",
+        "Protected-class allegations go on immediately, and that is the respectful response."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Read what the Respectful Workplace Policy asks of everyone. It is shorter than you expect."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-1/narration.mp3",
+      "seconds": 65,
+      "script": "Conflict, concern, allegation.\n\nPeople use one word, \"issue\", for three very different situations, and the word hides the thing that matters most: who has to do something about it.\n\nA conflict is a disagreement between people — about a decision, a process, a tone, a share of the work. A concern is something that worries you about how the work is going, which may not involve a person at all. An allegation is a claim that someone did something the agency prohibits.\n\nMost of what happens: Conflicts and concerns. Both can usually be taken up directly, early, by the people involved or their supervisor. There is no form and no file.\n\nA small share: Allegations of harassment or discrimination based on a protected class. These do not stay local: a manager or supervisor who hears one is required to report it.\n\nKnowing which of the three you are holding tells you what to do next. It is the most useful thing in this course.\n\nTo keep in mind. Three different situations wear the same word. Conflicts and concerns are usually workable, and easier early. Protected-class allegations go on immediately, and that is the respectful response."
+     }
+    },
+    {
+     "id": "bf-01-2",
+     "title": "What the policy actually asks",
+     "minutes": 7,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "The Respectful Workplace Policy is usually mentioned when something has gone wrong, which gives the impression that it is a disciplinary instrument. Read on its own terms, it is mostly a description of ordinary professional conduct — and it covers the large territory between being perfectly pleasant and breaking the law.",
+        "That territory is where most workplace trouble lives: brusque messages, meetings where the same people are never heard, credit that goes to the wrong person, a tone that lands differently than it was meant to. None of it is a protected-class matter. All of it affects whether people can do their work."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "Between courtesy and illegality there is a wide space, and almost everything that goes wrong happens there."
+      },
+      {
+       "kind": "tabs",
+       "heading": "Three things it does",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Sets a floor",
+         "body": "It names a standard of respectful conduct that applies to everyone regardless of grade, and it applies to how we treat members of the public as well as each other. A floor is useful precisely because it is not aspirational: you can tell whether conduct is below it."
+        },
+        {
+         "label": "Leaves room to disagree",
+         "body": "Respect is not agreement, and it is not silence. Disagreeing with a decision, questioning a process, saying that something is not working — these are part of the job, and a policy about respect is not a reason to keep quiet. How you do it is what the policy speaks to."
+        },
+        {
+         "label": "Points elsewhere when needed",
+         "body": "The policy is for conduct that is disrespectful without being unlawful discrimination or harassment. When something is a protected-class matter, the harassment and discrimination policies take over, and so do the people who administer them. Knowing that boundary is what keeps the policy credible."
+        }
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C6.webp",
+        "alt": "A case manager, in this course.",
+        "role": "A case manager"
+       },
+       "title": "The reassigned work",
+       "setup": "Part of a program specialist's work was reassigned without a word to them. They heard about it from someone else, and have been short with the colleague who did it ever since.",
+       "lines": [
+        {
+         "cast": 2,
+         "role": "A program specialist",
+         "text": "I am not going to make a complaint about it. It is not that serious, it is just rude.",
+         "audio": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-2/line-3-0.mp3"
+        },
+        {
+         "cast": 6,
+         "role": "A case manager",
+         "text": "Then you have two choices that are both better than being short with them for a month. Say something to them, or ask your supervisor how to raise it.",
+         "audio": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-2/line-3-1.mp3"
+        }
+       ],
+       "question": "What is the most useful thing to do?",
+       "options": [
+        {
+         "text": "Let it go and work around it, since it is not policy-level.",
+         "feedback": "Working around it is what turns a small thing into a pattern. The cost does not disappear; it just stops being visible to anyone who could fix it."
+        },
+        {
+         "text": "Say something directly, or ask the supervisor how to raise it, while it is still small.",
+         "feedback": "Yes. Most of these never need a process at all, and the early version of the conversation is far easier than the later one.",
+         "best": true
+        },
+        {
+         "text": "Make a formal complaint so there is a record.",
+         "feedback": "A record of an unexplained reassignment is unlikely to produce what the person actually wants, which is to be told in advance next time."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "flashcards",
+       "heading": "Turn each card",
+       "intro": "Four words this series uses carefully.",
+       "cards": [
+        {
+         "front": "Respectful",
+         "back": "A standard of conduct, not a requirement to agree, be cheerful, or stay quiet about a problem."
+        },
+        {
+         "front": "Early",
+         "back": "While the people involved can still describe what happened without an audience, and before anyone has had to take a position."
+        },
+        {
+         "front": "Voluntary",
+         "back": "Nobody has to use an informal route. Choosing a formal route is always available, and choosing it is not a failure."
+        },
+        {
+         "front": "Must report",
+         "back": "A supervisor's obligation when an allegation involves a protected class. It is not a judgment about the person who raised it."
+        }
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Does the Respectful Workplace Policy mean you should avoid disagreement?",
+       "options": [
+        {
+         "text": "Yes — disagreement is disrespectful by nature."
+        },
+        {
+         "text": "No. Disagreeing, questioning a decision and saying something is not working are part of the job; the policy speaks to how.",
+         "correct": true
+        },
+        {
+         "text": "Only disagree in writing."
+        }
+       ],
+       "right": "A workplace where nobody raises anything is not respectful, it is quiet. The policy is about conduct, not about suppressing the content.",
+       "wrong": "Nothing in the policy asks for agreement or silence. Read it and you will find it is about how people treat each other while disagreeing."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Open the policy and find the sentence closest to the situation you are thinking about."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-2/narration.mp3",
+      "seconds": 42,
+      "script": "What the policy actually asks.\n\nThe Respectful Workplace Policy is usually mentioned when something has gone wrong, which gives the impression that it is a disciplinary instrument. Read on its own terms, it is mostly a description of ordinary professional conduct — and it covers the large territory between being perfectly pleasant and breaking the law.\n\nThat territory is where most workplace trouble lives: brusque messages, meetings where the same people are never heard, credit that goes to the wrong person, a tone that lands differently than it was meant to. None of it is a protected-class matter. All of it affects whether people can do their work.\n\nBetween courtesy and illegality there is a wide space, and almost everything that goes wrong happens there."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Why things harden",
+   "lessons": [
+    {
+     "id": "bf-01-3",
+     "title": "What turns a disagreement into a case",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "People rarely go formal because the original problem was unbearable. They go formal because nothing happened. They raised something, nobody came back to them, and the only remaining route was the one that must produce an answer.",
+        "That is worth knowing because it means the common causes are small and fixable: no reply, no timeline, a reply that addressed something else, or a sense that the decision had already been made. Research on dispute resolution in public employment finds the same shape — resolution is markedly more likely early, and people's positions harden once a matter becomes formal."
+       ]
+      },
+      {
+       "kind": "process",
+       "title": "How a small thing becomes a large one",
+       "intro": "Four steps that happen quietly.",
+       "steps": [
+        {
+         "title": "Something happens",
+         "body": "A decision, a remark, a change in the work. At this point it is specific, recent and easy to describe."
+        },
+        {
+         "title": "Someone raises it, once",
+         "body": "Usually tentatively, often sideways, sometimes to the wrong person. This is the moment with the most leverage and the least drama."
+        },
+        {
+         "title": "Nothing comes back",
+         "body": "No answer, no timeline, no sign that anyone is looking. The person now has to decide whether they were unreasonable to raise it at all."
+        },
+        {
+         "title": "It becomes about standing",
+         "body": "The original issue is still there, but now so is the question of whether raising things here is safe. That is the version that arrives as a complaint, and it is much harder to resolve."
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "By the time it is formal, the question has usually changed from \"can this be fixed\" to \"was I right to speak\"."
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C5.webp",
+        "alt": "A supervisor, in this course.",
+        "role": "A supervisor"
+       },
+       "title": "Two weeks later",
+       "setup": "A team lead mentioned a workload problem to their supervisor a fortnight ago. Nothing has been said since. They are now drafting something more formal.",
+       "lines": [
+        {
+         "cast": 1,
+         "role": "A team lead",
+         "text": "I raised this two weeks ago and heard nothing. I assume that means the answer is no.",
+         "audio": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-3/line-3-0.mp3"
+        },
+        {
+         "cast": 5,
+         "role": "A supervisor",
+         "text": "It means I had not got back to you, which is my fault. Here is where it actually is, and here is when you will hear.",
+         "audio": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-3/line-3-1.mp3"
+        }
+       ],
+       "question": "What repaired the situation here?",
+       "options": [
+        {
+         "text": "The supervisor agreed to the request.",
+         "feedback": "They did not, in fact. What changed was that the person learned where it stood and when they would hear."
+        },
+        {
+         "text": "The person found out what had happened to their concern, and when they would hear.",
+         "feedback": "Yes. An answer of \"not yet, and here is when\" does most of the work. Silence is what people read as a decision.",
+         "best": true
+        },
+        {
+         "text": "The supervisor apologized.",
+         "feedback": "The apology was fine, but on its own it would have left the person exactly where they were."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "numbered",
+       "heading": "The four common causes",
+       "items": [
+        "No reply at all.",
+        "A reply with no timeline.",
+        "An answer to a different question than the one asked.",
+        "A sense that the decision was already made before anyone was asked."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "What most often turns an ordinary disagreement into a formal matter?",
+       "options": [
+        {
+         "text": "The seriousness of the original problem."
+        },
+        {
+         "text": "Nothing coming back after someone raised it.",
+         "correct": true
+        },
+        {
+         "text": "The person being difficult."
+        }
+       ],
+       "right": "Silence is the most reliable escalator there is. It is also the cheapest thing to fix.",
+       "wrong": "Severity matters less than response. Plenty of serious problems never go formal because someone answered, and plenty of small ones do because nobody did."
+      },
+      {
+       "kind": "note",
+       "lead": "Try it this week.",
+       "text": "Think of something someone raised with you recently. Do they know what happened to it, and when they will hear next? If not, that is a two-minute message."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-3/narration.mp3",
+      "seconds": 64,
+      "script": "What turns a disagreement into a case.\n\nPeople rarely go formal because the original problem was unbearable. They go formal because nothing happened. They raised something, nobody came back to them, and the only remaining route was the one that must produce an answer.\n\nThat is worth knowing because it means the common causes are small and fixable: no reply, no timeline, a reply that addressed something else, or a sense that the decision had already been made. Research on dispute resolution in public employment finds the same shape — resolution is markedly more likely early, and people's positions harden once a matter becomes formal.\n\nBy the time it is formal, the question has usually changed from \"can this be fixed\" to \"was I right to speak\".\n\nTo keep in mind. No reply at all. A reply with no timeline. An answer to a different question than the one asked. A sense that the decision was already made before anyone was asked.\n\nTry it this week. Think of something someone raised with you recently. Do they know what happened to it, and when they will hear next? If not, that is a two-minute message."
+     }
+    },
+    {
+     "id": "bf-01-4",
+     "title": "When it must go on",
+     "minutes": 7,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "This series is about working things out early. There is a category where that does not apply, and being precise about it is what makes the rest of the series trustworthy.",
+        "If what you have heard is an allegation of harassment or discrimination based on a protected class — race, color, creed, religion, national origin, sex, marital status, familial status, public assistance status, disability, age, sexual orientation, gender identity, gender expression, or the others the policy names — a manager or supervisor who hears it is required to report it. Not after looking into it. Not after checking whether it is likely. Promptly."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "Moving an allegation on quickly is not passing the buck. It is the only response that protects the person who raised it."
+      },
+      {
+       "kind": "accordion",
+       "heading": "What this does and does not mean",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "It does not mean you have judged anyone",
+         "body": "Reporting is not a finding, an accusation or a view about who is right. It puts the matter with the people whose job is to look at it properly, with the protections and the records that requires. A supervisor who tries to assess it first is making a decision they are not equipped or authorized to make."
+        },
+        {
+         "title": "It does not end the human part",
+         "body": "You can still treat the person who raised it with care, tell them what you are doing and why, and ask what support they need now. What you cannot do is offer to keep it between you."
+        },
+        {
+         "title": "It does not require certainty",
+         "body": "You are not deciding whether it happened. If what you have heard is an allegation of that kind, that is enough to report it. If you genuinely cannot tell, ask the people who administer the policy — that question is a normal one and asking it is not a complaint."
+        }
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C5.webp",
+        "alt": "A supervisor, in this course.",
+        "role": "A supervisor"
+       },
+       "title": "\"Can I tell you something off the record?\"",
+       "setup": "A staff member asks their supervisor to keep something between them, then describes repeated remarks about a colleague's religion.",
+       "lines": [
+        {
+         "cast": 2,
+         "role": "A program specialist",
+         "text": "I only want to tell you if it stays between us. I do not want a whole process.",
+         "audio": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-4/line-3-0.mp3"
+        },
+        {
+         "cast": 5,
+         "role": "A supervisor",
+         "text": "I want to hear it, and I have to be honest before you do: if it is what I think it might be, I am required to pass it on. I can tell you exactly what that means.",
+         "audio": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-4/line-3-1.mp3"
+        }
+       ],
+       "question": "What did the supervisor get right?",
+       "options": [
+        {
+         "text": "Nothing — they should have accepted the confidence to keep trust.",
+         "feedback": "A promise they cannot keep is worse than the honest answer, and it would leave the person surprised later, which is how trust actually breaks."
+        },
+        {
+         "text": "They said what they could and could not promise before the person told them.",
+         "feedback": "Yes. Being clear in advance lets the person choose what to say, and keeps the supervisor from breaking a promise they were never able to make.",
+         "best": true
+        },
+        {
+         "text": "They should have changed the subject to avoid the obligation.",
+         "feedback": "Avoiding hearing it does not remove the obligation and leaves the conduct in place."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "text",
+       "heading": "The routes stay open, always",
+       "paragraphs": [
+        "Nothing in this series replaces the formal routes, and nobody has to try an informal step first. A person can go to the office that handles complaints, and they can go outside the department to the state human rights agency or the federal commission. Those doors do not close because a conversation was offered.",
+        "If someone is represented, they are entitled to representation, and saying so is part of a straight answer. Pointing someone to a steward is not routing them away; it is telling them what they have."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Someone tells you about conduct involving a protected class, and asks you to keep it confidential. You are their supervisor. What do you do?",
+       "options": [
+        {
+         "text": "Agree, to preserve their trust."
+        },
+        {
+         "text": "Tell them what you can and cannot promise, then report it as required.",
+         "correct": true
+        },
+        {
+         "text": "Look into it yourself first and report it only if it seems substantiated."
+        }
+       ],
+       "right": "Honesty about the limits, then the required step. Both parts matter: the obligation is not optional, and neither is being straight with the person about it.",
+       "wrong": "A confidence you cannot keep and a private inquiry you are not authorized to run both end badly, usually for the person who spoke up."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Protected-class allegations go on promptly, without being assessed first.",
+        "Say what you can and cannot promise before someone confides.",
+        "Formal and external routes stay open, and representation is a right."
+       ]
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Find the reporting route for your area before you need it.",
+       "also": [
+        {
+         "label": "Learn",
+         "href": "/learn"
+        }
+       ]
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-4/narration.mp3",
+      "seconds": 87,
+      "script": "When it must go on.\n\nThis series is about working things out early. There is a category where that does not apply, and being precise about it is what makes the rest of the series trustworthy.\n\nIf what you have heard is an allegation of harassment or discrimination based on a protected class — race, color, creed, religion, national origin, sex, marital status, familial status, public assistance status, disability, age, sexual orientation, gender identity, gender expression, or the others the policy names — a manager or supervisor who hears it is required to report it. Not after looking into it. Not after checking whether it is likely. Promptly.\n\nMoving an allegation on quickly is not passing the buck. It is the only response that protects the person who raised it.\n\nThe routes stay open, always.\n\nNothing in this series replaces the formal routes, and nobody has to try an informal step first. A person can go to the office that handles complaints, and they can go outside the department to the state human rights agency or the federal commission. Those doors do not close because a conversation was offered.\n\nIf someone is represented, they are entitled to representation, and saying so is part of a straight answer. Pointing someone to a steward is not routing them away; it is telling them what they have.\n\nTo keep in mind. Protected-class allegations go on promptly, without being assessed first. Say what you can and cannot promise before someone confides. Formal and external routes stay open, and representation is a right."
+     }
+    },
+    {
+     "id": "bf-01-5",
+     "title": "Knowledge check",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Five questions. Each explains why the answer fits. There is no score, and you can take them as often as you like."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Which three situations wear the word \"issue\"?",
+       "options": [
+        {
+         "text": "Small, medium and large problems."
+        },
+        {
+         "text": "A conflict between people, a concern about the work, and an allegation.",
+         "correct": true
+        },
+        {
+         "text": "Personal, professional and political."
+        }
+       ],
+       "right": "They need different responses, and telling them apart is the most practical skill in this course.",
+       "wrong": "The useful distinction is not size. It is who has to act."
+      },
+      {
+       "kind": "check",
+       "question": "Does the Respectful Workplace Policy ask you to avoid disagreement?",
+       "options": [
+        {
+         "text": "Yes."
+        },
+        {
+         "text": "No — it speaks to how people treat each other, not to whether they raise things.",
+         "correct": true
+        },
+        {
+         "text": "Only with supervisors."
+        }
+       ],
+       "right": "Raising problems is part of the work. The policy is about conduct.",
+       "wrong": "A quiet workplace is not the same as a respectful one."
+      },
+      {
+       "kind": "check",
+       "question": "What most often turns a disagreement into a formal matter?",
+       "options": [
+        {
+         "text": "The original problem being severe."
+        },
+        {
+         "text": "Nothing coming back after someone raised it.",
+         "correct": true
+        },
+        {
+         "text": "Too many informal conversations."
+        }
+       ],
+       "right": "Silence is the escalator, and a reply with a timeline is the brake.",
+       "wrong": "Response matters more than severity. Plenty of serious things never go formal because someone answered."
+      },
+      {
+       "kind": "check",
+       "question": "A supervisor hears an allegation involving a protected class. What is required?",
+       "options": [
+        {
+         "text": "Assess whether it is likely, then decide."
+        },
+        {
+         "text": "Report it promptly, without assessing it first.",
+         "correct": true
+        },
+        {
+         "text": "Keep it confidential if asked."
+        }
+       ],
+       "right": "The obligation does not depend on the supervisor's view of the merits, and that is what protects everyone involved.",
+       "wrong": "Neither a private assessment nor a promise of confidentiality is available here."
+      },
+      {
+       "kind": "check",
+       "question": "Someone asks whether they have to try an informal conversation first.",
+       "options": [
+        {
+         "text": "Yes, informal routes come first."
+        },
+        {
+         "text": "No. Informal steps are voluntary, and the formal and external routes stay open.",
+         "correct": true
+        },
+        {
+         "text": "Only if a supervisor agrees."
+        }
+       ],
+       "right": "This series offers something additional, never a gate. Anyone can go straight to the formal route, or outside the department.",
+       "wrong": "Nothing here is a precondition. Making it one would be a serious misuse of this material."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished course 1.",
+       "text": "The next course is about the conversation itself: what to say and do in the first few days when someone raises something with you."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Respectful Workplace Policy",
+       "step": "What it asks of everyone",
+       "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+       "text": "Keep the policy to hand. The next course builds on it."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-01-most-things-can-be-worked-out/bf-01-5/narration.mp3",
+      "seconds": 17,
+      "script": "Knowledge check.\n\nFive questions. Each explains why the answer fits. There is no score, and you can take them as often as you like.\n\nYou have finished course 1. The next course is about the conversation itself: what to say and do in the first few days when someone raises something with you."
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard of conduct this course is built on: it covers disrespectful conduct that is not unlawful discrimination or harassment, and points to the harassment and discrimination policies when a protected class is involved."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Defines protected-class harassment and discrimination, and requires managers and supervisors to report allegations immediately. The source of the boundary in lesson four."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1329, Sexual Harassment Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1329-sexualharassment.pdf",
+   "note": "The companion policy for conduct of a sexual nature, with the same reporting obligation."
+  },
+  {
+   "title": "U.S. Equal Employment Opportunity Commission, effectiveness of alternative dispute resolution in the federal sector",
+   "href": "https://www.eeoc.gov/federal-sector/reports/effectiveness-alternative-dispute-resolution-federal-sector",
+   "note": "Public-employment research finding resolution markedly more effective when offered early, with withdrawal far more common before a matter becomes formal. Also finds employees and managers often judge the fairness of these processes very differently, which is why this series is written from the position of the person raising the concern."
+  },
+  {
+   "title": "Minnesota Bureau of Mediation Services",
+   "href": "https://mn.gov/bms/",
+   "note": "The state's mediation and collaborative problem-solving resource for public employment, including assistance to agencies through mediation, facilitation, education and training."
+  }
+ ]
+}

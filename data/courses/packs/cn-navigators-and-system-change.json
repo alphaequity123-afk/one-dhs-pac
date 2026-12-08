@@ -1,0 +1,596 @@
+{
+ "id": "cn-navigators-and-system-change",
+ "title": "Navigators and System Change",
+ "seriesLabel": "Cultural Navigation · Advanced",
+ "summary": "Turn what navigators see into fixes in forms, letters and processes, test changes in small steps, measure results honestly and share the work and the credit with the communities involved.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/cn-navigators-and-system-change.webp",
+  "alt": "Three people from the recurring cast, the program manager, navigator and supervisor, stand together in a bright studio."
+ },
+ "intro": {
+  "audio": "/learning/course-podcasts/cn-navigators-and-system-change/episode.mp3?v=306c4e7e50eb",
+  "transcript": "The Letter Five Families Misread\n\nKelly: A navigator tells a program manager that five families this month misread the same renewal letter and thought their services were ending.\n\nJohn: And the easy answer is, that letter uses required wording.\n\nKelly: Some of it might. But the explanation around it, the headings, a plain summary at the top, the translations, those usually can change. And if the navigator hears, nothing we can do, they'll stop reporting. Feeding back is part of a navigator's job. Listening is part of ours.\n\nJohn: So we rewrite every letter the program sends?\n\nKelly: Start smaller. The Institute for Healthcare Improvement describes the Plan-Do-Study-Act cycle: plan a test, try it, study what happened and decide what to change. Try the new renewal letter with ten families before ten thousand. Navigators can tell you quickly whether people understood it.\n\nJohn: Then we can announce that the new letter cut missed renewals by half.\n\nKelly: Careful there. Measure the step you meant to change, and say what you compared with and what else changed at the same time. There's a real difference between strong evidence and program-reported results.\n\nJohn: What's an example?\n\nKelly: The 2021 autism family navigation trial assigned families by chance, so it's strong evidence. A newspaper reported that 96 percent of 499 families served by Sacramento County's Cultural Broker program had emergency referrals closed without court involvement. That figure came from the program. Useful, but there's no comparison group, so it can't show how much the brokers caused.\n\nJohn: And when the fix works?\n\nKelly: Give credit to the navigator who spotted it and the organization they work for. Tell them what changed, and what couldn't. That's what keeps the next report coming.\n\nJohn: Listen, test small, measure honestly and share the credit.\n",
+  "seconds": 103.74,
+  "podcast": true
+ },
+ "learning": {
+  "objectives": [
+   "Explain why navigators notice patterns that agency data often misses.",
+   "Check a navigator's report against the program's own information.",
+   "Choose measures tied to the step the navigator or the fix is meant to change.",
+   "Involve navigators and communities in deciding which problems to fix first."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Find one change your program made because of feedback from a navigator, partner or family. Make sure the people who raised it know what happened."
+ },
+ "lessons": [
+  {
+   "id": "cn-navigators-and-system-change-1",
+   "number": 1,
+   "title": "What navigators see that the system does not",
+   "summary": "Explain why navigators notice patterns that agency data often misses.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain why navigators notice patterns that agency data often misses.",
+    "objectives": [
+     "Explain why navigators notice patterns that agency data often misses.",
+     "Describe feeding back as a core part of navigation, not an extra.",
+     "Set up a simple way to collect what navigators see without identifying people.",
+     "Respond to a navigator's report of a pattern in a way that encourages more."
+    ],
+    "takeaways": [
+     "Navigators see the system from the family's side of the table.",
+     "Feeding back is part of the job.",
+     "Make it easy and safe.",
+     "How you respond matters most."
+    ],
+    "evidence": "Set up a simple way, such as a shared log or a standing agenda item, for navigators or front-line staff to report patterns without naming people.",
+    "appliedNextStep": "Set up a simple way, such as a shared log or a standing agenda item, for navigators or front-line staff to report patterns without naming people."
+   },
+   "scenario": {
+    "context": "Practice case: The navigator tells the program manager that five families in the past month misunderstood the same renewal letter and thought their services were ending.",
+    "prompt": "What should the program manager do?",
+    "options": [
+     {
+      "label": "Explain that the letter follows required wording and cannot be changed.",
+      "response": "Some wording may be required, but the parts around it often are not. Closing the door teaches the navigator not to report again.",
+      "recommended": false
+     },
+     {
+      "label": "Thank the navigator, ask which parts confused families, log the pattern and set a date to report back on what can change.",
+      "response": "This values the report, gathers the detail needed to act and commits to closing the loop.",
+      "recommended": true
+     },
+     {
+      "label": "Ask the navigator to explain the letter to every family from now on.",
+      "response": "This helps families now but makes the navigator a permanent patch for a fixable problem.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When someone outside your team tells you a process is not working, what usually happens next? What would you want to happen?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "What navigators see that the system does not",
+     "body": "<p>Navigators see the system from the family's side of the table. They notice which letter confuses people, which step makes families give up and which phrase lands badly in their community. Agency data often shows that something went wrong, such as a missed renewal, but not why. Navigators often know why.</p><p>Feeding back is part of the job. California's Department of Social Services describes child welfare cultural brokers as also working to change systems to reduce disproportionality and disparities. In this pathway, feeding back means telling the agency where a process keeps breaking down for a community, so it can be fixed for the next family.</p><p>Make it easy and safe. A short shared log, or a standing agenda item, where navigators can note a pattern without naming anyone, works better than hoping problems surface on their own. Ask for three things: what happened, how often it seems to happen and which step or document was involved. Keep personal details out. The point is the pattern, not the person.</p><p>How you respond matters most. If a navigator reports a confusing letter and nothing happens, they will stop reporting. Thank them, say what you will do with it and tell them later what came of it, even when the answer is \"not yet.\" A navigator who sees a fix happen will keep watching for the next one.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Navigators see why things go wrong. Give them a simple, safe way to report patterns, and always tell them what happened next."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Feeding back",
+       "back": "Telling the agency where a process keeps breaking down for a community, so it can be fixed for the next family."
+      },
+      {
+       "front": "Pattern, not person",
+       "back": "Report what happened, how often and which step, without identifying anyone."
+      },
+      {
+       "front": "Plan-Do-Study-Act",
+       "back": "Test a change: plan it, try it, study the results and decide what to change next."
+      },
+      {
+       "front": "Strong evidence",
+       "back": "A fair comparison, such as a randomized trial, shows how much a program caused a change."
+      },
+      {
+       "front": "Program-reported results",
+       "back": "Useful but limited: without a comparison group, other changes could explain them."
+      },
+      {
+       "front": "Close the loop",
+       "back": "Tell navigators and communities what changed, what could not and why."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigators-and-system-change-1.webp",
+     "alt": "The program manager, a woman with locs in a coral blouse, stands beside the navigator, a man in a sage shirt and glasses.",
+     "caption": "The program manager and the navigator."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The navigator tells the program manager that five families in the past month misunderstood the same renewal letter and thought their services were ending.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Set up a simple way, such as a shared log or a standing agenda item, for navigators or front-line staff to report patterns without naming people.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When someone outside your team tells you a process is not working, what usually happens next? What would you want to happen?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigators-and-system-change-1-check",
+     "question": "What should a navigator's pattern report include?",
+     "options": [
+      {
+       "text": "What happened, how often it seems to happen and which step or document was involved, without identifying people.",
+       "correct": true
+      },
+      {
+       "text": "The names and case numbers of every family affected.",
+       "correct": false
+      },
+      {
+       "text": "Only problems the navigator can personally fix.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The goal is the pattern, not the person. Leaving out personal details protects families and keeps attention on the step that needs fixing.",
+     "feedbackIncorrect": "The goal is the pattern, not the person. Leaving out personal details protects families and keeps attention on the step that needs fixing."
+    }
+   ],
+   "objectives": [
+    "Explain why navigators notice patterns that agency data often misses.",
+    "Describe feeding back as a core part of navigation, not an extra.",
+    "Set up a simple way to collect what navigators see without identifying people.",
+    "Respond to a navigator's report of a pattern in a way that encourages more."
+   ]
+  },
+  {
+   "id": "cn-navigators-and-system-change-2",
+   "number": 2,
+   "title": "From a story to a fix",
+   "summary": "Check a navigator's report against the program's own information.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Check a navigator's report against the program's own information.",
+    "objectives": [
+     "Check a navigator's report against the program's own information.",
+     "Find the part of a form, letter or process that can change.",
+     "Test a change in a small step before rolling it out, using a Plan-Do-Study-Act cycle.",
+     "Involve the people affected in designing and testing the fix."
+    ],
+    "takeaways": [
+     "A pattern a navigator reports is a strong lead.",
+     "Then find what can change.",
+     "Test small.",
+     "Involve the people affected."
+    ],
+    "evidence": "Choose one confusing letter or form. Write a three-sentence plain-language summary for the top, and plan how you would test it with a few families.",
+    "appliedNextStep": "Choose one confusing letter or form. Write a three-sentence plain-language summary for the top, and plan how you would test it with a few families."
+   },
+   "scenario": {
+    "context": "Practice case: The program manager and the newer colleague are deciding how to fix the confusing renewal letter. The newer colleague suggests rewriting every letter the program sends, all at once.",
+    "prompt": "What should the program manager suggest?",
+    "options": [
+     {
+      "label": "Rewrite everything at once, since the letters are clearly a problem.",
+      "response": "Ambitious, but a large rewrite with no testing may create new confusion and takes much longer to finish.",
+      "recommended": false
+     },
+     {
+      "label": "Leave the letters as they are and add a phone number for questions.",
+      "response": "A phone number may help some families, but it leaves the confusing letter in place and adds calls for staff.",
+      "recommended": false
+     },
+     {
+      "label": "Start with the one renewal letter, add a plain-language summary at the top, test it with a small group of families through the navigator and adjust before sending it widely.",
+      "response": "This fixes the known problem first, tests it with the people it is for and builds evidence for the next change.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Think of a form or letter your program uses. If a family misread it, which part would they most likely misread?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "From a story to a fix",
+     "body": "<p>A pattern a navigator reports is a strong lead. Check it against what the program already knows. How many renewals lapse after that letter goes out? Do some communities miss the step more than others? You may not have perfect data, and that is fine. The goal is to understand the problem well enough to try a fix.</p><p>Then find what can change. Required legal wording may have to stay, but the explanation around it, the order of information, the headings, the plain-language summary on top and the translated versions often can change. Processes have the same kind of room: when a call happens, who makes it, how many reminders go out and in what language.</p><p>Test small. The Institute for Healthcare Improvement describes the Plan-Do-Study-Act cycle as a way to test a change: plan the test, try it, study the results and decide what to change next. A new letter can be tried with ten families before it goes to ten thousand. Navigators are ideal partners here, because they can tell you quickly whether families understood it.</p><p>Involve the people affected. Ask a few families, through the navigator and with their agreement, to read a draft and say what they think it means. Their answers will tell you more than any internal review. A fix designed with the community is more likely to work, and more likely to be trusted.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Check the pattern, find what can change, test it small and test it with the people it is for."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigators-and-system-change-2.webp",
+     "alt": "The program manager, a woman with locs in a coral blouse, stands beside the newer colleague, a man in an olive shirt with his hair tied back.",
+     "caption": "The program manager and the newer colleague."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The program manager and the newer colleague are deciding how to fix the confusing renewal letter. The newer colleague suggests rewriting every letter the program sends, all at once.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Choose one confusing letter or form. Write a three-sentence plain-language summary for the top, and plan how you would test it with a few families.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Think of a form or letter your program uses. If a family misread it, which part would they most likely misread?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigators-and-system-change-2-check",
+     "question": "What is a Plan-Do-Study-Act cycle?",
+     "options": [
+      {
+       "text": "A way to approve a change before anyone tries it.",
+       "correct": false
+      },
+      {
+       "text": "A way to test a change: plan the test, try it, study the results and decide what to change next.",
+       "correct": true
+      },
+      {
+       "text": "A one-time survey sent after a change is made.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "The Institute for Healthcare Improvement describes PDSA as a cycle for testing changes, usually several times, learning from each test before spreading the change.",
+     "feedbackIncorrect": "The Institute for Healthcare Improvement describes PDSA as a cycle for testing changes, usually several times, learning from each test before spreading the change."
+    }
+   ],
+   "objectives": [
+    "Check a navigator's report against the program's own information.",
+    "Find the part of a form, letter or process that can change.",
+    "Test a change in a small step before rolling it out, using a Plan-Do-Study-Act cycle.",
+    "Involve the people affected in designing and testing the fix."
+   ]
+  },
+  {
+   "id": "cn-navigators-and-system-change-3",
+   "number": 3,
+   "title": "Measuring results honestly",
+   "summary": "Choose measures tied to the step the navigator or the fix is meant to change.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Choose measures tied to the step the navigator or the fix is meant to change.",
+    "objectives": [
+     "Choose measures tied to the step the navigator or the fix is meant to change.",
+     "Tell the difference between strong evidence and program-reported results.",
+     "Report results with their limits, without overstating what they show.",
+     "Measure processes and outcomes, never individual people's culture or worth."
+    ],
+    "takeaways": [
+     "Measure what the change was meant to change.",
+     "Know the strength of your evidence.",
+     "Report your own results the same way.",
+     "Measure processes and outcomes, not people."
+    ],
+    "evidence": "Pick one measure tied to a specific step in your program. Write down how you would collect it and what else could change it besides your fix.",
+    "appliedNextStep": "Pick one measure tied to a specific step in your program. Write down how you would collect it and what else could change it besides your fix."
+   },
+   "scenario": {
+    "context": "Practice case: A senior leader wants to announce that a pilot navigator program \"cut missed assessments by 60%.\" The supervisor knows the figure compares six months before the pilot with six months after, during which the assessment scheduling system also changed.",
+    "prompt": "What should the supervisor recommend?",
+    "options": [
+     {
+      "label": "Report that missed assessments fell 60% in the six months after the pilot began, note that scheduling also changed and describe what further measurement would show more.",
+      "response": "This shares a promising result honestly, names what else could explain it and points to how to learn more.",
+      "recommended": true
+     },
+     {
+      "label": "Announce the 60% figure, since it is accurate.",
+      "response": "The number is accurate but the claim is not. Another change happened at the same time, so the drop cannot be credited to navigators alone.",
+      "recommended": false
+     },
+     {
+      "label": "Say nothing until a full randomized trial is done.",
+      "response": "Waiting for a trial may hide useful information. Honest reporting of a promising result is better than silence.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "When you have seen a striking number about a program, what questions did you want answered before you believed it?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Measuring results honestly",
+     "body": "<p>Measure what the change was meant to change. If a navigator is attached to assessments, watch how many assessments happen on the first scheduled date. If a letter was rewritten, watch whether renewals are completed on time. Measures tied to a specific step are easier to collect and easier to believe than broad measures like \"better outcomes.\"</p><p>Know the strength of your evidence. The 2021 autism family navigation trial was randomized: families were assigned by chance to navigation or usual care, so the difference between groups is strong evidence. Many navigator programs report their own results instead. The Sacramento Observer reported in 2025 that, of 499 families served by Sacramento County's Cultural Broker program, 96% had their emergency referrals closed without child welfare court intervention, a figure given by the county staff member who manages the program. That is useful, but it is program-reported and has no comparison group, so it cannot show how much of the result the brokers caused.</p><p>Report your own results the same way. Say what you measured, over what time, compared with what, and what else changed at the same time. Leaders are often tempted to round a promising number into a proven one. Resist it. Overstated results are hard to walk back, and they can cost a program its credibility when the next number is less dramatic.</p><p>Measure processes and outcomes, not people. Do not score a person's culture, rate a community's \"compliance\" or treat course completion as proof that a team has changed. The question is whether the system works better for the people it serves.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Measure the step you meant to change, know whether your evidence is strong or program-reported and report results with their limits."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigators-and-system-change-3.webp",
+     "alt": "The supervisor, a man in a maroon polo shirt, stands beside the program manager, a woman with locs in a coral blouse.",
+     "caption": "The supervisor and the program manager."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: A senior leader wants to announce that a pilot navigator program \"cut missed assessments by 60%.\" The supervisor knows the figure compares six months before the pilot with six months after, during which the assessment scheduling system also changed.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Pick one measure tied to a specific step in your program. Write down how you would collect it and what else could change it besides your fix.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>When you have seen a striking number about a program, what questions did you want answered before you believed it?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigators-and-system-change-3-check",
+     "question": "Why are program-reported results weaker evidence than a randomized trial?",
+     "options": [
+      {
+       "text": "Because programs always report false numbers.",
+       "correct": false
+      },
+      {
+       "text": "Because results from social services do not count as evidence.",
+       "correct": false
+      },
+      {
+       "text": "Without a comparison group assigned by chance, other changes or differences could explain the result.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "Program-reported results can be accurate and useful. Without a fair comparison, though, they cannot show how much of the change the program caused.",
+     "feedbackIncorrect": "Program-reported results can be accurate and useful. Without a fair comparison, though, they cannot show how much of the change the program caused."
+    }
+   ],
+   "objectives": [
+    "Choose measures tied to the step the navigator or the fix is meant to change.",
+    "Tell the difference between strong evidence and program-reported results.",
+    "Report results with their limits, without overstating what they show.",
+    "Measure processes and outcomes, never individual people's culture or worth."
+   ]
+  },
+  {
+   "id": "cn-navigators-and-system-change-4",
+   "number": 4,
+   "title": "Sharing the work and the credit",
+   "summary": "Involve navigators and communities in deciding which problems to fix first.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Involve navigators and communities in deciding which problems to fix first.",
+    "objectives": [
+     "Involve navigators and communities in deciding which problems to fix first.",
+     "Credit navigators and communities for the changes they helped make.",
+     "Close the loop publicly when a fix is made.",
+     "Connect navigator feedback to the program's equity analysis and policy review."
+    ],
+    "takeaways": [
+     "System change works better when the people affected help decide what to change.",
+     "Give credit where it is due.",
+     "Close the loop publicly.",
+     "Connect this work to the program's formal tools."
+    ],
+    "evidence": "Find one change your program made because of feedback from a navigator, partner or family. Make sure the people who raised it know what happened.",
+    "appliedNextStep": "Find one change your program made because of feedback from a navigator, partner or family. Make sure the people who raised it know what happened."
+   },
+   "scenario": {
+    "context": "Practice case: A process change based on navigator feedback is finished. The program manager's draft announcement describes it as a staff initiative and does not mention the navigators or the community organization.",
+    "prompt": "What should the supervisor suggest?",
+    "options": [
+     {
+      "label": "Leave it as is. The staff did the work of making the change.",
+      "response": "Staff made the change, but leaving out who found the problem tells communities their knowledge was not valued.",
+      "recommended": false
+     },
+     {
+      "label": "Credit the navigators and their organization for identifying the problem, describe what changed and send the announcement to them too.",
+      "response": "This gives fair credit, closes the loop and makes it more likely that navigators keep reporting problems.",
+      "recommended": true
+     },
+     {
+      "label": "Skip the announcement, since it is a small change.",
+      "response": "Small changes are worth announcing. Closing the loop is what keeps the feedback coming.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Who outside your team has helped improve your work? Did they hear about the difference they made?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Sharing the work and the credit",
+     "body": "<p>System change works better when the people affected help decide what to change. Ask navigators and community partners which problems matter most to the families they serve. Their list may differ from yours, and that difference is worth knowing.</p><p>Give credit where it is due. When a letter is rewritten because a navigator noticed the problem, say so, in team meetings, in reports and to the community organization the navigator works for. Credit is not a courtesy. It shows communities that their knowledge changes things, and it makes the next report more likely.</p><p>Close the loop publicly. Tell the navigators and, where appropriate, the community what changed and why. If something could not change, say that too, and say why. People can accept \"we could not change the required wording, but we added a plain summary\" much more easily than silence.</p><p>Connect this work to the program's formal tools. The app's equity analysis courses and tools help programs look at who a policy or process affects and how. What navigators see is exactly the kind of information those analyses need. Bring navigator patterns into equity analyses, budget conversations and policy reviews, so they shape decisions before problems reach families, not only after.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Let communities help choose what to fix, credit the people who found the problem and close the loop publicly. Bring what navigators see into formal reviews."
+    },
+    {
+     "type": "image",
+     "src": "/images/courses/cultural-navigation/cn-navigators-and-system-change-4.webp",
+     "alt": "The program manager, a woman with locs in a coral blouse; the navigator, a man in a sage shirt and glasses; and the assessor, a woman in a mauve hijab and a black cardigan stand together in a bright studio.",
+     "caption": "The program manager, the navigator and the assessor."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: A process change based on navigator feedback is finished. The program manager's draft announcement describes it as a staff initiative and does not mention the navigators or the community organization.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Find one change your program made because of feedback from a navigator, partner or family. Make sure the people who raised it know what happened.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Who outside your team has helped improve your work? Did they hear about the difference they made?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "cn-navigators-and-system-change-4-check",
+     "question": "Why credit navigators for changes their feedback produced?",
+     "options": [
+      {
+       "text": "It shows communities their knowledge changes things, and it makes future feedback more likely.",
+       "correct": true
+      },
+      {
+       "text": "Because navigators are responsible for the change once it is made.",
+       "correct": false
+      },
+      {
+       "text": "Because credit is required by law.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Staff remain responsible for the change. Credit recognizes where the knowledge came from and keeps the feedback loop alive.",
+     "feedbackIncorrect": "Staff remain responsible for the change. Credit recognizes where the knowledge came from and keeps the feedback loop alive."
+    }
+   ],
+   "objectives": [
+    "Involve navigators and communities in deciding which problems to fix first.",
+    "Credit navigators and communities for the changes they helped make.",
+    "Close the loop publicly when a fix is made.",
+    "Connect navigator feedback to the program's equity analysis and policy review."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Navigators and System Change: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Turn what navigators see into fixes in forms, letters and processes, test changes in small steps, measure results honestly and share the work and the credit with the communities involved.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Find one change your program made because of feedback from a navigator, partner or family. Make sure the people who raised it know what happened."
+  },
+  "sections": [
+   {
+    "heading": "Collect",
+    "items": [
+     "Give navigators a simple, safe way to report patterns.",
+     "Ask what happened, how often and which step or document.",
+     "Keep personal details out.",
+     "Thank them and say what you will do next."
+    ]
+   },
+   {
+    "heading": "Fix",
+    "items": [
+     "Check the pattern against program information.",
+     "Find the parts that can change.",
+     "Test small with a Plan-Do-Study-Act cycle.",
+     "Test drafts with families, through the navigator and with their agreement."
+    ]
+   },
+   {
+    "heading": "Measure",
+    "items": [
+     "Measure the step you meant to change.",
+     "Say what you compared with and over what time.",
+     "Name what else changed at the same time.",
+     "Never score people's culture."
+    ]
+   },
+   {
+    "heading": "Share",
+    "items": [
+     "Ask communities which problems matter most.",
+     "Credit navigators and their organizations.",
+     "Close the loop publicly, including what could not change.",
+     "Bring navigator patterns into equity analysis and policy review."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Find one change your program made because of feedback from a navigator, partner or family. Make sure the people who raised it know what happened.",
+     "Who outside your team has helped improve your work? Did they hear about the difference they made?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "California Department of Social Services — Cultural Broker Resources",
+   "note": "Describes child welfare cultural brokers' work, including working to change systems to reduce disproportionality and disparities.",
+   "href": "https://www.cdss.ca.gov/inforesources/cdss-programs/peer-partners/cultural-broker-resources"
+  },
+  {
+   "title": "Institute for Healthcare Improvement — Plan-Do-Study-Act (PDSA) Worksheet",
+   "note": "Describes the Plan-Do-Study-Act cycle as an essential part of the Model for Improvement for testing a change, and the worksheet as a tool for documenting each test.",
+   "href": "https://www.ihi.org/resources/tools/plan-do-study-act-pdsa-worksheet"
+  },
+  {
+   "title": "Feinberg and others — Effect of Family Navigation on Diagnostic Ascertainment Among Children at Risk for Autism: A Randomized Clinical Trial From DBPNet, JAMA Pediatrics (2021)",
+   "note": "Randomized trial of family navigation for children at risk for autism; families were assigned by chance, and the effect varied by ethnicity and site.",
+   "href": "https://www.pubmed.gov/33427861/"
+  },
+  {
+   "title": "The Sacramento Observer — Sacramento County's Cultural Broker program and the decrease in child foster care (April 2025)",
+   "note": "Reports that Sacramento County's Cultural Broker program began in 2017 and that, of 499 families served, 96% had emergency referrals closed without child welfare court intervention, as stated by the county staff member who manages the program. Program-reported, with no comparison group.",
+   "href": "https://sacobserver.com/2025/04/sacramento-county-child-foster-care-decrease"
+  },
+  {
+   "title": "Yali Pang and Dana V. Yarbrough — The Promising Practice of Cultural Brokering Support with Culturally Diverse Families of Children with Developmental Disabilities, Developmental Disabilities Network Journal (2023)",
+   "note": "Recommends that providers work closely with families to decide how cultural brokering support is offered.",
+   "href": "https://digitalcommons.usu.edu/ddnj/vol3/iss1/7"
+  }
+ ]
+}

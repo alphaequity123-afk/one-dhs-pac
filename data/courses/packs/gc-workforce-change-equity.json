@@ -1,0 +1,580 @@
+{
+ "id": "gc-workforce-change-equity",
+ "title": "Reorganizations, Reassignments and Layoffs With an Equity Lens",
+ "seriesLabel": "Workforce and culture · Advanced",
+ "summary": "Plan a reorganization, reassignment or layoff so you can show who bears its effects, work within seniority and contract rules, keep accommodations in place, communicate fairly and check the result afterward.",
+ "duration": "About 48 minutes, plus optional practice",
+ "cover": {
+  "src": "/images/covers/generated/gc-workforce-change-equity.jpg",
+  "alt": "An Asian man who uses a forearm crutch talks with a Black woman as two workers set up a standing desk and kneeling chair."
+ },
+ "learning": {
+  "objectives": [
+   "Map the direct and second-order effects of a proposed workforce change before names are attached.",
+   "Explain where layoff and reassignment rules for state employees come from, including contracts and compensation plans.",
+   "Explain why the duty to provide reasonable accommodation continues through reorganizations, reassignments and new systems.",
+   "Plan communication about a workforce change so people affected in the same way get the same accurate information in usable forms."
+  ],
+  "evidence": [
+   "Explain the distinction tested in each knowledge check.",
+   "Compare the responses to each practice case and the reasons behind them.",
+   "Complete the course job aid for a situation you choose."
+  ],
+  "appliedNextStep": "Write a one-page review plan for a change you are involved in: the review date, the effects you projected, the questions you will ask, who runs any analysis of personnel data, how employees and partners can respond, and how you will report back."
+ },
+ "lessons": [
+  {
+   "id": "gc-workforce-change-equity-1",
+   "number": 1,
+   "title": "Who bears the impact",
+   "summary": "Map the direct and second-order effects of a proposed workforce change before names are attached.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Map the direct and second-order effects of a proposed workforce change before names are attached.",
+    "objectives": [
+     "Map the direct and second-order effects of a proposed workforce change before names are attached.",
+     "Identify groups of positions and employees who may bear concentrated effects, such as recent hires, people on leave, people with accommodations and staff in language access or community roles.",
+     "Use the State of Minnesota Equity Analysis Toolkit questions to plan an impact review with a decision owner.",
+     "Handle workforce data with attention to small numbers, confidentiality and privacy."
+    ],
+    "takeaways": [
+     "A reorganization usually begins as a picture of functions and boxes.",
+     "Direct effects are the obvious ones: positions eliminated, duties moved, reporting lines changed.",
+     "The State of Minnesota Equity Analysis Toolkit offers a structure built on plain questions: what outcomes are intended, who is included, how to collaborate, what impact will result, how to be accountable and how to communicate.",
+     "Workforce data needs care."
+    ],
+    "evidence": "For a change your area is considering, list the functions affected and write one possible second-order effect for each: location, schedule, accommodation, language access, community relationships or workload. Note who owns the decision and when it will be reviewed.",
+    "appliedNextStep": "For a change your area is considering, list the functions affected and write one possible second-order effect for each: location, schedule, accommodation, language access, community relationships or workload. Note who owns the decision and when it will be reviewed."
+   },
+   "scenario": {
+    "context": "Practice case: The program manager is leading the design of a reorganization that would merge two units and move the merged team to a different site. The draft plan lists functions, positions and a new reporting structure. The supervisor points out that the plan says nothing about who would be affected by the site change or what happens to the community liaison work one of the units does.",
+    "prompt": "What should the program manager do before the plan goes to leadership?",
+    "options": [
+     {
+      "label": "Send the plan forward now and offer to collect concerns from affected staff after the announcement.",
+      "response": "Collecting concerns after the announcement turns design problems into individual complaints and makes changes harder to make. Effects that can be foreseen should shape the plan.",
+      "recommended": false
+     },
+     {
+      "label": "Add an impact review of the site change and the liaison work, using aggregated data from HR.",
+      "response": "This examines the design's effects while the design can still change, keeps personnel and medical information with Human Resources, and gives leadership a plan that shows what the change would cost and for whom.",
+      "recommended": true
+     },
+     {
+      "label": "Ask each supervisor for a list of employees likely to struggle with the move, with reasons.",
+      "response": "This asks supervisors to speculate about individuals and may draw out health or family information that does not belong in planning. Review the design's effects on groups of positions and services instead.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately recall a reorganization you lived through or helped lead, or use the practice case. Which effects were foreseen, which surprised people, and who ended up carrying the surprises?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Who bears the impact",
+     "body": "<p>A reorganization usually begins as a picture of functions and boxes. People experience it as a change to their caseload, their supervisor, their location, their schedule or their job itself. The supervisor course on budget cuts, reassignment and separation covers a supervisor's input and the hard conversations. This course is for the people who design the change. The first discipline is the same one used in hiring: describe the functions and the reasons for the change before thinking about who holds each position. The second belongs to this level: before the design is final, map who would bear its effects and how those effects add up.</p><p>Direct effects are the obvious ones: positions eliminated, duties moved, reporting lines changed. Second-order effects are easier to miss. A change of location can fall hardest on employees with disabilities, caregivers or people who live far from the new site. A rule that follows hire date can concentrate losses among recent hires, who may include people brought in through recent recruitment for skills the program said it needed. Cutting functions labeled non-core can remove community engagement or language access work, the people who do it and the service families relied on. Moving a team to a new system or supervisor can interrupt accommodations that were working. Employees on leave can be missed in both planning and communication. None of these is a finding about DSD. They are questions a design team should be able to answer before a decision is made.</p><p>The State of Minnesota Equity Analysis Toolkit offers a structure built on plain questions: what outcomes are intended, who is included, how to collaborate, what impact will result, how to be accountable and how to communicate. Apply it to the design rather than to individual employees. Ask which groups of positions are affected, what work and services would be lost or moved, and which effects a different design, phasing or support could reduce. Ask the people who would experience the change, including county and community partners where services cross into their work, what the design misses. Record who owns the decision and when it will be reviewed. An impact review without an owner tends to become a document that arrives after the decision.</p><p>Workforce data needs care. Counts in a single unit are often small enough that a table by race, disability or age identifies individuals. Accommodation and medical information is confidential and is not a planning input for managers. Ask Human Resources what aggregated information can be shared, with whom and at what level, and let Human Resources run any analysis that requires personnel data. A pattern in the projected effects is a reason to revisit the design or ask more questions. It is never a reason to change one person's outcome because of a protected trait. Formal decisions about positions, layoffs, reassignments and accommodations stay with Human Resources, labor relations, the ADA coordinator and the leaders authorized to make them; this course helps you prepare the questions those decisions depend on.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Map who would bear a change's effects, including second-order effects, before the design is final. A pattern is a reason to revisit the design, never a reason to change one person's outcome because of a protected trait."
+    },
+    {
+     "type": "flashcards",
+     "heading": "Concepts to carry forward",
+     "cards": [
+      {
+       "front": "Second-order effect",
+       "back": "An effect of a change beyond its stated purpose, such as a site move falling hardest on employees with long commutes, caregiving duties or approved accommodations."
+      },
+      {
+       "front": "Impact map",
+       "back": "A record, made before the design is final, of which functions, positions and services a change affects and how the effects add up. It is checked again after the change."
+      },
+      {
+       "front": "Layoff provisions",
+       "back": "Rules on layoff order, bumping, recall and reassignment set by the collective bargaining agreement or compensation plan that covers a position. Contracts and plans differ; labor relations interprets them."
+      },
+      {
+       "front": "Inherent managerial policy",
+       "back": "Matters such as functions, programs, budget, organizational structure and the selection and direction of personnel that a public employer need not negotiate under section 179A.07. Terms and conditions of employment must be negotiated."
+      },
+      {
+       "front": "Bona fide seniority system",
+       "back": "Under Title VII section 703(h), applying different terms under one is lawful if the differences are not the result of an intention to discriminate."
+      },
+      {
+       "front": "Accommodation continuity",
+       "back": "Planning with the ADA coordinator so approved accommodations survive new duties, supervisors, sites or systems, without sharing medical details with planners."
+      },
+      {
+       "front": "Reassignment as accommodation",
+       "back": "The accommodation of last resort in EEOC guidance. Reassignment that would violate a seniority system is generally unreasonable unless special circumstances apply."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: The program manager is leading the design of a reorganization that would merge two units and move the merged team to a different site. The draft plan lists functions, positions and a new reporting structure. The supervisor points out that the plan says nothing about who would be affected by the site change or what happens to the community liaison work one of the units does.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>For a change your area is considering, list the functions affected and write one possible second-order effect for each: location, schedule, accommodation, language access, community relationships or workload. Note who owns the decision and when it will be reviewed.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately recall a reorganization you lived through or helped lead, or use the practice case. Which effects were foreseen, which surprised people, and who ended up carrying the surprises?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "gc-workforce-change-equity-1-check",
+     "question": "Why should an impact review come before a reorganization design is final?",
+     "options": [
+      {
+       "text": "So effects that can be foreseen can still shape the design, phasing or support.",
+       "correct": true
+      },
+      {
+       "text": "So managers can adjust individual outcomes based on employees' protected traits.",
+       "correct": false
+      },
+      {
+       "text": "So the review can replace the contract's rules on layoff and reassignment.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "An early review lets the design change while it still can. It never authorizes changing one person's outcome because of a protected trait, and it works within the contract's rules rather than replacing them.",
+     "feedbackIncorrect": "An early review lets the design change while it still can. It never authorizes changing one person's outcome because of a protected trait, and it works within the contract's rules rather than replacing them."
+    }
+   ],
+   "objectives": [
+    "Map the direct and second-order effects of a proposed workforce change before names are attached.",
+    "Identify groups of positions and employees who may bear concentrated effects, such as recent hires, people on leave, people with accommodations and staff in language access or community roles.",
+    "Use the State of Minnesota Equity Analysis Toolkit questions to plan an impact review with a decision owner.",
+    "Handle workforce data with attention to small numbers, confidentiality and privacy."
+   ]
+  },
+  {
+   "id": "gc-workforce-change-equity-2",
+   "number": 2,
+   "title": "Seniority, contracts and equity goals",
+   "summary": "Explain where layoff and reassignment rules for state employees come from, including contracts and compensation plans.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain where layoff and reassignment rules for state employees come from, including contracts and compensation plans.",
+    "objectives": [
+     "Explain where layoff and reassignment rules for state employees come from, including contracts and compensation plans.",
+     "Describe how Title VII treats bona fide seniority systems and disparate impact, and why current enforcement questions go to legal counsel.",
+     "Identify decisions made before seniority applies where equity analysis can still shape who is affected.",
+     "Bring labor relations a question that keeps both the contract and equity goals in view."
+    ],
+    "takeaways": [
+     "For most state employees, the order in which people are laid off, displaced or recalled is not a manager's choice.",
+     "Federal law gives seniority systems a specific status.",
+     "There is more room than it first appears, because many decisions come before seniority applies.",
+     "Seniority reflects values that employees and unions have bargained for, including predictability and protection from favoritism."
+    ],
+    "evidence": "Find the layoff, seniority and reassignment provisions in the contract or plan that covers positions in your area. List the decisions in a change that would come before those provisions apply, and write one question for labor relations.",
+    "appliedNextStep": "Find the layoff, seniority and reassignment provisions in the contract or plan that covers positions in your area. List the decisions in a change that would come before those provisions apply, and write one question for labor relations."
+   },
+   "scenario": {
+    "context": "Practice case: A reduction will eliminate several positions in one classification, and under the contract the order follows seniority. The program manager notices that most of the least senior employees in that class were hired in a recent recruitment for bilingual county liaison work. The community partner has asked whether the county liaison role will survive the reduction.",
+    "prompt": "What is the strongest next step for the program manager?",
+    "options": [
+     {
+      "label": "Ask labor relations whether the newest liaison staff can be exempted from seniority to keep the work.",
+      "response": "Asking is better than acting alone, but the question is framed as an exemption for particular people. The stronger question is about the function and the design, which is where the program has room.",
+      "recommended": false
+     },
+     {
+      "label": "Apply the seniority order as written and tell the county partner the liaison role is not the program's concern.",
+      "response": "Following the contract is right, but the function question is still open. Losing the liaison work affects the people the program serves, and the county partner's question deserves a real answer.",
+      "recommended": false
+     },
+     {
+      "label": "Ask labor relations what the contract allows, and review whether the liaison function should be cut at all.",
+      "response": "This respects the contract, gets an authoritative answer about what it allows, and moves the equity question to a decision the program controls: whether the liaison function should be reduced.",
+      "recommended": true
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately consider what seniority protects for the people you work with, and what it might carry forward. How would you explain both to a colleague who sees only one side?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Seniority, contracts and equity goals",
+     "body": "<p>For most state employees, the order in which people are laid off, displaced or recalled is not a manager's choice. Minnesota Statutes section 43A.07 refers to the layoff provisions of compensation plans and of collective bargaining agreements, and those agreements and plans set the rules for the employees they cover. Contracts and plans differ in how they treat seniority, layoff units, bumping, recall and reassignment, so the first question for any change is which agreement or plan covers each affected position and what it says. Labor relations answers that question. Under Minnesota Statutes section 179A.07, a public employer is not required to negotiate inherent managerial policy, which includes matters such as its functions and programs, overall budget, organizational structure and the selection and direction of personnel, but it must meet and negotiate in good faith on terms and conditions of employment. Where that line falls in a particular change is also a labor relations question.</p><p>Federal law gives seniority systems a specific status. Section 703(h) of Title VII of the Civil Rights Act of 1964 says it is not an unlawful employment practice to apply different standards or terms under a bona fide seniority system, provided the differences are not the result of an intention to discriminate. Title VII also contains a disparate-impact provision, section 703(k), which sets out how a claim about a practice with unequal effects is proved and defended. How federal agencies enforce disparate-impact theories has shifted recently, and Minnesota law has its own prohibitions, so ask legal counsel what applies now rather than relying on a summary. The practical point does not depend on that answer. A leader cannot set aside a contract's seniority order to protect a group, and choosing who stays or goes because of a protected trait would raise its own legal problem. Equity goals have to work through the design, not around the rules.</p><p>There is more room than it first appears, because many decisions come before seniority applies. Which functions are reduced, which positions and classes are affected, whether the change is phased, whether vacancies are held for affected staff, whether voluntary options or retraining are offered, and how the plan relates to the layoff units the contract defines can all change who is affected. These are the choices an impact review should inform. If cutting one function would remove most of a program's language access capacity, the equity question is whether that function should be cut, not who should be exempted from seniority. Some of these choices may themselves require notice or negotiation, which is one more reason to bring labor relations in early.</p><p>Seniority reflects values that employees and unions have bargained for, including predictability and protection from favoritism. It can also carry forward the effects of past hiring patterns. Both can be true, and an advanced leader holds them together without treating either as the whole story. Bring labor relations a specific question: here is the change, here are the positions affected, here is the effect we projected and here are the design options we are weighing. That gives labor relations what it needs to tell you what the contract allows and what must be negotiated or noticed.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Seniority and layoff rules come from contracts and plans, and labor relations interprets them. Equity analysis does its work in the decisions made before seniority applies: which functions, positions, phasing and supports the change includes."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: A reduction will eliminate several positions in one classification, and under the contract the order follows seniority. The program manager notices that most of the least senior employees in that class were hired in a recent recruitment for bilingual county liaison work. The community partner has asked whether the county liaison role will survive the reduction.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Find the layoff, seniority and reassignment provisions in the contract or plan that covers positions in your area. List the decisions in a change that would come before those provisions apply, and write one question for labor relations.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately consider what seniority protects for the people you work with, and what it might carry forward. How would you explain both to a colleague who sees only one side?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "gc-workforce-change-equity-2-check",
+     "question": "Under Title VII section 703(h), when is applying different terms under a seniority system protected?",
+     "options": [
+      {
+       "text": "Whenever the system was negotiated with a union, regardless of its purpose or history.",
+       "correct": false
+      },
+      {
+       "text": "When the system is bona fide and the differences are not the result of an intention to discriminate.",
+       "correct": true
+      },
+      {
+       "text": "Only when the employer can show the system has no unequal effect on any group.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "Section 703(h) protects bona fide seniority systems as long as the differences do not result from an intention to discriminate. Whether another theory or Minnesota law reaches a particular practice is a question for legal counsel.",
+     "feedbackIncorrect": "Section 703(h) protects bona fide seniority systems as long as the differences do not result from an intention to discriminate. Whether another theory or Minnesota law reaches a particular practice is a question for legal counsel."
+    }
+   ],
+   "objectives": [
+    "Explain where layoff and reassignment rules for state employees come from, including contracts and compensation plans.",
+    "Describe how Title VII treats bona fide seniority systems and disparate impact, and why current enforcement questions go to legal counsel.",
+    "Identify decisions made before seniority applies where equity analysis can still shape who is affected.",
+    "Bring labor relations a question that keeps both the contract and equity goals in view."
+   ]
+  },
+  {
+   "id": "gc-workforce-change-equity-3",
+   "number": 3,
+   "title": "Accommodations through a change",
+   "summary": "Explain why the duty to provide reasonable accommodation continues through reorganizations, reassignments and new systems.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Explain why the duty to provide reasonable accommodation continues through reorganizations, reassignments and new systems.",
+    "objectives": [
+     "Explain why the duty to provide reasonable accommodation continues through reorganizations, reassignments and new systems.",
+     "Plan for accommodation continuity when duties, supervisors, locations or technology change.",
+     "Describe how EEOC guidance treats reassignment as an accommodation, including its interaction with seniority systems.",
+     "Keep medical information confidential while planning a change."
+    ],
+    "takeaways": [
+     "A reorganization can undo accommodations without anyone deciding to.",
+     "Minnesota Management and Budget HR/LR Policy 1433 has each agency head appoint an ADA coordinator, who decides requests outside supervisors' authority and must be consulted before any denial.",
+     "Reassignment is where accommodation and workforce change meet most directly.",
+     "The edge cases are real."
+    ],
+    "evidence": "Add an accommodation continuity step to a change plan you are part of: a date to consult the ADA coordinator, a budget line for adjustments, and a message telling every affected employee how to raise an access need.",
+    "appliedNextStep": "Add an accommodation continuity step to a change plan you are part of: a date to consult the ADA coordinator, a budget line for adjustments, and a message telling every affected employee how to raise an access need."
+   },
+   "scenario": {
+    "context": "Practice case: A merged unit will move to a new case management system and a new site in three months. The supervisor knows that two team members have approved accommodations but not the details. The newer colleague, who is helping with the transition plan, suggests a shared spreadsheet listing each employee's accommodation so the move can be planned around them.",
+    "prompt": "How should the supervisor respond?",
+    "options": [
+     {
+      "label": "Ask the ADA coordinator to review affected accommodations and tell everyone how to raise access needs.",
+      "response": "This keeps medical information with the person responsible for it, gets affected accommodations reviewed before the move, and gives every employee a way to raise a need, including people whose needs no one on the team knows about.",
+      "recommended": true
+     },
+     {
+      "label": "Build the spreadsheet, but limit access to the transition team so medical details stay protected there.",
+      "response": "Limiting access helps, but a planning spreadsheet of accommodations still moves confidential information outside the ADA coordinator and Human Resources. The plan needs to know what to carry forward, not why.",
+      "recommended": false
+     },
+     {
+      "label": "Wait until after the move, then ask the two employees whether their accommodations still work.",
+      "response": "Checking in afterward is good practice, but by then a lapse may already have happened. The system and the site are known now, so the review can happen now.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately think about an accommodation you know of, your own or one you supported, that depended on a particular person, place or system. What would have protected it through a change?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Accommodations through a change",
+     "body": "<p>A reorganization can undo accommodations without anyone deciding to. An approved schedule, a piece of assistive technology, a workspace arrangement or a way of receiving assignments may depend on a particular supervisor, site or system. When those change, the accommodation can quietly disappear. The course on accommodation transitions addresses the handoff for one person. At the design level, the question is whether the change plan itself treats accommodation as something to carry forward. The EEOC's enforcement guidance on reasonable accommodation and undue hardship, issued in 2002 and noting that later amendments broadened the definition of disability, describes the duty to accommodate as ongoing: an employee may need different accommodations at different times, and if one stops being effective, the employer must consider an alternative.</p><p>Minnesota Management and Budget HR/LR Policy 1433 has each agency head appoint an ADA coordinator, who decides requests outside supervisors' authority and must be consulted before any denial. The policy calls for an interactive process when a need or limitation is unclear or a medical condition changes, and it requires medical information to be kept separate and confidential, with supervisors learning only the work restrictions and accommodations they need to know. For a change plan, that means three things. Ask the ADA coordinator early to help identify, without sharing medical details with planners, which approved accommodations may be affected by new duties, locations, schedules or systems. Build time and budget for continuing or adjusting them into the plan. And tell every affected employee how to raise an access need about the change, without requiring anyone to disclose a condition.</p><p>Reassignment is where accommodation and workforce change meet most directly. The EEOC guidance calls reassignment to a vacant position the accommodation of last resort, required when no accommodation would let the employee perform the essential functions of the current job or when every other option would cause undue hardship. A qualified employee does not have to compete for a vacant position at the same level, but must compete for one that would be a promotion. The guidance also says that, after the Supreme Court's decision in US Airways v. Barnett, reassignment that would violate a seniority system is generally unreasonable, with an exception where special circumstances undermine employees' expectations of uniform treatment. Policy 1433 has the ADA coordinator, working with Human Resources, look first at equivalent vacancies and then at lower-level ones. During a reduction, vacancies may be scarce and claimed under the contract, so these questions need the ADA coordinator, Human Resources and labor relations working together.</p><p>The edge cases are real. An employee whose position is eliminated may also have a pending accommodation request, and that request still needs an answer. A new system chosen for a merged unit may not work with assistive technology someone already uses; that is a design flaw to raise before purchase, not after go-live. A return to a site may conflict with an approved telework accommodation; that conflict goes to the ADA coordinator, not to a blanket rule. In each case the planner's job is to surface the question early and route it, so that the change does not become the reason an accommodation lapses.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "The duty to accommodate continues through a change. Plan for it with the ADA coordinator, keep medical information out of planning, and bring reassignment questions to the ADA coordinator, Human Resources and labor relations together."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: A merged unit will move to a new case management system and a new site in three months. The supervisor knows that two team members have approved accommodations but not the details. The newer colleague, who is helping with the transition plan, suggests a shared spreadsheet listing each employee's accommodation so the move can be planned around them.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Add an accommodation continuity step to a change plan you are part of: a date to consult the ADA coordinator, a budget line for adjustments, and a message telling every affected employee how to raise an access need.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately think about an accommodation you know of, your own or one you supported, that depended on a particular person, place or system. What would have protected it through a change?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "gc-workforce-change-equity-3-check",
+     "question": "According to EEOC guidance, how is reassignment to a vacant position treated as an accommodation?",
+     "options": [
+      {
+       "text": "As the first option to offer whenever a job changes in a reorganization.",
+       "correct": false
+      },
+      {
+       "text": "As a promotion the employee may claim without competing for it.",
+       "correct": false
+      },
+      {
+       "text": "As the accommodation of last resort, when no accommodation in the current job would be effective.",
+       "correct": true
+      }
+     ],
+     "feedbackCorrect": "The guidance calls reassignment the accommodation of last resort. A qualified employee need not compete for a vacant position at the same level but must compete for a promotion, and reassignment that would violate a seniority system is generally unreasonable unless special circumstances apply.",
+     "feedbackIncorrect": "The guidance calls reassignment the accommodation of last resort. A qualified employee need not compete for a vacant position at the same level but must compete for a promotion, and reassignment that would violate a seniority system is generally unreasonable unless special circumstances apply."
+    }
+   ],
+   "objectives": [
+    "Explain why the duty to provide reasonable accommodation continues through reorganizations, reassignments and new systems.",
+    "Plan for accommodation continuity when duties, supervisors, locations or technology change.",
+    "Describe how EEOC guidance treats reassignment as an accommodation, including its interaction with seniority systems.",
+    "Keep medical information confidential while planning a change."
+   ]
+  },
+  {
+   "id": "gc-workforce-change-equity-4",
+   "number": 4,
+   "title": "Communicating fairly and checking the result",
+   "summary": "Plan communication about a workforce change so people affected in the same way get the same accurate information in usable forms.",
+   "minutes": 12,
+   "learning": {
+    "objective": "Plan communication about a workforce change so people affected in the same way get the same accurate information in usable forms.",
+    "objectives": [
+     "Plan communication about a workforce change so people affected in the same way get the same accurate information in usable forms.",
+     "Identify information that needs particular care, including federal requirements for age-related waivers that Human Resources and legal counsel manage.",
+     "Design a review after the change that compares actual effects with the projected ones.",
+     "Report back to employees and partners without overclaiming success."
+    ],
+    "takeaways": [
+     "Fair communication during workforce change is mostly about sameness and timing.",
+     "Some information needs particular care.",
+     "The work does not end on the effective date.",
+     "Report what the review found, including what did not work, and what will happen next."
+    ],
+    "evidence": "Write a one-page review plan for a change you are involved in: the review date, the effects you projected, the questions you will ask, who runs any analysis of personnel data, how employees and partners can respond, and how you will report back.",
+    "appliedNextStep": "Write a one-page review plan for a change you are involved in: the review date, the effects you projected, the questions you will ask, who runs any analysis of personnel data, how employees and partners can respond, and how you will report back."
+   },
+   "scenario": {
+    "context": "Practice case: Four months after a reorganization, the program manager is asked to report to leadership on how it went. The positions are filled, the new structure is in place and the transition plan's tasks are complete. The community partner has mentioned that families who relied on the former liaison now wait longer for callbacks, and several remaining staff have taken on extra duties.",
+    "prompt": "What should the report to leadership include?",
+    "options": [
+     {
+      "label": "A summary showing that every task in the transition plan was completed on time and the new structure is in place.",
+      "response": "Completing the plan is worth reporting, but it measures activity, not effect. Leadership would not learn about the callback delays or the shift in workload.",
+      "recommended": false
+     },
+     {
+      "label": "A comparison of actual and projected effects, including callback delays and workload, with owners for next steps.",
+      "response": "This returns to the impact map, uses what the county partner and staff observed, and turns findings into decisions with owners. It reports problems without treating them as failure.",
+      "recommended": true
+     },
+     {
+      "label": "A recommendation to wait a year before reviewing, since early problems often settle once people adjust to change.",
+      "response": "Some problems do settle, but families are waiting now and remaining staff are carrying extra work. A review can note what may settle and still act on what will not.",
+      "recommended": false
+     }
+    ]
+   },
+   "transfer": {
+    "prompt": "Privately recall how you learned about a workforce change, as an employee or as a leader. What made the communication feel fair or unfair, and what would you repeat or avoid?",
+    "options": [
+     "Explore this privately using the practice case.",
+     "Apply the exercise to a situation I choose without identifying anyone.",
+     "Return to this practice later."
+    ]
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Communicating fairly and checking the result",
+     "body": "<p>Fair communication during workforce change is mostly about sameness and timing. People affected in the same way should learn the same facts at about the same time, from someone accountable, in a form they can use. Quiet early warnings to trusted staff, which the supervisor course on budget cuts warns against, give some people an advantage and tend to follow existing relationships. Plan the sequence with Human Resources and labor relations, because contracts and plans may require notice to employees or the union before certain changes, and the timing and content of that notice are theirs to confirm. Make materials accessible, offer interpretation or translation where staff need it, include employees who are on leave, and give everyone the same route for questions.</p><p>Some information needs particular care. What can be said about an individual's position or departure depends on personnel data rules, so ask Human Resources before describing why anyone left. If an agency offers separation agreements that include a release of claims as part of a group program, federal law adds requirements for employees age 40 and older. The EEOC's question-and-answer guidance explains that in an exit incentive or other group termination program, employees must have at least 45 days to consider the waiver and seven days to revoke it after signing, and must receive written information about the decisional unit, the eligibility factors and time limits, the job titles and ages of those eligible or selected, and the ages of those in the same job classifications or unit who were not. That guidance was issued in 2009, so Human Resources and legal counsel should confirm current requirements. The disclosure itself is a reminder that federal law expects a group separation to be explainable by who was chosen and who was not.</p><p>The work does not end on the effective date. Plan a review at a point the change plan names in advance, and return to the impact map from the design stage. Did effects fall where they were projected? Which surprised people? Are accommodations working in the new structure? Did language access, community liaison or other functions survive in practice or only on the chart? Has workload for remaining staff grown, and on whom? Are complaints, grievances or departures concentrated anywhere? Human Resources should run any analysis that uses personnel data, with attention to small numbers. Seek the views of employees and partners, such as counties, who lived through the change, and give them a way to answer without being identified.</p><p>Report what the review found, including what did not work, and what will happen next. A finding of a barrier should lead to a decision with an owner and a date, such as restoring a function, adjusting workloads or repairing an accommodation process. It should not lead to reversing an individual decision because of a person's group, and it should not claim success because a plan's tasks were completed. A concern that a decision was made because of a protected trait is not a review finding to hold for later; it goes promptly to the person or area responsible, such as the Equal Opportunity and Access Division or Human Resources. Fairness in a change is something a leader can show afterward, not only intend beforehand.</p>"
+    },
+    {
+     "type": "statement",
+     "body": "Tell people affected in the same way the same facts at the same time, in usable forms. Then return to the impact map, report what you find, and act on barriers with an owner and a date."
+    },
+    {
+     "type": "text",
+     "heading": "A practice example to examine",
+     "body": "<p>Practice case: Four months after a reorganization, the program manager is asked to report to leadership on how it went. The positions are filled, the new structure is in place and the transition plan's tasks are complete. The community partner has mentioned that families who relied on the former liaison now wait longer for callbacks, and several remaining staff have taken on extra duties.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Practice and review",
+     "body": "<p>Write a one-page review plan for a change you are involved in: the review date, the effects you projected, the questions you will ask, who runs any analysis of personnel data, how employees and partners can respond, and how you will report back.</p>"
+    },
+    {
+     "type": "text",
+     "heading": "Private reflection",
+     "body": "<p>Privately recall how you learned about a workforce change, as an employee or as a leader. What made the communication feel fair or unfair, and what would you repeat or avoid?</p>"
+    },
+    {
+     "type": "knowledgeCheck",
+     "id": "gc-workforce-change-equity-4-check",
+     "question": "For a group termination program that offers waivers to employees age 40 and older, what does EEOC guidance say employees must receive?",
+     "options": [
+      {
+       "text": "At least 45 days to consider, seven days to revoke, and written information on who was and was not selected.",
+       "correct": true
+      },
+      {
+       "text": "At least 21 days to consider and a spoken explanation of how employees were selected.",
+       "correct": false
+      },
+      {
+       "text": "A summary of the selection criteria, with ages reported in broad bands such as 40 to 50.",
+       "correct": false
+      }
+     ],
+     "feedbackCorrect": "For group programs the guidance describes a 45-day consideration period, a seven-day revocation period and written disclosures, including job titles and ages of those selected and the ages of those not selected. Age bands do not meet the requirement. Human Resources and legal counsel confirm current rules.",
+     "feedbackIncorrect": "For group programs the guidance describes a 45-day consideration period, a seven-day revocation period and written disclosures, including job titles and ages of those selected and the ages of those not selected. Age bands do not meet the requirement. Human Resources and legal counsel confirm current rules."
+    }
+   ],
+   "objectives": [
+    "Plan communication about a workforce change so people affected in the same way get the same accurate information in usable forms.",
+    "Identify information that needs particular care, including federal requirements for age-related waivers that Human Resources and legal counsel manage.",
+    "Design a review after the change that compares actual effects with the projected ones.",
+    "Report back to employees and partners without overclaiming success."
+   ]
+  }
+ ],
+ "jobAid": {
+  "title": "Reorganizations, Reassignments and Layoffs With an Equity Lens: practice guide",
+  "subtitle": "A reusable guide for a situation you choose",
+  "use": {
+   "purpose": "Plan a reorganization, reassignment or layoff so you can show who bears its effects, work within seniority and contract rules, keep accommodations in place, communicate fairly and check the result afterward.",
+   "remember": [
+    "Use observable details rather than assigning motives.",
+    "Invite perspectives without requiring personal disclosure.",
+    "Keep learning separate from individual assessment or personnel decisions."
+   ],
+   "doNext": "Write a one-page review plan for a change you are involved in: the review date, the effects you projected, the questions you will ask, who runs any analysis of personnel data, how employees and partners can respond, and how you will report back."
+  },
+  "sections": [
+   {
+    "heading": "Before the design is final",
+    "items": [
+     "Describe functions and reasons before positions and names.",
+     "Map direct and second-order effects: location, schedule, accommodations, language access and workload.",
+     "Name the decision owner and the review date.",
+     "Let Human Resources run any analysis that uses personnel data."
+    ]
+   },
+   {
+    "heading": "Work with the rules",
+    "items": [
+     "Identify the contract or plan that covers each affected position.",
+     "Ask labor relations what the layoff and reassignment provisions require and what must be negotiated or noticed.",
+     "Put equity analysis into decisions made before seniority applies.",
+     "Never adjust an individual's outcome because of a protected trait."
+    ]
+   },
+   {
+    "heading": "Carry access forward",
+    "items": [
+     "Consult the ADA coordinator early about accommodations the change may affect.",
+     "Budget time and money for continuing or adjusting them.",
+     "Tell every affected employee how to raise an access need.",
+     "Bring reassignment questions to the ADA coordinator, HR and labor relations together."
+    ]
+   },
+   {
+    "heading": "Communicate and check",
+    "items": [
+     "Give people affected in the same way the same facts at the same time, in usable forms.",
+     "Include employees on leave and confirm required notice with HR and labor relations.",
+     "Compare actual effects with the impact map and report back with owners and dates.",
+     "Route concerns about protected traits promptly to the person or area responsible."
+    ]
+   },
+   {
+    "heading": "Try the guide and revisit it",
+    "items": [
+     "Write a one-page review plan for a change you are involved in: the review date, the effects you projected, the questions you will ask, who runs any analysis of personnel data, how employees and partners can respond, and how you will report back.",
+     "Privately recall how you learned about a workforce change, as an employee or as a leader. What made the communication feel fair or unfair, and what would you repeat or avoid?"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Minnesota Statutes section 43A.07 — Classified service",
+   "note": "Subdivision 4 refers to the layoff provisions of compensation plans and collective bargaining agreements (lesson 2). It does not state any layoff order; the applicable contract or plan does.",
+   "href": "https://www.revisor.mn.gov/statutes/cite/43A.07"
+  },
+  {
+   "title": "Minnesota Statutes section 179A.07 — Employer rights and obligations",
+   "note": "Supports the description of inherent managerial policy and the duty to meet and negotiate on terms and conditions of employment (lesson 2). Where a particular change falls is a question for labor relations.",
+   "href": "https://www.revisor.mn.gov/statutes/cite/179A.07"
+  },
+  {
+   "title": "U.S. Equal Employment Opportunity Commission — Title VII of the Civil Rights Act of 1964",
+   "note": "Statutory text for section 703(h) on bona fide seniority systems and section 703(k) on disparate impact (lesson 2). Current federal enforcement positions were not reviewed for this course; ask legal counsel.",
+   "href": "https://www.eeoc.gov/statutes/title-vii-civil-rights-act-1964"
+  },
+  {
+   "title": "U.S. EEOC — Enforcement Guidance on Reasonable Accommodation and Undue Hardship under the ADA",
+   "note": "Supports the ongoing duty to accommodate, reassignment as the accommodation of last resort, competition for promotions, and the treatment of seniority systems after US Airways v. Barnett (lesson 3). Issued 2002; it notes that later amendments broadened the definition of disability.",
+   "href": "https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada"
+  },
+  {
+   "title": "Minnesota Management and Budget — HR/LR Policy 1433, ADA Reasonable Accommodations",
+   "note": "Supports the ADA coordinator's role, the interactive process, confidentiality of medical information and the order for considering vacancies in reassignment (lesson 3). The version read lists its latest revision in 2017.",
+   "href": "https://mn.gov/mmb-stat/equal-opportunity/ada/1433-reasonable-accommodation.pdf"
+  },
+  {
+   "title": "U.S. EEOC — Understanding Waivers of Discrimination Claims in Employee Severance Agreements",
+   "note": "Supports the 45-day consideration period, seven-day revocation period and written disclosures for group programs involving employees age 40 and older (lesson 4). Issued 2009; Human Resources and legal counsel confirm current requirements.",
+   "href": "https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements"
+  },
+  {
+   "title": "State of Minnesota — Equity Analysis Toolkit: A Quick Guide",
+   "note": "Title and address copied from the program's structural racism course, which supports the toolkit's core questions used in lesson 1. Not reopened for this course; the toolkit is also presented at mn.gov/oeoa.",
+   "href": "https://mn.gov/mmb-stat/equal-opportunity/office-of-inclusion/equity-analysis-toolkit.pdf"
+  }
+ ]
+}

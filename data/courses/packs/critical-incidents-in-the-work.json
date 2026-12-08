@@ -1,0 +1,371 @@
+{
+ "id": "critical-incidents-in-the-work",
+ "title": "Critical Incidents in the Work",
+ "seriesLabel": "Curriculum I · Intercultural",
+ "summary": "When a workday surprises you, start by noticing what happened. Then choose a response: change a channel of communication, or use the appropriate reporting or consultation process.",
+ "duration": "35–45 minutes",
+ "cover": {
+  "src": "/images/covers/critical-incidents.jpg?v=still",
+  "alt": "A man sits at a desk after hours with a closed laptop."
+ },
+ "intro": {
+  "transcript": "A critical incident is a workday that surprised you. Someone lost face. A joke landed as harm. A process treated a family as a problem. This course is how you notice without making a villain, write what the process did, and change a channel or use a formal door. It is not a story circle for a complaint. Voluntary. This course does not assign a score.",
+  "podcast": false
+ },
+ "learning": {
+  "appliedNextStep": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+  "evidence": [
+   "Make and reconsider scenario decisions without being assigned a score.",
+   "Complete the practical activities and record a one-minute transfer commitment.",
+   "Apply the learning to a current piece of work in the Equity Analysis Toolkit."
+  ],
+  "objectives": [
+   "Identify how critical incidents in the work affects a DHS decision, service, or workplace process.",
+   "Use the course concepts and evidence to examine one live policy, form, meeting, service, hire, budget, or engagement plan.",
+   "Choose and document one defensible change, the person who owns it, and the date the team will review it."
+  ]
+ },
+ "lessons": [
+  {
+   "blocks": [
+    {
+     "alt": "Four colleagues of different ages and backgrounds stand together quietly in an office room.",
+     "caption": "Write the process. If you need a villain, you are already ranking people.",
+     "src": "/images/covers/catalog/season-P650.webp",
+     "type": "image"
+    },
+    {
+     "body": "<p>Critical-incident methods ask you to describe what happened, what it meant to the people there, and what you would do differently. This course keeps that shape. It drops the classroom role-play that turns a colleague into a case study without their consent.</p>",
+     "type": "text"
+    },
+    {
+     "feedbackCorrect": "Correct. Focus on the process, and use the appropriate reporting process when a concern requires it.",
+     "feedbackIncorrect": "Story circles are not the civil-rights process. Asking the harmed person to teach is theater.",
+     "id": "cci-l1-check",
+     "options": [
+      {
+       "correct": false,
+       "text": "Workshop the jokester’s personality."
+      },
+      {
+       "correct": true,
+       "text": "Name what was said and what the process allowed. Repair the work. If it is a complaint, use EOAD — not a circle."
+      },
+      {
+       "correct": false,
+       "text": "Ignore it. Intercultural practice means thick skin."
+      },
+      {
+       "correct": false,
+       "text": "Ask the person who was harmed to teach a module."
+      }
+     ],
+     "question": "A joke in standup landed as harm. What is the strongest first move?",
+     "type": "knowledgeCheck"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ci-what",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision, a knowledge-check response and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “What counts” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "takeaways": [
+     "Not every difficult feeling. A miss you can point to in the work.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 1,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Not every difficult feeling. A miss you can point to in the work.",
+   "title": "What counts",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after What counts?"
+   },
+   "objectives": [
+    "Identify the practical implication of “What counts” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for What counts: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Four lines",
+     "items": [
+      "What happened (observable).",
+      "Who the process was built for.",
+      "Who it was harder for.",
+      "Record a change, explain why the current practice remains, or name the required reporting process, with a date for follow-up."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ci-write",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “Write it without a villain” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "takeaways": [
+     "Describe the event carefully before deciding what it means. Consider whose experience the current process includes and what remains unclear.",
+     "Choose a proportionate next step within your role. Explain what you would check before describing a change as helpful."
+    ]
+   },
+   "minutes": 7,
+   "number": 2,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "What happened. Who the process was built for. What you will change.",
+   "title": "Write it without a villain",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after Write it without a villain?"
+   },
+   "objectives": [
+    "Identify the practical implication of “Write it without a villain” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for Write it without a villain: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "body": "<p>UNESCO story circles are a learning method. They are not how DHS processes harassment. Conflict at Work already made this distinction. If the incident is a civil-rights matter, stop treating the write-up as an investigation. Point to EOAD.</p>",
+     "type": "text"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ci-circle",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “When a circle is not the method” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "takeaways": [
+     "Learning versus a complaint.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 5,
+   "number": 3,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Learning versus a complaint.",
+   "title": "When a circle is not the method",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after When a circle is not the method?"
+   },
+   "objectives": [
+    "Identify the practical implication of “When a circle is not the method” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for When a circle is not the method: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "heading": "Apply this",
+     "items": [
+      "Name one workday that surprised you.",
+      "Write the four lines.",
+      "Consent: do not make a colleague the case study in a staff meeting.",
+      "If the incident involves harm that requires reporting, use the responsible office and its reporting process."
+     ],
+     "ordered": true,
+     "type": "list"
+    },
+    {
+     "control": "Identify which part of this work you can influence, who needs to be involved, and what information would support a useful next step.",
+     "failure": "The team completes the learning, keeps the same default, assigns no owner, and never checks who carries the burden.",
+     "heading": "Put this lesson to work",
+     "next": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+     "type": "leaderMove"
+    }
+   ],
+   "id": "ci-one",
+   "learning": {
+    "appliedNextStep": "Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed.",
+    "evidence": "Completion is shown by a scenario decision and a saved one-minute commitment.",
+    "objective": "Identify the practical implication of “One incident” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "takeaways": [
+     "Four lines. Then use Humility vs. Checklist if you reached for a fact sheet.",
+     "Consider how this idea applies to a decision within your role. Check the relevant information and responsibilities before acting.",
+     "If this is relevant to your work, choose a manageable next step with the responsible person. Agree what you will check and when you will return to it."
+    ]
+   },
+   "minutes": 6,
+   "number": 4,
+   "scenario": {
+    "context": "A team is considering how to apply this lesson to its work. Someone wants to label which employees or community members understand the idea before the work decision itself has been examined.",
+    "options": [
+     {
+      "label": "Use it to identify who needs more development before they can participate.",
+      "response": "This course does not turn a reflection map or learning concept into a character score or a gate to participation."
+     },
+     {
+      "label": "Avoid the concept entirely because disagreement could be uncomfortable.",
+      "response": "Avoidance leaves the existing default untouched. The safer object of analysis is the work, not the worth of the people in the room."
+     },
+     {
+      "label": "Use it to examine the process, name what the default misses, and choose one owned change.",
+      "recommended": true,
+      "response": "Correct. Shared language is useful when it helps the team see and change a current piece of work without ranking people."
+     }
+    ],
+    "prompt": "How should the team use the concept?"
+   },
+   "summary": "Four lines. Then use Humility vs. Checklist if you reached for a fact sheet.",
+   "title": "One incident",
+   "transfer": {
+    "options": [
+     "Apply this lesson to one current piece of work connected to Critical Incidents in the Work.",
+     "Name the affected people, one process change, the owner, and a review date.",
+     "Use the right-door guide if a formal duty or accountable office may be involved."
+    ],
+    "prompt": "What will you do differently this week after One incident?"
+   },
+   "objectives": [
+    "Identify the practical implication of “One incident” and apply it to one live DHS decision connected to Critical Incidents in the Work.",
+    "Compare the responses to this question and explain your choice: How should the team use the concept?",
+    "Document a next step for One incident: Choose one current piece of work, name a change or formal escalation, assign an owner, and set the date the result will be reviewed."
+   ]
+  }
+ ],
+ "jobAid": {
+  "quote": "If you need a villain, you are already ranking people.",
+  "sections": [
+   {
+    "heading": "Write",
+    "items": [
+     "What happened.",
+     "Built for / harder for.",
+     "Dated change or honest identical default.",
+     "Use the appropriate reporting process when someone has been harmed."
+    ]
+   },
+   {
+    "heading": "Do not",
+    "items": [
+     "Use a colleague as a case study without consent.",
+     "Treat a story circle as EOAD process.",
+     "Make the person who was harmed into the curriculum."
+    ]
+   }
+  ],
+  "subtitle": "Observable facts. Who the process was built for. A change or a door. No villain. No circle for a complaint.",
+  "title": "Critical Incident Job Aid",
+  "use": {
+   "doNext": "Choose one current piece of work. Name who it was built for, who may carry the burden, and one change or formal escalation.",
+   "purpose": "Use this aid while applying Critical Incidents in the Work to a current DHS policy, service, or workplace decision.",
+   "remember": [
+    "If you need a villain, you are already ranking people.",
+    "When a right, complaint, labor process, safety duty, or Tribal consultation is involved, contact the responsible office and follow its required process."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Critical-incident method (write what happened)",
+   "note": "Method shape. Not a DHS investigation.",
+   "href": "/courses/critical-incidents-in-the-work"
+  },
+  {
+   "title": "Conflict at work (this hub)",
+   "note": "When the incident belongs at a door.",
+   "href": "/courses/conflict-at-work"
+  },
+  {
+   "title": "Acceptance in DHS work (this hub)",
+   "note": "Notice without ranking.",
+   "href": "/courses/acceptance-in-dhs-work"
+  }
+ ]
+}

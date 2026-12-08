@@ -1,0 +1,532 @@
+{
+ "id": "bf-07-when-to-stop-and-route-it",
+ "title": "When to stop and route it",
+ "eyebrow": "Before it becomes formal · Course 7 of 7",
+ "reviewed": "2026-11-28",
+ "summary": "Six situations where working it out locally is the wrong answer, how to recognize them, and how to hand something on well.",
+ "description": [
+  "This series has been about resolving things early, because most things can be. This course is about the exceptions, and it is the most important one in the set.",
+  "Working something out locally when it should have gone on leaves conduct in place, leaves the person who spoke up unprotected, and puts the people who tried to help in an impossible position. Recognizing those situations is a skill, and so is handing something on in a way that does not feel like being passed around."
+ ],
+ "cover": {
+  "src": "/images/covers/cw-everyday-norms.webp",
+  "alt": "Two colleagues talking at a table in a shared workspace."
+ },
+ "outcomes": [
+  "Recognize the six situations that go on regardless of anyone's preference.",
+  "Explain why reporting is not a judgment about either person.",
+  "Hand something on without the person feeling dismissed.",
+  "Say what you can and cannot promise before someone confides.",
+  "Describe what you may and may not do once a matter is with someone else."
+ ],
+ "sections": [
+  {
+   "title": "The six",
+   "lessons": [
+    {
+     "id": "bf-07-1",
+     "title": "Three that are about what happened",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Three of the six are decided by the nature of the conduct. Your view of the people involved, their wishes, and your judgment about severity do not change the answer."
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "These go on",
+       "items": [
+        "An allegation of harassment or discrimination based on a protected class.",
+        "Anything involving safety: a threat, an assault, intimidation, or a fear of physical harm.",
+        "Retaliation against someone for raising a concern or taking part in looking into one."
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "In each of these, the decision has already been made by the policy. You are not choosing whether to escalate."
+      },
+      {
+       "kind": "accordion",
+       "heading": "What each one looks like in practice",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "A protected-class allegation",
+         "body": "Conduct based on actual or perceived membership in a protected class, including conduct based on stereotypes of a protected class. The policy is explicit that conduct can violate it even when it was not intended to harass, which is why your reading of intent does not decide the question. A manager or supervisor who becomes aware of an allegation reports it immediately."
+        },
+        {
+         "title": "Safety",
+         "body": "A threat, an act of violence, intimidation, following someone, or any situation where a person says they are afraid for their physical safety. This goes to the people who handle it, and where there is immediate danger it goes to emergency services first. Nothing in this series applies."
+        },
+        {
+         "title": "Retaliation",
+         "body": "Negative treatment of someone because they opposed or reported conduct, or took part in an inquiry. Retaliation is prohibited separately from whatever the original matter was, and it stands even if the original concern turns out not to be substantiated. It is also the failure that most reliably stops anyone else speaking up."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C5.webp",
+        "alt": "A supervisor, in this course.",
+        "role": "A supervisor"
+       },
+       "title": "\"She is overreacting\"",
+       "setup": "A team lead describes a colleague's concern about repeated comments, and adds their own assessment of it.",
+       "lines": [
+        {
+         "cast": 1,
+         "role": "A team lead",
+         "text": "Honestly I think she is overreacting. He makes jokes about everyone's background, it is not aimed at her.",
+         "audio": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-1/line-5-0.mp3"
+        },
+        {
+         "cast": 5,
+         "role": "A supervisor",
+         "text": "That might all be true and it does not change what I have to do. What you have just described is an allegation about a protected class, and it goes on today.",
+         "audio": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-1/line-5-1.mp3"
+        }
+       ],
+       "question": "Why did the supervisor not weigh the team lead's assessment?",
+       "options": [
+        {
+         "text": "Because the team lead is not senior enough to assess it.",
+         "feedback": "Seniority is not the issue. Nobody at any level assesses this one first."
+        },
+        {
+         "text": "Because the nature of the conduct decides it, not anyone's view of intent or proportion.",
+         "feedback": "Yes. The policy says conduct can violate it without being intended to harass, so a judgment about intent cannot be what determines whether it is reported.",
+         "best": true
+        },
+        {
+         "text": "Because the team lead was being unfair.",
+         "feedback": "Their view may be sincere and even correct. It still does not change the obligation."
+        }
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "A colleague says they do not want their concern taken further, and it involves a protected class. What happens?",
+       "options": [
+        {
+         "text": "Their wish decides it."
+        },
+        {
+         "text": "It is reported. You tell them that honestly, and you can still ask what support they need.",
+         "correct": true
+        },
+        {
+         "text": "You wait to see if it recurs."
+        }
+       ],
+       "right": "The obligation is not waivable by the person who raised it, which is also what protects them. Being straight with them about it is the part you control.",
+       "wrong": "Neither consent nor a second instance is required, and waiting leaves the conduct in place."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Harassment and Discrimination Prohibited",
+       "step": "Reporting and complaint routes",
+       "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+       "text": "Find the reporting route for your area now, so you are not looking for it under pressure."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-1/narration.mp3",
+      "seconds": 34,
+      "script": "Three that are about what happened.\n\nThree of the six are decided by the nature of the conduct. Your view of the people involved, their wishes, and your judgment about severity do not change the answer.\n\nTo keep in mind. An allegation of harassment or discrimination based on a protected class. Anything involving safety: a threat, an assault, intimidation, or a fear of physical harm. Retaliation against someone for raising a concern or taking part in looking into one.\n\nIn each of these, the decision has already been made by the policy. You are not choosing whether to escalate."
+     }
+    },
+    {
+     "id": "bf-07-2",
+     "title": "Three that are about the situation",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "The other three are judgment calls, but they are not close ones. Each describes a situation where a local conversation cannot do the work, however willing everyone is."
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "These should go on too",
+       "items": [
+        "The conduct itself falls below the standard, rather than two people reading each other differently.",
+        "It recurred after a clear agreement about the next time.",
+        "The power difference means one person cannot speak freely."
+       ]
+      },
+      {
+       "kind": "tabs",
+       "heading": "Why each one defeats a local conversation",
+       "intro": "Select each tab.",
+       "items": [
+        {
+         "label": "Conduct below the standard",
+         "body": "There is a difference between a misread and belittling someone in front of a team. A facilitated conversation treats both people as having a reasonable position to work from. Where one person's conduct is the problem, that framing is unfair to the other person and quietly lowers the standard. This is a supervisory matter, not a mutual one."
+        },
+        {
+         "label": "It recurred after an agreement",
+         "body": "The first instance may be a misunderstanding. After a specific agreement about the next time, a repeat is information of a different kind. Another conversation at that point mostly teaches the person who raised it that agreements here mean nothing."
+        },
+        {
+         "label": "A power difference",
+         "body": "If one person reports to the other, or controls their assignments, references or schedule, a voluntary conversation is not reliably voluntary. The junior person may agree readily and still be unable to say the true thing. Someone with authority over both needs to hold it instead."
+        }
+       ]
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C4.webp",
+        "alt": "A unit manager, in this course.",
+        "role": "A unit manager"
+       },
+       "title": "The second time",
+       "setup": "Two colleagues agreed six weeks ago how changes would be communicated. It has just happened again, the same way.",
+       "lines": [
+        {
+         "cast": 6,
+         "role": "A case manager",
+         "text": "We agreed this. It happened again anyway. I do not want another meeting about it.",
+         "audio": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-2/line-3-0.mp3"
+        },
+        {
+         "cast": 4,
+         "role": "A unit manager",
+         "text": "You should not have to have one. The agreement was clear and it did not hold, so this is mine to deal with now, not yours.",
+         "audio": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-2/line-3-1.mp3"
+        }
+       ],
+       "question": "Why is the unit manager right to take it over?",
+       "options": [
+        {
+         "text": "Because the colleague is frustrated.",
+         "feedback": "Their frustration is reasonable but it is not the deciding factor."
+        },
+        {
+         "text": "Because a repeat after a clear agreement is a different kind of problem, and leaving it with them teaches that agreements mean nothing.",
+         "feedback": "Yes. Another peer conversation at this point costs the person who raised it and achieves little.",
+         "best": true
+        },
+        {
+         "text": "Because mediation has failed and discipline is next.",
+         "feedback": "Nothing has been decided about consequences. Taking it over is not a finding."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "question": "What makes a power difference a reason to route something?",
+       "options": [
+        {
+         "text": "Senior staff are harder to challenge in a meeting."
+        },
+        {
+         "text": "A conversation cannot be reliably voluntary when one person controls the other's work, so agreement does not mean what it appears to.",
+         "correct": true
+        },
+        {
+         "text": "Supervisors should always handle their own conflicts."
+        }
+       ],
+       "right": "The junior person may agree quickly precisely because they cannot afford not to. That is the problem a third party with authority over both solves.",
+       "wrong": "This is not about confidence or a rule about who handles what. It is about whether consent is real."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Harassment and Discrimination Prohibited",
+       "step": "Reporting and complaint routes",
+       "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+       "text": "If you supervise, decide in advance who you take these to."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-2/narration.mp3",
+      "seconds": 25,
+      "script": "Three that are about the situation.\n\nThe other three are judgment calls, but they are not close ones. Each describes a situation where a local conversation cannot do the work, however willing everyone is.\n\nTo keep in mind. The conduct itself falls below the standard, rather than two people reading each other differently. It recurred after a clear agreement about the next time. The power difference means one person cannot speak freely."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Handing it on well",
+   "lessons": [
+    {
+     "id": "bf-07-3",
+     "title": "Routing without dismissing",
+     "minutes": 8,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Being handed on feels like being got rid of unless the person doing it is careful. The difference is in four small things, and they take about a minute.",
+        "Say what you are doing and why. Say who it goes to and what they will do. Say what happens for the person now. And stay available, within the limits of what you are allowed to know."
+       ]
+      },
+      {
+       "kind": "process",
+       "title": "Four things to say",
+       "intro": "In this order, out loud.",
+       "steps": [
+        {
+         "title": "What and why",
+         "body": "\"What you have described is an allegation involving a protected class, so I am required to report it. That is not a judgment about you or about them.\""
+        },
+        {
+         "title": "Who, and what they do",
+         "body": "Name the office or person and say briefly what they will do, including that they will make contact. Vagueness here is what makes it feel like disposal."
+        },
+        {
+         "title": "What happens for you now",
+         "body": "What changes today, what does not, and what to do if anything else occurs — including anything that looks like retaliation, which goes straight back to you or above you."
+        },
+        {
+         "title": "What you can still do",
+         "body": "Be honest about the limits. \"I may not be told the outcome\" is better than implying you will keep them posted and then going quiet."
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "\"I am required to report this, and it is not a judgment about you\" is the most useful sentence in this course."
+      },
+      {
+       "kind": "scenario",
+       "character": {
+        "src": "/images/cast/C5.webp",
+        "alt": "A supervisor, in this course.",
+        "role": "A supervisor"
+       },
+       "title": "Thirty seconds that matter",
+       "setup": "A supervisor has just heard something they have to report. The person who told them is visibly worried about what they have set off.",
+       "lines": [
+        {
+         "cast": 2,
+         "role": "A program specialist",
+         "text": "I feel like I have just started something I cannot stop.",
+         "audio": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-3/line-3-0.mp3"
+        },
+        {
+         "cast": 5,
+         "role": "A supervisor",
+         "text": "You have not done anything wrong, and this part is mine now, not yours. Here is exactly who it goes to, what they will do, and what to do if anything changes for you at work.",
+         "audio": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-3/line-3-1.mp3"
+        }
+       ],
+       "question": "What did the supervisor provide?",
+       "options": [
+        {
+         "text": "Reassurance that nothing would happen.",
+         "feedback": "They promised nothing of the kind, and could not. Things will happen; that is what reporting means."
+        },
+        {
+         "text": "A clear account of what happens next and where responsibility now sits.",
+         "feedback": "Yes. People can handle a process they understand. What they cannot handle is being left to imagine it.",
+         "best": true
+        },
+        {
+         "text": "An offer to handle it informally after all.",
+         "feedback": "That offer was not available, and making it would have been a serious error."
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "accordion",
+       "heading": "After it is with someone else",
+       "intro": "Select each heading.",
+       "items": [
+        {
+         "title": "What you must not do",
+         "body": "Do not run your own parallel inquiry, interview witnesses, or collect accounts. Even well meant, it compromises the real inquiry and can expose people. Do not discuss it with colleagues who are not involved. Do not hint at outcomes."
+        },
+        {
+         "title": "What you should do",
+         "body": "Keep the work running fairly for everyone, including the person the allegation concerns, who has not been found to have done anything. Watch for retaliation and act on it immediately. Answer the person's questions about process, honestly, including when the answer is that you do not know."
+        }
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Once a matter is with the office that handles it, what should you not do?",
+       "options": [
+        {
+         "text": "Keep treating everyone fairly."
+        },
+        {
+         "text": "Gather accounts from witnesses yourself to help.",
+         "correct": true
+        },
+        {
+         "text": "Watch for retaliation."
+        }
+       ],
+       "right": "A parallel inquiry, however well intended, damages the real one and can expose people. The other two are exactly what you should do.",
+       "wrong": "Fair treatment and watching for retaliation are both your job. Collecting evidence is not."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Harassment and Discrimination Prohibited",
+       "step": "Reporting and complaint routes",
+       "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+       "text": "Read the complaint and reporting routes once, now, while nothing is happening."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-3/narration.mp3",
+      "seconds": 27,
+      "script": "Routing without dismissing.\n\nBeing handed on feels like being got rid of unless the person doing it is careful. The difference is in four small things, and they take about a minute.\n\nSay what you are doing and why. Say who it goes to and what they will do. Say what happens for the person now. And stay available, within the limits of what you are allowed to know.\n\n\"I am required to report this, and it is not a judgment about you\" is the most useful sentence in this course."
+     }
+    },
+    {
+     "id": "bf-07-4",
+     "title": "Knowledge check",
+     "minutes": 6,
+     "blocks": [
+      {
+       "kind": "text",
+       "paragraphs": [
+        "Five questions to close the series. Each explains why the answer fits. There is no score."
+       ]
+      },
+      {
+       "kind": "check",
+       "question": "Which three situations are decided by the nature of the conduct?",
+       "options": [
+        {
+         "text": "Rudeness, workload, and unclear expectations."
+        },
+        {
+         "text": "A protected-class allegation, a safety matter, and retaliation.",
+         "correct": true
+        },
+        {
+         "text": "Anything a supervisor finds serious."
+        }
+       ],
+       "right": "In those three, the policy has already decided. Your assessment of intent or proportion does not enter into it.",
+       "wrong": "The first set is ordinary conflict, which this series is for. Seriousness in a supervisor's judgment is not the test."
+      },
+      {
+       "kind": "check",
+       "question": "Why does your view of someone's intent not determine whether you report?",
+       "options": [
+        {
+         "text": "Because intent is impossible to know."
+        },
+        {
+         "text": "Because the policy states conduct can violate it even when it was not intended to harass.",
+         "correct": true
+        },
+        {
+         "text": "Because supervisors should not form views."
+        }
+       ],
+       "right": "The standard is about the conduct and its effect, so a judgment about intent cannot be the gate.",
+       "wrong": "Intent is hard to know, but the real reason is that the policy does not make it the test."
+      },
+      {
+       "kind": "check",
+       "question": "A matter recurs after a clear agreement. What does that change?",
+       "options": [
+        {
+         "text": "Nothing — try the conversation again."
+        },
+        {
+         "text": "It becomes a different kind of problem, and another peer conversation mostly costs the person who raised it.",
+         "correct": true
+        },
+        {
+         "text": "It proves bad faith."
+        }
+       ],
+       "right": "Repeating the same step teaches that agreements here mean nothing. Someone with authority should hold it.",
+       "wrong": "It does not prove anyone's state of mind, and it does not call for a repeat of what did not work."
+      },
+      {
+       "kind": "check",
+       "question": "What is the most useful sentence when you have to report something?",
+       "options": [
+        {
+         "text": "\"Let us see how it goes first.\""
+        },
+        {
+         "text": "\"I am required to report this, and it is not a judgment about you.\"",
+         "correct": true
+        },
+        {
+         "text": "\"This is out of my hands.\""
+        }
+       ],
+       "right": "It states the obligation and removes the implication that someone has been judged. \"Out of my hands\" says the first part and not the second.",
+       "wrong": "The first answer is not available, and the third leaves the person feeling disposed of."
+      },
+      {
+       "kind": "check",
+       "question": "Does anything in this series require you to try an informal route first?",
+       "options": [
+        {
+         "text": "Yes, informal steps come first."
+        },
+        {
+         "text": "No. Everything here is voluntary, and the formal and external routes stay open throughout.",
+         "correct": true
+        },
+        {
+         "text": "Only for non-protected-class matters."
+        }
+       ],
+       "right": "This material is additional, never a gate. Anyone may go straight to the formal route or outside the department, and representation is a right where you have it.",
+       "wrong": "Treating any of this as a precondition would be a misuse of it. It is offered because most things can be worked out, not because anyone must try."
+      },
+      {
+       "kind": "note",
+       "lead": "You have finished the series.",
+       "text": "The short version: most things can be worked out, early, by the people involved. Say what happened. Describe the thing rather than the person. Ask for help sooner than feels necessary. And know the six situations that go on regardless — recognizing one is not a failure to resolve it, it is the right answer."
+      },
+      {
+       "kind": "useAtWork",
+       "tool": "Harassment and Discrimination Prohibited",
+       "step": "Reporting and complaint routes",
+       "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+       "text": "Keep the job aid where you will find it: what kind of thing is this, what can I try, who can help, when does it go on regardless."
+      }
+     ],
+     "narration": {
+      "src": "/learning-media/rise/bf-07-when-to-stop-and-route-it/bf-07-4/narration.mp3",
+      "seconds": 28,
+      "script": "Knowledge check.\n\nFive questions to close the series. Each explains why the answer fits. There is no score.\n\nYou have finished the series. The short version: most things can be worked out, early, by the people involved. Say what happened. Describe the thing rather than the person. Ask for help sooner than feels necessary. And know the six situations that go on regardless — recognizing one is not a failure to resolve it, it is the right answer."
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Statewide HR/LR Policy #1436, Harassment and Discrimination Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf",
+   "note": "Defines protected-class harassment and discrimination, states that conduct may violate the policy even when not intended to harass, requires managers and supervisors to report allegations immediately, prohibits retaliation, and sets out the internal and external routes including the state and federal agencies."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1329, Sexual Harassment Prohibited",
+   "href": "https://mn.gov/mmb-stat/policies/1329-sexualharassment.pdf",
+   "note": "The companion policy for conduct of a sexual nature, with the same reporting obligation and the same prohibition on retaliation."
+  },
+  {
+   "title": "Statewide HR/LR Policy #1432, Respectful Workplace",
+   "href": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf",
+   "note": "The standard for conduct that is disrespectful without being unlawful discrimination or harassment: the territory the rest of this series works in."
+  }
+ ]
+}
