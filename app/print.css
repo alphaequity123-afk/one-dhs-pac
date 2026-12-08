@@ -6,7 +6,7 @@
 @media print {
   @page { size: letter; margin: 0.7in 0.75in 0.8in; }
   .skip, .skip-link, a[href="#main"],
-  header.site-header, header.agency-practice-header, header.dsd-header, #site-nav, nav[aria-label="Program"],
+  header.site-header, header.agency-practice-header, header.dsd-header, #site-nav, nav[aria-label="Main menu"],
   footer.pac-footer, .pac-footer,
   #page-ask, .page-ask, .pac-page-ask, [data-ask-panel], .ask-form, .ask-chat,
   aside[aria-label="Improve this application"], [data-quality-feedback],
