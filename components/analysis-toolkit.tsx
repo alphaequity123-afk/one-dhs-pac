@@ -8,6 +8,7 @@ import { classOf, equityRates, num, quantileBreaks, stakeholders, kpiStatus, pct
 import styles from './analysis-toolkit.module.css';
 import { FIELD_GUIDES } from '@/lib/analysis-toolkit/field-guides';
 import { WaiverServiceExample } from './waiver-service-example';
+import { equityToolkitHref } from '@/lib/unit-redirects';
 
 const SHADES = ['#e3ecf4', '#b6cde1', '#7aa3c7', '#3a6f9f', '#003865'];
 function download(name: string, text: string, type: string) { const u = URL.createObjectURL(new Blob([text], { type })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
@@ -35,7 +36,7 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
       <p className={styles.note}>{organization} · Practice Companion</p>
       <h1 ref={!tool ? heading : undefined} tabIndex={-1}>Analysis toolkit</h1>
       <p>Twenty-one policy, program and data tools, arranged by the stage of the work where they help most. Each one keeps your notes together and produces a summary you can download and share. Use aggregate information only, never a person’s records.</p>
-      <p><Link href="/practice/manual-companion?section=policy">Return to policy planning in the Practice Companion</Link> · <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></p>
+      <p><Link href="/practice/manual-companion?section=policy">Return to policy planning in the Practice Companion</Link> · <Link href={equityToolkitHref()}>Equity Analysis Toolkit</Link></p>
     </header>
     {!tool && <WaiverServiceExample onChoose={open} />}
     <nav aria-label="Stages of the work" className={styles.nav}>{STAGES.map((s, i) => <button key={s} aria-pressed={stage === i && !tool} onClick={() => pickStage(i)}>{s}</button>)}</nav>
@@ -80,7 +81,7 @@ function ToolView({ tool, ws, setField, setRows, headingRef, back, say, fail }: 
       <p className={styles.note}>{guide.caution}</p>
       <p><a href={guide.source.url}>{guide.source.title}</a></p>
     </div>}
-    <details><summary>When to use it and how it works</summary><p><strong>Use it:</strong> {tool.when}</p><p><strong>Method:</strong> {tool.basis}</p>{tool.id === 'equityia' && <p><Link href="/learn/equity-toolkit">Open the Equity Analysis Toolkit</Link></p>}</details>
+    <details><summary>When to use it and how it works</summary><p><strong>Use it:</strong> {tool.when}</p><p><strong>Method:</strong> {tool.basis}</p>{tool.id === 'equityia' && <p><Link href={equityToolkitHref()}>Open the Equity Analysis Toolkit</Link></p>}</details>
 
     {tool.calc === 'equity' && <p className={styles.note}>Start with the same outcome and time period for every group. Enter people reaching the outcome and the total in each group. Review differences with the people affected; a ratio is not proof of a cause. The display threshold is not an approved disclosure rule.</p>}
     {tool.calc === 'kpi' && <p className={styles.note}>Enter the starting value, target and latest value. Add the reporting period, target due date and next review. The result describes movement only; discuss whether the pace is sufficient with the measure owner.</p>}

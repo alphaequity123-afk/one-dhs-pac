@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DSD_SITE } from "@/lib/workforce/area-doors";
 import "./home.css";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
 import { byUnit, currentUnit } from "@/lib/unit";
@@ -17,25 +16,27 @@ export const dynamic = "force-dynamic";
  * Owner approved design 2026-11-29: title and tagline first, then the table picture, then the introduction.
  * Each application's landing was approved separately (2026-12-03); what differs is in HOME below.
  */
-type Home = { hero: { src: string; alt: string; sizes: string }; secondDoor: { href: string; title: string; text: string }; practice: string; communities: string };
+type Home = { hero: { src: string; alt: string; sizes: string }; secondDoor: { href: string; title: string; text: string }; practice: { href: string; action: string }; communities: string };
 const HOME: Record<"dhs" | "dsd", Home> = {
   dhs: {
     hero: { src: "/images/home/people-access-culture-hero-team-4k.jpg", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
     secondDoor: { href: "/areas", title: "Across DHS", text: "People, programs and partnerships across the agency." },
-    practice: `${DSD_SITE}/practice`,
+    // One DHS: the practice guides are written for the Disability Services Division, so "Apply a tool" opens the
+    // agency's own Tools for your work (2026-12-07).
+    practice: { href: "/learn/tools", action: "Open tools" },
     communities: "/library?collection=minnesota-communities",
   },
   dsd: {
     hero: { src: "/images/home/people-access-culture-hero-team-4k.jpg", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
     secondDoor: { href: "/start", title: "Begin with equity", text: "A starting point for equity in everyday practice." },
-    practice: "/practice/disability",
+    practice: { href: "/practice/disability", action: "Open Practice" },
     communities: "/minnesota-communities",
   },
 };
 
 const pathways = (home: Home) => [
   { image: "learn", alt: "State staff of different ages and backgrounds talk around a table in a sunlit meeting room.", title: "Learn", description: "Find courses and learning pathways connected to your role, responsibilities and interests.", href: "/learn", action: "Open Learn" },
-  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: home.practice, action: "Open Practice" },
+  { image: "apply-a-tool", alt: "Four colleagues planning together around a table and arranging ideas on a board.", title: "Apply a tool", description: "Use guided tools to plan a meeting, examine a decision or improve a service.", href: home.practice.href, action: home.practice.action },
   { image: "communities", alt: "Neighbors of different ages share food at a community meal.", title: "Communities", description: "Learn about Minnesota communities, their histories and perspectives, and considerations for working together.", href: home.communities, action: "Open Communities" },
   { image: "research", alt: "Five colleagues around a table sorting colored note cards beside a laptop, with the State Capitol outside the window.", title: "Research", description: "Find studies, data, laws and community background, and see what kind of evidence each one is.", href: "/research-and-evidence", action: "Open Research" },
 ] as const;

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import { dsdZoneRewrites } from "./lib/dsd-zone";
 import { retiredAreaSlugs } from "./lib/leadership/areas";
+import { unitRedirects } from "./lib/unit-redirects";
+import { unitId } from "./lib/unit";
 import image4k from "./lib/image-4k-map.json";
 
 const nextConfig: NextConfig = {
@@ -28,6 +30,9 @@ const nextConfig: NextConfig = {
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
     return [
+      // Addresses each site sends to its own page (lib/unit-redirects.ts): on One DHS, pages that would otherwise
+      // fall through to the One DSD program.
+      ...unitRedirects(unitId(process.env.PAC_UNIT)),
       // Lesson addresses from before the toolkit course was rebuilt open the course.
       { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
       // Collections open in the Library (owner 2026-11-29: no page-not-found).

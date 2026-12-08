@@ -9,6 +9,7 @@ import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource } from "@/lib/kb/resources";
 import { AskForm } from "@/components/ask-form";
 import { AutoAsk } from "@/components/auto-ask";
+import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 
 export const metadata = { title: "Ask" };
 
@@ -36,7 +37,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     : communityName ? `How can I use the ${communityName} brief to prepare for respectful engagement, ask about people's preferences, and avoid assuming that one person represents a whole community?`
     : practice ? PRACTICE_ASK_QUESTIONS[practice]
     : path ? PATHWAY_ASK_QUESTIONS[path.id] : undefined;
-  const practiceReturn = practice === "equity-toolkit" ? "/equity-review/toolkit" : `/practice/${practice}`;
+  const practiceReturn = practice === "equity-toolkit" ? byUnit({ dsd: "/equity-review/toolkit", dhs: DHS_EQUITY_TOOLKIT }) : `/practice/${practice}`;
   const practiceContext = new URLSearchParams({ ...(path ? { learningPath: path.id } : {}), ...(family ? { learningFamily: family.id } : {}) }).toString();
   const resourceContext = new URLSearchParams({ ...(path ? { path: path.id } : {}), ...(family ? { family: family.id } : {}) }).toString();
   const returnTarget = racismLesson ? { kind: "practice" as const, id: `racism-practice:${racismLesson.id}`, href: `${lessonHref(racismLesson.id)}#practice` } : learningTopic === "organizational-culture-dsd" ? { kind: "practice" as const, id: "dsd-organizational-culture", href: "/learn/leadership/development/organizational-culture-dsd#work-tool" } : leadership ? { kind: "practice" as const, id: `leadership:${leadership.id}`, href: `${moduleHref(leadership.id)}#work-tool` } : practice ? { kind: "practice" as const, id: practice, href: `${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}` }

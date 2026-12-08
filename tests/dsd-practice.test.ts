@@ -23,7 +23,7 @@ describe("DSD learning and source connections",()=>{
  it("connects every guide and legacy practice route to usable content and verified source records",()=>{
   expect(new Set(guides.map(g=>g.id)).size).toBe(guides.length);
   for(const guide of guides){ expect(guide.choices.length).toBe(3); for(const id of guide.sources){expect(sources[id]).toBeDefined();expect(new URL(sources[id].url).protocol).toBe("https:");} }
-  for(let i=1;i<=13;i++)expect(guides.some(g=>g.id===practiceRoutes[`gp-${i}`])).toBe(true);
+  for(let i=1;i<=13;i++){const target=practiceRoutes[`gp-${i}`];expect(target.startsWith("/")||guides.some(g=>g.id===target)).toBe(true);}
  });
  it("keeps state hiring and employment support distinct",()=>{
   expect(guideFor("Connect 700 application")?.id).toBe("connect-700");

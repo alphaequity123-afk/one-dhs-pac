@@ -1,5 +1,6 @@
 import type { FinderTask } from "@/components/task-finder";
 import type { Unit } from "@/lib/unit";
+import { equityToolkitHref } from "@/lib/unit-redirects";
 
 /** Tasks for the home-page finder (owner decision 2026-11-22). Each points to the places that help most. */
 export function finderTasks(unit: Unit): FinderTask[] {
@@ -21,7 +22,7 @@ export function finderTasks(unit: Unit): FinderTask[] {
       { title: "Team discussion kits", text: "A printable 20-minute discussion for your next team meeting.", href: "/learn/leadership/team-kits" },
     ] },
     { id: "decision", label: "Review a decision or policy for fairness", picks: [
-      { title: "Equity Analysis Toolkit", text: "Work through who a decision affects and how.", href: "/learn/equity-toolkit" },
+      { title: "Equity Analysis Toolkit", text: "Work through who a decision affects and how.", href: equityToolkitHref(unit.id) },
       { title: unit.id === "dsd" ? "Practice guides" : "Learn", text: unit.id === "dsd" ? "Guides for real decisions, with scenarios and feedback." : "Courses and pathways for your role.", href: practiceHub },
     ] },
     { id: "learn", label: "Find learning for my role", picks: [

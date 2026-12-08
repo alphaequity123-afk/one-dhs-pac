@@ -37,7 +37,8 @@ describe("Ask return links", () => {
   });
   it("returns an equity-analysis review to the toolkit", async () => {
     const page = await AskPage({ searchParams: Promise.resolve({ path: "equity-toolkit" }) });
-    expect(renderToStaticMarkup(page)).toContain('href="/equity-review/toolkit"');
+    // One DSD returns to the program's toolkit; One DHS to the department's toolkit (lib/unit-redirects.ts).
+    expect(renderToStaticMarkup(page)).toContain(process.env.PAC_UNIT === "dsd" ? 'href="/equity-review/toolkit"' : 'href="/r/dhs-equity-analysis-toolkit"');
   });
   it("returns to connected resources and rejects untrusted routes", async () => {
     const page = await AskPage({ searchParams: Promise.resolve({ legacyKind: "podcast", legacyId: "equity-toolkit" }) });
