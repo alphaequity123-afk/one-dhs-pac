@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { currentUnit } from "@/lib/unit";
+import { byUnit, currentUnit } from "@/lib/unit";
 import Link from "next/link";
 import { EquityIntroductionPractice } from "@/components/equity-introduction-practice";
 import "./equity.css";
 
-export const metadata = { title: "Introduction to equity in practice" };
+export const metadata = { title: "Begin with equity" };
 const values = [
   ["Dignity", "Treat people as people with knowledge, preferences, and choices.", "Address the person with a disability directly. Ask how they want to communicate and who they want involved."],
   ["Fairness", "Examine how a decision affects people with different circumstances.", "Examine whether a DSD form, assessment or hiring step measures what matters or creates an avoidable barrier."],
@@ -12,11 +12,16 @@ const values = [
   ["Belonging", "Create conditions where people can contribute and be taken seriously.", "Include colleagues and community members with disabilities in decisions, training and leadership opportunities."],
   ["Accountability", "Follow through, explain decisions, and learn from their effects.", "Name who will remove a barrier, check whether people can use the change, and explain what happened to their feedback."],
 ];
+/** One DHS readers are not all in the Disability Services Division; the examples on this page come from it. */
+const LEDE = {
+  dsd: "In the Disability Services Division, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. Start with five values, then practise applying them to the lives and choices of people with disabilities.",
+  dhs: "At the Department of Human Services, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. The examples here come from the Disability Services Division. Start with five values, then practise applying them to the lives and choices of people with disabilities.",
+};
 export default function EquityIntroduction() {
   return <div className="equity-introduction">
     <div className="shell"><p className="crumbs"><Link href="/">{currentUnit().short}</Link> › Begin with equity</p></div>
     <header className="equity-intro-hero shell" id="new-to-dsd">
-      <div><p className="equity-eyebrow">A starting point for everyone</p><h1>Equity begins in everyday practice.</h1><p className="equity-lede">In the Disability Services Division, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. Start with five values, then practise applying them to the lives and choices of people with disabilities.</p><a className="button" href="#understand-equity">Begin the introduction</a><p className="meta">Read at your own pace. The reflection is optional.</p></div>
+      <div><p className="equity-eyebrow">A starting point for everyone</p><h1>Equity begins in everyday practice.</h1><p className="equity-lede">{byUnit(LEDE)}</p><a className="button" href="#understand-equity">Begin the introduction</a><p className="meta">Read at your own pace. The reflection is optional.</p></div>
       <Image src="/images/home/people-access-culture-hero.webp" width={3840} height={1748} sizes="(min-width: 850px) 48vw, 100vw" priority alt="Colleagues sharing perspectives around a conference table." />
     </header>
     <div className="shell equity-intro-body">
