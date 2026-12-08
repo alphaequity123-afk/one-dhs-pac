@@ -16,19 +16,16 @@ const target = (unit: "dhs" | "dsd", path: string) => unitRedirects(unit).find(r
 
 describe("site addresses that would fall through to the One DSD program", () => {
   it("sends One DHS readers to One DHS pages", () => {
-    expect(target("dhs", "/learn/equity-toolkit")).toBe(DHS_EQUITY_TOOLKIT);
-    expect(target("dhs", "/learn/equity-toolkit/:path*")).toBe(DHS_EQUITY_TOOLKIT);
     expect(target("dhs", "/equity-review")).toBe(DHS_EQUITY_TOOLKIT);
+    expect(target("dhs", "/equity-review/toolkit")).toBe(DHS_EQUITY_TOOLKIT);
     expect(target("dhs", "/equity-policy")).toBe("/r/department-of-human-services-equity-policy-policy-summary");
     expect(target("dhs", "/minnesota-communities")).toBe("/library?collection=minnesota-communities");
-    expect(target("dhs", "/minnesota-communities/calendar")).toBe("/calendar");
-    for (const path of ["/about", "/program-foundation", "/site-map"]) expect(target("dhs", path)).toBe("/user-guide");
+    expect(target("dhs", "/program-foundation")).toBe("/user-guide");
   });
-  it("opens the goals page before the general toolkit rule", () => {
-    const list = unitRedirects("dhs");
-    const goals = list.findIndex(r => r.source === "/learn/equity-toolkit/goals");
-    expect(list[goals].destination).toBe("/r/putting-three-adsa-equity-goals-into-practice");
-    expect(goals).toBeLessThan(list.findIndex(r => r.source === "/learn/equity-toolkit/:path*"));
+  it("no longer redirects pages moved into this application for both sites (zone retirement phase 1)", () => {
+    for (const path of ["/learn/equity-toolkit", "/learn/equity-toolkit/:path*", "/learn/equity-toolkit/goals", "/minnesota-communities/calendar", "/about", "/site-map"]) {
+      expect(target("dhs", path)).toBeUndefined();
+    }
   });
   it("leaves One DSD on the program's pages and redirects only /trainings there", () => {
     expect(unitRedirects("dsd")).toEqual([{ source: "/trainings", destination: "/learn", permanent: false }]);
@@ -61,10 +58,11 @@ describe("site addresses that would fall through to the One DSD program", () => 
     expect(pick("dhs")).toBe(DHS_EQUITY_TOOLKIT);
     expect(pick("dsd")).toBe("/learn/equity-toolkit");
   });
-  it("keeps the One DHS calendar from linking back to itself", () => {
+  it("links both calendars to the full calendar, which is now a page of this application", () => {
     const page = readFileSync("app/calendar/page.tsx", "utf8");
     expect(page).toMatch(/fullCalendar \? <p><Link href="\/minnesota-communities\/calendar">/);
-    expect(page).toContain('const fullCalendar = unit.id === "dsd"');
+    expect(page).toContain("const fullCalendar = true");
+    expect(existsSync("app/minnesota-communities/calendar/page.tsx")).toBe(true);
   });
 });
 

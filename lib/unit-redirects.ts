@@ -6,23 +6,21 @@ type Redirect = { source: string; destination: string; permanent: boolean };
 export const DHS_EQUITY_TOOLKIT = "/r/dhs-equity-analysis-toolkit";
 
 /**
- * One DHS only (2026-12-07): these addresses have no page in this application, so they used to fall through to the
- * One DSD program (lib/dsd-zone.ts `fallback`), which shows One DSD branding. On One DHS they open the matching
- * One DHS page instead. One DSD keeps the program's pages. /minnesota-communities/prepare and /assumptions are pages
- * of this application and are not listed, so they keep working on both sites.
+ * One DHS only (2026-12-07): these addresses have no One DHS page in this application, so they used to fall through to
+ * the original One DSD app (lib/dsd-zone.ts `fallback`), which shows One DSD branding. On One DHS they open the matching
+ * One DHS page instead. One DSD keeps its pages.
+ *
+ * Phase 1 of retiring the original app (2026-12-07) moved the Equity Analysis Toolkit pages, the full culture calendar,
+ * About and Site map into this application for both sites, so their redirects were removed. What remains is either
+ * still served by the original app (/equity-review, /equity-review/toolkit, /equity-policy) or a One DSD page whose
+ * One DHS counterpart is genuinely another page (/minnesota-communities, /program-foundation).
  */
 const DHS_ONLY: Array<[string, string]> = [
-  ["/learn/equity-toolkit/goals", "/r/putting-three-adsa-equity-goals-into-practice"],
-  ["/learn/equity-toolkit", DHS_EQUITY_TOOLKIT],
-  ["/learn/equity-toolkit/:path*", DHS_EQUITY_TOOLKIT],
   ["/equity-review", DHS_EQUITY_TOOLKIT],
   ["/equity-review/toolkit", DHS_EQUITY_TOOLKIT],
   ["/equity-policy", "/r/department-of-human-services-equity-policy-policy-summary"],
   ["/minnesota-communities", "/library?collection=minnesota-communities"],
-  ["/minnesota-communities/calendar", "/calendar"],
-  ["/about", "/user-guide"],
   ["/program-foundation", "/user-guide"],
-  ["/site-map", "/user-guide"],
 ];
 
 /** Addresses that open another page on both sites. */
