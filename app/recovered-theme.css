@@ -575,7 +575,7 @@ html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"
    bold navy headings with tight line height. Buttons, labels, tags, small print and headings inside cards keep their own
    sizes (common sense). Id-weighted so it wins over older page styles in every part of both applications. */
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5),
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(button, input, select, textarea):not(.rise, .rise *) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(button, input, select, textarea) {
   font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif !important;
   letter-spacing: 0; font-optical-sizing: auto;
 }
@@ -632,7 +632,7 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .in
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(header, .page-intro):has(h1) { background: transparent !important; }
 
 /* Cards and panels: satin face, soft edge, subtle depth. */
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast):not(.rise, .rise *) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast) {
   background: var(--sheen-face) !important; border-color: var(--sheen-line) !important; box-shadow: var(--sheen-shadow) !important;
 }
 

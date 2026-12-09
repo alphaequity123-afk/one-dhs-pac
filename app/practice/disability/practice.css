@@ -186,3 +186,34 @@
   .dsd-practice .guide-lede { font-size: 1.25rem; }
   .guide-act { margin-block: 3rem; }
 }
+
+/* ---- Finish --------------------------------------------------------
+   The theme already carries a satin system: --sheen-face is a top-to-
+   bottom gradient, and --sheen-shadow opens with an inset white highlight
+   along the top edge before three layers of ambient shadow. That inset
+   highlight is what reads as a lit surface rather than a flat rectangle.
+   The guide's own surfaces use it, so they are finished like the rest of
+   the application instead of sitting flat inside it. */
+.dsd-scenario {
+  background: var(--sheen-face);
+  border-color: var(--sheen-line);
+  box-shadow: var(--sheen-shadow);
+}
+.dsd-choice {
+  background: var(--sheen-face);
+  border-color: var(--sheen-line);
+  box-shadow: var(--s3-shadow-sm, 0 1px 0 rgba(255,255,255,.95) inset, 0 1px 2px rgba(11,42,74,.08));
+}
+.dsd-choice:hover {
+  border-color: var(--r-action);
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 2px 6px -2px rgba(11,42,74,.14);
+}
+/* The chosen answer keeps the lit top edge and takes the action colour
+   through the face, so it reads as selected and still as a surface. */
+.dsd-choice:has(input:checked) {
+  border: 2px solid var(--r-action);
+  padding: calc(1rem - 1px);
+  background: linear-gradient(180deg, #f8fcf3 0%, #f1f7e8 55%, #eaf3de 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 8px -2px rgba(56,103,22,.18);
+}
+.dsd-feedback { background: var(--sheen-face); box-shadow: var(--s3-shadow-sm, none); }
