@@ -1,5 +1,5 @@
 /**
- * Workplace culture and workforce development, practised rather than read.
+ * Workplace culture and workforce development, practiced rather than read.
  *
  * The everyday-practice pages already name the habit — notice, ask and understand, adapt the practice,
  * review the effect — and until now they described it in prose. These are the same situations with a
@@ -9,7 +9,7 @@
  * workforce development: an accommodation request, who gets the visible work, and what "not ready
  * yet" is standing on.
  *
- * The equity-centred lens here is not a separate topic bolted on. It is the question each situation
+ * The equity-centered lens here is not a separate topic bolted on. It is the question each situation
  * turns on: who this practice works for, who it quietly costs, and whether anyone checked.
  *
  * Every situation is invented. Nothing is scored and nothing is stored.
@@ -17,7 +17,7 @@
 import type { PracticeMoment, PracticeSkill } from "../practice-moment/types";
 
 export const WORKPLACE_PRACTICE_SKILL: PracticeSkill = {
-  heading: "Practise the move, not the policy",
+  heading: "Practice the move, not the policy",
   explanation:
     "Most workplace inequity is not produced by a rule. It is produced by a reasonable-looking decision, made quickly, by someone with other things to do. The skill is catching the moment the decision is about to be made on an assumption, and asking instead.",
   moves: ["Notice the assumption you are about to act on.", "Ask the person, or look at what actually happened.", "Adapt the practice, not the person."],
@@ -92,13 +92,13 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
         text: "Note that your criteria have no wording for how fit should be assessed, and fix that before the next panel.",
         move: "adapts the process",
         feedback:
-          "This is the half that outlasts the vacancy. If the scoring sheet has a space where \"fit\" can live unexamined, every panel using it will meet this. Replacing it with the behaviour you actually need — works with partners who disagree, explains a decision to a family — gives panels something they can observe.",
+          "This is the half that outlasts the vacancy. If the scoring sheet has a space where \"fit\" can live unexamined, every panel using it will meet this. Replacing it with the behavior you actually need — works with partners who disagree, explains a decision to a family — gives panels something they can observe.",
       },
     ],
     questions: [
       "What did you see or hear that led you there?",
       "Which criterion does that sit under?",
-      "Would we have read the same behaviour the same way from a different candidate?",
+      "Would we have read the same behavior the same way from a different candidate?",
     ],
     carry: "Find the scoring sheet for your next recruitment. Note any criterion that cannot be evidenced by an observation.",
   },
@@ -191,7 +191,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
         text: "Accept it. Presence is hard to define but experienced managers know it when they see it.",
         move: "acts on the assumption",
         feedback:
-          "\"Know it when they see it\" is the problem, not a defence of it. Undefined criteria are filled in from the nearest example, and the nearest example is usually whoever last held the role — so presence ends up meaning resembling the incumbent. Quiet, accented, part-time and non-native-speaker colleagues lose most under criteria like this.",
+          "\"Know it when they see it\" is the problem, not a defense of it. Undefined criteria are filled in from the nearest example, and the nearest example is usually whoever last held the role — so presence ends up meaning resembling the incumbent. Quiet, accented, part-time and non-native-speaker colleagues lose most under criteria like this.",
       },
       {
         text: "Ask what they would need to have done this year for the answer to be yes.",
@@ -206,10 +206,10 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
           "Generous, and it turns a criteria problem into a contest of advocates. The colleague with the best-connected sponsor wins, which is the same structure producing the original problem. Your evidence is worth more used to make the criterion concrete than to win this round.",
       },
       {
-        text: "Ask what the level actually requires, in behaviours anyone could observe.",
+        text: "Ask what the level actually requires, in behaviors anyone could observe.",
         move: "adapts the process",
         feedback:
-          "This is the structural half and it changes more than one case. Once a level is written as behaviours — handles a disagreement with a partner, explains a decision a family will not like, brings a colleague's work forward — the conversation can be evidenced, and the people who were never going to be described as having presence can be described accurately instead.",
+          "This is the structural half and it changes more than one case. Once a level is written as behaviors — handles a disagreement with a partner, explains a decision a family will not like, brings a colleague's work forward — the conversation can be evidenced, and the people who were never going to be described as having presence can be described accurately instead.",
       },
     ],
     questions: [
@@ -217,7 +217,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
       "What does this level require, in things someone could observe?",
       "Who have we described this way before, and what did they have in common?",
     ],
-    carry: "Write down the behaviours your next level actually requires. Note any that cannot be observed.",
+    carry: "Write down the behaviors your next level actually requires. Note any that cannot be observed.",
   },
   {
     id: "feedback",
@@ -287,7 +287,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
         text: "Count it, resource the interpreting properly, and make the group work visible at review.",
         move: "adapts the process",
         feedback:
-          "This is the version that holds. Work that is not counted cannot be fairly distributed or fairly recognised, so counting it is the first move, and booking real interpreting is the second. Both change the system rather than asking one person to carry it better.",
+          "This is the version that holds. Work that is not counted cannot be fairly distributed or fairly recognized, so counting it is the first move, and booking real interpreting is the second. Both change the system rather than asking one person to carry it better.",
       },
     ],
     questions: [

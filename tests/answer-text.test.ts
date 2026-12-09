@@ -25,10 +25,10 @@ describe("Ask reading format", () => {
     expect(html).toContain('<li value="4">Explain the next step.');
   });
   it("hides a grouped source mark and prints no asterisks for italics", () => {
-    const html = render('Connect with partners [2, 6]. See *Working respectfully with Somali communities* and _Person-centred teams_.');
+    const html = render('Connect with partners [2, 6]. See *Working respectfully with Somali communities* and _Person-centered teams_.');
     expect(html).not.toContain('[2, 6]');
     expect(html).toContain('<em>Working respectfully with Somali communities</em>');
-    expect(html).toContain('<em>Person-centred teams</em>');
+    expect(html).toContain('<em>Person-centered teams</em>');
     expect(html).not.toContain('*');
   });
   it("leaves ordinary asterisks and underscores in words alone", () => {

@@ -81,7 +81,7 @@ describe("research sources in the answer", () => {
     expect(researchByline({ authors: ["A One", "B Two", "C Three"], year: null, source: "Journal" })).toBe("A One, B Two and C Three. Journal");
     expect(researchByline({ authors: [], year: null, source: null })).toBe("");
   });
-  it("gives the writer clearly labelled research passages numbered after the others", () => {
+  it("gives the writer clearly labeled research passages numbered after the others", () => {
     const passages = researchPassages([work, noDoi], 4);
     expect(passages.map(p => [p.n, p.slug])).toEqual([[4, "research-1"], [5, "research-2"]]);
     const block = evidenceBlock(passages);

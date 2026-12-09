@@ -35,4 +35,4 @@ about something failing is not.
 
 Clean apart from the glossary, now fixed. /work and /learn show whole-page
 unavailable states because no DATABASE_URL is set locally; that is the
-correct behaviour and does not reach a deployed environment.
+correct behavior and does not reach a deployed environment.

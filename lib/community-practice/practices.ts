@@ -1,7 +1,7 @@
 /**
  * One applied practice per community course.
  *
- * The skill practised is the same for every community and it is not knowledge of the community: notice
+ * The skill practiced is the same for every community and it is not knowledge of the community: notice
  * the generalization you are about to act on, ask the person, and adapt what you do. A practice that
  * rewarded "knowing what this community wants" would contradict the program's own requirement that
  * community information is preparation, never a profile of the person in front of you, and it would
@@ -18,7 +18,7 @@
 import type { PracticeMoment, PracticeSkill } from "../practice-moment/types";
 
 export const COMMUNITY_PRACTICE_SKILL: PracticeSkill = {
-  heading: "Practise the move, not the facts",
+  heading: "Practice the move, not the facts",
   explanation:
     "What the course gives you is preparation. It does not tell you what the next person wants. The skill is noticing the moment you are about to act on something general, asking instead, and changing what you do with the answer.",
   moves: [

@@ -6,7 +6,7 @@ import { REASONING_GUIDANCE } from "@/lib/ask/reasoning-guidance";
 
 const passage = (over: Partial<EvidencePassage>): EvidencePassage => ({ n: 1, passageId: 1, slug: "r1", title: "Resource", parentTitle: null, heading: "", content: "Text.", sourceUrl: null, ...over });
 
-describe("training scenarios are labelled as examples", () => {
+describe("training scenarios are labeled as examples", () => {
   it.each([
     ["Practice scenario: a late report", null, ""],
     ["Resource", "Case study collection", ""],

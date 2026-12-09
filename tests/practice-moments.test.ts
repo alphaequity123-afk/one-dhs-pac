@@ -114,7 +114,7 @@ describe("the workplace set", () => {
     expect(workplacePracticeFor("not-a-situation")).toBeUndefined();
   });
 
-  it("practises the move rather than the policy", () => {
+  it("practices the move rather than the policy", () => {
     expect(WORKPLACE_PRACTICE_SKILL.moves).toHaveLength(3);
     for (const practice of WORKPLACE_PRACTICES) {
       expect(hasTemptingMove(practice), practice.id).toBe(true);

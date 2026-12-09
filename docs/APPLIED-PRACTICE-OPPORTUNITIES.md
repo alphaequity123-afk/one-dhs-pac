@@ -165,7 +165,7 @@ into something a team does rather than something one person read.
 **926 community organizations** and a Community Outreach hub, with `conversation-planner.tsx` already
 built. A staff member preparing a first approach to an organization could rehearse it: what you are
 asking for, what you are offering, what you will do with what you hear. The failure mode worth
-practising is the one the program already names — collecting input and never acting on it.
+practicing is the one the program already names — collecting input and never acting on it.
 
 ### 8. A fourth simulation topic, chosen narrowly
 

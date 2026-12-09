@@ -47,7 +47,7 @@ export type PracticeSkill = {
 };
 
 /**
- * The move every set practises. It is the same three steps the workplace everyday-practice pages
+ * The move every set practices. It is the same three steps the workplace everyday-practice pages
  * already name — notice, ask and understand, adapt — so a reader meets one habit across the program
  * rather than a different frame on each page.
  */

@@ -22,9 +22,9 @@ export default async function GuidePage({ params }: { params: Promise<{id: strin
       <ol>{guide.actions.map(action => <li key={action}>{action}</li>)}</ol>
     </section>
 
-    <section className="guide-act" aria-labelledby="act-practise">
+    <section className="guide-act" aria-labelledby="act-practice">
       <p className="act-step">Step 2 — Work it through</p>
-      <h2 id="act-practise" className="act-heading">Try it on a situation</h2>
+      <h2 id="act-practice" className="act-heading">Try it on a situation</h2>
       <DsdScenario guide={guide} />
     </section>
 

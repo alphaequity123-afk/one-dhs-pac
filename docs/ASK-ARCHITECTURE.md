@@ -45,7 +45,7 @@ and it is the most valuable thing in the system.
 
 This is careful work. The recommendation below is not a criticism of it.
 
-## The architectural centre of gravity
+## The architectural center of gravity
 
 Ask generates prose, then repairs it. The answer passes through eight
 sequential transforms:
@@ -172,7 +172,7 @@ at a time, each with its own measurement.
 - **The reranker is built and switched off** (`ASK_RERANK_BUDGET_MS`
   defaults to 0). Forty candidates become eight by search order alone.
 - **Retrieval asks one question.** A two-part question is served by
-  whichever part the embedding favoured.
+  whichever part the embedding favored.
 - **Passages arrive without their neighbours**, so a definition in one
   passage and its condition in the next are seen as half a picture.
 

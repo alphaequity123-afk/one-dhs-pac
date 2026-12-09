@@ -1,5 +1,5 @@
 /* The community practice renders on resource pages, which do not load the practice guide's
-   stylesheet. These rules carry the same approved treatment — one green action colour (#386716),
+   stylesheet. These rules carry the same approved treatment — one green action color (#386716),
    the satin face, live radios and 44px touch targets — scoped to this component so nothing leaks. */
 
 .practice {

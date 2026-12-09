@@ -54,7 +54,7 @@ describe("save this page", () => {
   });
 });
 
-describe("labelled sentences", () => {
+describe("labeled sentences", () => {
   it("start their own paragraph", () => {
     const parts = sentenceParagraphs("The page explains the option. Counties must offer the choice. What to check for equity: Confirm the offer was documented. Last updated: 2021-02-25.");
     expect(parts).toEqual(["The page explains the option. Counties must offer the choice.", "What to check for equity: Confirm the offer was documented.", "Last updated: 2021-02-25."]);

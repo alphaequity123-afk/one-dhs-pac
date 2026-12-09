@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-// One DHS behaviour: One DSD sends its own /areas/dsd to Begin with equity instead.
+// One DHS behavior: One DSD sends its own /areas/dsd to Begin with equity instead.
 beforeEach(() => { vi.stubEnv("PAC_UNIT", "dhs"); });
 import { AREAS } from "../lib/workforce/areas";
 import { LEGACY_DOMAIN_AREAS, legacyDomainDestination } from "../lib/workforce/legacy-domains";

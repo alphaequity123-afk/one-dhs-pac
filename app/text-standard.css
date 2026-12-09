@@ -1,7 +1,7 @@
 /* Text standard (owner, 2026-12-01 and 2026-12-02): bold text in DHS navy (var(--r-navy)), following the MN Accessible
-   Document Reference Guide. Headings get their navy in the page styles themselves. Colour of text only: no font,
+   Document Reference Guide. Headings get their navy in the page styles themselves. Color of text only: no font,
    size, weight, spacing, line height, shape or background change. Only bold words inside ordinary body text on a
-   light page are affected; links, buttons, tabs, summaries, page introductions and dark bands keep their colours. */
+   light page are affected; links, buttons, tabs, summaries, page introductions and dark bands keep their colors. */
 html body:not(#ts1):not(#ts2):not(#ts3):not(#ts4):not(#ts5):not(#ts6) :is(main, [role="main"])
   :is(p, li, dd, td, blockquote) > :is(strong, b):not(:is(
     a, button, summary, label, header, footer, nav, [role="tab"], [role="button"], .button, .btn, .sr-only,

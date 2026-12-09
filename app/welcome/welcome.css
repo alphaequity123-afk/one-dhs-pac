@@ -11,7 +11,7 @@ html body .pac-welcome-band h1 { color: #fff; margin: 0 auto 6px; max-width: 20e
 /* The slide stays whole. Its silver carries on below it, edge to edge, holding Open with the code
    directly underneath. A thin bar of the same silver closes the page with the owner's line. */
 /* The slide ends with its own band of grey, 294 of its 1496 width. Rather than leave that empty and
-   start again underneath, the content sits up in it: the page's grey is the same colour, so the two
+   start again underneath, the content sits up in it: the page's grey is the same color, so the two
    read as one area and the three, Open and the code begin just under the navy. */
 .pac-welcome-silver { background: #e8e8e8; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 20px 34px; margin-top: calc(22px - 19.65vw); }
 /* Owner, 2026-12-01: the three sit high on the silver, close above Open. */

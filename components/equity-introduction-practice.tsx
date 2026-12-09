@@ -16,7 +16,7 @@ export function EquityIntroductionPractice() {
   const [message, setMessage] = useState("");
   return <>
     <section id="try-it" className="equity-practice" aria-labelledby="practice-title">
-      <p className="equity-eyebrow">A moment to practise</p><h2 id="practice-title">The same invitation. Different opportunities to participate.</h2>
+      <p className="equity-eyebrow">A moment to practice</p><h2 id="practice-title">The same invitation. Different opportunities to participate.</h2>
       <p>A DSD team is revising guidance about employment supports. It invites people with disabilities and service partners to a video meeting, attaching a scanned document. One participant uses a screen reader; another needs more time to communicate. The team has not asked about language or access arrangements.</p>
       <fieldset><legend>What would be a useful next step?</legend>{choices.map(([id, label]) => <label className="equity-choice" key={id}><input type="radio" name="equity-scenario" value={id} checked={choice === id} onChange={() => { setChoice(id); setReviewed(""); }} /><span>{label}</span></label>)}</fieldset>
       <button className="button" disabled={!choice} onClick={() => setReviewed(choice)}>Explore this choice</button>
