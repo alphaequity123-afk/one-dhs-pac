@@ -124,6 +124,11 @@ main { min-height: 60vh; padding-bottom: 3rem; }
 .list li p { margin: .2rem 0 0; color: #353532; }
 .crumbs { font-size: .92rem; margin: 1.2rem 0 .5rem; color: var(--muted); }
 .reading { max-width: 46rem; }
+/* The substantive sections of a practice guide are framed with the same fine
+   green edge the Navigator and the landing cards use, so each reads as a
+   distinct piece of guidance rather than continuous prose. */
+.guide-frame { border-top: 2px solid var(--r-green, #78be20); padding-top: .9rem; margin-block: 2.25rem; }
+.guide-frame > :first-child { margin-top: 0; }
 .resource-body { overflow-wrap: anywhere; }
 .reading p { margin: 0 0 1rem; }
 
