@@ -86,11 +86,12 @@ and the expensive one narrowly, on the topics where a wrong move costs a person 
 
 ### 1. One applied practice per community course — the biggest reach for the least new machinery
 
-**91 community courses**, each built on the same 13-lesson template, inside the 2,382-resource
-Minnesota communities collection. Positions 12 and 13 of each course are already headed "Translate
+**39 community courses** (`cultural-intelligence-*`), each built on the same 13-lesson template,
+inside the 2,382-resource Minnesota communities collection, which also holds 52 community briefs with
+their own sections. Positions 12 and 13 of each course are already headed "Translate
 learning into practice" — **but they are prose.** The learner reads about translating learning into
-practice instead of doing it. Only 42 of the 91 courses have any lesson whose title suggests practice
-at all; roughly 49 have none.
+practice instead of doing it. Of the 91 parent resources in that collection, only 42 have any lesson whose
+title suggests practice at all.
 
 Because the 13-lesson template is uniform, one authored pattern covers all of them: a situation a
 staff member could actually meet with someone from that community, three or four choices, feedback
@@ -207,3 +208,18 @@ Consistent with the program's own measures — changes in the work, never counts
 passages. Simulation versions counted from `data/trainings/built`. Practice guides counted from
 `lib/dsd-practice/guides.ts`. Community course structure read from the 13 published children of
 `cultural-intelligence-korean`, which every community course follows.
+
+
+## Update, 2026-12-09
+
+Opportunity 1 is started: eight of the 39 community courses have a practice (Somali, Hmong, Karen,
+Oromo, Korean, Mexican, Rural Minnesota, Ukrainian), rendered by a shared engine.
+
+Opportunity 1 also produced the engine the rest will use —
+`lib/practice-moment/types.ts` and `components/practice-moment.tsx` — which has since been applied to
+workplace culture and workforce development: the seven situations on `/one-dsd/workplace/practice`
+are now worked through rather than read, and three new ones cover an accommodation request, who gets
+the visible work, and what "not ready yet" rests on.
+
+The live state of the rollout is on a planning whiteboard; see `WHITEBOARDS-ASSESSMENT.md`, which
+also records why whiteboards must not be put in front of end users.
