@@ -632,7 +632,7 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .in
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(header, .page-intro):has(h1) { background: transparent !important; }
 
 /* Cards and panels: satin face, soft edge, subtle depth. */
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast, .culture-situation, .culture-create, .ask-composer, .page-ask) {
   background: var(--sheen-face) !important; border-color: var(--sheen-line) !important; box-shadow: var(--sheen-shadow) !important;
 }
 
@@ -1076,4 +1076,27 @@ html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):disabled
 @media (forced-colors: active) {
   html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *) { border-color: ButtonText; }
   html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *)::before { background: Highlight; }
+}
+
+/* ---- Fields ---------------------------------------------------------
+   Text inputs, selects and textareas were the last flat surfaces: plain
+   rectangles beside panels that carry a lit edge. They take the same
+   treatment inverted — the highlight sits below and the shade above, the
+   way a recess catches light — so a field reads as something you type
+   into rather than a box drawn on the page. */
+html body main :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"]), select, textarea):not(.rise *) {
+  background: #fff;
+  border: 1px solid var(--sheen-line);
+  border-radius: 8px;
+  padding: .55rem .7rem;
+  box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 1px 0 rgba(255, 255, 255, .9);
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):not(.rise *):hover {
+  border-color: #9fb3c4;
+}
+html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):not(.rise *):focus-visible {
+  border-color: var(--r-action);
+  box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 0 0 3px rgba(56, 103, 22, .14);
+  outline: none;
 }
