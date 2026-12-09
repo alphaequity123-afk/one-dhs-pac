@@ -578,7 +578,7 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(button, input, select
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { font-size: 16px; line-height: 1.5; }
 
 /* General text. */
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(p, li, dd, dt, td, th, blockquote, figcaption):not(:is(header, nav, footer, button, .button, [role="button"], small, code, pre, label) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], [class*="pill"], [class*="tag"], [class*="badge"], [class*="chip"], .crumbs, small) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(p, li, dd, dt, td, th, blockquote, figcaption):not(:is(header, nav, footer, button, .button, [role="button"], small, code, pre, label) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], [class*="pill"], [class*="tag"], [class*="badge"], [class*="chip"], .crumbs, small):not(.rise, .rise *) {
   font-size: 1rem !important; line-height: 1.55 !important; letter-spacing: 0 !important;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) p:not(:is(header, nav, footer, button, .button, [role="button"], [class*="card"], [class*="tile"], li, td, th) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], .crumbs) {
@@ -588,7 +588,7 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
 
 /* The line under a title. */
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic)
-  :is(h1 + p:not(.article-meta, .crumbs, [class*="meta"]), .article-lede, .planner-lede, .equity-lede, .community-opening, .lede-text, .lead, .lede, .page-intro .wrap > p.text-lg, .pac-band p) {
+  :is(h1 + p:not(.article-meta, .crumbs, [class*="meta"]), .article-lede, .planner-lede, .equity-lede, .community-opening, .lede-text, .lead, .lede, .page-intro .wrap > p.text-lg, .pac-band p):not(.rise, .rise *) {
   font-size: 1.18rem !important; line-height: 1.5 !important;
 }
 

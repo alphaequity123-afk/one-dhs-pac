@@ -8,7 +8,7 @@ import "../practice.css";
 export async function generateMetadata({ params }: { params: Promise<{id: string}> }) { const {id}=await params; return { title: guides.find(g => g.id === id)?.title || "Disability practice guide" }; }
 export default async function GuidePage({ params }: { params: Promise<{id: string}> }) {
   const {id} = await params; const guide = guides.find(g => g.id === id); if (!guide) notFound();
-  return <div className="shell dsd-practice article-layout surface-sheet">
+  return <div className="shell dsd-practice article-layout rise">
     <p className="crumbs"><Link href="/practice/disability">Disability services in practice</Link> › {guide.title}</p>
     <h1>{guide.title}</h1>
     <p className="guide-lede">{guide.summary}</p>
@@ -28,7 +28,7 @@ export default async function GuidePage({ params }: { params: Promise<{id: strin
       <DsdScenario guide={guide} />
     </section>
 
-    <section className="guide-act reading guide-aside surface-sheet" aria-labelledby="act-take">
+    <section className="guide-act reading" aria-labelledby="act-take">
       <p className="act-step">Step 3 — Take it with you</p>
       <h2 id="act-take">Sources and further support</h2>
       <p>These sources support the guidance. The situation and suggested next steps were written for learning in One DSD.</p>
