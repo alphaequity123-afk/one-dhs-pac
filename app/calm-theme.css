@@ -5,10 +5,14 @@
     border-bottom: 0 !important;
   }
   html body:not(#calm1):not(#calm2):not(#calm3):not(#calm4):not(#calm5):not(#calm6):not(#calm7):not(#calm8) main :is(.card, .panel, .reading-panel, .list, .action-list, .learning-search, .discovery-controls, .style-podcast, [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div)):not(.rise, .rise *, .dsd-home, .dsd-home *, .theme-plain) {
-    background: #fff !important;
+    /* The green edge and the radius are this theme's; the face and the lit top
+       edge come from the satin system in recovered-theme, which this rule used
+       to paint over with flat white. A surface now has both: the edge that
+       belongs to the calm look, and the highlight that makes it read as lit. */
+    background: var(--sheen-face, #fff) !important;
     border: 1px solid #b5c9a6 !important;
     border-radius: 8px !important;
-    box-shadow: 0 1px 3px rgba(11, 42, 74, .08) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 1px 2px rgba(11, 42, 74, .06), 0 4px 10px -4px rgba(11, 42, 74, .12) !important;
   }
   html body:not(#calm1):not(#calm2):not(#calm3):not(#calm4):not(#calm5):not(#calm6):not(#calm7):not(#calm8) main :is(.button:not(.secondary, .danger), button[type="submit"]:not(.secondary, .danger, .linklike), input[type="submit"]):not(.rise, .rise *, .dsd-home, .dsd-home *, .theme-plain) {
     background: #386716 !important;

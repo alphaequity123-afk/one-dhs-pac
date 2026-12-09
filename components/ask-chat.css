@@ -50,3 +50,14 @@ html body:not(#ask-x) .ask-sr, html body:not(#ask-x) .ask-hidden-input { positio
 /* Ask about this page, under each page's own content (owner, 2026-12-01). */
 html body:not(#ask-x) .page-ask { margin-top: 2rem; padding-top: 1.25rem; padding-bottom: 1.5rem; border-top: 1px solid #d9dee4; }
 html body:not(#ask-x) .page-ask > h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+
+/* A 36px icon button is comfortable with a mouse and small for a finger.
+   On a touch pointer it takes the 44px a finger needs, without changing
+   how it looks on the desktop. */
+@media (pointer: coarse) {
+  html body:not(#ask-x) .ask-chat .ask-icon {
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+}

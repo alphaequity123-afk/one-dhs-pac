@@ -1108,8 +1108,11 @@ html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, tex
    glossary alone. These apply only to touch pointers, so the desktop
    spacing is unchanged. */
 @media (pointer: coarse) {
-  html body main summary { padding-block: 8px !important; min-height: 44px !important; box-sizing: border-box !important; }
+  /* .discovery-row summary carries 0.1rem !important from the density work on
+     Topics and the glossary, and a class beats three elements, so the touch
+     rule has to name it too. */
+  html body main summary,
+  html body main .discovery-row summary { padding-block: 8px !important; min-height: 44px !important; box-sizing: border-box !important; }
   html body .site-header .utilities .tool { min-height: 44px; }
-  html body .ask-icon { min-width: 44px !important; min-height: 44px !important; height: auto !important; }
   html body main :is(.chip-button, .choice, .pill, .discovery-alphabet a) { min-height: 44px; }
 }
