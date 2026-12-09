@@ -50,8 +50,8 @@ cited at least one.** So the gap is real and not an artifact of how the
 file is written.
 
 **Twenty-five seconds to an answer deserves its own attention.** That is
-the median, not the tail. The answer cache removes it for repeats, but a
-first asking still waits.
+the median, not the tail. There is no answer cache to shorten a repeat
+(nothing about a question or an answer is stored), so every asking waits.
 
 ## What to do with it
 

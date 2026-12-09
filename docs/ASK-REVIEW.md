@@ -64,8 +64,15 @@ answer generation.
 
 A cache keyed on the embedding of the question, scoped by unit and
 invalidated when the underlying passages change, would cut repeat latency
-to near zero and remove the matching API spend. Of everything here this has
-the best ratio of benefit to risk, and it directly reduces paid calls.
+to near zero and remove the matching API spend.
+
+**Decided against, 2026-12-09.** It was built, reviewed and removed
+unbuilt. Any such cache has to keep the question and the answer in order to
+serve them again, and nothing about a question or an answer is stored
+(owner, 2026-11-16). In an application about access and culture the
+questions people ask are the sensitive part, more so than the answers.
+Migration 0020 drops the table 0019 added; it never held a row. The repeat
+cost stands, and that is the accepted trade.
 
 ### 3. The feedback signal is collected and not used
 
@@ -74,7 +81,11 @@ path reads it. A thumbs-down on an answer is the cheapest high-quality
 signal available about which passages are being retrieved wrongly, and at
 present it goes into storage and stops.
 
-The modest version: record the question, the passages retrieved and the
+Note the same limit applies here: recording the question alongside the
+verdict is storage of the question, so any use of this signal has to work
+from the passages and the verdict alone, never the wording of the asking.
+
+The modest version: record the passages retrieved and the
 verdict, then review the negatives periodically and fix the content or the
 retrieval. No model training, no automation — just closing the loop.
 

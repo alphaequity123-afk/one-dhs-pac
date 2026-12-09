@@ -12,7 +12,6 @@ import { divisionQuestions, keepDivisionOutreach, outreachScope } from "./outrea
 import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availability-update";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
-import { cacheKey, cacheable, readCachedAnswer, writeCachedAnswer } from "./answer-cache";
 import { logGuards, observeGuard, skipGuard } from "./guards";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
@@ -91,19 +90,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
   const screen = screenContext(options.screen);
-  // A question already answered, where nothing about this asking makes it personal,
-  // is served from the earlier answer rather than paid for again.
-  const mayCache = cacheable({ historyLength: history.length, hasAttachment: Boolean(options.attachment), hasScreen: Boolean(options.screen) });
-  const key = mayCache
-    ? cacheKey({ question, family, area, leadershipModule: options.leadershipModule, learningTopic: options.learningTopic, spoken: options.spoken })
-    : "";
-  if (mayCache) {
-    const hit = await readCachedAnswer(key);
-    if (hit) {
-      onProgress?.({ type: "text", delta: hit.answer });
-      return { ...hit, outcome: "answered", timings: { cached: 1, total_ms: Date.now() - started }, retrieved: hit.citations.length };
-    }
-  }
+  // Nothing about a question or an answer is stored, so there is no answer cache
+  // and no reuse across askings (owner, 2026-11-16; reaffirmed 2026-12-09).
   const searchQuestion = retrievalQuestion(question, history.at(-1)?.question) + (screen && options.screen && POINTS_AT_SCREEN.test(question) ? "\n" + options.screen.title : "");
   // The web is searched at the same time as the library, so it adds little waiting (owner, 2026-12-01).
   const webStarted = Date.now();
@@ -276,10 +264,6 @@ export async function ask(question: string, history: Array<{ question: string; a
   timings.invalid_refs = checked.invalidRefs;
   timings.unsupported_dropped = grounded.dropped;
   const answered = await finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: suggestedQuestions(split.followUps) }, started, passages, family);
-  // Only an answer drawn from the library alone is kept; the web and research can go stale.
-  if (mayCache && !web.length && !research.length) {
-    void writeCachedAnswer(key, question, { answer: answered.answer, citations: answered.citations, related: answered.related, followUps: answered.followUps });
-  }
   return answered;
 }
 
