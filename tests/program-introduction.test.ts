@@ -1,0 +1,68 @@
+import { describe, it, expect } from "vitest";
+import { existsSync } from "node:fs";
+import introductionData from "../data/program-introduction.json" with { type: "json" };
+import { isPlayable, narrationWords, type ProgramIntroduction } from "../lib/program-introduction/types.ts";
+
+const introduction = introductionData as ProgramIntroduction;
+const segments = introduction.segments;
+
+describe("the program introduction", () => {
+  it("is twelve segments, numbered in order", () => {
+    expect(segments.map(s => s.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it("names a page that exists for every link", () => {
+    for (const s of segments) {
+      expect(s.links.length, `segment ${s.number} has no links`).toBeGreaterThan(0);
+      for (const link of s.links) {
+        expect(link.href.startsWith("/"), `${link.href} is not a site path`).toBe(true);
+        expect(existsSync(`app${link.href}/page.tsx`), `${link.href} has no page`).toBe(true);
+      }
+    }
+  });
+
+  it("carries recording direction for every segment", () => {
+    for (const s of segments) {
+      expect(s.delivery, `segment ${s.number} has no delivery note`).toBeTruthy();
+      expect(s.onScreen, `segment ${s.number} has nothing on screen`).toBeTruthy();
+    }
+  });
+
+  it("runs close to the stated length", () => {
+    const minutes = narrationWords(introduction) / 135;
+    expect(Math.abs(minutes - introduction.approxMinutes)).toBeLessThan(1.5);
+  });
+
+  // The old site tour read as a menu: every chapter was "this section does X, try opening Y".
+  it("is a program overview, not a feature tour", () => {
+    const spoken = segments.map(s => s.narration).join(" ");
+    const tries = (spoken.match(/\bTry\b/g) ?? []).length;
+    expect(tries, "the introduction should not be a list of things to try").toBeLessThan(3);
+    expect(spoken).toMatch(/will this help someone serve the next person better/);
+  });
+
+  // Mission, the people served, privacy and a real ask all have to be in it.
+  it("states the mission, names the people served, and asks for something", () => {
+    const spoken = segments.map(s => s.narration).join(" ");
+    expect(spoken).toMatch(/that is the mission/i);
+    expect(spoken).toMatch(/Minnesotans with disabilities and their families/);
+    expect(spoken).toMatch(/Nothing about a question or an answer is stored/);
+    expect(segments.at(-1)?.narration).toMatch(/what I am actually asking of you/);
+    expect(segments.at(-1)?.narration).toMatch(/use it once this week/i);
+  });
+
+  it("stays speakable: no em dash pileups and no unvoiceable punctuation", () => {
+    for (const s of segments) {
+      const emDashes = (s.narration.match(/—/g) ?? []).length;
+      const sentences = s.narration.split(/[.?!]\s/).length;
+      expect(emDashes, `segment ${s.number} leans on em dashes`).toBeLessThanOrEqual(sentences);
+      expect(s.narration, `segment ${s.number} has a parenthetical`).not.toMatch(/[()[\]]/);
+      expect(s.narration, `segment ${s.number} has a bullet or slash`).not.toMatch(/[•|]/);
+    }
+  });
+
+  it("has no recording yet, so the page shows the written version", () => {
+    expect(introduction.media).toBeNull();
+    expect(isPlayable(introduction)).toBe(false);
+  });
+});
