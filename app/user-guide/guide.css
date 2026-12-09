@@ -10,8 +10,8 @@
 .user-guide li { margin-block: .4rem; }
 
 .tutorial-transcript { max-width: 50rem; }
-.tutorial-transcript h4 { color: #003865; font-size: 1.25rem; margin: 1.8rem 0 .7rem; }
-.tutorial-transcript h5 { color: #003865; font-size: 1.1rem; margin: 1.4rem 0 .6rem; }
+.tutorial-transcript h4 { color: var(--r-navy); font-size: 1.25rem; margin: 1.8rem 0 .7rem; }
+.tutorial-transcript h5 { color: var(--r-navy); font-size: 1.1rem; margin: 1.4rem 0 .6rem; }
 .tutorial-transcript section { scroll-margin-top: 1rem; }
 .tutorial-transcript button { margin-bottom: .5rem; }
 

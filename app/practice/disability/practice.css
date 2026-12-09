@@ -8,9 +8,9 @@
    first sentence, where it was the first thing offered. */
 .dsd-practice .guide-lede { font-size: 1.15rem; line-height: 1.6; max-width: 40rem; margin-block: .75rem 1rem; }
 .dsd-practice .guide-for { color: #4a5c66; font-size: .95rem; margin-bottom: 0; }
-.guide-act { border-top: 2px solid var(--r-green, #78be20); padding-top: 1rem; margin-block: 2.75rem; max-width: 52rem; }
+.guide-act { border-top: 2px solid var(--r-green, var(--r-green)); padding-top: 1rem; margin-block: 2.75rem; max-width: 52rem; }
 .guide-act.reading { max-width: 40rem; }
-.guide-act .act-step { margin: 0 0 .35rem; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #436e12; }
+.guide-act .act-step { margin: 0 0 .35rem; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--r-green-text); }
 .guide-act > h2 { margin-top: 0; }
 .guide-act > h3 { margin-top: 1.75rem; }
 .dsd-practice .guide-onward { margin-top: 2.5rem; }
@@ -42,5 +42,5 @@
 .practice-groups ul { margin: 0; padding-left: 1.1rem; }
 .practice-groups li { margin-block: .4rem; }
 .practice-sources { max-width: 52rem; margin-top: 2rem; border-top: 1px solid #d5dde3; padding-top: 1rem; }
-.practice-sources summary { cursor: pointer; font-weight: 600; color: #003865; }
+.practice-sources summary { cursor: pointer; font-weight: 600; color: var(--r-navy); }
 .practice-sources li { margin-block: .45rem; }

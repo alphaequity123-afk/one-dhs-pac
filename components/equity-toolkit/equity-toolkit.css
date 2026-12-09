@@ -1,9 +1,9 @@
 /* Pages moved from the original One DSD app (2026-12-07): Equity Analysis Toolkit, equity in practice, communities. */
 .equity-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; border: 1px solid #d8e0e3; border-radius: 6px; }
-.media-panel { margin: 1rem 0 1.75rem; padding: 1.25rem 1.5rem 1.5rem; background: #eef4f8; border: 2px solid #003865; border-top-width: 10px; border-radius: 10px; }
+.media-panel { margin: 1rem 0 1.75rem; padding: 1.25rem 1.5rem 1.5rem; background: #eef4f8; border: 2px solid var(--r-navy); border-top-width: 10px; border-radius: 10px; }
 .media-panel h2 { margin-top: .25rem; }
 .toolkit-starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin: 1.5rem 0; }
-.toolkit-starts > div { border-top: 4px solid #003865; background: #f4f7f9; padding: 1rem; border-radius: 6px; }
+.toolkit-starts > div { border-top: 4px solid var(--r-navy); background: #f4f7f9; padding: 1rem; border-radius: 6px; }
 .toolkit-starts a { font-weight: 700; }
 .toolkit-section { border-top: 1px solid #d8e0e3; padding-top: 1.5rem; margin-top: 2rem; }
 .toolkit-contrast { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
@@ -27,7 +27,7 @@
 .apply-group ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 2rem; padding: 0; list-style: none; }
 .apply-group li { border-top: 1px solid #e0e5e8; padding: .6rem 0; }
 .practice-examples { display: grid; gap: 1.5rem; }
-.practice-examples > section { border-top: 4px solid #003865; background: #f8fafc; padding: 1rem 1.25rem; border-radius: 6px; }
+.practice-examples > section { border-top: 4px solid var(--r-navy); background: #f8fafc; padding: 1rem 1.25rem; border-radius: 6px; }
 .practice-links { list-style: none; padding: 0; }
 .practice-links li { margin: .5rem 0; }
 .practice-links li span { display: block; color: #455c68; font-size: .95rem; }

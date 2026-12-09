@@ -2,11 +2,11 @@
 
 /* Landing-page navy and neutral palette; legacy green names are compatibility aliases. */
 :root {
-  --blue: #003865;
+  --blue: var(--r-navy);
   --blue-dark: #002244;
   --blue-mid: #004f90;
   --green: #005793;
-  --green-strong: #003865;
+  --green-strong: var(--r-navy);
   --panel: #f5f5f3;
   --line: #ddddd9;
   --ink: #101010;
@@ -127,7 +127,7 @@ main { min-height: 60vh; padding-bottom: 3rem; }
 /* The substantive sections of a practice guide are framed with the same fine
    green edge the Navigator and the landing cards use, so each reads as a
    distinct piece of guidance rather than continuous prose. */
-.guide-frame { border-top: 2px solid var(--r-green, #78be20); padding-top: .9rem; margin-block: 2.25rem; }
+.guide-frame { border-top: 2px solid var(--r-green, var(--r-green)); padding-top: .9rem; margin-block: 2.25rem; }
 .guide-frame > :first-child { margin-top: 0; }
 .resource-body { overflow-wrap: anywhere; }
 .reading p { margin: 0 0 1rem; }
@@ -147,7 +147,7 @@ button, .button, .tool { overflow-wrap: anywhere; }
 @media (max-width: 420px) { .ask-box { flex-wrap: wrap; } .ask-box textarea, .ask-box input { flex-basis: 100%; } }
 label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .button { font: inherit; border: 0; border-radius: 6px; padding: .6rem 1.1rem; background: var(--green-strong); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
-.button:hover { background: #003865; }
+.button:hover { background: var(--r-navy); }
 .button.secondary { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
 .button.danger { background: var(--red-strong); }
 .button[disabled], .button[aria-disabled="true"] { opacity: .6; cursor: progress; }

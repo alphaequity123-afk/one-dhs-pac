@@ -1,6 +1,6 @@
 .culture-page{max-width:70rem;padding-bottom:3rem}.culture-workspace section{margin:2rem 0;padding-top:1rem;border-top:1px solid var(--line,#cbd5e1)}.culture-workspace p,.culture-workspace li{max-width:72ch;line-height:1.65}.culture-selectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.culture-workspace label{display:block;font-weight:600;margin:1rem 0}.culture-workspace select,.culture-workspace textarea{display:block;width:100%;font:inherit;padding:.65rem;margin-top:.5rem;border:1px solid #64748b;border-radius:.35rem;background:#fff;color:#172b3a}.culture-workspace textarea{font-weight:400;resize:vertical}.culture-options{display:grid;gap:.75rem;max-width:48rem}.culture-options button{text-align:left;white-space:normal}.culture-workspace .button{min-height:44px;max-width:100%;white-space:normal;margin:.25rem .25rem .25rem 0}.culture-role{border-left:3px solid #007a87;padding-left:1rem}.culture-ask{margin:1.5rem 0}.culture-workspace h2:focus{outline:2px solid #007a87;outline-offset:4px}@media(max-width:480px){.culture-selectors{grid-template-columns:1fr}.culture-workspace .button{width:100%}}@media print{.culture-ask,button,select{display:none}}
 
-.culture-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .25rem}.culture-filter .chip-button{min-height:44px}.culture-filter .chip-button[aria-pressed="true"]{background:var(--blue,#003865);color:#fff}
+.culture-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .25rem}.culture-filter .chip-button{min-height:44px}.culture-filter .chip-button[aria-pressed="true"]{background:var(--blue,var(--r-navy));color:#fff}
 .culture-situations{border:0;padding:0;margin:1rem 0;display:grid;gap:.5rem;max-width:56rem}.culture-situations legend{font-weight:600;padding:0;margin-bottom:.5rem}
 .culture-workspace label.culture-situation{display:flex;gap:.75rem;align-items:flex-start;font-weight:400;margin:0;padding:.75rem .9rem;border:1px solid #64748b;border-radius:.35rem;background:#fff;cursor:pointer}.culture-workspace label.culture-situation.selected{border-color:#007a87;box-shadow:inset 4px 0 0 #007a87}.culture-situation input{margin-top:.3rem;flex:none;width:1.1rem;height:1.1rem}.culture-situation:focus-within{outline:2px solid #007a87;outline-offset:2px}.culture-situation-summary{display:block;line-height:1.5;margin-top:.15rem}
 .culture-create{margin-top:1.5rem;padding:1rem 1.25rem;border:1px solid var(--line,#cbd5e1);border-radius:.35rem;background:var(--panel,#f4f7f9);max-width:56rem}.culture-create h3{margin-top:0}.culture-create select{max-width:28rem}
@@ -32,12 +32,12 @@ html body main .culture-page .culture-filter .chip-button[aria-pressed="false"] 
   background: #fff !important;
   border: 1px solid #b5c9a6 !important;
   border-radius: 8px;
-  color: #003865;
+  color: var(--r-navy);
 }
 html body:not(#filter-a):not(#filter-b):not(#filter-c):not(#filter-d):not(#filter-e):not(#filter-f):not(#filter-g):not(#filter-h) main .culture-page .culture-filter .chip-button[aria-pressed="false"] {
   border: 1px solid #b5c9a6 !important;
   background: #fff !important;
-  color: #003865 !important;
+  color: var(--r-navy) !important;
 }
 html body:not(#filter-a):not(#filter-b):not(#filter-c):not(#filter-d):not(#filter-e):not(#filter-f):not(#filter-g):not(#filter-h) main .culture-page .culture-filter .chip-button[aria-pressed="true"] {
   border: 1px solid #386716 !important;
@@ -69,7 +69,7 @@ html body main .culture-page .culture-workspace label.culture-situation {
   padding: 1rem 1.15rem !important;
   align-items: flex-start;
 }
-html body main .culture-page .culture-situation strong { color: #003865; font-size: 1.02rem; }
+html body main .culture-page .culture-situation strong { color: var(--r-navy); font-size: 1.02rem; }
 html body main .culture-page .culture-situation-summary { color: #46596a; line-height: 1.5; margin-top: .3rem; }
 html body main .culture-page .culture-workspace label.culture-situation.selected {
   box-shadow: inset 3px 0 0 #4b8617 !important;
@@ -89,5 +89,5 @@ html body main .culture-page .culture-workspace textarea { background: #fff; bor
 html body main .culture-page .culture-workspace h2:focus { outline-color: #386716; }
 html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-filter .chip-button { box-shadow: 0 1px 3px rgba(11,42,74,.08) !important; }
 html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button:not(.secondary) { background: #386716 !important; background-image: none !important; border-color: #386716 !important; color: #fff !important; }
-html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button.secondary { background: #fff !important; background-image: none !important; border: 1px solid #b5c9a6 !important; color: #003865 !important; }
+html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button.secondary { background: #fff !important; background-image: none !important; border: 1px solid #b5c9a6 !important; color: var(--r-navy) !important; }
 html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button:hover:not(:disabled) { background: #315d17 !important; color: #fff !important; border-color: #315d17 !important; }

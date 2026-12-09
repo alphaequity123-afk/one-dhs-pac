@@ -278,7 +278,7 @@ html body .site-header .nav ul { max-width: 1040px; margin-inline: auto; padding
 html body .dsd-home.od .home-title p.home-tagline { color: var(--od-muted); font-size: 1.12rem; }
 
 /* ---------- Landing look on every page (owner, 2026-11-29: the landing page is the design reference) ---------- */
-:root { --u-radius: 20px; --u-radius-md: 16px; --u-radius-sm: 12px; --landing-navy: #003865; --landing-line: #dfe6ee;
+:root { --u-radius: 20px; --u-radius-md: 16px; --u-radius-sm: 12px; --landing-navy: var(--r-navy); --landing-line: #dfe6ee;
   --landing-shadow: 0 1px 2px rgba(11,42,74,.05), 0 18px 40px -24px rgba(11,42,74,.28);
   --landing-lift: 0 1px 2px rgba(11,42,74,.07), 0 24px 44px -22px rgba(11,42,74,.36);
   --landing-press: 0 1px 2px rgba(11,42,74,.12), 0 9px 18px -10px rgba(11,42,74,.5); }
@@ -317,7 +317,7 @@ html body:not(:has([class*="rise-"])) main aside[class*='panel' i]:not(.dsd-home
 html body:not(:has([class*="rise-"])) main [class*='Panel']:is(section, aside, div):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main [class*='tile' i]:is(li, a, article, div):not([class*='tiles' i]):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main form[class*='search' i]:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only, .theme-plain),
 html body:not(:has([class*="rise-"])) main section[class*='featured' i]:not(.dsd-home *, .dsd-home, .sr-only) {
   border: 1px solid var(--landing-line) !important;
   border-radius: 20px !important;
@@ -338,7 +338,7 @@ html body:not(:has([class*="rise-"])) main .leadership-card:not(.dsd-home *, .ds
 html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only) { background-color: #fff; transition: transform .18s ease, box-shadow .18s ease; }
 html body:not(:has([class*="rise-"])) main .list:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main .workplace-resources:not(.dsd-home *, .dsd-home, .sr-only) { overflow: hidden; }
-html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff; padding-inline: 16px; overflow: hidden; }
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only, .theme-plain) { background: #fff; padding-inline: 16px; overflow: hidden; }
 html body:not(:has([class*="rise-"])) main summary:not(.dsd-home *, .dsd-home, .sr-only) { min-height: 44px; display: list-item; align-content: center; padding-block: 10px; }
 
 /* Buttons: rounded, with the soft raised shadow of the landing page. */
@@ -463,7 +463,7 @@ html body:not(:has([class*="rise-"])) main aside[class*='panel' i]:not(.dsd-home
 html body:not(:has([class*="rise-"])) main [class*='Panel']:is(section, aside, div):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main [class*='tile' i]:is(li, a, article, div):not([class*='tiles' i]):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main form[class*='search' i]:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only, .theme-plain),
 html body:not(:has([class*="rise-"])) main section[class*='featured' i]:not(.dsd-home *, .dsd-home, .sr-only), html body:not(:has([class*="rise-"])) main .button:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main button:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only),

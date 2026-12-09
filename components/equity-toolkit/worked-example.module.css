@@ -1,4 +1,4 @@
-.section { background:#fff; color:#183247; border-top:1px solid #d8e0e3; border-bottom:1px solid #d8e0e3; padding:32px 0; scroll-margin-top:100px; }
+.section { background:#fff; color:var(--r-ink); border-top:1px solid #d8e0e3; border-bottom:1px solid #d8e0e3; padding:32px 0; scroll-margin-top:100px; }
 .section h2 { font-size:clamp(1.65rem,3vw,2.05rem); line-height:1.25; margin:0 0 16px; }
 .section h3 { font-size:1.25rem; line-height:1.35; margin:0 0 12px; }
 .section p { line-height:1.7; }

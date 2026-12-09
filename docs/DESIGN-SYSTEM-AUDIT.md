@@ -20,26 +20,33 @@ to beat another stylesheet rather than to describe anything.
 
 ## The finding that matters
 
-The same design concept is defined several times under different prefixes,
-**with different values**:
+The same design concept appears under several prefixes. Checking where each
+is actually defined refines the picture:
 
-- **navy** — `#003865`, `#17395d`, `#0b2a4a`, `#00263e`
-- **line** (hairlines) — `#dfe6ee`, `#ddddd9`, `#aab7c3`, `#cdd7e2`,
-  `#c9d6df`, `#cdd9e5`, `rgba(205,217,229,.9)`
-- **muted** (secondary text) — `#4a4a46`, `#49586a`, `#4a5c6b`, `#43566a`,
-  `#52697b`, `#5a6b7d`
-- **ink** (body text) — `#101010`, `#183247`, `#193248`, `#172b3c`
+- `recovered-theme.css` already aliases the bare family and the `--u-`
+  family to `--r-*` at `:root`, and it loads after both. That consolidation
+  was largely done.
+- The remaining off-values — `--navy: #17395d`, `--ink: #193248` — are
+  **scoped local overrides** inside single component modules, not global
+  collisions. They apply only within those components.
+- What was genuinely fragmented is the literals: **1,276 hex values written
+  directly into rules**, never touching a token. 156 of them spelled out a
+  colour the canonical set already names, `#003865` alone 140 times.
 
-`--navy` itself is declared twice with two different colours, so which one
-applies depends on stylesheet load order rather than on any decision.
+So the drift risk was not competing definitions. It was that most of the
+application never referred to the token set at all, leaving every future
+edit free to invent a near-miss value.
 
-Eight competing prefixes carry these: bare, `--od-`, `--r-`, `--u-`,
-`--s3-`, `--sheen-`, `--landing-`, `--warm-`.
+## Stage 1 — done 2026-12-08
 
-None of these differences is large enough to notice deliberately. All of
-them are large enough to register as *slightly off* when moving between
-pages. That gap is the "doesn't feel premium" sensation, and it is not
-fixable page by page.
+Replaced all 156 canonical-value literals with their tokens across 32 files
+(`#003865` → `var(--r-navy)`, and the same for ink, muted, green and
+green-text), and pointed `--landing-navy` at `--r-navy`.
+
+Verified by computed-style signature: every element's colour, background,
+border and outline on `/`, `/learn`, `/practice/disability` and a practice
+guide, hashed before and after. All four signatures matched exactly, so the
+rendered result is unchanged and the change is structural only.
 
 ## Staged plan
 
