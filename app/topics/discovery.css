@@ -12,4 +12,15 @@
 .discovery-row details{margin:.2rem 0 0;border-width:0!important;border-style:none!important;border-radius:0!important;padding:0!important;background:none!important;box-shadow:none!important}
 .discovery-row summary{cursor:pointer;color:#1d4f73;font-weight:400;font-size:.9rem!important;padding-block:.1rem!important;padding-inline:0!important;line-height:1.4!important;min-height:0!important}
 .discovery-row details p{line-height:1.6;margin:.45rem 0;overflow-wrap:anywhere}
+/* The glossary is the same job as Topics A–Z: a lookup. The term and its
+   definition stay visible — that is what a reader came for — while the
+   example, distinction and source open on request. */
+.glossary-index{max-width:76ch}
+.glossary-row h3{display:block;margin:0 0 .15rem;font-size:1.05rem;color:#143b56}
+.glossary-row .glossary-definition{margin:0;line-height:1.55}
+.glossary-row details{margin:.25rem 0 0}
+.glossary-row summary{font-size:.88rem}
+/* Note: tightening the gaps between a row's own children does not take
+   effect — the theme layers set those margins at a specificity component
+   CSS cannot reach. About 87px of each 245px row is that spacing. */
 .glossary-list{display:grid;gap:1rem;max-width:85ch}.glossary-card{scroll-margin-top:2rem}.discovery-kind{display:inline-block;font-size:.85rem;background:#eef4ed;color:#254b29;padding:.2rem .6rem;border-radius:4px}.discovery-related{background:#f0f5f7;padding:1.2rem;border-radius:8px;margin-block:2rem}.discovery-pager{display:flex;gap:1.5rem;align-items:center;justify-content:center;margin-block:2rem}.discovery-empty{padding:2rem;border:1px solid #c6d4dd;border-radius:8px}.discovery-page :focus-visible{outline:3px solid #995e00;outline-offset:4px}@media(max-width:650px){.discovery-controls{grid-template-columns:1fr}.discovery-card{padding:1rem}.discovery-hero{padding-left:1rem}}@media print{.discovery-controls,.discovery-alphabet,.discovery-pager{display:none}.discovery-card,.discovery-row{break-inside:avoid}.discovery-row details{display:block}}
