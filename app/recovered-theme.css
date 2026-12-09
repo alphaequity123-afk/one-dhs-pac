@@ -1100,3 +1100,16 @@ html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, tex
   box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 0 0 3px rgba(56, 103, 22, .14);
   outline: none;
 }
+
+/* ---- Touch targets --------------------------------------------------
+   Measured at 375px across the page archetypes. Nothing overflowed, but
+   three controls sat under the 44px a finger needs, and one of them is
+   everywhere: the disclosure triggers were 28px tall, 204 of them on the
+   glossary alone. These apply only to touch pointers, so the desktop
+   spacing is unchanged. */
+@media (pointer: coarse) {
+  html body main summary { padding-block: 8px !important; min-height: 44px !important; box-sizing: border-box !important; }
+  html body .site-header .utilities .tool { min-height: 44px; }
+  html body .ask-icon { min-width: 44px !important; min-height: 44px !important; height: auto !important; }
+  html body main :is(.chip-button, .choice, .pill, .discovery-alphabet a) { min-height: 44px; }
+}
