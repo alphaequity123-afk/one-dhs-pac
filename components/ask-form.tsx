@@ -35,6 +35,13 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const speaker = useRef<KellySpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
   useEffect(() => { setCanDictate(speechRecognitionAvailable()); }, []);
+  // The Ask page exists to take a question, so the cursor starts in the box. Only there:
+  // the compact Ask that sits at the foot of every other page must not steal focus from
+  // the page the person came to read, and must not move a screen reader mid-document.
+  useEffect(() => {
+    if (compact) return;
+    form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true });
+  }, [compact]);
   useEffect(() => () => { speaker.current?.stop(); listener.current?.pause(); }, []);
   /** Dictation writes the person's words into the box as they speak. It never sends them; the person does. */
   function toggleDictation() {
