@@ -22,8 +22,8 @@ import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
 import { resourceAskHref } from "@/lib/learning/ask-links";
 import { AppliedLearning } from "@/components/applied-learning";
-import { CommunityPractice } from "@/components/community-practice";
-import { practiceForSlug } from "@/lib/community-practice/practices";
+import { PracticeMoment } from "@/components/practice-moment";
+import { COMMUNITY_PRACTICE_SKILL, practiceForSlug } from "@/lib/community-practice/practices";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { directorySummary, readableBody, sentenceCase, wholeSentences } from "@/lib/downloads/resource";
 import { ReadingDepth } from "@/components/reading-depth";
@@ -80,7 +80,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   // A community course carries one worked situation, where one has been written (docs/APPLIED-PRACTICE-OPPORTUNITIES.md).
   const written = practiceForSlug(resource.slug);
-  const practice = written ? <CommunityPractice practice={written} /> : null;
+  const practice = written ? <PracticeMoment moment={written} skill={COMMUNITY_PRACTICE_SKILL} /> : null;
   const added = findAddedCourse(resource.slug);
   if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);

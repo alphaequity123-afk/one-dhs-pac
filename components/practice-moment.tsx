@@ -1,7 +1,7 @@
 "use client";
 import { useId, useState } from "react";
-import { COMMUNITY_PRACTICE_SKILL, type CommunityPractice } from "@/lib/community-practice/practices";
-import styles from "./community-practice.module.css";
+import type { PracticeMoment as Moment, PracticeSkill } from "@/lib/practice-moment/types";
+import styles from "./practice-moment.module.css";
 
 /**
  * One situation from a community course, worked through. The reader picks a move and reads what it
@@ -9,28 +9,28 @@ import styles from "./community-practice.module.css";
  * away. Nothing is scored, nothing is submitted and nothing is stored: the notes live on this page and
  * are gone when it closes.
  */
-export function CommunityPractice({ practice }: { practice: CommunityPractice }) {
+export function PracticeMoment({ moment, skill }: { moment: Moment; skill: PracticeSkill }) {
   const id = useId();
   const [selected, setSelected] = useState<number | null>(null);
   const [reviewed, setReviewed] = useState<number | null>(null);
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState("");
 
-  const choice = reviewed === null ? null : practice.choices[reviewed];
+  const choice = reviewed === null ? null : moment.choices[reviewed];
 
   return <section className={`${styles.practice} rise`} aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`}>Work it through</h2>
-    <p className={styles.step}>{COMMUNITY_PRACTICE_SKILL.heading}</p>
-    <p>{COMMUNITY_PRACTICE_SKILL.explanation}</p>
-    <ol className="list">{COMMUNITY_PRACTICE_SKILL.moves.map(move => <li key={move}>{move}</li>)}</ol>
+    <p className={styles.step}>{skill.heading}</p>
+    <p>{skill.explanation}</p>
+    <ol className="list">{skill.moves.map(move => <li key={move}>{move}</li>)}</ol>
 
     <h3>A situation</h3>
-    <p className="meta">Drawing on this course: {practice.anchor}.</p>
-    <p>{practice.situation}</p>
+    <p className="meta">Drawing on this course: {moment.anchor}.</p>
+    <p>{moment.situation}</p>
 
     <fieldset className={styles.fieldset}>
       <legend className={styles.legend}>Which move would you make?</legend>
-      {practice.choices.map((option, index) => <label key={option.text} className={styles.choice}>
+      {moment.choices.map((option, index) => <label key={option.text} className={styles.choice}>
         <input
           type="radio"
           name={id}
@@ -50,10 +50,10 @@ export function CommunityPractice({ practice }: { practice: CommunityPractice })
     {choice ? <p className="meta">Read the others too. Each one costs or buys something different, and the useful comparison is between them rather than against a right answer.</p> : null}
 
     <h3>Ask instead of assuming</h3>
-    <ul className="list">{practice.questions.map(question => <li key={question}>{question}</li>)}</ul>
+    <ul className="list">{moment.questions.map(question => <li key={question}>{question}</li>)}</ul>
 
     <h3>Take it with you</h3>
-    <p>{practice.carry}</p>
+    <p>{moment.carry}</p>
     <label htmlFor={`${id}-notes`}>Your note or next step</label>
     <textarea id={`${id}-notes`} rows={5} maxLength={6000} value={notes} onChange={event => { setNotes(event.target.value); setStatus(""); }} />
     <p className="meta">These optional notes are not submitted or saved. Copy them before leaving this page. Use an invented example; leave out names, case details, medical information and personnel records.</p>
@@ -62,7 +62,7 @@ export function CommunityPractice({ practice }: { practice: CommunityPractice })
       disabled={!notes.trim()}
       onClick={async () => {
         try {
-          await navigator.clipboard.writeText(`${practice.community}: ${practice.carry}\n\n${notes}`);
+          await navigator.clipboard.writeText(`${moment.subject}: ${moment.carry}\n\n${notes}`);
           setStatus("Copied. Paste your note somewhere you choose to keep it.");
         } catch {
           setStatus("Copy is unavailable. Your note is still here; select and copy it manually before leaving.");

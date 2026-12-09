@@ -15,29 +15,9 @@
  * Nothing is scored and nothing is stored. The reader's notes stay on the open page.
  */
 
-export type PracticeChoice = {
-  text: string;
-  /** What the move is, for the reader: not a mark. */
-  move: "acts on the generalization" | "asks the person" | "adapts the process" | "avoids the subject";
-  feedback: string;
-};
+import type { PracticeMoment, PracticeSkill } from "../practice-moment/types";
 
-export type CommunityPractice = {
-  /** Matches the course slug `cultural-intelligence-<id>`. */
-  id: string;
-  /** The course's own title, so the heading matches what the reader opened. */
-  community: string;
-  /** What the course covers that this situation draws on. */
-  anchor: string;
-  situation: string;
-  choices: PracticeChoice[];
-  /** Questions to use instead of the assumption. */
-  questions: string[];
-  /** One thing to carry into the week. */
-  carry: string;
-};
-
-export const COMMUNITY_PRACTICE_SKILL = {
+export const COMMUNITY_PRACTICE_SKILL: PracticeSkill = {
   heading: "Practise the move, not the facts",
   explanation:
     "What the course gives you is preparation. It does not tell you what the next person wants. The skill is noticing the moment you are about to act on something general, asking instead, and changing what you do with the answer.",
@@ -46,12 +26,12 @@ export const COMMUNITY_PRACTICE_SKILL = {
     "Ask the person, in a way that does not make them explain their whole culture.",
     "Adapt the process, not the person.",
   ],
-} as const;
+};
 
-export const COMMUNITY_PRACTICES: CommunityPractice[] = [
+export const COMMUNITY_PRACTICES: PracticeMoment[] = [
   {
     id: "somali",
-    community: "Somali Minnesota",
+    subject: "Somali Minnesota",
     anchor: "Naming conventions, and interpreters",
     situation:
       "Illustrative situation: You are preparing a benefits review appointment. The file shows three names and no family name in the field your form calls \"last name\". A colleague tells you that the second name is always the father's, so you should file it as the surname and move on. The appointment is in ten minutes.",
@@ -91,7 +71,7 @@ export const COMMUNITY_PRACTICES: CommunityPractice[] = [
   },
   {
     id: "hmong",
-    community: "Hmong Minnesota",
+    subject: "Hmong Minnesota",
     anchor: "Family, and who takes part in a decision",
     situation:
       "Illustrative situation: You are arranging support planning for an older adult. Four family members arrive with the person and expect to be in the room. Your meeting template has one line for \"client\" and one for \"authorized representative\". You remember a course saying that decisions are often made with family rather than alone.",
@@ -131,7 +111,7 @@ export const COMMUNITY_PRACTICES: CommunityPractice[] = [
   },
   {
     id: "karen",
-    community: "Karen Minnesota",
+    subject: "Karen Minnesota",
     anchor: "History, displacement and trust in services",
     situation:
       "Illustrative situation: A family you are working with has missed two appointments and has not returned calls from the office. Your colleague suggests closing the case for non-engagement. You know from the course that many Karen families came to Minnesota after long periods in camps, and that contact from officials has not always been safe.",
@@ -171,7 +151,7 @@ export const COMMUNITY_PRACTICES: CommunityPractice[] = [
   },
   {
     id: "oromo",
-    community: "Oromo Minnesota",
+    subject: "Oromo Minnesota",
     anchor: "Language variation, and interpreters",
     situation:
       "Illustrative situation: You book an interpreter for a home visit. The scheduling system offers \"Ethiopian\" as a language. The person's file says they speak Oromo. A colleague says to book Amharic because it is the official language and the interpreter will manage.",
@@ -211,7 +191,7 @@ export const COMMUNITY_PRACTICES: CommunityPractice[] = [
   },
   {
     id: "korean",
-    community: "Korean Minnesota",
+    subject: "Korean Minnesota",
     anchor: "Foundational events, and assumptions about who is in a family",
     situation:
       "Illustrative situation: You are completing a family history section with a Korean American client in her fifties. She says she was adopted and raised in a small Minnesota town, and that she does not have the medical history your form asks for. The form will not submit without it, and you have another appointment in fifteen minutes.",
@@ -251,7 +231,7 @@ export const COMMUNITY_PRACTICES: CommunityPractice[] = [
   },
   {
     id: "mexican",
-    community: "Mexican Minnesota",
+    subject: "Mexican Minnesota",
     anchor: "Language variation, and what a name tells you",
     situation:
       "Illustrative situation: A new referral arrives with a Spanish surname. You book a Spanish interpreter and prepare the Spanish version of the notice. When you meet, the person speaks English with you throughout and asks why an interpreter is in the room.",
@@ -291,7 +271,7 @@ export const COMMUNITY_PRACTICES: CommunityPractice[] = [
   },
   {
     id: "rural",
-    community: "Rural Minnesota (place, not a race)",
+    subject: "Rural Minnesota (place, not a race)",
     anchor: "Place as a condition of access, not a culture",
     situation:
       "Illustrative situation: A person lives 40 miles from the nearest office. Your service requires two in-person appointments three weeks apart. He misses the second. The note on file reads \"appears unmotivated\". You know the course treats rural as a place with conditions, not a culture with traits.",
@@ -331,7 +311,7 @@ export const COMMUNITY_PRACTICES: CommunityPractice[] = [
   },
   {
     id: "ukrainian",
-    community: "Ukrainian Minnesota",
+    subject: "Ukrainian Minnesota",
     anchor: "Dates of significance, and recent arrival",
     situation:
       "Illustrative situation: You are planning a community information session. A colleague suggests a date and adds that it would be a good chance to acknowledge the war, and to ask attendees to share their experiences so staff understand better. Your Culture Calendar shows an observance that week.",
@@ -380,7 +360,7 @@ export function communityIdFromSlug(slug: string): string | undefined {
 }
 
 /** The practice for a course slug, when one has been written. */
-export function practiceForSlug(slug: string): CommunityPractice | undefined {
+export function practiceForSlug(slug: string): PracticeMoment | undefined {
   const id = communityIdFromSlug(slug);
   return id ? BY_ID.get(id) : undefined;
 }
