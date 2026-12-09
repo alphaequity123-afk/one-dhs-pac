@@ -98,3 +98,45 @@ are cheaper and more likely to help.
 Running the eval set calls the paid API. Nothing here was run. Before any
 eval, the number of calls and the estimated cost should be stated and
 agreed.
+
+---
+
+## Is the cache a superior build? No. It is a cheaper one.
+
+Asked directly on 2026-12-08, and the honest answer is that the answer
+cache does not improve a single answer. It makes repeated answers free and
+instant. That is worth having, but it is plumbing, not quality.
+
+Three levers would change the quality of an answer, and none is in use.
+
+**Reranking is built and switched off.** Forty candidates come back from
+rank fusion and eight become the evidence. Which eight is currently
+decided by search order. The reranker that would make that decision
+properly exists in the code, behind a budget that defaults to zero.
+
+**Retrieval asks one question.** The person's question is rewritten once
+and searched once. A question with two parts — "what does the settings
+rule require and who approves an exception" — is served by whichever part
+the embedding happened to favour. Generating two or three sub-questions
+and fusing their results is the standard answer and usually a larger gain
+than any model change.
+
+**Passages stand alone.** A retrieved passage arrives without the text
+around it. Where a definition sits in one passage and its condition in the
+next, the model sees half the picture. Pulling in the neighbouring passage
+of anything retrieved is cheap and often removes a whole class of
+half-right answers.
+
+## The thing that actually blocks all of it
+
+There is no eval set worth the name — 42 lines for the most complex part
+of either application.
+
+Without one, every change above is a matter of opinion, including mine. I
+could add sub-question retrieval and neighbour expansion, make the answers
+worse, and neither of us would find out except through complaints. With
+one, each is settled in an afternoon.
+
+So the order is: build a set of a few dozen real staff questions with the
+sources that should support them; turn the reranker on and measure;
+then try the retrieval changes and measure. Not the reverse.
