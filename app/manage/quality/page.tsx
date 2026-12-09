@@ -5,8 +5,6 @@ import { sql, databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
 import { decideFinding, importEvaluation, recordOwnerReview, reviewEvaluation, runChecks, setAutomation } from "./actions";
 import { FEEDBACK_CATEGORIES } from "@/lib/quality/model";
-import { PULSE_ANSWERS, SMALLEST_SHOWN } from "@/lib/quality/tallies";
-import { ensurePageCountTables } from "@/lib/quality/page-count-tables";
 
 export const dynamic='force-dynamic';
 export const maxDuration=300;
@@ -29,13 +27,6 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
     db`select action,actor,note,created_at from quality_decisions order by created_at desc limit 12`,
     db`select url,classification,status_code,checked_at,details from quality_sources where active and classification in ('blocked','unverified','transient','missing') order by checked_at desc limit 48`,
   ]);
-  const countsReady=await ensurePageCountTables(db).then(()=>true,()=>false);
-  const [monthly,pages,pulse]=countsReady?await Promise.all([
-    db<Array<{unit:string;month:string;visits:number}>>`select unit,to_char(month,'YYYY-MM') as month,sum(visits)::int as visits from page_visits where month>=(date_trunc('month',current_date)-interval '11 months')::date group by 1,2 order by 2 desc,1`,
-    db<Array<{unit:string;target:string;this_month:number;last_month:number}>>`select unit,target,coalesce(sum(visits) filter(where month=date_trunc('month',current_date)::date),0)::int as this_month,coalesce(sum(visits) filter(where month=(date_trunc('month',current_date)-interval '1 month')::date),0)::int as last_month from page_visits where month>=(date_trunc('month',current_date)-interval '1 month')::date group by 1,2 having sum(visits)>=${SMALLEST_SHOWN} order by 3 desc,4 desc limit 40`,
-    db<Array<{unit:string;target:string;very:number;somewhat:number;not_yet:number;total:number}>>`select unit,target,coalesce(sum(responses) filter(where answer='very'),0)::int as very,coalesce(sum(responses) filter(where answer='somewhat'),0)::int as somewhat,coalesce(sum(responses) filter(where answer='not_yet'),0)::int as not_yet,sum(responses)::int as total from page_pulse where month>=(date_trunc('month',current_date)-interval '2 months')::date group by 1,2 having sum(responses)>=${SMALLEST_SHOWN} order by 6 desc limit 40`,
-  ]):[[],[],[]];
-  const shown=(n:number)=>n>=SMALLEST_SHOWN?n.toLocaleString('en-US'):'Fewer than 10';
   const enabled=settings[0]?.enabled===true;
   return <div className="shell">
     <p className="crumbs"><Link href="/manage">Manage resources</Link> › Quality and improvement</p>
@@ -75,17 +66,6 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
     <section aria-labelledby="quality-feedback"><h2 id="quality-feedback">Staff feedback</h2>
       <p>Voluntary category submissions from the last 30 days. Counts represent submissions, not unique people or employee performance. Questions, answers, attachments and names are not collected with feedback.</p>
       {!feedback.length?<p>No feedback has been submitted yet.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Submitted feedback categories</caption><thead><tr><th scope="col">Application and page</th><th scope="col">Feedback</th><th scope="col">Submissions</th></tr></thead><tbody>{feedback.map((row,i)=><tr key={i}><td>{row.unit.toUpperCase()} · {row.target}</td><td>{FEEDBACK_CATEGORIES[row.category as keyof typeof FEEDBACK_CATEGORIES]}</td><td>{row.submissions}</td></tr>)}</tbody></table></div>}
-    </section>
-    <section aria-labelledby="page-counts"><h2 id="page-counts">Page visits and usefulness</h2>
-      <p>Anonymous counts of how often each page is opened, and answers to the optional question “How useful was this for your work?”. They show which courses and resources people are turning to. They never show who visited, what anyone finished, or anyone&apos;s answers to lessons, and they cannot be traced to a person. Counts are kept by month, and any count under 10 is not shown.</p>
-      {!countsReady?<p role="status">Page counts are not set up in the database yet, so none are shown.</p>:null}
-      <h3>Visits by month</h3>
-      {!monthly.length?<p>No page visits have been counted yet.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Page visits in each application by month</caption><thead><tr><th scope="col">Month</th><th scope="col">Application</th><th scope="col">Visits</th></tr></thead><tbody>{monthly.map((row,i)=><tr key={i}><td>{row.month}</td><td>{row.unit==='dsd'?'One DSD':'One DHS'}</td><td>{shown(row.visits)}</td></tr>)}</tbody></table></div>}
-      <h3>Most visited pages</h3>
-      {!pages.length?<p>No page has reached 10 visits yet this month or last month.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Pages with the most visits this month and last month</caption><thead><tr><th scope="col">Application and page</th><th scope="col">This month</th><th scope="col">Last month</th></tr></thead><tbody>{pages.map((row,i)=><tr key={i}><td>{row.unit.toUpperCase()} · <a href={row.target}>{row.target}</a></td><td>{shown(row.this_month)}</td><td>{shown(row.last_month)}</td></tr>)}</tbody></table></div>}
-      <h3>How useful pages were for people&apos;s work</h3>
-      <p className="meta">Answers from the last three months, shown only for pages with 10 or more answers. Answers are counts, not unique people.</p>
-      {!pulse.length?<p>No page has 10 or more answers yet.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Answers to “How useful was this for your work?”</caption><thead><tr><th scope="col">Application and page</th><th scope="col">{PULSE_ANSWERS.very}</th><th scope="col">{PULSE_ANSWERS.somewhat}</th><th scope="col">{PULSE_ANSWERS.not_yet}</th></tr></thead><tbody>{pulse.map((row,i)=><tr key={i}><td>{row.unit.toUpperCase()} · <a href={row.target}>{row.target}</a></td><td>{row.very}</td><td>{row.somewhat}</td><td>{row.not_yet}</td></tr>)}</tbody></table></div>}
     </section>
     <section aria-labelledby="quality-evaluations"><h2 id="quality-evaluations">Candidate Ask evaluations</h2>
       <p>Compare a candidate with the current application on synthetic questions across all eleven job families. Automated structure and response-time checks need a separate review of factual support, usefulness, cultural responsiveness, access and honest participation claims.</p>

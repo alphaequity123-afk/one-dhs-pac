@@ -168,7 +168,7 @@ page. Where `main` changed the same thing later (the 12-03 approved landing page
 published research and readiness checks), `main`'s version was kept.
 
 Brought in from the A/B branches:
-- Anonymous page counts and the optional "How useful was this?" question for the quality page (the database tables
+- Anonymous page counts and the optional "How useful was this?" question for the quality page **(removed 2026-12-09: counting what people read is counting learning, so the privacy promise governs; migration 0021 drops the tables)**. (The database tables
   already exist).
 - Photo headers on resource, topic, HCBS tools and project-practice pages, and hover descriptions on links.
 - The introduction video without the course count, and sized to fit the screen.

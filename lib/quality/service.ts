@@ -72,8 +72,6 @@ export async function runQualityChecks(trigger: string, force=false) {
     for(const row of feedback) {await recordFinding({fingerprint:`feedback:${row.unit}:${row.context}:${row.target}:${row.category}`,kind:'staff_feedback',priority:2,title:'Staff feedback suggests a review',recommendation:'Inspect the resource or test the reported Ask behavior. Counts are submissions, not unique people, and do not establish a factual error or staff performance.',evidence:{...row,windowDays:30}});findings++;}
     await db`delete from quality_feedback where day<current_date-365`;
     // Anonymous page counts are kept for 25 months, long enough to compare with the baseline at 12 and 24 months.
-    await db`delete from page_visits where month<(date_trunc('month',current_date)-interval '25 months')::date`;
-    await db`delete from page_pulse where month<(date_trunc('month',current_date)-interval '25 months')::date`;
     const summary={findingsObserved:findings,sourcesChecked:checked,durationMs:Date.now()-started,structuralLimit:250,semanticSample:30,sourceLimit:48,sourceConcurrency:4,paidModelCalls:0};
     await db`update quality_runs set status='completed',completed_at=now(),summary=${db.json(summary)} where id=${run.id}`;
     return {ran:true,id:run.id,...summary};
