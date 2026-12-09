@@ -622,7 +622,7 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) {
   background-color: #f1f4f8 !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
 }
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic):not(.surface-sheet) {
   background-color: transparent !important; background-image: none !important;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(header, .page-intro):has(h1) { background: transparent !important; }

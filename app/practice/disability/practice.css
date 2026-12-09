@@ -44,3 +44,24 @@
 .practice-sources { max-width: 52rem; margin-top: 2rem; border-top: 1px solid #d5dde3; padding-top: 1rem; }
 .practice-sources summary { cursor: pointer; font-weight: 600; color: var(--r-navy); }
 .practice-sources li { margin-block: .45rem; }
+
+/* Three surface values instead of two. Everything on a practice guide sat
+   directly on the page tint, with the scenario card the only white in the
+   body — so the page had hue variety and no depth. The guide now reads as
+   a sheet on the page, and the closing step, which is reference rather
+   than reading, settles back toward the page behind it. */
+.dsd-practice.surface-sheet {
+  background: #fff;
+  border: 1px solid var(--r-line);
+  border-radius: 14px;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) 3rem;
+  margin-block: 1.5rem 3rem;
+  box-shadow: var(--r-shadow);
+}
+.dsd-practice .crumbs { margin-top: 0; }
+.guide-act.guide-aside {
+  background: var(--r-soft);
+  border-radius: 10px;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top-color: var(--r-green);
+}
