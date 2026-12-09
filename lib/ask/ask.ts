@@ -13,6 +13,7 @@ import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availab
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { cacheKey, cacheable, readCachedAnswer, writeCachedAnswer } from "./answer-cache";
+import { logGuards, observeGuard, skipGuard } from "./guards";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
 import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
@@ -254,11 +255,22 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  const complete = completePolicyAnswer(clarifyPolicyAttribution(applyCaseFacts(policy ? keepStatedScope(split.answer, scope) : split.answer), policy), evidence, topics);
+  // Each safeguard below is recorded as fired, silent or not applicable, so a guarantee
+  // that quietly did not match the wording can be told from one that was not needed.
+  const scoped = policy
+    ? observeGuard("stated_scope", split.answer, keepStatedScope(split.answer, scope), timings)
+    : (skipGuard("stated_scope", timings), split.answer);
+  const cased = observeGuard("case_facts", scoped, applyCaseFacts(scoped), timings);
+  const attributed = observeGuard("policy_attribution", cased, clarifyPolicyAttribution(cased, policy), timings);
+  const complete = completePolicyAnswer(attributed, evidence, topics);
+  observeGuard("policy_notes", attributed, complete.answer, timings);
   // A date, amount or percentage that no source given to the writer states is taken out before the answer is final.
   const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
+  observeGuard("unsupported_specifics", complete.answer, grounded.text, timings);
   if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
   const checked = checkCitations(grounded.text, complete.evidence);
+  observeGuard("citations", grounded.text, checked.text, timings);
+  logGuards(timings);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
