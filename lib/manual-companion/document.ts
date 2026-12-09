@@ -3,7 +3,7 @@ import { paragraph, bullets, type ResourceDocument } from '@/lib/downloads/model
 export function manualDocument(id:string):ResourceDocument|null {
  const page=manualPages.find(p=>p.id===id&&p.status==='reviewed');if(!page)return null;
  return {title:page.title,kicker:'Practice Companion · Disability services',subtitle:'A job aid for everyday work',
- meta:[{label:'Policy content checked',value:manualCatalog.checkedOn},{label:'Use',value:'Practice guidance; follow current CBSM requirements for individual decisions.'}],
+ meta:[{label:'Use',value:'Practice guidance; follow current CBSM requirements for individual decisions.'}],
  sections:[{heading:'When to use this',blocks:[paragraph(page.plain??'')]},{heading:'Steps to use',blocks:[bullets(page.steps??[],true)]},
  {heading:'Things to check',blocks:[bullets(page.mistakes??[])]},
  {heading:'Equity and access questions',blocks:[paragraph(manualCatalog.reviewNote),bullets(manualCatalog.rubric.map(r=>`${r.name}: ${page.equity?.[r.id]?.[2]||r.ask}`))]},

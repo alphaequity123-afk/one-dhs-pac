@@ -5,7 +5,7 @@ const references = [
  "W3C WAI: Involving users in web projects\nhttps://www.w3.org/WAI/planning/involving-users/",
  "DOJ: ADA Title II primer for state and local governments\nhttps://www.ada.gov/resources/title-ii-primer/",
 ];
-function body(parts:string[]){return [...parts,"## Sources and scope","These are One DSD learning examples. They do not create new approval authority or replace applicable requirements. Sources checked November 21, 2026.",...references].join("\n\n");}
+function body(parts:string[]){return [...parts,"## Sources and scope","These are One DSD learning examples. They do not create new approval authority or replace applicable requirements.",...references].join("\n\n");}
 export const serviceDesignLessons:Record<string,{title:string;summary:string;body:string}>={
  "ipe-13-program-service-design--where-a-service-is-actually-designed":{
  title:"Bring people’s experience into the early decisions",

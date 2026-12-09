@@ -14,6 +14,6 @@ export function manualBody(p:ManualPage){return [p.plain??'',
  '## Equity and access questions',catalog.reviewNote,...catalog.rubric.map(r=>`- ${r.name}: ${p.equity?.[r.id]?.[2]||r.ask}`),
  '## Check your understanding',...(p.check??[]).flatMap(([q,a])=>[q,a]),
  '## Related training',...(p.courses??[]).map(code=>{const c=catalog.courses.find(c=>c[0]===code);return c?`${c[1]} (${code}). Confirm current availability and requirements in TrainLink.`:code;}),
- '## Sources',`CBSM: ${p.title}\n${p.sourceUrl}`,`Public policy content checked ${catalog.checkedOn}. Review questions are suggestions, not official findings. Follow current policy for an individual decision.`,
+ '## Sources',`CBSM: ${p.title}\n${p.sourceUrl}`,`Review questions are suggestions, not official findings. Follow current policy for an individual decision.`,
  `DSD online training catalog\n${catalog.trainingSourceUrl}`,
  `Open the Practice Companion: ${manualHref(p)}`].join('\n\n');}
