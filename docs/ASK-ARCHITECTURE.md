@@ -144,9 +144,21 @@ Log it alongside the existing `ask_dropped_unsupported` event. This is
 small, safe, and it tells you how often each safeguard is actually doing
 something. It may well show that two of the eight carry all the weight.
 
-**Stage 2 — build the eval set.** A few dozen real staff questions with
-the sources that should support them, and the policy cases that have
-caused trouble. Without it, nothing below can be judged.
+**Stage 2 — correction: the eval set already exists.** This document first
+claimed there was none worth the name, on the strength of a 42-line
+synthetic acceptance check in `scripts/eval/`. That was wrong.
+`evals/ask/` holds 150 golden cases across eight classes, 132 of them
+naming the resource the question was written against, plus ten
+private-detail prompts, and a grader that checks answer length, stock
+replies, system language, follow-up shape, fact coverage, forbidden
+claims and whether private details are repeated back.
+
+The gap was narrower and sharper than "build a set": **the grader never
+read `expectedSources`**. It checked that a library answer cited
+something, not that it cited the right thing, so a fluent answer from the
+wrong source passed. That is exactly the measurement the retrieval work
+needs, and the data for it was already in the file. Now wired up, with a
+mean hit rate and a list of cases that missed their source.
 
 **Stage 3 — structured output behind a flag.** Add a schema path next to
 the prose path, defaulting off, and compare them on the eval set. The
