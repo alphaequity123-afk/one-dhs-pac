@@ -1,31 +1,31 @@
-/* Spoken Ask (owner, 2026-11-30): calm, one task, text buttons. Navy #003865, green #78BE21. */
+/* Spoken Ask (owner, 2026-11-30): calm, one task, text buttons. Navy var(--r-navy), green #78BE21. */
 .ask-voice { margin: 8px 0 28px; padding: 20px 22px; border: 1px solid #cdd7e2; border-radius: 14px; background: #fff; }
-.ask-voice h2 { margin: 0 0 6px; color: #003865; }
+.ask-voice h2 { margin: 0 0 6px; color: var(--r-navy); }
 .ask-voice > p { max-width: 70ch; }
 .ask-voice-privacy { color: #41566a; }
 .ask-voice-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px; }
-.ask-voice button { min-height: 44px; padding: 0 18px; border: 1px solid #003865; border-radius: 999px; background: #fff; color: #003865; font-weight: 600; cursor: pointer; }
+.ask-voice button { min-height: 44px; padding: 0 18px; border: 1px solid var(--r-navy); border-radius: 999px; background: #fff; color: var(--r-navy); font-weight: 600; cursor: pointer; }
 .ask-voice button:hover { background: #eef3f8; }
 .ask-voice button:focus-visible, .ask-voice input:focus-visible { outline: 3px solid #78BE21; outline-offset: 2px; }
-.ask-voice button[aria-pressed="true"] { background: #003865; color: #fff; }
+.ask-voice button[aria-pressed="true"] { background: var(--r-navy); color: #fff; }
 .ask-voice button:disabled { opacity: .6; cursor: default; }
-.ask-voice .ask-voice-primary { background: #003865; color: #fff; }
+.ask-voice .ask-voice-primary { background: var(--r-navy); color: #fff; }
 .ask-voice .ask-voice-primary:hover { background: #0b4a80; }
 .ask-voice-status { color: #2f5d12; font-weight: 600; }
-.ask-voice-notice { margin-top: 10px; color: #183247; background: #f3f6f9; border-left: 3px solid #78BE21; padding: 8px 12px; }
+.ask-voice-notice { margin-top: 10px; color: var(--r-ink); background: #f3f6f9; border-left: 3px solid #78BE21; padding: 8px 12px; }
 .ask-voice-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 16px; }
 .ask-voice-transcript { list-style: none; margin: 0; padding: 14px 16px; max-height: 46vh; overflow-y: auto; border: 1px solid #dce3ea; border-radius: 10px; background: #f8fafc; }
 .ask-voice-line { margin: 0 0 10px; max-width: 75ch; }
-.ask-voice-line strong { display: block; color: #003865; }
+.ask-voice-line strong { display: block; color: var(--r-navy); }
 .ask-voice-you strong { color: #2f5d12; }
-.ask-voice-empty { color: #52697b; }
-.ask-voice-links h3 { margin: 0 0 6px; font-size: 1rem; color: #003865; }
+.ask-voice-empty { color: var(--r-muted); }
+.ask-voice-links h3 { margin: 0 0 6px; font-size: 1rem; color: var(--r-navy); }
 .ask-voice-links ul { margin: 0; padding-left: 1.2rem; }
 .ask-voice-type label { display: block; font-weight: 600; margin-bottom: 6px; }
 .ask-voice-type > div { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .ask-voice-type input[type="text"], .ask-voice-type #ask-voice-typed { flex: 1 1 280px; min-height: 44px; padding: 0 14px; border: 1px solid #c9d4df; border-radius: 10px; }
 .ask-voice-type svg { vertical-align: middle; }
-.ask-voice-help { color: #52697b; margin-top: 6px; }
+.ask-voice-help { color: var(--r-muted); margin-top: 6px; }
 .ask-voice-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 @media (forced-colors: active) { .ask-voice button[aria-pressed="true"], .ask-voice .ask-voice-primary { border: 2px solid ButtonText; } }
 
@@ -47,8 +47,8 @@ html body:not(#ask-voice-x) .ask-voice button {
 }
 html body:not(#ask-voice-x) .ask-voice button:hover { background: #f4f7fa !important; border-color: #9fb0c2 !important; }
 html body:not(#ask-voice-x) .ask-voice button:active { box-shadow: none !important; }
-html body:not(#ask-voice-x) .ask-voice button[aria-pressed="true"] { background: #e8eef5 !important; color: #003865 !important; border-color: #003865 !important; }
-html body:not(#ask-voice-x) .ask-voice .ask-voice-primary { background: #003865 !important; border-color: #003865 !important; color: #fff !important; }
+html body:not(#ask-voice-x) .ask-voice button[aria-pressed="true"] { background: #e8eef5 !important; color: var(--r-navy) !important; border-color: var(--r-navy) !important; }
+html body:not(#ask-voice-x) .ask-voice .ask-voice-primary { background: var(--r-navy) !important; border-color: var(--r-navy) !important; color: #fff !important; }
 html body:not(#ask-voice-x) .ask-voice .ask-voice-primary:hover { background: #0b4a80 !important; border-color: #0b4a80 !important; }
 html body:not(#ask-voice-x) .ask-voice .ask-voice-hold { min-width: 0 !important; padding: 0 18px !important; }
 html body:not(#ask-voice-x) .ask-voice .ask-voice-hold[aria-pressed="true"] { background: #78BE21 !important; border-color: #5e9a17 !important; color: #10230a !important; outline: none !important; box-shadow: 0 0 0 3px rgba(120, 190, 33, .3) !important; }

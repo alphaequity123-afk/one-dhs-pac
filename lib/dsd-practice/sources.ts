@@ -1,4 +1,4 @@
-/** Public sources checked November 21, 2026. Descriptions distinguish authority from application. */
+/** Descriptions distinguish authority from application. */
 export const sources = {
   wellbeing: { title: "MMB: Life and well-being", url: "https://mn.gov/mmb/segip/life-and-well-being/", type: "State employee support resources", use: "Find current employee assistance and well-being resources; consult the provider's information about eligibility, access and privacy." },
   development: { title: "MMB: Employee Learning and Development, Administrative Procedure 21", url: "https://mn.gov/mmb-stat/enterprise-talent-development/administrative-procedure-21.pdf", type: "State administrative procedure", use: "Learning and development responsibilities, individual development plans and training; use with current agency processes and applicable employment terms." },

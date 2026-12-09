@@ -12,9 +12,9 @@
 .kit a {text-decoration:underline}.kit summary {cursor:pointer;padding:.6rem 0;font-weight:600;min-height:44px}
 .panel {padding:1rem;border:1px solid #b7c5ca;border-radius:.55rem;margin:1rem 0;background:var(--surface,#fff)}
 .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:start}
-.card {padding:1rem;border:1px solid #b7c5ca;border-top:4px solid #003865;border-radius:.55rem;background:#fff;display:flex;flex-direction:column;gap:.25rem}
+.card {padding:1rem;border:1px solid #b7c5ca;border-top:4px solid var(--r-navy);border-radius:.55rem;background:#fff;display:flex;flex-direction:column;gap:.25rem}
 .card h3 {margin:.2rem 0}.card button {align-self:flex-start;margin-top:auto}
-.tag {font-size:.85rem;font-weight:700;color:#003865;margin:0;text-transform:uppercase;letter-spacing:.03em}
+.tag {font-size:.85rem;font-weight:700;color:var(--r-navy);margin:0;text-transform:uppercase;letter-spacing:.03em}
 .tool {margin-top:1rem}.back {margin-bottom:.5rem}
 .field {display:flex;flex-direction:column;gap:.35rem;min-width:0;margin:.6rem 0}
 .field input,.field textarea,.field select,.kit td input,.kit td select {width:100%;max-width:100%;padding:.55rem;border:1px solid #73858f;border-radius:.3rem;background:#fff;color:#203547;font:inherit;box-sizing:border-box}
@@ -26,7 +26,7 @@
 .reaim {border-bottom:1px solid #dde4e6;padding-bottom:.5rem}
 .note {color:#3e5361;font-size:.95rem}.error {color:#8b1720;font-weight:600}
 .status {min-height:1.5rem}
-.callout {border-left:5px solid #003865;background:#f2f6fa;padding:.75rem 1rem;margin:1rem 0}
+.callout {border-left:5px solid var(--r-navy);background:#f2f6fa;padding:.75rem 1rem;margin:1rem 0}
 .scroll {overflow-x:auto;max-width:100%;margin:1rem 0}
 .kit table {border-collapse:collapse;width:100%;font-size:.95rem}
 .kit th,.kit td {border-bottom:1px solid #c0cbd0;padding:.55rem;text-align:left;vertical-align:top}

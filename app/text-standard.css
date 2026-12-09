@@ -1,4 +1,4 @@
-/* Text standard (owner, 2026-12-01 and 2026-12-02): bold text in DHS navy (#003865), following the MN Accessible
+/* Text standard (owner, 2026-12-01 and 2026-12-02): bold text in DHS navy (var(--r-navy)), following the MN Accessible
    Document Reference Guide. Headings get their navy in the page styles themselves. Colour of text only: no font,
    size, weight, spacing, line height, shape or background change. Only bold words inside ordinary body text on a
    light page are affected; links, buttons, tabs, summaries, page introductions and dark bands keep their colours. */
@@ -10,5 +10,5 @@ html body:not(#ts1):not(#ts2):not(#ts3):not(#ts4):not(#ts5):not(#ts6) :is(main, 
     [class*="ask-panel"], [class*="atlasNav"], [class*="areaChooser"], [class*="dark"], [class*="Dark"],
     .is-current, .lo-caption, .pilot-date, [aria-selected="true"], [aria-current]
   ) *) {
-  color: #003865;
+  color: var(--r-navy);
 }

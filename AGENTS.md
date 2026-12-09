@@ -33,3 +33,18 @@ Treat the document's descriptions, counts, privacy promises and statements of of
 The Equity Director Toolkit and its sections/templates are retired. Keep them out of public navigation, library results, direct public resources, downloads and Ask. Preserve the distinct Equity Analysis Toolkit and its courses.
 
 Future podcasts may use Kelly/John, Brian/LaToya, Susan/Robert, Takoda/Noor, or other combinations of the eight approved voices. Do not retroactively recast existing podcasts solely to vary the cast. John is C4, the white man in the blue polo; Kelly is C3, the white woman in a white blouse. Their approved pairing may lead equity content generally or material addressing the dominant community. Keep each approved portrait and voice paired.
+
+
+## Owner directive: no source-check dating
+
+Applications-wide, stated by the owner more than once.
+
+Do not state anywhere in either application when sources were last checked,
+reviewed or verified. No "Sources checked <date>", no "Public resources
+checked <date>", no "Policy content checked" metadata row, no source-review
+line in an exported document or download. This applies to pages, generated
+documents, library records and anything a person can read or export.
+
+A person's own record of a review they themselves carried out, such as the
+date field in their saved page review, is their note about their own work and
+is not covered by this directive.

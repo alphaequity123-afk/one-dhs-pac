@@ -12,6 +12,8 @@ import { divisionQuestions, keepDivisionOutreach, outreachScope } from "./outrea
 import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availability-update";
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
+import { cacheKey, cacheable, readCachedAnswer, writeCachedAnswer } from "./answer-cache";
+import { logGuards, observeGuard, skipGuard } from "./guards";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
 import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
@@ -89,6 +91,19 @@ export async function ask(question: string, history: Array<{ question: string; a
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
   const screen = screenContext(options.screen);
+  // A question already answered, where nothing about this asking makes it personal,
+  // is served from the earlier answer rather than paid for again.
+  const mayCache = cacheable({ historyLength: history.length, hasAttachment: Boolean(options.attachment), hasScreen: Boolean(options.screen) });
+  const key = mayCache
+    ? cacheKey({ question, family, area, leadershipModule: options.leadershipModule, learningTopic: options.learningTopic, spoken: options.spoken })
+    : "";
+  if (mayCache) {
+    const hit = await readCachedAnswer(key);
+    if (hit) {
+      onProgress?.({ type: "text", delta: hit.answer });
+      return { ...hit, outcome: "answered", timings: { cached: 1, total_ms: Date.now() - started }, retrieved: hit.citations.length };
+    }
+  }
   const searchQuestion = retrievalQuestion(question, history.at(-1)?.question) + (screen && options.screen && POINTS_AT_SCREEN.test(question) ? "\n" + options.screen.title : "");
   // The web is searched at the same time as the library, so it adds little waiting (owner, 2026-12-01).
   const webStarted = Date.now();
@@ -240,16 +255,32 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  const complete = completePolicyAnswer(clarifyPolicyAttribution(applyCaseFacts(policy ? keepStatedScope(split.answer, scope) : split.answer), policy), evidence, topics);
+  // Each safeguard below is recorded as fired, silent or not applicable, so a guarantee
+  // that quietly did not match the wording can be told from one that was not needed.
+  const scoped = policy
+    ? observeGuard("stated_scope", split.answer, keepStatedScope(split.answer, scope), timings)
+    : (skipGuard("stated_scope", timings), split.answer);
+  const cased = observeGuard("case_facts", scoped, applyCaseFacts(scoped), timings);
+  const attributed = observeGuard("policy_attribution", cased, clarifyPolicyAttribution(cased, policy), timings);
+  const complete = completePolicyAnswer(attributed, evidence, topics);
+  observeGuard("policy_notes", attributed, complete.answer, timings);
   // A date, amount or percentage that no source given to the writer states is taken out before the answer is final.
   const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
+  observeGuard("unsupported_specifics", complete.answer, grounded.text, timings);
   if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
   const checked = checkCitations(grounded.text, complete.evidence);
+  observeGuard("citations", grounded.text, checked.text, timings);
+  logGuards(timings);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
   timings.unsupported_dropped = grounded.dropped;
-  return finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: suggestedQuestions(split.followUps) }, started, passages, family);
+  const answered = await finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: suggestedQuestions(split.followUps) }, started, passages, family);
+  // Only an answer drawn from the library alone is kept; the web and research can go stale.
+  if (mayCache && !web.length && !research.length) {
+    void writeCachedAnswer(key, question, { answer: answered.answer, citations: answered.citations, related: answered.related, followUps: answered.followUps });
+  }
+  return answered;
 }
 
 /** A long attached document takes the model longer to read: 45 seconds, plus about 10 more per 100,000 characters, up to 4 minutes. */

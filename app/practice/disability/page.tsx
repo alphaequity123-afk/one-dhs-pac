@@ -28,5 +28,5 @@ export default function PracticeIndex() {
       <li><Link href="/minnesota-communities/prepare">Prepare for a conversation</Link><span>A plan with questions to ask and access arrangements to make.</span></li>
       <li><Link href="/minnesota-communities/assumptions">Check your assumptions</Link><span>Twelve common assumptions, and what tends to be true instead.</span></li>
     </ul></section>
-    <details id="sources" className="practice-sources"><summary>Sources behind the practice</summary><p>Public resources checked November 21, 2026. Follow the linked authority for current procedures. A resource’s inclusion does not imply a partnership or endorsement.</p><ul>{Object.entries(sources).map(([id, s]) => <li key={id}><a href={s.url}>{s.title}</a> <span className="meta">{s.type}</span></li>)}</ul></details></div>;
+    <details id="sources" className="practice-sources"><summary>Sources behind the practice</summary><p>Follow the linked authority for current procedures. A resource’s inclusion does not imply a partnership or endorsement.</p><ul>{Object.entries(sources).map(([id, s]) => <li key={id}><a href={s.url}>{s.title}</a> <span className="meta">{s.type}</span></li>)}</ul></details></div>;
 }

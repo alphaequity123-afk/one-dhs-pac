@@ -30,6 +30,10 @@
   --r-blue: #005a8b;
   --r-green: #78be20;
   --r-green-text: #436e12;
+  /* The colour of doing something. /learn used it for its primary action
+     long before it had a name; now the whole application shares it. */
+  --r-action: #386716;
+  --r-action-hover: #2d5412;
   --r-ink: #183247;
   --r-muted: #52697b;
   --r-line: #c9d6df;
@@ -79,11 +83,11 @@
 html { font-family: var(--r-font); font-optical-sizing: auto; color: var(--r-ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 html body { font-size: var(--r-body); line-height: 1.6; letter-spacing: 0; background: var(--r-soft); color: var(--r-ink); }
 html :is(button, input, select, textarea) { font-family: inherit; letter-spacing: 0; }
-html :is(h1, h2, h3, h4) { font-family: var(--r-font); letter-spacing: 0; color: var(--r-navy); }
+html :is(h1, h2, h3, h4) { font-family: var(--r-font); letter-spacing: 0; color: var(--r-navy-deep); }
 html h1 { font-size: var(--r-h1); line-height: 1.2; font-weight: 600; margin: 0 0 1rem; }
 html h2 { font-size: var(--r-h2); line-height: 1.3; font-weight: 600; margin: 2.75rem 0 1rem; }
 html h3 { font-size: var(--r-h3); line-height: 1.4; font-weight: 600; margin: 0 0 .5rem; }
-html main :is(h1, h2, h3) { color: var(--r-navy); letter-spacing: 0; }
+html main :is(h1, h2, h3) { color: var(--r-navy-deep); letter-spacing: 0; }
 html p, html li { line-height: 1.6; }
 html .meta, html .crumbs { font-size: var(--r-small); line-height: 1.5; color: var(--r-muted); }
 html .crumbs { margin: 1.75rem 0 .75rem; }
@@ -166,8 +170,8 @@ html .learning-context { background: var(--r-softblue); border-left: 5px solid v
 /* ---------- Actions ---------- */
 html .button, html main .button {
   border-radius: 0;
-  border: 2px solid var(--r-navy);
-  background: var(--r-navy);
+  border: 2px solid var(--r-action);
+  background: var(--r-action);
   color: #fff;
   font-weight: 650;
   padding: .65rem 1.2rem;
@@ -175,9 +179,9 @@ html .button, html main .button {
   box-shadow: none;
   line-height: 1.3;
 }
-html .button:hover, html main .button:hover { background: var(--r-navy-deep); border-color: var(--r-navy-deep); color: #fff; }
-html .button.secondary, html main .button.secondary { background: #fff; color: var(--r-navy); border: 2px solid var(--r-navy); }
-html .button.secondary:hover, html main .button.secondary:hover { background: var(--r-softblue); color: var(--r-navy); }
+html .button:hover, html main .button:hover { background: var(--r-action-hover); border-color: var(--r-action-hover); color: #fff; }
+html .button.secondary, html main .button.secondary { background: #fff; color: var(--r-action); border: 2px solid var(--r-action); }
+html .button.secondary:hover, html main .button.secondary:hover { background: #f2f7ec; color: var(--r-action-hover); }
 html main a.button[href]:not(.secondary) { color: #fff; }
 html .button.danger, html main .button.danger { background: var(--red-strong); border-color: var(--red-strong); }
 
@@ -278,7 +282,7 @@ html body .site-header .nav ul { max-width: 1040px; margin-inline: auto; padding
 html body .dsd-home.od .home-title p.home-tagline { color: var(--od-muted); font-size: 1.12rem; }
 
 /* ---------- Landing look on every page (owner, 2026-11-29: the landing page is the design reference) ---------- */
-:root { --u-radius: 20px; --u-radius-md: 16px; --u-radius-sm: 12px; --landing-navy: #003865; --landing-line: #dfe6ee;
+:root { --u-radius: 20px; --u-radius-md: 16px; --u-radius-sm: 12px; --landing-navy: var(--r-navy); --landing-line: #dfe6ee;
   --landing-shadow: 0 1px 2px rgba(11,42,74,.05), 0 18px 40px -24px rgba(11,42,74,.28);
   --landing-lift: 0 1px 2px rgba(11,42,74,.07), 0 24px 44px -22px rgba(11,42,74,.36);
   --landing-press: 0 1px 2px rgba(11,42,74,.12), 0 9px 18px -10px rgba(11,42,74,.5); }
@@ -317,7 +321,7 @@ html body:not(:has([class*="rise-"])) main aside[class*='panel' i]:not(.dsd-home
 html body:not(:has([class*="rise-"])) main [class*='Panel']:is(section, aside, div):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main [class*='tile' i]:is(li, a, article, div):not([class*='tiles' i]):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main form[class*='search' i]:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only, .theme-plain),
 html body:not(:has([class*="rise-"])) main section[class*='featured' i]:not(.dsd-home *, .dsd-home, .sr-only) {
   border: 1px solid var(--landing-line) !important;
   border-radius: 20px !important;
@@ -338,7 +342,7 @@ html body:not(:has([class*="rise-"])) main .leadership-card:not(.dsd-home *, .ds
 html body:not(:has([class*="rise-"])) main .learn-explore a:not(.dsd-home *, .dsd-home, .sr-only) { background-color: #fff; transition: transform .18s ease, box-shadow .18s ease; }
 html body:not(:has([class*="rise-"])) main .list:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main .workplace-resources:not(.dsd-home *, .dsd-home, .sr-only) { overflow: hidden; }
-html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff; padding-inline: 16px; overflow: hidden; }
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only, .theme-plain) { background: #fff; padding-inline: 16px; overflow: hidden; }
 html body:not(:has([class*="rise-"])) main summary:not(.dsd-home *, .dsd-home, .sr-only) { min-height: 44px; display: list-item; align-content: center; padding-block: 10px; }
 
 /* Buttons: rounded, with the soft raised shadow of the landing page. */
@@ -372,15 +376,15 @@ html body:not(:has([class*="rise-"])) main a[class*='Button']:not(.dsd-home *, .
 html body:not(:has([class*="rise-"])) main .versions a:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
 html body:not(:has([class*="rise-"])) main .lo-depth-tabs [role='tab']:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled),
 html body:not(:has([class*="rise-"])) main .discovery-alphabet a:not(.dsd-home *, .dsd-home, .sr-only):not(button[class*='link' i], button[aria-label*='close' i], .rounded-full, [class*='dot' i], video *, summary):hover:not(:disabled) { transform: translateY(-1px); }
-html body:not(:has([class*="rise-"])) main .button:not(.secondary, .danger):not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main button[type='submit']:not(.secondary, .danger, .linklike):not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main button[class*='submit' i]:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main button.button:not(.secondary, .danger):not(.dsd-home *, .dsd-home, .sr-only) {
-  background: var(--landing-navy) !important; border-color: var(--landing-navy) !important; color: #fff !important;
+html body:not(:has([class*="rise-"])) main .button:not(.secondary, .danger):not(.dsd-home *, .dsd-home, .sr-only):not(.rise *),
+html body:not(:has([class*="rise-"])) main button[type='submit']:not(.secondary, .danger, .linklike):not(.dsd-home *, .dsd-home, .sr-only):not(.rise *),
+html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only):not(.rise *),
+html body:not(:has([class*="rise-"])) main button[class*='submit' i]:not(.dsd-home *, .dsd-home, .sr-only):not(.rise *),
+html body:not(:has([class*="rise-"])) main button.button:not(.secondary, .danger):not(.dsd-home *, .dsd-home, .sr-only):not(.rise *) {
+  background: var(--r-action) !important; border-color: var(--r-action) !important; color: #fff !important;
 }
 html body:not(:has([class*="rise-"])) main .button.secondary:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main a.button.secondary:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff !important; color: var(--landing-navy) !important; }
+html body:not(:has([class*="rise-"])) main a.button.secondary:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff !important; color: var(--r-action) !important; border-color: var(--r-action) !important; }
 html body:not(:has([class*="rise-"])) main .button.secondary:not(.dsd-home *, .dsd-home, .sr-only):hover, html body:not(:has([class*="rise-"])) main [class*='actions' i] button:not([type='submit']):not(.dsd-home *, .dsd-home, .sr-only):hover { background: var(--landing-navy) !important; color: #fff !important; }
 html body:not(:has([class*="rise-"])) main .button[aria-disabled='true']:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main button:disabled:not(.dsd-home *, .dsd-home, .sr-only) { box-shadow: none !important; transform: none; }
@@ -463,7 +467,7 @@ html body:not(:has([class*="rise-"])) main aside[class*='panel' i]:not(.dsd-home
 html body:not(:has([class*="rise-"])) main [class*='Panel']:is(section, aside, div):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main [class*='tile' i]:is(li, a, article, div):not([class*='tiles' i]):not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main form[class*='search' i]:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only),
+html body:not(:has([class*="rise-"])) main details:not(.dsd-home *, .dsd-home, .sr-only, .theme-plain),
 html body:not(:has([class*="rise-"])) main section[class*='featured' i]:not(.dsd-home *, .dsd-home, .sr-only), html body:not(:has([class*="rise-"])) main .button:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main button:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only),
@@ -531,7 +535,7 @@ html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"
 
 /* The title: green bar above, large navy type. */
 html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main h1 {
-  color: #003865 !important; font-size: clamp(1.9rem, 3.6vw, 2.8rem) !important; line-height: 1.15 !important;
+  color: var(--r-navy-deep) !important; font-size: clamp(1.9rem, 3.6vw, 2.8rem) !important; line-height: 1.15 !important;
   font-weight: 650 !important; letter-spacing: -.01em; margin: 0 0 14px !important;
 }
 html body:not(#x):not(#y):not(#z):not(:has(.dsd-home, .pac-band, [class*="rise-"])) main h1::before {
@@ -578,7 +582,7 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(button, input, select
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { font-size: 16px; line-height: 1.5; }
 
 /* General text. */
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(p, li, dd, dt, td, th, blockquote, figcaption):not(:is(header, nav, footer, button, .button, [role="button"], small, code, pre, label) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], [class*="pill"], [class*="tag"], [class*="badge"], [class*="chip"], .crumbs, small) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(p, li, dd, dt, td, th, blockquote, figcaption):not(:is(header, nav, footer, button, .button, [role="button"], small, code, pre, label) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], [class*="pill"], [class*="tag"], [class*="badge"], [class*="chip"], .crumbs, small):not(.rise, .rise *) {
   font-size: 1rem !important; line-height: 1.55 !important; letter-spacing: 0 !important;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) p:not(:is(header, nav, footer, button, .button, [role="button"], [class*="card"], [class*="tile"], li, td, th) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], .crumbs) {
@@ -588,7 +592,7 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
 
 /* The line under a title. */
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic)
-  :is(h1 + p:not(.article-meta, .crumbs, [class*="meta"]), .article-lede, .planner-lede, .equity-lede, .community-opening, .lede-text, .lead, .lede, .page-intro .wrap > p.text-lg, .pac-band p) {
+  :is(h1 + p:not(.article-meta, .crumbs, [class*="meta"]), .article-lede, .planner-lede, .equity-lede, .community-opening, .lede-text, .lead, .lede, .page-intro .wrap > p.text-lg, .pac-band p):not(.rise, .rise *) {
   font-size: 1.18rem !important; line-height: 1.5 !important;
 }
 
@@ -622,13 +626,13 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) {
   background-color: #f1f4f8 !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
 }
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic):not(.surface-sheet) {
   background-color: transparent !important; background-image: none !important;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(header, .page-intro):has(h1) { background: transparent !important; }
 
 /* Cards and panels: satin face, soft edge, subtle depth. */
-html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast) {
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast, .culture-situation, .culture-create, .ask-composer, .page-ask) {
   background: var(--sheen-face) !important; border-color: var(--sheen-line) !important; box-shadow: var(--sheen-shadow) !important;
 }
 
@@ -1018,4 +1022,97 @@ html body header.site-header .brand .brand-name > span { white-space: normal !im
 html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .home-intro video {
   width: auto !important; max-width: 100% !important; height: auto !important;
   max-height: calc(100svh - 6rem) !important; margin-inline: auto !important; scroll-margin: 3rem;
+}
+
+/* ---- Choice controls -----------------------------------------------
+   Radios and checkboxes shipped as the browser default: small, grey, and
+   indistinguishable from each other once chosen. A person could answer a
+   question and see almost nothing confirm it. They now carry the action
+   colour, sit at a size that matches the text beside them, and show
+   hover, focus and checked everywhere in both applications. */
+html body input[type="radio"]:not(.rise *),
+html body input[type="checkbox"]:not(.rise *) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--r-field);
+  background: #fff;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  vertical-align: -.2em;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+html body input[type="radio"]:not(.rise *) { border-radius: 50%; }
+html body input[type="checkbox"]:not(.rise *) { border-radius: 4px; }
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *)::before {
+  content: "";
+  transform: scale(0);
+  transition: transform .12s ease;
+}
+html body input[type="radio"]:not(.rise *)::before {
+  width: .575rem; height: .575rem; border-radius: 50%; background: var(--r-action);
+}
+html body input[type="checkbox"]:not(.rise *)::before {
+  width: .65rem; height: .65rem;
+  background: var(--r-action);
+  clip-path: polygon(14% 44%, 0 58%, 40% 100%, 100% 16%, 86% 2%, 38% 70%);
+}
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):hover { border-color: var(--r-action); }
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):checked {
+  border-color: var(--r-action);
+  box-shadow: 0 0 0 3px rgba(56, 103, 22, .14);
+}
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):checked::before { transform: scale(1); }
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):focus-visible {
+  outline: 3px solid var(--r-navy);
+  outline-offset: 3px;
+}
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):disabled {
+  border-color: #b9c4cd; background: #f1f4f8; cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *) { border-color: ButtonText; }
+  html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *)::before { background: Highlight; }
+}
+
+/* ---- Fields ---------------------------------------------------------
+   Text inputs, selects and textareas were the last flat surfaces: plain
+   rectangles beside panels that carry a lit edge. They take the same
+   treatment inverted — the highlight sits below and the shade above, the
+   way a recess catches light — so a field reads as something you type
+   into rather than a box drawn on the page. */
+html body main :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"]), select, textarea):not(.rise *) {
+  background: #fff;
+  border: 1px solid var(--sheen-line);
+  border-radius: 8px;
+  padding: .55rem .7rem;
+  box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 1px 0 rgba(255, 255, 255, .9);
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):not(.rise *):hover {
+  border-color: #9fb3c4;
+}
+html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):not(.rise *):focus-visible {
+  border-color: var(--r-action);
+  box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 0 0 3px rgba(56, 103, 22, .14);
+  outline: none;
+}
+
+/* ---- Touch targets --------------------------------------------------
+   Measured at 375px across the page archetypes. Nothing overflowed, but
+   three controls sat under the 44px a finger needs, and one of them is
+   everywhere: the disclosure triggers were 28px tall, 204 of them on the
+   glossary alone. These apply only to touch pointers, so the desktop
+   spacing is unchanged. */
+@media (pointer: coarse) {
+  /* .discovery-row summary carries 0.1rem !important from the density work on
+     Topics and the glossary, and a class beats three elements, so the touch
+     rule has to name it too. */
+  html body main summary,
+  html body main .discovery-row summary { padding-block: 8px !important; min-height: 44px !important; box-sizing: border-box !important; }
+  html body .site-header .utilities .tool { min-height: 44px; }
+  html body main :is(.chip-button, .choice, .pill, .discovery-alphabet a) { min-height: 44px; }
 }

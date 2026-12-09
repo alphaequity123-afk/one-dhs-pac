@@ -28,7 +28,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
         <span className="brand-name"><strong>{short}</strong><span>People, Access and Culture</span></span>
       </Link>
       <div className="utilities">
-        <Link className="tool" href="/ask" aria-current={pathname === "/ask" ? "page" : undefined}>Ask</Link>
+        <Link className="tool tool-primary" href="/ask" aria-current={pathname === "/ask" ? "page" : undefined}>Ask</Link>
         <Link className="tool" href="/library" aria-current={pathname === "/library" ? "page" : undefined}>Search</Link>
         {owner ? <Link className="tool" href="/manage">Manage</Link> : null}
         <button type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpenOn(open ? null : pathname)}>Menu</button>

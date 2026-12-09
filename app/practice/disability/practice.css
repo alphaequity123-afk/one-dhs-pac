@@ -1,17 +1,171 @@
+/* Practice guides.
+   The guide pages carry the .rise class, which is the theme's own opt-out
+   from its blanket rules. Everything a guide looks like is set here, once,
+   rather than fought for property by property with !important. */
+
 .dsd-practice { max-width: 76rem; padding-bottom: 4rem; }
-.dsd-practice > p, .dsd-practice .reading, .dsd-scenario { max-width: 52rem; }
-.dsd-practice section { margin-block: 2rem; }
-.dsd-practice li { margin-block: .8rem; }
 .dsd-practice-links { margin-block: 2rem; }
-.dsd-scenario { border: 1px solid #aebfba; background: #f4f8f6; padding: clamp(1rem, 3vw, 2rem); border-radius: 1rem; }
+
+/* ---- The document ------------------------------------------------- */
+/* A guide is set, not boxed: measure, scale and space do the work, and
+   there is no container around the reading. */
+.dsd-practice.article-layout { max-width: 40rem; }
+.dsd-practice .guide-act,
+.dsd-practice .guide-act.reading,
+.dsd-practice .dsd-scenario { max-width: 100%; }
+
+.dsd-practice.rise, .dsd-practice.rise * {
+  font-family: "Google Sans Flex", Aptos, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Masthead */
+.dsd-practice .crumbs { font-size: .8125rem; line-height: 1.5; margin: 0 0 2.5rem; }
+.dsd-practice.article-layout h1 {
+  font-size: clamp(2.5rem, 5.2vw, 3.75rem) !important;
+  line-height: 1.04 !important;
+  font-weight: 600 !important;
+  letter-spacing: -.022em !important;
+  max-width: 17ch;
+  margin: 0 0 1.5rem !important;
+}
+.dsd-practice .guide-lede {
+  font-size: 1.4375rem;
+  line-height: 1.5;
+  color: var(--r-ink);
+  margin: 0 0 1.5rem;
+}
+.dsd-practice .guide-for {
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--r-muted);
+  margin: 0 0 .5rem;
+}
+
+/* Steps. A short green stub marks the start of a movement; the space above
+   each one does the separating, so no band is drawn across the page. */
+.guide-act { margin-block: 4.5rem; position: relative; }
+.guide-act::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  background: var(--r-green);
+  margin-bottom: 1.5rem;
+}
+.guide-act .act-step {
+  margin: 0 0 .4rem;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--r-muted);
+}
+.guide-act > h2 { margin-top: 0; font-size: 1.75rem; letter-spacing: -.012em; }
+.guide-act > h3 { margin-top: 2.5rem; font-size: 1.1875rem; }
+
+/* Reading. 19px at 1.75 on a 40rem measure lands near 62 characters. */
+.dsd-practice .guide-act.reading p,
+.dsd-practice .guide-act.reading li { font-size: 1.1875rem; line-height: 1.75; }
+.dsd-practice .guide-act.reading li { margin-block: 1rem; }
+.dsd-practice .guide-act.reading ol { padding-left: 1.3rem; }
+.dsd-practice .guide-onward { margin-top: 4.5rem; font-size: .9375rem; }
+.dsd-practice .downloads { margin-top: 1.75rem; }
+
+/* ---- Doing -------------------------------------------------------- */
+/* The scenario is a thing you do, so it keeps a surface. Supporting text
+   inside it sits a step below the reading. */
+.dsd-scenario {
+  border: 1px solid #c9d6d2;
+  background: #fff;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 12px;
+}
+.dsd-scenario p, .dsd-scenario li { font-size: 1.0625rem; line-height: 1.6; }
+.dsd-scenario h2 { font-size: 1.5rem; }
 .dsd-scenario fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
-.dsd-scenario legend { font-weight: 700; margin-bottom: .7rem; }
-.dsd-choice { display: flex; align-items: start; gap: .8rem; padding: 1rem; border: 1px solid #aebfba; border-radius: .5rem; margin-bottom: .6rem; background: white; cursor: pointer; }
-.dsd-choice input { flex: 0 0 auto; margin-top: .3rem; }
+.dsd-scenario legend { font-weight: 700; margin-bottom: .9rem; }
 .dsd-scenario textarea { display: block; width: 100%; max-width: 100%; margin-block: .5rem; }
-.dsd-feedback { border-left: 4px solid #006b54; padding: 1rem; background: white; }
+.dsd-feedback { border-left: 4px solid #386716; padding: 1rem; background: #fff; }
+
+/* One action colour. /learn already uses #386716 with white text for its
+   primary button, so the guide takes the same green rather than inventing
+   a second accent — and the options follow it, because choosing an answer
+   and acting on it are the same kind of decision. */
+.dsd-scenario button:not(.secondary) {
+  background: #386716;
+  border: 1px solid #386716;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 999px;
+  padding: .6rem 1.4rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.dsd-scenario button:not(.secondary):hover { background: #2d5412; border-color: #2d5412; }
+.dsd-scenario button:focus-visible { outline: 3px solid var(--r-navy); outline-offset: 3px; }
+
+.dsd-choice {
+  display: flex;
+  align-items: start;
+  gap: .8rem;
+  padding: 1rem;
+  border: 1px solid #c3d0cb;
+  border-radius: 10px;
+  margin-bottom: .75rem;
+  background: #fff;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color .12s ease;
+}
+.dsd-choice:hover { border-color: #386716; }
+.dsd-choice:has(input:checked) {
+  border: 2px solid #386716;
+  padding: calc(1rem - 1px);
+  background: #f2f7ec;
+}
+
+/* The control itself reads as live: brand colour, a size that matches the
+   type beside it, and visible hover, focus and checked states. */
+.dsd-choice input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: .2rem 0 0;
+  border: 2px solid var(--r-field);
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.dsd-choice input[type="radio"]::before {
+  content: "";
+  width: .625rem;
+  height: .625rem;
+  border-radius: 50%;
+  background: #386716;
+  transform: scale(0);
+  transition: transform .12s ease;
+}
+.dsd-choice:hover input[type="radio"] { border-color: #386716; }
+.dsd-choice input[type="radio"]:checked { border-color: #386716; box-shadow: 0 0 0 3px rgba(56, 103, 22, .14); }
+.dsd-choice input[type="radio"]:checked::before { transform: scale(1); }
+.dsd-choice input[type="radio"]:focus-visible { outline: 3px solid var(--r-navy); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .dsd-choice input[type="radio"] { border-color: ButtonText; }
+  .dsd-choice input[type="radio"]::before { background: Highlight; }
+}
+
 @media print { .dsd-scenario button, .dsd-scenario textarea { display: none; } }
 
+/* ---- The practice index ------------------------------------------- */
 /* Owner decision 2026-11-22: calmer practice index. */
 .practice-groups { display: grid; gap: 8px 32px; max-width: 64rem; }
 @media (min-width: 760px) { .practice-groups { grid-template-columns: 1fr 1fr; } }
@@ -20,5 +174,46 @@
 .practice-groups ul { margin: 0; padding-left: 1.1rem; }
 .practice-groups li { margin-block: .4rem; }
 .practice-sources { max-width: 52rem; margin-top: 2rem; border-top: 1px solid #d5dde3; padding-top: 1rem; }
-.practice-sources summary { cursor: pointer; font-weight: 600; color: #003865; }
+.practice-sources summary { cursor: pointer; font-weight: 600; color: var(--r-navy); }
 .practice-sources li { margin-block: .45rem; }
+
+/* On a phone the 19px reading size gives about 36 characters a line, which
+   is short enough to break the rhythm. A step down restores roughly 40,
+   which is the normal range for a hand-held column. */
+@media (max-width: 480px) {
+  .dsd-practice .guide-act.reading p,
+  .dsd-practice .guide-act.reading li { font-size: 1.0625rem; line-height: 1.7; }
+  .dsd-practice .guide-lede { font-size: 1.25rem; }
+  .guide-act { margin-block: 3rem; }
+}
+
+/* ---- Finish --------------------------------------------------------
+   The theme already carries a satin system: --sheen-face is a top-to-
+   bottom gradient, and --sheen-shadow opens with an inset white highlight
+   along the top edge before three layers of ambient shadow. That inset
+   highlight is what reads as a lit surface rather than a flat rectangle.
+   The guide's own surfaces use it, so they are finished like the rest of
+   the application instead of sitting flat inside it. */
+.dsd-scenario {
+  background: var(--sheen-face);
+  border-color: var(--sheen-line);
+  box-shadow: var(--sheen-shadow);
+}
+.dsd-choice {
+  background: var(--sheen-face);
+  border-color: var(--sheen-line);
+  box-shadow: var(--s3-shadow-sm, 0 1px 0 rgba(255,255,255,.95) inset, 0 1px 2px rgba(11,42,74,.08));
+}
+.dsd-choice:hover {
+  border-color: var(--r-action);
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 2px 6px -2px rgba(11,42,74,.14);
+}
+/* The chosen answer keeps the lit top edge and takes the action colour
+   through the face, so it reads as selected and still as a surface. */
+.dsd-choice:has(input:checked) {
+  border: 2px solid var(--r-action);
+  padding: calc(1rem - 1px);
+  background: linear-gradient(180deg, #f8fcf3 0%, #f1f7e8 55%, #eaf3de 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 8px -2px rgba(56,103,22,.18);
+}
+.dsd-feedback { background: var(--sheen-face); box-shadow: var(--s3-shadow-sm, none); }

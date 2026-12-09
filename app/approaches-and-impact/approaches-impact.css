@@ -1,7 +1,7 @@
 /* Scoped to this page. */
 .aei{
-  --page:#f1f4f8; --card:#ffffff; --ink:#183247; --body:#263b46; --muted:#4a5c6b;
-  --navy:#003865; --blue:#005ea8; --blue-soft:#eaf2fa; --green:#78be21; --line:rgba(205,217,229,.9);
+  --page:#f1f4f8; --card:#ffffff; --ink:var(--r-ink); --body:#263b46; --muted:#4a5c6b;
+  --navy:var(--r-navy); --blue:#005ea8; --blue-soft:#eaf2fa; --green:#78be21; --line:rgba(205,217,229,.9);
   --warm:#faf6ef; --warm-line:#ece2d0;
   --font:"Google Sans Flex",Aptos,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
 }
