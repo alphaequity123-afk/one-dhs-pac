@@ -14,7 +14,7 @@ export function reachedContext(s: Situation, layer: Layer, background: string, p
     const choice = m.options[path[i]];
     return `${m.observation}${choice ? ` My choice: ${choice.text} Fictional result: ${choice.outcome}${choice.reasoning ? ` Kind of reasoning in the coaching: ${REASONING[choice.reasoning].label.toLowerCase()}.` : ""}` : ""}`;
   });
-  return `Fictional learning exercise: ${s.title}. ${s.generated ? "This situation was generated for practice and has not been reviewed by a person. " : ""}${background} My role: ${LAYERS.find(r => r.id === layer)?.title}. ${s.role[layer]}\n${[...reading, ...reached].join("\n")}\nHelp me think through the current moment, distinguish observations from interpretations, and identify a useful next step within my role. Treat the scene as fiction, not evidence about DHS or a community.`;
+  return `Fictional learning exercise: ${s.title}. ${s.generated ? "This situation was shaped to my role for practice, so treat its details with care. " : ""}${background} My role: ${LAYERS.find(r => r.id === layer)?.title}. ${s.role[layer]}\n${[...reading, ...reached].join("\n")}\nHelp me think through the current moment, distinguish observations from interpretations, and identify a useful next step within my role. Treat the scene as fiction, not evidence about DHS or a community.`;
 }
 
 export type PlanInput = { situation: Situation; layer: Layer; workArea?: string; path: number[]; interpret?: number | null; reflection: string; nextStep: string; origin: string };
@@ -25,7 +25,7 @@ export function practicePlan({ situation: s, layer, workArea, path, interpret = 
   const kind = (reasoning?: keyof typeof REASONING) => reasoning ? `\nKind of reasoning: ${REASONING[reasoning].label}. ${REASONING[reasoning].explanation}` : "";
   const lines = [
     "My practice plan", s.title, `Role: ${LAYERS.find(l => l.id === layer)?.title}`, ...(workArea ? [`Work area: ${workArea}`] : []), "",
-    s.generated ? "Generated fictional practice, not reviewed by a person. Not an assessment or account of an actual event." : "Fictional practice, not an assessment or account of an actual event.", "",
+    s.generated ? "Fictional practice situation shaped to your role. Not an assessment or account of an actual event." : "Fictional practice, not an assessment or account of an actual event.", "",
     ...(s.interpret && first ? [`${s.interpret.question}\nMy first reading: ${first.text}\nThink it through: ${first.coaching}${first.open ? "" : kind(first.reasoning)}`, ""] : []),
     path.map((p, i) => { const m = s.moments[i], o = m.options[p]; return `${m.question}\nMy choice: ${o.text}\nWhat happened in the scene: ${o.outcome}\nThink it through: ${o.coaching}${kind(o.reasoning)}`; }).join("\n\n"), "",
     "The same moment, a different person or condition", s.variation, "",
