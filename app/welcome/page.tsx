@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  * "Open" goes to the landing page.
  *
  * Owner decision 2026-12-01: the opening is the department's own slide, which he supplied: the mark on
- * white, a navy band on the slide's centre carrying this application's name with the tagline beneath it,
+ * white, a navy band on the slide's center carrying this application's name with the tagline beneath it,
  * and grey from the band to the foot. One slide per application. The page is the slide, Open and the
  * code: the owner asked for nothing else on it.
  */

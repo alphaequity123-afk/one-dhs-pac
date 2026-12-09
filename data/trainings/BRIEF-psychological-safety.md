@@ -6,7 +6,7 @@ lessons the Cultural Humility reviews taught. Sources: `data/trainings/sources/p
 simulations `data/trainings/drafts/psychological-safety.sim-<family>.json`.
 
 **Hosts: C2 (woman, coral blouse; the Host voice) and C7 (man, olive shirt; the Co-host voice).** Alternate C2 and C7
-by segment, starting with C2. A scene that centres on one person from a reading's story shows that person's cast
+by segment, starting with C2. A scene that centers on one person from a reading's story shows that person's cast
 member instead.
 
 **Version introductions (`intro_by`, fixed):** all-staff C2 · executive C7 · managers C3 · supervisors C6 ·

@@ -22,6 +22,8 @@ import { trainings } from "@/lib/trainings/catalog";
 import { LearningContext } from "@/components/learning-context";
 import { resourceAskHref } from "@/lib/learning/ask-links";
 import { AppliedLearning } from "@/components/applied-learning";
+import { PracticeMoment } from "@/components/practice-moment";
+import { COMMUNITY_PRACTICE_SKILL, practiceForSlug } from "@/lib/community-practice/practices";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { directorySummary, readableBody, sentenceCase, wholeSentences } from "@/lib/downloads/resource";
 import { ReadingDepth } from "@/components/reading-depth";
@@ -76,8 +78,11 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
   const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
+  // A community course carries one worked situation, where one has been written (docs/APPLIED-PRACTICE-OPPORTUNITIES.md).
+  const written = practiceForSlug(resource.slug);
+  const practice = written ? <PracticeMoment moment={written} skill={COMMUNITY_PRACTICE_SKILL} /> : null;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{applied}</>} />;
+  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   const intro = splitLead(resource.summary);
@@ -114,6 +119,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {/* A reading with a Brief opens on it here too, so the short version is in view under the list of parts. */}
       <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>
     </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div> : null}
+    {practice}
     {applied}
   </div>;
 }

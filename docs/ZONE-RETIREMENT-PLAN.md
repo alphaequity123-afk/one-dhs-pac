@@ -122,7 +122,7 @@ Pages:
 | `/community-outreach/policies/[id]` | 298 | 282 | HCBS policy library; 45 links from `app/areas/[id]/hbcs-work-group/page.tsx`. |
 | `/community-outreach` and 4 subpages (`county-map`, `county-agencies`, `organizations/[slug]`, `how-the-system-connects`) | 8 | 5 | `organizations`, `plan`, `providers`, `sources`, `policies` index have no links but are linked from zone pages. |
 | `/one-dsd/scenarios/[id]` | 43 | 13 | One DSD sends these to `/start`; One DHS shows the zone page. |
-| `/one-dsd/programs/[id]` | 12 | 12 | Same unit behaviour as scenarios. |
+| `/one-dsd/programs/[id]` | 12 | 12 | Same unit behavior as scenarios. |
 | `/learn/cultural-intelligence`, `/research`, `/research/case-studies` | 21 | 3 | Added to Phase 3 as the closest fit. |
 | `/learn/clas`, `/learn/clas/curriculum/[lesson]` | 10 | 10 | |
 | `/learn/intercultural/curriculum/[lesson]` | 7 | 7 | |
@@ -149,7 +149,7 @@ Effort: community outreach 4 to 6 days, CLAS and intercultural curricula 3 to 4,
 Risks:
 
 - Policy summaries carry dates and legal references; a port must keep the "checked" dates and not present old summaries as current.
-- Scenario and service pages behave differently on the two units today. Pick one behaviour before porting.
+- Scenario and service pages behave differently on the two units today. Pick one behavior before porting.
 - Amplify and cultural intelligence pages depend on editable surfaces; their current text may only be in the zone's database.
 
 ## Phase 4: remaining pages, admin pages, redirects and switch-off

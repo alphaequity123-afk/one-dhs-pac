@@ -128,7 +128,7 @@ properly exists in the code, behind a budget that defaults to zero.
 **Retrieval asks one question.** The person's question is rewritten once
 and searched once. A question with two parts — "what does the settings
 rule require and who approves an exception" — is served by whichever part
-the embedding happened to favour. Generating two or three sub-questions
+the embedding happened to favor. Generating two or three sub-questions
 and fusing their results is the standard answer and usually a larger gain
 than any model change.
 

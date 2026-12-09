@@ -24,7 +24,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("Ask adds published research when the person asks for it", () => {
-  it("gives the writer the study as a labelled source and returns a DOI citation", async () => {
+  it("gives the writer the study as a labeled source and returns a DOI citation", async () => {
     const result = await ask("What does the research say about psychological safety in teams?");
     expect(m.research).toHaveBeenCalledTimes(1);
     expect(m.research.mock.calls[0][0]).toBe("psychological safety teams");

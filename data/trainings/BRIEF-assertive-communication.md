@@ -9,7 +9,7 @@ each marked with a NOTE at the top of its body). Training id `assertive-communic
 `data/trainings/drafts/assertive-communication.sim-<family>.json`.
 
 **Hosts: C3 (woman, white blouse, curly hair; the Host voice) and C1 (man, sage shirt, glasses; the Co-host
-voice).** Alternate C3 and C1 by segment, starting with C3. A scene that centres on one person from a reading's
+voice).** Alternate C3 and C1 by segment, starting with C3. A scene that centers on one person from a reading's
 story shows that person's cast member instead.
 
 **Version introductions (`intro_by`, fixed):** all-staff C3 · executive C4 · managers C6 · supervisors C2 ·

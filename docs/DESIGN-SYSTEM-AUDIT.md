@@ -9,7 +9,7 @@ Measured 2026-12-08 against this repository, both front doors.
 | CSS files | 38 |
 | Total lines | 3,419 |
 | `!important` declarations | **748** |
-| Distinct hex colours | **334** |
+| Distinct hex colors | **334** |
 | Distinct `border-radius` values | **49** |
 | Hex literals vs `var()` uses | 1,276 vs 581 |
 
@@ -31,7 +31,7 @@ is actually defined refines the picture:
   collisions. They apply only within those components.
 - What was genuinely fragmented is the literals: **1,276 hex values written
   directly into rules**, never touching a token. 156 of them spelled out a
-  colour the canonical set already names, `#003865` alone 140 times.
+  color the canonical set already names, `#003865` alone 140 times.
 
 So the drift risk was not competing definitions. It was that most of the
 application never referred to the token set at all, leaving every future
@@ -43,7 +43,7 @@ Replaced all 156 canonical-value literals with their tokens across 32 files
 (`#003865` → `var(--r-navy)`, and the same for ink, muted, green and
 green-text), and pointed `--landing-navy` at `--r-navy`.
 
-Verified by computed-style signature: every element's colour, background,
+Verified by computed-style signature: every element's color, background,
 border and outline on `/`, `/learn`, `/practice/disability` and a practice
 guide, hashed before and after. All four signatures matched exactly, so the
 rendered result is unchanged and the change is structural only.

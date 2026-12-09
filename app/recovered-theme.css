@@ -30,7 +30,7 @@
   --r-blue: #005a8b;
   --r-green: #78be20;
   --r-green-text: #436e12;
-  /* The colour of doing something. /learn used it for its primary action
+  /* The color of doing something. /learn used it for its primary action
      long before it had a name; now the whole application shares it. */
   --r-action: #386716;
   --r-action-hover: #2d5412;
@@ -413,7 +413,7 @@ html body:not(:has([class*="rise-"])) main header[class*='hero' i]:not(.dsd-home
 html body:not(:has([class*="rise-"])) main [class*='intro' i]:is(header, div)[class*='panel' i]:not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 20px !important; }
 html body:not(:has([class*="rise-"])) main table:not(.dsd-home *, .dsd-home, .sr-only) { border-radius: 16px !important; overflow: hidden; }
 
-/* Section headings carry the landing page's short green accent instead of boxes with coloured lids. */
+/* Section headings carry the landing page's short green accent instead of boxes with colored lids. */
 html body:not(:has([class*="rise-"])) main .card:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main .discovery-controls:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main .learning-search:not(.dsd-home *, .dsd-home, .sr-only),
@@ -1028,7 +1028,7 @@ html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .home-intro vide
    Radios and checkboxes shipped as the browser default: small, grey, and
    indistinguishable from each other once chosen. A person could answer a
    question and see almost nothing confirm it. They now carry the action
-   colour, sit at a size that matches the text beside them, and show
+   color, sit at a size that matches the text beside them, and show
    hover, focus and checked everywhere in both applications. */
 html body input[type="radio"]:not(.rise *),
 html body input[type="checkbox"]:not(.rise *) {

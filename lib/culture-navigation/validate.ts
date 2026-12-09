@@ -181,8 +181,8 @@ export function checkSituation(input: unknown, options: CheckOptions): Verdict {
       if (!all.includes(squash(c.quote))) grounding.push(`claims[${i}] quotes text that is not in the situation`);
     });
     const covered = (value: string) => claims.some(c => squash(value).includes(squash(c.quote)) && sources.some(x => x.n === c.source));
-    s.moments.forEach((m, i) => m.options.forEach((o, j) => { if (o.reasoning === "deductive" && !covered(o.coaching)) grounding.push(`moments[${i}].options[${j}] is labelled deductive but no claim ties its coaching to a source`); }));
-    s.interpret?.options.forEach((o, i) => { if (o.reasoning === "deductive" && !covered(o.coaching)) grounding.push(`interpret.options[${i}] is labelled deductive but no claim ties its coaching to a source`); });
+    s.moments.forEach((m, i) => m.options.forEach((o, j) => { if (o.reasoning === "deductive" && !covered(o.coaching)) grounding.push(`moments[${i}].options[${j}] is labeled deductive but no claim ties its coaching to a source`); }));
+    s.interpret?.options.forEach((o, i) => { if (o.reasoning === "deductive" && !covered(o.coaching)) grounding.push(`interpret.options[${i}] is labeled deductive but no claim ties its coaching to a source`); });
     (s.briefs ?? []).forEach((b, i) => { if (!claims.some(c => squash(b.note).includes(squash(c.quote)) && sources.some(x => x.n === c.source && x.href === b.href))) grounding.push(`briefs[${i}].note has no claim resting on that brief`); });
   }
   add("grounding", "Grounding", 15, true, grounding);

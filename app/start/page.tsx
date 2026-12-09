@@ -14,8 +14,8 @@ const values = [
 ];
 /** One DHS readers are not all in the Disability Services Division; the examples on this page come from it. */
 const LEDE = {
-  dsd: "In the Disability Services Division, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. Start with five values, then practise applying them to the lives and choices of people with disabilities.",
-  dhs: "At the Department of Human Services, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. The examples here come from the Disability Services Division. Start with five values, then practise applying them to the lives and choices of people with disabilities.",
+  dsd: "In the Disability Services Division, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. Start with five values, then practice applying them to the lives and choices of people with disabilities.",
+  dhs: "At the Department of Human Services, equity takes shape in a service decision, a conversation about work, an accessible document and the opportunities we offer colleagues. The examples here come from the Disability Services Division. Start with five values, then practice applying them to the lives and choices of people with disabilities.",
 };
 export default function EquityIntroduction() {
   return <div className="equity-introduction">
