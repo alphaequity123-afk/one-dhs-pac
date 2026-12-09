@@ -176,3 +176,13 @@
 .practice-sources { max-width: 52rem; margin-top: 2rem; border-top: 1px solid #d5dde3; padding-top: 1rem; }
 .practice-sources summary { cursor: pointer; font-weight: 600; color: var(--r-navy); }
 .practice-sources li { margin-block: .45rem; }
+
+/* On a phone the 19px reading size gives about 36 characters a line, which
+   is short enough to break the rhythm. A step down restores roughly 40,
+   which is the normal range for a hand-held column. */
+@media (max-width: 480px) {
+  .dsd-practice .guide-act.reading p,
+  .dsd-practice .guide-act.reading li { font-size: 1.0625rem; line-height: 1.7; }
+  .dsd-practice .guide-lede { font-size: 1.25rem; }
+  .guide-act { margin-block: 3rem; }
+}
