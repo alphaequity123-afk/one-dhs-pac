@@ -127,3 +127,39 @@ describe("matching across the two identifier spaces", () => {
     expect(out.size).toBe(0);
   });
 });
+
+// @ts-expect-error -- plain JavaScript helper shared with the eval runner
+import { expectedKind, isCheckable } from "../evals/ask/expected-sources.mjs";
+
+describe("the kinds of expectation the golden file holds", () => {
+  it("reads the kind off the entry", () => {
+    expect(expectedKind("resource:a")).toBe("resource");
+    expect(expectedKind("page:/learn/clas")).toBe("page");
+    expect(expectedKind("reading:229c48a437e8")).toBe("reading");
+  });
+
+  it("treats a bare slug as a resource", () => {
+    expect(expectedKind("ja-language-access-checklist")).toBe("resource");
+  });
+
+  it("checks resources, and only resources, against the citations", () => {
+    expect(isCheckable("resource:a")).toBe(true);
+    expect(isCheckable("ja-language-access-checklist")).toBe(true);
+    for (const other of ["page:/learn/clas", "reading:229c", "org:ext-dhs", "scenario:x", "agency:y"]) {
+      expect(isCheckable(other)).toBe(false);
+    }
+  });
+
+  it("counts the expectations it could not judge rather than failing them", () => {
+    const out = compareSources(["resource:a", "page:/x", "reading:y"], [{ slug: "a" }]);
+    expect(out.applicable).toBe(true);
+    expect(out.hitRate).toBe(1);
+    expect(out.unchecked).toBe(2);
+  });
+
+  it("does not apply at all when nothing is checkable", () => {
+    const out = compareSources(["page:/x", "org:y"], [{ slug: "a" }]);
+    expect(out.applicable).toBe(false);
+    expect(out.unchecked).toBe(2);
+  });
+});

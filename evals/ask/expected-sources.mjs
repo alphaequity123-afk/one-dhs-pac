@@ -16,6 +16,28 @@
  * it came from.
  */
 
+/**
+ * The golden file types its expectations: resource, reading, path, brief,
+ * page, org, scenario, program and agency. A citation names a resource, so
+ * only "resource:" entries (and bare slugs, which mean the same) can be
+ * checked by comparing against what was cited. The rest describe pages,
+ * readings and outside bodies that a citation does not carry, and counting
+ * them as misses would understate retrieval rather than measure it.
+ */
+export const CHECKABLE_KINDS = new Set(["resource"]);
+
+/** The kind of an entry: "resource:x" -> "resource"; a bare slug counts as a resource. */
+export function expectedKind(entry) {
+  if (typeof entry !== "string") return null;
+  const at = entry.indexOf(":");
+  return at >= 0 ? entry.slice(0, at).trim().toLowerCase() : "resource";
+}
+
+/** True when this expectation can be judged against the citations at all. */
+export function isCheckable(entry) {
+  return CHECKABLE_KINDS.has(expectedKind(entry)) && Boolean(expectedSlug(entry));
+}
+
 /** "resource:ja-language-access-checklist" -> "ja-language-access-checklist" */
 export function expectedSlug(entry) {
   if (typeof entry !== "string") return null;
@@ -42,12 +64,15 @@ export function citedSlugs(citations) {
  *              answers that are not wrong.
  */
 export function compareSources(expected, citations) {
-  const want = (Array.isArray(expected) ? expected : []).map(expectedSlug).filter(Boolean);
+  const all = Array.isArray(expected) ? expected : [];
+  const want = all.filter(isCheckable).map(expectedSlug).filter(Boolean);
+  const unchecked = all.length - want.length;
   const got = new Set(citedSlugs(citations));
-  if (!want.length) return { applicable: false, found: [], missing: [], hitRate: 1, anyFound: true };
+  if (!want.length) return { applicable: false, unchecked, found: [], missing: [], hitRate: 1, anyFound: true };
   const found = want.filter(slug => got.has(slug));
   return {
     applicable: true,
+    unchecked,
     found,
     missing: want.filter(slug => !got.has(slug)),
     hitRate: found.length / want.length,

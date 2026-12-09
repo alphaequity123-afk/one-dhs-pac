@@ -35,11 +35,19 @@ read well and still carried citations, which is exactly why this went
 unnoticed: nothing in the previous harness compared the source that
 arrived with the source that was wanted.
 
-**Part of the gap is the golden file, but most of it is not.** Of 51
-missed sources, 40 are ordinary library slugs — genuine expectations. The
-other 11 cannot be matched by this check at all: four opaque ids, four
-external sources and three that are paths rather than slugs. Those should
-be cleaned up, but cleaning them would not move the headline much.
+**Correction, same evening.** The entries that looked malformed are
+nothing of the kind: the golden file types its expectations, and uses nine
+kinds — resource, reading, path, brief, page, org, scenario, program and
+agency. A citation names a resource, so only `resource:` entries can be
+judged against what was cited; the rest describe pages, readings and
+outside bodies a citation does not carry. Counting those as misses
+understated retrieval rather than measuring it, and the comparison now
+skips them and reports how many it could not judge.
+
+Restricted to the 41 `resource:` expectations it can actually judge, the
+picture barely moves: **20% of them were cited, and 27% of those cases
+cited at least one.** So the gap is real and not an artifact of how the
+file is written.
 
 **Twenty-five seconds to an answer deserves its own attention.** That is
 the median, not the tail. The answer cache removes it for repeats, but a
