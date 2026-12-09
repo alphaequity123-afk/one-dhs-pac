@@ -30,6 +30,10 @@
   --r-blue: #005a8b;
   --r-green: #78be20;
   --r-green-text: #436e12;
+  /* The colour of doing something. /learn used it for its primary action
+     long before it had a name; now the whole application shares it. */
+  --r-action: #386716;
+  --r-action-hover: #2d5412;
   --r-ink: #183247;
   --r-muted: #52697b;
   --r-line: #c9d6df;
@@ -166,8 +170,8 @@ html .learning-context { background: var(--r-softblue); border-left: 5px solid v
 /* ---------- Actions ---------- */
 html .button, html main .button {
   border-radius: 0;
-  border: 2px solid var(--r-navy);
-  background: var(--r-navy);
+  border: 2px solid var(--r-action);
+  background: var(--r-action);
   color: #fff;
   font-weight: 650;
   padding: .65rem 1.2rem;
@@ -175,9 +179,9 @@ html .button, html main .button {
   box-shadow: none;
   line-height: 1.3;
 }
-html .button:hover, html main .button:hover { background: var(--r-navy-deep); border-color: var(--r-navy-deep); color: #fff; }
-html .button.secondary, html main .button.secondary { background: #fff; color: var(--r-navy); border: 2px solid var(--r-navy); }
-html .button.secondary:hover, html main .button.secondary:hover { background: var(--r-softblue); color: var(--r-navy); }
+html .button:hover, html main .button:hover { background: var(--r-action-hover); border-color: var(--r-action-hover); color: #fff; }
+html .button.secondary, html main .button.secondary { background: #fff; color: var(--r-action); border: 2px solid var(--r-action); }
+html .button.secondary:hover, html main .button.secondary:hover { background: #f2f7ec; color: var(--r-action-hover); }
 html main a.button[href]:not(.secondary) { color: #fff; }
 html .button.danger, html main .button.danger { background: var(--red-strong); border-color: var(--red-strong); }
 
@@ -377,10 +381,10 @@ html body:not(:has([class*="rise-"])) main button[type='submit']:not(.secondary,
 html body:not(:has([class*="rise-"])) main input[type='submit']:not(.dsd-home *, .dsd-home, .sr-only):not(.rise *),
 html body:not(:has([class*="rise-"])) main button[class*='submit' i]:not(.dsd-home *, .dsd-home, .sr-only):not(.rise *),
 html body:not(:has([class*="rise-"])) main button.button:not(.secondary, .danger):not(.dsd-home *, .dsd-home, .sr-only):not(.rise *) {
-  background: var(--landing-navy) !important; border-color: var(--landing-navy) !important; color: #fff !important;
+  background: var(--r-action) !important; border-color: var(--r-action) !important; color: #fff !important;
 }
 html body:not(:has([class*="rise-"])) main .button.secondary:not(.dsd-home *, .dsd-home, .sr-only),
-html body:not(:has([class*="rise-"])) main a.button.secondary:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff !important; color: var(--landing-navy) !important; }
+html body:not(:has([class*="rise-"])) main a.button.secondary:not(.dsd-home *, .dsd-home, .sr-only) { background: #fff !important; color: var(--r-action) !important; border-color: var(--r-action) !important; }
 html body:not(:has([class*="rise-"])) main .button.secondary:not(.dsd-home *, .dsd-home, .sr-only):hover, html body:not(:has([class*="rise-"])) main [class*='actions' i] button:not([type='submit']):not(.dsd-home *, .dsd-home, .sr-only):hover { background: var(--landing-navy) !important; color: #fff !important; }
 html body:not(:has([class*="rise-"])) main .button[aria-disabled='true']:not(.dsd-home *, .dsd-home, .sr-only),
 html body:not(:has([class*="rise-"])) main button:disabled:not(.dsd-home *, .dsd-home, .sr-only) { box-shadow: none !important; transform: none; }
@@ -1018,4 +1022,58 @@ html body header.site-header .brand .brand-name > span { white-space: normal !im
 html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6) .home-intro video {
   width: auto !important; max-width: 100% !important; height: auto !important;
   max-height: calc(100svh - 6rem) !important; margin-inline: auto !important; scroll-margin: 3rem;
+}
+
+/* ---- Choice controls -----------------------------------------------
+   Radios and checkboxes shipped as the browser default: small, grey, and
+   indistinguishable from each other once chosen. A person could answer a
+   question and see almost nothing confirm it. They now carry the action
+   colour, sit at a size that matches the text beside them, and show
+   hover, focus and checked everywhere in both applications. */
+html body input[type="radio"]:not(.rise *),
+html body input[type="checkbox"]:not(.rise *) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--r-field);
+  background: #fff;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  vertical-align: -.2em;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+html body input[type="radio"]:not(.rise *) { border-radius: 50%; }
+html body input[type="checkbox"]:not(.rise *) { border-radius: 4px; }
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *)::before {
+  content: "";
+  transform: scale(0);
+  transition: transform .12s ease;
+}
+html body input[type="radio"]:not(.rise *)::before {
+  width: .575rem; height: .575rem; border-radius: 50%; background: var(--r-action);
+}
+html body input[type="checkbox"]:not(.rise *)::before {
+  width: .65rem; height: .65rem;
+  background: var(--r-action);
+  clip-path: polygon(14% 44%, 0 58%, 40% 100%, 100% 16%, 86% 2%, 38% 70%);
+}
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):hover { border-color: var(--r-action); }
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):checked {
+  border-color: var(--r-action);
+  box-shadow: 0 0 0 3px rgba(56, 103, 22, .14);
+}
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):checked::before { transform: scale(1); }
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):focus-visible {
+  outline: 3px solid var(--r-navy);
+  outline-offset: 3px;
+}
+html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):disabled {
+  border-color: #b9c4cd; background: #f1f4f8; cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *) { border-color: ButtonText; }
+  html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *)::before { background: Highlight; }
 }
