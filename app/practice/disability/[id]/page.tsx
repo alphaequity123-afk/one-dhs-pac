@@ -33,7 +33,6 @@ export default async function GuidePage({ params }: { params: Promise<{id: strin
       <h2 id="act-take">Sources and further support</h2>
       <p>These sources support the guidance. The situation and suggested next steps were written for learning in One DSD.</p>
       <ul className="list">{guide.sources.map(id => <li key={id}><a href={sources[id].url}>{sources[id].title}</a><p>{sources[id].use}</p></li>)}</ul>
-      <p className="meta">Confirm current procedures with the responsible authority when acting on a specific case or employment decision.</p>
       <ResourceDownloads slug={`dsd-practice-${guide.id}`} title={guide.title} noun="practice guide" share={`/practice/disability/${guide.id}`} />
     </section>
 

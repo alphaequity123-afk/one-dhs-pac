@@ -1,14 +1,25 @@
+/* Practice guides.
+   The guide pages carry the .rise class, which is the theme's own opt-out
+   from its blanket rules. Everything a guide looks like is set here, once,
+   rather than fought for property by property with !important. */
+
 .dsd-practice { max-width: 76rem; padding-bottom: 4rem; }
-.dsd-practice > p, .dsd-practice .reading, .dsd-scenario { max-width: 52rem; }
+.dsd-practice-links { margin-block: 2rem; }
 
-/* A practice guide is a document, not a widget. It is set rather than
-   boxed: the measure, the type scale and the space do the work, and the
-   page carries no container around the reading at all. */
+/* ---- The document ------------------------------------------------- */
+/* A guide is set, not boxed: measure, scale and space do the work, and
+   there is no container around the reading. */
+.dsd-practice.article-layout { max-width: 40rem; }
+.dsd-practice .guide-act,
+.dsd-practice .guide-act.reading,
+.dsd-practice .dsd-scenario { max-width: 100%; }
 
-/* Masthead. A display-sized title with air under it, then a lede that is
-   clearly subordinate but still reading size, then the audience line as
-   quiet metadata. */
-.dsd-practice .crumbs { font-size: .8125rem; letter-spacing: .01em; margin-bottom: 2.5rem; }
+.dsd-practice.rise, .dsd-practice.rise * {
+  font-family: "Google Sans Flex", Aptos, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Masthead */
+.dsd-practice .crumbs { font-size: .8125rem; line-height: 1.5; margin: 0 0 2.5rem; }
 .dsd-practice.article-layout h1 {
   font-size: clamp(2.5rem, 5.2vw, 3.75rem) !important;
   line-height: 1.04 !important;
@@ -18,31 +29,21 @@
   margin: 0 0 1.5rem !important;
 }
 .dsd-practice .guide-lede {
-  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
-  line-height: 1.62;
+  font-size: 1.4375rem;
+  line-height: 1.5;
   color: var(--r-ink);
-  max-width: 34rem;
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.5rem;
 }
 .dsd-practice .guide-for {
-  font-size: .8125rem;
-  letter-spacing: .07em;
-  text-transform: uppercase;
+  font-size: .9375rem;
+  line-height: 1.5;
   color: var(--r-muted);
-  margin: 0 0 1rem;
+  margin: 0 0 .5rem;
 }
 
-/* Sections. A short green stub rule rather than a full-width line: it marks
-   the start of a movement without drawing a band across the page. The space
-   above each section does most of the separating. */
-.guide-act {
-  border-top: 0;
-  padding-top: 0;
-  margin-block: 4.5rem;
-  max-width: 52rem;
-  position: relative;
-}
-.guide-act.reading { max-width: 36rem; }
+/* Steps. A short green stub marks the start of a movement; the space above
+   each one does the separating, so no band is drawn across the page. */
+.guide-act { margin-block: 4.5rem; position: relative; }
 .guide-act::before {
   content: "";
   display: block;
@@ -55,44 +56,123 @@
   margin: 0 0 .4rem;
   font-size: .75rem;
   font-weight: 600;
+  line-height: 1.4;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--r-muted);
 }
-.guide-act > h2 { margin-top: 0; letter-spacing: -.012em; }
-.guide-act > h3 { margin-top: 2.5rem; font-size: 1.0625rem; letter-spacing: .005em; }
+.guide-act > h2 { margin-top: 0; font-size: 1.75rem; letter-spacing: -.012em; }
+.guide-act > h3 { margin-top: 2.5rem; font-size: 1.1875rem; }
 
-/* Reading. A 36rem measure at 1.125rem lands near 64 characters a line,
-   with leading loose enough to read long guidance without fatigue. */
+/* Reading. 19px at 1.75 on a 40rem measure lands near 62 characters. */
 .dsd-practice .guide-act.reading p,
-.dsd-practice .guide-act.reading li {
-  font-size: 1.125rem;
-  line-height: 1.78;
-}
+.dsd-practice .guide-act.reading li { font-size: 1.1875rem; line-height: 1.75; }
 .dsd-practice .guide-act.reading li { margin-block: 1rem; }
 .dsd-practice .guide-act.reading ol { padding-left: 1.3rem; }
 .dsd-practice .guide-onward { margin-top: 4.5rem; font-size: .9375rem; }
+.dsd-practice .downloads { margin-top: 1.75rem; }
 
-/* The theme pins every piece of text in main to 1rem with !important, twice
-   over, behind six dummy :not(#id) selectors. That lock is why the pages
-   read as utilitarian however they are laid out: 16px is an interface size,
-   not a reading size. A practice guide opts out and sets reading type. */
-.dsd-practice.article-layout { max-width: 40rem; }
-.dsd-practice .guide-act, .dsd-practice .guide-act.reading, .dsd-practice .dsd-scenario { max-width: 100%; }
-.dsd-practice .guide-act.reading p,
-.dsd-practice .guide-act.reading li {
-  font-size: 1.1875rem !important;
-  line-height: 1.75 !important;
+/* ---- Doing -------------------------------------------------------- */
+/* The scenario is a thing you do, so it keeps a surface. Supporting text
+   inside it sits a step below the reading. */
+.dsd-scenario {
+  border: 1px solid #c9d6d2;
+  background: #fff;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 12px;
 }
-.dsd-practice .guide-lede { font-size: 1.4375rem !important; line-height: 1.5 !important; max-width: 100%; }
-.dsd-practice .guide-act > h2 { font-size: 1.75rem !important; }
-.dsd-practice .guide-act > h3 { font-size: 1.1875rem !important; }
+.dsd-scenario p, .dsd-scenario li { font-size: 1.0625rem; line-height: 1.6; }
+.dsd-scenario h2 { font-size: 1.5rem; }
+.dsd-scenario fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
+.dsd-scenario legend { font-weight: 700; margin-bottom: .9rem; }
+.dsd-scenario textarea { display: block; width: 100%; max-width: 100%; margin-block: .5rem; }
+.dsd-feedback { border-left: 4px solid #386716; padding: 1rem; background: #fff; }
 
-/* .rise is the theme's own documented opt-out from the 16px lock. Taking it
-   means setting the face again, since the lock carried the family too. */
-.dsd-practice.rise, .dsd-practice.rise * { font-family: "Google Sans Flex", Aptos, "Segoe UI", system-ui, sans-serif; }
-.dsd-practice.rise .guide-act.reading p,
-.dsd-practice.rise .guide-act.reading li { font-size: 1.1875rem; line-height: 1.75; }
-.dsd-practice.rise .guide-lede { font-size: 1.4375rem; line-height: 1.5; }
-.dsd-practice.rise .act-step { font-size: .75rem; line-height: 1.4; }
-.dsd-practice.rise .crumbs, .dsd-practice.rise .guide-for { font-size: .8125rem; line-height: 1.5; }
+/* One action colour. /learn already uses #386716 with white text for its
+   primary button, so the guide takes the same green rather than inventing
+   a second accent — and the options follow it, because choosing an answer
+   and acting on it are the same kind of decision. */
+.dsd-scenario button:not(.secondary) {
+  background: #386716;
+  border: 1px solid #386716;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 999px;
+  padding: .6rem 1.4rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.dsd-scenario button:not(.secondary):hover { background: #2d5412; border-color: #2d5412; }
+.dsd-scenario button:focus-visible { outline: 3px solid var(--r-navy); outline-offset: 3px; }
+
+.dsd-choice {
+  display: flex;
+  align-items: start;
+  gap: .8rem;
+  padding: 1rem;
+  border: 1px solid #c3d0cb;
+  border-radius: 10px;
+  margin-bottom: .75rem;
+  background: #fff;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color .12s ease;
+}
+.dsd-choice:hover { border-color: #386716; }
+.dsd-choice:has(input:checked) {
+  border: 2px solid #386716;
+  padding: calc(1rem - 1px);
+  background: #f2f7ec;
+}
+
+/* The control itself reads as live: brand colour, a size that matches the
+   type beside it, and visible hover, focus and checked states. */
+.dsd-choice input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: .2rem 0 0;
+  border: 2px solid var(--r-field);
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.dsd-choice input[type="radio"]::before {
+  content: "";
+  width: .625rem;
+  height: .625rem;
+  border-radius: 50%;
+  background: #386716;
+  transform: scale(0);
+  transition: transform .12s ease;
+}
+.dsd-choice:hover input[type="radio"] { border-color: #386716; }
+.dsd-choice input[type="radio"]:checked { border-color: #386716; box-shadow: 0 0 0 3px rgba(56, 103, 22, .14); }
+.dsd-choice input[type="radio"]:checked::before { transform: scale(1); }
+.dsd-choice input[type="radio"]:focus-visible { outline: 3px solid var(--r-navy); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .dsd-choice input[type="radio"] { border-color: ButtonText; }
+  .dsd-choice input[type="radio"]::before { background: Highlight; }
+}
+
+@media print { .dsd-scenario button, .dsd-scenario textarea { display: none; } }
+
+/* ---- The practice index ------------------------------------------- */
+/* Owner decision 2026-11-22: calmer practice index. */
+.practice-groups { display: grid; gap: 8px 32px; max-width: 64rem; }
+@media (min-width: 760px) { .practice-groups { grid-template-columns: 1fr 1fr; } }
+.practice-groups section { margin-block: 1rem; }
+.practice-groups h2 { font-size: 1.15rem; margin: 0 0 .4rem; }
+.practice-groups ul { margin: 0; padding-left: 1.1rem; }
+.practice-groups li { margin-block: .4rem; }
+.practice-sources { max-width: 52rem; margin-top: 2rem; border-top: 1px solid #d5dde3; padding-top: 1rem; }
+.practice-sources summary { cursor: pointer; font-weight: 600; color: var(--r-navy); }
+.practice-sources li { margin-block: .45rem; }
