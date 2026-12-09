@@ -91,3 +91,39 @@ describe("the golden set this measures", () => {
     expect(unreadable).toEqual([]);
   });
 });
+
+// @ts-expect-error -- plain JavaScript helper shared with the eval runner
+import { compareSourcesWithTitles, resolveExpectedTitles } from "../evals/ask/expected-sources.mjs";
+
+describe("matching across the two identifier spaces", () => {
+  const titles = new Map([["pn-equity-in-practice", "equity in practice: six perspectives and seven questions"]]);
+
+  it("counts a hit when the slug differs but the resource is the same", () => {
+    const citations = [{ slug: "equity-in-practice-six-perspectives-and-seven-questions", title: "Equity in Practice: six perspectives and seven questions" }];
+    const out = compareSourcesWithTitles(["resource:pn-equity-in-practice"], citations, titles);
+    expect(out.anyFound).toBe(true);
+    expect(out.missing).toEqual([]);
+  });
+
+  it("still fails when a genuinely different resource was cited", () => {
+    const citations = [{ slug: "something-else", title: "Something else entirely" }];
+    expect(compareSourcesWithTitles(["resource:pn-equity-in-practice"], citations, titles).anyFound).toBe(false);
+  });
+
+  it("behaves like the plain comparison when no titles were resolved", () => {
+    const citations = [{ slug: "pn-equity-in-practice", title: "whatever" }];
+    expect(compareSourcesWithTitles(["resource:pn-equity-in-practice"], citations).anyFound).toBe(true);
+  });
+
+  it("reads a title out of the page and ignores the site name after the bar", async () => {
+    const fake = async () => ({ ok: true, text: async () => "<title>Equity in Practice | One DSD People, Access and Culture</title>" });
+    const out = await resolveExpectedTitles("https://example.test", ["resource:pn-equity-in-practice"], fake);
+    expect(out.get("pn-equity-in-practice")).toBe("equity in practice");
+  });
+
+  it("leaves out a source whose page cannot be reached", async () => {
+    const fake = async () => ({ ok: false, text: async () => "" });
+    const out = await resolveExpectedTitles("https://example.test", ["resource:gone"], fake);
+    expect(out.size).toBe(0);
+  });
+});

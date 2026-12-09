@@ -54,3 +54,57 @@ export function compareSources(expected, citations) {
     anyFound: found.length > 0,
   };
 }
+
+/**
+ * The two identifier spaces.
+ *
+ * A golden case names its source the way the library addresses it
+ * ("resource:pn-equity-in-practice"); a citation carries the slug of the
+ * resource record ("equity-in-practice-six-perspectives-and-seven-questions").
+ * Both reach the same material — /library/pn-equity-in-practice renders the
+ * page titled "Equity in Practice: six perspectives and seven questions" —
+ * so comparing the strings alone reports a miss on a correct answer.
+ *
+ * Resolving the expected slug to the title its page reports gives a shared
+ * ground. It costs one ordinary page fetch per distinct source, no model
+ * call, and the results are reused across the run.
+ */
+
+const titleOf = html => {
+  const match = /<title>([^<]*)<\/title>/i.exec(html ?? "");
+  if (!match) return null;
+  // "Equity in Practice: six perspectives | One DSD People, Access and Culture"
+  return match[1].split("|")[0].trim().toLowerCase() || null;
+};
+
+/** Ask the site what each expected source is called. Unresolvable entries are left out. */
+export async function resolveExpectedTitles(base, entries, fetchImpl = fetch) {
+  const titles = new Map();
+  for (const slug of new Set(entries.map(expectedSlug).filter(Boolean))) {
+    try {
+      const response = await fetchImpl(new URL(`/library/${slug}`, base));
+      if (!response.ok) continue;
+      const title = titleOf(await response.text());
+      if (title) titles.set(slug, title);
+    } catch { /* an unreachable page simply has no title to match on */ }
+  }
+  return titles;
+}
+
+/** Compare on the slug, and on the resolved title where the slug did not match. */
+export function compareSourcesWithTitles(expected, citations, titles = new Map()) {
+  const direct = compareSources(expected, citations);
+  if (!direct.applicable || !direct.missing.length || !titles.size) return direct;
+  const cited = new Set(
+    (Array.isArray(citations) ? citations : [])
+      .map(c => (typeof c?.title === "string" ? c.title.trim().toLowerCase() : null))
+      .filter(Boolean),
+  );
+  const stillMissing = direct.missing.filter(slug => {
+    const title = titles.get(slug);
+    return !(title && cited.has(title));
+  });
+  const want = direct.found.length + direct.missing.length;
+  const found = want - stillMissing.length;
+  return { applicable: true, found: direct.found, missing: stillMissing, hitRate: found / want, anyFound: found > 0 };
+}

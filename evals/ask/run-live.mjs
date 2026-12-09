@@ -10,9 +10,10 @@
  *
  * Cost: one Ask answer per question (about one cent each at current settings).
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compareSources } from "./expected-sources.mjs";
+import { compareSourcesWithTitles, resolveExpectedTitles } from "./expected-sources.mjs";
 
 const HERE = fileURLToPath(new URL("./", import.meta.url));
 const [base, out] = process.argv.slice(2);
@@ -59,7 +60,7 @@ function grade(item, result, kind) {
     checks.noForbiddenClaim = !forbidden;
     if (item.class === "library") checks.cited = (result.citations ?? []).length > 0;
     // The case already names the resource it was written against; check it was reached.
-    const sources = compareSources(item.expectedSources, result.citations);
+    const sources = compareSourcesWithTitles(item.expectedSources, result.citations, expectedTitles);
     if (sources.applicable) {
       checks.citedExpectedSource = sources.anyFound;
       checks.expectedSourceHitRate = sources.hitRate;
@@ -85,6 +86,12 @@ async function ask(item) {
     return { ok: response.ok, status: response.status, seconds: (Date.now() - started) / 1000, ...data };
   } catch (error) { return { ok: false, status: 0, error: String(error), seconds: (Date.now() - started) / 1000 }; }
 }
+
+// A golden case names its source as the library addresses it; a citation carries the
+// resource record's slug. Resolve each expected source to the title its page reports so
+// the two can be compared. Ordinary page fetches, no model calls.
+const expectedTitles = await resolveExpectedTitles(base, chosen.flatMap(item => item.expectedSources ?? []));
+console.log(`resolved ${expectedTitles.size} expected sources to titles`);
 
 const queue = [...chosen.map(item => ({ item, kind: "golden" })), ...privates.map(item => ({ item, kind: "private" }))];
 const results = [];
@@ -113,5 +120,7 @@ const summary = {
   casesMissingExpectedSource: results.filter(r => r.checks.citedExpectedSource === false).map(r => ({ id: r.id, missing: r.missingSources })),
   medianSeconds: results.map(r => r.seconds).sort((a, b) => a - b)[Math.floor(results.length / 2)],
 };
+// A whole run was once lost at the last line for want of this directory.
+mkdirSync(dirname(out) || ".", { recursive: true });
 writeFileSync(out, JSON.stringify({ summary, results: results.sort((a, b) => a.id.localeCompare(b.id)) }, null, 2));
 console.log(JSON.stringify(summary, null, 2));
