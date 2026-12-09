@@ -48,7 +48,8 @@ and Google sign-in options stay off unless their settings are added.
 
 ## 3. Database
 
-33 tables in `public`. The two that matter most:
+33 tables in `public`, two of which migrations `0020` and `0021` remove once deployed. The two that
+matter most:
 
 - **`resources`** — every course, lesson, brief, summary, tool and calendar entry. 9,655 rows, of
   which **9,353 are published**. Carries slug, kind, title, summary, body, collection, parent,
@@ -135,6 +136,10 @@ These are requirements on the implementation, not intentions.
   first asking, so it is ruled out by this requirement rather than by preference.
 - **No learning record.** No table records who read what, which lesson was taken, or how a scenario was
   answered. Branching scenarios keep their path on the open page only.
+- **No visit counting.** No count of page visits is kept, by month or otherwise. Migration `0021`
+  drops the `page_visits` and `page_pulse` tables that `0017` added, and the endpoint that received
+  the counts is gone, so a front door that still posts them gets a 404. Feedback a person chooses to
+  send (`quality_feedback`) is kept: it evaluates the response, not the reader.
 - **Client-side only for the person's own work.** Saved resources, practice plans, course position, job
   family and area choice live in the browser. The server keeps no copy.
 - **Logs carry no question text.** Guard instrumentation and timings carry sizes and flags.
@@ -214,6 +219,5 @@ loudly.
 | Item | State |
 |---|---|
 | Reranking A/B | Built behind `ASK_RERANK_BUDGET_MS`. A baseline over 45 live questions exists; the comparison run waits on a no-traffic revision with the budget set. |
-| Migration `0020` | Written, not deployed. It drops the removed answer-cache table, which is still present and empty in the database. |
-| Anonymous page counts | `page_visits`, `page_pulse` and `quality_feedback` hold 14, 1 and 1 rows of counts with no person or session. This sits against the privacy promise as written; see the open decision in `PROGRAM-REQUIREMENTS.md`. |
+| Migrations `0020` and `0021` | Written, not deployed. They drop the removed answer-cache table and the two page-count tables, all still present in the database. |
 | Structured output for Ask | The draft-then-repair chain could be replaced by schema-constrained generation. Gated on measurement, not yet started. |

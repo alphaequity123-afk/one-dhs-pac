@@ -284,6 +284,8 @@ People learn openly only when the learning is their own.
 - **People decide.** A tool or an answer supports a decision. It never replaces the judgment of the
   person or area responsible.
 - **Responses are evaluated; people never are.** No scores. No ranking of people, teams or beliefs.
+- **No counting of what people read.** No count of page visits, not even by month and not even as
+  an anonymous total. Removed 2026-12-09.
 - **The promises are kept, not announced.** No "participation is voluntary", "saved" or "recorded"
   notices in visible text.
 
@@ -318,18 +320,17 @@ These follow one improvement cycle: plan a change, try it, study what happened, 
 - **Accessibility work landed**: 44-pixel touch targets throughout on touch devices, and type set for
   reading rather than for fitting.
 
-## Open decisions
+## Decided
 
-**Anonymous page counts.** The database holds three small tables that count activity without naming
-anyone: `page_visits` (a monthly count of visits per address, per front door), `page_pulse` (counts of
-answers to "How useful was this?") and `quality_feedback` (daily counts by category). They hold 14, 1
-and 1 rows. No person, session or address is recorded.
+**Anonymous page counts are removed.** Ruled 2026-12-09.
 
-This sits against the promise above, which says learning activity is never counted "not even as
-anonymous totals". Both cannot be true as written. It needs one of two rulings:
+Migration `0017` had added monthly counts of page visits and of answers to the optional question "How
+useful was this for your work?". They named nobody and could not be traced to a person. They were
+still counts of which pages people opened, and counting what people read is counting learning, so the
+promise above governs and the counting is gone: the receiving endpoint, the counting modules, the
+owner report section and the two tables, dropped by migration `0021`.
 
-1. **Keep the promise absolute** — remove the counting, as the answer cache was removed.
-2. **Amend the promise** — permit counts of page visits that carry nothing about a person and nothing
-   about learning, and say so plainly here.
-
-Until it is ruled on, the promise as written is the one that governs.
+**The feedback a person chooses to send is not affected.** When someone tells the program a page is
+wrong or unhelpful, that is kept, counted by category and used to fix the content. It evaluates the
+response, not the reader, which is what this program has always permitted. The distinction is the
+line: *what the program did* may be measured; *what a person read* may not.
