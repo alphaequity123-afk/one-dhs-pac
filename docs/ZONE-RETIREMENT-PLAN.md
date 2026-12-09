@@ -1,6 +1,6 @@
 # Zone retirement plan
 
-Date: 2026-12-07. Branch: feat/zone-phase1.
+Date: 2026-12-07. Branch: feat/zone-phase1; phase 2 part A on feat/zone-phase2a (same day).
 
 The shared app serves One DHS and One DSD. Any address it has no page for falls through to the original One DSD app (the zone) through the `fallback` rewrite in `lib/dsd-zone.ts`. A few addresses go to the zone first, before the shared app's own pages (`beforeFiles`): `/one-dsd/amplify/{ideas,co-leads,well-being}`, `/practice/clas*`, `/practice/requirements*`, `/dsd-static/*` and `/dsd-api/ask`.
 
@@ -11,12 +11,30 @@ This plan lists what the zone still serves after Phase 1, how many links in the 
 | Phase | Scope | Link occurrences | In files loaded at run time | Distinct addresses linked | Rough effort |
 |---|---|---:|---:|---:|---|
 | 1 (done on this branch) | Equity Analysis Toolkit pages, equity in practice, community briefs, full culture calendar, About, Site map, charter, structural analysis, working group plan | (treated as shared) | | | done |
-| 2 | Courses, lessons, self-directed courses, readings, library items | 3,459 | 2,282 | 1,052 | 12 to 18 days |
+| 2A (done on feat/zone-phase2a) | Readings, library items, `/c/` and `/resources` redirects | 533 before, 0 after | 346 before, 0 after | 363 before, 0 after | done |
+| 2B | Courses, lessons, self-directed courses | 2,964 | 1,974 | 694 | 10 to 15 days |
 | 3 | Community outreach and HCBS policy library, CLAS, intercultural, cultural intelligence, collections, paths, leadership styles, scenarios, One DSD service pages, Amplify subpages | 433 | 334 | 361 | 12 to 20 days |
 | 4 | Remaining pages, consultant and admin pages, legacy redirects, zone media, switch-off | 84 | 67 | 27 | 10 to 16 days |
-| Total | | 3,976 | 2,683 | 1,440 | 34 to 54 days |
+| Total (at the phase 1 count) | | 3,976 | 2,683 | 1,440 | 34 to 54 days |
 
 "Link occurrences" counts every internal address string in the shared code that would fall through to the zone. "In files loaded at run time" leaves out record files that the shared app never reads (review logs, release notes and editorial records under `data/editorial`, `data/workforce/learning-level-review.json`, `data/trainings/sources/*`). Those record files hold 1,293 of the 3,976 occurrences.
+
+Recounted after phase 2 part A on the same branch state plus part A (same script, see "How the counts were computed"): **4,104 occurrences before part A and 3,574 after** (run time 2,811 to 2,468; distinct addresses 1,487 to 1,125). The before figure is higher than the 3,976 in the table because phase 1 itself added links that still reach the zone (the eight lesson videos, `/library/<id>` links in the toolkit goals data and others). The phase 2B, 3 and 4 rows above are the figures after part A; phase 3 and 4 rows are unchanged except `/practice/clas` (11 occurrences, 3 added by the reading pathways and the service-notice example, shown on One DSD only).
+
+## Phase 2, part A: what moved (2026-12-07)
+
+Done on `feat/zone-phase2a`, for both sites, in the shared layout:
+
+- **Readings.** `/learn/readings` (search by words, subject and collection, 12 per page), `/learn/readings/<id>` for all 304 readings, `/learn/readings/pathways` and `/learn/readings/practice/service-notice`. The pages read `data/readings/reading-collection.json` (copied from the original's `lib/content/reading-collection.json`, keeping only the fields the pages show; three sentences in reading-121 that called the site "this program" were reworded) and `data/readings/reading-connections.json`. Code: `lib/readings/`, `app/learn/readings/`, `components/readings/reading-practice.tsx`. `/learn/readings/reading-068` (withdrawn) opens the list, as in the original.
+- On One DHS, a reading whose "connections to your work" notes were written for Disability Services Division staff (88 of 304) shows "From the Disability Services Division" above those notes. The pathways and the service-notice example leave out the division-only CLAS planning tool on One DHS, and the example is framed for any public service.
+- **Not moved for readings:** the knowledge-graph lists ("where these ideas live", community briefs that suggest the book), owner editing, and the service-notice example video (zone media). "Put an idea into practice" still links to `/courses/<id>`, which the zone serves until part B.
+- **Library items.** All 59 item ids that the shared code links to, and 31 more from the original library, are published resources here. `data/library/legacy-ids.json` (90 items, written by `node scripts/zone/library-redirect-map.mjs` from the generated catalog `data/kb/resources.jsonl`; `--check` reports if it is out of date) maps each id to its `/r/<slug>`. `/library/<id>` and `/resources/<id>` redirect there (`lib/zone-redirects.ts`, used by `next.config.ts`). **90 redirects, 0 ported pages.** An id that is not in the file still falls through to the zone, so nothing that worked before now answers "not found". `/r/` pages already label resources from the Disability Services Division.
+- **Redirects copied from the original** (both sites, temporary 307s): `/c/<id>` and `/c/<id>/<lesson>` to `/courses/...`, `/library/course-<id>` to `/courses/<id>`, `/library/self-directed-<n>` and `/resources/self-directed-<n>` to the self-directed player, `/resources` to `/library` and any other `/resources/<path>` to `/library/<path>`. Courses and the player are still served by the zone until part B.
+- **Menu names.** The main menu's accessible name is "Main menu" (was "Program") and the footer menu's is "Help and information" (was "Help and program information"), on both sites. The page copy tool (`lib/downloads/page-document.ts`) and the print stylesheet recognise both names.
+
+Checked on 2026-12-07: `npx tsc --noEmit` clean; all tests pass under `PAC_UNIT=dsd` and `PAC_UNIT=dhs` (936 each, including `tests/zone-phase2a.test.ts`); production builds for both sites. Each site was started locally (no database, no zone): 26 readings plus the list, pathways and example answered 200 with the right title on both, with the One DHS label on the readings written for division staff; 25 `/library/<id>` and 5 `/resources/<id>` addresses redirected to their `/r/` page; the `/c/`, `/library/course-`, `/library/self-directed-` and `/resources` redirects answered as expected. The link check found no reading or library address that fails on either site. Locally the `/r/` pages say the resource is unavailable, because they need the database.
+
+Decision for the owner: all 304 readings are also published resources (`/r/<slug>`, legacy address `/learn/readings/<id>`). Part A keeps the reading pages as their own pages, as briefed; they could instead redirect to `/r/<slug>` like the library items, which would leave one copy of each reading to edit through `/manage`.
 
 ## Phase 1: what moved and what was left out
 
@@ -80,6 +98,8 @@ The counts in this plan include unit-specific redirects as zone links and mark t
 
 ## Phase 2: courses, readings and library items
 
+Readings, library items and the `/c/` and `/resources` redirects were done in part A (section above). What follows is the original plan; part B is courses, lessons and the self-directed player.
+
 Pages:
 
 | Route | Occurrences | Distinct | Notes |
@@ -87,8 +107,8 @@ Pages:
 | `/courses/[courseId]` | 2,273 | 525 | Includes 274 `/c/<id>` links, which the original redirects to `/courses/<id>`. |
 | `/courses/[courseId]/[lessonId]` | 487 | 162 | Almost all in record files. |
 | `/learning/self-directed/index.html?course=...` | 180 | 1 | Static player in the zone's `public/`. |
-| `/learn/readings/[readingId]` | 320 | 304 | |
-| `/library/[id]` | 192 | 56 | Items named `ja-*`, `lm-*`, `pn-*`, `tool-*` and `ext-*`; 11 links arrive through `/resources/<id>`. |
+| `/learn/readings/[readingId]` | 320 | 304 | Done in part A. |
+| `/library/[id]` | 192 | 56 | Done in part A (redirects). Items named `ja-*`, `lm-*`, `pn-*`, `tool-*` and `ext-*`; 11 links arrive through `/resources/<id>`. |
 | `/library` (via `/resources`), `/learn/self-directed`, `/learn/tribal-referral`, `/images/course-sm/*` | 7 | 4 | |
 
 Library addresses: the shared app has `/library` and `/library/areas/[home]`. Every other `/library/<id>` falls through to the zone. In the original, `/library/[id]` renders `app/resources/[id]/page.tsx`, and `/library/course-<id>` and `/library/self-directed-<n>` are redirects to courses and the self-directed player. `/library/areas` appears once as a link and is a shared page.
@@ -104,7 +124,7 @@ Data and dependencies:
 
 Approach: write lean course, lesson and reading pages in the shared layout that read the course and reading JSON directly. Do not port `editable-surface` or `staff-publications`; in Phase 1 their import closure pulled about 850 files. Use redirects to `/r/<slug>` for courses and library items that already exist as shared resources. Copy the self-directed player and its data to the shared media bucket, not to `public/`.
 
-Effort: courses and lessons 6 to 10 days, readings 2 to 3, library items 2 to 3, self-directed media 1 to 2, link checks 1. About 12 to 18 days.
+Effort: courses and lessons 6 to 10 days, readings 2 to 3, library items 2 to 3, self-directed media 1 to 2, link checks 1. About 12 to 18 days. Readings, library items and the link check are done (part A); part B is about 10 to 15 days.
 
 Risks:
 
@@ -175,7 +195,7 @@ Data and dependencies:
 
 - Consultant and admin pages use the zone's Postgres (consultations, receipts, work records, Ask records: migrations `0011` to `0069`) and the zone's own Ask route (`/dsd-api/ask` is rewritten to it). Owner edit features are dropped; the shared app's equivalent is `/manage/<id>` for `/r/` resources. Before switch-off, export anything in the zone database that the owner wants kept.
 - Videos under `/videos/...` (`equity-outcome-map`, `equity-in-practice`, `equity-toolkit-worked-example`, `explainers`, `end-user-guide`, `practice`): 84 files, 638 MB, in the zone's `public/videos`. Phase 1 pages link to them (paths in `lib/equity-toolkit/media.ts`) and they are not known to be in the shared media bucket. The eight Equity in everyday decisions lesson videos (`/learning/equity-everyday-decisions/0N/`, about 7 MB each, paths in `data/equity-toolkit/everyday-decisions.json`) are in the same position. The shared `/media/` route only accepts keys like `<course>/v<N>/video.mp4`, so they must be uploaded under such keys and the links changed before switch-off.
-- Legacy redirects in the original `next.config.ts` that should be copied to the shared `next.config.ts` (only those whose target exists by then): `/c/:id`, `/c/:id/:lesson`, `/ci/:id`, `/library/course-:id`, `/library/self-directed-:n` and `/resources/self-directed-:n`, `/resources` and `/resources/:path*`, the seven Tribal course addresses to `/learn/tribal-referral`, two retired course addresses, `/learn/readings/reading-068`, `/journeys`, `/paths`, `/paths/:id`, `/guided-start`, `/orientation`, `/learn/{orientation,foundations,intercultural-practice,application,systems-practice,leadership-continuity}`, `/blueprint`, `/contribute`, `/professional-support`, `/toolkit-studio`, `/one-dsd/team/learning-lab`, `/practice/{audit,evals,orchestrator,queue,registry,research,resources,review}` and `/one-dsd-team` (drop these with the consultant pages), and the 89 entries in `config/legacy-course-data-redirects.json` (old self-directed data file names).
+- Legacy redirects in the original `next.config.ts` that should be copied to the shared `next.config.ts` (only those whose target exists by then; `/c/:id`, `/c/:id/:lesson`, `/library/course-:id`, `/library/self-directed-:n`, `/resources/self-directed-:n`, `/resources`, `/resources/:path*` and `/learn/readings/reading-068` were copied in phase 2 part A): `/ci/:id`, the seven Tribal course addresses to `/learn/tribal-referral`, two retired course addresses, `/journeys`, `/paths`, `/paths/:id`, `/guided-start`, `/orientation`, `/learn/{orientation,foundations,intercultural-practice,application,systems-practice,leadership-continuity}`, `/blueprint`, `/contribute`, `/professional-support`, `/toolkit-studio`, `/one-dsd/team/learning-lab`, `/practice/{audit,evals,orchestrator,queue,registry,research,resources,review}` and `/one-dsd-team` (drop these with the consultant pages), and the 89 entries in `config/legacy-course-data-redirects.json` (old self-directed data file names).
 - The original also redirects every request to its old Railway address that does not come through the front door to the current site (`has host` rule). That stops mattering once the zone is off.
 
 Effort: small content pages 3 to 4 days, planning worksheets 2, equity review and director toolkit 2 to 4 (or redirects to the toolkit), redirects 1, video upload and link changes 1 to 2, database export 1, switch-off and monitoring 1 to 2. About 10 to 16 days.
@@ -185,6 +205,22 @@ Risks:
 - `/practice/clas` and `/practice/requirements` are interactive worksheets; check whether they save anything before rewriting.
 - Dropping consultant pages removes owner tools that have no shared equivalent; confirm with the owner first.
 - Anything the zone database holds that is not exported is lost at switch-off.
+
+## Checking links
+
+`scripts/check-zone-links.mjs` requests every internal address the shared code links to against a running site and reports which ones do not answer 200 and which ones the zone still serves.
+
+```
+node scripts/check-zone-links.mjs --base http://localhost:8931 --unit dsd
+node scripts/check-zone-links.mjs --base https://<site> --unit dhs --only library --json dhs-links.json
+node scripts/check-zone-links.mjs --list            # only list the addresses, no requests
+```
+
+- It collects links as this plan counts them (app, components, lib and data, not `data/kb`, tests, docs or public). Addresses with a dynamic part are skipped, and it never requests `/api`, `/dsd-api`, `/ask`, `/manage`, `/login`, `/logout` or `/owner`, so it never calls Ask or a paid service.
+- Pages are fetched with GET (to see which app answered), files with HEAD. Redirects are followed on the same site, up to 6 steps.
+- A page is counted as the zone's when it carries the original app's header (`class="agency-practice-header"` or `class="dsd-header"`); this application's pages carry `id="site-nav"`. A file is this application's when it is in `public/` or answered by a `route.ts` here.
+- `--unit` is checked against the home page title. Run it once per site. On a local build without `DHS_DSD_ZONE_ORIGIN`, every zone address answers 404, so a local run lists exactly what still depends on the zone. In Git Bash, pass `--only library` rather than `--only /library`.
+- Use it for step 1 and step 7 of the switch-off below.
 
 ## How the counts were computed
 

@@ -59,7 +59,7 @@ function find(node: Node, test: (node: Node) => boolean): Node | null {
 function dropped(node: Node): boolean {
   const a = node.attrs;
   return DROP_TAGS.has(node.tag) || "hidden" in a || a["aria-hidden"] === "true" || DROP_CLASS.test(a.class ?? "") || a.id === "page-ask" || "data-ask-panel" in a || "data-resource-download" in a || "data-no-copy" in a
-    || /^(?:Download|Improve this application|Program|Breadcrumb)/i.test(a["aria-label"] ?? "") || a.role === "navigation" || a.role === "search" || a.role === "dialog";
+    || /^(?:Download|Improve this application|Main menu|Program|Breadcrumb)/i.test(a["aria-label"] ?? "") || a.role === "navigation" || a.role === "search" || a.role === "dialog";
 }
 
 function textOf(node: Node | string): string {

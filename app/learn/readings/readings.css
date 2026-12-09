@@ -1,0 +1,24 @@
+/* Readings (moved from the original One DSD app, 2026-12-07). Uses the shared layout; only list and filter styles here. */
+.readings-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.5rem 0; padding: 1rem 0; border-block: 1px solid var(--line); }
+.readings-filters label { display: grid; gap: .4rem; font-weight: 600; flex: 1; min-width: 12rem; }
+.readings-filters input, .readings-filters select { box-sizing: border-box; width: 100%; min-height: 44px; padding: .6rem; border: 1px solid #637f90; border-radius: .3rem; background: #fff; font: inherit; }
+.readings-filters button { min-height: 44px; }
+.readings-list { list-style: none; padding: 0; margin: 0; }
+.readings-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); max-width: 52rem; }
+.readings-list h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.readings-list p { margin: .25rem 0; }
+.readings-pager { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1.5rem 0; }
+.reading-article details { border-block: 1px solid var(--line); padding: .8rem 0; margin: 1.2rem 0; }
+.reading-article summary { font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.reading-article ul, .reading-article ol { padding-left: 1.4rem; }
+.reading-article li { margin: .5rem 0; }
+.reading-path { margin: 1.5rem 0; padding: 1.2rem; border: 1px solid var(--line); border-left: 5px solid var(--blue, #003865); }
+.reading-path h2 { margin-top: 0; }
+.reading-links { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; list-style: none; padding: 0 !important; }
+@media print { .readings-filters, .readings-pager { display: none; } .reading-article details { display: block; } }
+.reading-choices { border: 0; padding: 0; margin: 0; }
+.reading-choices legend { font-weight: 600; }
+.reading-choices label { display: flex; gap: .75rem; align-items: baseline; padding: .7rem 0; cursor: pointer; }
+.reading-feedback { padding: 1rem; border-left: 4px solid var(--blue, #003865); background: #f4f7f9; }
+.reading-reflection { display: block; width: 100%; box-sizing: border-box; padding: .8rem; border: 1px solid #637f90; border-radius: .3rem; font: inherit; }
+.reading-downloads summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
