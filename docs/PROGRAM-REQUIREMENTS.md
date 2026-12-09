@@ -32,7 +32,7 @@ same path.
 |---|---|---|
 | Who it is written for | The Disability Services Division | Every DHS administration and job family |
 | Catalog | The full catalog | The full catalog |
-| Worked examples | Disability services work | Drawn from the Disability Services Division, and labelled as such |
+| Worked examples | Disability services work | Drawn from the Disability Services Division, and labeled as such |
 | Built from | The same code | The same code |
 
 Both applications are built from one set of code and one catalog. A fix made once reaches both. What
