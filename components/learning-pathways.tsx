@@ -13,6 +13,6 @@ export function LearningPathways({ family }: { family?: string | null }) {
       <h3><Link href={learningHref({ family, task: path.id })}>{path.title}</Link></h3>
       <p>{path.summary}</p><span className="meta">{path.steps.length} courses and a guided practice</span>
     </li>)}</ul>
-    {family ? <p><Link href="/learn#tasks">Explore tasks across all roles</Link></p> : null}
+    {family ? <p><Link href={byUnit({ dsd: "/learn?view=task#tasks", dhs: "/learn#tasks" })}>Explore tasks across all roles</Link></p> : null}
   </section>;
 }

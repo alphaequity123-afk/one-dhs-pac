@@ -69,6 +69,9 @@ const nextConfig: NextConfig = {
         { source: "/learn/collections", destination: "/learn#find-courses", permanent: false },
         { source: "/collections", destination: "/learn#find-courses", permanent: false },
         { source: "/courses", destination: "/learn?browse=all", permanent: false },
+        ...["assertive-communication", "intercultural-communication-conflict-and-belonging"].map(slug => ({
+          source: "/courses/" + slug, destination: "/r/" + slug, permanent: false,
+        })),
       ] : []),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
