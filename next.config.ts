@@ -7,6 +7,7 @@ import image4k from "./lib/image-4k-map.json";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  ...(process.env.NODE_ENV === "development" ? { allowedDevOrigins: ["127.0.0.1"] } : {}),
   experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,
   // One codebase, two applications: PAC_UNIT (dhs or dsd) is fixed when the application is built, and passed to the

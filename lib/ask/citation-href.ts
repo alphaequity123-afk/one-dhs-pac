@@ -9,6 +9,7 @@ export const isEquityPolicyCitation = (slug: string) => slug === DHS_EQUITY_POLI
 
 /** The database summary can predate the current policy reading. Link staff to the published document. */
 export function askCitationHref(citation: { slug: string; sourceUrl?: string | null }): string {
+  if (citation.slug === "site-understanding-into-action") return "/understanding-into-action";
   // A web source found for this answer opens the page it came from.
   if (isWebCitation(citation) || isResearchCitation(citation)) return citation.sourceUrl!;
   if (!isEquityPolicyCitation(citation.slug)) return `/r/${citation.slug}`;

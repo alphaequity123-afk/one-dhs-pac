@@ -1,6 +1,7 @@
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
 import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { responseShape, retrievalQuestion } from "./response-shape";
+import { understandingIntoActionAnswer } from "./understanding-into-action";
 import "server-only";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
 import { answerFailedNotice } from "./answer-failed";
@@ -81,6 +82,12 @@ export function screenContext(screen: AskScreen | undefined): string {
 }
 
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
+  const frameworkAnswer = !options.attachment && !history.length ? understandingIntoActionAnswer(question) : null;
+  if (frameworkAnswer) {
+    const started = Date.now();
+    onProgress?.({ type: "text", delta: frameworkAnswer });
+    return finish(question, { answer: frameworkAnswer, citations: [{ n: 1, passageId: null, slug: "site-understanding-into-action", title: "Understanding into Action", parentTitle: null, excerpt: "Seven principles for applying cultural understanding in everyday work.", sourceUrl: null }], outcome: "answered", related: [], followUps: [], timings: {}, retrieved: 0 }, started, [], options.family ?? null);
+  }
   const family = options.family ?? null;
   const area = options.area ?? null;
   if (options.attachment && !aiConfigured()) throw new Error('Attachment analysis is unavailable');
