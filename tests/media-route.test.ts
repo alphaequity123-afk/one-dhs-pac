@@ -11,6 +11,34 @@ function configure() {
 const get = (path: string[]) => GET(new Request("http://test.local/media/" + path.join("/")), { params: Promise.resolve({ path }) });
 
 describe("course media route", () => {
+  const welcome = ["one-dsd-welcome", "v1", "video.mp4"];
+  function googleVideo(response: Response) {
+    vi.stubEnv("GOOGLE_DSD_WELCOME_BUCKET", "welcome-only");
+    const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ access_token: "test-token" })).mockResolvedValueOnce(response);
+    vi.stubGlobal("fetch", fetcher);
+    return fetcher;
+  }
+  it.each(["bytes=8388608-", "bytes=8388608-2725313030"])("bounds a long welcome-video range (%s) and follows client cancellation", async range => {
+    const fetcher = googleVideo(new Response("part", { status: 206, headers: { "Content-Range": "bytes 8388608-16777215/2725313031" } }));
+    const request = new Request("https://example.org/media/" + welcome.join("/"), { headers: { Range: range } });
+    const response = await GET(request, { params: Promise.resolve({ path: welcome }) });
+    expect(fetcher.mock.calls[1][1].headers.Range).toBe("bytes=8388608-16777215");
+    expect(fetcher.mock.calls[1][1].signal).toBe(request.signal);
+    expect(response.headers.get("Content-Range")).toBe("bytes 8388608-16777215/2725313031");
+  });
+  it("streams a full Google welcome-video download without a fixed response length", async () => {
+    googleVideo(new Response("movie", { headers: { "Content-Length": "5", "Content-Type": "video/mp4" } }));
+    const response = await get(welcome);
+    expect(response.status).toBe(200);
+    expect(response.headers.has("content-length")).toBe(false);
+    expect(await response.text()).toBe("movie");
+  });
+  it("preserves the file size on a seek beyond the end", async () => {
+    googleVideo(new Response(null, { status: 416, headers: { "Content-Range": "bytes */2725313031" } }));
+    const response = await GET(new Request("https://example.org/media/" + welcome.join("/"), { headers: { Range: "bytes=9000000000-" } }), { params: Promise.resolve({ path: welcome }) });
+    expect(response.status).toBe(416);
+    expect(response.headers.get("content-range")).toBe("bytes */2725313031");
+  });
   it("uses the dedicated Google bucket for the welcome video and preserves seeking", async () => {
     vi.stubEnv("GOOGLE_DSD_WELCOME_BUCKET", "welcome-only");
     const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
