@@ -1,5 +1,9 @@
 type Candidate = { passageId: number; title: string; parentTitle: string | null; content: string; sourceUrl: string | null };
 
+export function asksForProgramSource(question: string) {
+  return /^(?:which|what) (?:official |program )?(?:source|manual|document) (?:can|should|could) I (?:check|consult|read|open|review)\b/i.test(question.trim());
+}
+
 function words(text: string) {
   return " " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
 }

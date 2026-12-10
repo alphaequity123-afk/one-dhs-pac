@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { programReading } from "../lib/ask/program-evidence";
+import { asksForProgramSource, programReading } from "../lib/ask/program-evidence";
 import { decisions, PROGRAMS } from "../lib/staff-decisions";
 import { decisionForQuestion, practiceRecommendation } from "../lib/ask/decision-guidance";
 import { LEARNING_PATHS } from "../lib/learning/paths";
@@ -23,6 +23,8 @@ describe("staff decision comparison", () => {
     expect(programReading("Community Access for Disability Inclusion Waiver (CADI)", [p])).toBe(p);
     expect(programReading("MA", [{ ...p, content: "mandate" }])).toBeUndefined();
     expect(programReading("CADI", [{ ...p, sourceUrl: null }])).toBeUndefined();
+    expect(asksForProgramSource("What source can I check before revising a notice?")).toBe(true);
+    expect(asksForProgramSource("Compare the two sources and propose a change.")).toBe(false);
   });
   it("keeps unrelated questions direct and separates the two sets of program suggestions", () => {
     expect(decisionForQuestion("Where are the books?", "unknown")).toBeUndefined();

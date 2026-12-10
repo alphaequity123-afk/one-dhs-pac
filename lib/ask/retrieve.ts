@@ -3,7 +3,6 @@ import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
 import { discoverySearchText } from "../discovery/catalog";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
-import { currentUnit } from "@/lib/unit";
 import { WATER_COURSE_SQL } from "@/lib/kb/staff-visibility";
 import "server-only";
 import { practiceEvidence } from "../dsd-practice/resources";
@@ -58,7 +57,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   }>>`
     select s.passage_id, s.resource_id, s.score, s.keyword_rank, s.semantic_rank,
            r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url,
-           case when ${currentUnit().id === "dsd"} and r.kind = 'dsd_policy' and r.source_url is null then r.body end as attributed_body, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
+           case when r.kind = 'dsd_policy' and r.source_url is null then r.body end as attributed_body, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
     from search_passages(${options.keywordMode === "all" ? keywordQuery(discoverySearchText(question)).replaceAll(" | ", " & ") : keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
                          ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text) s
     join passages p on p.id = s.passage_id
