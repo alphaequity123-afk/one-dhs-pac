@@ -9,7 +9,9 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
   const { path } = await ctx.params;
   const key = mediaKey(path);
   if (!key) return new NextResponse("Not found", { status: 404 });
-  const googleBucket = process.env.GOOGLE_MEDIA_BUCKET;
+  const googleBucket = key === "one-dsd-welcome/v1/video.mp4"
+    ? process.env.GOOGLE_DSD_WELCOME_BUCKET || process.env.GOOGLE_MEDIA_BUCKET
+    : process.env.GOOGLE_MEDIA_BUCKET;
   if (googleBucket) {
     try {
       const metadata = await fetch("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token", {

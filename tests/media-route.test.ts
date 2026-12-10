@@ -11,6 +11,18 @@ function configure() {
 const get = (path: string[]) => GET(new Request("http://test.local/media/" + path.join("/")), { params: Promise.resolve({ path }) });
 
 describe("course media route", () => {
+  it("uses the dedicated Google bucket for the welcome video and preserves seeking", async () => {
+    vi.stubEnv("GOOGLE_DSD_WELCOME_BUCKET", "welcome-only");
+    const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
+      .mockResolvedValueOnce(new Response("clip", { status: 206, headers: { "content-range": "bytes 0-3/100" } }));
+    vi.stubGlobal("fetch", fetcher);
+    const path = ["one-dsd-welcome", "v1", "video.mp4"];
+    const response = await GET(new Request("http://test.local/media/one-dsd-welcome/v1/video.mp4", { headers: { Range: "bytes=0-3" } }), { params: Promise.resolve({ path }) });
+    expect(response.status).toBe(206);
+    expect(response.headers.get("content-range")).toBe("bytes 0-3/100");
+    expect(fetcher.mock.calls[1][0]).toContain("/b/welcome-only/");
+    expect(fetcher.mock.calls[1][1].headers.Range).toBe("bytes=0-3");
+  });
   it("returns captions read from the bucket", async () => {
     configure();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("WEBVTT\n")));

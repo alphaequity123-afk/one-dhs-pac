@@ -260,6 +260,14 @@ html body .site-header .utilities { display: flex; flex: none; align-items: cent
 html body .site-header .utilities .tool { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 64px; height: 64px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 1px solid #b9cddd; border-radius: 50% !important; background: transparent; color: #fff; font: inherit; font-size: .9rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; }
 html body .site-header .utilities .tool:hover, html body .site-header .utilities .menu-button[aria-expanded="true"] { background: #fff; border-color: #fff; color: #003865; }
 html body .site-header .utilities .menu-button { display: none; }
+html body .site-header[data-unit="dsd"] .utilities .menu-button { display:inline-flex; }
+html body .site-header[data-unit="dsd"] .nav:not(.is-open) { display:none!important; }
+.dsd-quick-nav ul {display:flex;flex-wrap:nowrap;align-items:center;gap:16px;overflow:hidden;list-style:none;margin:0 auto;padding:8px 20px}
+.dsd-quick-nav li {flex:none}
+.dsd-quick-nav a {color:white;text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
+@media (max-width:850px){.dsd-quick-nav .dsd-quick-5,.dsd-quick-nav .dsd-quick-4{display:none}}
+@media (max-width:600px){.dsd-quick-nav .dsd-quick-3{display:none}}
+@media (max-width:420px){.dsd-quick-nav .dsd-quick-1{display:none}}
 html body .site-header :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 html body .site-header .nav { background: transparent; border-top: 0; }
 html body .site-header .nav ul { max-width: 1040px; margin-inline: auto; padding-inline: 20px; box-sizing: border-box; }

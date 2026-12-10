@@ -7,6 +7,7 @@ import { getStyle, styleHref } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 import { LandingActions } from "@/components/landing-actions";
 import { finderTasks } from "@/lib/task-finder";
+import { DsdWelcomeVideo } from "@/components/dsd-welcome-video";
 
 export const dynamic = "force-dynamic";
 
@@ -50,7 +51,7 @@ export default function HomePage() {
     {/* Owner, 2026-12-05: the whole team photo, with the title beside it on silver-gray (styles in home.css). */}
     <section className="home-hero pac-fullhero" aria-labelledby="home-title">
       <div className="pac-fullhero-photo">
-        {heroImage}
+        {unit.id === "dsd" ? <DsdWelcomeVideo /> : heroImage}
         <div className="pac-fullhero-title">
           <h1 id="home-title">People, Access and Culture</h1>
           <p className="home-tagline">A place to learn, plan and act.</p>

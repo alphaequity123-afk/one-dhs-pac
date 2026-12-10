@@ -233,6 +233,17 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
    over it, which hid the bottom of the picture. Phones stack the photo above the text. */
 .od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#eef2f6;border-bottom:0}
 .od .pac-fullhero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;object-fit:contain}
+.od .dsd-welcome-media{width:85%;height:auto;aspect-ratio:auto;justify-self:center;background:#e8ebed}
+.dsd-welcome-bar{position:relative;text-align:center;color:#12395c;padding:5px 12px;font-weight:600}
+.dsd-welcome-bar details{position:absolute;top:0;left:0;z-index:4;background:#e8ebed;text-align:left;padding:5px 12px;font-size:.85rem}
+.dsd-welcome-bar summary{cursor:pointer}
+.dsd-welcome-transcript{max-height:20rem;max-width:min(28rem,85vw);overflow:auto;white-space:pre-wrap;font-weight:400;padding:8px}
+.dsd-welcome-frame{position:relative}
+.dsd-welcome-frame video{display:block;width:100%;height:auto}
+.dsd-avatar-label{position:absolute;bottom:3px;left:12px;color:#fff;font-size:9px!important;text-shadow:0 1px 3px #000;pointer-events:none}
+.dsd-welcome-play{position:absolute;top:87%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border:2px solid #fff;border-radius:50%;background:#0a3b60e8;color:#fff;font-size:10px;font-weight:600;cursor:pointer}
+.dsd-welcome-close{position:absolute;right:3px;top:2px;border:1px solid #fff;border-radius:20px;background:#0a3b60e8;color:#fff;padding:6px 10px;cursor:pointer}
+.dsd-welcome-captions{height:5.5em;box-sizing:border-box;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center;color:#12395c;padding:8px}
 .od .pac-fullhero-title{padding:20px 20px 0}
 .od .pac-fullhero-lead{padding:14px 20px 24px}
 .od .pac-fullhero h1{color:var(--r-navy);margin:0;font-size:clamp(2rem,3.2vw,2.7rem);font-weight:600;line-height:1.1}
@@ -246,6 +257,8 @@ html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .pac-fu
   .od .pac-fullhero{display:grid;grid-template-columns:minmax(300px,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:40px;padding-left:max(24px,calc((100% - 1280px)/2 + 32px))}
   .od .pac-fullhero-photo{display:contents}
   .od .pac-fullhero-image{grid-column:2;grid-row:1 / -1;width:auto;height:min(calc(100svh - 172px), calc(62vw * 2 / 3))}
+  .od[data-unit="dsd"] .pac-fullhero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding-right:24px}
+  .od .dsd-welcome-media{width:100%;height:auto;min-width:0;align-self:center}
   .od .pac-fullhero-title{grid-column:1;grid-row:2;padding:0}
   .od .pac-fullhero-lead{grid-column:1;grid-row:3;padding:14px 0 0}
 }
