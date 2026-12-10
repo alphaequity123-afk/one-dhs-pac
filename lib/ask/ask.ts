@@ -1,3 +1,7 @@
+import { namedResource, requestedResourceTitle } from "../kb/named-resource";
+import { unitId } from "../unit";
+import { knowledgeDestination } from "../kb/knowledge-destinations";
+import { uniqueEvidence, SOURCE_USE_GUIDANCE, requestsRequirement } from "./passage-selection";
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
 import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { responseShape, retrievalQuestion } from "./response-shape";
@@ -82,6 +86,29 @@ export function screenContext(screen: AskScreen | undefined): string {
 }
 
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
+  const dsd = unitId() === "dsd";
+  const destination = dsd && !options.attachment && !history.length ? knowledgeDestination(question) : undefined;
+  if (destination) {
+    const started = Date.now();
+    const answer = `Open ${destination.title}. ${destination.description} [1]`;
+    onProgress?.({type: "text", delta: answer});
+    return { answer, citations: [{n: 1, passageId: null, slug: "site-destination-" + destination.id,
+      title: destination.title, parentTitle: null, excerpt: destination.description, sourceUrl: null}],
+      outcome: "answered", retrieved: 0, related: [], followUps: [], timings: {directory_lookup: 1, total_ms: Date.now() - started} };
+  }
+  const title = dsd && !options.attachment && !history.length && !options.learningTopic && !options.leadershipModule
+    ? requestedResourceTitle(question) : undefined;
+  if (title) {
+    const started = Date.now();
+    const resource = await namedResource(title).catch(() => null);
+    if (resource) {
+      const answer = `Open ${resource.title}${resource.parent_title ? " in " + resource.parent_title : ""}. [1]`;
+      onProgress?.({type: "text", delta: answer});
+      return {answer, citations: [{n: 1, passageId: null, slug: resource.slug, title: resource.title, parentTitle: resource.parent_title,
+        excerpt: resource.title, sourceUrl: null}], outcome: "answered", retrieved: 1, related: [], followUps: [],
+        timings: {exact_title_lookup: 1, total_ms: Date.now() - started}};
+    }
+  }
   const frameworkAnswer = !options.attachment && !history.length ? understandingIntoActionAnswer(question) : null;
   if (frameworkAnswer) {
     const started = Date.now();
@@ -141,6 +168,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     : history;
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
+    dsd ? SOURCE_USE_GUIDANCE : "",
     policyPracticeGuidance(policyContext),
     requester ? ownershipGuidance(requester) : "",
     policy ? scopeGuidance(scope) : "",
@@ -156,7 +184,11 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
   const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => {
     Object.assign(timings, found.timings);
-    return filterPolicyPassages(found.passages, policy);
+    const eligible = filterPolicyPassages(found.passages, policy);
+    if (!dsd) return eligible;
+    const distinct = uniqueEvidence(eligible);
+    timings.duplicate_candidates_removed = eligible.length - distinct.length;
+    return distinct;
   }, error => { console.error("search failed; answering without the library", error); return []; });
   mark("search_ms", t);
   const [web, research] = await Promise.all([
@@ -171,6 +203,11 @@ export async function ask(question: string, history: Array<{ question: string; a
   const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE : "";
   // A person who asks always gets an answer in words. With nothing in the library, on the web or in published research, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length && !research.length) {
+    if (dsd && !options.attachment && !screen && requestsRequirement(policyContext)) {
+      const answer = "I could not verify that requirement from the available sources. Which policy or program document applies to this situation? Share its title or the relevant section so we can check the wording and scope.";
+      onProgress?.({type: "text", delta: answer});
+      return finish(question, {answer, citations: [], outcome: "no_evidence", retrieved: 0, related: [], followUps: [], timings}, started, [], family);
+    }
     t = Date.now();
     const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
     general.answer = applyCaseFacts(general.answer);

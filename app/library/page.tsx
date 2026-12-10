@@ -1,5 +1,5 @@
 import { PageBand } from "@/components/page-band";
-import { byUnit } from "@/lib/unit";
+import { byUnit, unitId } from "@/lib/unit";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -65,14 +65,14 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   </nav> : null;
 
   const landing = !query && !selected;
-  const groups = groupLibraryCollections(collections);
+  const groups = groupLibraryCollections(collections, unitId());
   return <div className={`shell${landing ? " library-landing" : ""}`}>
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.", dsd: "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
     {landing ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
-    <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>
+    {unitId() !== "dsd" ? <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p> : null}
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>
       {landing ? <><h2>Search the Library</h2><p id="library-search-help">Search for a question, a subject or a resource you want to return to.</p></> : null}
       {includeReferences ? <input type="hidden" name="scope" value="all" /> : null}
@@ -102,7 +102,16 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       </li>)}</ul>
       {pagination}
     </section> : <>
-      <section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Start with the purpose of your work. Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section><h2 id="library-collections-title">Browse collections</h2>
+      {unitId() === "dsd" ? <section aria-labelledby="library-format-title">
+        <h2 id="library-format-title">Find a format</h2>
+        <ul className="library-groups-nav">
+          <li><Link href="/library/formats/job-aids">Job aids and checklists</Link></li>
+          <li><Link href="/library/formats/reflections">Reflection activities</Link></li>
+          <li><Link href="/audio-library">Recordings and transcripts</Link></li>
+          <li><Link href="/library?collection=reading-collection">Books and reading summaries</Link></li>
+        </ul>
+      </section> : null}
+      <section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Start with the purpose of your work. Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section><h2 id="library-collections-title">{unitId() === "dsd" ? "Browse by task" : "Browse collections"}</h2>
       <nav className="library-groups-nav" aria-label="Collection groups">{groups.map(group => <a key={group.id} href={`#library-${group.id}`}>{group.title}</a>)}</nav>
       {groups.map(group => <section className="library-group" key={group.id} id={`library-${group.id}`} aria-labelledby={`library-${group.id}-title`}>
         <h3 id={`library-${group.id}-title`}>{group.title}</h3>

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { deepCourse } from "@/lib/leadership/deep";
 import { developmentResourceHref } from "@/lib/kb/development-resources";
-import { leadershipCourseHref } from "@/lib/kb/leadership-resources";
+import { leadershipCourseHref } from "@/lib/leadership/course-href";
 import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource, publishedChildren, publishedChildrenWithText } from "@/lib/kb/resources";
 import { currentOwner } from "@/lib/auth";

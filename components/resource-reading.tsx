@@ -53,6 +53,7 @@ const divider = (row: string[]) => row.every(value => /^:?-{3,}:?$/.test(value))
 
 export function ResourceReading({ paragraphs, internalLinks = {}, resourceSlug }: { paragraphs: string[]; internalLinks?: Record<string, string>; resourceSlug?: string }) {
   const output: ReactNode[] = [];
+  const sectionIds = new Set<string>();
   for (let index = 0; index < paragraphs.length; index++) {
     const paragraph = paragraphs[index], key = index;
     if (paragraph.trim() === practiceNotice.notice) {
@@ -90,7 +91,12 @@ export function ResourceReading({ paragraphs, internalLinks = {}, resourceSlug }
       output.push(<Heading key={key}>{linkedText(heading[2], internalLinks)}</Heading>);
       continue;
     }
-    if (SECTION_LABELS.has(paragraph.trim())) { output.push(<h2 key={key}>{paragraph}</h2>); continue; }
+    if (SECTION_LABELS.has(paragraph.trim())) {
+      const name = paragraph.trim() === "Job aid" ? "job-aid" : paragraph.trim() === "Practice and reflection" ? "practice-and-reflection" : "";
+      output.push(<h2 key={key} id={name && !sectionIds.has(name) ? name : undefined}>{paragraph}</h2>);
+      sectionIds.add(name);
+      continue;
+    }
     const lines = paragraph.trim().split("\n");
     if (lines.every(line => /^[-*•]\s+/.test(line))) {
       output.push(<ul key={key}>{lines.map((line, i) => <li key={i}>{linkedText(line.replace(/^[-*•]\s+/, ""), internalLinks)}</li>)}</ul>);

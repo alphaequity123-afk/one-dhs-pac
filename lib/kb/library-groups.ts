@@ -1,3 +1,5 @@
+import dsdPurposes from "../../data/discovery/dsd-collection-purposes.json";
+
 export const LIBRARY_GROUPS = [
   { id: "learning", title: "Learning and development", collections: ["courses", "interactive-training", "leading-others", "leadership-learning", "cultural-intelligence", "curricula-clas-and-other-lessons", "curricula-water-we-swim-in-self-directed"] },
   { id: "tools", title: "Policies and practical tools", collections: ["staff-library", "disability-services-policies", "equity-policy-and-framework", "equity-data"] },
@@ -25,9 +27,10 @@ export const COLLECTION_DESCRIPTIONS: Record<string, string> = {
   "reading-collection": "Browse books and reading summaries that offer perspectives on culture, identity and equity.",
 };
 
-export function groupLibraryCollections<T extends { id: string }>(collections: T[]) {
+export function groupLibraryCollections<T extends { id: string }>(collections: T[], unit: "dhs" | "dsd" = "dhs") {
   const assigned = new Set<string>();
-  const groups = LIBRARY_GROUPS.map(group => ({
+  const purposes = unit === "dsd" ? dsdPurposes : LIBRARY_GROUPS;
+  const groups = purposes.map(group => ({
     id: group.id, title: group.title,
     collections: group.collections.flatMap(id => {
       const collection = collections.find(item => item.id === id);

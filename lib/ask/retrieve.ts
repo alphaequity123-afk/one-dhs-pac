@@ -1,3 +1,4 @@
+import { attributedPolicySource } from "../kb/attributed-source";
 import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
 import { discoverySearchText } from "../discovery/catalog";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
@@ -53,10 +54,11 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   const databaseStarted = performance.now();
   const rows = await db<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;
-    slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string; primary_home: string | null; topic_tags: string[] | null; provenance_type: string | null;
+    slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; attributed_body: string | null; heading: string; content: string; primary_home: string | null; topic_tags: string[] | null; provenance_type: string | null;
   }>>`
     select s.passage_id, s.resource_id, s.score, s.keyword_rank, s.semantic_rank,
-           r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
+           r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url,
+           case when ${currentUnit().id === "dsd"} and r.kind = 'dsd_policy' and r.source_url is null then r.body end as attributed_body, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
     from search_passages(${options.keywordMode === "all" ? keywordQuery(discoverySearchText(question)).replaceAll(" | ", " & ") : keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
                          ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text) s
     join passages p on p.id = s.passage_id
@@ -71,7 +73,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
     passages: [...(!options.collections?.length && !options.tiers?.length ? [...workplaceEvidence(question), ...practiceEvidence(question)] : []), ...rows.map(row => ({
       passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
-      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" · "), content: repairSourceLinks(row.content),
+      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url ?? attributedPolicySource(row.kind, row.attributed_body ?? "")), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" · "), content: repairSourceLinks(row.content),
       score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
     })).map(revisedEvidence)].filter((hit,index,all)=>all.findIndex(other=>other.slug===hit.slug&&other.content===hit.content)===index).slice(0, options.limit ?? 40),
   };

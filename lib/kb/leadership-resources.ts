@@ -1,3 +1,4 @@
+import { leadershipCourseHref } from "../leadership/course-href.ts";
 import { readFileSync } from "node:fs";
 import type { ImportResource } from "../../scripts/kb/build-import.ts";
 
@@ -12,7 +13,7 @@ type DeepCourseText = {
   sources: { title: string; authors: string; year: number; url: string }[];
 };
 
-export const leadershipCourseHref = (id: string) => `/learn/leadership/courses/${id}`;
+export { leadershipCourseHref } from "../leadership/course-href.ts";
 
 /** Each research-based leadership course as one searchable record, so Ask can draw on it and link to it. */
 export function leadershipResources(file = new URL("../leadership/deep/courses.json", import.meta.url)): ImportResource[] {
