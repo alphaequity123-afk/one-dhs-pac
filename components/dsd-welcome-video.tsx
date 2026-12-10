@@ -18,12 +18,23 @@ export function DsdWelcomeVideo() {
     if (video.current) { video.current.pause(); video.current.load(); }
     setCaption(""); setStarted(false);
   };
+  // If the video cannot start, take the title card away and leave the player's own controls in view,
+  // so the viewer sees the poster and a working Play control instead of a blank frame.
+  const showPlayerInstead = (generation: number) => {
+    if (generation !== playbackGeneration.current) return;
+    clearTimers(); setIntro(false); setFading(false); setStarted(true);
+  };
   const begin = () => {
-    playbackGeneration.current++; clearTimers(); setIntro(true); setFading(false);
-    timers.current.push(window.setTimeout(() => setFading(true), 2000));
+    const generation = ++playbackGeneration.current;
+    clearTimers(); setIntro(true); setFading(false);
+    // Start buffering while the title card is on screen so the first frame is ready when the card leaves.
+    const player = video.current;
+    if (player) { player.preload = "auto"; player.load(); }
     timers.current.push(window.setTimeout(() => {
-      void video.current?.play().catch(() => { setIntro(false); setFading(false); });
-    }, 2400));
+      void video.current?.play().catch(() => showPlayerInstead(generation));
+    }, 2000));
+    // The card stays up until a real frame is drawn (see revealVideoFrame). If that never happens, stop waiting.
+    timers.current.push(window.setTimeout(() => showPlayerInstead(generation), 15000));
   };
   const activateCaptions = () => {
     const track = video.current?.textTracks[0];
@@ -35,8 +46,13 @@ export function DsdWelcomeVideo() {
     const player = video.current;
     if (!player) return;
     const generation = playbackGeneration.current;
+    // The video is already showing its first frame underneath, so fading the card reveals the picture, never black.
     const reveal = () => {
-      if (generation === playbackGeneration.current) { setIntro(false); setFading(false); }
+      if (generation !== playbackGeneration.current) return;
+      clearTimers(); setFading(true);
+      timers.current.push(window.setTimeout(() => {
+        if (generation === playbackGeneration.current) { setIntro(false); setFading(false); }
+      }, 400));
     };
     if (typeof player.requestVideoFrameCallback === "function") player.requestVideoFrameCallback(reveal);
     else window.requestAnimationFrame(reveal);
@@ -44,7 +60,7 @@ export function DsdWelcomeVideo() {
   return <div className="dsd-welcome-media pac-fullhero-image">
     <div className="dsd-welcome-bar"><details><summary>Transcript</summary><div className="dsd-welcome-transcript">{transcript}</div></details><span>Welcome!</span></div>
     <div className="dsd-welcome-frame">
-      <video ref={video} controls={started} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={() => { activateCaptions(); setStarted(true); }} onPlaying={revealVideoFrame} onEnded={reset}>
+      <video ref={video} controls={started} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={() => { activateCaptions(); setStarted(true); }} onPlaying={revealVideoFrame} onError={() => showPlayerInstead(playbackGeneration.current)} onEnded={reset}>
         <source src="/media/one-dsd-welcome/v1/video.mp4" type="video/mp4" />
         <track src="/captions/one-dsd-welcome.vtt" kind="captions" srcLang="en" label="English" />
       </video>
