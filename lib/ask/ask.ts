@@ -217,6 +217,20 @@ export async function ask(question: string, history: Array<{ question: string; a
     timings.duplicate_candidates_removed = eligible.length - distinct.length;
     return distinct;
   }, error => { console.error("search failed; answering without the library", error); return []; });
+  // One bounded second lookup for a decision with no supporting passage. Only a
+  // search phrase can leave the planner; the application chooses the tool and its scope.
+  if (!passages.length && !options.attachment && aiConfigured() && (task || requestsRequirement(question))) {
+    try {
+      const plan = JSON.parse(await respond({ model: MODELS.rerank(), json: true, store: false,
+        timeoutMs: 1800, maxOutputTokens: 100, instructions: "If a second library lookup can help, return JSON with query set to a short neutral search phrase. Otherwise return an empty query. Never include personal identifiers.",
+        input: JSON.stringify({ question, program }) }));
+      if (typeof plan.query === "string" && plan.query.trim() && plan.query.length <= 120 && !HARD_IDENTIFIER.test(plan.query)) {
+        const retry = await retrieve(plan.query, { semantic: false, family, area, limit: 12 });
+        passages.push(...uniqueEvidence(filterPolicyPassages(retry.passages, policy)));
+        timings.second_lookup_passages = passages.length;
+      }
+    } catch { timings.second_lookup_unavailable = 1; }
+  }
   mark("search_ms", t);
   const [web, research] = await Promise.all([
     Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), Math.max(0, WEB_WAIT_MS() - (Date.now() - webStarted))))]),

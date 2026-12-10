@@ -5,53 +5,68 @@ import transcript from "@/data/one-dsd-welcome-transcript.json";
 
 export function DsdWelcomeVideo() {
   const video = useRef<HTMLVideoElement>(null);
-  const timers = useRef<number[]>([]);
-  const playbackGeneration = useRef(0);
-  const [started, setStarted] = useState(false);
-  const [intro, setIntro] = useState(false);
-  const [fading, setFading] = useState(false);
+  const generation = useRef(0);
+  const pendingFrame = useRef<number | null>(null);
+  const playButton = useRef<HTMLButtonElement>(null);
+  const [state, setState] = useState<"idle" | "opening" | "playing" | "error">("idle");
   const [caption, setCaption] = useState("");
-  const clearTimers = () => { timers.current.forEach(window.clearTimeout); timers.current = []; };
-  useEffect(() => () => { timers.current.forEach(window.clearTimeout); }, []);
-  const reset = () => {
-    playbackGeneration.current++; clearTimers(); setIntro(false); setFading(false);
-    if (video.current) { video.current.pause(); video.current.load(); }
-    setCaption(""); setStarted(false);
-  };
-  const begin = () => {
-    playbackGeneration.current++; clearTimers(); setIntro(true); setFading(false);
-    timers.current.push(window.setTimeout(() => setFading(true), 2000));
-    timers.current.push(window.setTimeout(() => {
-      void video.current?.play().catch(() => { setIntro(false); setFading(false); });
-    }, 2400));
-  };
-  const activateCaptions = () => {
+  useEffect(() => {
+    const player = video.current;
+    return () => {
+      generation.current++;
+      if (pendingFrame.current !== null) player?.cancelVideoFrameCallback?.(pendingFrame.current);
+    };
+  }, []);
+  function reset() {
+    generation.current++;
+    const player = video.current;
+    if (pendingFrame.current !== null) player?.cancelVideoFrameCallback?.(pendingFrame.current);
+    pendingFrame.current = null;
+    player?.pause();
+    if (player && player.readyState > 0) player.currentTime = 0;
+    setCaption("");
+    setState("idle");
+    requestAnimationFrame(() => playButton.current?.focus({ preventScroll: true }));
+  }
+  function begin() {
+    const player = video.current;
+    if (!player) return;
+    const attempt = ++generation.current;
+    if (player.error) player.load();
+    setState("opening");
+    void player.play().catch(() => {
+      if (generation.current === attempt) setState("error");
+    });
+  }
+  function reveal() {
+    const player = video.current;
+    if (!player || player.paused) return;
+    const attempt = generation.current;
+    const ready = () => {
+      if (generation.current === attempt) setState("playing");
+      pendingFrame.current = null;
+    };
+    if (typeof player.requestVideoFrameCallback === "function") pendingFrame.current = player.requestVideoFrameCallback(ready);
+    else if (player.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) requestAnimationFrame(ready);
+  }
+  function activateCaptions() {
     const track = video.current?.textTracks[0];
     if (!track) return;
     track.mode = "hidden";
     track.oncuechange = () => setCaption(Array.from(track.activeCues ?? []).map(cue => (cue as VTTCue).text).join(" "));
-  };
-  const revealVideoFrame = () => {
-    const player = video.current;
-    if (!player) return;
-    const generation = playbackGeneration.current;
-    const reveal = () => {
-      if (generation === playbackGeneration.current) { setIntro(false); setFading(false); }
-    };
-    if (typeof player.requestVideoFrameCallback === "function") player.requestVideoFrameCallback(reveal);
-    else window.requestAnimationFrame(reveal);
-  };
+  }
+  const opening = state === "opening";
   return <div className="dsd-welcome-media pac-fullhero-image">
     <div className="dsd-welcome-bar"><details><summary>Transcript</summary><div className="dsd-welcome-transcript">{transcript}</div></details><span>Welcome!</span></div>
     <div className="dsd-welcome-frame">
-      <video ref={video} controls={started} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={() => { activateCaptions(); setStarted(true); }} onPlaying={revealVideoFrame} onEnded={reset}>
-        <source src="/media/one-dsd-welcome/v1/video.mp4" type="video/mp4" />
+      <video ref={video} controls={state === "playing"} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlaying={reveal} onEnded={reset} onError={() => setState("error")}>
+        <source src="/videos/one-dsd/welcome-720.mp4" type="video/mp4" />
         <track src="/captions/one-dsd-welcome.vtt" kind="captions" srcLang="en" label="English" />
       </video>
-      {started ? <span className="dsd-avatar-label">This is an avatar</span> : null}
-      {intro ? <div className={`dsd-welcome-intro${fading ? " is-fading" : ""}`} role="img" aria-label="One DSD People, Access and Culture program walkthrough, presented by the digital twin of Gary Banks"><img src="/images/home/one-dsd-walkthrough-title.png" alt="" /></div> : null}
-      {!started && !intro ? <button className="dsd-welcome-play" type="button" aria-label="Play One DSD welcome video" onClick={begin}>▶ Play</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video ×</button>}
+      {state === "playing" && <span className="dsd-avatar-label">This is an avatar</span>}
+      <div className="dsd-welcome-intro" hidden={!opening} role="img" aria-label="One DSD People, Access and Culture program walkthrough"><img src="/images/home/one-dsd-walkthrough-title.png" alt="" /></div>
+      {state === "idle" || state === "error" ? <button ref={playButton} className="dsd-welcome-play" type="button" aria-label="Play One DSD welcome video" onClick={begin}>{state === "error" ? "Retry" : "▶ Play"}</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video ×</button>}
     </div>
-    <div className="dsd-welcome-captions" aria-label="Video captions">{caption}</div>
+    <div className="dsd-welcome-captions" aria-label="Video captions">{state === "error" ? <span role="alert">The welcome video could not play. Retry or open the transcript above.</span> : opening ? <span role="status">Opening the welcome video…</span> : caption}</div>
   </div>;
 }

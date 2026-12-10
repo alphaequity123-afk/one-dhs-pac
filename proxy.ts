@@ -11,7 +11,7 @@ import { zoneIdentityToken } from "./lib/zone-identity";
 export async function proxy(request: NextRequest) {
   // One DSD's own address (PAC_FORWARD_ORIGIN): page visits on any other address move to the same page there.
   if (process.env.COMBINED_REVIEW === "1" && !["GET", "HEAD", "OPTIONS"].includes(request.method)
-    && !["/api/ask", "/api/ask-attachment", "/api/ask/live-internal", "/api/ask/read-aloud", "/api/ask/speak", "/api/search"].includes(request.nextUrl.pathname)) {
+    && !["/api/document-review", "/api/ask", "/api/ask-attachment", "/api/ask/live-internal", "/api/ask/read-aloud", "/api/ask/speak", "/api/search"].includes(request.nextUrl.pathname)) {
     return new NextResponse("This review site supports reading, Ask and local practice.", { status: 405 });
   }
   const forward = forwardDestination({

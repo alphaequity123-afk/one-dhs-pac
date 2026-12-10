@@ -48,6 +48,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     <h1>Ask about your work</h1>
     <p>Describe the work, the decision you face and where you feel stuck. Leave out names and case details.</p>
     <AskForm liveOrigin={process.env.COMBINED_VOICE_ORIGIN} live={currentUnit().id === "dsd"} key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
+    {currentUnit().id === "dsd" && <p><Link href="/document-review">Analyze a document with the equity, policy or program tools</Link></p>}
     {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}

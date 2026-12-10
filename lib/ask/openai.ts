@@ -51,12 +51,13 @@ function replyText(reply: ResponsesReply): string {
   return (reply.output ?? []).flatMap(item => item.content ?? []).filter(part => part.type === "output_text").map(part => part.text ?? "").join("");
 }
 
-export async function respond(options: { model: string; instructions: string; input: string; json?: boolean; maxOutputTokens?: number; timeoutMs?: number }): Promise<string> {
+export async function respond(options: { store?: boolean; model: string; instructions: string; input: string; json?: boolean; maxOutputTokens?: number; timeoutMs?: number }): Promise<string> {
   if (vertexSelected()) return vertexRespond(options);
   const reply = await post<ResponsesReply>("/responses", {
     model: options.model,
     instructions: options.instructions,
     input: options.input,
+    ...(options.store === false ? { store: false } : {}),
     ...(options.maxOutputTokens ? { max_output_tokens: options.maxOutputTokens } : {}),
     ...(options.json ? { text: { format: { type: "json_object" } } } : {}),
   }, options.timeoutMs ?? 90_000);
