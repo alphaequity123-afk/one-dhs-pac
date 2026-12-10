@@ -99,7 +99,8 @@ export function AskForm({ live = false, liveOrigin, workspace = false, decisionI
     const q = question.trim();
     if (busy) return;
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
-    setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
+    const startingPoint = !file && !attachment && !turns.length ? decisionForQuestion(q)?.first : undefined;
+    setBusy(true); setError(""); setStatus(startingPoint ? "While Ask checks the sources: " + startingPoint : file && !attachment ? "Reading your attachment…" : "Thinking…");
     listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
     const earlier = turns;
     const contextKey = JSON.stringify([lens.family, lens.program.trim(), decisionId]);
@@ -136,7 +137,7 @@ export function AskForm({ live = false, liveOrigin, workspace = false, decisionI
       const handle = (line: string) => {
         if (!line.trim()) return;
         const event = JSON.parse(line);
-        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
+        if (event.type === "text") { if (!written && startingPoint) setStatus("Writing the answer…"); written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
         else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
@@ -221,7 +222,7 @@ export function AskForm({ live = false, liveOrigin, workspace = false, decisionI
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
         {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
-        <span className="ask-sr" role="status" aria-live="polite" aria-atomic="true">{status}</span>
+        <span className={busy && status.startsWith("While Ask checks") ? undefined : "ask-sr"} role="status" aria-live="polite" aria-atomic="true">{status}</span>
         <span className="ask-icons">
           {fileButton}
           {canDictate ? <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}

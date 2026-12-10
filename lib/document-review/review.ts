@@ -15,8 +15,8 @@ export function rubric(track: Track) {
 
 const answer = z.object({
   id: z.string(), kind: z.enum(["finding", "possible effect", "missing evidence"]),
-  explanation: z.string().min(1).max(2500), source: z.string(), quote: z.string().max(1200),
-  action: z.string().min(1).max(1200), principle: z.string(),
+  explanation: z.string().min(1).max(2500), source: z.string().nullish().transform(value => value ?? ""), quote: z.string().max(1200).nullish().transform(value => value ?? ""),
+  action: z.string().min(1).max(1200), principle: z.string().nullish().transform(value => value ?? ""),
 });
 export const draftSchema = z.object({ answers: z.array(answer).max(65) });
 export type Evidence = { title: string; text: string };

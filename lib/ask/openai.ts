@@ -56,7 +56,7 @@ export async function respond(options: { store?: boolean; model: string; instruc
   const reply = await post<ResponsesReply>("/responses", {
     model: options.model,
     instructions: options.instructions,
-    input: options.input,
+    input: options.json ? "Return JSON.\n" + options.input : options.input,
     ...(options.store === false ? { store: false } : {}),
     ...(options.maxOutputTokens ? { max_output_tokens: options.maxOutputTokens } : {}),
     ...(options.json ? { text: { format: { type: "json_object" } } } : {}),

@@ -9,8 +9,10 @@ export function DsdWelcomeVideo() {
   const pendingFrame = useRef<number | null>(null);
   const playButton = useRef<HTMLButtonElement>(null);
   const [state, setState] = useState<"idle" | "opening" | "playing" | "error">("idle");
+  const [ready, setReady] = useState(false);
   const [caption, setCaption] = useState("");
   useEffect(() => {
+    setReady(true);
     const player = video.current;
     return () => {
       generation.current++;
@@ -76,7 +78,7 @@ export function DsdWelcomeVideo() {
       </video>
       {state === "playing" && <span className="dsd-avatar-label">This is an avatar</span>}
       <div className="dsd-welcome-intro" hidden={!opening} role="img" aria-label="One DSD People, Access and Culture program walkthrough"><img src="/images/home/one-dsd-walkthrough-title.png" alt="" /></div>
-      {state === "idle" || state === "error" ? <button ref={playButton} className="dsd-welcome-play" type="button" aria-label="Play One DSD welcome video" onClick={begin}>{state === "error" ? "Retry" : "▶ Play"}</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video ×</button>}
+      {state === "idle" || state === "error" ? <button disabled={!ready} ref={playButton} className="dsd-welcome-play" type="button" aria-label="Play One DSD welcome video" onClick={begin}>{state === "error" ? "Retry" : "▶ Play"}</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video ×</button>}
     </div>
     <div className="dsd-welcome-captions" aria-label="Video captions">{state === "error" ? <span role="alert">The welcome video could not play. Retry or open the transcript above.</span> : opening ? <span role="status">Opening the welcome video…</span> : caption}</div>
   </div>;
