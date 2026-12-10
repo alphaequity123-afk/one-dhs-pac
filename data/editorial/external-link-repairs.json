@@ -784,6 +784,27 @@
       "checkedOn": "2026-11-26",
       "evidence": "https://www.willmarlakesarea.com/eat-drink/?_dining_type=international-cuisine&_type=dining",
       "basis": "Restores original query separator corrupted by research-note punctuation cleanup; verified HTTP 200."
+    },
+    {
+      "to": "https://mn.gov/mmb-stat/policies/1432-respectful-workplace-policy.pdf",
+      "checkedOn": "2026-12-10",
+      "evidence": "https://mn.gov/mmb-stat/policies/1432-respectful-workplace-policy.pdf",
+      "basis": "Opened the replacement PDF and verified its title: HR/LR Policy #1432, Respectful Workplace.",
+      "from": "https://mn.gov/mmb-stat/policies/1432-respectfulworkplace.pdf"
+    },
+    {
+      "to": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscriminationprohibited.pdf",
+      "checkedOn": "2026-12-10",
+      "evidence": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscriminationprohibited.pdf",
+      "basis": "Opened the replacement PDF and verified its title: HR/LR Policy #1436, Harassment and Discrimination Prohibited.",
+      "from": "https://mn.gov/mmb-stat/policies/1436-harassmentdiscrimination.pdf"
+    },
+    {
+      "to": "https://www.naccho.org/uploads/resource-hub-images/King_County_Equity_Impact_Review_Tool_1-id3150.pdf",
+      "checkedOn": "2026-12-10",
+      "evidence": "https://www.naccho.org/uploads/resource-hub-images/King_County_Equity_Impact_Review_Tool_1-id3150.pdf",
+      "basis": "Opened the replacement PDF and verified its title: King County Equity Impact Review Tool.",
+      "from": "https://www.kingcounty.gov/en/legacy/elected/executive/equity-social-justice/tools-resources"
     }
   ],
   "unavailable": [
