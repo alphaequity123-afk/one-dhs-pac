@@ -265,7 +265,7 @@ html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .pac-fu
   .od .pac-fullhero-photo{display:contents}
   .od .pac-fullhero-image{grid-column:2;grid-row:1 / -1;width:auto;height:min(calc(100svh - 172px), calc(62vw * 2 / 3))}
   .od[data-unit="dsd"] .pac-fullhero{box-sizing:border-box;grid-template-columns:300px minmax(0,1fr);column-gap:40px;padding-right:0}
-  .od .dsd-welcome-media{width:68%;height:auto;min-width:0;align-self:center}
+  .od .dsd-welcome-media{width:52%;height:auto;min-width:0;align-self:center}
   .od .dsd-welcome-bar{position:absolute;top:0;left:20px;display:flex;align-items:flex-start;gap:42px;padding:5px 0;z-index:4}
   .od .dsd-welcome-bar details{position:static;padding:0}
   .od .dsd-welcome-media{align-self:start;margin-top:5px}
