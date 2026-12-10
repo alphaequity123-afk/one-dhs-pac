@@ -102,7 +102,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       </li>)}</ul>
       {pagination}
     </section> : <>
-      {unitId() === "dsd" ? <section aria-labelledby="library-format-title">
+      {<section aria-labelledby="library-format-title">
         <h2 id="library-format-title">Find a format</h2>
         <ul className="library-groups-nav">
           <li><Link href="/library/formats/job-aids">Job aids and checklists</Link></li>
@@ -110,8 +110,8 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
           <li><Link href="/audio-library">Recordings and transcripts</Link></li>
           <li><Link href="/library?collection=reading-collection">Books and reading summaries</Link></li>
         </ul>
-      </section> : null}
-      <section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Start with the purpose of your work. Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section><h2 id="library-collections-title">{unitId() === "dsd" ? "Browse by task" : "Browse collections"}</h2>
+      </section>}
+      <details className="decision-secondary"><summary>Browse resource areas</summary><section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Start with the purpose of your work. Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section></details><details className="decision-secondary"><summary>Explore the full catalog by collection</summary><h2 id="library-collections-title">{unitId() === "dsd" ? "Browse by task" : "Browse collections"}</h2>
       <nav className="library-groups-nav" aria-label="Collection groups">{groups.map(group => <a key={group.id} href={`#library-${group.id}`}>{group.title}</a>)}</nav>
       {groups.map(group => <section className="library-group" key={group.id} id={`library-${group.id}`} aria-labelledby={`library-${group.id}-title`}>
         <h3 id={`library-${group.id}-title`}>{group.title}</h3>
@@ -121,7 +121,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
           <p className="meta">{c.count.toLocaleString("en-US")} resources</p>
         </li>)}</ul>
       </section>)}
-      <section className="library-learn" aria-labelledby="library-learn-title">
+      </details><section className="library-learn" aria-labelledby="library-learn-title">
         <h2 id="library-learn-title">Looking for a learning pathway?</h2>
         <p>Learn brings courses together around a task, role or topic.</p>
         <Link href="/learn">Explore Learn</Link>

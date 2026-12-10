@@ -1,5 +1,6 @@
 import { namedResource, requestedResourceTitle } from "../kb/named-resource";
-import { unitId } from "../unit";
+import { programReading } from "./program-evidence";
+import { CONSULTANT_GUIDANCE, decisionForQuestion, practiceRecommendation } from "./decision-guidance";
 import { knowledgeDestination } from "../kb/knowledge-destinations";
 import { uniqueEvidence, SOURCE_USE_GUIDANCE, requestsRequirement } from "./passage-selection";
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
@@ -51,7 +52,7 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
-export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: string; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen; spoken?: boolean };
+export type AskOptions = { program?: string; decisionId?: string; family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: string; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen; spoken?: boolean };
 
 /**
  * Ask Live (owner decision 2026-11-27): what the person is looking at when they ask, read from the page itself
@@ -86,8 +87,9 @@ export function screenContext(screen: AskScreen | undefined): string {
 }
 
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
-  const dsd = unitId() === "dsd";
-  const destination = dsd && !options.attachment && !history.length ? knowledgeDestination(question) : undefined;
+  const task = decisionForQuestion(question, options.decisionId);
+  const program = options.program?.trim().slice(0, 100);
+  const destination = !options.attachment && !history.length ? knowledgeDestination(question) : undefined;
   if (destination) {
     const started = Date.now();
     const answer = `Open ${destination.title}. ${destination.description} [1]`;
@@ -96,7 +98,7 @@ export async function ask(question: string, history: Array<{ question: string; a
       title: destination.title, parentTitle: null, excerpt: destination.description, sourceUrl: null}],
       outcome: "answered", retrieved: 0, related: [], followUps: [], timings: {directory_lookup: 1, total_ms: Date.now() - started} };
   }
-  const title = dsd && !options.attachment && !history.length && !options.learningTopic && !options.leadershipModule
+  const title = !options.attachment && !history.length && !options.learningTopic && !options.leadershipModule
     ? requestedResourceTitle(question) : undefined;
   if (title) {
     const started = Date.now();
@@ -168,7 +170,9 @@ export async function ask(question: string, history: Array<{ question: string; a
     : history;
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
-    dsd ? SOURCE_USE_GUIDANCE : "",
+    SOURCE_USE_GUIDANCE,
+    CONSULTANT_GUIDANCE,
+    task ? "Suggested practice for this kind of decision, only if applicable: " + task.first + " Expected work product: " + task.output : "",
     policyPracticeGuidance(policyContext),
     requester ? ownershipGuidance(requester) : "",
     policy ? scopeGuidance(scope) : "",
@@ -182,10 +186,19 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   let t = Date.now();
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
-  const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => {
+  const scopedReading = program ? retrieve(program, { limit: 16, semantic: false, collections: ["disability-services-policies", "equity-policy-and-framework", "staff-library"] })
+    .then(found => programReading(program, found.passages)).catch(() => undefined) : Promise.resolve(undefined);
+  const passages: RetrievedPassage[] = await Promise.all([retrieve(searchQuestion, { limit: 40, family, area }), scopedReading]).then(([found, scoped]) => {
     Object.assign(timings, found.timings);
-    const eligible = filterPolicyPassages(found.passages, policy);
-    if (!dsd) return eligible;
+    const combined = [...found.passages];
+    if (scoped) {
+      const already = combined.findIndex(p => p.passageId === scoped.passageId);
+      if (already >= 0) combined.splice(already, 1);
+      combined.splice(1, 0, scoped);
+    }
+    timings.program_reading_found = scoped ? 1 : 0;
+    const eligible = filterPolicyPassages(combined, policy);
+
     const distinct = uniqueEvidence(eligible);
     timings.duplicate_candidates_removed = eligible.length - distinct.length;
     return distinct;
@@ -203,13 +216,18 @@ export async function ask(question: string, history: Array<{ question: string; a
   const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE : "";
   // A person who asks always gets an answer in words. With nothing in the library, on the web or in published research, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length && !research.length) {
-    if (dsd && !options.attachment && !screen && requestsRequirement(policyContext)) {
+    if (!options.attachment && !screen && requestsRequirement(policyContext)) {
       const answer = "I could not verify that requirement from the available sources. Which policy or program document applies to this situation? Share its title or the relevant section so we can check the wording and scope.";
       onProgress?.({type: "text", delta: answer});
       return finish(question, {answer, citations: [], outcome: "no_evidence", retrieved: 0, related: [], followUps: [], timings}, started, [], family);
     }
     t = Date.now();
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
+    if (!aiConfigured()) {
+      const answer = task ? practiceRecommendation(task, family, program) + "\n\nThe library returned no supporting passage. Confirm the applicable source before using this suggestion." : "I couldn’t find a supporting passage. Which program, document title or service should I look for?";
+      onProgress?.({ type: "text", delta: answer });
+      return finish(question, { answer, citations: [], outcome: "no_evidence", timings, retrieved: 0, related: [], followUps: [] }, started, [], family);
+    }
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { program, family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
     general.answer = applyCaseFacts(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
     mark("answer_ms", t);
@@ -240,7 +258,14 @@ export async function ask(question: string, history: Array<{ question: string; a
   };
   if (!aiConfigured()) {
     const library = fromPolicyOrLibrary(passages);
-    return finish(question, { answer: library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
+    let answer = library.text;
+    if (program && requestsRequirement(policyContext)) {
+      answer = "These passages may help you locate the governing instruction. I have not verified that the requirement applies to " + program + ". Confirm its scope in the original source.\n\n" + answer;
+    } else if (task && !policy && !requestsRequirement(policyContext)) {
+      const review = options.decisionId ? "This is a practice checklist. Individual draft feedback needs a configured writing model.\n\n" : "";
+      answer = review + practiceRecommendation(task, family, program) + "\n\nSupporting reading\n\n" + answer;
+    }
+    return finish(question, { answer, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }
 
   t = Date.now();
@@ -262,7 +287,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     .catch(error => { console.error("graph context skipped", error); return []; });
   mark("graph_ms", t);
   const context = {
-    family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
+    program, family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
     area: area ? areaTitle(area) : null,
     functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null,
     occupationalContext: occupationalContext(searchQuestion),

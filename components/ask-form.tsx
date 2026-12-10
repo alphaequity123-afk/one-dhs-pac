@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { AskNavigation } from "@/lib/ask/policy-navigation";
 import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitation } from "@/lib/ask/citation-href";
 import { useEffect, useRef, useState } from "react";
+import { WorkLens, useWorkLens } from "./work-lens";
+import { decisionForQuestion } from "@/lib/ask/decision-guidance";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
@@ -12,14 +14,15 @@ import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAsk
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null; openAccessUrl?: string | null };
 type Related = { slug: string; title: string };
-type Turn = { question: string; answer: string; citations: Citation[]; outcome: string; navigation?: AskNavigation[]; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
+type Turn = { contextKey?: string; question: string; answer: string; citations: Citation[]; outcome: string; navigation?: AskNavigation[]; related?: Related[]; followUps?: string[]; attachmentTitle?: string; attachmentNote?: string };
 
 /** While an answer is being written, the suggested questions at its end are held back; they appear as choices when it is finished. */
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ workspace = false, decisionId, reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { workspace?: boolean; decisionId?: string; screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+  const { lens } = useWorkLens();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -97,11 +100,14 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
     listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
     const earlier = turns;
+    const contextKey = JSON.stringify([lens.family, lens.program.trim(), decisionId]);
+    const changedAt = earlier.findLastIndex(t => t.contextKey !== contextKey);
+    const relevantHistory = earlier.slice(changedAt + 1);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 310_000);
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
-    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = [], navigation: AskNavigation[] = []) => setTurns([...earlier, { question: q, answer, citations, outcome, related, followUps, navigation, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
+    const show = (answer: string, citations: Citation[] = [], outcome = "writing", related: Related[] = [], followUps: string[] = [], navigation: AskNavigation[] = []) => setTurns([...earlier, { contextKey, question: q, answer, citations, outcome, related, followUps, navigation, ...(currentAttachment ? { attachmentTitle: currentAttachment.title, attachmentNote: currentAttachment.note } : {}) }]);
     try {
       let material = attachment;
       if (file && !material) {
@@ -115,9 +121,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         currentAttachment = material;
         setStatus("Attachment read. Preparing your answer…");
       }
-      const screen = screenContext ?? captureScreen();
+      const screen = screenContext ?? (workspace ? undefined : captureScreen());
       const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
+        body: JSON.stringify({ question: q, family: lens.family, program: lens.program.trim(), decisionId, history: relevantHistory.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
@@ -200,11 +206,12 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const speakerIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>;
   const send = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
   return <div data-ask-panel className="ask-chat">
+    <WorkLens />
     <form ref={form} onSubmit={submit} className="ask-composer">
       <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
       <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
         aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
-        placeholder={dictating ? "Listening…" : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
+        placeholder={dictating ? "Listening…" : workspace ? "Describe a question or decision. Leave out names and case details." : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
         {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
@@ -234,6 +241,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
               {returnTarget && i === last ? <button type="button" onClick={() => bringFeedback(turn)}>Use in my work</button> : null}
               <span role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</span>
             </div> : null}
+            {!writing && decisionForQuestion(turn.question, decisionId) && <p><Link href={"/decisions/" + decisionForQuestion(turn.question, decisionId)!.id}>Walk me through this decision</Link></p>}
             {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
               <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommend</span> : null}{f}</button>)}</div> : null}
             {turn.navigation?.length ? <ul className="ask-links" aria-label="Guides">{turn.navigation.map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}

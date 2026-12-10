@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ family?: string | string[] }> }) {
   if (!databaseConfigured()) return <Unavailable what="Your work" />;
   const [{ family: asked }, jar] = await Promise.all([searchParams, cookies()]);
-  const family = parseFamily(typeof asked === "string" ? asked : undefined) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
+  const family = typeof asked === "string" ? parseFamily(asked) : parseFamily(jar.get(FAMILY_COOKIE)?.value);
   const info = JOB_FAMILIES.find(f => f.id === family);
   const area = parseArea(jar.get(AREA_COOKIE)?.value);
   const equityFocus = currentUnit().id === "dsd";
@@ -38,9 +38,9 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
     <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
     <section className="work-selection" aria-labelledby="work-selection-title">
       <h2 id="work-selection-title">Explore from your role</h2>
-      <p className="meta">These choices are remembered in this browser. They do not define your duties or authority.</p>
+      <p className="meta">Choose a role to see related learning. You can explore other responsibilities at any time.</p>
       <div className="work-selection-grid">
-        <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
+        <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} explicit={typeof asked === "string"} />
         {!equityFocus ? <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} /> : null}
       </div>
       <p><Link href="/learn?view=role#roles">Find a role by job title or responsibility</Link></p>

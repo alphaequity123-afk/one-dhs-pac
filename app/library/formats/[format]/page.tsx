@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { databaseConfigured, sql } from "@/lib/db";
-import { unitId } from "@/lib/unit";
 import { practiceFormat } from "@/lib/kb/practice-formats";
 import { staffVisible } from "@/lib/kb/staff-visibility";
 import { Unavailable } from "@/components/unavailable";
@@ -11,7 +10,7 @@ type Props = { params: Promise<{format: string}>; searchParams: Promise<{page?: 
 
 export default async function PracticeFormats({params, searchParams}: Props) {
   const format = practiceFormat((await params).format);
-  if (unitId() !== "dsd" || !format) notFound();
+  if (!format) notFound();
   if (!databaseConfigured()) return <Unavailable what={format.title}/>;
   const query = await searchParams;
   const q = typeof query.q === "string" ? query.q.trim().slice(0, 120) : "";

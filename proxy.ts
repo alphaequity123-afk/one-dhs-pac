@@ -29,9 +29,7 @@ export async function proxy(request: NextRequest) {
   const kept = new URLSearchParams(request.cookies.get("__session")?.value ?? "");
   const restored = [...kept].filter(([name]) => !request.cookies.has(name)).map(([name, value]) => `${name}=${encodeURIComponent(value)}`);
   if (restored.length) headers.set("cookie", [headers.get("cookie"), ...restored].filter(Boolean).join("; "));
-  const welcomed = request.cookies.has("pac_welcomed") || Number(kept.get("welcomed") ?? 0) > Date.now() - 12 * 3600_000;
-  // A person arriving at the bare address sees the welcome page first (owner, 2026-11-29). "Open" there remembers
-  // the visit for this browser session, so Home then shows the landing page. Automated checks are not redirected.
+  // The comparison opens directly on the task workspace. Older welcome links still enter it.
   if (request.nextUrl.pathname === "/" && request.method === "GET") {
     if (request.nextUrl.searchParams.has("enter")) {
       const response = NextResponse.redirect(new URL("/", publicBase(request)), 303);
@@ -39,9 +37,6 @@ export async function proxy(request: NextRequest) {
       kept.set("welcomed", String(Date.now()));
       response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
-    }
-    if (!welcomed && request.headers.get("accept")?.includes("text/html")) {
-      return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
   }
   // Never pass on a visitor's own Google sign-in to the private zone; replace it with this service's.

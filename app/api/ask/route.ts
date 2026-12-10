@@ -5,7 +5,7 @@ import { ask, type AskProgress } from "@/lib/ask/ask";
 import { currentUnit } from "@/lib/unit";
 import { policyNavigation } from "@/lib/ask/policy-navigation";
 import { databaseConfigured } from "@/lib/db";
-import { familyFromCookieHeader } from "@/lib/workforce/family";
+import { parseFamily, familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
 import { moduleById } from "@/lib/leadership/development/modules";
 
@@ -16,6 +16,9 @@ export const maxDuration = 300;
 // the program sources and the answer.
 const MAX_ATTACHMENT_CHARACTERS = 4_800_000;
 const Body = z.object({
+  family: z.string().max(70).optional(),
+  program: z.string().trim().max(100).regex(/^[^\u0000-\u001f\u007f]*$/u).optional(),
+  decisionId: z.string().max(60).optional(),
   learningTopic: z.string().max(100).refine(value => ["tone-policing", "intercultural-communication", "community-intersectionality", "organizational-culture-dsd"].includes(value) || Boolean(lessonForTopic(value)), "Unknown learning topic").optional(),
   leadershipModule: z.string().max(100).refine(id => Boolean(moduleById(id)), "Unknown leadership module").optional(),
   question: z.string().trim().min(2).max(2000),
@@ -54,7 +57,7 @@ export async function POST(request: Request) {
   const navigation = policyNavigation(parsed.data.question, parsed.data.history.at(-1)?.question, currentUnit().id);
   const links = navigation.length ? { navigation } : {};
   // The selected family informs source ordering and tentative work context; it does not establish authority.
-  const family = familyFromCookieHeader(request.headers.get("cookie"));
+  const family = parsed.data.family === undefined ? familyFromCookieHeader(request.headers.get("cookie")) : parseFamily(parsed.data.family);
   const area = areaFromCookieHeader(request.headers.get("cookie"));
 
   // A page that asks for it gets the answer line by line as it is written; anything else gets one finished reply.
@@ -65,7 +68,7 @@ export async function POST(request: Request) {
         let open = true;
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
-          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
+          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, program: parsed.data.program, decisionId: parsed.data.decisionId, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
           send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
@@ -77,7 +80,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
+    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, program: parsed.data.program, decisionId: parsed.data.decisionId, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
     return NextResponse.json({ ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);

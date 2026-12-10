@@ -5,6 +5,8 @@ import "./recovered-theme.css";
 import "./text-standard.css";
 import "./calm-theme.css";
 import "./print.css";
+import "./decision.css";
+import { WorkLensProvider } from "@/components/work-lens";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { currentOwner } from "@/lib/auth";
@@ -23,12 +25,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const owner = await currentOwner().catch(() => undefined);
   const unit = currentUnit();
   return <html lang="en">
-    <body>
+    <body><WorkLensProvider unit={unit.id}>
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
       <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PageCopy /><PageAsk /></main>
       <QualityFeedback />
       <LinkHints />
       <SiteFooter unit={unit.id === "dsd" ? "dsd" : "dhs"} name={unit.name} description={unit.description} />
-    </body>
+    </WorkLensProvider></body>
   </html>;
 }
