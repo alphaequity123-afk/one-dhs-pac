@@ -20,4 +20,10 @@ Each public program resource keeps its existing ID. The short title and director
 
 Open /compare in either build for a printable worksheet covering a program decision, a notice and a data pattern. Alternate the order in which staff try A and B. Use fictional details and retain the same task in both versions. Review the actual note, the citation that supports it, the missing evidence the reader identified and time to completion. This is a facilitator-led comparison without automatic traffic splitting or individual tracking.
 
+## Verification receipt
+
+Both unit-specific production builds completed. The full test suite passed 1,128 tests across 169 files. A browser exercised context selection, ordering by role, a three-step notice revision, a skipped step, a review draft, an Ask response and its source link in both applications. The checked paths returned the expected statuses across 48 One DSD and 47 One DHS requests, including a deliberately unknown task in each build. The tested pages fitted a 360-pixel viewport. This review did not include a manual screen-reader evaluation.
+
+The isolated catalog contains 9,353 published resource records and 60,736 passages. Both units returned the same single CFSS policy summary with its attributed Minnesota DHS link for a question asking which source to consult. Both returned no citation for an invented program name. General model-generated synthesis, staff learning outcomes and comparative accuracy or speed require separate evaluation. The local checks exercised retrieval and authored practice guidance.
+
 A local snapshot and an online service can differ in publication state, external integrations and network speed. Compare interface and work product separately from production latency. Run both variants with matched data, model access and network conditions before drawing service-speed conclusions.
