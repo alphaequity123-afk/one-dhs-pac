@@ -1,6 +1,6 @@
 param([string]$PreviewRoot = (Join-Path $env:LOCALAPPDATA 'OneDSDComparison/staff-decisions-20261210'))
 $ErrorActionPreference = 'Stop'
-$package = (Resolve-Path (Join-Path $PSScriptRoot '../../.next/standalone')).Path
+$package = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $cluster = Join-Path $PreviewRoot 'catalog-db'
 $pgCtl = Join-Path $PreviewRoot 'postgresql/bin/pg_ctl.exe'
 & $pgCtl status -D $cluster *> $null
@@ -12,7 +12,7 @@ $address = 'http://127.0.0.1:19593'
 if (-not (Get-NetTCPConnection -LocalPort 19593 -State Listen -ErrorAction SilentlyContinue)) {
   $start = New-Object System.Diagnostics.ProcessStartInfo
   $start.FileName = (Get-Command node.exe).Source
-  $start.Arguments = 'server.js'
+  $start.Arguments = 'live-relay.cjs'
   $start.WorkingDirectory = $package
   $start.UseShellExecute = $false
   $start.CreateNoWindow = $true

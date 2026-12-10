@@ -6,6 +6,7 @@ import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitat
 import { useEffect, useRef, useState } from "react";
 import { WorkLens, useWorkLens } from "./work-lens";
 import { decisionForQuestion } from "@/lib/ask/decision-guidance";
+import { AskVoice } from "./ask-voice";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
@@ -21,7 +22,8 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ workspace = false, decisionId, reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { workspace?: boolean; decisionId?: string; screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ live = false, liveOrigin, workspace = false, decisionId, reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { live?: boolean; liveOrigin?: string; workspace?: boolean; decisionId?: string; screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+  const [voiceOpen, setVoiceOpen] = useState(false);
   const { lens } = useWorkLens();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -31,7 +33,7 @@ export function AskForm({ workspace = false, decisionId, reviewBeforeSend = fals
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
-  // written answer can be read aloud in John's approved voice (owner, 2026-12-02; Kelly remains deployed as the fallback). There is no live voice conversation.
+  // written answer can be read aloud in John's approved voice (owner, 2026-12-02; Kelly remains deployed as the fallback). The full DSD workspace also offers a separate live conversation.
   const [canDictate, setCanDictate] = useState(false);
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
@@ -207,6 +209,10 @@ export function AskForm({ workspace = false, decisionId, reviewBeforeSend = fals
   const send = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
   return <div data-ask-panel className="ask-chat">
     <WorkLens />
+    {live && <div className="ask-live-entry">
+      <button type="button" aria-expanded={voiceOpen} aria-controls="ask-live-panel" onClick={() => { listener.current?.pause(); setDictating(false); speaker.current?.stop(); setVoiceOpen(!voiceOpen); }}>{voiceOpen ? "Close live mode" : "Talk it through"}</button>
+      <div id="ask-live-panel" hidden={!voiceOpen}>{voiceOpen && <AskVoice origin={liveOrigin} onWrite={(draft) => { if (draft.trim()) setQuestion(draft.slice(0, 2000)); requestAnimationFrame(() => form.current?.querySelector("textarea")?.focus()); }} />}</div>
+    </div>}
     <form ref={form} onSubmit={submit} className="ask-composer">
       <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
       <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}

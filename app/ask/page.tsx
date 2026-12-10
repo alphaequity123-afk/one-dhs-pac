@@ -1,4 +1,4 @@
-import { byUnit } from "@/lib/unit";
+import { byUnit, currentUnit } from "@/lib/unit";
 import { lessonForTopic, lessonHref } from "@/lib/racism/lessons";
 import { moduleById, moduleHref } from "@/lib/leadership/development/modules";
 import Link from "next/link";
@@ -47,7 +47,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   return <div className="shell ask-page">
     <h1>Ask about your work</h1>
     <p>Describe the work, the decision you face and where you feel stuck. Leave out names and case details.</p>
-    <AskForm key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
+    <AskForm liveOrigin={process.env.COMBINED_VOICE_ORIGIN} live={currentUnit().id === "dsd"} key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
