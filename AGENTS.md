@@ -8,43 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Approved application voice
+## Where this project's standards live
 
-Use the owner-approved Learn introduction as the benchmark: “Learning for the work you do.” Write in a calm, warm, supportive and direct voice for experienced adults working in human services. Explain what each page offers, how it relates to their work, and the next useful action. Use familiar language with professional nuance; keep simple controls simple. Avoid robotic system phrasing, promotional enthusiasm, overfamiliarity and condescension. Warmth comes from useful guidance and respect for the reader's judgment.
-
-Apply this standard to navigation, introductions, forms, status messages, error recovery, generated answers and new learning material. Preserve official names, policy requirements, evidence, uncertainty, source quotations and recorded transcripts. Do not silently rewrite source publications or create a mismatch with approved recordings. See docs/WRITING-STANDARD.md.
-
-## Application accessibility
-
-The owner requires application-wide accessibility for this internal staff tool. Follow `docs/ACCESSIBILITY-STANDARD.md` for shared interfaces, Ask, learning, practice, media and document exports. Preserve approved branding and voice. Test meaningful keyboard and assistive-technology behavior; never infer full conformance from automated checks alone.
-
-
-## One DHS program purpose
-
-Use `docs/ONE-DHS-APPLIED-LEARNING-STANDARD.md` to design context-sensitive learning, practice, feedback and application throughout the staff experience.
-
-The owner-provided `docs/PROGRAM-REQUIREMENTS.md` records the program's governing purpose and requirements for both front doors, and `docs/TECHNICAL-REQUIREMENTS.md` records how they are met. Design and review across One DHS around practical cultural development: help staff consider different perspectives, examine assumptions, adapt their work and learn from effects in services, programs, decisions, communication and workplace relationships. Connect learning to appropriate practice, guidance and follow-through. Preserve the owner's words as source material.
-
-Treat the document's descriptions, counts, privacy promises and statements of official requirements as claims to verify against the application and authoritative sources, not as evidence that a capability, policy or outcome has already been established. Do not infer or label a person's or the agency's intercultural orientation, score employees, equate course completion with cultural change, or claim an assessment result without authorized evidence. Protect privacy, accessibility, source attribution, Tribal sovereignty and existing stop and spending safeguards. Keep a person's question useful on its own terms; do not force a cultural lesson into unrelated work.
-
-
-## Owner decisions, November 26, 2026
-
-The Equity Director Toolkit and its sections/templates are retired. Keep them out of public navigation, library results, direct public resources, downloads and Ask. Preserve the distinct Equity Analysis Toolkit and its courses.
-
-Future podcasts may use Kelly/John, Brian/LaToya, Susan/Robert, Takoda/Noor, or other combinations of the eight approved voices. Do not retroactively recast existing podcasts solely to vary the cast. John is C4, the white man in the blue polo; Kelly is C3, the white woman in a white blouse. Their approved pairing may lead equity content generally or material addressing the dominant community. Keep each approved portrait and voice paired.
-
-
-## Owner directive: no source-check dating
-
-Applications-wide, stated by the owner more than once.
-
-Do not state anywhere in either application when sources were last checked,
-reviewed or verified. No "Sources checked <date>", no "Public resources
-checked <date>", no "Policy content checked" metadata row, no source-review
-line in an exported document or download. This applies to pages, generated
-documents, library records and anything a person can read or export.
-
-A person's own record of a review they themselves carried out, such as the
-date field in their saved page review, is their note about their own work and
-is not covered by this directive.
+- Writing: docs/WRITING-STANDARD.md
+- Accessibility: docs/ACCESSIBILITY-STANDARD.md
+- Learning design: docs/ONE-DHS-APPLIED-LEARNING-STANDARD.md
+- Program and technical requirements: docs/PROGRAM-REQUIREMENTS.md, docs/TECHNICAL-REQUIREMENTS.md
+- Owner decisions: docs/OWNER-DECISIONS.md
