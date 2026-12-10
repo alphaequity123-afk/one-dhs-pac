@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { bucketConfig, mediaKey, presignGet, TEXT_TYPES } from "@/lib/media/bucket";
+import { createReadStream, statSync } from "node:fs";
+import { Readable } from "node:stream";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +11,17 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
   const { path } = await ctx.params;
   const key = mediaKey(path);
   if (!key) return new NextResponse("Not found", { status: 404 });
+  if (process.env.NODE_ENV === "development" && key === "one-dsd-welcome/v1/video.mp4" && process.env.LOCAL_DSD_WELCOME_VIDEO) {
+    const file = process.env.LOCAL_DSD_WELCOME_VIDEO;
+    const size = statSync(file).size;
+    const match = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get("range") ?? "");
+    const start = match ? Number(match[1]) : 0;
+    const end = match?.[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+    if (start >= size || end < start) return new NextResponse(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+    const headers = new Headers({ "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Content-Length": String(end - start + 1) });
+    if (match) headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+    return new NextResponse(Readable.toWeb(createReadStream(file, { start, end })) as ReadableStream, { status: match ? 206 : 200, headers });
+  }
   const googleBucket = key === "one-dsd-welcome/v1/video.mp4"
     ? process.env.GOOGLE_DSD_WELCOME_BUCKET || process.env.GOOGLE_MEDIA_BUCKET
     : process.env.GOOGLE_MEDIA_BUCKET;

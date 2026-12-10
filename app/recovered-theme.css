@@ -265,6 +265,7 @@ html body .site-header[data-unit="dsd"] .nav:not(.is-open) { display:none!import
 .dsd-quick-nav ul {display:flex;flex-wrap:nowrap;align-items:center;gap:16px;overflow:hidden;list-style:none;margin:0 auto;padding:8px 20px}
 .dsd-quick-nav li {flex:none}
 .dsd-quick-nav a {color:white;text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
+@media (max-width:1100px){.dsd-quick-nav .dsd-quick-6,.dsd-quick-nav .dsd-quick-7,.dsd-quick-nav .dsd-quick-8{display:none}}
 @media (max-width:850px){.dsd-quick-nav .dsd-quick-5,.dsd-quick-nav .dsd-quick-4{display:none}}
 @media (max-width:600px){.dsd-quick-nav .dsd-quick-3{display:none}}
 @media (max-width:420px){.dsd-quick-nav .dsd-quick-1{display:none}}

@@ -34,7 +34,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
         <button type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpenOn(open ? null : pathname)}>Menu</button>
       </div>
     </div>
-    {short === "One DSD" ? <nav className="dsd-quick-nav" aria-label="Main navigation"><ul className="shell">{[["Home", "/"], ["Your work", "/work"], ["Communities", "/minnesota-communities"], ["Leadership", "/learn/leadership"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Topics A–Z", "/topics"]].map(([label, href], index) => <li key={label} className={`dsd-quick-${index}`}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul></nav> : null}
+    {short === "One DSD" ? <nav className="dsd-quick-nav" aria-label="Main navigation"><ul className="shell">{[["Home", "/"], ["Your work", "/work"], ["Communities", "/minnesota-communities"], ["Leadership", "/learn/leadership"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Begin with equity", "/start"], ["Navigator", "/culture-navigator"], ["Library", "/library"], ["Topics A–Z", "/topics"]].map(([label, href], index) => <li key={label} className={`dsd-quick-${index}`}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul></nav> : null}
     <nav id="site-nav" aria-label="Program" className={open ? "nav is-open" : "nav"}>
       <ul className="shell">{navigation(short).map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
     </nav>
