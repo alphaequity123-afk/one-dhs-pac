@@ -17,6 +17,15 @@ export function DsdWelcomeVideo() {
       if (pendingFrame.current !== null) player?.cancelVideoFrameCallback?.(pendingFrame.current);
     };
   }, []);
+  useEffect(() => {
+    if (state !== "opening") return;
+    const timer = window.setTimeout(() => {
+      generation.current++;
+      video.current?.pause();
+      setState("error");
+    }, 20000);
+    return () => window.clearTimeout(timer);
+  }, [state]);
   function reset() {
     generation.current++;
     const player = video.current;
@@ -33,6 +42,7 @@ export function DsdWelcomeVideo() {
     if (!player) return;
     const attempt = ++generation.current;
     if (player.error) player.load();
+    activateCaptions();
     setState("opening");
     void player.play().catch(() => {
       if (generation.current === attempt) setState("error");
@@ -53,14 +63,15 @@ export function DsdWelcomeVideo() {
     const track = video.current?.textTracks[0];
     if (!track) return;
     track.mode = "hidden";
-    track.oncuechange = () => setCaption(Array.from(track.activeCues ?? []).map(cue => (cue as VTTCue).text).join(" "));
+    const sync = () => setCaption(Array.from(track.activeCues ?? []).map(cue => (cue as VTTCue).text).join(" "));
+    track.oncuechange = sync;
+    sync();
   }
   const opening = state === "opening";
   return <div className="dsd-welcome-media pac-fullhero-image">
     <div className="dsd-welcome-bar"><details><summary>Transcript</summary><div className="dsd-welcome-transcript">{transcript}</div></details><span>Welcome!</span></div>
     <div className="dsd-welcome-frame">
-      <video ref={video} controls={state === "playing"} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlaying={reveal} onEnded={reset} onError={() => setState("error")}>
-        <source src="/videos/one-dsd/welcome-720.mp4" type="video/mp4" />
+      <video ref={video} src="/videos/one-dsd/welcome-720.mp4" controls={state === "playing"} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={activateCaptions} onPlaying={reveal} onEnded={reset} onError={() => setState("error")}>
         <track src="/captions/one-dsd-welcome.vtt" kind="captions" srcLang="en" label="English" />
       </video>
       {state === "playing" && <span className="dsd-avatar-label">This is an avatar</span>}

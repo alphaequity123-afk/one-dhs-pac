@@ -53,16 +53,16 @@ export default function ReviewWorkspace() {
   }
   return <section className="document-review" aria-label="Document review workspace">
     <fieldset disabled={!!pending}><legend>Prepare the review</legend>
-      <label>Analysis<select value={track} onChange={e=>setTrack(e.target.value as Track)}>{Object.entries(tracks).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+      <label>Analysis<select aria-label="Analysis" value={track} onChange={e=>setTrack(e.target.value as Track)}>{Object.entries(tracks).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
       <p>{instrument.basis}</p>
       <label>Decision or question <span>(optional)</span><input value={focus} maxLength={1200} onChange={e=>setFocus(e.target.value)}/></label>
       <label>Add a public or de-identified document<input type="file" accept=".docx,.pdf,.txt,.md" onChange={e=>{const f=e.target.files?.[0];e.target.value="";void upload(f);}} /></label>
       <label>Material to analyze<textarea rows={7} maxLength={60000} value={text} onChange={e=>setText(e.target.value)}/></label>
       <p>Leave out names, client records and case numbers. Automatic drafting sends this material to the configured writing service.</p>
       <label><input type="checkbox" checked={include} onChange={e=>setInclude(e.target.checked)} /> Include Minnesota long-term services and supports data</label>
-      {include && <><label>Geography<select value={place} onChange={e=>setPlace(e.target.value)}>{places.map(p=><option key={p.fips} value={p.fips}>{p.name}</option>)}</select></label>
-      <label>Population group<select value={group} onChange={e=>setGroup(e.target.value)}>{groups.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select></label>
-      <label>Measure<select value={measure} onChange={e=>setMeasure(e.target.value as Measure)}>{Object.entries(measures).map(([id,l])=><option key={id} value={id}>{l}</option>)}</select></label>
+      {include && <><label>Geography<select aria-label="Geography" value={place} onChange={e=>setPlace(e.target.value)}>{places.map(p=><option key={p.fips} value={p.fips}>{p.name}</option>)}</select></label>
+      <label>Population group<select aria-label="Population group" value={group} onChange={e=>setGroup(e.target.value)}>{groups.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select></label>
+      <label>Measure<select aria-label="Measure" value={measure} onChange={e=>setMeasure(e.target.value as Measure)}>{Object.entries(measures).map(([id,l])=><option key={id} value={id}>{l}</option>)}</select></label>
       <details open><summary>Selected evidence and reporting period</summary><p className="review-evidence">{evidence?.text}</p></details></>}
       <button type="button" disabled={text.trim().length<20} onClick={draft}>Analyze this document</button>
       <button type="button" aria-expanded={guided} onClick={()=>setGuided(!guided)}>Guide me through the questions</button>
