@@ -29,6 +29,26 @@
 .guide-actions button { padding:.6rem .9rem; border:1px solid #456a60; border-radius:.35rem; background:white; color:#174940; cursor:pointer; }
 .decision-note { white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem 0; }
 .decision-detail table { width:100%; border-collapse:collapse; } .decision-detail th,.decision-detail td { text-align:left; padding:.55rem; border:1px solid #91aba3; } .decision-detail caption { text-align:left; font-weight:650; } .pac-footer summary { cursor:pointer; font-weight:650; }
+.combined-header {background:#fff;color:#003865;}
+.combined-masthead {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.4rem}
+.combined-masthead img {display:block;width:353px;max-width:100%;height:auto}
+.combined-masthead span {font-weight:700}
+.combined-header nav {background:#003865}
+.combined-header nav .shell {display:flex;flex-wrap:wrap;gap:.75rem}
+.combined-header nav a {display:block;padding:.7rem .85rem;color:white;font-weight:650;text-decoration:none}
+.combined-header nav a[aria-current],.combined-header nav a:hover {text-decoration:underline;text-underline-offset:.35em}
+.combined-header nav a:focus-visible {outline:3px solid white;outline-offset:-4px}
+.combined-scenarios,.combined-extra,.combined-learn {margin-block:1.5rem}
+.combined-scenarios ul,.combined-formats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;padding:0;list-style:none}
+.combined-scenarios li,.combined-formats li {margin:0;list-style:none}
+.combined-scenarios a {display:block;background:#fff;border:1px solid #b7c7cd;border-radius:.45rem;overflow:hidden;height:100%;color:#003865}
+.combined-scenarios img {width:100%;height:8rem;object-fit:cover;display:block}
+.combined-scenarios span,.combined-formats a {display:block;padding:.9rem 1rem}
+.combined-scenarios small {display:block;margin-top:.3rem;color:#324955}
+.combined-formats a {border-left:.3rem solid #407568;background:#f0f5f5}
+.scenario-source {border-left:.3rem solid #5b816c;padding:.2rem 1rem;margin-block:1.3rem}
+.scenario-source h2 {font-size:1.15rem}.combined-extra summary,.combined-learn summary {cursor:pointer;font-weight:650}
+@media(max-width:600px){.combined-masthead{gap:0}.combined-masthead span{padding:0 0 .6rem .55rem}.combined-header nav .shell{gap:.15rem}}
 .decision-back { display:inline-block; margin-bottom:1rem; }
 .example { border-left:.25rem solid #578b77; padding-left:.8rem; }
 @media(max-width:640px){.decision-intro{position:relative;display:block}.decision-intro>div{padding:1rem}.decision-intro .unit-label{margin:0 4.5rem 1rem 0;font-size:.87rem}.decision-intro h1{font-size:1.8rem}.decision-intro p:last-child{margin-bottom:0}.decision-intro img{position:absolute;top:.75rem;right:.75rem;width:4rem;height:2.5rem;object-fit:cover;border-radius:.3rem}.decision-home{padding-block:1rem}.decision-ask{margin-block:1rem}.work-lens div{gap:.35rem}.work-lens small{font-size:.85rem}.decision-header nav{gap:.25rem}.decision-header>.shell{gap:.25rem}.decision-brand img{width:7rem;height:auto}}

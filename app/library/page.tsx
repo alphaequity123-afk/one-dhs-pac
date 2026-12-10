@@ -70,7 +70,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.", dsd: "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
-    {landing ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
+    {landing && unitId() !== "dsd" ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
     {unitId() !== "dsd" ? <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p> : null}
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>
@@ -104,10 +104,12 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     </section> : <>
       {<section aria-labelledby="library-format-title">
         <h2 id="library-format-title">Find a format</h2>
-        <ul className="library-groups-nav">
+        <ul className={unitId() === "dsd" ? "combined-formats" : "library-groups-nav"}>
+          {unitId() === "dsd" && <li><Link href="/learn?browse=all">Courses and lessons</Link></li>}
           <li><Link href="/library/formats/job-aids">Job aids and checklists</Link></li>
           <li><Link href="/library/formats/reflections">Reflection activities</Link></li>
           <li><Link href="/audio-library">Recordings and transcripts</Link></li>
+          {unitId() === "dsd" && <li><Link href="/walkthrough">Video walkthrough</Link></li>}
           <li><Link href="/library?collection=reading-collection">Books and reading summaries</Link></li>
         </ul>
       </section>}

@@ -1,0 +1,30 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
+
+const sections = [["Home","/"],["Your work","/work"],["Begin with equity","/start"],["Learn","/learn"],["Navigator","/culture-navigator"],["Workplace","/one-dsd/workplace"],["Leadership","/learn/leadership"],["Library","/library"],["Topics A–Z","/topics"],["Communities","/minnesota-communities"]];
+
+export function DsdLandingHeader({ pathname, name, owner }: { pathname: string; name: string; owner?: string }) {
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  return <header className="site-header" data-unit="dsd">
+    <a className="skip" href="#main">Skip to main content</a>
+    <div className="shell brand-row">
+      <Link href="/" className="brand" aria-label={`${name} home`}>
+        <Image className="agency-logo" src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" priority />
+        <span className="brand-name"><strong>One DSD</strong><span>People, Access and Culture</span></span>
+      </Link>
+      <div className="utilities">
+        <Link className="tool tool-primary" href="/ask" aria-current={pathname === "/ask" ? "page" : undefined}>Ask</Link>
+        <Link className="tool" href="/library" aria-current={pathname === "/library" ? "page" : undefined}>Search</Link>
+        {owner ? <Link className="tool" href="/manage">Manage</Link> : null}
+        <button type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpenOn(open ? null : pathname)}>Menu</button>
+      </div>
+    </div>
+    <nav className="dsd-quick-nav" aria-label="Main navigation"><ul className="shell">{[["Home", "/"], ["Your work", "/work"], ["Communities", "/minnesota-communities"], ["Leadership", "/learn/leadership"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Topics A–Z", "/topics"]].map(([label, href], index) => <li key={label} className={`dsd-quick-${index}`}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul></nav>
+    <nav id="site-nav" aria-label="Program" className={open ? "nav is-open" : "nav"}>
+      <ul className="shell">{sections.map(([label, href]) => <li key={label}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}</ul>
+    </nav>
+  </header>;
+}

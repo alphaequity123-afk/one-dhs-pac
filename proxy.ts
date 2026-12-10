@@ -19,6 +19,9 @@ export async function proxy(request: NextRequest) {
     hasCookie: name => request.cookies.has(name),
   });
   if (forward) return NextResponse.redirect(forward, 308);
+  if (unitId() === "dsd" && request.nextUrl.pathname === "/learning/self-directed/index.html" && request.nextUrl.searchParams.get("course") === "F09") {
+    return NextResponse.redirect(new URL("/r/disability-rights-identity-and-belonging", publicBase(request)), 307);
+  }
   // One DSD: former program addresses under /one-dsd open Begin with equity (One DSD, 2026-11-22). One DHS still lets
   // the division program answer them (lib/dsd-zone.ts fallback), so this applies to One DSD only.
   const former = /^\/one-dsd\/([^/]+)/.exec(request.nextUrl.pathname)?.[1];
@@ -29,7 +32,7 @@ export async function proxy(request: NextRequest) {
   const kept = new URLSearchParams(request.cookies.get("__session")?.value ?? "");
   const restored = [...kept].filter(([name]) => !request.cookies.has(name)).map(([name, value]) => `${name}=${encodeURIComponent(value)}`);
   if (restored.length) headers.set("cookie", [headers.get("cookie"), ...restored].filter(Boolean).join("; "));
-  // The comparison opens directly on the task workspace. Older welcome links still enter it.
+  // Use the original welcome on a first DSD visit; the Open button takes staff to the combined home.
   if (request.nextUrl.pathname === "/" && request.method === "GET") {
     if (request.nextUrl.searchParams.has("enter")) {
       const response = NextResponse.redirect(new URL("/", publicBase(request)), 303);
@@ -38,6 +41,8 @@ export async function proxy(request: NextRequest) {
       response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
+    const welcomed = request.cookies.has("pac_welcomed") || Number(kept.get("welcomed") ?? 0) > Date.now() - 12 * 3600_000;
+    if (unitId() === "dsd" && !welcomed && request.headers.get("accept")?.includes("text/html")) return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
   }
   // Never pass on a visitor's own Google sign-in to the private zone; replace it with this service's.
   if (process.env.ZONE_AUTH === "google" && process.env.DHS_DSD_ZONE_ORIGIN) {

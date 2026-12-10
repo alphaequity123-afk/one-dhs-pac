@@ -24,6 +24,9 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
   const { path } = await ctx.params;
   const key = mediaKey(path);
   if (!key) return new NextResponse("Not found", { status: 404 });
+  if (process.env.COMBINED_LOCAL_PREVIEW === "1" && ["localhost", "127.0.0.1"].includes(new URL(request.url).hostname)) {
+    return NextResponse.redirect(new URL("/media/" + key, "https://dsd.peopleaccessculture.com"), 307);
+  }
   if (process.env.NODE_ENV === "development" && key === "one-dsd-welcome/v1/video.mp4" && process.env.LOCAL_DSD_WELCOME_VIDEO) {
     const file = process.env.LOCAL_DSD_WELCOME_VIDEO;
     const size = statSync(file).size;

@@ -7,7 +7,7 @@ import type { UnitId } from "@/lib/unit";
 
 type Lens = { family: string; program: string };
 const empty = { family: "", program: "" };
-const Context = createContext({ ready: false, lens: empty, unit: "dhs" as UnitId, change: (_lens: Lens) => {} });
+const Context = createContext({ practice: false, ready: false, lens: empty, unit: "dhs" as UnitId, change: (_lens: Lens) => {} });
 export const useWorkLens = () => useContext(Context);
 export function WorkLensProvider({ unit, children }: { unit: UnitId; children: ReactNode }) {
   const [lens, setLens] = useState<Lens>(empty);
@@ -29,10 +29,15 @@ export function WorkLensProvider({ unit, children }: { unit: UnitId; children: R
     setLens(value);
     try { sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* This page still uses the choice. */ }
   }
-  return <Context.Provider value={{ ready, lens, unit, change }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ practice: false, ready, lens, unit, change }}>{children}</Context.Provider>;
+}
+export function ScenarioLens({ family, program, children }: { family: string; program: string; children: ReactNode }) {
+  const { unit } = useWorkLens();
+  const [lens, change] = useState<Lens>({ family, program });
+  return <Context.Provider value={{ practice: true, ready: true, lens, unit, change }}>{children}</Context.Provider>;
 }
 export function WorkLens() {
-  const { lens, unit, change } = useWorkLens();
+  const { lens, unit, change, practice } = useWorkLens();
   const id = useId();
   return <fieldset className="work-lens"><legend>Your work context <small>(optional)</small></legend>
     <div><label>Job family<select value={lens.family} onChange={e => change({ ...lens, family: e.target.value })}>
@@ -40,6 +45,6 @@ export function WorkLens() {
     </select></label>
     <label>Program or service<input list={id} maxLength={100} value={lens.program} placeholder="Across programs" onChange={e => change({ ...lens, program: e.target.value })} /></label>
     <datalist id={id}>{PROGRAMS[unit].map(name => <option key={name} value={name} />)}</datalist></div>
-    <small>Choose or type a program name. Ask uses these choices in this tab. You can change them for each question.</small>
+    <small>{practice ? "Ask uses this context for the practice scenario. Change either choice if it helps." : "Choose or type a program name. Ask uses these choices in this tab. You can change them for each question."}</small>
   </fieldset>;
 }
