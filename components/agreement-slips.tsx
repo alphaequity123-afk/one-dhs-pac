@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { UnitId } from "@/lib/unit";
+import RecurringPattern from "./recurring-pattern";
 import s from "./agreement-slips.module.css";
 
 const examples = {
@@ -37,7 +38,7 @@ export default function AgreementSlips({unit}:{unit:UnitId}) {
     const url=URL.createObjectURL(new Blob([body],{type:"text/plain;charset=utf-8"}));
     const a=document.createElement("a"); a.href=url;a.download="one-"+unit+"-team-agreement.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus("Your three-line draft is ready to download.");
   }
-  return <section id="when-an-agreement-slips" className={s.exercise} aria-labelledby="slips-title">
+  return <><section id="when-an-agreement-slips" className={s.exercise} aria-labelledby="slips-title">
     <p className={s.kicker}>{agency} · Team practice</p>
     <h2 id="slips-title">When an agreement slips</h2>
     <p>Pick one agreement your team already has. Practice what happens when someone notices a missed step while there’s still time to change the decision. You can speak, write, or pass.</p>
@@ -51,5 +52,6 @@ export default function AgreementSlips({unit}:{unit:UnitId}) {
     <button type="button" className="button" onClick={download} disabled={!lines.some(v=>v.trim())}>Download the three lines</button><p role="status">{status}</p>
     <p><strong>At your next meeting,</strong> ask what changed after someone spoke up. If the words didn’t help, revise them together.</p>
     <aside><strong>When to use the workplace process</strong><p>For harassment, discrimination, retaliation, or safety concerns, use the established workplace process. No one has to try this conversation first.</p></aside>
-  </section>;
+    <p>Has this happened more than once? <a href="#why-does-this-keep-happening">Try “Why does this keep happening?”</a></p>
+  </section><RecurringPattern unit={unit} /></>;
 }
