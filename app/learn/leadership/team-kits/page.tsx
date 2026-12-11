@@ -17,6 +17,7 @@ export default function TeamKits() {
       <h1>Team discussion kits</h1>
       <p>Each kit turns one realistic situation into a 20-minute conversation for a team meeting: a plan, the situation, notes on each response, questions for the group and a closing commitment. Print one, or open it on a shared screen.</p>
     </header>
+    <p><Link href="/learn/leadership/shared-decision-review">Shared decision review for supervisors</Link> · Compare who gets assignments, development opportunities, and recognition.</p>
     <ul className="team-kit-list">{kits.map(({ style, moment }) => <li key={style.slug}>
       <Link href={`/learn/leadership/styles/${style.slug}/team-kit`}>
         <strong>{style.name}</strong>
