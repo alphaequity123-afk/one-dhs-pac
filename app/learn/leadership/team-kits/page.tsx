@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { leadershipStyles } from "@/lib/leadership/styles";
-import { momentFor } from "@/lib/leadership/in-the-moment";
+import { discussionKitMoment } from "@/lib/leadership/discussion-kits";
 import { currentUnit } from "@/lib/unit";
 
 export function generateMetadata() {
@@ -10,7 +10,7 @@ export function generateMetadata() {
 /** Index of the printable 20-minute team discussions, one per leadership style. */
 export default function TeamKits() {
   const unit = currentUnit();
-  const kits = leadershipStyles.map(style => ({ style, moment: momentFor(style.slug, unit.id) })).filter(k => k.moment);
+  const kits = leadershipStyles.map(style => ({ style, moment: discussionKitMoment(style.slug, unit.id) })).filter(k => k.moment);
   return <div className="team-kit">
     <header>
       <p className="eyebrow">For supervisors and team leads</p>

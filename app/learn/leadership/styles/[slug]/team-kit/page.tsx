@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStyle, leadershipStyles, styleHref } from "@/lib/leadership/styles";
-import { momentFor } from "@/lib/leadership/in-the-moment";
+import { discussionKitMoment, nextMeeting } from "@/lib/leadership/discussion-kits";
 import { currentUnit } from "@/lib/unit";
 import { PrintButton } from "@/components/print-button";
 
@@ -22,7 +22,8 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
   const { slug } = await params;
   const style = getStyle(slug);
   const unit = currentUnit();
-  const moment = style ? momentFor(style.slug, unit.id) : undefined;
+  const moment = style ? discussionKitMoment(style.slug, unit.id) : undefined;
+  const followUp = slug === "authoritarian" ? nextMeeting[unit.id] : undefined;
   if (!style || !moment) notFound();
   const name = style.name;
   return <div className="team-kit">
@@ -31,6 +32,7 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
       <p className="eyebrow">Team discussion kit · about 20 minutes</p>
       <h1>{name}: in the moment</h1>
       <p>A short discussion for a team meeting. One person guides it; no preparation is needed beyond reading this page once.</p>
+      {followUp && <p className="no-print"><a href="#next-meeting">Go to next-meeting questions · {followUp.title}</a></p>}
       <p className="no-print"><PrintButton /></p>
     </header>
 
@@ -79,7 +81,18 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
       <h2 id="kit-close">Close with one commitment</h2>
       <p>Invite each person to finish this sentence, privately or aloud: <em>&ldquo;This week, I&apos;ll…&rdquo;</em></p>
       <p>An example: {moment.tryThisWeek}</p>
+      {followUp && <p><strong>One thing to try together.</strong> {followUp.practice} Agree who will bring back what you learn.</p>}
     </section>
+
+    {followUp && <section aria-labelledby="next-meeting">
+      <h2 id="next-meeting" tabIndex={-1}>Bring this back to your next meeting</h2>
+      <p><strong>{followUp.title}</strong> · Allow five minutes. Put these questions on your agenda. Leave out names and case details.</p>
+      <ol className="team-kit-plan">
+        <li><strong>What did we agree to try?</strong> Who had the authority to make the change? If we couldn’t try it, what got in the way?</li>
+        <li><strong>What happened for the person or partner affected?</strong> {followUp.evidence}</li>
+        <li><strong>What will we keep, change, or bring to someone who can act?</strong> Agree who will take the next step and when the team will hear back.</li>
+      </ol>
+    </section>}
 
     <section aria-labelledby="kit-guide" className="team-kit-guide">
       <h2 id="kit-guide">For the person guiding</h2>
