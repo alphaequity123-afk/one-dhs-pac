@@ -239,14 +239,16 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .dsd-welcome-bar details{background:transparent!important;box-shadow:none!important;border:0!important}
 .od .dsd-welcome-bar summary{cursor:pointer;background:transparent!important;box-shadow:none!important;border:0!important}
 .dsd-welcome-transcript{max-height:20rem;max-width:min(28rem,85vw);overflow:auto;white-space:pre-wrap;font-weight:400;padding:8px}
-.dsd-welcome-frame{position:relative}
-.dsd-welcome-frame video{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:contain}
+.dsd-welcome-frame{position:relative;aspect-ratio:3 / 2;isolation:isolate;overflow:hidden;background:#073560}
+.dsd-welcome-frame video{position:absolute;inset:0;margin:auto;display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:#073560}
+.dsd-welcome-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#e8ebed;z-index:2}
+.dsd-welcome-photo[hidden]{display:none}
 .dsd-welcome-intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#073560;z-index:2}
 .dsd-welcome-intro img{display:block;width:100%;height:100%;object-fit:contain}
 .dsd-welcome-intro[hidden]{display:none}
 .dsd-avatar-label{position:absolute;bottom:3px;left:12px;color:#fff;font-size:9px!important;text-shadow:0 1px 3px #000;pointer-events:none}
 html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .dsd-avatar-label{font-size:8px!important;font-weight:400!important}
-.dsd-welcome-play{position:absolute;top:87%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border:2px solid #fff;border-radius:50%;background:#0a3b60e8;color:#fff;font-size:10px;font-weight:600;cursor:pointer}
+.dsd-welcome-play{position:absolute;z-index:3;top:87%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border:2px solid #fff;border-radius:50%;background:#0a3b60e8;color:#fff;font-size:10px;font-weight:600;cursor:pointer}
 .dsd-welcome-close{position:absolute;z-index:3;right:3px;top:2px;border:1px solid #fff;border-radius:20px;background:#0a3b60e8;color:#fff;padding:6px 10px;cursor:pointer}
 .dsd-welcome-captions{height:5.5em;box-sizing:border-box;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center;color:#12395c;padding:8px}
 .od .pac-fullhero-title{padding:20px 20px 0}

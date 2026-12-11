@@ -7,6 +7,7 @@ export function DsdWelcomeVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const generation = useRef(0);
   const pendingFrame = useRef<number | null>(null);
+  const [playerKey, setPlayerKey] = useState(0);
   const playButton = useRef<HTMLButtonElement>(null);
   const [state, setState] = useState<"idle" | "opening" | "playing" | "error">("idle");
   const [ready, setReady] = useState(false);
@@ -34,7 +35,7 @@ export function DsdWelcomeVideo() {
     if (pendingFrame.current !== null) player?.cancelVideoFrameCallback?.(pendingFrame.current);
     pendingFrame.current = null;
     player?.pause();
-    if (player && player.readyState > 0) player.currentTime = 0;
+    setPlayerKey(key => key + 1);
     setCaption("");
     setState("idle");
     requestAnimationFrame(() => playButton.current?.focus({ preventScroll: true }));
@@ -70,15 +71,17 @@ export function DsdWelcomeVideo() {
     sync();
   }
   const opening = state === "opening";
+  const idle = state === "idle" || state === "error";
   return <div className="dsd-welcome-media pac-fullhero-image">
     <div className="dsd-welcome-bar"><details><summary>Transcript</summary><div className="dsd-welcome-transcript">{transcript}</div></details><span>Welcome!</span></div>
     <div className="dsd-welcome-frame">
-      <video ref={video} src="/videos/one-dsd/welcome-720.mp4" controls={state === "playing"} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={activateCaptions} onPlaying={reveal} onEnded={reset} onError={() => setState("error")}>
-        <track src="/captions/one-dsd-welcome.vtt" kind="captions" srcLang="en" label="English" />
+      <video key={playerKey} ref={video} src="/videos/one-dsd/welcome-720.mp4?v=title-2" controls inert={state !== "playing"} preload="metadata" playsInline poster="/images/home/one-dsd-walkthrough-title.png" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={activateCaptions} onPlaying={reveal} onEnded={reset} onError={() => setState("error")}>
+        <track src="/captions/one-dsd-welcome.vtt?v=title-2" kind="captions" srcLang="en" label="English" />
       </video>
+      <img className="dsd-welcome-photo" hidden={!idle} src="/images/home/people-access-culture-hero-team-4k.jpg" alt="" fetchPriority="high" />
       {state === "playing" && <span className="dsd-avatar-label">This is an avatar</span>}
       <div className="dsd-welcome-intro" hidden={!opening} role="img" aria-label="One DSD People, Access and Culture program walkthrough"><img src="/images/home/one-dsd-walkthrough-title.png" alt="" /></div>
-      {state === "idle" || state === "error" ? <button disabled={!ready} ref={playButton} className="dsd-welcome-play" type="button" aria-label="Play One DSD welcome video" onClick={begin}>{state === "error" ? "Retry" : "▶ Play"}</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video ×</button>}
+      {idle ? <button disabled={!ready} ref={playButton} className="dsd-welcome-play" type="button" aria-label="Play One DSD welcome video" onClick={begin}>{state === "error" ? "Retry" : "▶ Play"}</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video ×</button>}
     </div>
     <div className="dsd-welcome-captions" aria-label="Video captions">{state === "error" ? <span role="alert">The welcome video could not play. Retry or open the transcript above.</span> : opening ? <span role="status">Opening the welcome video…</span> : caption}</div>
   </div>;
