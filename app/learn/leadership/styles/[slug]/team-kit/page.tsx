@@ -26,15 +26,34 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
   const followUp = slug === "authoritarian" ? nextMeeting[unit.id] : undefined;
   if (!style || !moment) notFound();
   const name = style.name;
+  const firstKit = "/learn/leadership/styles/authoritarian/team-kit";
+  const secondKit = "/learn/leadership/styles/inclusive/team-kit#meeting-two";
+  const pilot = nextMeeting[unit.id];
+  const secondMeeting = slug === "inclusive";
   return <div className="team-kit">
     <p className="team-kit-back no-print"><Link href={styleHref(style.slug)}>{name}</Link> · <Link href="/learn/leadership/team-kits">All team discussion kits</Link></p>
     <header>
       <p className="eyebrow">Team discussion kit · about 20 minutes</p>
       <h1>{name}: in the moment</h1>
       <p>A short discussion for a team meeting. One person guides it; no preparation is needed beyond reading this page once.</p>
+      {followUp && <p><strong>Meeting 1 of 2 · {pilot.title}</strong><br />Use this kit today. At your next meeting, <Link href={secondKit}>continue with Inclusive Leadership</Link>.</p>}
       {followUp && <p className="no-print"><a href="#next-meeting">Go to next-meeting questions · {followUp.title}</a></p>}
       <p className="no-print"><PrintButton /></p>
     </header>
+
+    {secondMeeting && <section aria-labelledby="meeting-two">
+      <p className="eyebrow">{unit.id === "dsd" ? "One DSD" : "One DHS"} · Meeting 2 of 2 · {pilot.title}</p>
+      <h2 id="meeting-two" tabIndex={-1}>Whose input changed the decision?</h2>
+      <p>Use these ten minutes if your team started with the <Link href={firstKit + "#next-meeting"}>{pilot.title.toLowerCase()} kit</Link>. For a stand-alone discussion, <a href="#kit-plan">start with the usual kit</a>.</p>
+      <ol className="team-kit-plan">
+        <li><strong>2 minutes · Recall what you tried.</strong> Invite a different colleague to guide today. What did you agree to try last time? If it didn’t happen, what got in the way? People can speak, write, or pass.</li>
+        {unit.id === "dsd"
+          ? <li><strong>5 minutes · Walk through the waiver timeline.</strong> With a different partner if possible, mark when the fictional notice arrives, when an interpreter is available, and when a response is due. Where could the person ask a question and still have time to act on the answer? Say what the walkthrough showed, what someone using the service actually told you, and what you still need to ask.</li>
+          : <li><strong>5 minutes · Read the same notice two ways.</strong> Invite colleagues from the two programs to read the same contact instruction independently. Each writes or says who acts next, by when, and whom the reader can contact. Compare answers. Where they differ, revise one sentence together. If they agree, try a fictional call to see whether the handoff works. Distinguish what you tested from what a caller actually told you.</li>}
+        <li><strong>3 minutes · Decide and report back.</strong> Whose input shaped your decision? Whose perspective is still missing? Agree on one change, who can act on it, and when the team and the people who raised the concern will hear back.</li>
+      </ol>
+      <p>Keep the discussion voluntary. Leave names and case details out of any team notes.</p>
+    </section>}
 
     <section aria-labelledby="kit-plan">
       <h2 id="kit-plan">The plan</h2>
@@ -92,6 +111,7 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
         <li><strong>What happened for the person or partner affected?</strong> {followUp.evidence}</li>
         <li><strong>What will we keep, change, or bring to someone who can act?</strong> Agree who will take the next step and when the team will hear back.</li>
       </ol>
+      <p>Before you leave, choose a time to come back and invite someone else to guide. <Link href={secondKit}>Open meeting 2 in Inclusive Leadership</Link>.</p>
     </section>}
 
     <section aria-labelledby="kit-guide" className="team-kit-guide">
