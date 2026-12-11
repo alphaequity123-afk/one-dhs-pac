@@ -31,6 +31,7 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
   const pilot = nextMeeting[unit.id];
   const secondMeeting = slug === "inclusive";
   return <div className="team-kit">
+    {(followUp || secondMeeting) && <style>{"@media screen{.team-kit:is(:has(#meeting-two),:has(#next-meeting)) :is(h1,h2):not(#kit-override-a):not(#kit-override-b):not(#kit-override-c):not(#kit-override-d):not(#kit-override-e):not(#kit-override-f):not(#kit-override-g){color:#00263e!important}}"}</style>}
     <p className="team-kit-back no-print"><Link href={styleHref(style.slug)}>{name}</Link> · <Link href="/learn/leadership/team-kits">All team discussion kits</Link></p>
     <header>
       <p className="eyebrow">Team discussion kit · about 20 minutes</p>
