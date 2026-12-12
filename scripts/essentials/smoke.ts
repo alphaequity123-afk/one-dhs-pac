@@ -60,6 +60,10 @@ try {
       /(?:href|src)="(\/essentials\/[^"]+)"/g,
     ))
       assets.add(url);
+    // Every width offered in srcset must exist, including the 4K copies.
+    for (const [, set] of html.matchAll(/srcset="([^"]+)"/g))
+      for (const entry of set.split(","))
+        assets.add(entry.trim().split(/\s+/)[0]);
   }
   for (const path of assets) {
     const res = await fetch(base + path);
