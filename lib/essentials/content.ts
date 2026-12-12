@@ -2,6 +2,9 @@
 export const paths = {
   home: "/",
   work: "/work",
+  // Keep the division's legacy /areas redirect to Begin with equity intact.
+  areas: "/across-dhs",
+  start: "/start",
   communities: "/minnesota-communities",
   leadership: "/learn/leadership",
   learn: "/learn",
@@ -19,12 +22,12 @@ export const viewOf = (path: string) =>
 export const navigation: [View, string][] = [
   ["home", "Home"],
   ["work", "Your work"],
-  ["communities", "Communities"],
-  ["leadership", "Leadership"],
+  ["areas", "Across DHS"],
   ["learn", "Learn"],
+  ["leadership", "Leadership"],
   ["workplace", "Workplace"],
+  ["communities", "Communities"],
   ["topics", "Topics A–Z"],
-  ["inside", "Inside DSD"],
 ];
 export const recordings = [
   ["One DSD welcome video and transcript", "/?full=1"],
@@ -41,8 +44,12 @@ export const recordings = [
   ],
 ] as const;
 
+export const agencyDirectory = "https://dhs.peopleaccessculture.com/areas";
+
 export const reference = [
-  ["Begin with equity", "/start"],
+  ["Begin with equity", paths.start],
+  ["Tools for your work", "/learn/tools"],
+  ["Take the One DSD video tour", "/walkthrough"],
   ["Understanding into Action", "/understanding-into-action"],
   ["Equity-centered practice", "/equity-centered-practice"],
   ["Equity Analysis Toolkit", "/learn/equity-toolkit"],
@@ -72,7 +79,7 @@ type Hub = {
 };
 const amplify: Card = [
   "Amplify Equity",
-  "Join a gathering or find a mentor.",
+  "Explore employee engagement through gatherings, mentoring and Inside DSD.",
   paths.amplify,
   "learn",
 ];
@@ -96,7 +103,7 @@ const library: Card = [
 ];
 const inside: Card = [
   "Inside DSD",
-  "Share an idea or celebrate progress across teams.",
+  "Read stories and share ideas in Amplify Equity.",
   paths.inside,
   "team",
 ];
@@ -145,24 +152,77 @@ export const hubs: Record<View, Hub> = {
     title: "People, Access and Culture",
     section: "One DSD",
     image: "team",
-    lead: "A place to learn, plan and act. Bring equity into everyday work with colleagues and the Minnesotans you serve.",
-    action: ["Find a starting point", "#tasks"],
-    group: "Where would you like to start?",
+    lead: "A place to learn, plan and act. Find practical ways to bring equity into your work with colleagues and the Minnesotans you serve.",
+    action: ["Find help by task", "#tasks"],
+    group: "Explore One DSD",
     cards: [
-      inside,
+      ["Your work", "Find practical tools for your role.", paths.work, "plan"],
+      [
+        "Across DHS",
+        "Explore administrations and offices.",
+        paths.areas,
+        "research",
+      ],
+      ["Learn", "Choose a course or learning pathway.", paths.learn, "learn"],
       [
         "Begin with equity",
-        "Plan a first step for the work in front of you.",
-        "/start",
+        "See how five values guide decisions.",
+        paths.start,
+        "meeting",
+      ],
+    ],
+  },
+  areas: {
+    title: "Across DHS",
+    section: "Minnesota Department of Human Services",
+    image: "research",
+    lead: "Find an administration, office or division. Explore its responsibilities and the resources that support its work.",
+    action: ["Find an area", "#directory"],
+    group: "Department resources",
+    cards: [
+      [
+        "DHS news and providers",
+        "Find updates and provider information.",
+        "/dhs-updates",
+        "learn",
+      ],
+      [
+        "Disability Services Division",
+        "Find division resources in One DHS.",
+        agencyDirectory + "/dsd",
+        "team",
+      ],
+      [
+        "Office of Indian Policy",
+        "Find guidance on relations with Tribal Nations.",
+        agencyDirectory + "/indian-policy",
+        "conversation",
+      ],
+      [
+        "Equity and Inclusion",
+        "Find policy and practice resources.",
+        agencyDirectory + "/equity-inclusion",
         "plan",
       ],
+    ],
+  },
+  start: {
+    title: "Begin with equity",
+    section: "One DSD",
+    image: "meeting",
+    lead: "If an online form doesn’t work with someone’s assistive technology, the opportunity is still out of reach. What would make the next step usable?",
+    action: ["Explore the five values", "#values"],
+    group: "Put the values to work",
+    cards: [
       principles,
+      toolkit,
       [
-        "Minnesota communities",
-        "Prepare for a conversation with a community.",
-        paths.communities,
-        "community",
+        "Try a situation",
+        "Work through an access barrier.",
+        "/start?full=1#try-it",
+        "learn",
       ],
+      practice,
     ],
   },
   work: {
@@ -193,7 +253,7 @@ export const hubs: Record<View, Hub> = {
     title: "Learn",
     section: "Learning pathways",
     image: "learn",
-    lead: "Start with a task, role or topic. Find a course and try what you learn in a real work situation.",
+    lead: "Learning for the work you do. Choose a task, a role or a course to practice a decision you face at work.",
     action: ["Browse all courses", "/learn?browse=all"],
     group: "Find your next course",
     cards: [
@@ -273,7 +333,7 @@ export const hubs: Record<View, Hub> = {
     title: "Amplify Equity",
     section: "One DSD Workplace",
     image: "meeting",
-    lead: "Connect with colleagues, share an idea and learn from each other. Take part in the ways that work for you.",
+    lead: "Amplify Equity is One DSD’s employee engagement space. Share an idea in Inside DSD, join a gathering or find a mentor.",
     action: ["Visit Inside DSD", paths.inside],
     group: "Ways to take part",
     cards: [
@@ -388,9 +448,13 @@ export const hubs: Record<View, Hub> = {
 
 // Suggested questions contain no visitor input. Ask opens in draft mode.
 export const questions: Record<View, string> = {
+  areas:
+    "Which DHS offices could help me plan a more accessible public meeting, and where can I check their responsibilities?",
+  start:
+    "How could I check whether people can use an application form before we release it?",
   inside:
     "How can I invite quieter colleagues to share their ideas without putting them on the spot?",
-  home: "Where can I start if I want to make one change to how our team communicates?",
+  home: "How can our team make a service notice easier to understand?",
   work: "Which tools could help me check whether a service notice is clear and accessible?",
   learn:
     "What could I practice with my team after a lesson on language access?",

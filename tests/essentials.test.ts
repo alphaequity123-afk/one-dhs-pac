@@ -2,8 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { proxy } from "../proxy";
-import { render } from "../lib/essentials/render";
-import { paths, views } from "../lib/essentials/content";
+import { portablePath, render } from "../lib/essentials/render";
+import { agencyDirectory, paths, views } from "../lib/essentials/content";
+import { AREAS } from "../lib/workforce/areas";
 import { WORKPLACE_PRACTICES } from "../lib/workplace-practice/practices";
 import { JOB_FAMILIES } from "../lib/workforce/matrix";
 import topics from "../data/discovery/topics.json";
@@ -16,6 +17,47 @@ const communities = briefs.items.map((c) => ({
 const pages = views.map((v) => render(v, { communities, available: true }));
 afterEach(() => vi.unstubAllEnvs());
 describe("One DSD Essentials", () => {
+  it("opens the program at the root in the preview and the server build", () => {
+    expect(portablePath("home")).toBe("/");
+    expect(portablePath("inside")).toBe("/inside.html");
+    for (const portable of [true, false]) {
+      const home = render("home", { portable });
+      const visible = home.split("</main>")[0];
+      expect(visible).toContain("<h1>People, Access and Culture</h1>");
+      expect(visible).toContain('href="/" aria-current="page">Home');
+      expect(visible).not.toMatch(/Inside DSD|Amplify Equity|Share an idea/);
+      expect(visible).toContain("Find help by task");
+      expect(visible.indexOf("Explore One DSD")).toBeLessThan(
+        visible.indexOf("What are you working on?"),
+      );
+      expect([...visible.matchAll(/<h3><a [^>]+>([^<]+)<\/a>/g)].map(m => m[1]))
+        .toEqual(["Your work", "Across DHS", "Learn", "Begin with equity"]);
+      for (const view of views) {
+        const page = render(view, { portable });
+        expect(page).toContain('href="/" class="brand"');
+        expect(page).toMatch(/<a href="\/"(?: aria-current="page")?>Home<\/a>/);
+      }
+    }
+  });
+  it("keeps employee engagement under Workplace with working links back to the program", () => {
+    const workplace = render("workplace", { portable: true }).split("</main>")[0];
+    expect(workplace).toContain('href="/amplify.html">Amplify Equity');
+    const engagement = render("amplify", { portable: true }).split("</main>")[0];
+    expect(engagement).toContain("employee engagement space");
+    expect(engagement).toContain('class="primary" href="/inside.html"');
+    const inside = render("inside", { portable: true });
+    expect(inside).toContain('href="/amplify.html">Amplify Equity');
+    expect(inside).toContain('aria-current="true">Workplace');
+    expect(inside).toContain('id="idea-form"');
+  });
+  it("includes all department areas and the five equity values", () => {
+    const areaPage = render("areas");
+    for (const area of AREAS)
+      expect(areaPage).toContain(agencyDirectory + "/" + area.id);
+    const start = render("start");
+    for (const value of ["Dignity", "Fairness", "Access", "Belonging", "Accountability"])
+      expect(start).toContain("<summary>" + value);
+  });
   it("keeps the directory complete, including Tribal Nations, and the practice choices intact", () => {
     const places = render("communities", { communities });
     for (const c of communities)
@@ -91,7 +133,8 @@ describe("One DSD Essentials", () => {
   it("keeps all pages directly accessible and assets local", () => {
     for (const [i, html] of pages.entries()) {
       expect(html.match(/<h1>/g)).toHaveLength(1);
-      expect(html).toContain('href="' + paths[views[i]] + '?full=1"');
+      const full = views[i] === "areas" ? agencyDirectory : paths[views[i]] + "?full=1";
+      expect(html).toContain('href="' + full + '">Full page');
       expect(html).toContain('href="#main"');
       expect(html).not.toContain('href="undefined"');
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]);
@@ -119,6 +162,8 @@ describe("One DSD Essentials", () => {
       );
     for (const path of [
       "/?full=1",
+      "/areas",
+      "/start?full=1",
       "/library?q=access",
       "/learn?view=role",
       "/work?family=executive",

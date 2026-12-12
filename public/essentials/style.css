@@ -112,6 +112,9 @@ main:focus {
   width: 1.32rem;
   height: 1.32rem;
 }
+.mast {
+  border-bottom: 3px solid #b88a35;
+}
 .mast,
 footer {
   background: var(--navy);

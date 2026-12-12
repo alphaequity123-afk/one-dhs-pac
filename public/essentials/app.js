@@ -86,13 +86,26 @@
   const known = new Map(
     all("#results a").map((a) => [a.getAttribute("href"), a.textContent]),
   );
-  const key = "dsd-essentials-saved-v1";
+  const legacyKey = "dsd-essentials-saved-v1";
+  const preview = document.body.hasAttribute("data-preview");
+  const key = preview ? "dsd-essentials-preview-saved-v2" : legacyKey;
+  // In the first portable review, "/" meant Inside DSD. Keep saved links
+  // pointing to the same content when upgrading to the program homepage.
+  const previousLinks = new Map([
+    ["/", "/inside.html"],
+    ["/home.html", "/"],
+    ["https://dsd.peopleaccessculture.com/start", "/start.html"],
+  ]);
   let saved = new Set();
   function restore() {
     try {
-      const ids = JSON.parse(localStorage.getItem(key) || "[]");
-      if (Array.isArray(ids))
-        saved = new Set(ids.filter((id) => known.has(id)));
+      const current = localStorage.getItem(key);
+      const migrating = preview && current === null;
+      const ids = JSON.parse((migrating ? localStorage.getItem(legacyKey) : current) || "[]");
+      if (Array.isArray(ids)) {
+        const links = migrating ? ids.map((id) => previousLinks.get(id) || id) : ids;
+        saved = new Set(links.filter((id) => known.has(id)));
+      }
     } catch {
       /* storage may be blocked */
     }

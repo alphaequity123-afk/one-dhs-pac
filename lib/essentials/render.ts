@@ -1,4 +1,5 @@
 import {
+  agencyDirectory,
   hubs,
   navigation,
   paths,
@@ -15,6 +16,8 @@ import {
   type InsideCard,
 } from "../inside-dsd.ts";
 import { WORKPLACE_PRACTICES } from "../workplace-practice/practices.ts";
+import { AREAS } from "../workforce/areas.ts";
+import { values } from "./values.ts";
 import { JOB_FAMILIES } from "../workforce/matrix.ts";
 import { feedbackTarget, FEEDBACK_CATEGORIES } from "../quality/model.ts";
 import topics from "../../data/discovery/topics.json" with { type: "json" };
@@ -57,7 +60,7 @@ export type Options = {
   communities?: { id: string; title: string }[];
 };
 export const portablePath = (view: View) =>
-  view === "inside" ? "/" : "/" + view + ".html";
+  view === "home" ? "/" : "/" + view + ".html";
 const original = "https://dsd.peopleaccessculture.com";
 const practice =
   () => `<section id="situations" class="section"><h2>Choose a situation</h2>
@@ -90,7 +93,8 @@ export function render(view: View, options: Options = {}) {
           : safe(url),
     );
   };
-  const full = href(path + "?full=1");
+  const full = view === "areas" ? agencyDirectory : href(path + "?full=1");
+  const canonical = view === "areas" ? agencyDirectory : original + path;
   const link = (label: string, url: string) =>
     `<a href="${href(url)}">${esc(label)}</a>`;
   const dialog = (id: string, title: string, body: string) =>
@@ -136,19 +140,31 @@ export function render(view: View, options: Options = {}) {
             )}</fieldset><p class="note">Only the category and page reference are sent.</p><button class="primary">Send feedback</button><p role="status"></p></form>`,
         )
       : "";
-  const directory = view === "topics" || view === "communities";
+  const directory =
+    view === "topics" || view === "communities" || view === "areas";
+  const officeLinks = AREAS.map((a) => [
+    a.title,
+    agencyDirectory + "/" + a.id,
+    a.id + " " + a.about,
+  ]);
+  const fiveValues =
+    view === "start"
+      ? `<section class="section" id="values"><h2>Five values to guide the work</h2><div class="practice-list">${values.map(([value, meaning, example]) => `<details><summary>${esc(value)}${icon("plus")}</summary><div class="case"><p>${esc(meaning)}</p><p>${esc(example)}</p></div></details>`).join("")}</div></section>`
+      : "";
   const entries =
-    view === "communities"
-      ? communities.map((c) => [
-          c.title,
-          "/minnesota-communities/" + c.id,
-          c.id,
-        ])
-      : topics.map((t) => [
-          t.label,
-          "/topics/" + t.id,
-          [...t.aliases, ...t.terms.map((e) => e.term)].join(" "),
-        ]);
+    view === "areas"
+      ? officeLinks.slice()
+      : view === "communities"
+        ? communities.map((c) => [
+            c.title,
+            "/minnesota-communities/" + c.id,
+            c.id,
+          ])
+        : topics.map((t) => [
+            t.label,
+            "/topics/" + t.id,
+            [...t.aliases, ...t.terms.map((e) => e.term)].join(" "),
+          ]);
   const privateText =
     "Leave out names, client, case, health and personnel details.";
   const rows = (data: readonly (readonly string[])[]) =>
@@ -160,9 +176,9 @@ export function render(view: View, options: Options = {}) {
       .join("");
   const catalog = directory
     ? `<section class="section" id="directory">
- <h2>${view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
- ${view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
- <label for="filter">${view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "topics" ? "Try language access" : "Try Somali"}">
+ <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
+ ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
+ <label for="filter">${view === "areas" ? "Find an area" : view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "areas" ? "Try housing" : view === "topics" ? "Try language access" : "Try Somali"}">
  <p class="note" id="filter-note">${privateText}</p><p role="status" id="matches"></p>
  <ul class="rows" id="entries">${rows(entries.sort(([a], [b]) => a.localeCompare(b)))}</ul></section>`
     : "";
@@ -182,7 +198,10 @@ export function render(view: View, options: Options = {}) {
             ["Ask a question", "/ask"],
             ["Start a new role", "/onboarding"],
             ["Watch the introduction", "/program-introduction"],
-            ["Take the tour", "/walkthrough"],
+            ["Find a planning tool", "/learn/tools"],
+            ["Prepare for a conversation", "/culture-navigator"],
+            ["Check the Culture Calendar", "/calendar"],
+            ["Find research and evidence", "/research-and-evidence"],
           ],
         )}</ul></section>`
       : "";
@@ -213,6 +232,7 @@ export function render(view: View, options: Options = {}) {
     ...views.flatMap((k) => hubs[k].cards.map(([title, , u]) => [title, u])),
     ...reference,
     ...recordings,
+    ...officeLinks,
     ...topics.map((t) => [t.label, "/topics/" + t.id]),
     ...communities.map((c) => [c.title, "/minnesota-communities/" + c.id]),
   ];
@@ -236,12 +256,13 @@ export function render(view: View, options: Options = {}) {
       : hub.section === "One DSD Workplace"
         ? link(hub.section, paths.workplace)
         : esc(hub.section);
+  const inWorkplace = view === "inside" || view === "amplify" || view === "practice";
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
- <title>${esc(hub.title)} · One DSD People, Access and Culture</title>
- <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${original + path}">
+ <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
+ <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
  <link rel="stylesheet" href="/essentials/style.css"><script src="/essentials/app.js" defer></script></head>
- <body data-view="${view}" data-path="${path}">
+ <body${portable ? " data-preview" : ""} data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DSD People, Access and Culture home">
  <img src="/essentials/logo.webp" width="340" height="72" alt="Minnesota Department of Human Services">
@@ -249,17 +270,17 @@ export function render(view: View, options: Options = {}) {
  <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-label="Watch and listen" aria-haspopup="dialog">${icon("play")}<span>Watch and listen</span></a>
  <a class="find" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">${icon("search")}<span>Search</span></a>
  ${owner ? link("Manage", "/manage") : ""}<a class="ask-link" href="${href("/ask")}">${icon("ask")}Ask</a></div></div>
- <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
+ <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main"><div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>
- <div class="wrap content">${news}${catalog}${tasks}${roles}${library}${view === "practice" ? practice() : ""}${cards}
+ <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
- <p class="note">Use this question as a starting point. You can edit it or write your own before sending.</p></div>
+ <p class="note">Edit this question or write your own before sending.</p></div>
  <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">${icon("ask")}Review in Ask</a>
  </section></div>
  </main>
