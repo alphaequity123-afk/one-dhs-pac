@@ -209,7 +209,6 @@ export function render(view: View, options: Options = {}) {
         )}</ul></section>
  <section class="section" id="decisions"><h2>Work through a task</h2><p class="note">Each one helps you build a short note you can review with your team.</p><ul class="rows">${rows([
    ...decisions.map((d) => [d.title, "/decisions/" + d.id]),
-   ["Analyze a document", "/document-review"],
    ["Follow a practice track", "/practice-tracks"],
    ["Build a work packet", "/work-packets"],
  ])}</ul></section>`
