@@ -50,6 +50,16 @@ const safe = (url: string) =>
   !/[\u0000-\u001f\\]/.test(url) && /^(?:\/(?![\/\\])|https:\/\/|#)/i.test(url)
     ? url
     : "#main";
+// Photos are built from the 4K originals by scripts/essentials/assets.mjs.
+// The browser picks the smallest width that stays sharp for the screen.
+const widths = (base: string, first: number, list: number[]) =>
+  list
+    .map((w) => `/essentials/${w === first ? base : base + "-" + w}.avif ${w}w`)
+    .join(", ");
+const bannerSet = (image: string) =>
+  widths(image, 888, [888, 1776, 2560, 3840]);
+const tileSet = (image: string) =>
+  widths(image + "-small", 400, [400, 800, 1600, 3840]);
 export type Options = {
   pathways?: { id: string; title: string }[];
   portable?: boolean;
@@ -224,7 +234,7 @@ export function render(view: View, options: Options = {}) {
  <div class="tiles">${hub.cards
    .map(
      ([title, description, url, image]) => `<article class="tile">
- <img alt="" src="/essentials/${image}-small.avif" width="400" height="216">
+ <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">
  <button class="pin round" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">${icon("saved")}</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
@@ -283,7 +293,7 @@ export function render(view: View, options: Options = {}) {
  <body data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DHS People, Access and Culture home">
- <img src="/essentials/logo.webp" width="340" height="72" alt="Minnesota Department of Human Services">
+ <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
  <span><b>One DHS</b>People, Access and Culture</span></a>
  <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-label="Watch and listen" aria-haspopup="dialog">${icon("play")}<span>Watch and listen</span></a>
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
@@ -300,7 +310,7 @@ export function render(view: View, options: Options = {}) {
  </section>` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
- <div class="picture"><img src="/essentials/${hub.image}.avif" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
+ <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
  <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
