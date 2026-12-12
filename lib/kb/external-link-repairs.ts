@@ -30,6 +30,9 @@ export function repairSourceLinks(text: string): string {
   });
 }
 
-export function repairResourceSources<T extends { body: string; source_url: string | null }>(resource: T): T {
-  return { ...resource, body: repairSourceLinks(resource.body), source_url: repairedSourceUrl(resource.source_url) };
+import { attributedPolicySource } from "./attributed-source";
+import { unitId } from "../unit";
+
+export function repairResourceSources<T extends { body: string; source_url: string | null; kind?: string }>(resource: T): T {
+  return { ...resource, body: repairSourceLinks(resource.body), source_url: repairedSourceUrl(resource.source_url ?? (unitId() === "dsd" ? attributedPolicySource(resource.kind, resource.body) : null)) };
 }
