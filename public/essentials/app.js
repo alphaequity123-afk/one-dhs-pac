@@ -1,0 +1,284 @@
+(() => {
+  "use strict";
+  const one = (selector) => document.querySelector(selector);
+  const all = (selector) => [...document.querySelectorAll(selector)];
+  const byId = (id) => document.getElementById(id);
+  const listen = (id, type, handle) => byId(id)?.addEventListener(type, handle);
+  let timer;
+  function announce(message) {
+    const toast = byId("toast");
+    toast.textContent = message;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      toast.textContent = "";
+    }, 2600);
+  }
+  const normalize = (text) =>
+    text
+      .toLocaleLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "");
+  function filter(list, query, limit, count) {
+    const words = normalize(query.trim()).split(/\s+/);
+    let matches = 0;
+    for (const li of byId(list).children) {
+      const haystack = normalize(li.textContent + " " + li.dataset.key);
+      const found = words.every((word) => haystack.includes(word));
+      li.hidden = !found || ++matches > limit;
+    }
+    byId(count).textContent =
+      matches === 0
+        ? "No matches. Try a shorter word."
+        : (matches > limit ? "Showing " + limit + " of " : "") +
+          matches +
+          (matches === 1 ? " result" : " results");
+  }
+  function search() {
+    const term = byId("find").value.trim();
+    filter("results", term, 10, "result-count");
+    const more = byId("more-search");
+    more.href = term
+      ? more.dataset.library + "?q=" + encodeURIComponent(term)
+      : more.dataset.library;
+  }
+  listen("find", "input", search);
+  listen("filter", "input", (event) =>
+    filter("entries", event.target.value, Infinity, "matches"),
+  );
+  function open(id) {
+    if (id === "search") search();
+    if (id === "saved") drawSaved();
+    byId(id).showModal();
+  }
+  for (const el of all("[data-open]"))
+    el.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      open(el.dataset.open);
+    });
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "/" &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !one("dialog[open]") &&
+      !event.target.matches("input,textarea,select,[contenteditable]")
+    ) {
+      event.preventDefault();
+      open("search");
+    }
+  });
+  for (const dialog of all("dialog"))
+    dialog.addEventListener("click", (e) => {
+      if (e.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      )
+        dialog.close();
+    });
+  // Store only explicit bookmarks. Validate against the rendered directory, never stored HTML.
+  const known = new Map(
+    all("#results a").map((a) => [a.getAttribute("href"), a.textContent]),
+  );
+  const key = "dsd-essentials-saved-v1";
+  let saved = new Set();
+  function restore() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(ids))
+        saved = new Set(ids.filter((id) => known.has(id)));
+    } catch {
+      /* storage may be blocked */
+    }
+    drawSaved();
+  }
+  function toggle(url) {
+    if (!known.has(url)) return;
+    if (saved.has(url)) saved.delete(url);
+    else saved.add(url);
+    let message = saved.has(url)
+      ? "Resource saved"
+      : "Removed from saved resources";
+    try {
+      localStorage.setItem(key, JSON.stringify([...saved]));
+    } catch {
+      message +=
+        ". Browser storage is unavailable. Changes last only on this page.";
+    }
+    drawSaved();
+    if (byId("saved").open) one("#saved [role=status]").textContent = message;
+    else announce(message);
+  }
+  function drawSaved() {
+    if (byId("saved-count"))
+      byId("saved-count").textContent = saved.size
+        ? " (" + saved.size + ")"
+        : "";
+    for (const pin of all("[data-save]")) {
+      pin.setAttribute("aria-pressed", String(saved.has(pin.dataset.save)));
+      pin.title =
+        (saved.has(pin.dataset.save) ? "Remove " : "Save ") + pin.dataset.label;
+    }
+    byId("saved-empty").hidden = saved.size > 0;
+    const list = byId("saved-list");
+    list.replaceChildren();
+    for (const id of saved) {
+      const row = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = id;
+      a.textContent = known.get(id);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Remove";
+      button.setAttribute("aria-label", "Remove " + a.textContent);
+      button.addEventListener("click", () => {
+        toggle(id);
+        (list.querySelector("button") || one("#saved .round")).focus();
+      });
+      row.append(a, button);
+      list.append(row);
+    }
+  }
+  for (const pin of all("[data-save]"))
+    pin.addEventListener("click", () => toggle(pin.dataset.save));
+  restore();
+  window.addEventListener("pageshow", restore);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key) restore();
+  });
+  // Read the existing validated pathway, never store a new reading history.
+  const trail = byId("trail");
+  if (trail) {
+    try {
+      const trailKey = "one-dhs-learning-trail-v1";
+      if (document.body.dataset.view === "learn")
+        sessionStorage.removeItem(trailKey);
+      const current = JSON.parse(sessionStorage.getItem(trailKey) || "null");
+      const titles = JSON.parse(trail.dataset.paths);
+      if (
+        typeof current?.path === "string" &&
+        Object.hasOwn(titles, current.path)
+      ) {
+        const params = new URLSearchParams({ task: current.path });
+        if (trail.dataset.families.split(",").includes(current.family))
+          params.set("family", current.family);
+        trail.firstElementChild.textContent =
+          "Back to learning pathway · " + titles[current.path];
+        trail.firstElementChild.href = "/learn?" + params;
+        trail.hidden = false;
+      }
+    } catch {
+      /* A blocked or invalid session never interrupts navigation. */
+    }
+  }
+  const idea = byId("inside-idea");
+  function ideaCount() {
+    byId("count").textContent =
+      idea.value.length.toLocaleString() + " / 3,000 characters · 10 minimum";
+    idea.setCustomValidity(
+      idea.value.trim().length < 10
+        ? "Enter at least 10 characters, excluding outer spaces."
+        : "",
+    );
+  }
+  listen("inside-idea", "input", ideaCount);
+  listen("copy", "click", async () => {
+    ideaCount();
+    if (!idea.reportValidity()) return;
+    const status = one("#idea-form [role=status]");
+    try {
+      await navigator.clipboard.writeText(idea.value.trim());
+      status.textContent =
+        "Copied. Paste your idea in the live form to submit it.";
+    } catch {
+      idea.select();
+      status.textContent =
+        "Your idea is selected. Copy it and paste it in the live form.";
+    }
+  });
+  async function send(form, endpoint, data) {
+    const status = form.querySelector("[role=status]");
+    if (form.getAttribute("aria-busy") === "true") return;
+    form.setAttribute("aria-busy", "true");
+    const button = form.querySelector(".primary");
+    button.disabled = true;
+    if (form.id === "idea-form") idea.readOnly = true;
+    status.textContent = "Sending…";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(20000),
+      });
+      const json = await response.json();
+      if (!response.ok || (data.idea && json.saved !== true)) {
+        status.textContent = json.error || "Could not send. Please try again.";
+        return;
+      }
+      if (data.idea) {
+        form.reset();
+        byId("count").textContent = "10 to 3,000 characters";
+        status.textContent = "Thank you. Your idea was received for review.";
+      } else {
+        form.querySelector("fieldset").disabled = true;
+        status.textContent = "Thank you for your feedback.";
+      }
+    } catch {
+      status.textContent =
+        "We couldn’t confirm delivery. Check your connection before trying again.";
+    } finally {
+      if (form.id === "idea-form") idea.readOnly = false;
+      button.disabled = !!form.querySelector("fieldset:disabled");
+      form.removeAttribute("aria-busy");
+    }
+  }
+  listen("idea-form", "submit", (event) => {
+    event.preventDefault();
+    if (event.target.dataset.enabled !== "true") return;
+    ideaCount();
+    if (idea.reportValidity())
+      send(event.target, "/api/inside-dsd/ideas", { idea: idea.value.trim() });
+  });
+  listen("feedback-form", "submit", (event) => {
+    event.preventDefault();
+    send(event.target, "/api/quality/feedback", {
+      context: "page",
+      target: document.body.dataset.path,
+      category: new FormData(event.target).get("category"),
+    });
+  });
+  function reveal() {
+    const id = location.hash.slice(1);
+    if (
+      ["inside-idea", "inside-ideas-title", "idea"].includes(id) &&
+      idea &&
+      !one("dialog[open]")
+    )
+      open("idea");
+    const section = byId(id);
+    // A legacy anchor may belong to a long-form section, such as a leadership style.
+    if (
+      id &&
+      !section &&
+      !one("dialog[open]") &&
+      location.pathname === document.body.dataset.path &&
+      !location.search
+    ) {
+      location.replace(location.pathname + "?full=1" + location.hash);
+      return;
+    }
+    if (section?.matches(".practice-list > details")) {
+      section.open = true;
+      section.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+})();

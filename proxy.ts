@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { forwardDestination } from "@/lib/forward-address";
+import { viewOf } from "./lib/essentials/content";
 import { unitId } from "@/lib/unit";
 import { zoneIdentityToken } from "./lib/zone-identity";
 
@@ -29,6 +30,16 @@ export async function proxy(request: NextRequest) {
   const kept = new URLSearchParams(request.cookies.get("__session")?.value ?? "");
   const restored = [...kept].filter(([name]) => !request.cookies.has(name)).map(([name, value]) => `${name}=${encodeURIComponent(value)}`);
   if (restored.length) headers.set("cookie", [headers.get("cookie"), ...restored].filter(Boolean).join("; "));
+  // Compact visitor pages have no hydration bundle. Leave query-based workflows,
+  // owner tools, and the agency app untouched. ?full=1 always opens the long page.
+  const compact = unitId() === "dsd" && (request.method === "GET" || request.method === "HEAD")
+    && !request.nextUrl.search && !request.headers.has("rsc")
+    ? viewOf(request.nextUrl.pathname) : undefined;
+  if (compact) {
+    const next = request.nextUrl.clone();
+    next.pathname = "/essentials/" + compact;
+    return NextResponse.rewrite(next, { request: { headers } });
+  }
   const welcomed = request.cookies.has("pac_welcomed") || Number(kept.get("welcomed") ?? 0) > Date.now() - 12 * 3600_000;
   // A person arriving at the bare address sees the welcome page first (owner, 2026-11-29). "Open" there remembers
   // the visit for this browser session, so Home then shows the landing page. Automated checks are not redirected.
@@ -40,7 +51,7 @@ export async function proxy(request: NextRequest) {
       response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
-    if (!welcomed && request.headers.get("accept")?.includes("text/html")) {
+    if (!welcomed && !(unitId() === "dsd" && request.nextUrl.searchParams.has("full")) && request.headers.get("accept")?.includes("text/html")) {
       return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
   }
