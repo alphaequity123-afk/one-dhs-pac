@@ -3,6 +3,7 @@ import {
   navigation,
   paths,
   questions,
+  recordings,
   reference,
   viewOf,
   views,
@@ -19,6 +20,7 @@ import { feedbackTarget, FEEDBACK_CATEGORIES } from "../quality/model.ts";
 import topics from "../../data/discovery/topics.json" with { type: "json" };
 
 const iconPaths = {
+  play: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z",
   search: "M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0Z",
   saved: "M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z",
   idea: "M9 18h6M10 21h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7Z",
@@ -201,10 +203,16 @@ export function render(view: View, options: Options = {}) {
    )
    .join("")}</div></section>`
     : "";
+  const media = dialog(
+    "recordings",
+    "Watch and listen",
+    `<p class="note">Choose a recording or open a course for videos, audio and transcripts.</p><ul class="results">${rows(recordings)}</ul>`,
+  );
   const resources = [
     ...views.map((k) => [hubs[k].title, paths[k]]),
     ...views.flatMap((k) => hubs[k].cards.map(([title, , u]) => [title, u])),
     ...reference,
+    ...recordings,
     ...topics.map((t) => [t.label, "/topics/" + t.id]),
     ...communities.map((c) => [c.title, "/minnesota-communities/" + c.id]),
   ];
@@ -238,7 +246,8 @@ export function render(view: View, options: Options = {}) {
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DSD People, Access and Culture home">
  <img src="/essentials/logo.webp" width="340" height="72" alt="Minnesota Department of Human Services">
  <span><b>One DSD</b>People, Access and Culture</span></a>
- <div class="tools"><a class="find" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">${icon("search")}<span>Search</span></a>
+ <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-label="Watch and listen" aria-haspopup="dialog">${icon("play")}<span>Watch and listen</span></a>
+ <a class="find" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">${icon("search")}<span>Search</span></a>
  ${owner ? link("Manage", "/manage") : ""}<a class="ask-link" href="${href("/ask")}">${icon("ask")}Ask</a></div></div>
  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
@@ -258,6 +267,6 @@ export function render(view: View, options: Options = {}) {
  ${link("Support", "/support")}${link("Accessibility", "/accessibility")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div><small>Property of Gary Banks</small></div></footer>
- ${search}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
+ ${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
  </body></html>`;
 }

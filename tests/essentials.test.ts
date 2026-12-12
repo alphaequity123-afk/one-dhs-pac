@@ -71,6 +71,23 @@ describe("One DSD Essentials", () => {
     expect(active).toContain("anonymity cannot be guaranteed");
     expect(active).toContain('id="feedback-form"');
   });
+  it("keeps video and audio reachable from every compact page", () => {
+    for (const page of pages) {
+      expect(page).toContain('data-open="recordings"');
+      expect(page).toContain('<dialog id="recordings"');
+      for (const path of [
+        "/audio-library",
+        "/trainings/psychological-safety",
+        "/trainings/cultural-humility",
+        "/trainings/assertive-communication",
+        "/learn/equity-in-practice",
+        "/learn/leadership?full=1#style-courses",
+        "/?full=1",
+        "/walkthrough",
+      ])
+        expect(page).toContain(`href="${path}"`);
+    }
+  });
   it("keeps all pages directly accessible and assets local", () => {
     for (const [i, html] of pages.entries()) {
       expect(html.match(/<h1>/g)).toHaveLength(1);
@@ -112,6 +129,20 @@ describe("One DSD Essentials", () => {
     ])
       expect(await rewrite(path)).toBeNull();
     expect(await rewrite(paths.inside, { rsc: "1" })).toBeNull();
+    for (const path of [
+      "/audio-library",
+      "/media/cultural-humility/v3/video.mp4",
+      "/videos/introduction/lesson.mp4",
+      "/guide-videos/one-dhs-workflows.vtt",
+      "/audio/anti-racism-public-service.mp3",
+      "/walkthrough",
+      "/user-guide",
+      "/api/ask/speak",
+    ])
+      expect(await rewrite(path)).toBeNull();
+    vi.stubEnv("PAC_ESSENTIALS", "off");
+    for (const key of views) expect(await rewrite(paths[key])).toBeNull();
+    vi.stubEnv("PAC_ESSENTIALS", "on");
     vi.stubEnv("PAC_UNIT", "dhs");
     for (const key of views) expect(await rewrite(paths[key])).toBeNull();
   });
