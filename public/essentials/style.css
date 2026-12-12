@@ -1000,3 +1000,38 @@ fieldset label {
 .return {
   padding-block: 0.8rem;
 }
+
+/* Match the agency header controls and keep the media shortcut. */
+.mast .tools {gap:.65rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.mast .tool {
+ display:inline-flex;justify-content:center;align-items:center;flex:none;
+ width:4.25rem;height:4.25rem;padding:0;border-radius:50%;border:1px solid #b9cddd;
+ font:inherit;line-height:1;background:transparent;color:white;cursor:pointer
+}
+.mast .ask-link,.mast .tool:hover {background:white;color:var(--navy);border-color:white}
+.mast .ask-link:hover {background:#eaf1f7}
+.mast .media-link {margin-right:.55rem}
+.program-hero {display:grid;background:#eef2f6;color:var(--navy);align-items:center}
+.program-title {padding:1.25rem 5% 1.5rem}
+.program-title h1 {font-size:clamp(2rem,3.2vw,2.7rem);font-weight:600;line-height:1.1;letter-spacing:normal;color:inherit}
+.program-title .tagline {margin:.5rem 0 .875rem;font-weight:600}
+.program-title p:not(.tagline) {max-width:34ch;color:#1d2b3a}
+.program-title .primary {margin-top:1.2rem}
+.team-photo,.welcome-frame video {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+@media(min-width:821px) {
+ .program-hero {grid-template-columns:minmax(0,1fr) min(60vw,max(420px,calc(150svh - 258px)));gap:2.5rem;padding-left:max(24px,calc((100% - 1280px)/2 + 32px))}
+ .program-title {grid-area:1/1;padding:1.5rem 0}
+}
+@media(max-width:65rem) {
+ .mast .media-link span {display:none}
+ .mast .media-link {justify-content:center;width:2.75rem;margin:0}
+ .mast .top {flex-wrap:wrap;gap:.8rem}
+}
+@media(max-width:48rem) {
+ .mast .top {flex-direction:column;align-items:center}
+ .mast .brand {flex-direction:row;align-items:center;justify-content:center;flex-wrap:nowrap}
+ .mast .brand span {margin:0;padding-left:.7rem;border-left:1px solid #6791ad}
+ .mast .brand b {display:block}
+ .mast .tools {position:static;gap:.5rem;max-width:100%}
+ .mast .tool {width:3.5rem;height:3.5rem;font-size:.875rem}
+}

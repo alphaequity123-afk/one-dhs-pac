@@ -17,3 +17,7 @@ for (const view of views) {
   );
 }
 cpSync("public/essentials", join(target, "essentials"), { recursive: true });
+
+mkdirSync(join(target, "images/home"), { recursive: true });
+const photo = "images/home/people-access-culture-hero-team-4k.jpg";
+cpSync(join("public", photo), join(target, photo));
