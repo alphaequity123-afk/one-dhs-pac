@@ -113,7 +113,7 @@ main:focus {
   height: 1.32rem;
 }
 .mast {
-  border-bottom: 3px solid #b88a35;
+  border-bottom: 3px solid var(--green);
 }
 .mast,
 footer {

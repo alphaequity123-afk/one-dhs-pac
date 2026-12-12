@@ -17,6 +17,7 @@ import {
 import { WORKPLACE_PRACTICES } from "../workplace-practice/practices.ts";
 import { AREAS } from "../workforce/areas.ts";
 import { values } from "./values.ts";
+import { decisions } from "../staff-decisions.ts";
 import { JOB_FAMILIES } from "../workforce/matrix.ts";
 import { feedbackTarget, FEEDBACK_CATEGORIES } from "../quality/model.ts";
 import topics from "../../data/discovery/topics.json" with { type: "json" };
@@ -205,7 +206,13 @@ export function render(view: View, options: Options = {}) {
             ["Check the DHS Culture Calendar", "/calendar"],
             ["Find research and evidence", "/research-and-evidence"],
           ],
-        )}</ul></section>`
+        )}</ul></section>
+ <section class="section" id="decisions"><h2>Work through a task</h2><p class="note">Each one helps you build a short note you can review with your team.</p><ul class="rows">${rows([
+   ...decisions.map((d) => [d.title, "/decisions/" + d.id]),
+   ["Analyze a document", "/document-review"],
+   ["Follow a practice track", "/practice-tracks"],
+   ["Build a work packet", "/work-packets"],
+ ])}</ul></section>`
       : "";
   const library =
     view === "library"
