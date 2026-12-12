@@ -192,3 +192,17 @@ describe("One DSD Essentials", () => {
     for (const key of views) expect(await rewrite(paths[key])).toBeNull();
   });
 });
+
+it("keeps the full landing image, circular utilities and credit on the compact pages", () => {
+  expect(render("home")).toContain("/images/home/people-access-culture-hero-team-4k.jpg");
+  expect(render("home")).toContain("A place to learn, plan and act.");
+  for (const view of views) {
+    const page = render(view);
+    expect(page).toContain('class="tool ask-link"');
+    expect(page).toContain('class="tool" data-open="search"');
+    expect(page).toContain('aria-controls="program-menu"');
+    expect(page).toContain('<dialog id="program-menu"');
+    expect(page).toContain("Gary Banks, Equity and Inclusion Operations Consultant");
+    expect(page).not.toContain("Property of Gary Banks");
+  }
+});

@@ -45,6 +45,20 @@
   listen("filter", "input", (event) =>
     filter("entries", event.target.value, Infinity, "matches"),
   );
+  const player = one(".welcome-frame video");
+  if (player) {
+    const close = one(".close-video");
+    const label = one(".avatar-label");
+    const reset = () => {
+      player.pause();
+      player.load();
+      close.hidden = label.hidden = true;
+      player.focus();
+    };
+    player.addEventListener("play", () => { close.hidden = label.hidden = false; });
+    player.addEventListener("ended", reset);
+    close.addEventListener("click", reset);
+  }
   function open(id) {
     if (id === "search") search();
     if (id === "saved") drawSaved();

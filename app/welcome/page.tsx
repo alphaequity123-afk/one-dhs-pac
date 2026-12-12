@@ -40,6 +40,6 @@ export default function WelcomePage() {
         </figure>
       </div>
     </header>
-    <p className="pac-welcome-owner">Property of Gary Banks</p>
+    <p className="pac-welcome-owner">Gary Banks, Equity and Inclusion Operations Consultant</p>
   </div>;
 }

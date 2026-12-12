@@ -18,3 +18,10 @@ for (const view of views) {
   if (view === "home") writeFileSync(join(target, "home.html"), html);
 }
 cpSync("public/essentials", join(target, "essentials"), { recursive: true });
+
+mkdirSync(join(target, "images/home"), { recursive: true });
+const photo = "images/home/people-access-culture-hero-team-4k.jpg";
+cpSync(join("public", photo), join(target, photo));
+
+mkdirSync(join(target, "captions"), { recursive: true });
+cpSync("public/captions/one-dsd-welcome.vtt", join(target, "captions/one-dsd-welcome.vtt"));
