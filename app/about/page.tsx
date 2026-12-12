@@ -27,7 +27,7 @@ export default function AboutPage() {
       : <p className="reading">This site serves the whole department. A companion site serves the Disability Services Division. The two share their learning and tools; examples from the division are labeled as such here.</p>}
     {dsd ? <p><Link href="/program-foundation">Read the charter</Link> · <Link href="/understanding-into-action">Understanding into Action</Link></p> : <p><Link href="/start">Begin with equity</Link> · <Link href="/understanding-into-action">Understanding into Action</Link></p>}
 
-    <h2>You should know what happens before you take part</h2>
+    <h2 id="participation-title">You should know what happens before you take part</h2>
     <h3>Voluntary learning and practice</h3>
     <p className="reading">Reading, learning, reflection, Ask and working notes are voluntary. Notes you choose to keep stay in this browser on this computer unless you share them. They are not turned into a staff score or a supervisor report.</p>
     <h3>Required work stays distinct</h3>

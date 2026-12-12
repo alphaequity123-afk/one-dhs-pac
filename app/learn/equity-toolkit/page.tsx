@@ -18,6 +18,7 @@ export default function EquityToolkitHub() {
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   const starts: Start[] = [
+    ...(dsd ? [{ href: "/document-review", title: "Draft an equity analysis", text: "Review a document against the scan, full toolkit, policy or program questions. Bring the editable findings to your reviewer." }] : []),
     dsd
       ? { href: "/equity-review/toolkit", title: "Analyze a decision with the toolkit", text: "Bring your own evidence or explore a service-scheduling example." }
       : { href: "/practice/analysis-toolkit", title: "Choose an analysis tool", text: "Policy, program and data analysis tools arranged by the stage of your work." },
