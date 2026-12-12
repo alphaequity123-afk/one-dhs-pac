@@ -145,6 +145,14 @@ describe("One DSD Essentials", () => {
         /(?:href|src)="(\/essentials\/[^"]+)"/g,
       ))
         expect(existsSync("public" + asset)).toBe(true);
+      // Photos offer widths up to 4K, and every listed width must exist.
+      for (const [, set] of html.matchAll(/srcset="([^"]+)"/g))
+        for (const entry of set.split(",")) {
+          const [asset] = entry.trim().split(/\s+/);
+          expect(existsSync("public" + asset)).toBe(true);
+        }
+      for (const [, set] of html.matchAll(/srcset="(\/essentials\/[^"]+\.avif[^"]*)"/g))
+        expect(set).toMatch(/ 3840w$/);
     }
     expect(readFileSync("public/essentials/app.js", "utf8")).not.toMatch(
       /sendBeacon|sessionStorage.setItem|innerHTML/,
