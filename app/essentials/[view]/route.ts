@@ -15,7 +15,7 @@ export async function GET(
 ) {
   const { view: slug } = await context.params;
   const view = views.find((key) => key === slug);
-  if (!view || unitId() !== "dhs")
+  if (process.env.PAC_ESSENTIALS === "off" || !view || unitId() !== "dhs")
     return new Response("Not found", { status: 404 });
   let updates: InsideUpdate[] = [];
   if (view === "inside" && databaseConfigured()) {

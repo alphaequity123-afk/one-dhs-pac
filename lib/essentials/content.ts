@@ -28,6 +28,20 @@ export const navigation: [View, string][] = [
   ["communities", "Communities"],
   ["topics", "Topics A–Z"],
 ];
+export const recordings = [
+  ["Watch the step-by-step demonstrations", "/user-guide#demonstrations-title"],
+  ["Audio library and podcasts", "/audio-library"],
+  ["Assertive communication", "/trainings/assertive-communication"],
+  ["Cultural humility", "/trainings/cultural-humility"],
+  ["Psychological safety", "/trainings/psychological-safety"],
+  ["Leadership video courses", "/learn/leadership?full=1#style-courses"],
+  ["Equity in practice", "/learn/equity-in-practice"],
+  [
+    "Equity Analysis Toolkit worked example",
+    "/learn/equity-toolkit/practice#worked-example",
+  ],
+] as const;
+
 export const reference = [
   ["Begin with equity", "/start"],
   ["Understanding into Action", "/understanding-into-action"],

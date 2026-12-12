@@ -671,6 +671,15 @@ fieldset label {
     width: 100%;
   }
 }
+@media (max-width: 55rem) {
+  .media-link span {
+    display: none;
+  }
+  .media-link {
+    width: 2.65rem;
+    justify-content: center;
+  }
+}
 @media (max-width: 52rem) {
   .top {
     gap: 1rem;

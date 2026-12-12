@@ -11,6 +11,8 @@ import {
 } from "node:fs";
 import { join, relative } from "node:path";
 
+import { verifyMedia } from "./preserve.mjs";
+
 const target = "output/runtime";
 const standalone = ".next/standalone";
 for (const file of [
@@ -54,6 +56,8 @@ for (const path of [".next", "server.js", "node_modules", "package.json"])
 stage("public", join(standalone, "public"));
 symlinkSync("../../data", join(target, standalone, "data"), "dir");
 symlinkSync(".next/standalone/public", join(target, "public"), "dir");
+
+verifyMedia(target);
 
 function sizeOf(dir) {
   return readdirSync(dir, { withFileTypes: true }).reduce((sum, ent) => {

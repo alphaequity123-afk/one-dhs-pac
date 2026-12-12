@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { forwardDestination } from "@/lib/forward-address";
+import { recordings } from "./lib/media/protected-recordings";
 import { viewOf } from "./lib/essentials/content";
 import { unitId } from "@/lib/unit";
 import { zoneIdentityToken } from "./lib/zone-identity";
@@ -30,9 +31,19 @@ export async function proxy(request: NextRequest) {
   const kept = new URLSearchParams(request.cookies.get("__session")?.value ?? "");
   const restored = [...kept].filter(([name]) => !request.cookies.has(name)).map(([name, value]) => `${name}=${encodeURIComponent(value)}`);
   if (restored.length) headers.set("cookie", [headers.get("cookie"), ...restored].filter(Boolean).join("; "));
+  // The hosted site rejects large fixed-length media responses. Keep the
+  // same addresses while serving bounded seeks and streaming full downloads.
+  if (request.method === "GET" || request.method === "HEAD") {
+    const item = recordings.find(r => r.path === request.nextUrl.pathname);
+    if (item && (item.id === "policy" || process.env.DHS_DSD_ZONE_ORIGIN)) {
+      const next = request.nextUrl.clone();
+      next.pathname = "/recording-file/" + item.id;
+      return NextResponse.rewrite(next, { request: { headers } });
+    }
+  }
   // Compact visitor pages have no hydration bundle. Leave query-based workflows,
   // owner tools, and the division app untouched. ?full=1 always opens the long page.
-  const compact = unitId() === "dhs" && (request.method === "GET" || request.method === "HEAD")
+  const compact = process.env.PAC_ESSENTIALS !== "off" && unitId() === "dhs" && (request.method === "GET" || request.method === "HEAD")
     && !request.nextUrl.search && !request.headers.has("rsc")
     ? viewOf(request.nextUrl.pathname) : undefined;
   if (compact) {
