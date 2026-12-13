@@ -1,0 +1,41 @@
+name: One DSD practice and live smoke
+on:
+  push:
+    branches: ['qa/dsd-smoke-20261213-454762a', 'feature/dsd-equity-in-practice-20261212']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise practice session logic
+        run: node scripts/testing/dsd-practice-smoke.mjs
+      - name: Check production, including release gaps
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          const base='https://dsd-web-production-3080eb48.up.railway.app'
+          async function check(path,pattern,question){
+            try {
+              const res=await fetch(base+path,{signal:AbortSignal.timeout(60000),...(question?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})}:{})})
+              const body=await res.text()
+              console.log(new Date().toISOString(),path,res.status,new URL(res.url).host)
+              if(!res.ok||!pattern.test(body)||/We could not find that page/i.test(body))throw Error('unexpected response')
+              if(question){
+                const {answer,citations}=JSON.parse(body)
+                if(!answer?.match(/equity/i)||!citations?.length)throw Error('missing answer or citations')
+                if(/\]\(\/r\//.test(answer))console.warn('::warning::Check inline link rendering')
+              }
+            }catch(e){console.error('::error::'+path+' '+e.message);process.exitCode=1}
+          }
+          await check('/learn/equity-toolkit',/Equity Analysis Toolkit/i)
+          for(let i=1;i<=8;i++)await check('/learn/equity-toolkit/curriculum/0'+i,/Your next step/i)
+          await check('/api/ask',/answer/,'Where can I find the DHS Equity Analysis Toolkit? Include a link.')
+          await check('/dsd-equity-practice.html',/One DSD practice v1/)
+          JS
