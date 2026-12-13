@@ -37,6 +37,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          python3 scripts/test-pac-release.py
+          if [[ "$UNIT" == dsd ]]; then
+            test "$PROJECT" = gen-lang-client-0102498259
+          fi
           python3 scripts/pac-release.py railway
           test -n "$PROJECT"
           [[ "$IMAGE" == "us-central1-docker.pkg.dev/$PROJECT/"* ]]
@@ -54,7 +58,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')" = 757049950222
+          if [[ "$UNIT" == dsd ]]; then
+            test "$(gcloud run services describe one-dsd-pac-web --project "$PROJECT" --region "$REGION" --format='value(metadata.name)')" = one-dsd-pac-web
+          else
+            test "$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')" = 757049950222
+          fi
           gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
           docker push "$IMAGE:$GITHUB_SHA"
           python3 scripts/pac-release.py promote
