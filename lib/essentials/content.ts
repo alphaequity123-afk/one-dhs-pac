@@ -14,6 +14,7 @@ export const paths = {
   amplify: "/one-dsd/amplify",
   library: "/library",
   practice: "/one-dsd/workplace/practice",
+  integrity: "/program-integrity",
 } as const;
 export type View = keyof typeof paths;
 export const views = Object.keys(paths) as View[];
@@ -61,6 +62,7 @@ export const reference = [
   ["Audio library", "/audio-library"],
   ["Research and evidence", "/research-and-evidence"],
   ["DHS news and providers", "/dhs-updates"],
+  ["Program integrity", "/program-integrity"],
   ["About", "/about"],
   ["How to use this site", "/user-guide"],
   ["Accessibility", "/accessibility"],
@@ -444,6 +446,15 @@ export const hubs: Record<View, Hub> = {
     group: "Practice a decision",
     cards: [],
   },
+  integrity: {
+    title: "Program integrity",
+    section: "Minnesota Department of Human Services",
+    image: "research",
+    lead: "County and Tribal workers are trusted partners to the people they serve and to the state agencies. Here is how to report a concern about public funds and where to find current rules.",
+    action: ["Report a concern", "#report"],
+    group: "Program integrity resources",
+    cards: [],
+  },
 };
 
 // Suggested questions contain no visitor input. Ask opens in draft mode.
@@ -472,4 +483,6 @@ export const questions: Record<View, string> = {
     "How could a mentoring pair choose a practical goal for their first meeting?",
   practice:
     "What questions could help our team find out whether a change to meetings helped people participate?",
+  integrity:
+    "Someone I serve mentioned something that could be fraud in a program. How should I decide what to report, and what should I leave out of my notes?",
 };

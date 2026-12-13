@@ -1119,3 +1119,77 @@ main {
 .picture {
   background: #b9d3e8;
 }
+/* Program integrity: two reporting cards side by side, contact rows and FAQ links. */
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.contact {
+  background: #fff;
+  border: 1px solid #dfe6ee;
+  border-top: 4px solid var(--green);
+  border-radius: 1.25rem;
+  box-shadow: var(--card-shadow);
+  padding: 1.2rem 1.4rem;
+  line-height: 1.55;
+}
+.contact h3 {
+  margin: 0 0 0.5rem;
+}
+.contact dl,
+.question-list {
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.contact dl > div,
+.question-list > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.contact dt,
+.question-list dt {
+  font-weight: 650;
+  color: var(--ink);
+}
+.contact dd,
+.question-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.question-list dd .note {
+  margin: 0.3rem 0 0;
+}
+.contact-links {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.contact-links li {
+  padding: 0.35rem 0;
+}
+.integrity-lede p {
+  max-width: 70ch;
+}
+.integrity-more {
+  margin-top: 1rem;
+  line-height: 1.55;
+}
+@media (max-width: 52rem) {
+  .contacts {
+    grid-template-columns: 1fr;
+  }
+  .contact dl > div,
+  .question-list > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .contact {
+    box-shadow: none;
+  }
+}

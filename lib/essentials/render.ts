@@ -23,6 +23,17 @@ import { decisions } from "../staff-decisions.ts";
 import { JOB_FAMILIES } from "../workforce/matrix.ts";
 import { feedbackTarget, FEEDBACK_CATEGORIES } from "../quality/model.ts";
 import topics from "../../data/discovery/topics.json" with { type: "json" };
+import {
+  CHANNELS,
+  FAQS,
+  INTRO,
+  MORE_INFO,
+  MORE_UPDATES,
+  ORIGINAL,
+  QUESTIONS,
+  REPORT,
+  STAY_INFORMED,
+} from "../program-integrity.ts";
 
 const iconPaths = {
   play: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z",
@@ -84,6 +95,36 @@ const practice =
  <h3>Questions to try</h3><ul>${p.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
  <h3>At work</h3><p>${esc(p.carry)}</p></div></details>`,
  ).join("")}</div></section>`;
+
+// Contact addresses are fixed, checked values. Only mailto: and tel: forms are built here.
+const contactHref = (href: string) =>
+  /^(?:mailto:[\w.+-]+@[\w.-]+(?:\?[\w=%.-]*)?|tel:\+\d{11})$/.test(href) ? href : "#main";
+const integrity = (
+  link: (label: string, url: string) => string,
+) => `<section class="section" id="report" aria-labelledby="report-title"><h2 id="report-title">${esc(REPORT.title)}</h2>
+ <article class="integrity-lede"><p>${esc(INTRO.context)}</p>${REPORT.body.map((p) => `<p>${esc(p)}</p>`).join("")}</article>
+ <div class="contacts">${CHANNELS.map(
+   (c) => `<article class="contact"><h3>${esc(c.title)}</h3><p>${esc(c.intro)}</p>
+ <dl>${c.contacts.map((k) => `<div><dt>${esc(k.label)}</dt><dd>${k.href ? `<a href="${esc(contactHref(k.href))}">${esc(k.value)}</a>` : esc(k.value)}</dd></div>`).join("")}</dl>
+ <ul class="contact-links">${c.links.map((l) => `<li>${link(l.label, l.href)}</li>`).join("")}</ul></article>`,
+ ).join("")}</div></section>
+ <section class="section" id="faqs" aria-labelledby="faqs-title"><h2 id="faqs-title">Frequently asked questions</h2>
+ <p class="note">Please review these resources before you send a new question.</p>
+ <div class="practice-list">${FAQS.map(
+   (f) => `<details id="faq-${esc(f.id)}" name="faq"><summary>${esc(f.title)}${icon("plus")}</summary>
+ <div class="case">${f.body.map((p) => `<p>${esc(p)}</p>`).join("")}<ul class="contact-links">${f.links.map((l) => `<li>${link(l.label, l.href)}</li>`).join("")}</ul></div></details>`,
+ ).join("")}</div>
+ <p class="integrity-more">For more updates on the department’s program integrity efforts, see ${link(MORE_UPDATES.label, MORE_UPDATES.href)}.</p></section>
+ <section class="section" id="questions" aria-labelledby="questions-title"><h2 id="questions-title">Ask a question</h2>
+ <article><dl class="question-list">${QUESTIONS.map(
+   (q) => `<div><dt>${esc(q.topic)}</dt><dd><a href="${esc(contactHref("mailto:" + q.email))}">${esc(q.email)}</a>${q.note ? `<p class="note">${esc(q.note)}</p>` : ""}</dd></div>`,
+ ).join("")}</dl></article></section>
+ <section class="section" id="more-information" aria-labelledby="more-title"><h2 id="more-title">More information</h2>
+ <p class="note">Each agency has a page with more about its program integrity efforts.</p>
+ <ul class="rows">${MORE_INFO.map((l) => `<li>${link(l.label, l.href)}</li>`).join("")}</ul></section>
+ <section class="section" id="stay-informed" aria-labelledby="stay-title"><h2 id="stay-title">Stay informed</h2>
+ <article><p>${esc(STAY_INFORMED.body)}</p>${link(STAY_INFORMED.link.label, STAY_INFORMED.link.href)}</article>
+ <p class="note">Adapted from ${link(ORIGINAL.label, ORIGINAL.href)}, a Department of Human Services resource for counties and Tribes. Use the agency pages for anything you act on.</p></section>`;
 
 export function render(view: View, options: Options = {}) {
   const {
@@ -321,7 +362,7 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
+ <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${view === "integrity" ? integrity(link) : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
