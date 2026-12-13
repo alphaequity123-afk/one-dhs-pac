@@ -1079,6 +1079,11 @@ main {
 .choice {
   background: #fff;
 }
+/* Make the wash visible enough for the white cards to stand out. */
+html,
+main {
+  background: #eef3f7 linear-gradient(165deg, #f3f6fa 0%, #e7eef5 40%, #eff3f8 65%, #e2e9f1 100%) fixed;
+}
 @media print {
   html,
   main {
