@@ -1051,3 +1051,53 @@ fieldset label {
 @media(min-width:821px) and (max-width:1050px) {
  .welcome-media {width:95%}
 }
+/* Layered look from the full site (Gary, Dec 12 2026): a soft satin wash
+   behind the page, and white cards with rounded corners, a light shadow and
+   a navy top edge, so sections read as layers instead of a flat sheet. */
+:root {
+  --page-wash: radial-gradient(1200px 600px at 15% -10%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%), radial-gradient(900px 500px at 100% 20%, rgba(214,226,238,.55), rgba(214,226,238,0) 65%), linear-gradient(165deg, #f7f9fc 0%, #eef2f7 38%, #f6f8fb 62%, #ebeff5 100%);
+  --card-shadow: 0 1px 2px rgba(11,42,74,.04), 0 18px 40px -24px rgba(11,42,74,.22);
+  --card-shadow-hover: 0 1px 2px rgba(11,42,74,.05), 0 24px 44px -24px rgba(11,42,74,.3);
+}
+html,
+main {
+  background: #f2f6f8 var(--page-wash) fixed;
+}
+.tile {
+  box-shadow: var(--card-shadow);
+}
+.tile:hover,
+.tile:focus-within {
+  box-shadow: var(--card-shadow-hover);
+}
+.section > .rows,
+.section > .practice-list,
+.section > article,
+.ask-panel {
+  background: #fff;
+  border: 1px solid #dfe6ee;
+  border-top: 4px solid var(--navy);
+  border-radius: 1.25rem;
+  box-shadow: var(--card-shadow);
+}
+.section > .rows {
+  padding: 0.35rem 1.4rem 0.6rem;
+}
+.section > .practice-list {
+  padding: 0 1.4rem;
+}
+.section > .practice-list > details:last-child {
+  border-bottom: 0;
+}
+.section > article {
+  padding: 1.2rem 1.4rem;
+}
+.choice {
+  background: #fff;
+}
+@media print {
+  html,
+  main {
+    background: #fff;
+  }
+}
