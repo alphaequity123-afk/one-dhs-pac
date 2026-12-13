@@ -16,9 +16,8 @@ branch, context, rail = {
     "dhs": ("main", "web", "web-production-50d04b26"),
 }[unit]
 service = f"one-{unit}-pac-web"
-project_number = "757049950222"
+dsd_project = "gen-lang-client-0102498259"
 public = f"https://{unit}.peopleaccessculture.com"
-run = f"https://{service}-{project_number}.us-central1.run.app"
 repo = "alphaequity123-afk/one-dhs-pac"
 
 
@@ -59,6 +58,10 @@ def verify(host, marker=True):
     require("One " + unit.upper() in page and "We could not find that page" not in page,
             "Incorrect application or missing introduction")
     if unit == "dsd":
+        visible = " ".join(re.sub(r"<[^>]+>", " ", page).split())
+        require("Property of Gary Banks" not in visible and
+                "Gary Banks, Equity and Inclusion Operations Consultant" in visible,
+                "Unexpected DSD footer")
         link = re.search(r'href="(/dsd-equity-practice[.]html(?:[?]v=[a-zA-Z0-9._-]+)?)"', page)
         require(link, "Missing practice link")
         lesson = read(host + link[1])
@@ -100,7 +103,12 @@ def route(revision):
 
 def promote():
     current()
-    old = serving(cloud("describe"))
+    if unit == "dsd":
+        require(env["PROJECT"] == dsd_project, "Unexpected DSD project")
+    initial = cloud("describe")
+    old = serving(initial)
+    run = initial["url"].rstrip("/")
+    require(re.fullmatch(r"https://[a-z0-9.-]+[.]run[.]app", run), "Invalid Cloud Run URL")
     tag = "check-" + env["GITHUB_RUN_ID"] + "-" + env["GITHUB_RUN_ATTEMPT"]
     print("Previous revision", old, flush=True)
     cloud("update", "--image=" + env["IMAGE"] + ":" + sha, "--no-traffic", "--tag=" + tag)
