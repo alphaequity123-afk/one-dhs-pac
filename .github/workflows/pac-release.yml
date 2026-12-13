@@ -1,0 +1,60 @@
+name: Railway and Cloud Run release
+on:
+  push:
+    branches: [release/essentials-rail-dsd-3e177d84, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: read
+concurrency:
+  group: pac-production-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: >-
+      (github.ref == 'refs/heads/release/essentials-rail-dsd-3e177d84' && vars.DSD_RELEASE_ENABLED == 'true') ||
+      (github.ref == 'refs/heads/main' && vars.DHS_RELEASE_ENABLED == 'true' && vars.DSD_PUBLIC_VERIFIED == 'true')
+    environment: ${{ github.ref_name == 'main' && 'pac-dhs' || 'pac-dsd' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      statuses: read
+      id-token: write
+    env:
+      UNIT: ${{ github.ref_name == 'main' && 'dhs' || 'dsd' }}
+      PROJECT: ${{ vars.GCP_PROJECT_ID }}
+      REGION: us-central1
+      IMAGE: ${{ vars.PAC_IMAGE }}
+      ZONE_ORIGIN: ${{ vars.DHS_DSD_ZONE_ORIGIN }}
+      FRONT_DOOR: https://dsd.peopleaccessculture.com
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check Railway status and verify the application
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/pac-release.py railway
+          test -n "$PROJECT"
+          [[ "$IMAGE" == "us-central1-docker.pkg.dev/$PROJECT/"* ]]
+          mkdir -p public
+          echo "$GITHUB_SHA" > "public/pac-release-$GITHUB_SHA.txt"
+          docker build --build-arg PAC_UNIT="$UNIT" --build-arg DHS_DSD_ZONE_ORIGIN="$ZONE_ORIGIN" --build-arg DSD_FRONT_DOOR_ORIGIN="$FRONT_DOOR" -t "$IMAGE:$GITHUB_SHA" .
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_RELEASE_ACCOUNT }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+      - name: Stage, verify, promote and check the public address
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')" = 757049950222
+          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          docker push "$IMAGE:$GITHUB_SHA"
+          python3 scripts/pac-release.py promote
