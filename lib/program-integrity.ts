@@ -153,3 +153,181 @@ export const ALL_LINKS: Link[] = [
   STAY_INFORMED.link,
   ORIGINAL,
 ];
+
+/* ------------------------------------------------------------------ */
+/* Course layout (Gary, Dec 13 2026): the same content set out like a  */
+/* One DSD Learn training, with numbered parts, slides, checks and     */
+/* reflection. Checks coach; they never mark.                          */
+/* ------------------------------------------------------------------ */
+
+export type Scene = { id: string; figure: string; onScreen: string[]; text: string[]; contacts?: Contact[]; links?: Link[] };
+export type CheckOption = { id: string; text: string; strong: boolean; feedback: Array<{ style: string; text: string }> };
+export type Segment = { id: string; title: string; minutes: number; scenes: Scene[]; check?: { prompt: string; options: CheckOption[] }; reflection: string[] };
+
+export const COURSE = {
+  title: "Program integrity for county and Tribal workers",
+  subtitle: "Recognizing when to report a concern about public funds, knowing where it goes, and finding the current rules",
+  meta: "Foundational · County and Tribal human services staff · about 15 minutes",
+};
+
+export const OBJECTIVES = [
+  "Describe the county and Tribal worker’s role as a trusted partner to program recipients, DHS and DCYF.",
+  "Recognize when information a recipient shares should be reported as possible fraud, waste or abuse of public funds.",
+  "Report a concern to the right agency by tip form, email or phone.",
+  "Find the current rules on revalidation, pre-payment review and the enrollment and licensing moratoriums, and know where to send a question.",
+];
+
+const faq = (id: string) => FAQS.find((f) => f.id === id)!;
+
+export const SEGMENTS: Segment[] = [
+  {
+    id: "role",
+    title: "Your role and when to report",
+    minutes: 3,
+    scenes: [
+      {
+        id: "partners",
+        figure: "C2",
+        onScreen: ["Counties have the most direct access to people served", "Trusted partners to recipients, DHS and DCYF"],
+        text: [INTRO.context],
+      },
+      {
+        id: "when",
+        figure: "C7",
+        onScreen: ["A recipient shares something that could point to fraud", "Report it right away"],
+        text: REPORT.body,
+      },
+    ],
+    check: {
+      prompt: "During a routine call, a program recipient mentions something about a provider that could point to misuse of public funds. What fits the guidance best?",
+      options: [
+        {
+          id: "report",
+          text: "Report it right away through the fraud reporting tip form, email or phone line, and let the agency review it.",
+          strong: true,
+          feedback: [{ style: "coach", text: "This follows the guidance. County and Tribal workers are asked to report this kind of information right away, and the agency reviews each report. You don’t need to decide whether fraud happened." }],
+        },
+        {
+          id: "investigate",
+          text: "Gather more evidence yourself first, so the report is solid before anyone at the state sees it.",
+          strong: false,
+          feedback: [{ style: "coach", text: "The guidance asks for a prompt report rather than an investigation by the worker. The agency decides what follow-up is needed, and it may contact you for more information." }],
+        },
+        {
+          id: "wait",
+          text: "Wait to see whether the same concern comes up again, since one comment may not mean anything.",
+          strong: false,
+          feedback: [{ style: "coach", text: "The guidance asks workers to report right away when they hear something that could be related to fraud, waste or abuse, and to leave the assessment to the agency." }],
+        },
+      ],
+    },
+    reflection: [
+      "What kinds of comments from the people you serve would you want to report, and which would you check with your supervisor first?",
+      "How can you keep a report factual: what was said, by whom and when, without adding your own conclusion?",
+    ],
+  },
+  {
+    id: "report",
+    title: "Where a report goes",
+    minutes: 3,
+    scenes: CHANNELS.map((c, i) => ({
+      id: "channel-" + i,
+      figure: i === 0 ? "C2" : "C7",
+      onScreen: [c.title],
+      text: [c.intro],
+      contacts: c.contacts,
+      links: c.links,
+    })),
+    check: {
+      prompt: "You aren’t sure whether the program in question is run by DHS or DCYF. What can you do?",
+      options: [
+        {
+          id: "tip-form",
+          text: "Use the fraud reporting tip form, which the guidance says can be used to report suspected fraud at either agency.",
+          strong: true,
+          feedback: [{ style: "coach", text: "Yes. The guidance names the tip form as the way to report suspected fraud at either agency, so you don’t need to sort out the program first." }],
+        },
+        {
+          id: "hold",
+          text: "Hold the report until you can confirm which agency is responsible, so it reaches the right office.",
+          strong: false,
+          feedback: [{ style: "coach", text: "Holding it delays the report. The tip form covers either agency, and DHS says all reports are forwarded to the appropriate office for review." }],
+        },
+        {
+          id: "both",
+          text: "Call both hotlines with the same report, to be sure someone acts on it.",
+          strong: false,
+          feedback: [{ style: "coach", text: "One report through the tip form is enough, since the form covers either agency. Keep a note of when you reported in case the agency contacts you for more information." }],
+        },
+      ],
+    },
+    reflection: ["Where will you keep these contacts so they are at hand when someone shares a concern?"],
+  },
+  {
+    id: "rules",
+    title: "Current rules and moratoriums",
+    minutes: 6,
+    scenes: ["revalidate", "pre-payment", "enrollment", "hcbs-245d", "adult-day"].map((id, i) => {
+      const f = faq(id);
+      return { id: f.id, figure: i % 2 ? "C7" : "C2", onScreen: [f.title], text: f.body, links: f.links };
+    }),
+    check: {
+      prompt: "A provider in your county asks how to request an exception to the 245D (HCBS) licensing moratorium. What fits the guidance?",
+      options: [
+        {
+          id: "liaison",
+          text: "Explain that exception requests go to DHS through the lead agency’s or Tribal Nation’s designated 245D moratorium liaison, and point them to the FAQ.",
+          strong: true,
+          feedback: [{ style: "coach", text: "That matches the DHS FAQ. Requests come through the designated liaison, and questions about exceptions can go to licensemoratorium.dhs@state.mn.us." }],
+        },
+        {
+          id: "apply",
+          text: "Tell them to apply for a new license as usual, since the moratorium only affects some programs.",
+          strong: false,
+          feedback: [{ style: "coach", text: "New 245D HCBS license applications are paused from Jan. 1, 2026, through Dec. 31, 2027. The exception process runs through the designated liaison." }],
+        },
+        {
+          id: "email-direct",
+          text: "Have the provider send their exception request straight to DHS by email.",
+          strong: false,
+          feedback: [{ style: "coach", text: "DHS takes exception requests through each lead agency’s or Tribal Nation’s 245D moratorium liaison. The email address is for questions about exceptions." }],
+        },
+      ],
+    },
+    reflection: [
+      "Which of these rules comes up most in your work? Where would you check the current dates before answering someone?",
+    ],
+  },
+  {
+    id: "questions",
+    title: "Getting answers and staying informed",
+    minutes: 3,
+    scenes: [
+      {
+        id: "ask",
+        figure: "C2",
+        onScreen: ["Revalidation, pre-payment review and 245D exceptions each have their own address"],
+        text: [
+          "Please review the FAQs before you send a new question.",
+          "The revalidation address is only for questions about the revalidation process or a Request for More Information letter. Leave out private health and case details.",
+        ],
+        contacts: QUESTIONS.map((q) => ({ label: q.topic, value: q.email, href: "mailto:" + q.email })),
+      },
+      {
+        id: "more",
+        figure: "C7",
+        onScreen: ["Each agency has a program integrity page", "Sign up for the Program Integrity email list"],
+        text: [STAY_INFORMED.body],
+        links: [...MORE_INFO, MORE_UPDATES, STAY_INFORMED.link],
+      },
+    ],
+    reflection: ["Who on your team should also have these contacts and the email list?"],
+  },
+];
+
+export const ACTION_PLAN = [
+  "Save the DHS and DCYF reporting contacts where you and your team can find them quickly.",
+  "When a recipient shares something that could point to fraud, waste or abuse, report it right away and note only what was said.",
+  "Before answering a provider’s question about revalidation, pre-payment review or a moratorium, check the agency’s current FAQ.",
+  "Sign up for the Program Integrity email list to hear about changes.",
+];
