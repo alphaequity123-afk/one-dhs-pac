@@ -2,18 +2,24 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#18374b;font:1.08rem/1.56 system-ui,sans-serif}header{background:#00385f;color:white;border-bottom:5px solid #83bd47}header div,main,footer{max-width:1110px;padding:1rem 4%;margin:auto}header div,.actions,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}header div{justify-content:space-between}header b{font-size:1.38rem}a{color:#00577e;text-underline-offset:4px}header a{color:white}button,select,textarea,input{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,select{padding:.65rem 1rem;border:1px solid #8da6b5;border-radius:7px;background:white;font-weight:600}button:hover,summary:hover{background:#e2eef4;color:#033a5d}button.primary,nav [aria-current]{background:#005c49;color:white;border-color:#005c49}nav{margin:.6rem 0 1.2rem;gap:6px}nav button{flex:auto;font-size:.96rem}section,details,.paper{background:white;padding:clamp(1rem,3vw,2.1rem);border:1px solid #d7e1e7;border-radius:12px;margin:1rem 0}details{padding:.9rem 1.1rem}summary{color:#06446d;font-weight:bold}h1,h2,h3{line-height:1.18;color:#00385f;text-wrap:balance}h1{font-size:clamp(2rem,4.7vw,3.45rem);margin:.55rem 0 1rem;letter-spacing:-.035em}h2{font-size:1.5rem;margin:1.35rem 0 .6rem}h3{font-size:1.17rem}p{margin:.65rem 0 1rem;}p,li{max-width:72ch}li{margin-bottom:.6rem}small,.minor,footer{font-size:.94rem;color:#38566b}.tag{font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#09624e;font-size:.8rem}.grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:1.5rem}.call,blockquote{background:#ebf6f0;border-left:4px solid #27805b;margin:1rem 0;padding:1rem 1.25rem}.call p:last-child{margin-bottom:0}video{display:block;width:100%;aspect-ratio:16/9;background:#142f44;border-radius:9px}figure{margin:0}figcaption{font-size:.94rem;margin:.4rem 0}textarea{width:100%;padding:.8rem;background:#fcfdff;min-height:8rem;border:1px solid #758fa0;border-radius:6px}label,legend{font-weight:650;display:block;margin:.7rem 0}fieldset{border:none;padding:0;margin:1rem 0;min-width:0}fieldset label{display:flex;gap:.7rem;border:1px solid #aebfcb;padding:.85rem;border-radius:7px;font-weight:500;cursor:pointer}input[type=radio]{min-width:1.15rem;accent-color:#006154}fieldset label:has(:checked){background:#e5f2f9;border-color:#00577e}.steps{display:flex;gap:.35rem;flex-wrap:wrap}.steps button{min-width:44px;padding:.5rem}.steps [aria-current]{background:#00385f;color:white}.metric{font-size:2.5rem;font-weight:bold;color:#00385f}meter{width:100%;height:1.35rem}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid #cc6000;outline-offset:3px}.answer{white-space:pre-wrap;overflow-wrap:anywhere}.actions{margin-top:1.35rem}footer{padding-top:0}select{max-width:100%}h1:focus{outline:none}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;background:white;color:#00385f;z-index:5}#status{font-weight:600;color:#075843}dialog{max-width:min(92%,30rem);border:none;border-radius:10px;color:inherit}dialog::backdrop{background:#002c47aa}
 @media(max-width:730px){.grid{display:block}nav button{flex:1 1 42%}figure{margin-top:1.3rem}header div{gap:4px}h1{font-size:2.05rem}}
-@media print{nav,button,footer,dialog,.skip,#status,header a{display:none!important}body,header{background:white;color:black}section{border:0;padding:0}h2,h3{break-after:avoid}.answer{break-inside:avoid}}
+@media print{nav,button,footer,#resume,dialog,.skip,#status,header a{display:none!important}body,header{background:white;color:black}section{border:0;padding:0}h2,h3{break-after:avoid}.answer{break-inside:avoid}}
 </style>
 <a class="skip" href="#title">Skip to the lesson</a><header><div><b>One DSD</b><span>People, Access and Culture</span><a href="/program-introduction" target="_blank" rel="noopener">Program introduction ↗</a></div></header>
-<main><nav aria-label="Lesson chapters" id="nav"></nav><article id="stage"></article><p id="status" role="status"></p>
+<main><details id="resume"><summary>Save your place or resume a practice session</summary>
+<p>Use only the fictional case. Save a practice file before you leave. To continue later, open this lesson and choose that file. The file includes your answers and is readable by anyone with access to it. Keep it on an approved device. The lesson reads it locally.</p>
+<button id="save">Save my place (.json)</button>
+<label for="open">Resume from a saved practice file (.json)</label>
+<input id="open" type="file" accept=".json,application/json" style="max-width:100%">
+<p id="filemsg" role="status"></p></details>
+<nav aria-label="Lesson chapters" id="nav"></nav><article id="stage"></article><p id="status" role="status"></p>
 <details id="sources"><summary>Policy, toolkit and six-to-eight reference</summary>
 <p>Start with the <a href="https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf" target="_blank" rel="noopener">Minnesota DHS Equity Policy (PDF)</a>. Pages 1–4 cover scope, toolkit use, approval, staff and management. The policy points employees to DHS InfoLink for the toolkit. Use the current materials there for agency work.</p>
 <p>The 2023 <i>Equity Analysis Toolkit and Scan Guide</i> explains a six-step process. The <i>DHS Equity Analysis Tool</i> worksheet used for this lesson has eight sections. This teaching aid shows where the work overlaps. Confirm the applicable version with your equity director or specialist.</p>
 <ul><li>Guide steps 1–4 correspond to worksheet sections 1–4. Define results, examine data, engage people and weigh benefits and burdens.</li><li>Bring the proposal, results, unintended effects, modifications and complementary supports into section 5, the equity impact statement.</li><li>Guide step 5 covers implementation. Carry the actions, resources, owners and dates into sections 6–8. Section 7 specifically asks how the work aligns with other equity efforts.</li><li>Guide step 6 covers accountability, communication and evaluation. Record these in section 6 and check whether section 8 provides for continued evaluation and engagement.</li></ul>
 <a href="/learn/equity-toolkit" target="_blank" rel="noopener">Open One DSD toolkit resources ↗</a></details>
 <details><summary>Facilitate a 25-minute team discussion</summary><p>Allow 4 minutes for the policy and individual votes, 6 for the evidence and listening exercise, 10 for pairs to draft and challenge a decision and 5 to name a next action. Offer spoken, written and quiet participation. Let the most senior person respond last. Nobody needs to disclose an identity or personal experience.</p><p>Ask a partner to find one unsupported claim, one decision people could influence and one commitment without resources. Revise the note. At the next team meeting, revisit a real process using approved records and ask what changed for the people using it. Do not record case information here.</p></details>
-</main><footer>Practice only · Fictional case · No personnel score or training credit. Your notes stay in this open page. Download before closing or reloading. <button id="reset">Clear practice</button></footer>
-<dialog id="confirm"><h2>Clear all your practice notes?</h2><p>Downloaded copies will remain on your device.</p><form method="dialog"><button>Keep notes</button> <button value="erase">Clear all notes</button></form></dialog>
+</main><footer>Practice only · Fictional case · No personnel score or training credit. Your notes stay in this open page. Use “Save my place” before closing or reloading. <button id="reset">Clear practice</button></footer>
+<dialog id="swap"><h2>Replace the practice in this tab?</h2><p>Any unsaved work will be lost. Cancel to save it first.</p><form method="dialog"><button>Cancel</button> <button value="replace">Resume saved practice</button></form></dialog><dialog id="confirm"><h2>Clear all your practice notes?</h2><p>Downloaded copies will remain on your device.</p><form method="dialog"><button>Keep notes</button> <button value="erase">Clear all notes</button></form></dialog>
 <noscript>Enable JavaScript for the practice exercises. Policy and toolkit references are available below the lesson.</noscript>
 <script>
 const $=id=>document.getElementById(id), chapters=['Policy','The decision','What changed?','Your analysis','Review'], roles=['Staff member','Manager','Director'], prompts=[
@@ -65,14 +71,14 @@ function lesson(){return `<p class="tag">Fictional pilot · Tuesday’s review</
 <h2>How I would take this back to the team</h2><p>First, I’d ask Sam to confirm what we heard. Then I’d ask the vendor to demonstrate a complete booking with a screen reader. I’d keep staffed alternatives open while we test. I’d bring people who did and didn’t finish into the decision about which options stay. Our director needs to hear what it will cost and who can stop the rollout.</p>
 ${question(2)}
 <details><summary>See the worked example across all eight sections</summary>${fields.map((f,j)=>'<h3>'+(j+1)+'. '+f[0]+'</h3><p>'+f[2]+'</p>').join('')}</details>`}
-function practice(){let f=fields[step];return `<p class="tag">Your turn · Fictional practice</p><h1 id="title" tabindex="-1">Build your analysis</h1><p>Decide how people can confirm a reassessment appointment. Use the pilot above. Keep names, staff records and case details out of these notes. Your work stays in this tab until you leave or reload.</p>
+function practice(){let f=fields[step];return `<p class="tag">Your turn · Fictional practice</p><h1 id="title" tabindex="-1">Build your analysis</h1><p>Decide how people can confirm a reassessment appointment. Use the pilot above. Keep names, staff records and case details out of these notes. Choose “Save my place” to continue after leaving or reloading.</p>
 <details><summary>Case facts and your role</summary><p>100 invited, 80 starts, 72 confirmations. Sam encountered an unlabeled calendar and a phone loop. No evidence explains all 28 missing confirmations.</p>${roleBox()}</details>
 <div class="steps" aria-label="Form sections">${fields.map((x,j)=>'<button data-step="'+j+'" aria-label="'+(j+1)+' '+x[0]+'" '+(j===step?'aria-current="step"':'')+'>'+(j+1)+(notes[j].trim()?' ✓':'')+'</button>').join('')}</div>
 <h2>${step+1} of 8 · ${f[0]}</h2>
 ${step===4?'<details><summary>Bring forward your earlier notes</summary>'+[0,3].map(j=>'<h3>'+fields[j][0]+'</h3><p class="answer">'+esc(notes[j]||'Still open')+'</p>').join('')+'</details>':''}
 <label for="note">${f[1]}</label><textarea id="note" maxlength="3000" placeholder="Draft your response here…" aria-describedby="privacy">${esc(notes[step])}</textarea><p id="privacy" class="minor">A check mark means a note was entered. It does not evaluate the answer.</p>
 <button id="coach">Check my reasoning</button><div id="tip" role="status"></div><details><summary>Compare with the worked example</summary>${f[2]}</details>
-<div class="actions">${step?'<button data-step="'+(step-1)+'">Previous section</button>':btn(2,'See the example')}${step<7?'<button class="primary" data-step="'+(step+1)+'">Next section →</button>':btn(4,'Review my analysis','primary')}${btn(4,'Save a draft')}</div>`}
+<div class="actions">${step?'<button data-step="'+(step-1)+'">Previous section</button>':btn(2,'See the example')}${step<7?'<button class="primary" data-step="'+(step+1)+'">Next section →</button>':btn(4,'Review my analysis','primary')}${btn(4,'Review and download')}</div>`}
 function review(){let count=notes.filter(n=>n.trim()).length;return `<p class="tag">Team discussion · Practice record</p><h1 id="title" tabindex="-1">What will you recommend?</h1>
 <p>${roles[role]} · ${count} of 8 sections have notes. ${count<8?'You can return to any open section.':'Ask a colleague to challenge one assumption.'}</p>
 <p>${prompts[role]}</p>
@@ -80,16 +86,75 @@ function review(){let count=notes.filter(n=>n.trim()).length;return `<p class="t
 <label for="decision">What should change before approval, and which evidence changed or reinforced your view?</label><textarea id="decision" maxlength="3000">${esc(decision)}</textarea>
 <label for="follow">What will you try in your own work? Name a role, a review date and how people will hear back.</label><textarea id="follow" maxlength="2000">${esc(follow)}</textarea>
 <p class="minor">For discussion only. Use approved agency systems for real records and approvals. This exercise does not satisfy official annual acknowledgement or certification.</p>
-<div class="actions"><button class="primary" id="download">Download practice notes (.txt)</button><button id="print">Print review</button></div>
+<div class="actions"><button class="primary" id="download">Download readable notes (.txt)</button><button id="saveReview">Save my place (.json)</button><button id="print">Print review</button></div>
 ${fields.map((f,i)=>'<h2>'+(i+1)+'. '+f[0]+'</h2><p class="answer">'+esc(notes[i]||'Open')+'</p><button data-step="'+i+'">Edit section '+(i+1)+'</button>').join('')}
 <h2>Take the next step</h2><p>Ask who has authority to change an upcoming decision. Bring the applicable toolkit and evidence to that discussion before the decision is made.</p><a href="/learn/equity-toolkit" target="_blank" rel="noopener">Continue to the One DSD Equity Analysis Toolkit ↗</a>`}
 function show(p,focus=true){
  page=p
  $('nav').innerHTML=chapters.map((v,i)=>'<button data-page="'+i+'" '+(i===page?'aria-current="step"':'')+'>'+(i+1)+'. '+v+'</button>').join('')
  $('stage').innerHTML='<section>'+[intro,story,lesson,practice,review][p]()+(p<3?'<div class="actions">'+(p?btn(p-1,'Back'):'')+btn(p+1,['Consider the proposal →','Hear from Sam →','Practice the analysis →'][p],'primary')+'</div>':'')+'</section>'
+ if(p===1 && votes[1]!==undefined)$('reveal').open=true
  $('status').textContent=''
  document.title=chapters[p]+' | Equity in practice · One DSD'
  if(focus){$('title').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+const format='One DSD practice v1'
+function saveProgress(){
+ update()
+ const payload=JSON.stringify({format,page,role,step,votes,notes,decision,follow})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([payload],{type:'application/json'}))
+ a.download='One-DSD-practice.json'
+ document.body.append(a)
+ a.click()
+ a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ const msg='Download requested. Use this JSON file to resume the lesson.'
+ $('filemsg').textContent=msg
+ $('status').textContent=msg
+}
+let pending=null
+function restore(){
+ const x=pending
+ pending=null
+ page=x.page
+ step=x.step
+ role=x.role
+ votes={...x.votes}
+ notes=x.notes
+ decision=x.decision
+ follow=x.follow
+ $('resume').open=false
+ $('filemsg').textContent=''
+ show(page)
+ if(page===1 && votes[1]!==undefined)$('reveal').open=true
+ $('status').textContent='Practice restored. '+notes.filter(n=>n.trim()).length+' sections have notes.'
+}
+$('swap').onclose=()=>{if($('swap').returnValue==='replace' && pending)restore();else pending=null}
+$('open').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.value=''
+ const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
+ const valid=(s,n)=>typeof s==='string'&&s.length<=n
+ try{
+  if(f.size>200000)throw Error()
+  const x=JSON.parse(await f.text())
+  if(x.format!==format||!index(x.page,5)||!index(x.role,3)||!index(x.step,8)||
+    !x.votes||typeof x.votes!=='object'||Array.isArray(x.votes)||
+    !Object.entries(x.votes).every(([k,v])=>['0','1','2'].includes(k)&&index(v,3))||
+    !Array.isArray(x.notes)||x.notes.length!==8||!x.notes.every(n=>valid(n,3000))||
+    !valid(x.decision,3000)||!valid(x.follow,2000))throw Error()
+  pending=x
+  update()
+  if(notes.some(Boolean)||decision||follow||Object.keys(votes).length||role||step){
+   $('swap').returnValue=''
+   $('swap').showModal()
+  }else restore()
+ }catch{
+  pending=null
+  $('filemsg').textContent='This file could not be read. Choose the JSON file from “Save my place”. Your current practice is unchanged.'
+ }
 }
 function update(){if($('decision')){decision=$('decision').value;follow=$('follow').value}if($('note'))notes[step]=$('note').value}
 document.addEventListener('input',e=>{update();if(e.target.id==='note'){$('tip').textContent='';let el=document.querySelector('[data-step="'+step+'"]');el.textContent=(step+1)+(notes[step].trim()?' ✓':'')}})
@@ -99,6 +164,7 @@ document.addEventListener('click',e=>{
  update()
  if(a.dataset.page!==undefined)return show(+a.dataset.page)
  if(a.dataset.step!==undefined){step=+a.dataset.step;return show(3)}
+ if(a.id==='save'||a.id==='saveReview')return saveProgress()
  if(a.id==='reset'){$('confirm').returnValue='';$('confirm').showModal()}
  if(a.id==='coach'){
  let n=notes[step].trim(),check=fields[step][3]
@@ -116,6 +182,6 @@ document.addEventListener('click',e=>{
 })
 window.onbeforeprint=()=>document.querySelectorAll('textarea').forEach(t=>{let p=document.createElement('p');p.className='answer printcopy';p.textContent=t.value||'Open';t.after(p);t.hidden=true})
 window.onafterprint=()=>{document.querySelectorAll('.printcopy').forEach(p=>p.remove());document.querySelectorAll('textarea').forEach(t=>t.hidden=false)}
-$('confirm').onclose=()=>{if($('confirm').returnValue==='erase'){votes={};notes.fill('');role=step=0;decision=follow='';show(0);$('status').textContent='Practice cleared.'}}
+$('confirm').onclose=()=>{if($('confirm').returnValue==='erase'){$('filemsg').textContent='';votes={};notes.fill('');role=step=0;decision=follow='';show(0);$('status').textContent='Practice cleared.'}}
 show(0,false)
 </script></html>
