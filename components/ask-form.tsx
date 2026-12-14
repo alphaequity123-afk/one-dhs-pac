@@ -313,7 +313,8 @@ export function AskForm({
         return <article className="ask-turn" key={i} aria-labelledby={`answer-${i}`}>
           <p className="ask-you" id={`answer-${i}`} tabIndex={-1}>{turn.question}{turn.attachmentTitle ? <span className="ask-attached">{clip} {turn.attachmentTitle}</span> : null}</p>
           <div className="ask-reply">
-            {turn.answer ? <AnswerText text={turn.answer} turn={i} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
+            {turn.answer ? <AnswerText text={turn.answer} turn={i}
+              resources={turn.citations.map(c => ({ href: askCitationHref(c), title: c.title }))} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
             {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
             {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
               <button type="button" className="ask-icon ask-read" aria-pressed={reading === i} aria-label={reading === i ? "Stop reading aloud" : "Read aloud"} title={reading === i ? "Stop" : "Read aloud"} onClick={() => readAloud(turn, i)}>{reading === i ? stopIcon : speakerIcon}</button>
