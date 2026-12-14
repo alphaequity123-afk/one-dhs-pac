@@ -1,3 +1,4 @@
+import { thumbnail } from "@/lib/learning/thumbnail";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { byUnit, currentUnit } from "@/lib/unit";
@@ -71,8 +72,8 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       {byCompetency.map(c => <details className="work-competency" key={c.id} id={`c-${c.id}`}>
         <summary>{c.title}<span className="meta">{c.items.length} resources</span></summary>
         <p className="meta">{c.definition}</p>
-        <ul className="list">{c.items.map(r => <li key={r.slug}>
-          <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
+        <ul className="list study-resources">{c.items.map(r => <li key={r.slug}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(r.slug, r.title)} />
+          <Link data-hint={r.summary || undefined} href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
           {r.origin_unit === "dsd" ? <div className="meta">From the Disability Services Division</div> : null}
           {r.summary ? <p>{r.summary}</p> : null}
         </li>)}</ul>
@@ -80,7 +81,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       </section>
       {across.length ? <section className="work-across" aria-labelledby="across">
         <h2 id="across">Perspectives from other roles</h2>
-        <ul className="list">{across.map(r => <li key={`${r.family}:${r.slug}`}>
+        <ul className="list study-resources">{across.map(r => <li key={`${r.family}:${r.slug}`}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(r.slug, r.title)} />
           <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
           <div className="meta">{[JOB_FAMILIES.find(f => f.id === r.family)?.title, r.origin_unit === "dsd" ? "From the Disability Services Division" : ""].filter(Boolean).join(" · ")}</div>
         </li>)}</ul>
