@@ -19,7 +19,7 @@ const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Que
 
 const PENDING = "ask-pending-question";
 
-export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
+export function AskForm({ automaticVoice = false, reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { automaticVoice?: boolean; screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -32,6 +32,15 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [canDictate, setCanDictate] = useState(false);
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
+  const [autoRead, setAutoRead] = useState(automaticVoice);
+  const nextSpeech = useRef(false);
+  const speechVersion = useRef(0);
+  const speakingTurn = useRef(0);
+  useEffect(() => {
+    if (automaticVoice) {
+      try { setAutoRead(localStorage.getItem("dsd-ask-auto-read") !== "off"); } catch { /* optional */ }
+    }
+  }, [automaticVoice]);
   const speaker = useRef<KellySpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
   useEffect(() => { setCanDictate(speechRecognitionAvailable()); }, []);
@@ -42,23 +51,52 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     if (compact) return;
     form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true });
   }, [compact]);
-  useEffect(() => () => { speaker.current?.stop(); listener.current?.pause(); }, []);
+  useEffect(() => () => { speechVersion.current++; speaker.current?.stop(); listener.current?.pause(); }, []);
   /** Dictation writes the person's words into the box as they speak. It never sends them; the person does. */
   function toggleDictation() {
     if (dictating) { listener.current?.pause(); setDictating(false); return; }
     setError("");
+    stopReading();
     const before = question.trim();
     const join = (text: string) => (before ? `${before} ${text}` : text).slice(0, 2000);
     listener.current = new Listener(text => setQuestion(join(text)), text => { setQuestion(join(text)); setDictating(false); }, message => { setError(message); setDictating(false); }, 4000);
     listener.current.start();
     setDictating(true);
   }
+  function stopReading() {
+    speechVersion.current++;
+    nextSpeech.current = false;
+    speaker.current?.stop();
+    setReading(null);
+    setActionNote(null);
+  }
+  function speechError() {
+    setReading(null);
+    setActionNote({ turn: speakingTurn.current, text: "Audio couldn’t start. Select Read aloud to try again." });
+  }
+  function prepareSpeaker() {
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, speechError, "john", () => setActionNote(null));
+    speaker.current.unlock();
+  }
+  // Unlock audio in the initiating gesture. A page-load requestSubmit must stay silent.
+  function armSpeech() {
+    nextSpeech.current = automaticVoice && autoRead;
+    if (nextSpeech.current) {
+      try { prepareSpeaker(); } catch { /* Report missing audio after the answer arrives. */ }
+    }
+  }
+  function startReading(text: string, i: number) {
+    speakingTurn.current = i;
+    try {
+      prepareSpeaker();
+      setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+      setReading(i);
+      void speaker.current!.speak(text).catch(speechError);
+    } catch { speechError(); }
+  }
   function readAloud(turn: Turn, i: number) {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "john", () => setActionNote(null));
-    if (reading === i) { speaker.current.stop(); setReading(null); setActionNote(null); return; }
-    speaker.current.unlock(); setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
-    void speaker.current.speak(turn.answer);
-    setReading(i);
+    stopReading();
+    if (reading !== i) startReading(turn.answer, i);
   }
   const form = useRef<HTMLFormElement>(null);
   const pendingSubmit = useRef<string | null>(null);
@@ -91,11 +129,15 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    const readOnCompletion = nextSpeech.current;
+    nextSpeech.current = false;
     const q = question.trim();
     if (busy) return;
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
-    listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
+    listener.current?.pause(); setDictating(false); stopReading();
+    const version = speechVersion.current;
+    let finalAnswer = "";
     const earlier = turns;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 310_000);
@@ -130,7 +172,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
-        else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
+        else if (event.type === "done") { finished = true; finalAnswer = event.answer; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -144,6 +186,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
       setStatus("Answer ready.");
+      if (readOnCompletion && version === speechVersion.current && finalAnswer.trim()) {
+        startReading(finalAnswer, earlier.length);
+      }
     } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
     finally {
       clearTimeout(timeout); setBusy(false);
@@ -174,6 +219,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   /** Choosing a suggested question asks it straight away, keeping the conversation. */
   function askNext(next: string) {
     if (busy) return;
+    armSpeech();
     pendingSubmit.current = next;
     setQuestion(next);
   }
@@ -205,7 +251,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
         aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
         placeholder={dictating ? "Listening…" : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
-        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
+        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); armSpeech(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
         {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
         <span className="ask-sr" role="status" aria-live="polite" aria-atomic="true">{status}</span>
@@ -213,10 +259,19 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           {fileButton}
           {canDictate ? <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}
             aria-label={dictating ? "Stop dictation" : "Dictate"} title={dictating ? "Stop" : "Dictate"}>{dictating ? stopIcon : mic}</button> : null}
-          <button className="ask-icon ask-send" type="submit" disabled={!ready || busy} aria-disabled={!ready || busy} aria-label="Send" title="Send">{send}</button>
+          <button className="ask-icon ask-send" type="submit" onClick={armSpeech} disabled={!ready || busy} aria-disabled={!ready || busy} aria-label="Send" title="Send">{send}</button>
         </span>
       </div>
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
+      {automaticVoice ? <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", minHeight: "2rem", cursor: "pointer" }}>
+        <input type="checkbox" checked={autoRead} onChange={e => {
+          const enabled = e.currentTarget.checked;
+          setAutoRead(enabled);
+          if (!enabled) stopReading();
+          try { localStorage.setItem("dsd-ask-auto-read", enabled ? "on" : "off"); } catch { /* optional */ }
+        }} />
+        Read answers aloud automatically
+      </label> : null}
     </form>
     {turns.length ? <div className="ask-chat-log" role="log" aria-label="Conversation" aria-busy={busy}>
       {turns.map((_, n) => {

@@ -47,7 +47,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   return <div className="shell ask-page">
     <h1>Ask</h1>
     <p><Link href="/understanding-into-action">Understanding into Action</Link> offers principles for listening, adapting, and following through in everyday work.</p>
-    <AskForm key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
+    <AskForm automaticVoice={byUnit({ dsd: true, dhs: false })} key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
