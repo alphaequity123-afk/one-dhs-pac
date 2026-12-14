@@ -1,4 +1,6 @@
 "use client";
+import { thumbnail } from "@/lib/learning/thumbnail";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -114,7 +116,8 @@ export default function Directory({
             <h3>{rows[0].theme}</h3>
             <ul>
               {rows.map((c) => (
-                <li key={c.id}>
+                <li className="study-entry" key={c.id}>
+                  <img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(c.id, c.title)} />
                   <Link href={"/learn/leadership/courses/" + c.id}>
                     {c.title}
                   </Link>

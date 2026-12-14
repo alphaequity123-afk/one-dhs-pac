@@ -1,3 +1,4 @@
+import { thumbnail } from "../learning/thumbnail.ts";
 import {
   hubs,
   navigation,
@@ -23,17 +24,9 @@ import topics from "../../data/discovery/topics.json" with { type: "json" };
 
 const iconPaths = {
   play: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z",
-  search: "M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0Z",
   saved: "M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z",
-  idea: "M9 18h6M10 21h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7Z",
-  ask: "M20 16a9 9 0 1 0-16 0l-1 5 5-1a10 10 0 0 0 12-4ZM8 10h.2m3.8 0h.2m3.8 0h.2",
   close: "m6 6 12 12M6 18 18 6",
-  book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
-
-  brief: "M3 7h18v14H3ZM8 7V3h8v4M3 12q9 4 18 0M12 12v3",
-
   plus: "M12 4v16M4 12h16",
-  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
 };
 type Icon = keyof typeof iconPaths;
 const icon = (name: Icon) =>
@@ -196,7 +189,7 @@ export function render(view: View, options: Options = {}) {
     : "";
   const roles =
     view === "work"
-      ? `<section class="section" id="roles"><h2>Choose a role</h2><ul class="rows">${rows(JOB_FAMILIES.map((f) => [f.title, "/work?family=" + f.id]))}</ul></section>`
+      ? `<section class="section" id="roles"><h2>Choose a role</h2><ul class="rows">${JOB_FAMILIES.map(f => `<li><a href="${href("/work?family=" + f.id)}"><span>${esc(f.title)}</span><img src="${thumbnail(f.id)}" alt="" width="96" height="68" loading="lazy"></a></li>`).join("")}</ul></section>`
       : "";
   const tasks =
     view === "home"
@@ -222,17 +215,25 @@ export function render(view: View, options: Options = {}) {
       ? `<section class="section" id="library-search"><form method="get" action="${portable ? original : ""}/library" role="search">
  <label for="query">Search the full Library</label><div class="flow"><input id="query" name="q" type="search" required maxlength="180" aria-describedby="query-note"><button class="primary">Search</button></div><p class="note" id="query-note">${privateText}</p></form></section>`
       : "";
-  const cards = hub.cards.length
-    ? `<section class="section" aria-labelledby="group">
- <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">${icon("saved")} Saved<span id="saved-count"></span></button></div>
- <div class="tiles">${hub.cards
+  const learningDoors: [string,string,string,string][] = [
+    ["By task", "Practice a decision or conversation.", "/learn?view=task#tasks", "plan"],
+    ["By role", "Find learning for the work you do.", "/learn?view=role#roles", "group"],
+    ["By topic", "Explore a subject at your own pace.", "/learn?view=topic", "research"],
+  ];
+  const tileGroup = (items: typeof hub.cards, extra = "") => `<div class="tiles${extra}">${items
    .map(
      ([title, description, url, image]) => `<article class="tile">
- <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">
+ <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 29vw" loading="lazy" decoding="async" width="400" height="216">
  <button class="pin round" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">${icon("saved")}</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
-   .join("")}</div></section>`
+   .join("")}</div>`;
+  const cards = hub.cards.length
+    ? `<section class="section" aria-labelledby="group">
+ <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">${icon("saved")} Saved<span id="saved-count"></span></button></div>
+ ${view === "learn" ? tileGroup(learningDoors, " learning-doors") +
+   `<details class="learning-more"><summary>More learning options</summary>${tileGroup(hub.cards.filter(([, , url]) => !learningDoors.some(([, , link]) => link === url)), " learning-more-grid")}</details>`
+   : tileGroup(hub.cards)}</section>`
     : "";
   const menu = dialog(
     "program-menu",
@@ -300,17 +301,17 @@ export function render(view: View, options: Options = {}) {
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, plan and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
- <a class="primary" href="${href(target)}">${icon("grid")}${cta}</a></div>
+ <a class="primary" href="${href(target)}">${cta}</a></div>
  </section>` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
  <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
- <p class="note">Edit this question or write your own before sending.</p></div>
- <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">${icon("ask")}Review in Ask</a>
+ <p class="note">You can change the question before you send it.</p></div>
+ <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Ask</a>
  </section></div>
  </main>
  <footer><div class="wrap"><div class="footer-row"><strong>One DHS <span>People, Access and Culture</span></strong>
