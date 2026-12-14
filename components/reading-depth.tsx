@@ -7,11 +7,11 @@ export type DepthChoice = { id: "brief" | "working" | "full"; label: string; wor
 const minutes = (words: number) => Math.max(1, Math.round(words / 200));
 
 /**
- * The same reading at more than one length: Brief (opens first), Working for long readings, and Full.
+ * The same reading at more than one length: Brief (default), Working for long readings, and Full.
  * Every version is made of the reading's own sentences; the choice only changes how much is shown.
  */
-export function ReadingDepth({ choices }: { choices: DepthChoice[] }) {
-  const [current, setCurrent] = useState(choices[0].id);
+export function ReadingDepth({ choices, initial }: { choices: DepthChoice[]; initial?: DepthChoice["id"] }) {
+  const [current, setCurrent] = useState(initial ?? choices[0].id);
   const id = useId();
   return <div className="reading-depth">
     <div className="depth-choice" role="group" aria-label="Reading length">
@@ -22,3 +22,4 @@ export function ReadingDepth({ choices }: { choices: DepthChoice[] }) {
     {choices.map(c => <div key={c.id} id={`${id}-${c.id}`} hidden={c.id !== current}>{c.reading}</div>)}
   </div>;
 }
+
