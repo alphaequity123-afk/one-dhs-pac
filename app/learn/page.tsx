@@ -23,6 +23,10 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   if (dsd) return <div className="shell combined-learn">
     <h1>Learning that supports choice and belonging</h1>
     <StaffScenarioLinks />
+    <section className="learn-practice-row">
+      <h2><Link href="/learn/adsa-goals">The six ADSA equity goals in practice</Link></h2>
+      <p>Choose a video or open the <a href="/learn/adsa-goals#resources">companion resources</a> to work through a decision with your team.</p>
+    </section>
     <section className="learn-practice-row"><h2>I lead or support a team</h2>
       <p>Explore leadership styles, prepare a team discussion or work through a concern raised by staff.</p>
       <Link href="/learn/leadership">Leadership development</Link>

@@ -1,7 +1,7 @@
 .walkthrough-page {
   --tour-navy: #003865;
   --tour-ink: #17344b;
-  --tour-line: #c3d4df;
+  --tour-line: #c4d4e1;
   --tour-ice: #edf5fb;
   --tour-leaf: #386716;
   max-width: 76rem;
@@ -9,83 +9,61 @@
   overflow-wrap: anywhere;
 }
 .walkthrough-page header h1 {margin-block: .55rem .35rem;}
-.walkthrough-page header .lead {margin: 0; max-width: 75ch; line-height: 1.45;}
+.walkthrough-page header .lead {margin: 0; max-width: 80ch; line-height: 1.45;}
 .walkthrough-page [id] {scroll-margin-block-start: 1.25rem;}
-.program-walkthrough h2 {font-size: 1.45rem; line-height: 1.22; margin: 1.75rem 0 .45rem;}
-.program-walkthrough p {line-height: 1.5; margin: .45rem 0 .9rem;}
+.program-walkthrough h2 {font-size: 1.45rem; line-height: 1.25; margin: 1.8rem 0 .45rem;}
+.program-walkthrough p {line-height: 1.5; margin: .45rem 0 .9rem; max-width: 76ch;}
 .program-walkthrough a {text-decoration: underline; text-underline-offset: .18em;}
 .program-walkthrough .tour-actions, .program-walkthrough .tour-utility {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .45rem 1.5rem;
+  gap: .45rem 1.4rem;
   margin: .65rem 0;
 }
 .tour-utility > span {color: var(--tour-navy); font-variant-numeric: tabular-nums; margin-right: auto;}
-.program-walkthrough :is(.tour-utility, .tour-actions) a, .program-walkthrough .tour-return {
-  display: inline-flex;
-  align-items: center;
+.program-walkthrough :is(.tour-utility, .tour-actions) a {
+  display: inline-block;
+  padding-block: .55rem;
   min-height: 2.75rem;
   font-weight: 600;
+  max-width: 100%;
 }
 .tour-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.95fr) minmax(17.5rem, 1fr);
-  gap: 1.3rem;
+  grid-template-columns: minmax(0, 2.05fr) minmax(18.5rem, 1fr);
+  grid-template-areas: "film scenes" "current current";
+  gap: 1.15rem 1.45rem;
   align-items: start;
 }
-.tour-media {min-width: 0;}
-.tour-media video {display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: var(--tour-navy); border-radius: .65rem;}
+.tour-media {grid-area: film; min-width: 0;}
+.tour-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  background: var(--tour-navy);
+  border-radius: .6rem;
+}
 .tour-media .tour-status:empty {margin: 0;}
-.tour-current, .tour-practice {
-  padding: clamp(1rem, 1.8vw, 1.5rem);
+.tour-scenes {
+  grid-area: scenes;
   border: 1px solid var(--tour-line);
   border-radius: .6rem;
-  background: var(--tour-ice);
-  color: var(--tour-ink);
+  background: white;
 }
-.tour-current {border-top: .3rem solid var(--tour-navy);}
-.tour-current .tour-eyebrow {font-size: .91rem; color: var(--tour-leaf); font-weight: 700;}
-.tour-current h2 {margin-top: .5rem;}
-#main .tour-current .tour-tool {
-  display: inline-block;
-  padding: .65rem .95rem;
-  background: var(--tour-navy);
-  border: 1px solid var(--tour-navy);
-  border-radius: .45rem;
-  color: white !important;
-  line-height: 1.4;
-  font-weight: 600;
-  text-decoration: none;
-}
-#main .tour-current .tour-tool:hover {text-decoration: underline;}
-.tour-goals {margin-top: 1rem; border-top: 1px solid var(--tour-line); padding-top: .85rem;}
-.tour-goals ul {margin: .25rem 0 0; padding: 0; list-style: none;}
-.tour-goals li {margin: 0;}
-.tour-goals a {display: flex; align-items: baseline; gap: .55rem; padding-block: .34rem; line-height: 1.4;}
-.tour-goals a span, .tour-number {
-  display: inline-grid;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid #7893a9;
-  color: var(--tour-navy);
-  border-radius: 50%;
-  font-size: .93rem;
-  font-weight: 700;
-  width: 1.75rem;
-  height: 1.75rem;
-  background: #fff;
-}
-.program-walkthrough .walkthrough-chapters {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .55rem .9rem;
-  list-style: none;
-  padding: 0;
+.tour-scenes h2 {
   margin: 0;
+  font-size: 1.14rem;
+  padding: .8rem 1rem;
+  background: var(--tour-navy);
+  border-radius: .55rem .55rem 0 0;
+  color: #fff !important;
 }
-.walkthrough-chapters li {margin: 0;}
-#main .walkthrough-chapters button, #main .tour-text button {
+.tour-scenes ol {list-style: none; padding: 0; margin: 0;}
+.tour-scenes li {margin: 0; padding: 0;}
+.tour-scenes li + li {border-top: 1px solid var(--tour-line);}
+#main .program-walkthrough :is(.tour-scenes, .tour-actions, .tour-decision) button {
   font: inherit;
   color: var(--tour-navy) !important;
   font-weight: 600;
@@ -95,54 +73,129 @@
   text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;
-  border: 1px solid #8ea9bc !important;
+  border: 1px solid #7d98ae !important;
   border-radius: .45rem !important;
   box-shadow: none !important;
   background: white !important;
   cursor: pointer;
 }
-#main .walkthrough-chapters button {
+#main .program-walkthrough .tour-scenes li button {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: .7rem;
+  gap: .65rem;
   width: 100%;
-  height: 100%;
+  padding: .78rem .9rem;
+  border: none !important;
+  border-radius: 0 !important;
+}
+#main .program-walkthrough .tour-scenes li:last-child button {border-radius: 0 0 .55rem .55rem !important;}
+.tour-number, .tour-options button > span:first-child {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #7893a9;
+  color: var(--tour-navy);
+  border-radius: 50%;
+  font-size: .93rem;
+  font-weight: 700;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: white;
 }
 .tour-time {font-weight: 500; font-size: .94rem; font-variant-numeric: tabular-nums;}
-#main .walkthrough-chapters button[aria-current] {
-  border-color: var(--tour-navy) !important;
+#main .program-walkthrough .tour-scenes li button[aria-current],
+#main .program-walkthrough .tour-decision .tour-options button[aria-pressed="true"] {
   background: var(--tour-ice) !important;
+  border-color: var(--tour-navy) !important;
   box-shadow: inset .25rem 0 var(--tour-navy) !important;
 }
-#main .walkthrough-chapters button[aria-current] .tour-number {color: white; background: var(--tour-navy); border-color: var(--tour-navy);}
-#main .walkthrough-chapters button:hover, #main .tour-text button:hover {text-decoration: underline; text-underline-offset: .15em;}
-.program-walkthrough .tour-practice {margin-top: 1.2rem; background: #f4f8ee; border-left: .3rem solid var(--tour-leaf);}
-.tour-practice h2 {margin-top: 0;}
-.tour-practice p, .tour-practice .tour-actions {margin-bottom: 0;}
-#main .program-walkthrough .tour-text {
+#main .tour-scenes button[aria-current] .tour-number,
+#main .tour-options button[aria-pressed="true"] > span:first-child {
+  color: white;
+  background: var(--tour-navy);
+  border-color: var(--tour-navy);
+}
+#main .program-walkthrough button:hover, .program-walkthrough summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.tour-current, .tour-practice {
+  padding: clamp(1rem, 1.7vw, 1.35rem);
+  border: 1px solid var(--tour-line);
+  border-radius: .6rem;
+  background: var(--tour-ice);
+  color: var(--tour-ink);
+}
+.tour-current {
+  grid-area: current;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  border-left: .3rem solid var(--tour-navy);
+}
+.tour-current h2 {margin-top: 0; font-size: 1.32rem;}
+.tour-current h2 span, .tour-decision summary > span {
+  color: var(--tour-leaf);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  margin-right: .5rem;
+}
+.tour-current h2 span {display: block; margin-bottom: .3rem;}
+#main .program-walkthrough .tour-actions .tour-decision-link {
+  background: var(--tour-navy) !important;
+  color: #fff !important;
+  border-color: var(--tour-navy) !important;
+}
+.tour-current p, .tour-current .tour-actions, .tour-practice p, .tour-practice .tour-actions {margin-bottom: 0;}
+.tour-tools {list-style: none; padding: 0; margin: 0;}
+.tour-current > div + div {border-left: 1px solid #adc4d5; padding-left: 1.2rem;}
+.tour-current h3 {font-size: 1.07rem; margin: 0 0 .15rem;}
+.tour-tools li {margin: 0;}
+.tour-tools a {display: inline-block; padding-block: .42rem; line-height: 1.4; font-weight: 600;}
+#main .program-walkthrough :is(.tour-text, .tour-decision) {
   background: white;
   border: 1px solid var(--tour-line);
   border-radius: .45rem;
   padding: 0;
   margin: .45rem 0;
 }
-.tour-text summary {padding: .9rem 1.1rem; cursor: pointer; font-weight: 650; color: var(--tour-navy);}
-.tour-text[open] summary {background: var(--tour-ice);}
-.tour-text > div {max-width: 74ch; padding: .25rem 1.1rem .8rem;}
+.program-walkthrough summary {padding: .9rem 1.1rem; cursor: pointer; font-weight: 650; color: var(--tour-navy);}
+.program-walkthrough details[open] > summary {background: var(--tour-ice);}
+.tour-text > div {max-width: 78ch; padding: .25rem 1.1rem .8rem;}
 .tour-text h3 {margin-block: 1rem .35rem; font-size: 1.15rem;}
+.tour-text .tour-more summary {padding: .65rem .8rem;}
+.tour-text .tour-more li {margin-bottom: .55rem;}
+.tour-options {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 1.1rem;}
+.tour-options button {display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .75rem;}
+.tour-feedback:not(:empty) {
+  margin: .5rem 1.1rem 1rem;
+  border-left: .25rem solid var(--tour-leaf);
+  padding: .75rem 1rem;
+  background: #f4f8ee;
+}
+.tour-feedback p {margin: 0;}
+.tour-resume {margin: 0 1.1rem 1rem; max-width: calc(100% - 2.2rem);}
+.program-walkthrough .tour-practice {margin-top: 1.4rem; background: #f4f8ee; border-left: .3rem solid var(--tour-leaf);}
+.tour-practice h2 {margin-top: 0;}
+.program-walkthrough .tour-earlier {margin: 1.25rem 0; border-top: 1px solid var(--tour-line); padding-top: .65rem;}
+.program-walkthrough .tour-earlier a {font-size: .94rem; font-weight: 500;}
 #main .program-walkthrough :is(a, button, summary, video):focus-visible {outline: .18rem solid var(--tour-navy) !important; outline-offset: .2rem;}
 @media (max-width: 58rem) {
-  .tour-stage, .program-walkthrough .walkthrough-chapters {grid-template-columns: minmax(0, 1fr);}
-  .tour-stage {gap: .8rem;}
-  .tour-utility > span {flex-basis: 100%;}
+  .tour-stage {grid-template-areas: "film" "current" "scenes"; grid-template-columns: minmax(0, 1fr); gap: .8rem;}
+  .tour-current {gap: .9rem;}
   .program-walkthrough .tour-utility {gap: .1rem 1rem; margin: 1rem 0 .35rem;}
 }
-@media (max-width: 32rem) {
-  #main .walkthrough-chapters button {padding: .65rem; gap: .5rem;}
+@media (max-width: 43rem) {
+  .tour-current, .tour-options {grid-template-columns: minmax(0, 1fr);}
+  .tour-current > div + div {border: none; border-top: 1px solid #adc4d5; padding: .65rem 0 0;}
+  .tour-utility > span {flex-basis: 100%;}
   .tour-current, .tour-practice {padding: .9rem;}
-  .tour-text > div, .tour-text summary {padding-inline: .8rem;}
+  .tour-text > div, .program-walkthrough summary {padding-inline: .8rem;}
+  .tour-options {margin: .8rem;}
+  .tour-decision summary span {display: block; margin-bottom: .3rem;}
 }
 @media (forced-colors: active) {
-  .walkthrough-chapters button[aria-current] {outline: .18rem solid Highlight;}
+  .tour-scenes button[aria-current], .tour-options button[aria-pressed="true"] {outline: .18rem solid Highlight;}
 }

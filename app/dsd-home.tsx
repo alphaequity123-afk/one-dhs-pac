@@ -42,7 +42,7 @@ export function DsdHome() {
         <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
         <li><Link href={"/start"}><strong>Begin with equity</strong><span>A starting point for equity in everyday practice.</span></Link></li>
         <li><Link href="/program-introduction"><strong>Start with the introduction</strong><span>What this program is, who it is for, and why it exists.</span></Link></li>
-        <li><Link href="/walkthrough"><strong>Take the tour</strong><span>See the six ADSA equity goals in everyday decisions.</span></Link></li>
+        <li><Link href="/walkthrough"><strong>Take the tour</strong><span>Explore One DSD with Gary and Kelly in three minutes.</span></Link></li>
       </ul></div>
       <section className="pilot-section home-framework" aria-labelledby="inside-dsd-home"><h2 id="inside-dsd-home">Inside DSD</h2><p>Stories, ideas and connections from across our division.</p><Link className="pilot-secondary" href="/one-dsd/amplify/inside-dsd">Explore Inside DSD</Link></section>
       <section className="pilot-section home-framework" aria-labelledby="framework-home"><h2 id="framework-home">Understanding into Action</h2><p>Use cultural understanding to listen, adapt, and follow through in everyday work.</p><Link className="pilot-secondary" href="/understanding-into-action">Explore the seven principles</Link></section>

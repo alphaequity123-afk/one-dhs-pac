@@ -7,3 +7,4 @@ public/guide-videos/one-dhs-workflows-chapters.json -text whitespace=cr-at-eol
 
 # One line-ending style everywhere, so tests and checksums behave the same on Windows.
 * text=auto eol=lf
+public/learning-media/adsa/*.pdf binary
