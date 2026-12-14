@@ -55,3 +55,18 @@
 #toolkit-practice .toolkit-choice button[aria-pressed=true] { box-shadow:inset 4px 0 var(--r-navy) !important; border-color:var(--r-navy) !important; font-weight:650; }
 #main .toolkit-doors > a strong { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; }
 #main .toolkit-doors > a strong span { flex:none; }
+#main .toolkit-doors > a {
+  background:var(--sheen-face, white);
+  border-radius:.45rem;
+  box-shadow:0 2px 5px rgb(0 56 101 / 8%);
+}
+#main .toolkit-doors > a strong {
+  text-decoration:underline;
+  text-decoration-color:var(--r-green-text, #386716);
+  text-underline-offset:.2em;
+}
+#main .toolkit-doors > a:is(:hover,:focus-visible) { background:var(--r-softblue, #e8f1f6); }
+#main .toolkit-doors > a:focus-visible { outline:3px solid var(--r-navy, #003865); outline-offset:4px; }
+#main .toolkit-shortcuts p { margin:.55rem 0; }
+@media (min-width:54rem) { #main .toolkit-doors { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:53.99rem) { #main .toolkit-doors { grid-template-columns:1fr; gap:.75rem; } }

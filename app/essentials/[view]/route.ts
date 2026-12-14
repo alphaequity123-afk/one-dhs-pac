@@ -33,7 +33,7 @@ export async function GET(
   ]);
   return new Response(
     render(view, {
-      available: databaseConfigured(),
+      available: databaseConfigured() && process.env.COMBINED_REVIEW !== "1",
       owner: Boolean(owner),
       updates,
       communities,

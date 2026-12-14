@@ -42,8 +42,10 @@ export default function EquityToolkitHub() {
         <span>{start.text}</span>
       </Link>)}
     </nav>
-    <p><Link href="/learn/equity-toolkit/practice#worked-example">Watch the worked example</Link> · Follow a CFSS notice revision and review the completed notes.</p>
-    {dsd ? <p>Have a policy, notice or plan in hand? <Link href="/equity-review/analyze">Analyze a document</Link></p> : null}
+    <div className="toolkit-shortcuts">
+      <p><Link href="/learn/equity-toolkit/practice#worked-example">Watch the worked example</Link> to see how a team revised a CFSS notice.</p>
+      {dsd && <p>Working with a policy, notice or plan? <Link href="/equity-review/analyze">Analyze a document</Link> or <Link href="/document-review">draft an equity analysis</Link> for review.</p>}
+    </div>
 
     <details className="toolkit-supporting toolkit-fold">
       <summary id="analysis-in-practice"><span id="analysis-in-practice-title">How can we tell if a service notice works?</span></summary>

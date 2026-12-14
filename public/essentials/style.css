@@ -1077,3 +1077,78 @@ fieldset label {
 .learning-more { margin-top:1.5rem; }
 .learning-more summary { cursor:pointer; padding:.75rem 0; color:var(--navy); font-weight:650; }
 .learning-more .tiles { margin-top:.75rem; }
+/* Layered look from the full site (Gary, Dec 12 2026): a soft satin wash
+   behind the page, and white cards with rounded corners, a light shadow and
+   a navy top edge, so sections read as layers instead of a flat sheet. */
+:root {
+  --page-wash: radial-gradient(1200px 600px at 15% -10%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%), radial-gradient(900px 500px at 100% 20%, rgba(214,226,238,.55), rgba(214,226,238,0) 65%), linear-gradient(165deg, #f7f9fc 0%, #eef2f7 38%, #f6f8fb 62%, #ebeff5 100%);
+  --card-shadow: 0 1px 2px rgba(11,42,74,.04), 0 18px 40px -24px rgba(11,42,74,.22);
+  --card-shadow-hover: 0 1px 2px rgba(11,42,74,.05), 0 24px 44px -24px rgba(11,42,74,.3);
+}
+html,
+main {
+  background: #f2f6f8 var(--page-wash) fixed;
+}
+.tile {
+  box-shadow: var(--card-shadow);
+}
+.tile:hover,
+.tile:focus-within {
+  box-shadow: var(--card-shadow-hover);
+}
+.section > .rows,
+.section > .practice-list,
+.section > article,
+.ask-panel {
+  background: #fff;
+  border: 1px solid #dfe6ee;
+  border-top: 4px solid var(--navy);
+  border-radius: 1.25rem;
+  box-shadow: var(--card-shadow);
+}
+.section > .rows {
+  padding: 0.35rem 1.4rem 0.6rem;
+}
+.section > .practice-list {
+  padding: 0 1.4rem;
+}
+.section > .practice-list > details:last-child {
+  border-bottom: 0;
+}
+.section > article {
+  padding: 1.2rem 1.4rem;
+}
+.choice {
+  background: #fff;
+}
+/* Make the wash visible enough for the white cards to stand out. */
+html,
+main {
+  background: #eef3f7 linear-gradient(165deg, #f3f6fa 0%, #e7eef5 40%, #eff3f8 65%, #e2e9f1 100%) fixed;
+}
+@media print {
+  html,
+  main {
+    background: #fff;
+  }
+}
+/* Banner colour (Gary, Dec 12 2026): the flat pale blue read washed out.
+   Use the full site's satin wash with a little more depth toward the photo,
+   and a richer blue behind the arch. Shape and layout are unchanged. */
+.banner {
+  background:
+    radial-gradient(900px 520px at 8% -20%, rgba(255,255,255,.95), rgba(255,255,255,0) 62%),
+    linear-gradient(118deg, #f6f9fc 0%, #e9f0f7 42%, #d9e6f2 100%);
+  border-bottom: 1px solid #d3dfea;
+  box-shadow: inset 0 -18px 30px -28px rgba(11,42,74,.35);
+}
+.picture {
+  background: #b9d3e8;
+}
+
+/* Match the full DSD header at narrow widths. */
+@media screen and (max-width:40rem) {
+  .mast .brand img { width:min(34vw,8.8rem); }
+  .mast .nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mast .nav a { grid-column:auto; grid-row:auto; min-height:2.75rem; }
+}

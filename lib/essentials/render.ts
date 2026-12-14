@@ -1,9 +1,9 @@
+import { mainLinks, programLinks, currentSection } from "./navigation.ts";
 import { thumbnail } from "../learning/thumbnail.ts";
 import welcomeTranscript from "../../data/one-dsd-welcome-transcript.json" with { type: "json" };
 import {
   agencyDirectory,
   hubs,
-  navigation,
   paths,
   questions,
   recordings,
@@ -20,6 +20,7 @@ import {
 import { WORKPLACE_PRACTICES } from "../workplace-practice/practices.ts";
 import { AREAS } from "../workforce/areas.ts";
 import { values } from "./values.ts";
+import { decisions } from "../staff-decisions.ts";
 import { JOB_FAMILIES } from "../workforce/matrix.ts";
 import { feedbackTarget, FEEDBACK_CATEGORIES } from "../quality/model.ts";
 import topics from "../../data/discovery/topics.json" with { type: "json" };
@@ -207,7 +208,13 @@ export function render(view: View, options: Options = {}) {
             ["Check the Culture Calendar", "/calendar"],
             ["Find research and evidence", "/research-and-evidence"],
           ],
-        )}</ul></section>`
+        )}</ul></section>
+ <section class="section" id="decisions"><h2>Work through a task</h2><p class="note">Each one helps you build a short note you can review with your team.</p><ul class="rows">${rows([
+   ...decisions.map((d) => [d.title, "/decisions/" + d.id]),
+   ["Analyze a document", "/document-review"],
+   ["Follow a practice track", "/practice-tracks"],
+   ["Build a work packet", "/work-packets"],
+ ])}</ul></section>`
       : "";
   const library =
     view === "library"
@@ -222,7 +229,7 @@ export function render(view: View, options: Options = {}) {
   const tileGroup = (items: typeof hub.cards, extra = "") => `<div class="tiles${extra}">${items
    .map(
      ([title, description, url, image]) => `<article class="tile">
- <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 29vw" loading="lazy" decoding="async" width="400" height="216">
+ <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, ${extra === " learning-doors" ? "30vw" : extra === " learning-more-grid" ? "45vw" : "23vw"}" loading="lazy" decoding="async" width="400" height="216">
  <button class="pin round" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">${icon("saved")}</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
@@ -237,13 +244,7 @@ export function render(view: View, options: Options = {}) {
   const menu = dialog(
     "program-menu",
     "Menu",
-    `<nav aria-label="Program"><ul class="results">${rows([
-      ...navigation.map(([key, label]) => [label, paths[key]]),
-      ["Begin with equity", paths.start],
-      ["Navigator", "/culture-navigator"],
-      ["Audio library", "/audio-library"],
-      ["Support", "/support"],
-    ])}</ul></nav>`,
+    `<nav aria-label="Program"><ul class="results">${rows(programLinks)}</ul></nav>`,
   );
   const media = dialog(
     "recordings",
@@ -279,7 +280,7 @@ export function render(view: View, options: Options = {}) {
       : hub.section === "One DSD Workplace"
         ? link(hub.section, paths.workplace)
         : esc(hub.section);
-  const inWorkplace = view === "inside" || view === "amplify" || view === "practice";
+  const activeSection = currentSection(path);
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
@@ -294,7 +295,7 @@ export function render(view: View, options: Options = {}) {
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
  <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
-  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
+  <nav aria-label="Main navigation"><div class="wrap nav">${mainLinks.map(([label, url]) => `<a href="${href(url)}"${url === path ? ' aria-current="page"' : url === activeSection ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <div class="welcome-media">

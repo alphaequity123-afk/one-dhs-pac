@@ -61,6 +61,7 @@ export const reference = [
   ["Audio library", "/audio-library"],
   ["Research and evidence", "/research-and-evidence"],
   ["DHS news and providers", "/dhs-updates"],
+  ["Program integrity", "/program-integrity"],
   ["About", "/about"],
   ["How to use this site", "/user-guide"],
   ["Accessibility", "/accessibility"],

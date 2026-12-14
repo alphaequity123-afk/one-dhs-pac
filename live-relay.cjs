@@ -90,13 +90,14 @@ function sameOrigin(req) {
   const origin = req.headers.origin;
   const host = req.headers["x-forwarded-host"] || req.headers.host;
   if (!origin || !host) return false;
-  try { return new URL(origin).host === String(host).split(",")[0].trim(); } catch { return false; }
+  try { return new URL(origin).host === String(host).split(",")[0].trim() || origin === process.env.COMBINED_VOICE_CLIENT_ORIGIN; } catch { return false; }
 }
 
 function session(client, req) {
   active++;
+  let family, program;
   let screen = null, started = false, mode = "hands-free", nowSaying = "", overHeard = "", guideTurn = false, turnDone = false;
-  const voice = ownVoice();
+  let voice = null;
   let spoken = "", sayQueue = [], saying = false, sayAbort = null, sayEpoch = 0;
   let upstream = null, closed = false, ready = false, withSearch = true, triedPlain = false, resumeHandle = null, reconnects = 0, speaker = "One DHS";
   const pending = [];
@@ -181,7 +182,7 @@ function session(client, req) {
     // Several lookups in one turn run side by side.
     const functionResponses = await Promise.all(calls.slice(0, 6).map(async fc => {
       let result;
-      try { result = await internal({ op: "tool", cookie: req.headers.cookie || "", name: String(fc.name || ""), args: fc.args || {} }); }
+      try { result = await internal({ op: "tool", family, program, cookie: req.headers.cookie || "", name: String(fc.name || ""), args: fc.args || {} }); }
       catch (error) { console.error("live lookup failed", error.message); result = { response: { error: "The library could not be searched just now." }, links: [] }; }
       if (Array.isArray(result.links) && result.links.length) send({ type: "links", items: result.links.slice(0, 6) });
       return { id: fc.id, name: fc.name, response: result.response || {} };
@@ -222,10 +223,11 @@ function session(client, req) {
 
   async function connect() {
     const project = await projectId();
-    const config = await internal({ op: "setup", cookie: req.headers.cookie || "", project, search: withSearch, screen, mode });
+    const config = await internal({ op: "setup", family, program, cookie: req.headers.cookie || "", project, search: withSearch, screen, mode });
     speaker = config.speaker || speaker;
     const setup = { ...config.setup, ...(resumeHandle ? { sessionResumption: { handle: resumeHandle } } : {}) };
     const socket = new WebSocket(config.url, { headers: { Authorization: `Bearer ${await accessToken()}` } });
+    if (closed) { socket.on("error", () => {}); socket.terminate(); return; }
     upstream = socket;
     socket.on("open", () => socket.send(JSON.stringify({ setup })));
     socket.on("message", onUpstream);
@@ -246,8 +248,11 @@ function session(client, req) {
     if (m.type === "end") return end();
     if (m.type === "start") {
       if (started) return; started = true;
+      family = typeof m.family === "string" ? m.family.slice(0, 70) : undefined;
+      program = typeof m.program === "string" ? m.program.slice(0, 100) : undefined;
       mode = m.mode === "hold" ? "hold" : "hands-free";
       if (m.screen && typeof m.screen === "object") screen = { path: String(m.screen.path || "").slice(0, 300), title: String(m.screen.title || "").slice(0, 300), focus: String(m.screen.focus || "").slice(0, 1500), text: String(m.screen.text || "").slice(0, 6000) };
+      voice = m.speakAnswers === false ? null : ownVoice();
       if (voice) voice.headers().then((headers) => fetch(voice.url.replace(/\/speech$/, "/health"), { headers, signal: AbortSignal.timeout(170_000) })).catch(() => {});
       return void connect().catch(fail);
     }

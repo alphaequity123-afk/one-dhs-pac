@@ -13,7 +13,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { deepCourse } from "@/lib/leadership/deep";
 import { developmentResourceHref } from "@/lib/kb/development-resources";
-import { leadershipCourseHref } from "@/lib/kb/leadership-resources";
+import { leadershipCourseHref } from "@/lib/leadership/course-href";
 import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource, publishedChildren, publishedChildrenWithText } from "@/lib/kb/resources";
 import { currentOwner } from "@/lib/auth";
@@ -37,6 +37,7 @@ import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
+import styles from "./course-entry.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -80,7 +81,8 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
   </div>;
   const trainingHref = trainingResourceHref(resource.legacy_id, trainings());
-  const ownerLink = <>{resource.slug === "div-a11-white-supremacy-culture" ? <p><Link href="/learn/leadership/development/organizational-culture-dsd">Explore a DSD practice conversation</Link></p> : null}<p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
+  const trainingLink = trainingHref && <Link className="button" href={trainingHref}>Open the interactive training</Link>;
+  const ownerLink = <>{resource.slug === "div-a11-white-supremacy-culture" ? <p><Link href="/learn/leadership/development/organizational-culture-dsd">Explore a DSD practice conversation</Link></p> : null}<p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // Authored parts keep their own teaching, transcript and sources.
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
   const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
@@ -89,7 +91,24 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const written = practiceForSlug(resource.slug);
   const practice = written ? <PracticeMoment moment={written} skill={COMMUNITY_PRACTICE_SKILL} /> : null;
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
+  if (added) {
+    const firstPart = added.part ?? added.course.parts[0];
+    const header = <>
+      {firstPart && <nav className={styles.actions} aria-label="Lesson navigation">
+        {added.part
+          ? <a href={`#part-${firstPart.number}`}>Go to the lesson overview</a>
+          : <Link className="button" href={`/r/${firstPart.slug}${sequenceQuery}`}>Start the first lesson</Link>}
+        {!added.part && <a href={`#part-${firstPart.number}`}>Browse lessons</a>}
+      </nav>}
+      {learningContext}
+      <details className={styles.tools}>
+        <summary>Downloads, sharing and course tools</summary>
+        {downloads}{ownerLink}{pills}
+      </details>
+      {engagementContext}
+    </>;
+    return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={header} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
+  }
   const sourceLinks = await publishedSourceLinks(resource.body);
   const hero = resourceImage(resource.legacy_href);
   const intro = splitLead(resource.summary);
@@ -160,15 +179,16 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <h1>{resource.title}</h1>
       {position >= 0 && <p className="eyebrow">Lesson {position+1} of {lessons.length}</p>}
       {resource.summary && <p className="reading">{resource.summary}</p>}
-      {learningContext}
+      {toolkitLesson && learningContext}
       {toolkitLesson || !lessons.length ? reading : null}
-      <nav className="learning-doors" aria-label="Toolkit lesson navigation">
+      <nav className={styles.actions} aria-label="Toolkit lesson navigation">
         {previous && <Link href={`/r/${previous.slug}${sequenceQuery}`}>Previous lesson</Link>}
         {next ? <Link className="button" href={`/r/${next.slug}${sequenceQuery}`}>
           {toolkitHome ? "Start course" : "Next lesson"} · {sentenceCase(withoutRetiredLabels(next.title))}
         </Link> : <Link className="button" href="/learn/equity-toolkit/practice#try-a-practice-decision">Try a practice decision</Link>}
         {next && <Link href="/learn/equity-toolkit/practice#try-a-practice-decision">Optional practice</Link>}
       </nav>
+      {toolkitHome && learningContext}
       {lessons.length > 0 && <details className="transcript">
         <summary>All lessons ({lessons.length})</summary>
         <ol>{lessons.map(item => <li key={item.slug}>
@@ -193,37 +213,52 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       </details>
     </div>;
   }
+  const courseEntry = !community && (resource.kind === "course" || resource.kind === "lesson");
+  const firstLesson = resource.kind === "course" ? children[0] : null;
+  const showReading = paragraphs.length > 0 && resource.body.trim() !== resource.summary.trim();
+  const tools = <>{pills}{downloads}{ownerLink}{!courseEntry && trainingLink}</>;
   return <div className="shell">
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
+    {courseEntry && <nav className={styles.actions} aria-label="Learning options">
+      {trainingLink}
+      {firstLesson
+        ? <Link className="button" href={`/r/${firstLesson.slug}${sequenceQuery}`}>Start the first lesson</Link>
+        : showReading && !children.length && <a className={trainingHref ? undefined : "button"} href="#lesson-reading">{trainingHref ? "Read the transcript" : "Start reading"}</a>}
+      <a href="#course-practice">Try a practice situation</a>
+      <a href="#course-tools">Downloads and tools</a>
+    </nav>}
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
     {resource.parent_slug === "dc-t14-welcoming-new-team-members" && <p><Link href={`/r/dc-t14-welcoming-new-team-members${sequenceQuery}#newcomer-conversations`}>Use the newcomer conversations guide</Link></p>}
     {engagementContext}
     {learningContext}
-    {pills}
-    {downloads}
-    {ownerLink}
+    {!courseEntry && tools}
     {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <p><Link href="/courses/stay-and-exit-interviews/se-how">Open the interactive lesson and listen to the practice example</Link></p> : null}
     {resource.legacy_id?.startsWith('manual-companion:') ? <p><Link href={`/practice/manual-companion?section=manual&page=${encodeURIComponent(resource.legacy_id.slice('manual-companion:'.length))}`}>Open this job aid in the Practice Companion</Link></p> : null}
-    <ResourceSources references={resourceReferences(resource)} />
-    {community ? <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />
-      : resource.kind === "course" || resource.kind === "lesson"
-        ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} />
-        : null}
+    {!courseEntry && <ResourceSources references={resourceReferences(resource)} />}
+    {community && <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />}
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "1.4rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
     </> : null}
-    {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
+    {showReading ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
       {/* A reading with a Brief opens on it here too, so the short version is in view under the list of parts. */}
       <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>
-    </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div> : null}
+    </details> : <div id={courseEntry ? "lesson-reading" : undefined} tabIndex={courseEntry ? -1 : undefined} className={`reading resource-body${courseEntry ? " " + styles.target : ""}`} style={{ marginTop: "1.25rem" }}>{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div> : null}
+    {courseEntry && <div className={styles.target} id="course-practice" tabIndex={-1}>
+      <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} />
+    </div>}
     {practice}
     {applied}
+    {courseEntry && <section className={styles.target} id="course-tools" aria-labelledby="course-tools-title" tabIndex={-1}>
+      <h2 id="course-tools-title">Downloads and tools</h2>
+      {tools}
+      <ResourceSources references={resourceReferences(resource)} />
+    </section>}
   </div>;
 }

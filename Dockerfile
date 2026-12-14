@@ -12,6 +12,8 @@ ENV PAC_UNIT=$PAC_UNIT
 # The One DSD site this copy links to. Without it, links fall back to the Railway site (lib/site-origins.ts).
 ARG DSD_FRONT_DOOR_ORIGIN
 ENV DSD_FRONT_DOOR_ORIGIN=$DSD_FRONT_DOOR_ORIGIN
+ARG COMBINED_REVIEW
+ENV COMBINED_REVIEW=$COMBINED_REVIEW
 RUN npm run kb:build
 RUN npm run build
 

@@ -1,3 +1,4 @@
+import { KNOWLEDGE_DESTINATIONS } from "../kb/knowledge-destinations";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
 
 export const publishedEquityPolicy = DHS_EQUITY_POLICY_URL;
@@ -9,6 +10,8 @@ export const isEquityPolicyCitation = (slug: string) => slug === DHS_EQUITY_POLI
 
 /** The database summary can predate the current policy reading. Link staff to the published document. */
 export function askCitationHref(citation: { slug: string; sourceUrl?: string | null }): string {
+  const destination = KNOWLEDGE_DESTINATIONS.find(item => citation.slug === "site-destination-" + item.id);
+  if (destination) return destination.href;
   if (citation.slug === "site-understanding-into-action") return "/understanding-into-action";
   // A web source found for this answer opens the page it came from.
   if (isWebCitation(citation) || isResearchCitation(citation)) return citation.sourceUrl!;

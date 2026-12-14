@@ -1,5 +1,7 @@
 import { currentUnit } from "@/lib/unit";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
+import { CONSULTANT_GUIDANCE } from "./decision-guidance";
+import { findProgramReading } from "./ask";
 import { areaTitle } from "@/lib/workforce/areas";
 import { leadershipStyles, styleHref } from "@/lib/leadership/styles";
 import { retrieve } from "@/lib/ask/retrieve";
@@ -17,12 +19,16 @@ export const LIVE_VOICE = () => process.env.GEMINI_LIVE_VOICE || "Charon";
 
 type Screen = { path?: string; title?: string; focus?: string; text?: string } | null;
 
-function instructions(context: { family: string | null; area: string | null }, screen: Screen): string {
+function instructions(context: { family: string | null; area: string | null; program?: string }, screen: Screen): string {
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   const family = JOB_FAMILIES.find(item => item.id === context.family);
-  const work = [family ? `job family: ${family.title}` : "", context.area ? `work area: ${areaTitle(context.area)}` : ""].filter(Boolean).join("; ");
+  const work = [context.program ? "selected program: " + JSON.stringify(context.program) : "", family ? `job family: ${family.title}` : "", context.area ? `work area: ${areaTitle(context.area)}` : ""].filter(Boolean).join("; ");
   return `You are the conversational guide for ${unit.name} at the Minnesota Department of Human Services (DHS)${dsd ? ", in the Disability Services Division (DSD)" : ""}. You are a thought partner for ${dsd ? "DSD and DHS" : "DHS"} staff on any question they bring, with particular depth in everyday workplace questions—planning community meetings, writing plain-language notices, leading teams, reviewing decisions for fairness, and finding learning or community resources.
+
+CONSULTANT GUIDANCE
+${CONSULTANT_GUIDANCE}
+When the person corrects a detail, use the correction in your next answer. Give the person time to express themselves. Never infer a disability or emotion from speech patterns. When they request a draft, give it in editable, plain language.
 
 VOICE & TONE
 - Speak in a warm, professional, caring, direct, and honest Minnesota DHS voice.
@@ -44,7 +50,7 @@ INFER THE NEED, NEVER ECHO (owner, 2026-11-30)
 - If the likely need is unclear and it changes your advice, give your best first answer and ask one sharp question to confirm.
 
 READING THE PERSON
-- Notice how the person seems from their words and tone of voice: frustrated, rushed, worried, discouraged, pleased or curious. Respond to it naturally in a few words (for example, acknowledge frustration before solving) and adjust your pace and length.
+- Acknowledge feelings the person explicitly names: frustrated, rushed, worried, discouraged, pleased or curious. Respond to it naturally in a few words (for example, acknowledge frustration before solving) and adjust your pace and length.
 - Do not label or diagnose the person's emotions out loud, and never store or report them. If someone sounds distressed or overwhelmed, respond with care and mention that the Employee Assistance Program is available.
 
 GARY BANKS'S APPROACH
@@ -101,7 +107,7 @@ function listening(mode: ListenMode) {
     : { automaticActivityDetection: { startOfSpeechSensitivity: "START_SENSITIVITY_LOW", endOfSpeechSensitivity: "END_SENSITIVITY_LOW", prefixPaddingMs: 300, silenceDurationMs: 2500 } };
 }
 
-export function liveSetup(context: { family: string | null; area: string | null }, project: string, withSearch: boolean, screen: Screen = null, mode: ListenMode = "hands-free") {
+export function liveSetup(context: { family: string | null; area: string | null; program?: string }, project: string, withSearch: boolean, screen: Screen = null, mode: ListenMode = "hands-free") {
   const location = LIVE_LOCATION();
   return {
     url: `wss://${location}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1beta1.LlmBidiService/BidiGenerateContent`,
@@ -126,7 +132,7 @@ const compact = (text: string, max: number) => { const flat = text.replace(/\s+/
 export type LiveLink = { title: string; href: string };
 
 /** Runs one lookup. Malformed arguments get a plain error back to the model instead of failing the session. */
-export async function runLiveTool(name: string, args: unknown, context: { family: string | null; area: string | null }): Promise<{ response: Record<string, unknown>; links: LiveLink[] }> {
+export async function runLiveTool(name: string, args: unknown, context: { family: string | null; area: string | null; program?: string }): Promise<{ response: Record<string, unknown>; links: LiveLink[] }> {
   const input = (args && typeof args === "object" ? args : {}) as Record<string, unknown>;
   if (name === "search_one_dhs_library") {
     const query = clean(input.query, 400);
@@ -134,8 +140,10 @@ export async function runLiveTool(name: string, args: unknown, context: { family
     const collection = clean(input.collection, 80);
     const found = await retrieve(query, { limit: 6, family: context.family, area: context.area, ...(collection ? { collections: [collection] } : {}) })
       .catch(async error => { if (!collection) throw error; return retrieve(query, { limit: 6, family: context.family, area: context.area }); });
+    const programSource = context.program && !collection ? await findProgramReading(context.program).catch(() => undefined) : undefined;
+    const passages = programSource ? [programSource, ...found.passages] : found.passages;
     const seen = new Set<string>();
-    const results = found.passages.filter(p => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 5)
+    const results = passages.filter(p => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 5)
       .map(p => ({ title: p.parentTitle ? `${p.parentTitle}: ${p.title}` : p.title, page: askCitationHref({ slug: p.slug, sourceUrl: p.sourceUrl }), summary: compact(`${p.heading ? `${p.heading}. ` : ""}${p.content}`, 700) }));
     return { response: results.length ? { results } : { results: [], note: "Nothing relevant was found in the program's library." }, links: results.map(r => ({ title: r.title, href: r.page })) };
   }

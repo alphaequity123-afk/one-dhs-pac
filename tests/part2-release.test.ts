@@ -24,10 +24,14 @@ describe("approved Part 2 release", () => {
   it("renders the spoken transitions and reflection instructions in the transcript", () => {
     const course = findAddedCourse("assertive-communication")!.course;
     const html = renderToStaticMarkup(createElement(AddedCourseView, { course, part: course.parts[1] }));
-    const transcript = html.slice(html.indexOf('<details class="transcript">'));
+    const start = html.indexOf('<details class="transcript"');
+    expect(start).toBeGreaterThan(0);
+    const transcript = html.slice(start, html.indexOf("</details>", start));
     expect(transcript).toContain("Here are two questions to use in practice.");
     expect(transcript).toContain("Pause here if you would like more time before the response.");
     expect(transcript).not.toContain("<h4>Questions to ask</h4>");
-    expect(html).toContain("/media/assertive-communication/v3/video.mp4");
+    expect(manifest.parts[1].video).toContain("/media/assertive-communication/v3/video.mp4");
+    expect(html).not.toContain("<video");
+    expect(html).toContain("Continue to practice");
   });
 });

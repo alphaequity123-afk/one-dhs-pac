@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   ...(process.env.NODE_ENV === "development" ? { allowedDevOrigins: ["127.0.0.1"] } : {}),
   experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,
+  async headers() {
+    return process.env.COMBINED_REVIEW === "1"
+      ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+      : [];
+  },
   // One codebase, two applications: PAC_UNIT (dhs or dsd) is fixed when the application is built, and passed to the
   // browser so interactive components use the same application's wording as the server.
   env: { NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs" },

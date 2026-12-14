@@ -1,4 +1,4 @@
-import { byUnit } from "@/lib/unit";
+import { byUnit, currentUnit } from "@/lib/unit";
 import { lessonForTopic, lessonHref } from "@/lib/racism/lessons";
 import { moduleById, moduleHref } from "@/lib/leadership/development/modules";
 import Link from "next/link";
@@ -44,10 +44,23 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
     : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
     : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
+  const dsd = currentUnit().id === "dsd";
   return <div className="shell ask-page">
-    <h1>Ask</h1>
+    <h1>Ask about your work</h1>
+    <p>Describe the work, the decision you face and where you feel stuck. Leave out names and case details.</p>
+    <AskForm
+      key={draft ? `draft:${draft}` : "ask"}
+      automaticVoice={dsd}
+      live={dsd}
+      liveOrigin={dsd ? process.env.COMBINED_VOICE_ORIGIN : undefined}
+      reviewBeforeSend={Boolean(draft)}
+      initialQuestion={draft || q || suggested || ""}
+      returnTarget={returnTarget}
+      leadershipModule={leadership?.id}
+      learningTopic={learningTopic}
+    />
+    {dsd && <p><Link href="/document-review">Analyze a document with the equity, policy or program tools</Link></p>}
     <p><Link href="/understanding-into-action">Understanding into Action</Link> offers principles for listening, adapting, and following through in everyday work.</p>
-    <AskForm automaticVoice={byUnit({ dsd: true, dhs: false })} key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
