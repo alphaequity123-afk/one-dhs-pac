@@ -14,5 +14,29 @@
 .option { width:100%; margin:.55rem 0; }
 .brief textarea { display:block; box-sizing:border-box; width:100%; padding:.7rem; font:inherit; margin:.5rem 0; }
 .brief summary { padding:.6rem 0; font-weight:600; cursor:pointer; }
-.face { display:inline-block; border-radius:50%; width:3rem; height:3rem; vertical-align:middle; margin:0 .65rem 0 .25rem; background:url(/learning-pilots/denise.webp) 50% 0/320% auto no-repeat; }
-@media(max-width:40rem) { .grid {grid-template-columns:1fr;} .grid button {padding:.85rem;} }
+
+.brief .grid button { background:var(--r-soft,#f2f6f8); color:var(--r-ink,#183247); border:1px solid var(--r-line,#c9d6df); border-left:4px solid var(--r-blue,#005a8b); }
+.grid strong { color:var(--r-navy,#003865); text-decoration:none; }
+.brief .grid button:is(:hover,:focus-visible) { background:var(--r-softblue,#e8f1f6); }
+.brief .row { align-items:center; gap:1rem; }
+.row select { font:inherit; padding:.4rem; min-height:44px; border:1px solid currentColor; border-radius:.5rem; }
+.brief .next { background:var(--r-navy,#003865); color:white; font-weight:600; }
+.brief .count { font-size:.94rem; font-weight:600; color:var(--r-muted,#52697b); margin-bottom:.25rem; }
+.brief .count + h3 { margin-top:0; }
+.reading { border-top:3px solid var(--r-green,#78be20); padding-top:.75rem; }
+.brief .option[aria-pressed=true] { background:var(--r-softblue,#e8f1f6); color:var(--r-navy,#003865); text-decoration:none; }
+.guide { border-top:1px solid var(--r-line,#c9d6df); }
+@media(max-width:40rem) { .grid {grid-template-columns:1fr;} .brief .grid button {padding:.85rem;} }
+/* Long answers need a reading surface even under the site's pill-button rules. */
+:global(#main) .brief :is(.grid button,.option) {
+  border-radius:.8rem !important;
+  box-shadow:none !important;
+  font-weight:400;
+}
+:global(#main) .brief .grid button { border-left:4px solid var(--r-blue) !important; }
+:global(#main) .brief .grid strong { font-size:1.12rem; font-weight:700; }
+:global(#main) .brief .option[aria-pressed=true] {
+  border-color:var(--r-navy) !important;
+  box-shadow:inset 4px 0 var(--r-navy) !important;
+  font-weight:650;
+}
