@@ -52,7 +52,7 @@ export function InPractice({ subject, objective, context, person, portrait, tran
   }
   return <section className={styles.frame} aria-labelledby={id}>
     <div className={styles.intro}>
-      <span className={styles.face} style={portrait ?? faceStyle(story.face)} aria-hidden="true" />
+      <span className={styles.face} style={portrait ?? faceStyle(story.face)} aria-hidden="true">{portrait?.backgroundImage === "none" ? story.name[0] : null}</span>
       <div><small>{brief ? "Conversation guide" : "In practice"} · Fictional example</small>
         <h2 id={id}>Meet {story.name}</h2>
         <p>“{story.words}”</p>

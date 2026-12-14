@@ -3,7 +3,7 @@
 .frame h2 { font-size:1.55rem; }
 .frame h3 { font-size:1.2rem; }
 .intro { display:flex; align-items:flex-start; gap:1rem; }
-.face { flex:none; inline-size:clamp(3.5rem,9vw,5rem); aspect-ratio:1; background-repeat:no-repeat; border-radius:50%; outline:1px solid currentColor; }
+.face { display:grid; place-items:center; font-size:1.5rem; flex:none; inline-size:clamp(3.5rem,9vw,5rem); aspect-ratio:1; background-repeat:no-repeat; border-radius:50%; outline:1px solid currentColor; }
 .steps,.lenses,.footer { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
 .options { display:grid; gap:.65rem; margin-block:.75rem; }
 .frame button { font:inherit; font-weight:600; background:transparent; color:inherit; border:1px solid currentColor; border-radius:.65rem; padding:.55rem .8rem; cursor:pointer; min-height:44px; text-align:left; }
@@ -12,4 +12,4 @@
 .frame label,.frame small,.frame a { display:block; margin:.7rem 0; }
 .frame textarea,.frame input { display:block; width:100%; box-sizing:border-box; font:inherit; padding:.55rem; border:1px solid currentColor; border-radius:.4rem; color:inherit; background:transparent; }
 .footer { justify-content:space-between; margin-bottom:0; }
-@media(max-width:32rem) { .intro { display:block; } .face { display:block; } .steps button { flex:1 0 44%; } }
+@media(max-width:32rem) { .intro { display:block; }  .steps button { flex:1 0 44%; } }

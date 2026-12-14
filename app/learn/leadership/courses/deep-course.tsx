@@ -1,3 +1,4 @@
+import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
 import { existsSync } from "node:fs";
@@ -69,6 +70,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
           />
         )}
       </header>
+      <InPractice key={c.id} subject={c.title} context="leadership" objective={c.objective} />
       <div className="lo-reading">
         <section>
           <h2>What you will be able to do</h2>

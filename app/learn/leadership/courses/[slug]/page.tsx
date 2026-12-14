@@ -1,3 +1,4 @@
+import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -85,6 +86,7 @@ export default async function CoursePage({ params }: Props) {
           />
         )}
       </header>
+      <InPractice key={c.id} subject={c.title} context="leadership" objective={c.objective} />
       <div className="lo-reading">
         <section>
           <h2>What you’ll practice</h2>
