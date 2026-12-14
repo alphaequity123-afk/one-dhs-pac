@@ -285,7 +285,7 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css"><script src="/essentials/app.js" defer></script></head>
+ <link rel="stylesheet" href="/essentials/style.css?v=f4f82839"><script src="/essentials/app.js?v=3454397f" defer></script></head>
  <body${portable ? " data-preview" : ""} data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DSD People, Access and Culture home">
@@ -304,7 +304,6 @@ export function render(view: View, options: Options = {}) {
  <video controls playsinline preload="none" poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" src="${href("/media/one-dsd-welcome/v1/video.mp4")}">
  <track src="/captions/one-dsd-welcome.vtt" kind="captions" srclang="en" label="English" default>
  </video>
- <span class="avatar-label" hidden>This is an avatar</span>
  <button type="button" hidden class="close-video">Close video ×</button>
  </div></div>
  <div class="program-title"><h1>${esc(hub.title)}</h1>

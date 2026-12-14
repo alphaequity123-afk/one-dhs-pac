@@ -48,14 +48,13 @@
   const player = one(".welcome-frame video");
   if (player) {
     const close = one(".close-video");
-    const label = one(".avatar-label");
     const reset = () => {
       player.pause();
       player.load();
-      close.hidden = label.hidden = true;
+      close.hidden = true;
       player.focus();
     };
-    player.addEventListener("play", () => { close.hidden = label.hidden = false; });
+    player.addEventListener("play", () => { close.hidden = false; });
     player.addEventListener("ended", reset);
     close.addEventListener("click", reset);
   }

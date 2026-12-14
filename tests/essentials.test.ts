@@ -17,6 +17,18 @@ const communities = briefs.items.map((c) => ({
 const pages = views.map((v) => render(v, { communities, available: true }));
 afterEach(() => vi.unstubAllEnvs());
 describe("One DSD Essentials", () => {
+  it("keeps presenter credits consistent across the welcome players, guide and practice clip", () => {
+    const welcome = readFileSync("components/dsd-welcome-video.tsx", "utf8");
+    const practice = readFileSync("public/dsd-equity-practice.html", "utf8");
+    const guide = readFileSync("components/equity-toolkit/guide-narration.tsx", "utf8");
+    expect(welcome).toContain("presented by Gary Banks, Equity Consultant");
+    expect(welcome).toContain("/images/video-posters/walkthrough-dsd.upscaled-4k.webp");
+    expect(existsSync("public/images/home/one-dsd-walkthrough-title.png")).toBe(false);
+    expect(practice).toContain("Gary Banks · Equity Consultant");
+    for (const copy of [welcome, practice, guide, render("home"), render("home", { portable: true })])
+      expect(copy).not.toMatch(/\bavatar\b|digital[ -]twin/i);
+  });
+
   it("opens the program at the root in the preview and the server build", () => {
     expect(portablePath("home")).toBe("/");
     expect(portablePath("inside")).toBe("/inside.html");
@@ -144,7 +156,7 @@ describe("One DSD Essentials", () => {
       for (const [, asset] of html.matchAll(
         /(?:href|src)="(\/essentials\/[^"]+)"/g,
       ))
-        expect(existsSync("public" + asset)).toBe(true);
+        expect(existsSync("public" + new URL(asset, "https://test.local").pathname)).toBe(true);
       // Photos offer widths up to 4K, and every listed width must exist.
       for (const [, set] of html.matchAll(/srcset="([^"]+)"/g))
         for (const entry of set.split(",")) {
