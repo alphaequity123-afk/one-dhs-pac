@@ -20,6 +20,8 @@ it("keeps all ten chapters, the two speakers and all six goals accessible", () =
   expect(html).toContain("#equity-work-plan");
   expect(html).toContain("#find-a-style");
   expect(html).toContain("#podcast-equity-toolkit");
+  expect(html).toContain("/practice/disability/communication");
+  expect(html).toContain("/practice/disability/funding");
   expect(html).not.toMatch(/avatar|digital twin|four-minute|autoPlay/i);
   expect(tour.chapters).toHaveLength(10);
   expect(tour.durationSeconds).toBeGreaterThan(400);
@@ -33,6 +35,7 @@ it("keeps all ten chapters, the two speakers and all six goals accessible", () =
     expect(chapterAt(tour.chapters, c.start)).toBe(i);
     expect(transcript).toContain(c.narration);
     expect(transcript).toContain(c.kelly);
+    for (const link of c.links) expect(transcript).toContain(link.href);
     expect(html).toContain('id="walkthrough-chapter-'+(i+1)+'"');
     expect(c.links[0].href).toMatch(/^\/(?!\/)/);
   }
