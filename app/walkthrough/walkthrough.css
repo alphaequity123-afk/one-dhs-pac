@@ -1,8 +1,148 @@
-/* Program walkthrough: the landing page's navy and silver-gray, one readable column. */
-.walkthrough-page { max-width: 1100px; }
-.walkthrough-page video { border-radius: 8px; margin-block: 1rem .5rem; }
-.walkthrough-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .5rem; padding-left: 1.25rem; }
-.walkthrough-chapters .tool { text-align: left; width: 100%; }
-.walkthrough-chapter { background: #eef2f6; border-left: 4px solid var(--r-navy); border-radius: 8px; padding: 1.1rem 1.4rem; margin-block: 1.1rem; }
-.walkthrough-chapter h3 { color: var(--r-navy); margin-top: 0; }
-.walkthrough-goto { margin-top: .6rem; }
+.walkthrough-page {
+  --tour-navy: #003865;
+  --tour-ink: #17344b;
+  --tour-line: #c3d4df;
+  --tour-ice: #edf5fb;
+  --tour-leaf: #386716;
+  max-width: 76rem;
+  color: var(--tour-ink);
+  overflow-wrap: anywhere;
+}
+.walkthrough-page header h1 {margin-block: .55rem .35rem;}
+.walkthrough-page header .lead {margin: 0; max-width: 75ch; line-height: 1.45;}
+.walkthrough-page [id] {scroll-margin-block-start: 1.25rem;}
+.program-walkthrough h2 {font-size: 1.45rem; line-height: 1.22; margin: 1.75rem 0 .45rem;}
+.program-walkthrough p {line-height: 1.5; margin: .45rem 0 .9rem;}
+.program-walkthrough a {text-decoration: underline; text-underline-offset: .18em;}
+.program-walkthrough .tour-actions, .program-walkthrough .tour-utility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem 1.5rem;
+  margin: .65rem 0;
+}
+.tour-utility > span {color: var(--tour-navy); font-variant-numeric: tabular-nums; margin-right: auto;}
+.program-walkthrough :is(.tour-utility, .tour-actions) a, .program-walkthrough .tour-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.tour-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(17.5rem, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+}
+.tour-media {min-width: 0;}
+.tour-media video {display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: var(--tour-navy); border-radius: .65rem;}
+.tour-media .tour-status:empty {margin: 0;}
+.tour-current, .tour-practice {
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+  border: 1px solid var(--tour-line);
+  border-radius: .6rem;
+  background: var(--tour-ice);
+  color: var(--tour-ink);
+}
+.tour-current {border-top: .3rem solid var(--tour-navy);}
+.tour-current .tour-eyebrow {font-size: .91rem; color: var(--tour-leaf); font-weight: 700;}
+.tour-current h2 {margin-top: .5rem;}
+#main .tour-current .tour-tool {
+  display: inline-block;
+  padding: .65rem .95rem;
+  background: var(--tour-navy);
+  border: 1px solid var(--tour-navy);
+  border-radius: .45rem;
+  color: white !important;
+  line-height: 1.4;
+  font-weight: 600;
+  text-decoration: none;
+}
+#main .tour-current .tour-tool:hover {text-decoration: underline;}
+.tour-goals {margin-top: 1rem; border-top: 1px solid var(--tour-line); padding-top: .85rem;}
+.tour-goals ul {margin: .25rem 0 0; padding: 0; list-style: none;}
+.tour-goals li {margin: 0;}
+.tour-goals a {display: flex; align-items: baseline; gap: .55rem; padding-block: .34rem; line-height: 1.4;}
+.tour-goals a span, .tour-number {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #7893a9;
+  color: var(--tour-navy);
+  border-radius: 50%;
+  font-size: .93rem;
+  font-weight: 700;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: #fff;
+}
+.program-walkthrough .walkthrough-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem .9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.walkthrough-chapters li {margin: 0;}
+#main .walkthrough-chapters button, #main .tour-text button {
+  font: inherit;
+  color: var(--tour-navy) !important;
+  font-weight: 600;
+  line-height: 1.35;
+  min-height: 2.8rem;
+  padding: .7rem .9rem;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px solid #8ea9bc !important;
+  border-radius: .45rem !important;
+  box-shadow: none !important;
+  background: white !important;
+  cursor: pointer;
+}
+#main .walkthrough-chapters button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  width: 100%;
+  height: 100%;
+}
+.tour-time {font-weight: 500; font-size: .94rem; font-variant-numeric: tabular-nums;}
+#main .walkthrough-chapters button[aria-current] {
+  border-color: var(--tour-navy) !important;
+  background: var(--tour-ice) !important;
+  box-shadow: inset .25rem 0 var(--tour-navy) !important;
+}
+#main .walkthrough-chapters button[aria-current] .tour-number {color: white; background: var(--tour-navy); border-color: var(--tour-navy);}
+#main .walkthrough-chapters button:hover, #main .tour-text button:hover {text-decoration: underline; text-underline-offset: .15em;}
+.program-walkthrough .tour-practice {margin-top: 1.2rem; background: #f4f8ee; border-left: .3rem solid var(--tour-leaf);}
+.tour-practice h2 {margin-top: 0;}
+.tour-practice p, .tour-practice .tour-actions {margin-bottom: 0;}
+#main .program-walkthrough .tour-text {
+  background: white;
+  border: 1px solid var(--tour-line);
+  border-radius: .45rem;
+  padding: 0;
+  margin: .45rem 0;
+}
+.tour-text summary {padding: .9rem 1.1rem; cursor: pointer; font-weight: 650; color: var(--tour-navy);}
+.tour-text[open] summary {background: var(--tour-ice);}
+.tour-text > div {max-width: 74ch; padding: .25rem 1.1rem .8rem;}
+.tour-text h3 {margin-block: 1rem .35rem; font-size: 1.15rem;}
+#main .program-walkthrough :is(a, button, summary, video):focus-visible {outline: .18rem solid var(--tour-navy) !important; outline-offset: .2rem;}
+@media (max-width: 58rem) {
+  .tour-stage, .program-walkthrough .walkthrough-chapters {grid-template-columns: minmax(0, 1fr);}
+  .tour-stage {gap: .8rem;}
+  .tour-utility > span {flex-basis: 100%;}
+  .program-walkthrough .tour-utility {gap: .1rem 1rem; margin: 1rem 0 .35rem;}
+}
+@media (max-width: 32rem) {
+  #main .walkthrough-chapters button {padding: .65rem; gap: .5rem;}
+  .tour-current, .tour-practice {padding: .9rem;}
+  .tour-text > div, .tour-text summary {padding-inline: .8rem;}
+}
+@media (forced-colors: active) {
+  .walkthrough-chapters button[aria-current] {outline: .18rem solid Highlight;}
+}

@@ -50,10 +50,10 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
     qrSrc: "/images/welcome/dsd-qr.svg",
     tourStep: {
       number: 2,
-      time: "4 minutes",
+      time: "At your pace",
       title: "Take the guided tour of One DSD",
       summary:
-        "Watch or read the ten short chapters introducing each part of the site—Your work, Practice, Minnesota Communities, Research, Leadership, and Ask—so you know where to turn when a real question comes up.",
+        "Watch or read the tour. Choose a chapter that fits your work, see how a team might apply an ADSA equity goal and try a tool yourself.",
       actionLabel: "Open Take the tour",
       actionHref: "/walkthrough",
     },
@@ -93,7 +93,7 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
     ],
     handoutHighlights: [
       { area: "Start with the introduction", whenToUse: "Understand why this program exists and how it supports DSD's mission.", path: "/program-introduction" },
-      { area: "Take the tour", whenToUse: "Get a four-minute walkthrough of every section and tool.", path: "/walkthrough" },
+      { area: "Take the tour", whenToUse: "See how the six ADSA equity goals apply to everyday decisions.", path: "/walkthrough" },
       { area: "Your work", whenToUse: "Find learning and guidance matched to your job family.", path: "/work" },
       { area: "Practice together", whenToUse: "Print or download team sheets for meetings, welcoming newcomers, and fair decisions.", path: "/one-dsd/workplace/practice-together" },
       { area: "Ask", whenToUse: "Work through a plain-language policy, community, or workplace question (no names or case details).", path: "/ask" },
