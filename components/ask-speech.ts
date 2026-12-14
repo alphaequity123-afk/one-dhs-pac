@@ -57,7 +57,7 @@ export class KellySpeaker {
   async speak(text: string) {
     const clean = speakable(text);
     this.stop();
-    if (!clean) return;
+    if (!clean) { if (this.voice === "john") this.onError(); return; }
     const epoch = this.epoch;
     if (!this.context) this.context = new AudioContext();
     const context = this.context;
@@ -118,6 +118,7 @@ export class KellySpeaker {
           if (playing) schedule(audio); else { ready.push(audio); maybeStart(); }
         }
       }
+      if (this.voice === "john" && (!received || context.state === "suspended")) throw new Error("No playable audio");
       finished = true;
       maybeStart();
       if (!this.sources.size) this.set(false);
