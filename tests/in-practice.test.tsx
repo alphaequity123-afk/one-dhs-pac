@@ -24,6 +24,9 @@ for (const [slug, story] of Object.entries(cases)) {
     expect(html).toContain(story.name);
     expect(html).toMatch(/Learn.*Practice.*Act.*Reflect/s);
     expect(html).not.toContain("undefined");
+    const cast: Record<string,string> = { Brian:"C1", LaToya:"C2", Kelly:"C3", John:"C4", Noor:"C8" };
+    const image = story.face < 36 ? "cast.webp" : story.face === 36 ? "denise.webp" : cast[story.name] + ".upscaled-4k.webp";
+    expect(html).toContain(image);
     expect(story.action).not.toEqual(story.alternative);
     expect(story.reason.length).toBeGreaterThan(10);
   });
