@@ -24,3 +24,13 @@ for (const topic of topics) test(topic.name + " has its own reading and decision
   expect(topic.reflection).toBeTruthy();
   expect(topic.followup).toBeTruthy();
 });
+
+test("the brief and its job aid start with community questions", () => {
+  const html = renderToStaticMarkup(createElement(BlackMinnesotans));
+  expect(decodeURIComponent(html)).not.toMatch(/Denise|Meet Morgan|learning-pilots/);
+  expect(html).toContain("Conversation guide");
+  for (const topic of topics) {
+    expect(topic.description.endsWith("?")).toBe(true);
+    expect(JSON.stringify(topic)).not.toContain("Denise");
+  }
+});

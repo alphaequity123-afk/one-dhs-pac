@@ -1,3 +1,4 @@
+import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import { BlackMinnesotans } from "@/components/black-minnesotans";
 import { InPractice } from "@/components/in-practice";
 import { BriefPractice } from "@/components/brief-practice";
@@ -135,6 +136,60 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <details className="transcript">
         <summary>Downloads and other tools</summary>
         {downloads}{ownerLink}{pills}{practice}{applied}
+      </details>
+    </div>;
+  }
+  const toolkitHome = "/r/" + resource.slug === DHS_EQUITY_TOOLKIT;
+  const toolkitLesson = "/r/" + resource.parent_slug === DHS_EQUITY_TOOLKIT;
+  if (toolkitHome || toolkitLesson) {
+    // Use only published lessons and respect the order and path of the current program.
+    const lessons = toolkitLesson && resource.parent_id
+      ? await publishedChildren(resource.parent_id)
+      : children;
+    const position = toolkitLesson ? lessons.findIndex(item => item.slug === resource.slug) : -1;
+    const previous = position > 0 ? lessons[position-1] : null;
+    const next = toolkitHome || position >= 0 ? lessons[position+1] : null;
+    const reading = <div className="reading resource-body">
+      {depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}
+    </div>;
+    return <div className="shell">
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link>
+        {toolkitLesson && <> › <Link href={DHS_EQUITY_TOOLKIT + sequenceQuery}>Course</Link></>}
+      </nav>
+      <h1>{resource.title}</h1>
+      {position >= 0 && <p className="eyebrow">Lesson {position+1} of {lessons.length}</p>}
+      {resource.summary && <p className="reading">{resource.summary}</p>}
+      {learningContext}
+      {toolkitLesson || !lessons.length ? reading : null}
+      <nav className="learning-doors" aria-label="Toolkit lesson navigation">
+        {previous && <Link href={`/r/${previous.slug}${sequenceQuery}`}>Previous lesson</Link>}
+        {next ? <Link className="button" href={`/r/${next.slug}${sequenceQuery}`}>
+          {toolkitHome ? "Start course" : "Next lesson"} · {sentenceCase(withoutRetiredLabels(next.title))}
+        </Link> : <Link className="button" href="/learn/equity-toolkit/practice#try-a-practice-decision">Try a practice decision</Link>}
+        {next && <Link href="/learn/equity-toolkit/practice#try-a-practice-decision">Optional practice</Link>}
+      </nav>
+      {lessons.length > 0 && <details className="transcript">
+        <summary>All lessons ({lessons.length})</summary>
+        <ol>{lessons.map(item => <li key={item.slug}>
+          <Link href={`/r/${item.slug}${sequenceQuery}`} aria-current={item.slug === resource.slug ? "page" : undefined}>{sentenceCase(withoutRetiredLabels(item.title))}</Link>
+          <p>{wholeSentences(withoutRetiredLabels(item.summary).replace(/^\s*[-*•]\s+/, ""))}</p>
+          {item.kind === "lesson" && item.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(item.legacy_href) &&
+            <p><Link href={item.legacy_href}>Open the interactive lesson</Link></p>}
+        </li>)}</ol>
+      </details>}
+      {toolkitHome && lessons.length > 0 && <details className="transcript">
+        <summary>Full course overview</summary>{reading}
+      </details>}
+      <details className="transcript">
+        <summary>Sources, downloads and tools</summary>
+        <ResourceSources references={resourceReferences(resource)} />
+        {engagementContext}{downloads}{ownerLink}{pills}
+      </details>
+      <details className="transcript">
+        <summary>More practice and reflection</summary>
+        <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} />
+        {practice}{applied}
       </details>
     </div>;
   }
