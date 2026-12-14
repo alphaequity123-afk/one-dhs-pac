@@ -1,0 +1,18 @@
+.brief { max-width:55rem; margin:1.3rem 0; line-height:1.55; }
+.brief h2 { scroll-margin-top:7rem; margin:0 0 .4rem; }
+.brief h3,.brief h4 { margin:1.2rem 0 .35rem; }
+.brief p { max-width:68ch; margin:.35rem 0 1rem; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1.2rem 0; }
+.brief button { display:block; min-height:44px; font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.65rem; text-align:left; padding:.55rem .9rem; cursor:pointer; }
+.grid button { padding:1.1rem 1.25rem; display:flex; flex-direction:column; gap:.4rem; align-items:flex-start; }
+.grid strong { font-size:1.18rem; text-decoration:underline; text-underline-offset:.2em; }
+.brief button:hover,.brief button[aria-current],.brief button[aria-pressed=true] { box-shadow:inset 0 0 0 1px currentColor; }
+.brief button[aria-current],.brief button[aria-pressed=true] { font-weight:700; text-decoration:underline; }
+.brief :focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+.row { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+.reading,.guide { max-width:68ch; }
+.option { width:100%; margin:.55rem 0; }
+.brief textarea { display:block; box-sizing:border-box; width:100%; padding:.7rem; font:inherit; margin:.5rem 0; }
+.brief summary { padding:.6rem 0; font-weight:600; cursor:pointer; }
+.face { display:inline-block; border-radius:50%; width:3rem; height:3rem; vertical-align:middle; margin:0 .65rem 0 .25rem; background:url(/learning-pilots/denise.webp) 50% 0/320% auto no-repeat; }
+@media(max-width:40rem) { .grid {grid-template-columns:1fr;} .grid button {padding:.85rem;} }
