@@ -4,9 +4,13 @@ import { InPractice } from "./in-practice";
 // Reuse the approved portraits already served by GuidedLesson.
 const cast: Record<string, string> = { Brian: "C1", LaToya: "C2", Kelly: "C3", John: "C4", Noor: "C8" };
 
+export function hasBriefPractice(slug: string) {
+  return Object.hasOwn(cases, slug.replace(/^community-/, ""));
+}
+
 export function BriefPractice({ slug, title }: { slug: string; title: string }) {
   const key = slug.replace(/^community-/, "");
-  if (!Object.prototype.hasOwnProperty.call(cases, key)) return null;
+  if (!hasBriefPractice(slug)) return null;
   const person = cases[key as keyof typeof cases];
   const portrait = person.face < 36 ? undefined : person.face === 36
     ? {backgroundImage: "url(/learning-pilots/denise.webp)", backgroundSize: "320% auto", backgroundPosition: "50% 0%"}

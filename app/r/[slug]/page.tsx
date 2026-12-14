@@ -1,7 +1,7 @@
 import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import { BlackMinnesotans } from "@/components/black-minnesotans";
 import { InPractice } from "@/components/in-practice";
-import { BriefPractice } from "@/components/brief-practice";
+import { BriefPractice, hasBriefPractice } from "@/components/brief-practice";
 import AgreementSlips from "@/components/agreement-slips";
 import NewcomerConversations from "@/components/newcomer-conversations";
 import { currentUnit } from "@/lib/unit";
@@ -117,12 +117,14 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // Exported readings with no paragraph breaks show their Brief and Working versions in paragraphs too (owner, 2026-12-01).
   const shaped = (text: string) => readableBody(text, resource.title, resource.summary);
   const part = (text: string) => { const list = shaped(text).split(/\n{2,}/).filter(Boolean); if (resource.summary && list[0]?.trim() === resource.summary.trim()) list.shift(); return list; };
-  const depthReading = versions ? <ReadingDepth initial={resource.slug === "community-african-american" ? "full" : "brief"} choices={[
+  const isBrief = community && hasBriefPractice(resource.slug);
+  const depthReading = versions ? <ReadingDepth initial={isBrief ? "full" : "brief"} choices={[
     { id: "brief", label: "Brief", words: versions.brief.words, reading: <ResourceReading paragraphs={part(versions.brief.text)} internalLinks={sourceLinks} resourceSlug={resource.slug} /> },
     ...(versions.working ? [{ id: "working" as const, label: "Working", words: versions.working.words, reading: <ResourceReading paragraphs={part(versions.working.text)} internalLinks={sourceLinks} resourceSlug={resource.slug} /> }] : []),
     { id: "full", label: "Full", words: versions.words, reading: <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /> },
   ]} /> : null;
-  if (resource.slug === "community-african-american") {
+  if (isBrief) {
+    const topicPilot = resource.slug === "community-african-american";
     const groups = new Map<string, typeof children>();
     for (const child of children) {
       const label = sentenceCase(child.title);
@@ -131,10 +133,13 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       groups.set(label, items);
     }
     return <div className="shell">
-      <p className="crumbs"><Link href="/library?collection=minnesota-communities">Minnesota communities</Link></p>
+      <p className="crumbs"><a href={currentUnit().id === "dsd" ? "/minnesota-communities" : "/library?collection=minnesota-communities"}>Minnesota communities</a></p>
       <h1>{resource.title}</h1>
       {learningContext}
-      <BlackMinnesotans />
+      {topicPilot ? <BlackMinnesotans /> : <nav className={styles.actions} aria-label="Explore the brief">
+        <a href="#brief-conversation">Try a conversation</a>
+        {children.length > 0 && <a href="#related-readings">Related readings ({children.length})</a>}
+      </nav>}
       <details className="transcript">
         <summary id="full-brief">Full brief and sources</summary>
         {engagementContext}
@@ -142,7 +147,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         {resource.summary && <p>{resource.summary}</p>}
         <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>
       </details>
-      <details className="transcript">
+      {!topicPilot && <div id="brief-conversation" className={styles.conversation} tabIndex={-1}>
+        <BriefPractice slug={resource.slug} title={resource.title} />
+      </div>}
+      {children.length > 0 && <details className="transcript">
         <summary id="related-readings">Related readings ({children.length})</summary>
         {Array.from(groups, ([label,items]) => <details key={label}>
           <summary>{label} ({items.length})</summary>
@@ -151,10 +159,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
             <p>{wholeSentences(item.summary.replace(/^\s*[-*•]\s+/, ""))}</p>
           </li>)}</ul>
         </details>)}
-      </details>
+      </details>}
       <details className="transcript">
         <summary>Downloads and other tools</summary>
-        {downloads}{ownerLink}{pills}{practice}{applied}
+        {downloads}{ownerLink}{trainingLink}{pills}{practice}{applied}
       </details>
     </div>;
   }

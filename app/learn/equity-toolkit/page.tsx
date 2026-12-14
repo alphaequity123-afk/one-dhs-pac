@@ -21,7 +21,7 @@ export default function EquityToolkitHub() {
     { href: DHS_EQUITY_TOOLKIT, title: "Take the toolkit course", text: "Follow one DHS team through preparation and all six steps." },
     { href: "/learn/equity-toolkit/practice#try-a-practice-decision", title: "Try a practice decision", text: "Should a team switch from mailed reminders to texts? Compare the effects of your choices." },
     dsd
-      ? { href: "/equity-review/toolkit", title: "Analyze a decision with the toolkit", text: "Bring your own evidence or explore a service-scheduling example." }
+      ? { href: "/equity-review/toolkit", title: "Analyze a decision with the toolkit", text: "Use your own evidence or try a scheduling example in the shared One DHS workspace." }
       : { href: "/practice/analysis-toolkit", title: "Choose an analysis tool", text: "Find policy, program and data tools for the stage of your work." },
   ];
   const resources: Resource[] = [
@@ -37,10 +37,10 @@ export default function EquityToolkitHub() {
     <h1>Equity Analysis Toolkit</h1>
     <p className="reading">Who could benefit from a change, who could face a new barrier, and how would you know?</p>
     <nav className="toolkit-starts toolkit-doors" aria-label="Start with the toolkit">
-      {starts.map(start => <Link href={start.href} key={start.href}>
+      {starts.map(start => <a href={start.href} key={start.href}>
         <strong>{start.title} <span aria-hidden="true">→</span></strong>
         <span>{start.text}</span>
-      </Link>)}
+      </a>)}
     </nav>
     <div className="toolkit-shortcuts">
       <p><Link href="/learn/equity-toolkit/practice#worked-example">Watch the worked example</Link> to see how a team revised a CFSS notice.</p>

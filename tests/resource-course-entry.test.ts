@@ -17,6 +17,10 @@ vi.mock("@/lib/kb/resources", () => ({
     { slug: "first", title: "Listening", summary: "Consider the question.", kind: "lesson" },
     { slug: "second", title: "Planning", summary: "Make a plan.", kind: "lesson" },
   ],
+  publishedChildrenWithText: async () => [
+    { slug: "community-latino-one", title: "Local perspectives", summary: "First reading.", body: "First story." },
+    { slug: "community-latino-two", title: "Local perspectives", summary: "Another reading.", body: "Second story." },
+  ],
 }));
 
 const render = async (slug: string) => renderToStaticMarkup(await ResourcePage({
@@ -37,6 +41,20 @@ it("opens the reading directly on a page without children", async () => {
   expect(html).toContain('href="#lesson-reading"');
   expect(html).toContain('id="lesson-reading"');
   expect(html).not.toContain("Start the first lesson");
+});
+
+it("keeps the full brief, conversation practice and every related reading together", async () => {
+  const html = await render("community-latino");
+  expect(html).toContain('id="full-brief"');
+  expect(html).toContain("What might you ask?");
+  expect(html).toContain('href="#brief-conversation"');
+  expect(html).toContain('id="brief-conversation"');
+  expect(html).toContain('id="related-readings"');
+  expect(html).toContain("Meet Alex");
+  expect(html).toContain("Related readings (2)");
+  expect(html).toContain("/r/community-latino-one?path=team&amp;family=staff");
+  expect(html).toContain("/r/community-latino-two?path=team&amp;family=staff");
+  expect(html).not.toContain("pac-band--text-only");
 });
 
 it("retains the dedicated toolkit sequence and practice route", async () => {
