@@ -71,6 +71,23 @@ export async function proxy(request: NextRequest) {
     headers.delete("x-serverless-authorization");
     headers.set("x-serverless-authorization", `Bearer ${await zoneIdentityToken(process.env.DHS_DSD_ZONE_ORIGIN)}`);
   }
+  // Read the division origin at runtime even if the build had no zone rewrites.
+  if (request.method === "POST" && request.nextUrl.pathname === "/api/ask/read-aloud" && unitId() === "dsd") {
+    const unavailable = () => NextResponse.json(
+      { error: "Audio is unavailable. Your written answer is still here." },
+      { status: 503, headers: { "cache-control": "no-store" } },
+    );
+    const origin = process.env.DHS_DSD_ZONE_ORIGIN;
+    // A build-time zone may still supply the existing fallback when no runtime override is set.
+    if (!origin) return NextResponse.next({ request: { headers } });
+    if (!URL.canParse(origin)) return unavailable();
+    const target = new URL(origin);
+    if ((target.protocol !== "https:" && !(target.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname))) || target.username || target.password ||
+        target.pathname !== "/" || target.search || target.hash ||
+        [request.nextUrl.host, headers.get("host"), headers.get("x-forwarded-host")].includes(target.host)) return unavailable();
+    target.pathname = "/api/ask/read-aloud";
+    return NextResponse.rewrite(target, { request: { headers } });
+  }
   return NextResponse.next({ request: { headers } });
 }
 
