@@ -66,7 +66,8 @@ export function ReminderGuide({ onExit }: { onExit: () => void }) {
         {step === 1 && <details className={styles.hint}><summary>Give me a hint</summary>
           <p>Look for a way to compare a delivery record with what people say about using a shared phone.</p>
         </details>}
-        {step === 2 && <p role="status">{comparisons.length ? comparisons.length + " approaches explored" : "Try this decision on your own."}</p>}
+        {step === 2 && <p role="status">{comparisons.length === 0 ? "Try this decision on your own."
+          : comparisons.length === 1 ? "1 approach explored" : comparisons.length + " approaches explored"}</p>}
         <p className={styles.privacy}>This fictional example stays on this page. It won’t change your practice answers or record a score.</p>
       </div>
       <div className={styles.work}>
@@ -76,8 +77,12 @@ export function ReminderGuide({ onExit }: { onExit: () => void }) {
             onChoose={step === 0 ? undefined : choice => send({ type: "choose", choice })} />
           <div className={styles.response} role="status">{feedback && <p>{feedback}</p>}</div>
           {step === 2 && current && comparisons.length === 1 && <p>Choose a different approach to compare what changes.</p>}
-          {step === 0 && frame === 0 && <p className={styles.note}>The guide will select a response here. Use Play or Next step to begin.</p>}
-          {step === 0 && frame === 1 && <p className={styles.note}>Next, the guide selects the highlighted response.</p>}
+          {step === 0 && frame === 0 && <p className={styles.note}>{running
+            ? "Look for the response that keeps the decision open for discussion."
+            : "The guide will select a response here. Use Play or Next step to begin."}</p>}
+          {step === 0 && frame === 1 && <p className={styles.note}>{running
+            ? "Next, the guide selects the highlighted response."
+            : "Choose Next step to see what happens when the team keeps the decision open."}</p>}
         </section> : <section aria-label="Independent practice check">
           <h3>What could one preference miss?</h3>
           <p>Think through your answer before opening the example. You can keep your response to yourself.</p>
