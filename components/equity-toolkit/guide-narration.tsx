@@ -89,14 +89,14 @@ export function GuideNarration({ state, send }: { state: GuideState; send: Dispa
   return <>
     <div className={styles.speaker} data-speaker={isGary ? "gary" : "kelly"}>
       <video ref={player} playsInline preload="none" disablePictureInPicture
-        poster={isGary ? mediaPath + "gary.jpg" : undefined} aria-label="Gary Banks, equity consultant, AI avatar"
+        poster={isGary ? mediaPath + "gary.jpg" : undefined} aria-label="Gary Banks, Equity Consultant"
         hidden={!isGary}>
         {isGary && <track kind="captions" srcLang="en" label="English" src={mediaPath + "gary.vtt"} />}
       </video>
       {!isGary && <img src="/images/learning-guides/C3.upscaled-4k.webp" alt="" width="84" height="96" />}
       <div className={styles.identity}>
         <strong>{isGary ? "Gary Banks" : "Kelly"}</strong>
-        <span>{isGary ? "Equity consultant · AI avatar" : "Your instructor"}</span>
+        <span>{isGary ? "Equity Consultant" : "Your instructor"}</span>
       </div>
     </div>
     <div className={styles.controls}>

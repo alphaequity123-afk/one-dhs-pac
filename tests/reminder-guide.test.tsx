@@ -6,6 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { currentCue, guideReducer as act, initialGuide, type GuideState } from "../lib/equity-toolkit/reminder-guide";
 import { DecisionSurface } from "../components/equity-toolkit/decision-surface";
+import { GuideNarration } from "../components/equity-toolkit/guide-narration";
 import { ToolkitPractice } from "../components/equity-toolkit/toolkit-practice";
 import { PRACTICE_WORDING as words } from "../lib/equity-toolkit/practice";
 
@@ -28,6 +29,12 @@ it("opens the walkthrough without making a decision or starting a timer", () => 
   expect(guide).not.toMatch(/autoplay|<video[^>]* src=/i);
   expect(end(initialGuide)).toEqual(initialGuide);
   expect(click(initialGuide,"b")).toEqual(initialGuide);
+});
+
+it("introduces Gary by name and role on screen and to screen readers", () => {
+  const html = renderToStaticMarkup(<GuideNarration state={next(initialGuide)} send={() => {}} />);
+  expect(html).toContain('aria-label="Gary Banks, Equity Consultant"');
+  expect(html).toContain("<strong>Gary Banks</strong><span>Equity Consultant</span>");
 });
 
 it("pauses, resumes and hands control over only when the learner advances", () => {
