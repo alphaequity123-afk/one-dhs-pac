@@ -44,7 +44,7 @@ export default function EquityToolkitHub() {
     </nav>
     <p className="toolkit-guide-entry">
       <a href="/learn/equity-toolkit/practice?guide=reminders#try-a-practice-decision" aria-describedby="reminders-guide-description">Show me how</a>
-      <span id="reminders-guide-description">Compare mailed reminders and texts with step-by-step guidance.</span>
+      <span id="reminders-guide-description">Join Kelly and Gary Banks to compare mailed reminders and texts. Listen or read at your own pace.</span>
     </p>
     <div className="toolkit-shortcuts">
       <p><Link href="/learn/equity-toolkit/practice#worked-example">Watch the worked example</Link> to see how a team revised a CFSS notice.</p>

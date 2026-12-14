@@ -31,7 +31,7 @@ export function ToolkitPractice({ startGuided = false }: { startGuided?: boolean
   return <div id="toolkit-practice">
     <p className="meta">Optional practice · Five decisions in one example. The <a href="/r/dhs-equity-analysis-toolkit">full course</a> covers the six toolkit steps.</p>
     <p className="toolkit-guide-entry"><button type="button" ref={guideButton} onClick={() => setGuided(true)}>Show me how</button>
-      <span>Watch one decision, then try the next. Your practice choices stay here.</span></p>
+      <span>Join Kelly and Gary Banks for one decision, then try the next. Audio is optional.</span></p>
     <div className="toolkit-controls">
       <label>Decision <select value={stageIndex} onChange={event => changeStage(Number(event.target.value))}>
         {PRACTICE_STAGES.map((id,i) => <option key={id} value={i}>{i+1}. {text(id+"Title")}</option>)}
