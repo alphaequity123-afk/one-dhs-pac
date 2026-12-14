@@ -1,12 +1,15 @@
 "use client";
 import { useId, useRef, useState } from "react";
-import { PRACTICE_CHOICES, PRACTICE_STAGES, PRACTICE_WORDING, WORK_ROLES, roleContext } from "../../lib/equity-toolkit/practice";
+import { PRACTICE_STAGES, PRACTICE_WORDING, WORK_ROLES, roleContext } from "../../lib/equity-toolkit/practice";
+import { DecisionSurface } from "./decision-surface";
+import { ReminderGuide } from "./reminder-guide";
 
 const text = (key: string) => { const value = PRACTICE_WORDING[key]; return typeof value === "string" ? value : ""; };
-const list = (key: string) => { const value = PRACTICE_WORDING[key]; return Array.isArray(value) ? value : []; };
 
 /** A practice decision in five steps: choose an approach and see what it brings into view. Nothing is saved or sent. */
-export function ToolkitPractice() {
+export function ToolkitPractice({ startGuided = false }: { startGuided?: boolean } = {}) {
+  const [guided, setGuided] = useState(startGuided);
+  const guideButton = useRef<HTMLButtonElement>(null);
   const prefix = useId();
   const stageHeading = useRef<HTMLHeadingElement>(null);
   const [stageIndex, setStageIndex] = useState(0);
@@ -20,8 +23,15 @@ export function ToolkitPractice() {
     ? ["Rewrite the reminder", "Send through the existing channel", "Count reminders sent"]
     : ["Ask how people receive and understand the reminder", "Check the reply route and requested support", "Ask whether people could act and what remains difficult"];
 
+  if (guided) return <ReminderGuide onExit={() => {
+    setGuided(false);
+    requestAnimationFrame(() => guideButton.current?.focus());
+  }} />;
+
   return <div id="toolkit-practice">
     <p className="meta">Optional practice · Five decisions in one example. The <a href="/r/dhs-equity-analysis-toolkit">full course</a> covers the six toolkit steps.</p>
+    <p className="toolkit-guide-entry"><button type="button" ref={guideButton} onClick={() => setGuided(true)}>Show me how</button>
+      <span>Watch one decision, then try the next. Your practice choices stay here.</span></p>
     <div className="toolkit-controls">
       <label>Decision <select value={stageIndex} onChange={event => changeStage(Number(event.target.value))}>
         {PRACTICE_STAGES.map((id,i) => <option key={id} value={i}>{i+1}. {text(id+"Title")}</option>)}
@@ -37,21 +47,8 @@ export function ToolkitPractice() {
       </details>
     </div>
     <section id={`${prefix}-stage`} className="toolkit-stage" aria-label={`Practice step: ${text(`${stage}Title`)}`}>
-      <h3 ref={stageHeading} tabIndex={-1}>{stageIndex + 1} of {PRACTICE_STAGES.length} · {text(stage+"Title")}</h3>
-      <p>{text(stage+"Scenario")}</p>
-      <details key={stage} className="toolkit-fold">
-        <summary>What to look for</summary>
-        <p>{text(stage+"Intro")}</p>
-        <h4>{text("objectivesTitle")}</h4>
-        <ul>{list(stage+"Objectives").map(objective => <li key={objective}>{objective}</li>)}</ul>
-        <p className="meta">{text("scenarioNote")}</p>
-      </details>
-      <div className="toolkit-choice">
-        {PRACTICE_CHOICES.map(choice => <button key={`${stage}-${choice}`} type="button" aria-pressed={selected === choice} aria-controls={`${prefix}-consequence`} onClick={() => setChoices(previous => ({ ...previous, [stage]: choice }))}>{text(`${stage}Choice${choice}`)}</button>)}
-      </div>
-      <div id={`${prefix}-consequence`} role="status" aria-live="polite">
-        {selected ? <><h4>{text("consequenceTitle")}</h4><p>{text(`${stage}Consequence${selected}`)}</p></> : null}
-      </div>
+      <DecisionSurface index={stageIndex} selected={selected} heading={stageHeading}
+        onChoose={choice => setChoices(previous => ({ ...previous, [stage]: choice }))} />
       {selected && <>
         <p className="meta">Choose another response to compare outcomes.</p>
         <details key={"work-"+stage} className="toolkit-fold"><summary>Apply this to my work</summary>

@@ -6,6 +6,7 @@ import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitat
 import { useEffect, useRef, useState } from "react";
 import { WorkLens, useWorkLens } from "./work-lens";
 import { decisionForQuestion } from "@/lib/ask/decision-guidance";
+import { toolkitWalkthrough, wantsToolkitWalkthrough } from "@/lib/ask/toolkit-walkthrough";
 import { AskVoice } from "./ask-voice";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
@@ -43,7 +44,7 @@ export function AskForm({
   leadershipModule, learningTopic, screenContext,
 }: AskFormProps) {
   const [voiceOpen, setVoiceOpen] = useState(false);
-  const { lens } = useWorkLens();
+  const { lens, unit } = useWorkLens();
   const [question, setQuestion] = useState(initialQuestion);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -127,6 +128,7 @@ export function AskForm({
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [attachment, setAttachment] = useState<{ title: string; text: string; note?: string } | null>(null);
+  const walkthroughRequested = wantsToolkitWalkthrough(question, unit, Boolean(file || attachment));
   // A question carried over from another page is asked once, then forgotten.
   useEffect(() => {
     if (compact) return;
@@ -158,13 +160,22 @@ export function AskForm({
     const q = question.trim();
     if (busy) return;
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
+    listener.current?.pause(); setDictating(false); stopReading();
+    const contextKey = JSON.stringify([lens.family, lens.program.trim(), decisionId]);
+    if (walkthroughRequested) {
+      const answer = "Try a fictional decision about sending service reminders by text or mail. The guide walks you through each choice and its effects.";
+      setTurns([...turns, { contextKey, question: q, answer, citations: [], outcome: "walkthrough", navigation: [toolkitWalkthrough] }]);
+      setQuestion("");
+      setError("");
+      setStatus("The Equity Analysis Toolkit walkthrough is ready to start.");
+      if (readOnCompletion) startReading(answer, turns.length);
+      return;
+    }
     const startingPoint = !file && !attachment && !turns.length ? decisionForQuestion(q)?.first : undefined;
     setBusy(true); setError(""); setStatus(startingPoint ? "While Ask checks the sources: " + startingPoint : file && !attachment ? "Reading your attachment…" : "Thinking…");
-    listener.current?.pause(); setDictating(false); stopReading();
     const version = speechVersion.current;
     let finalAnswer = "";
     const earlier = turns;
-    const contextKey = JSON.stringify([lens.family, lens.program.trim(), decisionId]);
     const changedAt = earlier.findLastIndex(t => t.contextKey !== contextKey);
     const relevantHistory = earlier.slice(changedAt + 1);
     const controller = new AbortController();
@@ -227,6 +238,7 @@ export function AskForm({
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
     const answer = withoutInlineCitations(turn.answer);
+    if (turn.outcome === "walkthrough") return [turn.question, "", answer, new URL(toolkitWalkthrough.href, window.location.origin).href].join("\n");
     const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${new URL(askCitationHref(c), window.location.origin).href}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
@@ -306,6 +318,10 @@ export function AskForm({
         Read answers aloud automatically
       </label> : null}
     </form>
+    {!compact && !workspace && unit === "dsd" && !busy && !file && !attachment && !turns.length &&
+      (!question.trim() || walkthroughRequested) && <p>
+        <a href={toolkitWalkthrough.href}>{toolkitWalkthrough.title}</a> with a fictional service reminder decision.
+      </p>}
     {turns.length ? <div className="ask-chat-log" role="log" aria-label="Conversation" aria-busy={busy}>
       {turns.map((_, n) => {
         const i = turns.length - 1 - n, turn = turns[i];

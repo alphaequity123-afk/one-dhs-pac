@@ -195,6 +195,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
           {toolkitHome ? "Start course" : "Next lesson"} · {sentenceCase(withoutRetiredLabels(next.title))}
         </Link> : <Link className="button" href="/learn/equity-toolkit/practice#try-a-practice-decision">Try a practice decision</Link>}
         {next && <Link href="/learn/equity-toolkit/practice#try-a-practice-decision">Optional practice</Link>}
+        {toolkitHome && <a href="/learn/equity-toolkit/practice?guide=reminders#try-a-practice-decision">Show me how to compare reminder options</a>}
       </nav>
       {toolkitHome && learningContext}
       {lessons.length > 0 && <details className="transcript">

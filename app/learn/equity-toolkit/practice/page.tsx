@@ -14,16 +14,17 @@ export const metadata = { title: "Practice with the Equity Analysis Toolkit" };
  * Moved from the original One DSD app on 2026-12-07. Its private decision workspace was not moved; "Work through
  * your decision" opens this application's analysis toolkit instead.
  */
-export default async function ToolkitPracticePage() {
+export default async function ToolkitPracticePage({ searchParams }: { searchParams?: Promise<{ guide?: string }> } = {}) {
   const dsd = currentUnit().id === "dsd";
+  const startGuided = (await searchParams)?.guide === "reminders";
   const library = await publishedLibraryLinks(["ja-plain-language", "ja-language-access-checklist"]);
   return <div className="shell">
     <p className="crumbs"><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> › Practice</p>
     <h1>Practice with the Equity Analysis Toolkit</h1>
     <p className="reading">Practice a decision about appointment reminders or watch a team revise a service notice.</p>
-    <details className="toolkit-supporting toolkit-fold" open>
+    <details className="toolkit-supporting toolkit-fold" open key={startGuided ? "guided" : "practice"}>
       <summary id="try-a-practice-decision">Try a practice decision</summary>
-      <ToolkitPractice />
+      <ToolkitPractice startGuided={startGuided} />
     </details>
     <details className="toolkit-supporting toolkit-fold">
       <summary>Watch the worked example</summary>

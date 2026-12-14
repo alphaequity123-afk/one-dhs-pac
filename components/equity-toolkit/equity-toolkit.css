@@ -68,5 +68,26 @@
 #main .toolkit-doors > a:is(:hover,:focus-visible) { background:var(--r-softblue, #e8f1f6); }
 #main .toolkit-doors > a:focus-visible { outline:3px solid var(--r-navy, #003865); outline-offset:4px; }
 #main .toolkit-shortcuts p { margin:.55rem 0; }
+#main .toolkit-guide-entry {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.45rem .9rem;
+  margin:1rem 0;
+}
+#main .toolkit-guide-entry span { flex:1 1 21rem; }
+#main .toolkit-guide-entry a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:.55rem 1rem;
+  border-radius:.65rem;
+  background:var(--r-navy, #003865);
+  color:white;
+  font-weight:650;
+  text-underline-offset:.18em;
+}
+#main .toolkit-guide-entry a:is(:hover,:focus-visible) { text-decoration-thickness:2px; }
+#main .toolkit-guide-entry a:focus-visible { outline:3px solid var(--r-navy, #003865); outline-offset:3px; }
 @media (min-width:54rem) { #main .toolkit-doors { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:53.99rem) { #main .toolkit-doors { grid-template-columns:1fr; gap:.75rem; } }
