@@ -54,3 +54,8 @@
   .navigation a { font-size:.9rem; }
 }
 @media print { .mast { display:none; } }
+
+.mast .tools .tool:not([href="/manage"]){height:3.85rem;width:3.85rem;padding:0;border-radius:50%;font-size:.96rem}
+.mast .brand b{font-size:1.35rem;font-weight:600}
+.mast{border-bottom:3px solid #9dcc45}
+@media(max-width:52rem){.mast .tools .tool:not([href="/manage"]){height:3.25rem;width:3.25rem;font-size:.87rem}.mast .brand b{font-size:1.1rem}}
