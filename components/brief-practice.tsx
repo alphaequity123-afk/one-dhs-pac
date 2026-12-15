@@ -1,3 +1,4 @@
+import {questionPairs} from "./brief-questions";
 import cases from "./brief-cases.json";
 import { InPractice } from "./in-practice";
 
@@ -17,5 +18,5 @@ export function BriefPractice({ slug, title }: { slug: string; title: string }) 
     : cast[person.name]
       ? { backgroundImage: `url(/images/learning-guides/${cast[person.name]}.upscaled-4k.webp)`, backgroundSize: "cover", backgroundPosition: "50% 10%" }
       : { backgroundImage: "none" };
-  return <InPractice key={slug} subject={title} person={person} portrait={portrait} />;
+  return <InPractice key={slug} subject={title} person={person} pair={questionPairs[key as keyof typeof cases]} government={key==="tribal-nations"||key==="alaska-native"} portrait={portrait} />;
 }
