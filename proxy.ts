@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { forwardDestination } from "@/lib/forward-address";
 import { recordings } from "./lib/media/protected-recordings";
-import { viewOf } from "./lib/essentials/content";
+import { paths, views } from "./lib/essentials/content";
 import { unitId } from "@/lib/unit";
 import { zoneIdentityToken } from "./lib/zone-identity";
 
@@ -46,15 +46,24 @@ export async function proxy(request: NextRequest) {
       return NextResponse.rewrite(next, { request: { headers } });
     }
   }
-  // Compact visitor pages have no hydration bundle. Leave query-based workflows,
-  // owner tools, and the agency app untouched. ?full=1 always opens the long page.
-  const compact = process.env.PAC_ESSENTIALS !== "off" && unitId() === "dsd" && (request.method === "GET" || request.method === "HEAD")
-    && !request.nextUrl.search && !request.headers.has("rsc")
-    ? viewOf(request.nextUrl.pathname) : undefined;
-  if (compact) {
-    const next = request.nextUrl.clone();
-    next.pathname = "/essentials/" + compact;
-    return NextResponse.rewrite(next, { request: { headers } });
+  // One canonical App Router screen per destination, including RSC and bookmarked searches.
+  // The old compact renderer remains available to offline export scripts only.
+  if (unitId() === "dsd" && ["GET","HEAD"].includes(request.method)) {
+    const url = request.nextUrl;
+    const oldHub = views.find(key => url.pathname === "/essentials/" + key);
+    const oldSeries = url.pathname.match(/^\/essentials\/equity\/(intro|series|foundation|goal-[1-6])\.html$/)?.[1];
+    if (oldHub || oldSeries) {
+      const next = new URL("/", publicBase(request));
+      next.search = url.search;
+      if (oldHub) next.pathname = paths[oldHub];
+      else if (oldSeries === "foundation") next.pathname = "/learn/equity-toolkit";
+      else {
+        next.pathname = "/learn/adsa-goals";
+        if (oldSeries && oldSeries !== "series")
+          next.hash = ["overview","disparities","engagement","retention","development","procurement","communication"][Number(oldSeries.slice(-1)) || 0];
+      }
+      return NextResponse.redirect(next,307);
+    }
   }
   const welcomed = request.cookies.has("pac_welcomed") || Number(kept.get("welcomed") ?? 0) > Date.now() - 12 * 3600_000;
   // A person arriving at the bare address sees the welcome page first (owner, 2026-11-29). "Open" there remembers
@@ -67,7 +76,7 @@ export async function proxy(request: NextRequest) {
       response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
-    if (!welcomed && !(unitId() === "dsd" && request.nextUrl.searchParams.has("full")) && request.headers.get("accept")?.includes("text/html")) {
+    if (!welcomed && unitId() !== "dsd" && request.headers.get("accept")?.includes("text/html")) {
       return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
   }
