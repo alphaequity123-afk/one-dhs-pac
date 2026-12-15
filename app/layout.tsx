@@ -1,3 +1,4 @@
+import { DivisionHeader, RelatedPractice } from "./dsd-frame";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./unified.css";
@@ -25,9 +26,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const owner = await currentOwner().catch(() => undefined);
   const unit = currentUnit();
   return <html lang="en">
-    <body><WorkLensProvider unit={unit.id}>
-      <SiteHeader owner={owner} short={unit.short} name={unit.name} />
-      <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PageCopy /><PageAsk /></main>
+    <head>{unit.id === "dsd" && <link rel="stylesheet" href="/essentials/program.css" />}</head>
+    <body className={unit.id === "dsd" ? "dsd-program" : undefined}><WorkLensProvider unit={unit.id}>
+      {unit.id === "dsd" ? <DivisionHeader owner={Boolean(owner)} /> : <SiteHeader owner={owner} short={unit.short} name={unit.name} />}
+      <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}{unit.id === "dsd" && <RelatedPractice />}<PageCopy /><PageAsk /></main>
       <QualityFeedback />
       <LinkHints />
       <SiteFooter unit={unit.id === "dsd" ? "dsd" : "dhs"} name={unit.name} description={unit.description} />
