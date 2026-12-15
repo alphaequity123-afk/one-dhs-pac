@@ -136,7 +136,7 @@ describe("One DSD Essentials", () => {
         "/trainings/assertive-communication",
         "/learn/equity-in-practice",
         "/learn/leadership?full=1#style-courses",
-        "/?full=1",
+        "/#welcome-film",
         "/walkthrough",
       ])
         expect(page).toContain(`href="${path}"`);
@@ -170,16 +170,19 @@ describe("One DSD Essentials", () => {
       /sendBeacon|sessionStorage.setItem|innerHTML/,
     );
   });
-  it("only rewrites clean DSD hub requests, keeping the full views and other entry points", async () => {
+  it("keeps all DSD hubs on the same page for direct visits and client navigation", async () => {
     const rewrite = async (path: string, headers?: HeadersInit) =>
       (
         await proxy(new NextRequest("https://example.org" + path, { headers }))
       ).headers.get("x-middleware-rewrite");
     vi.stubEnv("PAC_UNIT", "dsd");
-    for (const key of views)
-      expect(await rewrite(paths[key])).toBe(
-        "https://example.org/essentials/" + key,
-      );
+    for (const key of views) {
+      expect(await rewrite(paths[key])).toBeNull();
+      expect(await rewrite(paths[key], { rsc: "1" })).toBeNull();
+      const old = await proxy(new NextRequest("https://example.org/essentials/" + key + "?q=test"));
+      expect(new URL(old.headers.get("location")!).pathname).toBe(paths[key]);
+      expect(new URL(old.headers.get("location")!).search).toBe("?q=test");
+    }
     for (const path of [
       "/?full=1",
       "/areas",
