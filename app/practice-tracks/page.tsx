@@ -19,12 +19,8 @@ export default function PracticeTracksPage() {
     <div className="shell planner-page">
       <p className="crumbs"><Link href="/learn">Learn</Link></p>
       <header className="planner-head">
-        <p className="eyebrow">Practice</p>
-        <h1>Practice tracks</h1>
-        <p className="planner-lede">
-          Move from noticing everyday assumptions to steadier conversations, fairer routines and lasting culture
-          across {unit.short}. Start with the step that fits the work in front of you today.
-        </p>
+        <h1>Build a skill through practice</h1>
+        <p className="planner-lede">Choose a situation you face in your work. Start by noticing an assumption, try a different conversation or work with your team to change a routine.</p>
       </header>
       <Suspense fallback={<p>Loading the practice tracks…</p>}>
         <LivingProgramHub unitShort={unit.short} />
