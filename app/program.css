@@ -60,3 +60,22 @@ body.dsd-program main :is(h1,h2,h3,h4){font-family:var(--sans)!important;letter-
 @media(max-width:920px){.dsd-program .pd-choices{grid-template-columns:1fr 1fr}.dsd-program .pd-lead{max-width:60%}.pd-hero picture:after{background:linear-gradient(90deg,#002847fa,#002847c9 55%,#00284722)}.dsd-program .pd-cards{grid-template-columns:1fr}.pd-cards a{display:grid;grid-template-columns:34% 1fr}.pd-cards a img{height:100%}}
 @media(max-width:680px){.dsd-program .pd-split,.dsd-program .pd-choices,.pd-cards a{grid-template-columns:minmax(0,1fr)}.pd-hero picture{display:block;position:relative;height:53vw}.pd-hero picture:after{background:linear-gradient(transparent 64%,#002c4a)}.dsd-program .pd-lead{max-width:100%;padding:0}.dsd-program .pd-hero .pd-wrap{padding-block:.3rem 2.2rem}.dsd-program .pd-choices{gap:.65rem}.pd-cards a img{height:auto}.dsd-program .pd-home .pd-option{border-radius:1rem}}
 @media print{.pd-hero picture,.pd-movie,.pd-choices,.pd-inline{display:none!important}.dsd-program .pd-lead,.dsd-program .pd-lead :is(h1,p){color:black;max-width:100%}}
+/* Protect the photographic hero and selected controls from older article rules.
+   Layered important declarations outrank unlayered legacy !important selectors. */
+@layer dsdProgram {
+ .dsd-program .pd-hero .pd-lead h1{color:#fff!important;font-size:clamp(2.4rem,4.6vw,4.1rem)!important;line-height:1.06!important;margin:0 0 1.1rem!important;padding:0!important}
+ .dsd-program .pd-hero .pd-lead h1::before,.dsd-program .pd-hero .pd-lead h1::after{content:none!important}
+ .dsd-program .pd-hero .pd-lead p{color:white!important;margin:0 0 1rem!important;font-size:clamp(1.08rem,1.3vw,1.22rem)!important;line-height:1.52!important}
+ .dsd-program .pd-hero .pd-lead .pd-tag{color:#d4efa8!important;font-weight:600!important}
+ .dsd-program .pd-hero .pd-lead a:not(.pd-pill){color:white!important}
+ .dsd-program .pd-hero .pd-lead a.pd-pill{background:#fff!important;color:#003865!important}
+ .dsd-program .pd-hero .pd-lead a.pd-pill:hover{background:#d8f1a8!important}
+ .dsd-program .pd-home :is(.pd-choices button,.pd-option)[aria-pressed=true]{background:#003865!important;color:#fff!important;opacity:1!important;transition:none!important}
+ .dsd-program .pd-home :is(.pd-choices button,.pd-option)[aria-pressed=true] span{color:white!important}
+ .dsd-program .pd-home :is(.pd-choices button,.pd-option){box-shadow:none!important}
+ .dsd-program .pd-home .pd-case h3:focus{outline:none}
+ .dsd-program .pd-home .pd-case h3:focus-visible{outline:3px solid #006da2;outline-offset:4px}
+ .dsd-program .pd-hero picture:after{background:linear-gradient(90deg,#002847 0%,#002847ef 28%,#002847c2 48%,#00284708 80%)}
+ .dsd-program .pd-home .pd-movie .dsd-welcome-bar{color:var(--ink)!important}
+ @media(max-width:680px){.dsd-program .pd-hero .pd-lead h1{font-size:2.25rem!important}.dsd-program .pd-home .pd-hero picture:after{background:linear-gradient(transparent 63%,#002c4a)!important}}
+}

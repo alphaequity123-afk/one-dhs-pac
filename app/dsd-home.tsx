@@ -4,7 +4,7 @@ import { DsdWelcomeVideo } from "@/components/dsd-welcome-video";
 import { Workshop } from "./workshop";
 
 const stories = [
- ["learn","Equity vs. equality","A team sends everyone the same form. Follow Pat and find out who can actually use it.","/courses/dc-s3-equity-vs-equality"],
+ ["learn","Equity vs. equality","A team sends everyone the same form. Follow Pat and find out who can actually use it.","/r/dc-s3-equity-vs-equality"],
  ["community","Rondo, then and now","Think about what a map leaves out. Listen for the places, relationships and memories that matter to a neighborhood.","/minnesota-communities/african-american"],
  ["meeting","Leading through change","Before you announce a change, ask who helped shape it. Give your team a way to challenge the plan and see what happens next.","/learn/leadership/shared-decision-review"]
 ] as const;
@@ -23,7 +23,7 @@ export function DsdHome(){
    </section>
    <Workshop />
    <section className="pd-tint"><div className="pd-wrap">
-     <h2>Learn from a real situation</h2>
+     <h2>Learn from everyday decisions</h2>
      <div className="pd-cards">{stories.map(([image,title,text,url])=><a href={url} key={url}><img src={"/essentials/"+image+".avif"} alt="" loading="lazy"/><div><h3>{title} <span aria-hidden="true">→</span></h3><p>{text}</p></div></a>)}</div>
      <div className="pd-inline"><a href="/learn">Find a course</a><a href="/minnesota-communities">Meet Minnesota communities</a><a href="/learn/leadership">Develop your leadership</a></div>
    </div></section>
