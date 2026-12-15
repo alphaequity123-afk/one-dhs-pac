@@ -89,6 +89,10 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
       <Link href="/learn?view=role" aria-current={value("view") === "role" ? "page" : undefined}><strong>By role</strong><span>Explore the responsibilities you hold.</span></Link>
       <Link href="/learn?view=topic" aria-current={value("view") === "topic" ? "page" : undefined}><strong>By topic</strong><span>Explore a subject that interests you.</span></Link>
     </nav> : null}
+    {landing && <section className="pd-feature"><h2>Equity in Practice</h2>
+      <p>Choose a decision you can influence. Try an example on your own or take a question to your next team meeting.</p>
+      <div className="pd-inline"><Link href="/learn/adsa-goals">See the six ADSA goals</Link><Link href="/courses/dc-s3-equity-vs-equality">Meet Pat in Equity vs. equality</Link><Link href="/learn/equity-toolkit">Use the Equity Analysis Toolkit</Link></div>
+    </section>}
     {landing ? <nav className="learn-practice-row" aria-labelledby="learn-practice-title"><h2 id="learn-practice-title">Disability services in practice</h2>
       <ul>{guides.slice(0, 3).map(g => <li key={g.id}><Link href={`/practice/disability/${g.id}`}>{g.title}</Link></li>)}<li><Link href="/practice/disability">All practice guides</Link></li></ul>
     </nav> : null}
