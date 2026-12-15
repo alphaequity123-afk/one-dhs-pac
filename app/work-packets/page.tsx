@@ -19,12 +19,8 @@ export default function WorkPacketsPage() {
     <div className="shell planner-page">
       <p className="crumbs"><Link href="/learn">Learn</Link></p>
       <header className="planner-head">
-        <p className="eyebrow">Try it</p>
-        <h1>Work packets</h1>
-        <p className="planner-lede">
-          Choose the moment in front of you, add a few details without names, and leave with a draft for your work
-          in {unit.short} that you can edit, download and use today.
-        </p>
+        <h1>Draft a notice, agenda or conversation plan</h1>
+        <p className="planner-lede">Choose what you need to prepare. Leave out names and personal details. You can edit your draft and take it with you.</p>
       </header>
       <Suspense fallback={<p>Loading the work packets…</p>}>
         <WorkPacketBuilder unitShort={unit.short} />
