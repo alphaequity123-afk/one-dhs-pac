@@ -15,6 +15,16 @@ ENV DSD_FRONT_DOOR_ORIGIN=$DSD_FRONT_DOOR_ORIGIN
 ARG COMBINED_REVIEW
 ENV COMBINED_REVIEW=$COMBINED_REVIEW
 RUN npm run kb:build
+# Gate the image on the DSD experience, including its portable media.
+RUN if [ "$PAC_UNIT" = "dsd" ]; then \
+    ./node_modules/.bin/vitest run --maxWorkers=2 \
+      tests/program-integration.test.ts tests/in-practice.test.tsx \
+      tests/black-minnesotans.test.tsx tests/dsd-navigation.test.ts \
+      tests/adsa-series.test.tsx tests/essentials.test.ts \
+      tests/ask-toolkit-walkthrough.test.tsx tests/resource-course-entry.test.ts \
+      tests/essentials-toolkit.test.tsx tests/document-review.test.ts \
+      tests/staff-decisions.test.ts tests/knowledge-organization.test.ts; \
+    fi
 RUN npm run build
 
 # Stage one copy of the media, catalog, standalone server and pre-deploy dependencies.

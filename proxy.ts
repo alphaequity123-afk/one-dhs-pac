@@ -50,6 +50,13 @@ export async function proxy(request: NextRequest) {
   // The old compact renderer remains available to offline export scripts only.
   if (unitId() === "dsd" && ["GET","HEAD"].includes(request.method)) {
     const url = request.nextUrl;
+    // The native course landing includes the guide and still links to every interactive lesson.
+    // Leave all nested lesson addresses on their original learning player.
+    if (url.pathname === "/courses/dc-s3-equity-vs-equality" && url.searchParams.get("view") !== "original") {
+      const landing = new URL("/r/dc-s3-equity-vs-equality", publicBase(request));
+      landing.search = url.search;
+      return NextResponse.redirect(landing,307);
+    }
     const oldHub = views.find(key => url.pathname === "/essentials/" + key);
     const oldSeries = url.pathname.match(/^\/essentials\/equity\/(intro|series|foundation|goal-[1-6])\.html$/)?.[1];
     if (oldHub || oldSeries) {
