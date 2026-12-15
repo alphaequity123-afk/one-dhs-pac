@@ -1,0 +1,53 @@
+/* Encapsulated task workspace */
+:host{display:block;color:#173752;line-height:1.55;font-size:1.0625rem;font-weight:400;text-align:left;scroll-margin-top:1rem}
+:host([hidden]),[hidden]{display:none}
+*{box-sizing:border-box}
+.fp-box{max-width:74rem;width:92%;margin:2.6rem auto}
+h2,h3,h4,p{margin:0 0 .8rem}
+h2,h3,h4,strong{font-weight:600;color:#003865;text-wrap:balance}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.2;margin-bottom:1.4rem}
+h3{font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.23;letter-spacing:-.015em}
+h4{font-size:1.17rem;margin-top:1.3rem}
+.fp-content{display:grid;grid-template-columns:minmax(235px,30%) 1fr;gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.fp-menu{display:grid;gap:.38rem}
+button,textarea,summary,a{font:inherit;line-height:1.4;min-height:44px}
+button,summary,a{cursor:pointer}
+button{background:transparent;border:none;color:#003865;font-weight:550}
+:is(a,button,summary,textarea):focus-visible{outline:3px solid #0067aa;outline-offset:3px}
+.fp-choice{padding:1rem 1.05rem;text-align:left;display:flex;align-items:center;justify-content:space-between;border-radius:1rem;border:1px solid #d0dee7;background:white;gap:.5rem}
+.fp-choice:after{content:"›";font-size:1.4em;line-height:1}
+.fp-choice:hover,.fp-option:hover{background:#e1eff9}
+.fp-choice[aria-pressed=true]{background:#003865;color:white;border-color:#003865}
+.fp-choice[aria-pressed=true]:after{color:#b3e46d}
+.fp-detail{background:#fff;padding:clamp(1.1rem,3vw,2rem);border-radius:1.4rem;border:1px solid #d4e1e9;box-shadow:0 8px 30px #00386509;min-width:0}
+.fp-story{display:grid;grid-template-columns:1.65fr 1fr;gap:1.5rem;align-items:center}
+.fp-image{display:block;width:100%;height:100%;max-height:13rem;object-fit:cover;border-radius:1rem}
+.fp-kicker{display:block;font-size:.89rem;color:#166354;font-weight:600;margin-bottom:.45rem}
+.fp-actions,.fp-choices{display:flex;align-items:center;gap:.7rem 1.3rem;flex-wrap:wrap;margin:1.05rem 0}
+.fp-choices{align-items:stretch;gap:.8rem}
+.fp-option{border:1px solid #b4cbd9;border-radius:1rem;flex:1 1 14rem;text-align:left;padding:.9rem 1.05rem;font-size:1rem}
+.fp-option[aria-pressed=true]{background:#e9f5ed;box-shadow:inset 0 0 0 2px #197052;color:#11553c}
+.fp-option[aria-pressed=true]:before{content:"✓  "}
+.fp-feedback:empty{display:none}
+.fp-feedback{background:#eff6fb;border-left:4px solid #005a8c;padding:.9rem 1rem}
+.fp-quote{font-size:1.2rem;color:#003865}
+.fp-link,.fp-btn{display:inline-flex;align-items:center;justify-content:center;color:#00558b;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.fp-btn{color:#fff;background:#005792;border-radius:2rem;padding:.75rem 1.3rem;text-decoration:none}
+.fp-btn:hover{background:#003865}
+.fp-link:hover{text-decoration-thickness:2px}
+summary{padding:1rem 1.2rem;border-radius:1rem;background:#e4eff6;color:#003865;font-weight:600}
+summary:hover{background:#daeaf6}
+.fp-disclosure>summary{background:white;border:1px solid #bbcfdc}
+details[open]>summary{margin-bottom:1rem}
+.fp-plan{margin:1.3rem 0}
+.fp-info{font-size:.96rem;color:#395264}
+label,textarea{display:block;width:100%}
+label{font-weight:600;margin-bottom:1rem}
+textarea{resize:vertical;margin-top:.4rem;border:1px solid #6e8da3;border-radius:.6rem;font-weight:400;padding:.8rem}
+.fp-check{padding:1rem 1.2rem;background:#f1f7ea;border-radius:1rem;margin:1rem 0 .6rem}
+.fp-check p{margin:.3rem 0 0}
+@media(max-width:800px){.fp-content{display:block}.fp-menu{grid-template-columns:1fr 1fr;margin-bottom:1rem}.fp-choice{padding:.75rem;font-size:.97rem}.fp-choice:after{display:none}.fp-box{margin:1.6rem auto}}
+@media(max-width:590px){.fp-story{display:block}.fp-image{max-height:11rem;margin-top:.8rem}.fp-actions{gap:.5rem}.fp-choice{border-radius:.75rem}.fp-detail{padding:1rem}}
+@media print{.fp-menu,.fp-image,.fp-actions,.fp-link{display:none}.fp-detail{padding:0;border:0;box-shadow:none}.fp-content,.fp-story{display:block}textarea{field-sizing:content} }
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}}
+.fp-steps{padding-left:1.7rem}.fp-steps li{padding:.4rem}.fp-disclosure{margin-bottom:.75rem}.fp-disclosure[open]{padding-bottom:1rem}
