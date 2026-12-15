@@ -30,7 +30,8 @@ export const navigation: [View, string][] = [
   ["topics", "Topics A–Z"],
 ];
 export const recordings = [
-  ["One DSD welcome video and transcript", "/?full=1"],
+  ["One DSD welcome video and transcript", "/#welcome-film"],
+  ["The six ADSA goals in practice", "/learn/adsa-goals"],
   ["Take the One DSD video tour", "/walkthrough"],
   ["Audio library and podcasts", "/audio-library"],
   ["Assertive communication", "/trainings/assertive-communication"],
