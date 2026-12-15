@@ -24,6 +24,13 @@ export default function LeadershipHome() {
   const section = `${currentUnit().short} Leadership`;
   return <div className="leadership-focus">
     <PageBand title={section} lead="See how leadership shapes the people you lead, and what to try next." image="/images/home/featured-leadership-v2.4k.webp"><p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself, or <a href="#find-a-style">find a style to explore</a>.</p></PageBand>
+    {currentUnit().id==="dsd"&&<section className="pd-feature"><h2>Before the next team decision</h2>
+      <p>Your team is changing how people request a service. The deadline is firm. The process is still open.</p>
+      <p><Link href={styleHref("transformational")}>Transformational leadership</Link> starts with a shared purpose. Ask the team what should be easier for the person seeking help, and which routine gets in the way.</p>
+      <p><Link href={styleHref("inclusive")}>Inclusive leadership</Link> changes who can shape the answer. Invite the people who use the process and the staff who explain it. Offer a private way to respond before the meeting.</p>
+      <p>At the next meeting, report what changed, what stayed the same and why. Agree on who will check whether people can finish the request.</p>
+      <div className="pd-inline"><Link href="/learn/leadership/shared-decision-review">Review the decision together</Link><Link href="/staff-scenarios/team-access-concern">Respond to an access concern</Link></div>
+    </section>}
 
     <section className="leadership-card"><h2>Understanding into Action</h2><p>Model listening, make room for different perspectives, remove barriers, and follow through.</p><Link href="/understanding-into-action">Explore the seven principles</Link></section>
     <section className="leadership-card"><h2>Find a tool for your work</h2><p>Choose a practical tool for a decision, conversation, service barrier or change you want to examine.</p><Link href="/learn/tools">Explore tools for staff and leaders</Link></section>
