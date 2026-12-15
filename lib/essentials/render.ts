@@ -219,8 +219,8 @@ export function render(view: View, options: Options = {}) {
  <section class="section" id="decisions"><h2>Work through a task</h2><p class="note">Each one helps you build a short note you can review with your team.</p><ul class="rows">${rows([
    ...decisions.map((d) => [d.title, "/decisions/" + d.id]),
    ["Analyze a document", "/document-review"],
-   ["Follow a practice track", "/practice-tracks"],
-   ["Build a work packet", "/work-packets"],
+   ["Practice a situation step by step", "/practice-tracks"],
+   ["Draft a notice, agenda or discussion plan", "/work-packets"],
  ])}</ul></section>`
       : "";
   const library =
@@ -246,6 +246,10 @@ export function render(view: View, options: Options = {}) {
     `<nav aria-label="Program"><ul class="results">${rows([
       ...navigation.map(([key, label]) => [label, paths[key]]),
       ["Begin with equity", paths.start],
+        ["Disability services in practice", "/practice/disability"],
+        ["Draft a notice, agenda or discussion plan", "/work-packets"],
+        ["Program integrity", "/program-integrity"],
+        ["Review a document", "/document-review"],
       ["Navigator", "/culture-navigator"],
       ["Audio library", "/audio-library"],
       ["Support", "/support"],
@@ -290,7 +294,7 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css"><script src="/essentials/app.js" defer></script></head>
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/essentials/program.css"><script src="/essentials/practice.js" defer></script><script src="/essentials/app.js" defer></script></head>
  <body${portable ? " data-preview" : ""} data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DSD People, Access and Culture home">
@@ -303,7 +307,18 @@ export function render(view: View, options: Options = {}) {
   <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
- <div class="welcome-media">
+ <div class="program-title"><h1>${esc(hub.title)}</h1>
+ <p class="tagline">A place to learn, plan and act.</p>
+ <p>Plan with someone, make a notice easier to use or bring a decision to your team. Start with the work in front of you.</p>
+ <a class="primary" href="#practice-at-work">${icon("grid")}${cta}</a><a class="fp-jump" href="#welcome-film">Watch the welcome</a></div>
+ </section>` : `<div class="banner"><div class="wrap hero">
+ <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
+ <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
+ </div></div>`}
+ ${view === "home" ? '<dsd-practice path="/" id="practice-at-work"><a href="#tasks">Choose a task</a></dsd-practice>' : ""}
+ <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}
+ ${view === "home" ? `<section class="fp-film" id="welcome-film"><div><h2>Welcome to One DSD</h2><p>See how a small change in a conversation or a decision can make a difference for the people we serve.</p><a href="/program-introduction">Read about the program</a></div><div class="welcome-media">
  <div class="welcome-bar"><button type="button" data-open="transcript" aria-haspopup="dialog">Transcript</button><span>Welcome!</span></div>
  <div class="welcome-frame">
  <video controls playsinline preload="none" poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" src="${href("/media/one-dsd-welcome/v1/video.mp4")}">
@@ -312,20 +327,12 @@ export function render(view: View, options: Options = {}) {
  <span class="avatar-label" hidden>This is an avatar</span>
  <button type="button" hidden class="close-video">Close video ×</button>
  </div></div>
- <div class="program-title"><h1>${esc(hub.title)}</h1>
- <p class="tagline">A place to learn, plan and act.</p>
- <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
- <a class="primary" href="${href(target)}">${icon("grid")}${cta}</a></div>
- </section>` : `<div class="banner"><div class="wrap hero">
- <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
- <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
- </div></div>`}
- <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
+ </section>` : `<dsd-practice path="${path}" id="practice-at-work"></dsd-practice>`}
+ ${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
- <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">${icon("ask")}Review in Ask</a>
+ <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">${icon("ask")}Think it through in Ask</a>
  </section></div>
  </main>
  <footer><div class="wrap"><div class="footer-row"><strong>One DSD <span>People, Access and Culture</span></strong>
