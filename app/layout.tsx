@@ -6,6 +6,7 @@ import "./text-standard.css";
 import "./calm-theme.css";
 import "./print.css";
 import "./decision.css";
+import "./program.css";
 import { WorkLensProvider } from "@/components/work-lens";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -25,7 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const owner = await currentOwner().catch(() => undefined);
   const unit = currentUnit();
   return <html lang="en">
-    <body><WorkLensProvider unit={unit.id}>
+    <body className={unit.id === "dsd" ? "dsd-program" : undefined}><WorkLensProvider unit={unit.id}>
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
       <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PageCopy /><PageAsk /></main>
       {process.env.COMBINED_REVIEW !== "1" && <QualityFeedback />}
