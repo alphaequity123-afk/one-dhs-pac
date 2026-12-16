@@ -26,8 +26,7 @@ export default async function EquityInPracticeLesson({ params }: { params: Promi
     <Link className="pi-back" href={course.basePath}>{course.title}</Link>
     <article>
       <p className="pi-meta">{m.label} · {m.minutes} minutes</p>
-      <span className="pi-rule" aria-hidden="true" />
-      <h1>{m.title}</h1>
+        <h1>{m.title}</h1>
       <p className="pi-lede">{m.summary}</p>
       <h2>What you’ll be able to do</h2>
       <ul className="pi-objectives">{m.objectives.map(o => <li key={o}>{o}</li>)}</ul>

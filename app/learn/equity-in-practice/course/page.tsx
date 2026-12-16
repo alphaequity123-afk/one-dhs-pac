@@ -11,7 +11,6 @@ export default function EquityInPracticeCourse() {
   return <div className="pi-course">
     <Link className="pi-back" href="/learn">Learn</Link>
     <p className="pi-eyebrow">{course.eyebrow}</p>
-    <span className="pi-rule" aria-hidden="true" />
     <h1>{course.title}</h1>
     <p className="pi-lede">{course.summary}</p>
     <p className="pi-meta">About {total} minutes across {course.modules.length} lessons · Start with the foundation module · Voluntary learning</p>
