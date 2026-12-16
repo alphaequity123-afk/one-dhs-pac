@@ -1,3 +1,6 @@
+/* Layer order: the review mock-up of Home in the blended design (app/home-blend) is declared first so its
+   important rules can restyle the hero; the layer is only used on /home-blend. */
+@layer homeBlend, dsdProgram;
 @font-face{font-family:ProgramSans;src:url("/essentials/sans.woff2") format("woff2");font-weight:400 750;font-display:swap}
 body.dsd-program{--sans:ProgramSans,"Segoe UI",sans-serif;--r-font:var(--sans);--ink:#003865;--sky:#eef6fa;--link:#005e91;font-family:var(--sans);color:#19364a}
 body.dsd-program main :is(h1,h2,h3,h4){font-family:var(--sans)!important;letter-spacing:-.018em!important;font-weight:600!important;text-wrap:balance;line-height:1.18}
