@@ -290,7 +290,7 @@ export function render(view: View, options: Options = {}) {
   const section = view === "home" ? undefined : sectionFor(path);
   const here = section ? currentLink(section, path) : undefined;
   const side = section
-    ? `<aside class="pac-side" aria-labelledby="pac-side-title"><details open><summary id="pac-side-title">${esc(section.title)}</summary><nav aria-label="${esc(section.title)} pages"><ul>${section.links.map(([label, url]) => `<li><a href="${href(url)}"${!url.includes("?") && url.split("#")[0] === here ? ' aria-current="page"' : ""}>${esc(label)}</a></li>`).join("")}</ul></nav></details></aside>`
+    ? `<aside class="pac-side" aria-labelledby="pac-side-title"><p class="pac-side-title" id="pac-side-title">${esc(section.title)}</p><nav aria-label="${esc(section.title)} pages"><ul>${section.links.map(([label, url]) => `<li><a href="${href(url)}"${!url.includes("?") && url.split("#")[0] === here ? ' aria-current="page"' : ""}>${esc(label)}</a></li>`).join("")}</ul></nav></aside>`
     : "";
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
