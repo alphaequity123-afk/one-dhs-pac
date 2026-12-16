@@ -39,6 +39,8 @@ export default async function EquityInPracticePage() {
       <p className="reading">The examples come from one division. Adapt them to your own responsibilities and the goals that apply to your area.</p>
     </>}
 
+    <p className="reading"><Link href="/learn/equity-in-practice/course">Take the Equity in Practice e-learning course</Link>: a foundation module on the Equity Policy and the Equity Analysis Toolkit, then one module for each of the six goals.</p>
+
     <section id="understand-the-map" className="media-panel" aria-labelledby="map-title">
       <p className="eyebrow">Part one · Understand the map</p>
       <h2 id="map-title">Equity Outcome Map</h2>
