@@ -1,0 +1,111 @@
+/*
+ * Hybrid design (owner, 2026-12-15): the One DSD lesson page blended with the OCDR
+ * (Office of Collaboration and Dispute Resolution, mn.gov/admin/ocdr) layout.
+ * Kept from the lesson page: navy top bar with the green line, white cards with a thin
+ * border, navy headings, green rule, green primary button.
+ * Taken from OCDR: breadcrumb trail, white left sidebar of the section's pages beside the
+ * content, full-width photos inside the content column, plain sections divided by thin rules,
+ * a "Back to top" link. Dark sidebars become white. Loaded last so it settles shared styles.
+ */
+:root {
+  --h-navy: #003865;
+  --h-navy-deep: #00263e;
+  --h-green: #78be21;
+  --h-green-button: #3d6b12;
+  --h-canvas: #f1f4f7;
+  --h-line: #d8e0e8;
+  --h-active: #e8f1f8;
+  --h-side: 16.5rem;
+  --h-gap: 2.25rem;
+  --h-site: 76rem;
+}
+
+/* OCDR layout: sidebar and content side by side. */
+.pac-frame {
+  display: grid;
+  grid-template-columns: var(--h-side) minmax(0, 1fr);
+  gap: var(--h-gap);
+  align-items: start;
+  width: min(var(--h-site), 92%);
+  margin: 1.75rem auto 0;
+}
+.pac-body { min-width: 0; }
+/* Page wrappers sized for the full width now sit in the content column. */
+html .pac-body .shell,
+html .pac-body > section,
+html .pac-body > div > .shell { max-width: none; width: auto; margin-inline: 0; padding-inline: 0; }
+html .pac-body img, html .pac-body video { max-width: 100%; height: auto; }
+
+/* The white sidebar (OCDR's navy box, made white as asked). */
+.pac-side {
+  position: sticky;
+  top: 1rem;
+  background: #fff;
+  border: 1px solid var(--h-line);
+  border-radius: 12px;
+  padding: 1.1rem .9rem 1rem;
+  font-size: .98rem;
+}
+.pac-side summary {
+  list-style: none;
+  cursor: default;
+  font-weight: 700;
+  color: var(--h-navy);
+  font-size: 1.05rem;
+  padding: 0 .55rem .7rem;
+  border-bottom: 3px solid var(--h-green);
+  margin-bottom: .55rem;
+}
+.pac-side summary::-webkit-details-marker { display: none; }
+.pac-side ul { list-style: none; margin: 0; padding: 0; }
+.pac-side li + li { border-top: 1px solid #edf1f5; }
+.pac-side a {
+  display: block;
+  padding: .6rem .7rem .6rem .8rem;
+  color: var(--h-navy);
+  text-decoration: none;
+  line-height: 1.35;
+  border-left: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
+}
+.pac-side a:hover { background: #f5f8fb; text-decoration: underline; text-underline-offset: .18em; }
+.pac-side a[aria-current="page"] { background: var(--h-active); border-left-color: var(--h-navy); font-weight: 700; }
+.pac-side a:focus-visible { outline: 3px solid #005ea5; outline-offset: 1px; }
+
+/* Breadcrumb trail, as on both models. */
+html .pac-body .crumbs { margin: 0 0 1.1rem; font-size: .98rem; }
+
+/* Headings: navy from the lesson page; sections divided by OCDR's thin rule. */
+html .pac-body :is(h1) { color: var(--h-navy); }
+html .pac-body > :is(div, section, article) > h2:not(:first-child),
+html .pac-body .shell > h2:not(:first-child) { padding-top: 1.4rem; border-top: 1px solid var(--h-line); }
+
+/* Flat white cards with a thin border, from the lesson page. */
+html .pac-body :is(.card, .panel-card, article.card) { background: #fff; border: 1px solid var(--h-line); border-radius: 12px; box-shadow: none; }
+
+/* Back to top, as on OCDR. */
+.pac-top { margin: 2.5rem 0 1rem; text-align: right; }
+.pac-top a {
+  display: inline-block;
+  padding: .55rem 1rem;
+  background: #fff;
+  border: 1px solid var(--h-line);
+  border-radius: 999px;
+  color: var(--h-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pac-top a:hover { background: var(--h-active); }
+
+/* Narrow screens: the sidebar sits above the content and can be folded. */
+@media (max-width: 60rem) {
+  .pac-frame { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; width: 92%; margin-top: 1rem; }
+  .pac-side { position: static; padding: .8rem; }
+  .pac-side summary { cursor: pointer; list-style: revert; border-bottom-width: 2px; margin-bottom: 0; padding-bottom: .5rem; }
+  .pac-side details[open] summary { margin-bottom: .45rem; }
+}
+
+@media print {
+  .pac-side, .pac-top { display: none !important; }
+  .pac-frame { display: block; width: auto; margin: 0; }
+}

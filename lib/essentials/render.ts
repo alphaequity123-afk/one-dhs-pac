@@ -9,6 +9,7 @@ import {
   views,
   type View,
 } from "./content.ts";
+import { currentLink, sectionFor } from "./sections.ts";
 import {
   insideDsdSections,
   type InsideUpdate,
@@ -285,6 +286,12 @@ export function render(view: View, options: Options = {}) {
       : hub.section === "One DSD Workplace"
         ? link(hub.section, paths.workplace)
         : esc(hub.section);
+  // Hybrid design (owner, 2026-12-15): inner pages carry the white OCDR-style sidebar of the section's pages.
+  const section = view === "home" ? undefined : sectionFor(path);
+  const here = section ? currentLink(section, path) : undefined;
+  const side = section
+    ? `<aside class="pac-side" aria-labelledby="pac-side-title"><details open><summary id="pac-side-title">${esc(section.title)}</summary><nav aria-label="${esc(section.title)} pages"><ul>${section.links.map(([label, url]) => `<li><a href="${href(url)}"${!url.includes("?") && url.split("#")[0] === here ? ' aria-current="page"' : ""}>${esc(label)}</a></li>`).join("")}</ul></nav></details></aside>`
+    : "";
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${esc(hub.title)} · One DHS People, Access and Culture</title>
@@ -312,12 +319,12 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
+ ${side ? `<div class="wrap hybrid">${side}<div class="hybrid-body">` : ""}<div class="${side ? "content" : "wrap content"}">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
  <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">${icon("ask")}Review in Ask</a>
- </section></div>
+ </section></div>${side ? `<p class="pac-top"><a href="#main">Back to top</a></p></div></div>` : ""}
  </main>
  <footer><div class="wrap"><div class="footer-row"><strong>One DHS <span>People, Access and Culture</span></strong>
  ${link("Support", "/support")}${link("Accessibility", "/accessibility")}<a href="${full}">Full page</a>
