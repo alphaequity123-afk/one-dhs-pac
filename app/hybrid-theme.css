@@ -72,6 +72,10 @@ html .pac-body img, html .pac-body video { max-width: 100%; height: auto; }
 .pac-side a[aria-current="page"] { background: var(--h-active); border-left-color: var(--h-navy); font-weight: 700; }
 .pac-side a:focus-visible { outline: 3px solid #005ea5; outline-offset: 1px; }
 
+/* The sidebar's fold is plain: shared details styling (border, shadow) does not apply here. */
+html body .pac-side details, html body .pac-side details[open] { border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: none !important; border-radius: 0 !important; }
+html body .pac-side summary { background: none !important; box-shadow: none !important; }
+
 /* Breadcrumb trail, as on both models. */
 html .pac-body .crumbs { margin: 0 0 1.1rem; font-size: .98rem; }
 
