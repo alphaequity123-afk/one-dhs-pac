@@ -1,0 +1,18 @@
+/* Home in the blended design, review mock-up only: OCDR's large title over a full-width photo in the
+   content column, the lesson page's navy headings, green rule and flat white cards. No sidebar. */
+.home-blend-note { width: min(76rem, 92%); margin: 1rem auto 0; padding: .6rem .9rem; background: #fff8e1; border: 1px solid #e6cf8a; border-radius: 8px; font-size: .95rem; color: #4a3b00; }
+html body.dsd-program .home-blend .pd-hero { display: flex !important; flex-direction: column-reverse; background: transparent !important; color: #00263e !important; width: min(76rem, 92%); margin: 1.5rem auto 0; isolation: auto; }
+html body.dsd-program .home-blend .pd-hero picture { position: relative !important; display: block; height: clamp(16rem, 34vw, 30rem); border-radius: 12px; overflow: hidden; margin-top: 1.4rem; }
+html body.dsd-program .home-blend .pd-hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; z-index: 0 !important; }
+html body.dsd-program .home-blend .pd-hero picture::after { content: none !important; }
+html body.dsd-program .home-blend .pd-hero .pd-wrap { width: 100% !important; padding: 0 !important; margin: 0 !important; }
+html body.dsd-program .home-blend .pd-hero .pd-lead { max-width: 52rem !important; padding: 0 !important; }
+html body.dsd-program .home-blend .pd-hero .pd-lead h1 { color: #003865 !important; font-size: clamp(2.3rem, 4.2vw, 3.6rem) !important; }
+html body.dsd-program .home-blend .pd-hero .pd-lead h1::before { content: "" !important; display: block; width: 4rem; height: 6px; background: #78be21; border-radius: 3px; margin-bottom: 1rem; }
+html body.dsd-program .home-blend .pd-hero .pd-lead p { color: #1d2d3a !important; }
+html body.dsd-program .home-blend .pd-hero .pd-lead .pd-tag { color: #3d6b12 !important; }
+html body.dsd-program .home-blend .pd-hero .pd-inline a { color: #003865 !important; }
+html body.dsd-program .home-blend .pd-tint { background: transparent !important; }
+html body.dsd-program .home-blend .pd-tint > .pd-wrap,
+html body.dsd-program .home-blend > .pd-home > section.pd-wrap { background: #fff; border: 1px solid #d8e0e8; border-radius: 12px; padding: 1.6rem 1.8rem !important; margin-top: 1.6rem; margin-bottom: 0; }
+html body.dsd-program .home-blend .pd-cards a { border: 1px solid #d8e0e8 !important; box-shadow: none !important; border-radius: 12px !important; }
