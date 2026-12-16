@@ -91,15 +91,13 @@ export function SectionFrame({ unit, children }: { unit: string; children: React
   }, undefined);
   return <div className="pac-frame" data-unit={unit}>
     <aside className="pac-side" aria-labelledby="pac-side-title">
-      <details open>
-        <summary id="pac-side-title">{section.title}</summary>
+      <p className="pac-side-title" id="pac-side-title">{section.title}</p>
         <nav aria-label={`${section.title} pages`}>
           <ul>{section.links.map(([label, href]) => {
             const here = clean(href.split(/[?#]/)[0]) === current && !href.includes("?");
             return <li key={href + label}><a href={href} aria-current={here ? "page" : undefined}>{label}</a></li>;
           })}</ul>
         </nav>
-      </details>
     </aside>
     <div className="pac-body">
       {children}

@@ -46,9 +46,8 @@ html .pac-body img, html .pac-body video { max-width: 100%; height: auto; }
   padding: 1.1rem .9rem 1rem;
   font-size: .98rem;
 }
-.pac-side summary {
-  list-style: none;
-  cursor: default;
+.pac-side .pac-side-title {
+  margin: 0 0 .55rem;
   font-weight: 700;
   color: var(--h-navy);
   font-size: 1.05rem;
@@ -56,7 +55,6 @@ html .pac-body img, html .pac-body video { max-width: 100%; height: auto; }
   border-bottom: 3px solid var(--h-green);
   margin-bottom: .55rem;
 }
-.pac-side summary::-webkit-details-marker { display: none; }
 .pac-side ul { list-style: none; margin: 0; padding: 0; }
 .pac-side li + li { border-top: 1px solid #edf1f5; }
 .pac-side a {
@@ -71,10 +69,6 @@ html .pac-body img, html .pac-body video { max-width: 100%; height: auto; }
 .pac-side a:hover { background: #f5f8fb; text-decoration: underline; text-underline-offset: .18em; }
 .pac-side a[aria-current="page"] { background: var(--h-active); border-left-color: var(--h-navy); font-weight: 700; }
 .pac-side a:focus-visible { outline: 3px solid #005ea5; outline-offset: 1px; }
-
-/* The sidebar's fold is plain: shared details styling (border, shadow) does not apply here. */
-html body .pac-side details, html body .pac-side details[open] { border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: none !important; border-radius: 0 !important; }
-html body .pac-side summary { background: none !important; box-shadow: none !important; }
 
 /* Breadcrumb trail, as on both models. */
 html .pac-body .crumbs { margin: 0 0 1.1rem; font-size: .98rem; }
@@ -105,8 +99,7 @@ html .pac-body :is(.card, .panel-card, article.card) { background: #fff; border:
 @media (max-width: 60rem) {
   .pac-frame { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; width: 92%; margin-top: 1rem; }
   .pac-side { position: static; padding: .8rem; }
-  .pac-side summary { cursor: pointer; list-style: revert; border-bottom-width: 2px; margin-bottom: 0; padding-bottom: .5rem; }
-  .pac-side details[open] summary { margin-bottom: .45rem; }
+  .pac-side .pac-side-title { border-bottom-width: 2px; padding-bottom: .5rem; }
 }
 
 @media print {
