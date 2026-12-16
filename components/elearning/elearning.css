@@ -79,3 +79,10 @@
 .pi-statement { font-size: 1.1rem; font-weight: 650; line-height: 1.5; }
 .pi-label { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--pi-muted); font-weight: 700; margin: 0 0 .2rem; }
 @media (max-width: 45rem) { .pi-cards { grid-template-columns: 1fr; } }
+/* The app's theme paints page wrappers; keep the course column white like the e-learning courses. */
+main .pi-course { background: #fff !important; box-shadow: 0 0 0 1px #e3e9ef; }
+.pi-course ul.pi-objectives, .pi-course .pi-cols ul, .pi-course .pi-topic ul:not(.pi-points), .pi-course .pi-card ul { list-style: disc; }
+.pi-course .pi-card ol, .pi-course .pi-topic ol { list-style: decimal; padding-left: 1.4rem; }
+.pi-course .pi-btn:disabled { background: #f3f5f8 !important; color: #8a97a5 !important; }
+.pi-topic h2:focus { outline: none; }
+.pi-topic h2:focus-visible { outline: 3px solid var(--pi-blue); outline-offset: 3px; }

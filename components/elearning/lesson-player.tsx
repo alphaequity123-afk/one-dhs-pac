@@ -100,6 +100,7 @@ export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey:
   const [done, setDone] = useState(false);
   const [resetCount, setResetCount] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLDetailsElement>(null);
   const moved = useRef(false);
   useEffect(() => { try { setDone(localStorage.getItem(storageKey + ":complete") === "1"); const s = Number(localStorage.getItem(storageKey + ":at")); if (s > 0 && s < all.length) setAt(s); } catch { /* storage unavailable */ } }, [storageKey, all.length]);
   useEffect(() => { try { localStorage.setItem(storageKey + ":at", String(at)); } catch { /* storage unavailable */ } if (moved.current) heading.current?.focus(); moved.current = true; }, [at, storageKey]);
@@ -111,10 +112,10 @@ export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey:
   };
   const topic = topics[at];
   return <div key={resetCount}>
-    <details className="pi-details">
+    <details className="pi-details" ref={list}>
       <summary>In this lesson</summary>
       <nav aria-label="In this lesson"><ol className="pi-topic-list">{all.map((t, i) => <li key={t}>
-        <button type="button" className="pi-pill" aria-current={i === at ? "true" : undefined} onClick={() => go(i)}>{t}</button>
+        <button type="button" className="pi-pill" aria-current={i === at ? "true" : undefined} onClick={() => { if (list.current) list.current.open = false; go(i); }}>{t}</button>
       </li>)}</ol></nav>
     </details>
     <section className="pi-topic" aria-labelledby={`${storageKey}-topic`}>
