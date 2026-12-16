@@ -2,10 +2,9 @@
    content column, the lesson page's navy headings, green rule and flat white cards. No sidebar. */
 @layer homeBlend {
 .home-blend-note { width: min(76rem, 92%) !important; margin: 1rem auto 0 !important; padding: .6rem .9rem !important; background: #fff8e1 !important; border: 1px solid #e6cf8a !important; border-radius: 8px !important; font-size: .95rem !important; color: #4a3b00 !important; }
-html body.dsd-program .home-blend .pd-hero { display: flex !important; flex-direction: column-reverse !important; background: transparent !important; color: #00263e !important; width: min(76rem, 92%) !important; margin: 1.5rem auto 0 !important; isolation: auto !important; }
-html body.dsd-program .home-blend .pd-hero picture { position: relative !important; display: block !important; height: clamp(16rem, 34vw, 30rem) !important; border-radius: 12px !important; overflow: hidden !important; margin-top: 1.4rem !important; }
-html body.dsd-program .home-blend .pd-hero picture img { position: static !important; display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 38% !important; z-index: 0 !important; }
-html body.dsd-program .home-blend .pd-hero picture::after { content: none !important; }
+html body.dsd-program .home-blend .pd-hero { display: flex !important; flex-direction: column !important; background: transparent !important; color: #00263e !important; width: min(76rem, 92%) !important; margin: 1.5rem auto 0 !important; isolation: auto !important; }
+html body.dsd-program .home-blend .pd-hero picture { display: none !important; }
+html body.dsd-program .home-blend .pd-hero::after { content: "" !important; display: block !important; height: clamp(16rem, 34vw, 30rem) !important; margin-top: 1.6rem !important; border-radius: 12px !important; background: #dfe8ef url("/essentials/team-2560.avif") center 38% / cover no-repeat !important; }
 html body.dsd-program .home-blend .pd-hero .pd-wrap { width: 100% !important; padding: 0 !important; margin: 0 !important; }
 html body.dsd-program .home-blend .pd-hero .pd-lead { max-width: 52rem !important; padding: 0 !important; }
 html body.dsd-program .home-blend .pd-hero .pd-lead h1 { color: #003865 !important; font-size: clamp(2.3rem, 4.2vw, 3.6rem) !important; }
