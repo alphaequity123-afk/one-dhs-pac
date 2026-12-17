@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 import { proxy } from "../proxy";
 import { portablePath, render } from "../lib/essentials/render";
 import { agencyDirectory, paths, views } from "../lib/essentials/content";
+import { paths as dhsPaths, views as dhsViews } from "../lib/essentials/dhs/content";
 import { AREAS } from "../lib/workforce/areas";
 import { WORKPLACE_PRACTICES } from "../lib/workplace-practice/practices";
 import { JOB_FAMILIES } from "../lib/workforce/matrix";
@@ -211,8 +212,12 @@ describe("One DSD Essentials", () => {
     vi.stubEnv("PAC_ESSENTIALS", "off");
     for (const key of views) expect(await rewrite(paths[key])).toBeNull();
     vi.stubEnv("PAC_ESSENTIALS", "on");
+    // One codebase, two units: One DHS keeps its compact hub pages (lib/essentials/dhs), as on the live One DHS site.
     vi.stubEnv("PAC_UNIT", "dhs");
-    for (const key of views) expect(await rewrite(paths[key])).toBeNull();
+    for (const key of dhsViews)
+      expect(new URL(await rewrite(dhsPaths[key]) ?? "https://x/").pathname).toBe("/essentials/" + key);
+    expect(await rewrite("/?full=1")).toBeNull();
+    expect(await rewrite(dhsPaths.learn, { rsc: "1" })).toBeNull();
   });
 });
 
@@ -228,4 +233,16 @@ it("keeps the full landing image, circular utilities and credit on the compact p
     expect(page).toContain("Gary Banks, Equity and Inclusion Operations Consultant");
     expect(page).not.toContain("Property of Gary Banks");
   }
+});
+
+describe("One DHS compact hubs in the unified build", () => {
+  it("renders every One DHS hub with its own styles and the One DHS name", async () => {
+    const { render: dhsRender } = await import("../lib/essentials/dhs/render");
+    for (const key of dhsViews) {
+      const page = dhsRender(key, { available: true });
+      expect(page).toContain("/essentials/dhs/style.css");
+      expect(page).toContain("/essentials/dhs/app.js");
+      expect(page).toMatch(/One DHS/);
+    }
+  });
 });

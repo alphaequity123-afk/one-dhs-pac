@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { forwardDestination } from "@/lib/forward-address";
 import { recordings } from "./lib/media/protected-recordings";
 import { paths, views } from "./lib/essentials/content";
+import { viewOf } from "./lib/essentials/dhs/content";
 import { unitId } from "@/lib/unit";
 import { zoneIdentityToken } from "./lib/zone-identity";
 
@@ -72,6 +73,16 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(next,307);
     }
   }
+  // One DHS: compact visitor pages have no hydration bundle. Leave query-based workflows,
+  // owner tools, and the division app untouched. ?full=1 always opens the long page.
+  const compact = process.env.PAC_ESSENTIALS !== "off" && unitId() === "dhs" && (request.method === "GET" || request.method === "HEAD")
+    && !request.nextUrl.search && !request.headers.has("rsc")
+    ? viewOf(request.nextUrl.pathname) : undefined;
+  if (compact) {
+    const next = request.nextUrl.clone();
+    next.pathname = "/essentials/" + compact;
+    return NextResponse.rewrite(next, { request: { headers } });
+  }
   const welcomed = request.cookies.has("pac_welcomed") || Number(kept.get("welcomed") ?? 0) > Date.now() - 12 * 3600_000;
   // A person arriving at the bare address sees the welcome page first (owner, 2026-11-29). "Open" there remembers
   // the visit for this browser session, so Home then shows the landing page. Automated checks are not redirected.
@@ -83,7 +94,7 @@ export async function proxy(request: NextRequest) {
       response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
-    if (!welcomed && unitId() !== "dsd" && request.headers.get("accept")?.includes("text/html")) {
+    if (!welcomed && unitId() !== "dsd" && !request.nextUrl.searchParams.has("full") && request.headers.get("accept")?.includes("text/html")) {
       return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
   }
