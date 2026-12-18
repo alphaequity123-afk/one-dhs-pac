@@ -36,7 +36,7 @@ export function ProgramIntroduction() {
         {s.points.map(p => <li key={p.title}><strong>{p.title}.</strong> {p.detail}</li>)}
       </ul>
       <p className="introduction-narration">{s.narration}</p>
-      <p className="introduction-goto"><strong>Go to:</strong> {s.links.map((l, i) => <span key={l.href + l.label}>{i ? " · " : ""}<Link href={l.href}>{l.label}</Link></span>)}</p>
+      <p className="introduction-goto">{s.links.map((l, i) => <span key={l.href + l.label}>{i ? " · " : ""}<Link href={l.href}>{l.label}</Link></span>)}</p>
     </section>)}
   </article>;
 }

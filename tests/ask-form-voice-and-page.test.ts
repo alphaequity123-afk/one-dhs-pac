@@ -13,7 +13,16 @@ describe("Ask form (owner, 2026-12-01)", () => {
     expect(html).toMatch(/type="submit"[^>]*disabled=""/);
     expect(html).not.toMatch(/aria-label="(Talk|Stop listening|Stop speaking)"/);
     expect(html.match(/aria-label="Attach a file"/g)).toHaveLength(1);
-    expect(html).toContain('placeholder="Ask anything. Leave out names and case details."');
+    expect(html).toContain('placeholder="What would you like to ask? Leave out names and case details."');
+    expect(html).toContain("What kind of work do you do?");
+    expect(html).toContain("optional");
+  });
+  it("makes the microphone-free choice and privacy guidance clear before a conversation starts", async () => {
+    const { AskVoice } = await import("../components/ask-voice");
+    const html = renderToStaticMarkup(createElement(AskVoice, { onWrite: () => {} }));
+    expect(html).toContain("Type your questions and keep the microphone off.");
+    expect(html).toContain("Leave out client names, case numbers and other private information.");
+    expect(html).toContain("Start voice conversation");
   });
   it("answers in place when built into a page, rather than sending the person to the Ask page", async () => {
     const { AskForm } = await import("../components/ask-form");

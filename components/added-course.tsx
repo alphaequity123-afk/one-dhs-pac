@@ -47,9 +47,9 @@ export function AddedCourseView({ course, part, title, summary, header, after, r
           <h3>{s.heading}</h3>
           {s.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
           {s.teaching ? <>
-            <h4>Questions to ask</h4><ul>{s.teaching.ask.map(text => <li key={text}>{text}</li>)}</ul>
-            <h4>Actions to take</h4><ul>{s.teaching.actions.map(text => <li key={text}>{text}</li>)}</ul>
-            {s.teaching.practice ? <><h4>Practice situation</h4><p>{s.teaching.practice.situation}</p><p>{s.teaching.practice.question}</p><p>{s.teaching.practice.feedback}</p></> : null}
+            <h4>What would you like to ask?</h4><ul>{s.teaching.ask.map(text => <li key={text}>{text}</li>)}</ul>
+            <h4>What you could try</h4><ul>{s.teaching.actions.map(text => <li key={text}>{text}</li>)}</ul>
+            {s.teaching.practice ? <><h4>Try an example</h4><p>{s.teaching.practice.situation}</p><p>{s.teaching.practice.question}</p><p>{s.teaching.practice.feedback}</p></> : null}
           </> : null}
         </div>)}</div>
       </details>

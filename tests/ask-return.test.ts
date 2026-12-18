@@ -16,7 +16,7 @@ describe("Ask return links", () => {
     const page = await AskPage({ searchParams: Promise.resolve(Object.fromEntries(url.searchParams)) });
     const html = renderToStaticMarkup(page);
     // Each application words the suggested question for its own readers.
-    expect(html).toContain(byUnit({ dhs: "How can I apply the guidance in Equity guide to my work?", dsd: "How can I apply the guidance in Equity guide to Disability Services Division work, with a concrete example" }));
+    expect(html).toContain(byUnit({ dhs: "How can I apply the guidance in Equity guide to my work?", dsd: "How could I use Equity guide in disability services? Could you give me an example and explain what’s required and what’s suggested?" }));
     expect(html).not.toContain("Auto submit");
     expect(html).toContain('href="/r/equity-guide?path=interpret-evidence&amp;family=data-research"');
     expect(html).toContain('href="/learn?task=interpret-evidence&amp;family=data-research"');
@@ -24,9 +24,9 @@ describe("Ask return links", () => {
   it("returns to a community brief and rejects unsafe community paths", async () => {
     const page = await AskPage({ searchParams: Promise.resolve({ community: "somali", communityPart: "history" }) });
     expect(renderToStaticMarkup(page)).toContain('href="/minnesota-communities/somali/history"');
-    expect(renderToStaticMarkup(page)).toMatch(/avoid assuming that one person represents a whole community/i);
+    expect(renderToStaticMarkup(page)).toMatch(/without expecting them to speak for others/i);
     const unsafe = await AskPage({ searchParams: Promise.resolve({ community: "//example.test" }) });
-    expect(renderToStaticMarkup(unsafe)).not.toContain("Return to community brief");
+    expect(renderToStaticMarkup(unsafe)).not.toContain("Return to the community brief");
   });
   it("prefills a practice question without submitting it and preserves the return trail", async () => {
     const page = await AskPage({ searchParams: Promise.resolve({ path: "gp-6", learningPath: "hire-fairly", learningFamily: "managers" }) });
@@ -44,12 +44,12 @@ describe("Ask return links", () => {
     const page = await AskPage({ searchParams: Promise.resolve({ legacyKind: "podcast", legacyId: "equity-toolkit" }) });
     expect(renderToStaticMarkup(page)).toContain('href="/podcasts/equity-toolkit"');
     const invalid = await AskPage({ searchParams: Promise.resolve({ legacyKind: "//example.test", legacyId: "anything" }) });
-    expect(renderToStaticMarkup(invalid)).not.toContain("Return to resource");
+    expect(renderToStaticMarkup(invalid)).not.toContain("Return to the resource");
     const traversal = await AskPage({ searchParams: Promise.resolve({ legacyKind: "reading", legacyId: "../ask" }) });
-    expect(renderToStaticMarkup(traversal)).not.toContain("Return to resource");
+    expect(renderToStaticMarkup(traversal)).not.toContain("Return to the resource");
   });
   it("does not create a return link from an unsafe resource path", async () => {
     const page = await AskPage({ searchParams: Promise.resolve({ resource: "//example.test/path", learningFamily: "unknown" }) });
-    expect(renderToStaticMarkup(page)).not.toContain("Return to resource");
+    expect(renderToStaticMarkup(page)).not.toContain("Return to the resource");
   });
 });

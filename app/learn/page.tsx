@@ -22,7 +22,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   if (Object.keys(params).length) return DhsLearn({ searchParams });
   const dsd = false;
   return <div className="shell decision-detail"><h1>{dsd ? "Learning that supports choice and belonging" : "Learning for the work you do"}</h1>
-    <p>Choose a responsibility to see the learning, practice and source material that go with it.</p>
+    <p>What are you working on? Choose a familiar task to find a course, try an example or look at the sources behind it.</p>
     <ResistanceLink />
     <nav aria-label="Ways to find learning">{dsd ? <Link href="/learn?view=task">Explore task pathways</Link> : <><a href="#tasks">By task</a> · <a href="#roles">By role</a></>}</nav>
     <div className="decision-choices" id={dsd ? "find-courses" : "tasks"}><ul>{LEARNING_PATHS.map(path => <li key={path.id}><Link href={"/learn?task=" + path.id}><strong>{path.title}</strong><span>{path.practice.title}</span></Link></li>)}</ul></div>

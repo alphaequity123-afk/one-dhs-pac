@@ -19,12 +19,12 @@ export const ORIENTATIONS = [
 export type OrientationId = typeof ORIENTATIONS[number]["id"];
 
 export const STAGES = [
-  { id: "foundations", title: "Foundations: see the decision differently", purpose: "Understand equity, culture and authority before choosing a response.", checkpoint: "Explain a real decision, distinguish observation from interpretation, and identify who can influence it." },
-  { id: "relationships", title: "Relationships: make participation possible", purpose: "Practice listening, disagreement, feedback and repair across differences.", checkpoint: "Rehearse a difficult conversation twice, incorporating another perspective without abandoning a legitimate responsibility." },
-  { id: "developing-people", title: "Developing people: share opportunity and authority", purpose: "Turn inclusive intentions into assignments, coaching, hiring and workload decisions.", checkpoint: "Use a revised people practice and examine whether the promised opportunity and support were real." },
-  { id: "programs", title: "Programs: change the conditions of access", purpose: "Trace barriers, involve people in decisions, and test service changes.", checkpoint: "Test one authorized process change and explain what the evidence does and does not establish." },
-  { id: "systems", title: "Systems: use resources and influence responsibly", purpose: "Work with equity professionals and partners on priorities, funding and institutional change.", checkpoint: "Present an actionable decision brief with alternatives, resource commitments, unresolved concerns and accountable owners." },
-  { id: "stewardship", title: "Advanced practice: sustain and examine change", purpose: "Evaluate consequences, respond to resistance and build capability that lasts beyond one leader.", checkpoint: "Complete and revisit a capstone, including an honest account of remaining barriers and the next decision." },
+  { id: "foundations", title: "Foundations: see the decision differently", purpose: "Understand equity, culture and authority before choosing a response.", checkpoint: "What did you notice, what did you make of it and who could still change the decision?" },
+  { id: "relationships", title: "Relationships: make participation possible", purpose: "Practice listening, disagreement, feedback and repair across differences.", checkpoint: "Try the conversation a second time. How could you acknowledge a different view and still meet your responsibilities?" },
+  { id: "developing-people", title: "Developing people: share opportunity and authority", purpose: "Turn inclusive intentions into assignments, coaching, hiring and workload decisions.", checkpoint: "After the assignment begins, ask whether the person got the time and support you agreed on." },
+  { id: "programs", title: "Programs: change the conditions of access", purpose: "Trace barriers, involve people in decisions, and test service changes.", checkpoint: "Once you have approval, try one change. What did you learn from it? What are you still unsure about?" },
+  { id: "systems", title: "Systems: use resources and influence responsibly", purpose: "Work with equity professionals and partners on priorities, funding and institutional change.", checkpoint: "Show the person making the decision what each option needs, who could act and which concerns remain open." },
+  { id: "stewardship", title: "Advanced practice: sustain and examine change", purpose: "Evaluate consequences, respond to resistance and build capability that lasts beyond one leader.", checkpoint: "When you return to your final project, what is still getting in the way? Who can help with the next decision?" },
 ] as const;
 export type StageId = typeof STAGES[number]["id"];
 
@@ -40,5 +40,5 @@ export const PROGRAM_GUIDANCE = {
   pace: "Try one module a week, allowing 30–45 minutes to learn and practice, plus time to apply what you discover. Take the time you need to revisit what happened before moving on.",
   privacy: "You can connect this learning to your IDI experience in whatever way is useful to you. You will not be asked to share your results, debrief or development plan. When you practice with others, use a fictional example or leave out identifying details.",
   partnership: "Equity work is stronger when leaders, equity professionals, staff and the people affected by a decision work together. Bring their perspectives in while there is still room to make changes, and be clear about who can make the decision and what support will be needed.",
-  evidence: "After you try something, come back to it. Ask the people affected what worked and what got in their way. Look at who benefited, who may have been left out and what you might need to change next. Finishing a course is a beginning; the difference shows up in the work that follows.",
+  evidence: "After you try something, come back to it. Ask the people affected what worked and what got in their way. Look at who benefited, who may have been left out and what you might need to change next. What would make the improvement last?",
 };

@@ -24,10 +24,10 @@ function zipEntries(buffer: Buffer): ZipEntry[] {
   for (let i = buffer.length - 22; i >= Math.max(0, buffer.length - 65_557); i--) {
     if (buffer.readUInt32LE(i) === 0x06054b50) { end = i; break; }
   }
-  if (end < 0) throw new AttachmentError("This file looks damaged or is not a real Office document. Try saving it again and reattaching it.");
+  if (end < 0) throw new AttachmentError("Ask couldn’t open this Office file. Save a fresh copy and try attaching it again.");
   const count = buffer.readUInt16LE(end + 10);
   let at = buffer.readUInt32LE(end + 16);
-  if (count > MAX_ENTRIES) throw new AttachmentError("This document is too complex to read. Try saving it as a PDF.");
+  if (count > MAX_ENTRIES) throw new AttachmentError("Ask couldn’t read this layout. Try saving the document as a PDF with selectable text.");
   const entries: ZipEntry[] = [];
   for (let i = 0; i < count; i++) {
     if (at + 46 > buffer.length || buffer.readUInt32LE(at) !== 0x02014b50) break;
@@ -45,7 +45,7 @@ function zipRead(buffer: Buffer, entry: ZipEntry, budget: { left: number }): str
   if (at + 30 > buffer.length || buffer.readUInt32LE(at) !== 0x04034b50) return "";
   const start = at + 30 + buffer.readUInt16LE(at + 26) + buffer.readUInt16LE(at + 28);
   const data = buffer.subarray(start, start + entry.compressed);
-  if (entry.size > budget.left) throw new AttachmentError("This document is too large to read. Try a shorter file.", 413);
+  if (entry.size > budget.left) throw new AttachmentError("This document is too large to read here. Try attaching just the sections you need.", 413);
   const raw = entry.method === 0 ? data : entry.method === 8 ? inflateRawSync(data, { maxOutputLength: budget.left }) : Buffer.alloc(0);
   budget.left -= raw.length;
   return raw.toString("utf8");
@@ -80,7 +80,7 @@ function readDocx(buffer: Buffer): string {
   const entries = zipEntries(buffer), budget = { left: MAX_UNZIPPED };
   const parts = entries.filter(e => /^word\/(document|footnotes|endnotes|comments)\.xml$/.test(e.name) || /^word\/(header|footer)\d*\.xml$/.test(e.name));
   const main = parts.find(e => e.name === "word/document.xml");
-  if (!main) throw new AttachmentError("This doesn't look like a Word document (.docx). If it's an older .doc file, save it as .docx or PDF and attach it again.", 415);
+  if (!main) throw new AttachmentError("Ask couldn’t read this Word file. Save a fresh copy as .docx or PDF and attach it again.", 415);
   const ordered = [main, ...parts.filter(e => e !== main && /footnotes|endnotes|comments/.test(e.name))];
   return ordered.map(e => wordText(zipRead(buffer, e, budget))).join("\n\n");
 }
@@ -88,7 +88,7 @@ function readDocx(buffer: Buffer): string {
 function readPptx(buffer: Buffer): string {
   const entries = zipEntries(buffer), budget = { left: MAX_UNZIPPED };
   const slides = entries.filter(e => /^ppt\/slides\/slide\d+\.xml$/.test(e.name)).sort((a, b) => natural(a.name, b.name));
-  if (!slides.length) throw new AttachmentError("This doesn't look like a PowerPoint file (.pptx). If it's an older .ppt file, save it as .pptx or PDF and attach it again.", 415);
+  if (!slides.length) throw new AttachmentError("Ask couldn’t read this presentation. Save a fresh copy as .pptx or PDF and attach it again.", 415);
   const notes = new Map(entries.filter(e => /^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(e.name)).map(e => [e.name.match(/(\d+)\.xml$/)![1], e]));
   return slides.map((slide, index) => {
     const number = slide.name.match(/(\d+)\.xml$/)![1];
@@ -110,7 +110,7 @@ function readXlsx(buffer: Buffer): string {
   const workbook = find("xl/workbook.xml");
   const names = workbook ? [...zipRead(buffer, workbook, budget).matchAll(/<sheet [^>]*name="([^"]*)"/g)].map(m => decode(m[1])) : [];
   const sheets = entries.filter(e => /^xl\/worksheets\/sheet\d+\.xml$/.test(e.name)).sort((a, b) => natural(a.name, b.name));
-  if (!sheets.length) throw new AttachmentError("This doesn't look like an Excel file (.xlsx). Save it as .xlsx or CSV and attach it again.", 415);
+  if (!sheets.length) throw new AttachmentError("Ask couldn’t read this spreadsheet. Save a fresh copy as .xlsx or CSV and attach it again.", 415);
   return sheets.map((sheet, index) => {
     const rows = [...zipRead(buffer, sheet, budget).matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)].map(row =>
       [...row[1].matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(cell => {
@@ -162,7 +162,7 @@ export async function readAttachment(name: string, bytes: Uint8Array): Promise<{
   const buffer = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const title = name.replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").trim() || "Attached document";
   let text: string;
-  if (IMAGE_OR_MEDIA.test(lower)) throw new AttachmentError("Ask reads documents with text, such as Word, PowerPoint, Excel, PDF and text files. Images, audio and video can't be read here.", 415);
+  if (IMAGE_OR_MEDIA.test(lower)) throw new AttachmentError("Ask can read text in Word, PowerPoint, Excel, PDF and text files. For an image, audio or video, describe what you’d like to discuss or attach a transcript.", 415);
   else if (lower.endsWith(".docx") || lower.endsWith(".docm") || lower.endsWith(".dotx")) text = readDocx(buffer);
   else if (lower.endsWith(".pptx") || lower.endsWith(".ppsx") || lower.endsWith(".potx")) text = readPptx(buffer);
   else if (lower.endsWith(".xlsx") || lower.endsWith(".xlsm")) text = readXlsx(buffer);
@@ -171,9 +171,9 @@ export async function readAttachment(name: string, bytes: Uint8Array): Promise<{
     catch (error) {
       if (error instanceof AttachmentError) throw error;
       const message = error instanceof Error ? error.message : "";
-      throw new AttachmentError(/password/i.test(message) ? "This PDF is password-protected. Remove the password and attach it again." : "This PDF could not be opened. Try saving it again and reattaching it.");
+      throw new AttachmentError(/password/i.test(message) ? "This PDF is password-protected. If you can share the text, try a public or de-identified copy." : "This PDF could not be opened. Try saving it again and reattaching it.");
     }
-    if (!text.trim()) throw new AttachmentError("This PDF has no readable text; it may be a scan of a printed page. Try a version with selectable text, or a Word copy.", 422);
+    if (!text.trim()) throw new AttachmentError("This PDF may be a scan. Try a copy with selectable text or a Word document.", 422);
   }
   else if (/\.(doc|dot|ppt|pps|xls)$/.test(lower)) {
     // Older Office files (Word 97–2003 and the like). Some ".doc" files are really newer files or web pages.
@@ -188,10 +188,10 @@ export async function readAttachment(name: string, bytes: Uint8Array): Promise<{
   else if (lower.endsWith(".rtf")) text = readRtf(buffer.toString("latin1"));
   else if (lower.endsWith(".html") || lower.endsWith(".htm")) text = readHtml(buffer.toString("utf8"));
   else if (/\.(txt|md|csv|tsv|json)$/.test(lower)) text = buffer.toString("utf8").replace(/^﻿/, "");
-  else throw new AttachmentError("This file type can't be read. Save it as Word, PowerPoint, Excel, PDF or text and attach it again.", 415);
+  else throw new AttachmentError("Try saving a copy in Word, PowerPoint, Excel, PDF or plain text and attaching it again.", 415);
 
   text = text.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   if (!text) throw new AttachmentError("This file has no readable text. If it's mostly pictures, describe what you'd like to discuss instead.", 422);
-  if (text.length > MAX_TEXT) return { title, text: text.slice(0, MAX_TEXT), note: "This document is very long, so Ask is reading the first part of it." };
+  if (text.length > MAX_TEXT) return { title, text: text.slice(0, MAX_TEXT), note: "Ask could only read the first part of this document. If a later section matters, attach that section separately." };
   return { title, text };
 }

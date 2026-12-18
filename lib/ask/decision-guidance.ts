@@ -18,12 +18,12 @@ export function decisionForQuestion(question: string, id?: string) {
 
 export function practiceRecommendation(task: StaffDecision, family: string | null, program?: string) {
   const roleStep: Record<string, string> = {
-    "policy-program": "For a program review, identify the governing instruction and record which part of the decision is open.",
-    "data-research": "For analysis, record the denominator, missing observations and one alternative explanation.",
-    supervisors: "For a team discussion, name the person who can act and when the team will check the result.",
-    managers: "For a management decision, compare the consequences of the options and confirm who owns the follow-up.",
-    "eligibility-public": "For a service conversation, confirm the person's question and agree on a reachable next step.",
+    "policy-program": "Which part of the decision can still change? Check the governing instruction before proposing a revision.",
+    "data-research": "Check the denominator and who’s missing from the data. What else might explain the pattern?",
+    supervisors: "Ask the team who can act on this and when you’ll check the result together.",
+    managers: "Consider who each option would affect and agree on who will follow up.",
+    "eligibility-public": "Check that you’ve understood the person’s question. What next step would work for them?",
   };
   const scope = program ? "For " + program + ", confirm that the source covers the decision before treating its wording as a requirement." : "";
-  return ["Suggested next step", task.first, task.why, roleStep[family ?? ""] ?? "", scope].filter(Boolean).join("\n\n");
+  return [task.first, task.why, roleStep[family ?? ""] ?? "", scope].filter(Boolean).join("\n\n");
 }

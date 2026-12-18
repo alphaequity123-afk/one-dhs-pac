@@ -99,7 +99,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     const source = await findProgramReading(program).catch(() => undefined);
     const answer = source
       ? "Start with " + source.title + ". Open its original source and check that the section covers the decision you are making. [1]"
-      : "I could not match this program to a government-linked reading in the catalog. Which manual, policy title or program acronym do you use for this decision?";
+      : "I couldn’t find a Library reading that links to official guidance for this program. Which manual, policy title or program acronym do you use for this decision?";
     onProgress?.({ type: "text", delta: answer });
     return { answer, citations: source ? [{ n: 1, passageId: source.passageId, slug: source.slug, title: source.title, parentTitle: source.parentTitle, excerpt: source.content, sourceUrl: source.sourceUrl }] : [],
       outcome: source ? "answered" : "no_evidence", retrieved: source ? 1 : 0, related: [], followUps: [], timings: { program_reading_found: source ? 1 : 0, total_ms: Date.now() - started } };
@@ -251,7 +251,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     }
     t = Date.now();
     if (!aiConfigured()) {
-      const answer = task ? practiceRecommendation(task, family, program) + "\n\nThe library returned no supporting passage. Confirm the applicable source before using this suggestion." : "I couldn’t find a supporting passage. Which program, document title or service should I look for?";
+      const answer = task ? practiceRecommendation(task, family, program) + "\n\nI couldn’t verify this suggestion in the Library. Check the guidance for your program before acting." : "I couldn’t find a supporting passage. Which program, document title or service should I look for?";
       onProgress?.({ type: "text", delta: answer });
       return finish(question, { answer, citations: [], outcome: "no_evidence", timings, retrieved: 0, related: [], followUps: [] }, started, [], family);
     }
@@ -288,9 +288,9 @@ export async function ask(question: string, history: Array<{ question: string; a
     const library = fromPolicyOrLibrary(passages);
     let answer = library.text;
     if (program && requestsRequirement(policyContext)) {
-      answer = "These passages may help you locate the governing instruction. I have not verified that the requirement applies to " + program + ". Confirm its scope in the original source.\n\n" + answer;
+      answer = "I haven’t verified whether this requirement applies to " + program + ". These passages may help you find the original instruction and check whom it covers.\n\n" + answer;
     } else if (task && !policy && !requestsRequirement(policyContext)) {
-      const review = options.decisionId ? "This is a practice checklist. Individual draft feedback needs a configured writing model.\n\n" : "";
+      const review = options.decisionId ? "Ask can’t review your individual draft right now. You can still use these questions and suggestions to check it yourself.\n\n" : "";
       answer = review + practiceRecommendation(task, family, program) + "\n\nSupporting reading\n\n" + answer;
     }
     return finish(question, { answer, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);

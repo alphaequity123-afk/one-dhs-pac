@@ -26,8 +26,7 @@ export default function DayOneHandoutPage() {
       </nav>
 
       <header>
-        <p className="eyebrow">One-page welcome handout · {cfg.unitName}</p>
-        <h1>Welcome: equity in our everyday work</h1>
+        <h1>Welcome to {cfg.shortName}</h1>
         <p>{cfg.equityIntro}</p>
         <div className="downloads no-print" role="group" aria-label="Print or download Day-1 orientation handout">
           <PrintButton />
@@ -37,16 +36,16 @@ export default function DayOneHandoutPage() {
       </header>
 
       <section aria-labelledby="handout-why">
-        <h2 id="handout-why">What {cfg.shortName} is—and is not</h2>
+        <h2 id="handout-why">How to use this guide</h2>
         <ul>
-          <li><strong>Open to everyone:</strong> No sign-in, no tracking, and no required sequence.</li>
-          <li><strong>Built for real work:</strong> Use it when you are preparing a meeting, reviewing a policy or service decision, or welcoming a colleague.</li>
-          <li><strong>Grounded in service:</strong> {cfg.missionAnchor}</li>
+          <li>You’re welcome to start anywhere. There’s no sign-in or completion tracking.</li>
+          <li>Try a guide when you’re preparing a meeting, reviewing a service decision or getting to know the team.</li>
+          <li>{cfg.missionAnchor}</li>
         </ul>
       </section>
 
       <section aria-labelledby="handout-places">
-        <h2 id="handout-places">Five places to try in your first two weeks</h2>
+        <h2 id="handout-places">Where to start in your first two weeks</h2>
         <div style={{ overflowX: "auto" }}>
           <table>
             <thead>
@@ -69,7 +68,7 @@ export default function DayOneHandoutPage() {
 
       <section aria-labelledby="handout-open">
         <h2 id="handout-open">Open {cfg.shortName} on your phone or computer</h2>
-        <p>Scan the QR code below or open the link shared by your supervisor. Bookmark it for whenever a question comes up in your work.</p>
+        <p>Scan the QR code or use the link from your supervisor. A bookmark can help you find it again.</p>
         <figure style={{ margin: "1rem 0" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={cfg.qrSrc} width={140} height={140} alt={`QR code that opens ${cfg.unitName}`} />

@@ -7,5 +7,5 @@ export function LearningReturn() {
   const trail = useLearningTrail(titles);
   const pathname = usePathname();
   if (!trail || pathname === "/learn") return null;
-  return <aside className="shell learning-context" aria-label="Return to learning pathway"><a href={trailHref(trail)}>Back to learning pathway: {titles[trail.path]}</a></aside>;
+  return <aside className="shell learning-context" aria-label="Return to learning pathway"><a href={trailHref(trail)}>Back to {titles[trail.path]}</a></aside>;
 }

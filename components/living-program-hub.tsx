@@ -79,7 +79,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   function handleSaveReflection(note: string, feelingSteady: boolean) {
     const next = saveProgramReflection(currentLevel.id, note, feelingSteady);
     setReflections(next);
-    setReflectionStatus("Saved.");
+    setReflectionStatus("Your note stays in this browser when storage is available.");
   }
 
   function handleSelectScenario(id: string) {
@@ -93,14 +93,14 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
       await navigator.clipboard.writeText(text);
       onDone("Copied to your clipboard.");
     } catch {
-      onDone("Copy didn't work here. Use Download Word or Download text.");
+      onDone("The guide is still here. You can download a Word or text copy.");
     }
   }
 
   return (
     <div className="pac-consult-section">
-      <div className="pac-guardrail-box" role="note" aria-label="Cultural Humility Floor">
-        <strong>Cultural humility:</strong> {CULTURAL_HUMILITY_FLOOR}
+      <div className="pac-guardrail-box" role="note" aria-label="Cultural humility">
+        {CULTURAL_HUMILITY_FLOOR}
       </div>
 
       <div className="pac-btn-row" role="tablist" aria-label="Guided program areas">
@@ -120,7 +120,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
           className={activeTab === "scenarios" ? "pac-btn-primary" : "pac-btn-secondary"}
           onClick={() => setActiveTab("scenarios")}
         >
-          Intercultural Practice Scenarios (12)
+          Try a situation
         </button>
 
         <button
@@ -130,19 +130,18 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
           className={activeTab === "ecosystem" ? "pac-btn-primary" : "pac-btn-secondary"}
           onClick={() => setActiveTab("ecosystem")}
         >
-          One DHS &amp; Division Nodes
+          Across DHS and DSD
         </button>
       </div>
 
       {activeTab === "tracks" ? (
         <section aria-labelledby="tracks-heading" className="pac-panel">
-          <h2 id="tracks-heading">Start where you are and grow at your own pace</h2>
+          <h2 id="tracks-heading">Where would you like to begin?</h2>
           <p className="pac-lead">
-            Choose the level that matches the work in front of you right now. Each level pulls only
-            the readings, scenarios, and working drafts that help you take the next steady step.
+            Start with a skill you’d like to use this week. You can move among these examples in any order.
           </p>
 
-          <div className="pac-action-cards" role="group" aria-label="Choose a practice level">
+          <div className="pac-action-cards" role="group" aria-label="Choose a skill">
             {DEVELOPMENTAL_LEVELS.map((level) => {
               const active = level.id === currentLevel.id;
               const saved = reflections[level.id];
@@ -153,23 +152,22 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                   data-active={active ? "true" : "false"}
                 >
                   <div>
-                    <p className="pac-kicker">
-                      {level.label}
-                      {saved?.feelingSteady ? " · Feeling steady" : ""}
-                    </p>
                     <h3>{level.title}</h3>
                     <p>{level.subtitle}</p>
+                    {saved?.feelingSteady && <p>You felt ready to try another skill.</p>}
                   </div>
                   <div>
                     <button
                       type="button"
+                      aria-pressed={active}
+                      aria-label={`${active ? "Viewing" : "Explore"} ${level.title}`}
                       className={active ? "pac-btn-primary" : "pac-btn-secondary"}
                       onClick={() => {
                         setSelectedLevelId(level.id);
                         setReflectionStatus("");
                       }}
                     >
-                      {active ? "Open now" : "Open this step"}
+                      {active ? "Viewing this skill" : "Explore this skill"}
                     </button>
                   </div>
                 </div>
@@ -178,25 +176,18 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
           </div>
 
           <div className="pac-level-detail">
-            <p className="pac-kicker">{currentLevel.label}</p>
             <h3>{currentLevel.title}</h3>
             <p>
-              <strong>Where people often start:</strong> &ldquo;{currentLevel.startingPosture}&rdquo;
+              &ldquo;{currentLevel.startingPosture}&rdquo;
             </p>
             <p>{currentLevel.humanReality}</p>
-            <p>
-              <strong>The idea:</strong> {currentLevel.interculturalAnchor}
-            </p>
-            <p>
-              <strong>This week:</strong> {currentLevel.practicalTakeaway}
-            </p>
-            <p>
-              <strong>Leading at this step:</strong> {currentLevel.leadershipMove}
-            </p>
+            <p>{currentLevel.interculturalAnchor}</p>
+            <p>{currentLevel.practicalTakeaway}</p>
+            <p>{currentLevel.leadershipMove}</p>
 
             <div className="pac-two-col">
               <div className="pac-subcard">
-                <h4>Courses and tools for this step</h4>
+                <h4>Courses and tools</h4>
                 <ul className="pac-clean-list">
                   {currentLevel.knowledgePulls.map((pull) => (
                     <li key={pull.title}>
@@ -210,7 +201,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
               </div>
 
               <div className="pac-subcard">
-                <h4>Working drafts for this step</h4>
+                <h4>Draft something for work</h4>
                 <ul className="pac-clean-list">
                   {currentLevel.recommendedPacketIds.map((pid) => {
                     const pkt = WORK_PACKETS.find((p) => p.id === pid);
@@ -239,17 +230,18 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                       setActiveTab("scenarios");
                     }}
                   >
-                    Practice matching scenarios
+                    Try a related situation
                   </button>
                 </div>
               </div>
             </div>
 
             <div className="pac-subcard" style={{ marginTop: "1rem" }}>
-              <h4>Your reflection</h4>
+              <h4>What would you like to remember?</h4>
+              <p id="note-privacy">If you write here, this browser saves your notes when storage is available. Please leave out names and private details, especially on a shared device.</p>
               <p>{currentLevel.stepForwardPrompt}</p>
               <label htmlFor="level-reflection-note" className="pac-label">
-                One habit or question to carry into your week
+                A reminder for yourself
               </label>
               <textarea
                 id="level-reflection-note"
@@ -259,7 +251,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                 onChange={(e) =>
                   handleSaveReflection(e.target.value, currentReflection.feelingSteady)
                 }
-                placeholder="Write a brief private reminder for yourself..."
+                aria-describedby="note-privacy"
               />
               <label className="pac-checkbox-row">
                 <input
@@ -269,7 +261,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                     handleSaveReflection(currentReflection.note, e.target.checked)
                   }
                 />
-                <span>I feel steady at this level and am ready to explore the next stretch.</span>
+                <span>I feel ready to try another skill.</span>
               </label>
               {reflectionStatus ? (
                 <p role="status" className="pac-status">
@@ -283,14 +275,12 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
 
       {activeTab === "scenarios" ? (
         <section id="scenarios" aria-labelledby="scenarios-heading" className="pac-panel">
-          <h2 id="scenarios-heading">Intercultural Practice Scenarios</h2>
+          <h2 id="scenarios-heading">Working across differences</h2>
           <p className="pac-lead">
-            Practice realistic Minnesota human services moments in five minutes on your own, or open
-            the 15-minute facilitation guide to run a calm discussion with {node.equityBodiesLabel}{" "}
-            or your unit team.
+            Try a fictional situation on your own in about five minutes. For a conversation with {node.equityBodiesLabel} or your team, there’s a 15-minute guide.
           </p>
 
-          <div className="pac-btn-row" role="group" aria-label="Filter scenarios by domain">
+          <div className="pac-btn-row" role="group" aria-label="Choose a topic">
             <button
               type="button"
               className={domainFilter === "all" ? "pac-btn-primary" : "pac-btn-secondary"}
@@ -299,7 +289,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                 setChosenOptionId(null);
               }}
             >
-              All 12 scenarios
+              All situations
             </button>
             {SCENARIO_DOMAINS.map((domain) => (
               <button
@@ -319,7 +309,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
           </div>
 
           <div className="pac-scenario-layout">
-            <div className="pac-scenario-list" role="group" aria-label="Choose a scenario">
+            <div className="pac-scenario-list" role="group" aria-label="Choose a situation">
               {filteredScenarios.map((item) => {
                 const isActive = item.id === activeScenario.id;
                 return (
@@ -329,9 +319,9 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                     className={
                       isActive ? "pac-scenario-item pac-scenario-item-active" : "pac-scenario-item"
                     }
+                    aria-pressed={isActive}
                     onClick={() => handleSelectScenario(item.id)}
                   >
-                    <span className="pac-kicker">{item.domainLabel}</span>
                     <strong>{item.title}</strong>
                   </button>
                 );
@@ -339,14 +329,13 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
             </div>
 
             <div className="pac-scenario-stage">
-              <p className="pac-kicker">{activeScenario.domainLabel}</p>
               <h3>{activeScenario.title}</h3>
               <p>
-                <strong>Setting:</strong> {activeScenario.setting}
+                {activeScenario.setting}
               </p>
               <p className="pac-situation-box">{activeScenario.situation}</p>
 
-              <h4>How would you respond? (Choose an option to test its impact)</h4>
+              <h4>How would you respond?</h4>
               <div className="pac-option-list">
                 {activeScenario.options.map((opt) => {
                   const selected = chosenOptionId === opt.id;
@@ -357,49 +346,34 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                       className={
                         selected ? "pac-option-btn pac-option-btn-selected" : "pac-option-btn"
                       }
+                      aria-pressed={selected}
                       onClick={() => setChosenOptionId(opt.id)}
                     >
-                      <strong>Option {opt.id}.</strong> {opt.label}
+                      {opt.label}
                     </button>
                   );
                 })}
               </div>
 
               {chosenOption ? (
-                <div className="pac-debrief-box" role="region" aria-label="Scenario debrief">
-                  <p className="pac-kicker">
-                    {chosenOption.fit === "strongest"
-                      ? "Strongest practice move"
-                      : chosenOption.fit === "partial"
-                      ? "Helpful instinct, with a gap to watch"
-                      : "Common assumption to pause and check"}
-                  </p>
-                  <p>{chosenOption.feedback}</p>
-                  <p>
-                    <strong>Cultural lens:</strong> {chosenOption.culturalLens}
-                  </p>
-                  <p>
-                    <strong>Cultural humility check:</strong> {activeScenario.culturalHumilityNote}
-                  </p>
-                  <p>
-                    <strong>Plain-language words to try:</strong> {activeScenario.conversationalMove}
-                  </p>
-                  <p>
-                    <strong>Related deeper learning:</strong> {activeScenario.relatedCourseTitle}
-                  </p>
+                <div className="pac-debrief-box" role="region" aria-label="What you might consider" aria-live="polite">
+                  <p>{chosenOption.feedback} {chosenOption.culturalLens}</p>
+                  <p>{activeScenario.culturalHumilityNote}</p>
+                  <blockquote>{activeScenario.conversationalMove}</blockquote>
+                  <p>For more practice, look for <em>{activeScenario.relatedCourseTitle}</em>.</p>
                   <div className="pac-btn-row" style={{ marginTop: "0.75rem" }}>
                     <Link
                       className="pac-btn-primary"
                       href={`${node.workPacketsHref}?packet=${activeScenario.relatedPacketId}`}
                     >
-                      Open matching Work Packet
+                      Start a related draft
                     </Link>
                     <button
                       type="button"
                       className="pac-btn-secondary"
                       onClick={() => setChosenOptionId(null)}
                     >
-                      Try another option
+                      Try another response
                     </button>
                   </div>
                 </div>
@@ -408,14 +382,14 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
               <div id="facilitation" className="pac-subcard" style={{ marginTop: "1.25rem" }}>
                 <div className="pac-btn-row" style={{ justifyContent: "space-between" }}>
                   <h4 style={{ margin: 0 }}>
-                    15-Minute Facilitation Guide for Equity Committees and Teams
+                    A 15-minute conversation with your team
                   </h4>
                   <button
                     type="button"
                     className="pac-btn-secondary"
                     onClick={() => setShowFacilitation((prev) => !prev)}
                   >
-                    {showFacilitation ? "Hide facilitation guide" : "Show 15-minute guide"}
+                    {showFacilitation ? "Hide guide" : "Show guide"}
                   </button>
                 </div>
                 {showFacilitation ? (
@@ -475,37 +449,32 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
         <section aria-labelledby="ecosystem-heading" className="pac-panel">
           <h2 id="ecosystem-heading">One DHS and its divisions</h2>
           <p className="pac-lead">
-            One DHS People, Access and Culture provides the shared developmental spine, intercultural
-            foundations, and working draft tools. Each division—starting with One DSD—plugs in its
-            own program reality and its equity committees and teams.
+            A question about a notice or a service can involve more than one team. One DHS and One DSD share tools for thinking it through, with examples that fit each team’s work.
           </p>
 
           <div className="pac-two-col">
             {Object.values(PRACTITIONER_NODES).map((item) => (
               <div key={item.id} className="pac-subcard">
-                <p className="pac-kicker">{item.roleTitle}</p>
                 <h3>{item.fullName}</h3>
                 <p>{item.focusSummary}</p>
                 <p>
-                  <strong>Agency boundaries:</strong> {item.agencyBoundaryNote}
+                  {item.agencyBoundaryNote}
                 </p>
               </div>
             ))}
           </div>
 
           <div className="pac-subcard" style={{ marginTop: "1rem" }}>
-            <h4>How another DHS division or equity team plugs in</h4>
+            <h4>How could your team use these examples?</h4>
             <ul className="pac-clean-list">
               <li>
-                <strong>Keep what is shared:</strong> the four practice steps, cultural humility and full accessibility.
+                Choose one of the four skills. Ask colleagues what would help everyone take part, including any access or communication needs.
               </li>
               <li>
-                <strong>Add your own work:</strong> three to five real situations from your programs, without names, and your equity committees and teams.
+                With your equity committee or team, try three to five examples from your work. Leave out names and identifying details.
               </li>
               <li>
-                <strong>Honor three-way state agency boundaries:</strong> Keep DHS, DCYF, and DCT
-                responsibilities clear and maintain formal Tribal consultation through the ADSA
-                Tribal Collective and DHS Office of Indian Policy.
+                Clarify which decisions belong to DHS, DCYF or DCT. Keep formal Tribal consultation separate and follow guidance from the ADSA Tribal Collective and DHS Office of Indian Policy.
               </li>
             </ul>
           </div>

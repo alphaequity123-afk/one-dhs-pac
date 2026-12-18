@@ -10,17 +10,17 @@ export default function EquityInPracticeCourse() {
   const first = course.modules[0];
   return <div className="pi-course">
     <Link className="pi-back" href="/learn">Learn</Link>
-    <p className="pi-eyebrow">{course.eyebrow}</p>
+
     <h1>{course.title}</h1>
     <p className="pi-lede">{course.summary}</p>
-    <p className="pi-meta">About {total} minutes across {course.modules.length} lessons · Start with the foundation module · Voluntary learning</p>
+    <p className="pi-meta">About {total} minutes across {course.modules.length} lessons</p>
     <Link className="pi-start" href={`${course.basePath}/${first.id}`}>Start learning</Link>
     <div className="pi-band" aria-hidden="true" />
     <section className="pi-use" aria-labelledby="use-title">
       <h2 id="use-title">Put this learning to use</h2>
       <p>{course.putToUse}</p>
       <div className="pi-cols">
-        <div><h3>What you’ll be able to do</h3><ul>{course.outcomes.map(o => <li key={o}>{o}</li>)}</ul></div>
+        <div><h3>What you’ll learn</h3><ul>{course.outcomes.map(o => <li key={o}>{o}</li>)}</ul></div>
         <div><h3>What you’ll practice and prepare</h3><ul>{course.practice.map(p => <li key={p}>{p}</li>)}</ul></div>
       </div>
     </section>

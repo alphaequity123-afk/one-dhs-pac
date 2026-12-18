@@ -8,16 +8,15 @@ export function DhsGuide() {
   return <div className="shell user-guide article-layout">
     <p className="crumbs"><Link href="/">{unit.short}</Link></p>
     <h1>How to use {unit.short}</h1>
-    <p>Start with the work in front of you. {unit.name} brings learning, practical guidance and supporting sources together {unit.id === "dsd" ? "for the division and its work across the agency" : "across the agency"}.</p>
-    <p><a href="#demonstrations-title">Watch a short step-by-step demonstration</a>, or use the guidance below to choose where to begin.</p>
-    <h2>Find a useful starting point</h2>
-    <p>Choose a task on the home page, search the <Link href="/library">Library</Link>, or describe your question in <Link href="/ask">Ask</Link>. Follow the linked sources to examine the evidence and the requirements that apply to your decision.</p>
-    <h2>Explore through your work</h2>
-    <p><Link href="/work">Your work</Link> organizes resources by job family and competency. Choose a job family to see relevant pathways and resources first. You can still explore material for every role. <Link href="/areas">Across DHS</Link> connects administrations and divisions to resources that concern their work.</p>
-    <h2>Learn and practice</h2>
-    <p><Link href="/learn">Learn</Link> offers courses and guided pathways connected to roles, tasks and topics. Follow a suggested sequence or choose an individual course that addresses your needs. The Cultural Humility and Psychological Safety trainings include an all-staff version and situations for different job families, so you can examine how the same principles apply in different responsibilities.</p>
-    <h2>Explore the DSD example</h2>
-    <p>The <Link href="/areas/dsd">Disability Services Division</Link> sits within Aging and Disability Services. Its program provides a developed example that leaders in other areas can examine and adapt to their own responsibilities.</p>
+    <p>Think of a conversation, notice or decision you’re preparing for. You can <a href="#demonstrations-title">watch a short demonstration</a> or go straight to the help you need.</p>
+    <h2>Where could I start?</h2>
+    <p>Pick a task on the <Link href="/">home page</Link>, search the <Link href="/library">Library</Link> for a source or bring a question to <Link href="/ask">Ask</Link>. Leave out names and private details. For a policy decision, check the original source to see what applies.</p>
+    <h2>Who else works on this?</h2>
+    <p>In <Link href="/work">Your work</Link>, choose a role close to yours or see how a colleague might approach the same task. <Link href="/areas">Across DHS</Link> can help you find the team responsible for a service.</p>
+    <h2>Can I practice before a meeting?</h2>
+    <p>Try a conversation in <Link href="/culture-navigator">Culture Navigator</Link>. You can compare responses and decide what might work for you. In <Link href="/learn">Learn</Link>, Cultural Humility and Psychological Safety offer examples for all staff and for particular roles.</p>
+    <h2>How could this work in my area?</h2>
+    <p>See how the <Link href="/areas/dsd">Disability Services Division</Link>, part of Aging and Disability Services, approaches this work. What would you keep, and what would you change for the people your team serves?</p>
     <GuideDemonstrations />
   </div>;
 }

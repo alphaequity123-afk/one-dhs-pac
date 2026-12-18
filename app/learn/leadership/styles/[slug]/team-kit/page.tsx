@@ -35,7 +35,7 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
     <header>
       <p className="eyebrow">Team discussion kit · about 20 minutes</p>
       <h1>{name}: in the moment</h1>
-      <p>A short discussion for a team meeting. One person guides it; no preparation is needed beyond reading this page once.</p>
+      <p>One person can guide this conversation after a quick read through the page.</p>
       {followUp && <p><strong>Meeting 1 of 2 · {pilot.title}</strong><br />Use this kit today. At your next meeting, <Link href={secondKit}>continue with Inclusive Leadership</Link>.</p>}
       {followUp && <p className="no-print"><a href="#next-meeting">Go to next-meeting questions · {followUp.title}</a></p>}
       <p className="no-print"><PrintButton /></p>
@@ -58,7 +58,7 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
     <section aria-labelledby="kit-plan">
       <h2 id="kit-plan">The plan</h2>
       <ol className="team-kit-plan">
-        <li><strong>2 minutes · Set the tone.</strong> Explain that this is practice, not a test. There are no wrong answers, and nobody&apos;s choice is judged.</li>
+        <li><strong>2 minutes · Set the tone.</strong> “We’re here to try a few responses together. You’re welcome to speak, write or pass.”</li>
         <li><strong>3 minutes · Read the situation.</strong> Read it aloud, then give everyone a minute to choose a response on their own.</li>
         <li><strong>5 minutes · Talk in pairs.</strong> Each person explains their choice and what they were weighing.</li>
         <li><strong>6 minutes · Compare all three.</strong> Read the notes on each response together. Ask what surprised people.</li>
@@ -91,7 +91,7 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
       <ul>
         <li>Which response felt most natural to you, and why?</li>
         <li>What would the people we serve notice about each response?</li>
-        <li>What makes the strongest response hard to do on a busy day?</li>
+        <li>Which response would be hard to use on a busy day? What would help?</li>
         <li>{moment.reflection}</li>
       </ul>
     </section>
@@ -117,8 +117,8 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
     <section aria-labelledby="kit-guide" className="team-kit-guide">
       <h2 id="kit-guide">For the person guiding</h2>
       <ul>
-        <li>Go first when the room is quiet. Share a time you chose the weaker response.</li>
-        <li>Keep the focus on approaches, not on anyone&apos;s character.</li>
+        <li>If the room is quiet, you might share a time you reconsidered your own response.</li>
+        <li>Ask what made each choice appealing and what happened next.</li>
         <li>Offer a way to take part without speaking: writing, pointing to a letter, or passing.</li>
         <li>If an interpreter or captioning is in the room, slow the pace and share this page beforehand.</li>
       </ul>

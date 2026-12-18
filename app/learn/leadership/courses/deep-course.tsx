@@ -28,9 +28,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
       </nav>
       <header className="lo-course-heading">
         <div>
-          <p className="lo-kicker">
-            {c.series} · {c.theme}
-          </p>
+
           <h1>{c.title}</h1>
           <p className="lo-intro">{c.objective}</p>
           {(
@@ -73,7 +71,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
       <InPractice key={c.id} subject={c.title} context="leadership" objective={c.objective} />
       <div className="lo-reading">
         <section>
-          <h2>What you will be able to do</h2>
+          <h2>What you’ll practice</h2>
           <ul>
             {c.outcomes.map((o, i) => (
               <li key={i}>{o}</li>
@@ -105,19 +103,19 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
           debrief={c.simulation.debrief}
         />
         <section aria-labelledby={c.id + "-mis"}>
-          <h2 id={c.id + "-mis"}>Common mistakes, and why smart people make them</h2>
+          <h2 id={c.id + "-mis"}>Where this can get difficult</h2>
           {c.mistakes.map((m, i) => (
             <details key={i} className="lo-lesson" open={i === 0}>
               <summary>{m.mistake}</summary>
               <p>{m.why}</p>
               <p>
-                <strong>Instead:</strong> {m.instead}
+                {m.instead}
               </p>
             </details>
           ))}
         </section>
         <section className="lo-band lo-jobaid" aria-labelledby={c.id + "-aid"}>
-          <h2 id={c.id + "-aid"}>Job aid: {c.jobAid.title}</h2>
+          <h2 id={c.id + "-aid"}>{c.jobAid.title}</h2>
           <p>{c.jobAid.use}</p>
           <ol>
             {c.jobAid.steps.map((s, i) => (

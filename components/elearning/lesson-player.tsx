@@ -27,7 +27,7 @@ function Tabs({ topic }: { topic: Extract<Topic, { kind: "tabs" }> }) {
       <h3>{t.heading}</h3>
       <ul>{t.body.map(b => <li key={b}>{b}</li>)}</ul>
     </div>
-    <p className="pi-meta" aria-live="polite">{seen.length} of {topic.tabs.length} steps opened</p>
+    <p className="pi-meta" aria-live="polite">You’ve explored {seen.length} of {topic.tabs.length} steps.</p>
   </>;
 }
 
@@ -49,7 +49,7 @@ function Check({ legend, options, correctId, right, wrong, storeKey }: { legend:
     })}
     <div className="pi-check-actions">
       <button type="button" className="pi-btn" disabled={!choice || checked !== null} onClick={submit}>Check answer</button>
-      <button type="button" className="pi-btn" disabled={checked === null} onClick={retry}>Try again</button>
+      <button type="button" className="pi-btn" disabled={checked === null} onClick={retry}>Try another answer</button>
     </div>
     <div aria-live="polite">{checked ? <FeedbackBox ok={checked === correctId} fb={checked === correctId ? right : wrong} /> : null}</div>
   </fieldset>;
@@ -78,7 +78,7 @@ function TopicBody({ topic, storeKey }: { topic: Topic; storeKey: string }) {
       </>;
     case "truefalse":
       return <>
-        <p className="pi-label">True or false?</p>
+
         <Check legend={topic.statement} options={[{ id: "true", text: "True" }, { id: "false", text: "False" }]} correctId={topic.answer ? "true" : "false"} right={topic.right} wrong={topic.wrong} storeKey={storeKey} />
       </>;
     case "resources":
@@ -95,7 +95,7 @@ function TopicBody({ topic, storeKey }: { topic: Topic; storeKey: string }) {
 
 /** One topic at a time, with the lesson's topic list, Previous and Next, and progress kept in this browser. */
 export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey: string; topics: Topic[]; note?: string; finish: { text: string; next?: { label: string; href: string } } }) {
-  const all = [...topics.map(t => t.title), "Finish this lesson"];
+  const all = [...topics.map(t => t.title), "What’s next?"];
   const [at, setAt] = useState(0);
   const [done, setDone] = useState(false);
   const [resetCount, setResetCount] = useState(0);

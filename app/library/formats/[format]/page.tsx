@@ -27,7 +27,7 @@ export default async function PracticeFormats({params, searchParams}: Props) {
     limit ${size + 1} offset ${(requested - 1) * size}`;
   const href = (page: number) => "?" + new URLSearchParams({page: String(page), ...(q ? {q} : {})});
   return <div className="shell"><nav aria-label="Breadcrumb"><Link href="/library">Library</Link> / {format.title}</nav>
-    <h1>{format.title}</h1><p>Open a standalone resource or go to the activity within a course or lesson.</p>
+    <h1>{format.title}</h1><p>You can use a resource on its own or try the activity as part of a lesson.</p>
     <form role="search"><label htmlFor="format-search">Search by resource or course title</label>
       <div className="ask-box"><input id="format-search" type="search" name="q" defaultValue={q}/><button className="button">Search</button></div></form>
     {rows.length === 0 ? <p>No resources on this page. <Link href={href(1)}>Return to the first page</Link></p> : null}

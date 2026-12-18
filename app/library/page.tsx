@@ -68,13 +68,13 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const groups = groupLibraryCollections(collections, unitId());
   return <div className={`shell${landing ? " library-landing" : ""}`}>
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
-    {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.", dsd: "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
-    <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
+    {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Looking for the policy behind a decision or an example you can share with a colleague? You can search by topic, program or task.", dsd: "If someone asks about employment, choice or access to services, where could you look together? Search for guidance on disability rights, person-centered practice and culture." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
+    <p className="reading">A practice example can suggest a question to ask. A policy can help you see which decisions are yours to make. What would help you most today?</p></>}
     {landing && unitId() !== "dsd" ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
     {unitId() !== "dsd" ? <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p> : null}
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>
-      {landing ? <><h2>Search the Library</h2><p id="library-search-help">Search for a question, a subject or a resource you want to return to.</p></> : null}
+      {landing ? <><h2>Search the Library</h2><p id="library-search-help">A few words from your question or the title of a resource are enough.</p></> : null}
       {includeReferences ? <input type="hidden" name="scope" value="all" /> : null}
       {selected ? <input type="hidden" name="collection" value={selected.id} /> : null}
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
@@ -84,11 +84,11 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>
       <h2>{results.length ? `Top matching resources for “${query}”` : `No additional catalog results for “${query}”`}</h2>
-      {results.length ? <p className="meta">Showing {results.length} top {results.length === 1 ? "match" : "matches"}, up to 20 resources. This is a ranked selection; browse a collection to explore its full list.</p> : null}
+      {results.length ? <p className="meta">These are the closest matches, up to 20. You can also browse a whole collection.</p> : null}
       {!results.length ? <p className="reading">Try a value, a work task, or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
       <ul className="list">{results.map(hit => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
-        <div><span className="pill">{kindLabel(hit.kind)}</span>{hit.tier ? <span className={`pill ${hit.tier}`}>{tierLabel(hit.tier)}</span> : null}</div>
+        <p className="meta">{kindLabel(hit.kind)}{hit.tier ? ` · ${tierLabel(hit.tier)}` : ""}</p>
         <p>{hit.content.slice(0, 280)}…</p>
       </li>)}</ul>
     </> : selected ? <section id="collection-results" className="library-results" aria-labelledby="collection-results-title">
@@ -97,7 +97,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       {pagination}
       <ul className="list">{listing.map(item => <li key={item.id}>
         <Link href={`/r/${item.slug}`}><strong>{item.title}</strong></Link>
-        <div><span className="pill">{kindLabel(item.kind)}</span>{item.tier ? <span className={`pill ${item.tier}`}>{tierLabel(item.tier)}</span> : null}</div>
+        <p className="meta">{kindLabel(item.kind)}{item.tier ? ` · ${tierLabel(item.tier)}` : ""}</p>
         <p>{item.summary.slice(0, 240)}</p>
       </li>)}</ul>
       {pagination}
@@ -113,7 +113,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
           <li><Link href="/library?collection=reading-collection">Books and reading summaries</Link></li>
         </ul>
       </section>}
-      <details className="decision-secondary"><summary>Browse resource areas</summary><section aria-labelledby="library-areas-title"><h2 id="library-areas-title">Browse by area</h2><p>Start with the purpose of your work. Each resource has one primary home, with connections to related areas.</p><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section></details><details className="decision-secondary"><summary>Explore the full catalog by collection</summary><h2 id="library-collections-title">{unitId() === "dsd" ? "Browse by task" : "Browse collections"}</h2>
+      <details className="decision-secondary"><summary>Browse by area</summary><section aria-label="Resource areas"><ul className="cards">{RESOURCE_HOMES.map(area => <li className="card" key={area.id}><h3><Link href={`/library/areas/${area.id}`}>{area.title}</Link></h3><p>{area.description}</p></li>)}</ul></section></details><details className="decision-secondary"><summary>Explore the full catalog by collection</summary><h2 id="library-collections-title">{unitId() === "dsd" ? "Browse by task" : "Browse collections"}</h2>
       <nav className="library-groups-nav" aria-label="Collection groups">{groups.map(group => <a key={group.id} href={`#library-${group.id}`}>{group.title}</a>)}</nav>
       {groups.map(group => <section className="library-group" key={group.id} id={`library-${group.id}`} aria-labelledby={`library-${group.id}-title`}>
         <h3 id={`library-${group.id}-title`}>{group.title}</h3>
@@ -125,7 +125,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       </section>)}
       </details><section className="library-learn" aria-labelledby="library-learn-title">
         <h2 id="library-learn-title">Looking for a learning pathway?</h2>
-        <p>Learn brings courses together around a task, role or topic.</p>
+        <p>You can follow a task from a first reading to a decision you can practice.</p>
         <Link href="/learn">Explore Learn</Link>
       </section>
     </>}

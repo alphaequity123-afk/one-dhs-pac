@@ -21,23 +21,23 @@ const LEADERSHIP_CARDS: Array<{
 }> = [
   {
     id: "hard-conversation",
-    title: "Prepare a hard team conversation",
+    title: "Prepare for a difficult conversation",
     summary:
-      "Draft an opening, two listening questions, and a concrete repair agreement for a tense handoff, workload conflict, or moment of exclusion.",
+      "How could you bring up a missed handoff or an uneven workload? Try an opening, two questions and an agreement you could revisit together.",
     buttonLabel: "Open conversation draft",
   },
   {
     id: "policy-walkthrough",
     title: "Check who carries the burden of a change",
     summary:
-      "Walk through a policy, workflow, or staffing shift before it locks in so missing voices and hidden access barriers surface early.",
+      "Who would take on extra work if this change went ahead? Who could help you spot a barrier while there’s time to fix it?",
     buttonLabel: "Open equity walk-through",
   },
   {
     id: "learning-lab-kit",
     title: "Run a 15-minute team discussion",
     summary:
-      "Prepare a unit huddle around one real team tension and one small two-week habit to try together.",
+      "Choose one difficulty your team is facing. What could you try together over the next two weeks?",
     buttonLabel: "Open 15-minute lab kit",
   },
 ];
@@ -179,7 +179,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
     <section className="pac-consult-section" aria-labelledby="leadership-drafts-title">
       <h2 id="leadership-drafts-title">Start with a real leadership moment</h2>
       <p>
-        Turn leadership judgment into wording you can use in your next conversation, review or unit meeting.
+        What would you like to say at your next meeting? You can try out the words here.
       </p>
 
       <div className="pac-action-cards">
@@ -241,7 +241,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
         ) : null}
 
         <div className="pac-field">
-          <label htmlFor="leadership-working-draft">Editable working draft</label>
+          <label htmlFor="leadership-working-draft">Your draft</label>
           <textarea
             id="leadership-working-draft"
             className="pac-draft-textarea"
@@ -281,8 +281,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
       <details className="pac-drawer">
         <summary>Compare how each of the 16 leadership styles holds up under pressure</summary>
         <p style={{ marginTop: "0.75rem" }}>
-          Strong leaders move between styles on purpose rather than defaulting to habit. Use this
-          quick check to spot when a style helps and where its equity blind spot usually appears.
+          Think of a recent decision. Where did your usual approach help, and whose experience might you have missed?
         </p>
         <div style={{ overflowX: "auto", marginTop: "0.85rem" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -295,7 +294,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
                   When it helps
                 </th>
                 <th style={{ textAlign: "left", padding: "0.65rem", borderBottom: "2px solid #003865" }}>
-                  Equity blind spot to watch
+                  What you might miss
                 </th>
               </tr>
             </thead>

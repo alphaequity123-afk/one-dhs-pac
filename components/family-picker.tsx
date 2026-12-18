@@ -23,5 +23,5 @@ export function FamilyPicker({ families, current, explicit }: { families: Family
 
 /** Where in DHS the reader works: their administration, office or division. */
 export function AreaPicker({ areas, current, cookie }: { areas: Family[]; current: string | null; cookie: string }) {
-  return <CookieSelect id="work-area" label="Your area of work" empty="Across DHS" options={areas} current={current} cookie={cookie} help="Choose an area to show a link to its resources. This does not filter the recommendations below." />;
+  return <CookieSelect id="work-area" label="Your area of work" empty="Across DHS" options={areas} current={current} cookie={cookie} help="Choose an area to find its resources. You’ll still see all the suggestions for your role." />;
 }

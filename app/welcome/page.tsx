@@ -27,9 +27,9 @@ export default function WelcomePage() {
       {/* The slide's own silver, carried on edge to edge: Open, then the code directly beneath it. */}
       <div className="pac-welcome-silver">
         <ul className="pac-welcome-cards">
-          <li><a href="/library"><strong>Help with what&rsquo;s in front of you</strong><span>A meeting, a decision or a conversation.</span></a></li>
-          <li><a href="/learn"><strong>Learn at your own pace</strong><span>Courses, research and community background.</span></a></li>
-          <li><a href="/practice"><strong>Try it before it counts</strong><span>Realistic situations with honest feedback.</span></a></li>
+          <li><a href="/library"><strong>Find a guide for your work</strong><span>Get ready for a meeting, a decision or a conversation.</span></a></li>
+          <li><a href="/learn"><strong>Learn at your own pace</strong><span>Start with a course or a topic you’d like to understand better.</span></a></li>
+          <li><a href="/practice"><strong>Practice a decision</strong><span>Try a response and see what might happen next.</span></a></li>
         </ul>
         {/* A plain link, so the request reaches the server and the visit is remembered. */}
         <a className="pac-welcome-open" href="/?enter=1">Open</a>

@@ -14,13 +14,13 @@ export function GuidedDecision({ task, example, askQuestion, resources }: { task
   const output = task.labels.map((label, i) => label + "\n" + (notes[i].trim() || "To confirm")).join("\n\n");
   function go(i: number) { setCopied(""); setStep(i); requestAnimationFrame(() => title.current?.focus()); }
   return <section className="guided-work">
-    <p className="example"><strong>Practice example</strong> {example}</p>
-    <p>Use the example or your own work. Leave out names and case details. Your notes stay on this page until you choose to send them to Ask.</p>
+    <p className="example">Imagine this situation. {example}</p>
+    <p>Try the example or think of a decision from your work. Leave out names and case details. Your notes stay here unless you send them to Ask.</p>
     {resources}
     <div className="guide-sheet"><h2 ref={title} tabIndex={-1}>{done ? task.output : task.labels[step]}</h2>
-      {done ? <><div className="decision-note">{output}</div><p><strong>Next check</strong> {gap >= 0 ? task.steps[gap] : "Ask the person responsible to check the evidence and agree on the follow-up before acting."}</p><div className="guide-actions">
-        <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(output); setCopied("Copied to clipboard."); } catch { setCopied("Select the note above and copy it."); } }}>Copy note</button>
-        <button type="button" onClick={() => setReview("Review this " + task.output.toLowerCase().replace(/^an? /,"") + ". Identify one strength, one assumption to check and the next action.\n\n" + output)}>Prepare a question for Ask</button>
+      {done ? <><div className="decision-note">{output}</div><p>{gap >= 0 ? task.steps[gap] : "Who could check the evidence with you and help decide what to do next?"}</p><div className="guide-actions">
+        <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(output); setCopied("Your note is ready to paste."); } catch { setCopied("Select the note above and copy it."); } }}>Copy note</button>
+        <button type="button" onClick={() => setReview("Review this " + task.output.toLowerCase().replace(/^an? /,"") + ". What’s working well? What might I be assuming, and what would you suggest I try next?\n\n" + output)}>Prepare a question for Ask</button>
         <button type="button" onClick={() => { setReview(""); go(0); }}>Edit my note</button></div><p role="status">{copied}</p></>
       : <><p className="meta">Step {step + 1} of {task.steps.length}</p><label htmlFor="decision-note">{task.steps[step]}</label>
         <textarea id="decision-note" rows={4} maxLength={520} value={notes[step]} onChange={e => setNotes(notes.map((n,i) => i === step ? e.target.value : n))} />

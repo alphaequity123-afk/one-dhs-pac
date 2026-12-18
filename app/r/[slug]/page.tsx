@@ -73,15 +73,13 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
   const engagementContext = /community|co.design|engagement|consultation/i.test(resource.title + " " + resource.summary + " " + resource.body) ? <EngagementContext compact /> : null;
-  const pills = <div>
-    <span className="pill">{kindLabel(resource.kind)}</span>
-    {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
-    {resource.outcome_title ? <span className="pill">{resource.outcome_title}</span> : null}
-    {resource.origin_unit === "dsd" ? <span className="pill">From the Disability Services Division</span> : null}
-    {resource.audience.map(a => <span className="pill" key={a}>{a}</span>)}
-  </div>;
+  const resourceDetails = <p className="meta">
+    {[kindLabel(resource.kind), resource.tier && tierLabel(resource.tier), resource.outcome_title,
+      resource.origin_unit === "dsd" && "From the Disability Services Division",
+      resource.audience.length > 0 && `For ${resource.audience.join(", ")}`].filter(Boolean).join(" · ")}
+  </p>;
   const trainingHref = trainingResourceHref(resource.legacy_id, trainings());
-  const trainingLink = trainingHref && <Link className="button" href={trainingHref}>Open the interactive training</Link>;
+  const trainingLink = trainingHref && <Link className="button" href={trainingHref}>Try the training</Link>;
   const ownerLink = <>{resource.slug === "div-a11-white-supremacy-culture" ? <p><Link href="/learn/leadership/development/organizational-culture-dsd">Explore a DSD practice conversation</Link></p> : null}<p><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // Authored parts keep their own teaching, transcript and sources.
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
@@ -103,7 +101,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {learningContext}
       <details className={styles.tools}>
         <summary>Downloads, sharing and course tools</summary>
-        {downloads}{ownerLink}{pills}
+        {downloads}{ownerLink}{resourceDetails}
       </details>
       {engagementContext}
     </>;
@@ -162,7 +160,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       </details>}
       <details className="transcript">
         <summary>Downloads and other tools</summary>
-        {downloads}{ownerLink}{trainingLink}{pills}{practice}{applied}
+        {downloads}{ownerLink}{trainingLink}{resourceDetails}{practice}{applied}
       </details>
     </div>;
   }
@@ -185,7 +183,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         {toolkitLesson && <> › <Link href={DHS_EQUITY_TOOLKIT + sequenceQuery}>Course</Link></>}
       </nav>
       <h1>{resource.title}</h1>
-      {position >= 0 && <p className="eyebrow">Lesson {position+1} of {lessons.length}</p>}
+      {position >= 0 && <p className="meta">Lesson {position+1} of {lessons.length}</p>}
       {resource.summary && <p className="reading">{resource.summary}</p>}
       {toolkitLesson && learningContext}
       {toolkitLesson || !lessons.length ? reading : null}
@@ -194,7 +192,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         {next ? <Link className="button" href={`/r/${next.slug}${sequenceQuery}`}>
           {toolkitHome ? "Start course" : "Next lesson"} · {sentenceCase(withoutRetiredLabels(next.title))}
         </Link> : <Link className="button" href="/learn/equity-toolkit/practice#try-a-practice-decision">Try a practice decision</Link>}
-        {next && <Link href="/learn/equity-toolkit/practice#try-a-practice-decision">Optional practice</Link>}
+        {next && <Link href="/learn/equity-toolkit/practice#try-a-practice-decision">Try an example</Link>}
         {toolkitHome && <a href="/learn/equity-toolkit/practice?guide=reminders#try-a-practice-decision">Show me how to compare reminder options</a>}
       </nav>
       {toolkitHome && learningContext}
@@ -213,10 +211,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <details className="transcript">
         <summary>Sources, downloads and tools</summary>
         <ResourceSources references={resourceReferences(resource)} />
-        {engagementContext}{downloads}{ownerLink}{pills}
+        {engagementContext}{downloads}{ownerLink}{resourceDetails}
       </details>
       <details className="transcript">
-        <summary>More practice and reflection</summary>
+        <summary>Try this in your work</summary>
         <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} />
         {practice}{applied}
       </details>
@@ -225,7 +223,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const courseEntry = !community && (resource.kind === "course" || resource.kind === "lesson");
   const firstLesson = resource.kind === "course" ? children[0] : null;
   const showReading = paragraphs.length > 0 && resource.body.trim() !== resource.summary.trim();
-  const tools = <>{pills}{downloads}{ownerLink}{!courseEntry && trainingLink}</>;
+  const tools = <>{resourceDetails}{downloads}{ownerLink}{!courseEntry && trainingLink}</>;
   return <div className="shell">
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}

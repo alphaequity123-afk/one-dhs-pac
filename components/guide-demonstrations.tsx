@@ -6,7 +6,7 @@ import { currentUnit } from "@/lib/unit";
 export function GuideDemonstrations() {
   return <section aria-labelledby="demonstrations-title">
     <h2 id="demonstrations-title">See the steps in action</h2>
-    <p>These short screen demonstrations show how to find a pathway, move into practice and return to your work. They use the application with fictional examples and skip the time you would spend studying or preparing your notes.</p>
+    <p>Watch a fictional example of finding a learning pathway and trying it at work. Pause whenever you’d like time to think or take notes.</p>
     <p>Geffen narrates each demonstration, accompanied by the familiar individual learning guides and matching English captions. Use the player to pause or revisit a step, or open the written steps below it.</p>
     <FullTutorial appName={currentUnit().short} />
     <nav aria-label="Choose a demonstration"><ul>{demonstrations.map(d => <li key={d.id}><a href={`#demo-${d.id}`}>{d.title}</a> <span className="meta">· {d.durationLabel}</span></li>)}</ul></nav>

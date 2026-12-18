@@ -39,12 +39,12 @@ export function ScenarioLens({ family, program, children }: { family: string; pr
 export function WorkLens() {
   const { lens, unit, change, practice } = useWorkLens();
   const id = useId();
-  return <fieldset className="work-lens"><legend>Your work context <small>(optional)</small></legend>
+  return <fieldset className="work-lens"><legend>What kind of work do you do? <small>(optional)</small></legend>
     <div><label>Job family<select value={lens.family} onChange={e => change({ ...lens, family: e.target.value })}>
       <option value="">All staff</option>{JOB_FAMILIES.map(f => <option key={f.id} value={f.id}>{f.title}</option>)}
     </select></label>
     <label>Program or service<input list={id} maxLength={100} value={lens.program} placeholder="Across programs" onChange={e => change({ ...lens, program: e.target.value })} /></label>
     <datalist id={id}>{PROGRAMS[unit].map(name => <option key={name} value={name} />)}</datalist></div>
-    <small>{practice ? "Ask uses this context for the practice scenario. Change either choice if it helps." : "Choose or type a program name. Ask uses these choices in this tab. You can change them for each question."}</small>
+    <small>{practice ? "Try a different role or program to see how it might change the advice." : "Ask uses these choices to tailor the answer. You can change them in this tab before each question."}</small>
   </fieldset>;
 }

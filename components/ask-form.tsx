@@ -13,6 +13,7 @@ import "./ask-chat.css";
 import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
+const ANSWER_INTERRUPTED = "Ask couldn’t finish the answer. Your question is still here. Try again in a moment.";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null; openAccessUrl?: string | null };
 type Related = { slug: string; title: string };
@@ -98,7 +99,7 @@ export function AskForm({
   }
   function speechError() {
     setReading(null);
-    setActionNote({ turn: speakingTurn.current, text: "Audio couldn’t start. Select Read aloud to try again." });
+    setActionNote({ turn: speakingTurn.current, text: "Audio didn’t play. You can read the answer here or select Read aloud to try again." });
   }
   function prepareSpeaker() {
     if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, speechError, "john", () => setActionNote(null));
@@ -115,7 +116,7 @@ export function AskForm({
     speakingTurn.current = i;
     try {
       prepareSpeaker();
-      setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+      setActionNote({ turn: i, text: "John’s audio is loading. You can read the answer now." });
       setReading(i);
       void speaker.current!.speak(text).catch(speechError);
     } catch { speechError(); }
@@ -144,7 +145,7 @@ export function AskForm({
     if (reviewDraft) {
       const draft = readAskReviewDraft(reviewDraft);
       if (draft) { setQuestion(draft.question); if (draft.attachment) setAttachment(draft.attachment); }
-      else setError("The review draft could not be opened. Return to your work and try again.");
+      else setError("Your draft didn’t open. Go back to your work and try sending it to Ask again.");
     } else if (pending) { pendingSubmit.current = pending; setQuestion(pending); }
   }, [compact, reviewBeforeSend]);
   useEffect(() => {
@@ -160,11 +161,11 @@ export function AskForm({
     nextSpeech.current = false;
     const q = question.trim();
     if (busy) return;
-    if (!q) { setError(inNavigator ? "What would you like to ask about this situation?" : "Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
+    if (!q) { setError(inNavigator ? "What would you like to ask about this situation?" : "What would you like to ask?"); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     listener.current?.pause(); setDictating(false); stopReading();
     const contextKey = JSON.stringify([lens.family, lens.program.trim(), decisionId]);
     if (walkthroughRequested) {
-      const answer = "Try a fictional decision about sending service reminders by text or mail. The guide walks you through each choice and its effects.";
+      const answer = "Would you send a service reminder by text or by mail? In this fictional example, consider what each option means for the person receiving it.";
       setTurns([...turns, { contextKey, question: q, answer, citations: [], outcome: "walkthrough", navigation: [toolkitWalkthrough] }]);
       setQuestion("");
       setError("");
@@ -173,7 +174,7 @@ export function AskForm({
       return;
     }
     const startingPoint = !file && !attachment && !turns.length ? decisionForQuestion(q)?.first : undefined;
-    setBusy(true); setError(""); setStatus(startingPoint ? "While Ask checks the sources: " + startingPoint : file && !attachment ? "Reading your attachment…" : "Thinking…");
+    setBusy(true); setError(""); setStatus(startingPoint ? "While Ask checks the sources, here’s a place to start. " + startingPoint : file && !attachment ? "Reading your attachment…" : "Preparing your answer…");
     const version = speechVersion.current;
     let finalAnswer = "";
     const earlier = turns;
@@ -187,22 +188,22 @@ export function AskForm({
     try {
       let material = attachment;
       if (file && !material) {
-        if (file.size > 20 * 1024 * 1024 || !file.size) throw new Error("Choose a nonempty file no larger than 20 MB.");
+        if (file.size > 20 * 1024 * 1024 || !file.size) throw new Error("Choose a file with text, up to 20 MB.");
         const body = new FormData(); body.append("file", file);
         const read = await fetch("/api/ask-attachment?for=ask", { method: "POST", body, signal: controller.signal });
         const data = await read.json().catch(() => ({}));
-        if (!read.ok || typeof data.source?.text !== "string" || !data.source.text.trim()) throw new Error(data.error || "The attachment could not be read. Try another file.");
+        if (!read.ok || typeof data.source?.text !== "string" || !data.source.text.trim()) throw new Error(data.error || "Ask couldn’t read that file. Try a copy with selectable text.");
         material = { title: data.source.title, text: data.source.text, ...(data.note ? { note: data.note } : {}) };
         setAttachment(material);
         currentAttachment = material;
-        setStatus("Attachment read. Preparing your answer…");
+        setStatus("Preparing an answer using your attachment…");
       }
       const screen = screenContext ?? (workspace ? undefined : captureScreen());
       const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
         body: JSON.stringify({ question: q, family: lens.family, program: lens.program.trim(), decisionId, history: relevantHistory.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "An answer could not be completed. Please try again.");
+        throw new Error(data.error || ANSWER_INTERRUPTED);
       }
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -210,10 +211,10 @@ export function AskForm({
       const handle = (line: string) => {
         if (!line.trim()) return;
         const event = JSON.parse(line);
-        if (event.type === "text") { if (!written && startingPoint) setStatus("Writing the answer…"); written += event.delta; show(visibleWhileWriting(written)); }
+        if (event.type === "text") { if (!written && startingPoint) setStatus("Writing your answer…"); written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
         else if (event.type === "done") { finished = true; finalAnswer = event.answer; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
-        else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
+        else if (event.type === "error") throw new Error(event.error || ANSWER_INTERRUPTED);
       };
       for (;;) {
         const { done, value } = await reader.read();
@@ -223,9 +224,9 @@ export function AskForm({
         while ((at = pending.indexOf("\n")) >= 0) { handle(pending.slice(0, at)); pending = pending.slice(at + 1); }
       }
       if (pending.trim()) handle(pending);
-      if (!finished) throw new Error("An answer could not be completed. Please try again.");
+      if (!finished) throw new Error(ANSWER_INTERRUPTED);
       setQuestion("");
-      setStatus("Answer ready.");
+      setStatus("Your answer is ready.");
       if (readOnCompletion && version === speechVersion.current && finalAnswer.trim()) {
         startReading(finalAnswer, earlier.length);
       }
@@ -233,9 +234,9 @@ export function AskForm({
       speaker.current?.stop();
       setTurns(earlier);
       setStatus("");
-      if (controller.signal.aborted) setError("The answer took too long to complete. Your question is still here so you can try again.");
-      else if (inNavigator && e instanceof TypeError) setError("Ask couldn’t connect. Your question is still here. Please try again in a moment.");
-      else setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again.");
+      if (controller.signal.aborted) setError("Ask ran out of time. Your question is still here. You can try again or ask about one part at a time.");
+      else if (e instanceof TypeError) setError("Ask couldn’t connect. Your question is still here. Please try again in a moment.");
+      else setError(e instanceof Error && !(e instanceof SyntaxError) ? e.message : ANSWER_INTERRUPTED);
     }
     finally {
       clearTimeout(timeout); setBusy(false);
@@ -251,8 +252,8 @@ export function AskForm({
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
-    try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Copied" }); }
-    catch { setActionNote({ turn: i, text: "Copy isn't available here" }); }
+    try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Answer copied." }); }
+    catch { setActionNote({ turn: i, text: "Select the text you’d like to keep and copy it manually." }); }
   }
   async function shareAnswer(turn: Turn, i: number) {
     const text = answerAsText(turn);
@@ -260,8 +261,8 @@ export function AskForm({
       try { await navigator.share({ title: turn.question, text }); setActionNote(null); return; }
       catch (e) { if (e instanceof DOMException && e.name === "AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(text); setActionNote({ turn: i, text: "Copied" }); }
-    catch { setActionNote({ turn: i, text: "Share isn't available here" }); }
+    try { await navigator.clipboard.writeText(text); setActionNote({ turn: i, text: "Answer copied." }); }
+    catch { setActionNote({ turn: i, text: "Select and copy the text you’d like to share." }); }
   }
 
   /** Choosing a suggested question asks it straight away, keeping the conversation. */
@@ -274,10 +275,10 @@ export function AskForm({
 
   function bringFeedback(turn: Turn) {
     if (!returnTarget) return;
-    if (!turn.answer.trim() || turn.answer.length > 12000) { setError("This answer is too long to carry back. Copy the parts you want to use."); return; }
+    if (!turn.answer.trim() || turn.answer.length > 12000) { setError("This answer is too long to take back to your work. Copy the parts you’d like to use."); return; }
     const sources = turn.citations.slice(0, MAX_ASK_FEEDBACK_SOURCES).filter(citation => /^[a-z0-9][a-z0-9-]{0,199}$/i.test(citation.slug)).map(citation => ({ n: citation.n, title: citation.parentTitle ? `${citation.parentTitle} — ${citation.title}` : citation.title, slug: citation.slug, ...(isEquityPolicyCitation(citation.slug) ? { sourceUrl: askCitationHref(citation) } : {}) }));
     try { sessionStorage.setItem(askFeedbackKey(returnTarget.kind, returnTarget.id), JSON.stringify({ text: turn.answer, sources })); }
-    catch { setError("This browser could not carry the feedback back. Copy the parts you want to use."); return; }
+    catch { setError("Your browser couldn’t save this feedback. Copy the parts you’d like to take back to your work."); return; }
     window.location.assign(returnTarget.href);
   }
 
@@ -300,14 +301,14 @@ export function AskForm({
       <WorkLens />
     </details> : <WorkLens />}
     {live && <div className="ask-live-entry">
-      <button type="button" aria-expanded={voiceOpen} aria-controls="ask-live-panel" onClick={() => { listener.current?.pause(); setDictating(false); stopReading(); setVoiceOpen(!voiceOpen); }}>{voiceOpen ? "Close live mode" : "Talk it through"}</button>
+      <button type="button" aria-expanded={voiceOpen} aria-controls="ask-live-panel" onClick={() => { listener.current?.pause(); setDictating(false); stopReading(); setVoiceOpen(!voiceOpen); }}>{voiceOpen ? "Close voice conversation" : "Talk it through"}</button>
       <div id="ask-live-panel" hidden={!voiceOpen}>{voiceOpen && <AskVoice origin={liveOrigin} onWrite={(draft) => { if (draft.trim()) setQuestion(draft.slice(0, 2000)); requestAnimationFrame(() => form.current?.querySelector("textarea")?.focus()); }} />}</div>
     </div>}
     <form ref={form} onSubmit={submit} className="ask-composer">
-      <label htmlFor="ask-question" className="ask-sr">{inNavigator ? "What would you like to talk through?" : "Ask anything"}</label>
+      <label htmlFor="ask-question" className="ask-sr">{inNavigator ? "What would you like to talk through?" : "What would you like to ask?"}</label>
       <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
         aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
-        placeholder={dictating ? "Listening…" : workspace ? "Describe a question or decision. Leave out names and case details." : inNavigator ? "What would you like to talk through? Leave out names and case details." : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
+        placeholder={dictating ? "Listening…" : workspace ? "What decision are you considering? Leave out names and case details." : inNavigator ? "What would you like to talk through? Leave out names and case details." : compact ? "Ask about this page. Leave out names and case details." : "What would you like to ask? Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); armSpeech(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
         {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
@@ -342,7 +343,7 @@ export function AskForm({
           <p className="ask-you" id={`answer-${i}`} tabIndex={-1}>{turn.question}{turn.attachmentTitle ? <span className="ask-attached">{clip} {turn.attachmentTitle}</span> : null}</p>
           <div className="ask-reply">
             {turn.answer ? <AnswerText text={turn.answer} turn={i}
-              resources={turn.citations.map(c => ({ href: askCitationHref(c), title: c.title }))} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
+              resources={turn.citations.map(c => ({ href: askCitationHref(c), title: c.title }))} /> : <p className="ask-thinking">{status || "Preparing your answer…"}</p>}
             {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
             {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
               <button type="button" className="ask-icon ask-read" aria-pressed={reading === i} aria-label={reading === i ? "Stop reading aloud" : "Read aloud"} title={reading === i ? "Stop" : "Read aloud"} onClick={() => readAloud(turn, i)}>{reading === i ? stopIcon : speakerIcon}</button>
@@ -353,16 +354,16 @@ export function AskForm({
             </div> : null}
             {!writing && decisionForQuestion(turn.question, decisionId) && <p><Link href={"/decisions/" + decisionForQuestion(turn.question, decisionId)!.id}>Walk me through this decision</Link></p>}
             {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
-              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommend</span> : null}{f}</button>)}</div> : null}
+              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{f}</button>)}</div> : null}
             {turn.navigation?.length ? <ul className="ask-links" aria-label="Guides">{turn.navigation.map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}
             {turn.citations.length ? <section className="ask-sources" aria-label="Sources"><h3>Sources</h3><ul>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1}>
               {isResearchCitation(c)
                 ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.title.replace(/^Research:\s*/, "")}</a> (research){c.parentTitle ? <> · {c.parentTitle}</> : null}{/^https:\/\//.test(c.openAccessUrl ?? "") ? <> · <a href={c.openAccessUrl!} target="_blank" rel="noopener noreferrer" aria-label={`Open access full text: ${c.title.replace(/^Research:\s*/, "")}`}>Open access</a></> : null}</>
                 : <><Link href={askCitationHref(c)}>{c.parentTitle ? `${c.parentTitle} › ` : ""}{isWebCitation(c) ? c.title.replace(/^Web:\s*/, "") : c.title}</Link>{isWebCitation(c) ? " (web)" : null}</>}
-              {c.sourceUrl && !isEquityPolicyCitation(c.slug) && !isWebCitation(c) && !isResearchCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>original</a></> : null}
-              <details><summary>Supporting excerpt</summary><blockquote>{c.excerpt}</blockquote></details>
+              {c.sourceUrl && !isEquityPolicyCitation(c.slug) && !isWebCitation(c) && !isResearchCitation(c) ? <> · <a href={c.sourceUrl} rel="noreferrer" aria-label={`Original source: ${c.title}`}>Original source</a></> : null}
+              <details><summary>Read the passage</summary><blockquote>{c.excerpt}</blockquote></details>
             </li>)}</ul></section> : null}
-            {turn.related?.length ? <details className="ask-sources"><summary>Read next</summary><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></details> : null}
+            {turn.related?.length ? <details className="ask-sources"><summary>You might also find these helpful</summary><ul>{turn.related.map(r => <li key={r.slug}><Link href={`/r/${r.slug}`}>{r.title}</Link></li>)}</ul></details> : null}
           </div>
         </article>;
       })}

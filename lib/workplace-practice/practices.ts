@@ -29,7 +29,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Make a meeting usable",
     anchor: "Inclusive team culture · who takes part in a decision",
     situation:
-      "Illustrative situation: In your team meetings the same three people do most of the talking. A newer colleague has spoken twice in two months. Someone suggests a round-robin so everyone has to contribute, and the room likes the idea.",
+      "Consider this fictional example. In your team meetings the same three people do most of the talking. A newer colleague has spoken twice in two months. Someone suggests a round-robin so everyone has to contribute, and the room likes the idea.",
     choices: [
       {
         text: "Introduce the round-robin, so everyone is heard.",
@@ -68,7 +68,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Examine a hiring judgment",
     anchor: "Equitable workforce practices · fair hiring panels",
     situation:
-      "Illustrative situation: After interviews, a panel member says the strongest candidate on paper \"would not be a good culture fit\" and could not give an example when asked. Another panel member agrees. You are the chair and you are running late.",
+      "Consider this fictional example. After interviews, a panel member says the strongest candidate on paper \"would not be a good culture fit\" and could not give an example when asked. Another panel member agrees. You are the chair and you are running late.",
     choices: [
       {
         text: "Accept it: panel members are entitled to an overall impression.",
@@ -107,7 +107,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Respond to an accommodation request",
     anchor: "Workforce development · disability inclusion at work",
     situation:
-      "Illustrative situation: A staff member asks to move a recurring 8am meeting because of a medical appointment pattern. They do not explain further. Your first thought is that the team settled on 8am after a long discussion and that reopening it will be unpopular.",
+      "Consider this fictional example. A staff member asks to move a recurring 8am meeting because of a medical appointment pattern. They do not explain further. Your first thought is that the team settled on 8am after a long discussion and that reopening it will be unpopular.",
     choices: [
       {
         text: "Ask what the medical situation is, so you can judge the request properly.",
@@ -146,7 +146,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Decide who gets the visible work",
     anchor: "Workforce development · who is being developed",
     situation:
-      "Illustrative situation: A high-profile project needs a lead. You think of the same two people you always think of, because they are reliable and you are under pressure. A third colleague has asked twice for stretch work and you have not had anything suitable.",
+      "Consider this fictional example. A high-profile project needs a lead. You think of the same two people you always think of, because they are reliable and you are under pressure. A third colleague has asked twice for stretch work and you have not had anything suitable.",
     choices: [
       {
         text: "Give it to one of the reliable two: the project matters too much to use as development.",
@@ -185,7 +185,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Examine what \"not ready yet\" rests on",
     anchor: "Workforce development · promotion and progression",
     situation:
-      "Illustrative situation: In a calibration discussion, a colleague is described as \"not quite ready\" for the next level. Asked why, the manager says they have not yet demonstrated enough leadership presence. Two people nod. The meeting is over in ten minutes.",
+      "Consider this fictional example. In a calibration discussion, a colleague is described as \"not quite ready\" for the next level. Asked why, the manager says they have not yet demonstrated enough leadership presence. Two people nod. The meeting is over in ten minutes.",
     choices: [
       {
         text: "Accept it. Presence is hard to define but experienced managers know it when they see it.",
@@ -224,7 +224,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Check the meaning before giving feedback",
     anchor: "Inclusive team culture · feedback that helps the next attempt",
     situation:
-      "Illustrative situation: A colleague's written updates are blunter than the team's usual style, and two people have mentioned it. You are about to say their tone comes across as abrupt and they should soften it.",
+      "Consider this fictional example. A colleague's written updates are blunter than the team's usual style, and two people have mentioned it. You are about to say their tone comes across as abrupt and they should soften it.",
     choices: [
       {
         text: "Give the feedback as planned: tone matters and they should know how they land.",
@@ -263,7 +263,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Look beyond an equal task count",
     anchor: "Equitable workforce practices · how work is distributed",
     situation:
-      "Illustrative situation: Your team's case counts are even, so workload looks fair. One colleague is also the one people bring their difficult conversations to, interprets informally for Spanish-speaking families, and sits on two staff groups. None of it is in the count.",
+      "Consider this fictional example. Your team's case counts are even, so workload looks fair. One colleague is also the one people bring their difficult conversations to, interprets informally for Spanish-speaking families, and sits on two staff groups. None of it is in the count.",
     choices: [
       {
         text: "Keep the counts as they are: everyone takes on extra, it evens out.",
@@ -302,7 +302,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Turn employee voice into a response",
     anchor: "Inclusive team culture · acting on what people tell you",
     situation:
-      "Illustrative situation: A staff listening session produced twenty comments. Fifteen were about one process. Three months later nothing has changed, and the next session has been scheduled. Someone suggests opening it by thanking people for their honesty.",
+      "Consider this fictional example. A staff listening session produced twenty comments. Fifteen were about one process. Three months later nothing has changed, and the next session has been scheduled. Someone suggests opening it by thanking people for their honesty.",
     choices: [
       {
         text: "Run the session as planned and thank people for their honesty.",
@@ -341,7 +341,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Respond to the substance of a concern",
     anchor: "Inclusive team culture · how a concern is received",
     situation:
-      "Illustrative situation: A colleague says a new process will make things harder for families who do not have reliable internet. They raise it in a way that sounds frustrated. Two people in the room respond to the frustration and the meeting moves on.",
+      "Consider this fictional example. A colleague says a new process will make things harder for families who do not have reliable internet. They raise it in a way that sounds frustrated. Two people in the room respond to the frustration and the meeting moves on.",
     choices: [
       {
         text: "Address the tone first: the point will land better if it is made calmly.",
@@ -380,7 +380,7 @@ export const WORKPLACE_PRACTICES: PracticeMoment[] = [
     subject: "Connect your work to the people affected",
     anchor: "Community partnership and engagement · acting on what is heard",
     situation:
-      "Illustrative situation: You are redesigning a form. Someone proposes asking two community organizations to review the draft next week. Neither has been involved before and there is no budget line for their time.",
+      "Consider this fictional example. You are redesigning a form. Someone proposes asking two community organizations to review the draft next week. Neither has been involved before and there is no budget line for their time.",
     choices: [
       {
         text: "Send the draft and ask for comments by Friday, since it is only a short review.",

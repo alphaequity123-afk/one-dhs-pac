@@ -63,7 +63,6 @@ export default function RecurringPattern({unit}: {unit: UnitId}) {
     setMessage("Your meeting note is ready to download.");
   }
   return <section id="why-does-this-keep-happening" aria-labelledby="pattern-title" className={s.exercise}>
-    <p className={s.kicker}>{agency} · Team practice</p>
     <h2 id="pattern-title">Why does this keep happening?</h2>
     <p>Use this when your team has already raised a missed agreement and it happens again. Trace what happens from one decision to the next. Then choose one step your team can change.</p>
     <div className={s.example}>

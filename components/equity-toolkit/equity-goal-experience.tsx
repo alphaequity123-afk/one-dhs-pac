@@ -165,10 +165,10 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
         <p style={paragraph}>{goal.summary}</p>
         <details style={{ marginTop: 14, padding: "4px 12px", borderRadius: 6, background: "#f1f5f8" }}>
           <summary style={{ cursor: "pointer", padding: "8px 0", fontWeight: 700 }}>Explore this goal</summary>
-          <p style={paragraph}><strong>In practice:</strong> {goal.example}</p>
+          <p style={paragraph}>{goal.example}</p>
           <ul style={{ paddingLeft: 24 }}>{goal.questions.map(question => <li key={question} style={{ margin: "8px 0" }}>{question}</li>)}</ul>
           <p style={paragraph}><strong>Anti-racism in practice:</strong> {goal.antiRacism}</p>
-          <p style={paragraph}><strong>A useful working output:</strong> {goal.output}</p>
+          <p style={paragraph}>{goal.output}</p>
         </details>
       </article>)}
     </section>
@@ -194,20 +194,20 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
       <details style={{ margin: "16px 0" }}><summary style={{ cursor: "pointer", fontWeight: 700, padding: "8px 0" }}>Institutional structures: look beyond an individual interaction</summary>
         <p style={paragraph}>An interaction may reveal a barrier, but the cause can also lie in a requirement, a deadline, access to information or the way decisions are authorized. A uniform rule can have different effects when people have unequal access to time, money, language support or established networks. Examine both the immediate experience and the routine that shapes it.</p>
         <p style={paragraph}>For example, training staff to explain a complex application may improve an interaction while leaving its burden intact. Reviewing which steps are necessary, who can change them and how alternatives affect people addresses the institutional process. Useful action can combine learning, an authorized change and feedback from people who use the process.</p>
-        <p style={paragraph}><strong>Try it:</strong> Choose one requirement in your selected goal. Describe its intended purpose, who carries its burden, the evidence you need and the role with authority to change it.</p>
+        <p style={paragraph}>Think of one requirement. What is it meant to accomplish? Who does the extra work, and what could you show the person who can change it?</p>
       </details>
       <details style={{ margin: "16px 0" }}><summary style={{ cursor: "pointer", fontWeight: 700, padding: "8px 0" }}>Tokenism: connect representation to influence and support</summary>
         <p style={paragraph}>Representation matters, but an invitation does not establish meaningful participation. People may be visible in a meeting, a campaign or an entry-level workforce while having little influence over priorities, resources or advancement. Tokenism can also place a disproportionate burden on someone expected to explain or represent an entire community.</p>
         <p style={paragraph}>Ask what participants can change, whether different perspectives can disagree safely, what support makes participation possible and how decisions will be reported back. In hiring and retention, consider opportunity and everyday treatment after recruitment. In communication, connect inclusive messages to usable information and responsive practice.</p>
-        <p style={paragraph}><strong>Try it:</strong> Before inviting input, state one decision that remains open and how contributors can affect it. Afterward, show what changed, what did not and why.</p>
+        <p style={paragraph}>Before you ask people to contribute, explain what they can still influence. Let them know afterward what changed, what stayed the same and why.</p>
       </details>
       <details style={{ margin: "16px 0" }}><summary style={{ cursor: "pointer", fontWeight: 700, padding: "8px 0" }}>Organizational culture: sustain change through everyday practice</summary>
         <p style={paragraph}>Stated values become credible through recurring choices: who gets time to learn, whose evidence is considered, who can pause a decision, and what happens when someone names a barrier. A training or policy statement is a starting point. Sustained change also needs resources, accountable roles, changed routines and opportunities to learn from effects.</p>
         <p style={paragraph}>The guide presents an organizational action continuum for examining patterns of exclusion, symbolic inclusion, structural change and sustained anti-racist practice. Different practices can show different patterns. Use it to ask better questions about a specific practice and its evidence; do not assign staff a label or infer their intercultural orientation.</p>
         <p style={paragraph}>The Intercultural Development Inventory (IDI) and the organizational continuum serve different purposes. This companion neither administers those instruments nor substitutes its reflection for qualified interpretation.</p>
-        <p style={paragraph}><strong>Try it:</strong> Compare a stated commitment with a recurring decision. Identify what support, authority and review would make the commitment more consistent in practice.</p>
+        <p style={paragraph}>Think of a commitment your team made. Where does it show up in everyday decisions? What support or authority would help the team follow through?</p>
       </details>
-      <p style={{ ...paragraph, fontSize: "0.9rem" }}><strong>Source attribution:</strong> Adapted for this work context from the <em>Anti-Racism Resource Guide</em>, sections on institutional and structural action, organizational culture, tokenism and the organizational action continuum. The guide cites Ed Schein (2004) on culture and attributes the continuum to Crossroads Ministry, adapted from Bailey Jackson and Rita Hardiman, developed further by Andrea Avazian and Ronice Branding, and adapted by Melia LaCour, PSESD. This is a synthesis of the source guide, not a new DHS policy or a validated organizational finding.</p>
+      <p style={{ ...paragraph, fontSize: "0.9rem" }}>Adapted for this work context from the <em>Anti-Racism Resource Guide</em>, sections on institutional and structural action, organizational culture, tokenism and the organizational action continuum. The guide cites Ed Schein (2004) on culture and attributes the continuum to Crossroads Ministry, adapted from Bailey Jackson and Rita Hardiman, developed further by Andrea Avazian and Ronice Branding, and adapted by Melia LaCour, PSESD. This is a synthesis of the source guide, not a new DHS policy or a validated organizational finding.</p>
     </section>
 
     <section ref={planner} tabIndex={-1} id="equity-work-plan" style={{ ...panel, background: "#f5f8fb", borderLeft: "5px solid #4667a5", scrollMarginTop: 24 }} aria-label="Manager and supervisor three-goal planner">

@@ -23,7 +23,7 @@ export default function NewcomerConversations({unit}:{unit:"dhs"|"dsd"}) {
   const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="one-"+unit+"-newcomer-conversation-plan.txt";document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus("Your conversation plan is ready to download.");
  }
  return <section className={s.guide} id="newcomer-conversations" aria-labelledby="newcomer-title">
- <p className={s.kicker}>{agency} · Team practice</p><h2 id="newcomer-title">Newcomer conversations guide</h2>
+ <h2 id="newcomer-title">Newcomer conversations guide</h2>
  <p>A new colleague has questions about how the work gets done. They also bring experience the team can use. Plan a conversation that makes room for both.</p>
  <div className={s.setup}><h3>Arrange time with each teammate</h3><p>Supervisors and team leads can make space during the workday for a short one-to-one with each colleague. Explain why you’re meeting and offer questions ahead of time. Choose partners for their roles and willingness. Each person chooses what to share. No one needs to speak for a group.</p>
  <label htmlFor="newcomer-format">How would you like to meet?</label><select id="newcomer-format" value={format} onChange={e=>setFormat(e.target.value)}><option value="">We’ll decide together</option>{formats.map(f=><option key={f}>{f}</option>)}</select></div>

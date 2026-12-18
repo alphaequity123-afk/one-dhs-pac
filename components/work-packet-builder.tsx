@@ -197,16 +197,15 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
 
             {piiWarning ? (
               <div className="pac-pii-warning" role="alert">
-                <strong>A quick check:</strong> {piiWarning}. You can take out client names, email addresses,
+                {piiWarning}. You can take out client names, email addresses,
                 or case identifiers before downloading or saving.
               </div>
             ) : null}
 
             {hasTribalContext ? (
               <div className="pac-pii-warning" role="status">
-                <strong>Tribal sovereignty referral:</strong> Any Tribal Nation consultation,
-                observance practice, or sovereignty question routes directly to the ADSA Tribal
-                Collective or DHS Office of Indian Policy.
+                For questions about Tribal Nation consultation, observances or sovereignty,
+                contact the ADSA Tribal Collective or DHS Office of Indian Policy directly.
               </div>
             ) : null}
 
@@ -262,8 +261,8 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
 
           {folio.length === 0 ? (
             <p>
-              You have no saved drafts yet. Build any work packet and choose{" "}
-              <strong>Save to My Work Folio</strong> to keep a private copy here.
+              You can keep a draft here. When you’re ready, choose{" "}
+              <strong>Save to My Work Folio</strong> to save your work.
             </p>
           ) : (
             folio.map((entry) => (
@@ -284,7 +283,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
                     id={`reflect-${entry.id}`}
                     rows={2}
                     value={entry.reflection}
-                    placeholder="Note what helped, what barrier showed up, or what to try next time..."
+                    placeholder="What helped? What got in the way? What would you try next time?"
                     onChange={(e) => updateReflection(entry.id, e.target.value)}
                   />
                 </div>

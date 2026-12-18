@@ -27,8 +27,8 @@ export default async function StaffScenario({ params }: Props) {
       <GuidedDecision task={scenario.task} example={scenario.situation} askQuestion={scenario.question}
         resources={policy ? <section className="scenario-source"><h2>Check the program source</h2>
           {resource && <p><Link href={"/r/" + cfssSummarySlug} target="_blank" rel="noreferrer">{resource.title} (opens in a new tab)</Link></p>}
-          {original ? <p><a href={original} target="_blank" rel="noreferrer">Read the original Minnesota DHS guidance (opens in a new tab)</a></p> : <p>Confirm the applicable instruction with the program owner.</p>}
-          <p>Check whether the source covers this notice. Record any details you still need before changing its wording.</p>
+          {original ? <p><a href={original} target="_blank" rel="noreferrer">Read the original Minnesota DHS guidance (opens in a new tab)</a></p> : <p>Ask the person responsible for the program which guidance applies.</p>}
+          <p>Does the guidance cover this notice? Jot down what you still need to confirm before you change the wording.</p>
         </section> : <section className="scenario-source"><h2>Prepare for the conversation</h2>
           <p>Try opening with “Where in the process are people getting stuck?” Give the colleague room to describe what they have heard.</p>
           <Link href="/understanding-into-action" target="_blank" rel="noreferrer">Explore listening and follow-through in Understanding into Action (opens in a new tab)</Link>

@@ -1,3 +1,3 @@
 export function Unavailable({ what }: { what: string }) {
-  return <div className="shell"><h1>{what} is temporarily unavailable</h1><div className="notice" role="status">Please try again later. If the problem continues, <a href="/support">open Help and Support</a>.</div></div>;
+  return <div className="shell"><h1>{what} isn’t available right now</h1><div className="notice" role="status">Try again later, or visit <a href="/support">Help and Support</a> if you need a hand.</div></div>;
 }

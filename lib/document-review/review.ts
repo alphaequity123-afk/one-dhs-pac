@@ -28,7 +28,7 @@ export function checkDraft(track: Track, sources: Evidence[], draft: z.infer<typ
     const source = sources.find(s => s.title === row?.source);
     const cited = row && source && normalize(row.quote) && normalize(source.text).includes(normalize(row.quote));
     const principle = EQUITY_PRINCIPLES.find(p => p.id === row?.principle);
-    if (!row || (row.kind !== "missing evidence" && !cited)) return { question: q.prompt, kind: "Missing evidence", explanation: "A supporting passage is needed for this question.", action: "Identify evidence with the program owner or people affected.", citation: "", principle: "" };
+    if (!row || (row.kind !== "missing evidence" && !cited)) return { question: q.prompt, kind: "Missing evidence", explanation: "The material doesn’t establish an answer to this question yet.", action: "Ask the program owner or people affected what evidence could help answer this question.", citation: "", principle: "" };
     return { question: q.prompt, kind: row.kind, explanation: row.explanation, action: row.action,
       citation: cited ? row.source + " — “" + row.quote + "”" : "",
       principle: principle ? principle.title + " — " + principle.source.url : "" };
@@ -36,5 +36,5 @@ export function checkDraft(track: Track, sources: Evidence[], draft: z.infer<typ
 }
 export function reportText(track: Track, rows: ReturnType<typeof checkDraft>) {
   return [tracks[track] + " — working draft", rubric(track).basis, ...rows.map(r =>
-    [r.question, r.kind, r.explanation, r.citation, r.principle, "Next step: " + r.action].filter(Boolean).join("\n"))].join("\n\n");
+    [r.question, r.kind, r.explanation, r.citation, r.principle, r.action].filter(Boolean).join("\n"))].join("\n\n");
 }

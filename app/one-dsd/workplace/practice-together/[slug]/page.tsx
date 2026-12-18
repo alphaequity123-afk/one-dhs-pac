@@ -39,10 +39,9 @@ export default async function PracticeSheetPage({ params }: { params: Promise<{ 
       </nav>
 
       <header>
-        <p className="eyebrow">Team sheet {sheet.number} of {PRACTICE_TOGETHER_SHEETS.length} · {sheet.category}</p>
         <h1>{sheet.title}</h1>
         <p>{sheet.purpose}</p>
-        <p className="meta"><strong>Who can use it:</strong> {sheet.audience} · <strong>Time:</strong> {sheet.time}</p>
+        <p className="meta">{sheet.audience} · {sheet.time}</p>
         <div className="downloads no-print" role="group" aria-label={`Print or download ${sheet.title}`}>
           <PrintButton />
           <a className="chip-button" href={docxHref} download aria-label={`Download ${sheet.title} as Word`}>Download Word</a>

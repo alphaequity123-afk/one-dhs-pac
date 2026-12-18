@@ -42,11 +42,11 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
   dsd: {
     unitName: "One DSD People, Access and Culture",
     shortName: "One DSD",
-    lead: "A welcoming start for new employees—and an orientation to how equity lives in everyday disability services work.",
+    lead: "Welcome to the Disability Services Division. Here are a few ways to get to know your team and find guidance for your first decisions.",
     equityIntro:
-      "In the Disability Services Division, equity is not a separate checklist. It shows up in how we write guidance, run assessments and waivers, listen to people with disabilities and families, and treat one another as colleagues.",
+      "As you learn about assessments and waivers, notice whose words shape a service plan. What would help a person with a disability and the people they choose to involve tell you what matters most?",
     missionAnchor:
-      "Every resource in One DSD is guided by one practical question: does this help us serve Minnesotans with disabilities fairly and work together with respect?",
+      "One DSD can help you think through how to serve Minnesotans with disabilities fairly and work with colleagues respectfully.",
     qrSrc: "/images/welcome/dsd-qr.svg",
     tourStep: {
       number: 2,
@@ -54,7 +54,7 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
       title: "Take the guided tour of One DSD",
       summary:
         "Visit the parts of One DSD that fit your work. Try a tool, find learning for your role or prepare for a conversation.",
-      actionLabel: "Open Take the tour",
+      actionLabel: "Take the tour",
       actionHref: "/walkthrough",
     },
     roleLinks: [
@@ -71,19 +71,19 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
       {
         label: "Minnesota Communities",
         href: "/minnesota-communities",
-        note: "Read one community brief relevant to your work as preparation—never as a profile of an individual.",
+        note: "A brief can help you prepare questions. Each person can tell you about their own experience.",
       },
     ],
     teamLinks: [
       {
         label: "Newcomer conversations (printable team sheet)",
         href: "/one-dsd/workplace/practice-together/newcomer-conversations",
-        note: "Short 15-minute conversations where a new employee meets each teammate, shares their strengths, and learns how the unit really works.",
+        note: "Spend 15 minutes together. Share something you enjoy doing well and ask how the team works through a question.",
       },
       {
         label: "Team agreement add-on (printable team sheet)",
         href: "/one-dsd/workplace/practice-together/team-agreement-addon",
-        note: "Revisit team norms whenever someone new joins so unwritten rules are named aloud.",
+        note: "Talk about how decisions are made and what you’d like to do differently together.",
       },
       {
         label: "Practice together as a team",
@@ -103,18 +103,18 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
   dhs: {
     unitName: "One DHS People, Access and Culture",
     shortName: "One DHS",
-    lead: "A welcoming start for new employees—and an orientation to how equity lives in everyday work across the Department of Human Services.",
+    lead: "Welcome to the Department of Human Services. Get to know your colleagues and find help with a question from your new role.",
     equityIntro:
-      "Across the Department of Human Services, equity is part of how we fulfill our public mission. It shows up in how we design policies and programs, communicate with Minnesotans, collaborate across divisions, and welcome new colleagues.",
+      "You’ll see equity at work in the notices you write, the services you help shape and the way your team welcomes someone new. Which of those decisions will you help make?",
     missionAnchor:
-      "Every resource in One DHS is open to every employee with no sign-in, grounded in the DHS Equity Policy and one practical question: does this help us serve Minnesotans fairly and work together with respect?",
+      "One DHS connects the DHS Equity Policy to practical questions about serving Minnesotans fairly and working together with respect.",
     qrSrc: "/images/welcome/dhs-qr.svg",
     tourStep: {
       number: 2,
       time: "4 minutes",
-      title: "Orient yourself to the five parts of One DHS",
+      title: "Find a tool for your next task",
       summary:
-        "See how the site is organized before you need it in a busy week: Your work (by job family and area), Tools for your work (practical guides), Communities (background preparation), Research and evidence (studies and policy summaries), and Ask (working through a question in plain language).",
+        "Planning a meeting or reviewing a notice? Look for a guide in Tools for your work. Communities can help you prepare questions, and Research and evidence can help you check a source.",
       actionLabel: "Open Tools for your work",
       actionHref: "/learn/tools",
     },
@@ -132,14 +132,14 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
       {
         label: "Minnesota Communities",
         href: "/library?collection=minnesota-communities",
-        note: "Read one community brief relevant to your work as preparation—never as a profile of an individual.",
+        note: "A brief can help you prepare questions. Each person can tell you about their own experience.",
       },
     ],
     teamLinks: [
       {
         label: "Newcomer conversations (printable team sheet)",
         href: "/one-dsd/workplace/practice-together/newcomer-conversations",
-        note: "Organization-neutral 15-minute conversations where a new employee meets each teammate, shares their strengths, and learns how the unit really works.",
+        note: "Spend 15 minutes together. Share something you enjoy doing well and ask how the team works through a question.",
       },
       {
         label: "Naming your team's unwritten rules",
@@ -172,9 +172,9 @@ export function newEmployeeSteps(unit: UnitKey): OnboardingStep[] {
     {
       number: 1,
       time: "5 minutes",
-      title: "Start with why equity lives in our work",
+      title: "See how equity shapes everyday decisions",
       summary:
-        "Listen to or read the program introduction. It explains what this program is, who it is for, and how equity connects directly to fair, effective public service—with no sign-in and no tracking.",
+        "The introduction connects the choices you make at work to the experience of the people you serve. You can read or listen at your own pace.",
       actionLabel: "Open Program introduction",
       actionHref: "/program-introduction",
     },
@@ -182,18 +182,18 @@ export function newEmployeeSteps(unit: UnitKey): OnboardingStep[] {
     {
       number: 3,
       time: "10 minutes",
-      title: "Connect to your role and the communities we serve",
+      title: "Explore your role",
       summary:
-        "Open Your work, select your job family (optional), and skim one resource or Minnesota Communities brief connected to your area so you see how the site supports real tasks.",
+        "In Your work, look for a role that sounds familiar. Choose one guide or community brief you’d like to discuss with a colleague.",
       actionLabel: "Open Your work",
       actionHref: "/work",
     },
     {
       number: 4,
       time: "Weeks 2–4",
-      title: "Have short newcomer conversations with your team",
+      title: "Get to know your teammates",
       summary:
-        "Use the printable Newcomer conversations sheet to meet each teammate for 15 minutes—sharing the strengths and perspectives you bring and asking how the work really gets done here.",
+        "Try a 15-minute conversation with a teammate. “What do you wish someone had explained in your first week?” The Newcomer conversations sheet has more ideas.",
       actionLabel: "Open Newcomer conversations",
       actionHref: "/one-dsd/workplace/practice-together/newcomer-conversations",
     },
@@ -204,40 +204,40 @@ export const SUPERVISOR_PHASES: SupervisorPhase[] = [
   {
     timing: "Before Day 1",
     title: "Prepare a welcoming, accessible start",
-    goal: "Remove avoidable friction before the new employee arrives so their first week builds trust and clarity.",
+    goal: "What would help your new colleague arrive knowing what to expect and whom to ask for help?",
     actions: [
-      "Check access and accommodation needs proactively—technology, captioning, workspace setup, or schedule clarity—without waiting for the employee to ask twice.",
-      "Pair the new employee with a peer buddy who is not their supervisor so they have an informal place to ask everyday questions.",
-      "Include the printable 1-page Day-1 Orientation Handout (Word or PDF) in the welcome email or Day-1 packet.",
+      "Share the schedule in advance. Ask privately what would help with access, including technology, captions, workspace or accommodations.",
+      "Introduce a teammate they can turn to with everyday questions, in addition to you.",
+      "Include the first-day handout in your welcome email or packet.",
     ],
   },
   {
     timing: "Week 1 (15 minutes)",
-    title: "Walk through the application together",
-    goal: "Model that using People, Access and Culture for real work questions is normal, practical, and supported—not extra homework.",
+    title: "Explore the site together",
+    goal: "Bring a question from your own work. You might say, “I’m planning a meeting. Could we look together at ways to include people who can’t attend?”",
     actions: [
-      "Open the application on a shared screen during a Week 1 check-in and open Program introduction together.",
-      "Show two places you actually use—for example, Your work, Minnesota Communities, or Ask—and explain that nothing is tracked or required.",
-      "Name two or three unwritten rules of the unit plainly (how decisions get made, how to flag a concern, how meetings run) so the newcomer does not have to guess.",
+      "Look at the program introduction together.",
+      "Show two places you use, such as Your work and Ask. Explain that staff choose what to explore and there’s no completion tracking.",
+      "Explain how meetings run, who makes decisions and how to raise a concern.",
     ],
   },
   {
     timing: "Weeks 2–4",
-    title: "Protect time for strengths-based newcomer conversations",
-    goal: "Help the new employee build equal-footing relationships across the team rather than relying only on the supervisor.",
+    title: "Make time for introductions",
+    goal: "Your new colleague has experience to share. Give everyone a chance to learn from each other.",
     actions: [
-      "Print or share the Newcomer conversations sheet with the team and protect 15 minutes on calendars for the newcomer to meet each existing member one-on-one.",
-      "Ask the newcomer what distinctive strengths, prior experiences, or ways of working they bring that the team should know about.",
-      "Spend 10 minutes in a regular team meeting revisiting your team's working norms so the new member helps shape how the group works together.",
+      "Share the Newcomer conversations sheet. Set aside 15 minutes for your new colleague to meet each teammate one on one.",
+      "“What have you learned in other roles that might help this team?”",
+      "Use ten minutes at your next team meeting to invite suggestions for how to work together.",
     ],
   },
   {
     timing: "Day 30 & Day 90",
-    title: "Check clarity, fairness, and belonging",
-    goal: "Catch small barriers early and connect onboarding to ongoing growth and fair workload.",
+    title: "Ask how the work is going",
+    goal: "Follow up on earlier requests. What’s working, and where could you offer more support or a chance to grow?",
     actions: [
-      "Ask plainly: \"What has been clear so far, and what still feels unwritten or confusing?\"",
-      "Ask plainly: \"Do you have the access, context, and support you need to do your best work?\"",
+      "“What has been clear so far, and what still feels unwritten or confusing?”",
+      "“Do you have the access, context, and support you need to do your best work?”",
       "Review workload, growth opportunities, and upcoming decisions using Onboarding and the first 90 days and Inclusive onboarding for new employees.",
     ],
   },
@@ -262,6 +262,6 @@ export const EXISTING_ONBOARDING_RESOURCES = [
   {
     title: "Employee life cycle as a system",
     href: "/r/employee-life-cycle-as-a-system",
-    note: "See how recruitment, onboarding, development, voice, and retention reinforce one another.",
+    note: "Consider how hiring, early support and chances to grow shape a colleague’s decision to stay.",
   },
 ];

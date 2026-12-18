@@ -12,26 +12,22 @@ export default async function GuidePage({ params }: { params: Promise<{id: strin
     <p className="crumbs"><Link href="/practice/disability">Disability services in practice</Link> › {guide.title}</p>
     <h1>{guide.title}</h1>
     <p className="guide-lede">{guide.summary}</p>
-    <p className="guide-for">For {guide.roles.toLowerCase()} · Illustrative practice</p>
+    <p className="guide-for">For {guide.roles.toLowerCase()}</p>
 
     <section className="guide-act reading" aria-labelledby="act-understand">
-      <p className="act-step">Step 1 — Understand</p>
       <h2 id="act-understand">Why it matters</h2>
       <p>{guide.principle}</p>
       <h3>Put it into practice</h3>
       <ol>{guide.actions.map(action => <li key={action}>{action}</li>)}</ol>
     </section>
 
-    <section className="guide-act" aria-labelledby="act-practice">
-      <p className="act-step">Step 2 — Work it through</p>
-      <h2 id="act-practice" className="act-heading">Try it on a situation</h2>
+    <div className="guide-act" id="act-practice">
       <DsdScenario guide={guide} />
-    </section>
+    </div>
 
     <section className="guide-act reading" aria-labelledby="act-take">
-      <p className="act-step">Step 3 — Take it with you</p>
       <h2 id="act-take">Sources and further support</h2>
-      <p>These sources support the guidance. The situation and suggested next steps were written for learning in One DSD.</p>
+      <p>This example was written for One DSD. Check the original guidance below before applying it to your work.</p>
       <ul className="list">{guide.sources.map(id => <li key={id}><a href={sources[id].url}>{sources[id].title}</a><p>{sources[id].use}</p></li>)}</ul>
       <ResourceDownloads slug={`dsd-practice-${guide.id}`} title={guide.title} noun="practice guide" share={`/practice/disability/${guide.id}`} />
     </section>

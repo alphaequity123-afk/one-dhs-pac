@@ -82,7 +82,7 @@ export type ProgramReflection = {
 export const PROGRAM_REFLECTION_STORAGE_KEY = "pac.livingProgramReflections.v1";
 
 export const CULTURAL_HUMILITY_FLOOR =
-  "Treat a cultural pattern as a question to check, never a label for a person. The person in front of you is the expert on their own life.";
+  "A person’s own experience is a good place to begin. When a cultural pattern seems familiar, what could you ask to see whether it fits here?";
 
 export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeConfig> = {
   "one-dhs": {
@@ -91,9 +91,9 @@ export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeC
     fullName: "One DHS People, Access and Culture",
     roleTitle: "Minnesota Department of Human Services",
     focusSummary:
-      "Connects staff, supervisors, and equity committees and teams across the Minnesota Department of Human Services to one developmental learning spine, realistic intercultural practice, and working draft tools.",
+      "Across the Minnesota Department of Human Services, staff, supervisors and equity teams can use these examples to practice a conversation or prepare a draft together.",
     agencyBoundaryNote:
-      "Where work crosses agency lines, confirm operational boundaries clearly across DHS, the Department of Children, Youth, and Families (DCYF), and Direct Care and Treatment (DCT).",
+      "When work involves more than one agency, check who is responsible at DHS, the Department of Children, Youth, and Families (DCYF) or Direct Care and Treatment (DCT).",
     equityBodiesLabel: "division equity committees and equity teams",
     learnHref: "/learn",
     workPacketsHref: "/work-packets",
@@ -105,9 +105,9 @@ export const PRACTITIONER_NODES: Record<"one-dhs" | "one-dsd", PractitionerNodeC
     fullName: "One DSD People, Access and Culture",
     roleTitle: "Disability Services Division",
     focusSummary:
-      "Rooted in Disability Services Division practice—HCBS waivers, 245D, MnCHOICES, DWRS, Olmstead, and person-centered planning—and shared with the rest of DHS.",
+      "The Disability Services Division brings examples from person-centered planning, HCBS waivers, 245D, MnCHOICES, DWRS and Olmstead to colleagues across DHS.",
     agencyBoundaryNote:
-      "Keep DSD waiver, licensing, and lead-agency responsibilities distinct from DCYF child and family programs and DCT direct-care operations, and route Tribal lead agency questions through formal Tribal consultation channels.",
+      "Check which waiver, licensing and lead agency responsibilities belong to DSD. DCYF handles child and family programs and DCT handles direct care operations. Follow formal Tribal consultation channels for Tribal lead agency questions.",
     equityBodiesLabel: "the DSD Equity Team and ADSA Equity Committee",
     learnHref: "/learn",
     workPacketsHref: "/work-packets",
@@ -124,27 +124,27 @@ export function getPractitionerNode(unitShort: string): PractitionerNodeConfig {
 export const SCENARIO_DOMAINS: Array<{ id: ScenarioDomainId; label: string; summary: string }> = [
   {
     id: "person-centered",
-    label: "Person-Centered Planning & Family Decision-Making",
+    label: "Planning with people and families",
     summary:
-      "Navigating individualist forms, collectivist family care, informed choice, and dignity around disability supports.",
+      "Explore who the person wants involved in decisions about disability supports.",
   },
   {
     id: "language-trust",
-    label: "Language Access, Plain Language & Public Trust",
+    label: "Language and trust",
     summary:
-      "Working across high- and low-context communication, qualified interpreters, and notices people can actually act on.",
+      "Try working with an interpreter or revising a notice so the reader can act on it.",
   },
   {
     id: "workplace-supervision",
-    label: "Supervision, Feedback & Everyday Workplace Culture",
+    label: "Teams and supervision",
     summary:
-      "Reading power distance accurately, surfacing quiet disagreement, and keeping protective assumptions from narrowing opportunity.",
+      "Consider how colleagues can raise a concern or ask for an opportunity.",
   },
   {
     id: "policy-subcultures",
-    label: "Policy, Rules & Organizational Subculture Handoffs",
+    label: "Policy and services",
     summary:
-      "Spotting ritual rules, bridging compliance and frontline subcultures, and closing the loop with communities.",
+      "Look at what happens when a policy reaches a team or a family.",
   },
 ];
 
@@ -153,20 +153,20 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-1",
     number: 1,
     label: "Grounding",
-    title: "See your own assumptions",
-    subtitle: "Notice the habits you bring to time, family and respect.",
+    title: "Notice an assumption",
+    subtitle: "Consider what feels familiar to you about time, family and respect.",
     startingPosture:
       "I try to be fair, but I'm not always sure where my assumptions show up.",
     humanReality:
-      "Most barriers aren't intended. They form when one familiar way quietly becomes the standard for everyone. Seeing your own habits brings steadier judgment, not guilt.",
+      "When someone looks to a relative before answering, you might wonder who’s making the decision. That glance alone leaves a lot open.",
     interculturalAnchor:
-      "Separate what you actually saw from the story you added to it.",
+      "What did you see? What did you add to it?",
     practicalTakeaway:
-      "Before your next quick conclusion, note what you saw, one other explanation and one question to ask.",
+      "At your next meeting, pause to consider another explanation. A question like “How would you like to talk this through?” may help.",
     stepForwardPrompt:
-      "You're ready for the next step when you can catch an assumption without getting defensive.",
+      "What would help you stay curious when someone corrects your first impression?",
     leadershipMove:
-      "Go first: name one of your own assumptions out loud, so others can do the same.",
+      "If you lead the meeting, you could start by sharing a time you had to reconsider your own interpretation.",
     recommendedPacketIds: ["intercultural-encounter", "meeting-access"],
     primaryDomain: "person-centered",
     knowledgePulls: [
@@ -178,19 +178,19 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
       },
       {
         title: "Cultural Humility in Everyday Public Service",
-        note: "Receiving correction with steadiness and treating community background as preparation, never a personal profile.",
+        note: "Practice hearing a correction and asking about someone’s own experience.",
         dhsHref: "/trainings/cultural-humility",
         dsdHref: "/learning/self-directed/index.html?course=F02",
       },
       {
         title: "Disability, Rights, Identity, and Belonging",
-        note: "Disability as part of a person's identity and culture, not only a need to be managed.",
+        note: "Explore what disability can mean for identity, culture and belonging.",
         dhsHref: "/learning/self-directed/index.html?course=F09",
         dsdHref: "/learning/self-directed/index.html?course=F09",
       },
       {
         title: "Minnesota Communities",
-        note: "Use historical and community context to ask better questions—never to predict an individual.",
+        note: "Use local history to prepare questions you’d like to ask.",
         dhsHref: "/library?collection=minnesota-communities",
         dsdHref: "/minnesota-communities",
       },
@@ -200,20 +200,20 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-2",
     number: 2,
     label: "Real encounters",
-    title: "Stay steady across difference",
-    subtitle: "Respectful conversations with families, interpreters, providers and colleagues.",
+    title: "Work through a conversation",
+    subtitle: "Try a conversation with a family, interpreter, provider or colleague.",
     startingPosture:
       "I know culture matters, but in tense moments I freeze, overcorrect or miss what's going on.",
     humanReality:
-      "Good intentions don't automatically carry across power, language and different ideas of family and independence. Practicing first gives you plain words when it counts.",
+      "A direct question can feel welcome to one person and rushed to someone else. That can be especially true when you have a say in the services they receive.",
     interculturalAnchor:
-      "Directness, power distance, and whether people decide alone or as a family.",
+      "How would they like to talk about their options? Who would they like involved?",
     practicalTakeaway:
-      "Try one scenario, then use the encounter prep sheet before your next important meeting.",
+      "Try one conversation here, then use the planning sheet to prepare for a meeting of your own.",
     stepForwardPrompt:
-      "You're ready for the next step when conversations feel steadier and you keep seeing the same barriers in forms and workflows.",
+      "What words would you like to have ready when a conversation gets difficult?",
     leadershipMove:
-      "Make room before the meeting: interpreters booked, materials readable, the quietest voice asked first.",
+      "If you’re organizing the meeting, ask about interpretation, accessible materials and ways people would like to contribute.",
     recommendedPacketIds: ["intercultural-encounter", "hard-conversation", "plain-language-notice"],
     primaryDomain: "language-trust",
     knowledgePulls: [
@@ -247,20 +247,20 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-3",
     number: 3,
     label: "Changing routines",
-    title: "Fix the routine, not just the moment",
-    subtitle: "Rework the notices, procedures and handoffs where barriers repeat.",
+    title: "Change a routine",
+    subtitle: "Revisit a form, a notice or a step that keeps causing trouble.",
     startingPosture:
       "My conversations go better, but the same problems keep showing up in our forms, notices and handoffs.",
     humanReality:
-      "Culture lives in daily routines. If a form puts the service ahead of the person's goal, empathy alone can't fix it. This step turns insight into a working draft.",
+      "Imagine a form that asks you to select a service before you’ve had a chance to hear what the person wants.",
     interculturalAnchor:
-      "Look for where a neutral-looking rule quietly puts the burden on some people.",
+      "What might change if the first question were about the person’s goals?",
     practicalTakeaway:
-      "Build one working draft: a policy walk-through, a notice rewrite or a listening plan.",
+      "You could draft a different opening question, revise a notice or plan how to ask people about the change.",
     stepForwardPrompt:
-      "You're ready for the next step when you're helping a team make these changes last.",
+      "Who could try the change and tell you what helped?",
     leadershipMove:
-      "Sponsor the fix, and credit the people who found the barrier.",
+      "If you lead the team, make time to test the idea. Ask the people who spotted the problem how they’d like their contribution acknowledged.",
     recommendedPacketIds: [
       "policy-walkthrough",
       "legislative-bill-analysis",
@@ -277,13 +277,13 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
       },
       {
         title: "Equity Analysis Toolkit",
-        note: "The course, then the tool: walk a real decision step by step, from the people it affects to the options.",
+        note: "Work through one decision, from the people it affects to the options you can offer.",
         dhsHref: "/courses/dhs-equity-analysis-toolkit",
         dsdHref: "/courses/dhs-equity-analysis-toolkit",
       },
       {
         title: "Plain Language as an Equity Practice",
-        note: "Notices and letters people can act on, then practice it on real DSD sentences.",
+        note: "Practice revising sentences from DSD letters so the reader can find the next step.",
         dhsHref: "/learning/self-directed/index.html?course=F16",
         dsdHref: "/learning/self-directed/index.html?course=F16",
       },
@@ -299,38 +299,38 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
     id: "level-4",
     number: 4,
     label: "Stewarding culture",
-    title: "Make it last",
-    subtitle: "Keep fair habits alive through turnover, workload and new priorities.",
+    title: "Help a change last",
+    subtitle: "Plan how to keep a useful practice going when priorities or staffing change.",
     startingPosture:
       "I lead people or programs, and these habits need to outlast busy seasons and leadership changes.",
     humanReality:
-      "Good policies often stall between the rule-makers, the experts and the front line. Lasting change needs a sponsor and steady team habits.",
+      "A team agrees to call people back after a service change. Then the person who made those calls leaves. Who picks up that work?",
     interculturalAnchor:
-      "Bridge the rule, expert and front-line cultures inside your own organization.",
+      "Ask the people who set the policy and the people who make the calls what each needs to keep the promise.",
     practicalTakeaway:
-      "Run one 15-minute scenario discussion with your team and agree on one habit to try for 90 days.",
+      "Set aside 15 minutes with your team. Pick one habit to try for 90 days and decide how you’ll review it together.",
     stepForwardPrompt:
-      "This work keeps going. Return to any step when a new program, partner or team calls for it.",
+      "If a new colleague joined tomorrow, how would they learn what the team agreed to do?",
     leadershipMove:
-      "Build the habit into the team: a standing fifteen minutes, shared ownership and a safe way to raise concerns.",
+      "As a leader, you can protect time for follow-up and offer a private way to raise concerns.",
     recommendedPacketIds: ["learning-lab-kit", "policy-walkthrough", "hard-conversation"],
     primaryDomain: "workplace-supervision",
     knowledgePulls: [
       {
         title: "Transformational leadership",
-        note: "Leading by purpose and growth, and where it helps or costs equity on a real team.",
+        note: "When does a shared goal help your team, and whose priorities might it overlook?",
         dhsHref: "/learn/leadership/styles/transformational",
         dsdHref: "/learn/leadership/styles/transformational",
       },
       {
         title: "Inclusive leadership",
-        note: "Making sure every voice shapes the work, with the team kit to practice it together.",
+        note: "Use the team kit to make room for different perspectives before you decide.",
         dhsHref: "/learn/leadership/styles/inclusive",
         dsdHref: "/learn/leadership/styles/inclusive",
       },
       {
         title: "Psychological Safety",
-        note: "The signature training on speaking up, with a version for each job family.",
+        note: "Practice raising a concern in a situation that fits your role.",
         dhsHref: "/trainings/psychological-safety",
         dsdHref: "/trainings/psychological-safety",
       },
@@ -342,7 +342,7 @@ export const DEVELOPMENTAL_LEVELS: DevelopmentalLevel[] = [
       },
       {
         title: "Team discussion kits",
-        note: "Ready-to-run team sessions, one for each leadership style.",
+        note: "Find a short team conversation for each leadership style.",
         dhsHref: "/learn/leadership/team-kits",
         dsdHref: "/learn/leadership/team-kits",
       },
@@ -357,7 +357,7 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "person-centered",
     domainLabel: "Person-Centered Planning & Family Decision-Making",
     levelId: "level-2",
-    title: "Family Consensus Inside an Individualist Waiver Form",
+    title: "Who does the young adult want involved?",
     setting: "Annual HCBS waiver support planning meeting with a young adult with a developmental disability and three relatives.",
     situation:
       "The planning form asks for the individual's independent employment and housing goals first. Whenever you ask the young adult a direct question, they glance at their older sister and mother, who explain how the whole family shares caregiving and transportation. A colleague later whispers that the family is 'blocking self-direction.'",
@@ -367,48 +367,48 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Ask the relatives to step out of the room so the young adult can answer independently.",
         fit: "common-trap",
         feedback:
-          "Separating a person from chosen family without their request can feel abrupt, disrespectful, and unsafe—and may shut down honest participation altogether.",
+          "A private conversation may be welcome. Asking relatives to leave first could take away support the young adult wanted.",
         culturalLens:
-          "Assumes individualist independence is the only valid expression of autonomy.",
+          "How could you offer a choice about who stays?",
       },
       {
         id: "B",
         label: "Let the sister complete the entire plan since the family clearly makes decisions together.",
         fit: "common-trap",
         feedback:
-          "Treating family care as automatic decision-making authority can quietly erase the person's own preferences and violates person-centered informed choice.",
+          "The sister may know the family routine well. The young adult still needs a chance to say what they want.",
         culturalLens:
-          "Over-corrects into a collectivist stereotype without checking what the person actually wants.",
+          "Helping someone every day doesn’t automatically give a relative authority to decide.",
       },
       {
         id: "C",
-        label: "Honor the family's role in supporting daily life, then ask the person directly how they want their family involved and check their own priorities in plain language.",
+        label: "Thank the family for explaining how they help. Ask the young adult who they’d like involved and what matters to them.",
         fit: "strongest",
         feedback:
-          "This respects interdependent care while keeping the person's own direction at the center. Supported decision-making and family harmony can coexist when roles are clarified aloud.",
+          "The young adult can choose what help to accept and still direct the plan.",
         culturalLens:
-          "Bridges individualist program rules and collectivist family responsibility through cultural humility.",
+          "Asking about a goal in their own words can bring out something the form missed.",
       },
       {
         id: "D",
         label: "Note 'family resistant to self-direction' in the case file and schedule a follow-up in six months.",
         fit: "common-trap",
         feedback:
-          "Labeling family interdependence as 'resistance' creates an inaccurate record that can follow the person across providers and narrow future options.",
+          "That description could follow the family into the next meeting.",
         culturalLens:
-          "Turns an unexamined cultural assumption into permanent case documentation.",
+          "What did you observe directly? What would you need to check before drawing a conclusion?",
       },
     ],
     culturalHumilityNote:
-      "In many households, consulting elders or siblings is an expression of care and mutual obligation—not a lack of capacity. Still, never assume every family from a community works the same way; ask the person who they want in the room and what help they want.",
+      "Some people want time to talk with family before they answer. Others prefer privacy. The young adult can tell you what feels comfortable.",
     conversationalMove:
-      "\"I can see how closely your family supports one another—that matters a lot in making any plan actually work. [Name], would you like to talk through the options together first, and then tell me which parts feel right to you?\"",
+      "“Would you like to talk this through together first, or would a few minutes on your own help?”",
     relatedPacketId: "intercultural-encounter",
     relatedCourseTitle: "Supporting Informed Choice and Person-Centered Planning (I10)",
     facilitationPrompts: [
       "Where do our planning forms quietly assume that 'independent' means 'alone'?",
       "How do we keep the person's voice central without making their family feel judged or pushed aside?",
-      "What one question could our team standardize to clarify who a person wants involved?",
+      "What could you ask early in a meeting to find out who the person wants involved?",
     ],
   },
   {
@@ -416,52 +416,52 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "person-centered",
     domainLabel: "Person-Centered Planning & Family Decision-Making",
     levelId: "level-1",
-    title: "When 'That Sounds Fine' Is Not Yet a Choice",
+    title: "What did “that sounds fine” mean?",
     setting: "Service options review after a MnCHOICES assessment.",
     situation:
-      "You walk quickly through three service arrangements to stay within the 45-minute meeting slot. When you ask, 'Are you okay with starting with the standard day program?' the person smiles and says, 'Yes, that sounds fine.' Two weeks later, they never attend, and staff wonder why they agreed.",
+      "You fit three service options into a 45-minute meeting. When you suggest a day program, the person says, “Yes, that sounds fine.” Two weeks later, they haven’t attended. Thinking back, how might you approach that conversation?",
     options: [
       {
         id: "A",
         label: "Document non-participation because the person verbally agreed during the planning meeting.",
         fit: "common-trap",
         feedback:
-          "Treating a polite acknowledgment as confirmed informed choice shifts the cost of a rushed explanation onto the person.",
+          "A note about attendance tells only part of the story.",
         culturalLens:
-          "Low-context assumption that 'yes' always equals settled commitment.",
+          "What might you learn by checking how the first day would fit into the person’s week?",
       },
       {
         id: "B",
-        label: "Slow down during the meeting, compare two concrete options side by side, and ask what questions or concerns remain before treating anything as selected.",
+        label: "Go back over two choices together and ask what would work in a typical week.",
         fit: "strongest",
         feedback:
-          "Separating 'I heard you' from 'I choose this' protects dignity and surfaces practical barriers (transportation, schedule, fit) before a service fails.",
+          "Comparing a typical day with each option gives the person a chance to picture the schedule and travel.",
         culturalLens:
-          "Recognizes that in higher-context or higher-power-distance interactions, 'yes' often signals respect and attentiveness rather than agreement.",
+          "Someone may find it easier to raise a concern when you make time to talk it through.",
       },
       {
         id: "C",
         label: "Assume the person did not understand any of the options and ask their guardian or relative to pick.",
         fit: "common-trap",
         feedback:
-          "Jumping to incapacity or bypassing the person removes their voice when the real gap was pacing and explanation.",
+          "A missed visit tells you very little about a person’s understanding.",
         culturalLens:
-          "Confuses polite deference with lack of capacity.",
+          "Ask what support they want and check any formal decision-making arrangements.",
       },
       {
         id: "D",
         label: "Send a 12-page brochure after the meeting so everything is on the record.",
         fit: "partial",
         feedback:
-          "Written follow-up helps, but a dense brochure does not replace a clear two-way check of what the person actually wants next.",
+          "A written reminder can help if the format works for the reader.",
         culturalLens:
-          "Relies on administrative documentation instead of verified understanding.",
+          "Who could follow up about what they’d like to try?",
       },
     ],
     culturalHumilityNote:
-      "Saying 'that sounds fine' can mean 'I respect your time,' 'I need to talk with my family first,' or 'I do not want to disagree with a state official.' Always check the actual next step without putting the person on the spot.",
+      "People sometimes say yes to acknowledge a suggestion while they’re still thinking. A little time can make room for a different answer.",
     conversationalMove:
-      "\"Thank you—before I put anything into the plan, let's check what would make this work in your real week. Would you like to compare this with one other option, or take a few days to think it over?\"",
+      "“Would you like to compare this with another option or take some time to think it over?”",
     relatedPacketId: "intercultural-encounter",
     relatedCourseTitle: "Understanding Meaning Across Communication Differences (F04)",
     facilitationPrompts: [
@@ -475,7 +475,7 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "person-centered",
     domainLabel: "Person-Centered Planning & Family Decision-Making",
     levelId: "level-2",
-    title: "Privacy, Dignity, and Asking for Disability Support",
+    title: "When a family asks for privacy",
     setting: "Outreach call with parents of a teenager who qualifies for in-home respite and community supports.",
     situation:
       "The parents are exhausted but hesitate when you describe respite and personal care services. They emphasize that they are a proud, capable family and worry about neighbors seeing agency staff coming to the door. A teammate suggests telling them they are 'leaving free services on the table.'",
@@ -485,42 +485,42 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Emphasize the dollar value of the waiver budget they are passing up.",
         fit: "common-trap",
         feedback:
-          "Framing support strictly as a financial benefit misses the deeper concern around family honor, privacy, and how disability is perceived in their social circle.",
+          "It may help to explain costs, but the parents asked about privacy.",
         culturalLens:
-          "Applies a purely transactional framing to a dignity-and-face concern.",
+          "What would they want to know about who comes to the house?",
       },
       {
         id: "B",
-        label: "Acknowledge the family's strength and care, normalize privacy concerns, and explore discreet or family-directed options (such as CDCS or trusted community providers) at their pace.",
+        label: "Ask what would feel comfortable and explore approved family-directed options or trusted providers together.",
         fit: "strongest",
         feedback:
-          "Honoring family pride while showing practical, dignity-preserving pathways turns a stigmatized pitch into a respectful partnership.",
+          "Acknowledging what the family already does can make it easier to talk about support.",
         culturalLens:
-          "Accounts for Hofstede's insight (Ch. 4) that in face-conscious and collectivist contexts, external disability support can carry social stigma unless framed around strengthening family capacity.",
+          "Check which arrangements are available before promising a particular service.",
       },
       {
         id: "C",
         label: "Close the outreach file immediately because the family declined.",
         fit: "common-trap",
         feedback:
-          "Hesitation is not always a final refusal—it is often an unspoken question about privacy, trust, and control.",
+          "The family may want time to think.",
         culturalLens:
-          "Treats initial caution as a permanent lack of interest.",
+          "Would they welcome a later call or prefer to contact you themselves?",
       },
       {
         id: "D",
         label: "Explain that disability stigma is outdated and everyone needs help.",
         fit: "common-trap",
         feedback:
-          "Lecturing a family about their community's norms creates defensiveness and damages trust in the agency.",
+          "Your intent might be to reassure them. They may hear a judgment about what matters to them.",
         culturalLens:
-          "Replaces curiosity with moral instruction.",
+          "How could you invite them to describe their concern in their own words?",
       },
     ],
     culturalHumilityNote:
-      "Families carry real histories with stigma, surveillance, and public systems. Protecting dignity is not 'denial'—it is a reasonable priority that good service design can respect.",
+      "Privacy can matter for many reasons. Families can decide how much of that history they want to share.",
     conversationalMove:
-      "\"You have been carrying a tremendous amount with real love and skill. If privacy matters to your family, we can look at options that keep you in control of who comes into your home and how support looks.\"",
+      "“I hear that privacy matters to you. Would it help to talk about who might visit and what choices you’d have?”",
     relatedPacketId: "meeting-access",
     relatedCourseTitle: "Disability, Rights, Identity, and Belonging (F09)",
     facilitationPrompts: [
@@ -536,7 +536,7 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "language-trust",
     domainLabel: "Language Access, Plain Language & Public Trust",
     levelId: "level-2",
-    title: "High-Context Storytelling in a Structured Eligibility Intake",
+    title: "A caller has more to tell you",
     setting: "Phone intake with an older adult and an interpreter for a long-term services screen.",
     situation:
       "Each time you ask a narrow yes/no question from the screening tool, the caller shares a longer story about their health, their grandchildren, and a bad experience at a clinic last winter. You are running 15 minutes behind and feel tempted to interrupt and say, 'I just need a yes or no.'",
@@ -546,48 +546,48 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Interrupt firmly after each sentence and explain that the form only accepts yes or no.",
         fit: "common-trap",
         feedback:
-          "Cutting off context abruptly can feel disrespectful and cause the caller to withhold critical safety or support details later in the call.",
+          "You may get through the form more quickly. You may also miss a detail that changes how you understand a need.",
         culturalLens:
-          "Enforces a strict low-context, task-first script without bridging to the speaker.",
+          "Where could you pause and check what you heard?",
       },
       {
         id: "B",
-        label: "Let the call run indefinitely without guiding it, leaving half the required screening items blank.",
+        label: "Give the caller the rest of the appointment to talk and leave the remaining questions for later.",
         fit: "common-trap",
         feedback:
-          "Incomplete intake information delays services for the person—care without structure still harms access.",
+          "The caller has had time to tell their story. Unanswered questions may still delay the next step.",
         culturalLens:
-          "Warmth without operational clarity.",
+          "How could you guide the conversation back to the form?",
       },
       {
         id: "C",
-        label: "Listen for the concrete facts inside the story, reflect one key detail back to show you heard them, and warmly explain why the next short question helps unlock their support.",
+        label: "Acknowledge what happened at the clinic and explain why you need to ask the next question.",
         fit: "strongest",
         feedback:
-          "This blends high care with high clarity: the person feels respected as a whole human being, and you still gather accurate information needed for eligibility.",
+          "The caller hears that their experience matters and understands why you need another detail.",
         culturalLens:
-          "Bridges high-context relational communication with low-context administrative requirements.",
+          "A short pause also gives the interpreter time to finish.",
       },
       {
         id: "D",
         label: "Ask the interpreter to summarize only yes or no answers and skip the background.",
         fit: "common-trap",
         feedback:
-          "Asking an interpreter to filter or edit a speaker violates professional interpreting standards and risks losing vital clinical or safety facts.",
+          "The interpreter needs room to convey the caller’s whole message. A summary could lose a concern about safety or support.",
         culturalLens:
-          "Misuses the interpreter role to avoid communication friction.",
+          "You can guide the pace by asking one short question at a time.",
       },
     ],
     culturalHumilityNote:
-      "In high-context communication, background and relationship are *how* you establish trust and give an accurate answer—not a distraction from the point.",
+      "A story may be how someone explains what they need. Which detail might change the next question you ask?",
     conversationalMove:
-      "\"Thank you for sharing what happened at the clinic—that helps me understand why trust matters here. To make sure we get the right support opened for you, I need to check three quick details next.\"",
+      "“Thank you for telling me what happened at the clinic. Could I check three details now so I understand what support you’re looking for?”",
     relatedPacketId: "intercultural-encounter",
     relatedCourseTitle: "Language Access Across a Whole Service Encounter (I14)",
     facilitationPrompts: [
       "What important information lives inside 'long answers' that a rushed yes/no script misses?",
-      "How can we explain the *why* behind required questions in one warm sentence?",
-      "Where do our intake time standards punish staff for building trust?",
+      "How could you explain why a question matters in one sentence?",
+      "Where could you allow more time for a conversation like this?",
     ],
   },
   {
@@ -595,7 +595,7 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "language-trust",
     domainLabel: "Language Access, Plain Language & Public Trust",
     levelId: "level-1",
-    title: "Keeping the Person—Not the Interpreter or Relative—at the Center",
+    title: "A family member answers before the interpreter finishes",
     setting: "In-person meeting with a Deaf participant using an ASL interpreter and an adult child who came along for support.",
     situation:
       "Midway through explaining a service change, you notice yourself looking at the interpreter and saying, 'Ask them if they want to change providers.' Then the adult child jumps in to answer before the interpreter finishes signing.",
@@ -605,47 +605,47 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Continue speaking through the adult child since they know their parent well and it speeds up the meeting.",
         fit: "common-trap",
         feedback:
-          "Side-stepping the person and relying on a family member compromises informed choice, privacy, and effective communication under the ADA.",
+          "The adult child can offer support, but their answer may differ from the participant’s wishes.",
         culturalLens:
-          "Convenience overrides direct respect and legal communication access.",
+          "What would make it easier to hear from the participant directly?",
       },
       {
         id: "B",
-        label: "Pause gently, turn your gaze directly to the participant, speak in first person ('Would you like...'), and ask the family member to hold their thoughts until the participant responds.",
+        label: "Address the participant directly. Allow time for the interpreter to finish and for the participant to answer.",
         fit: "strongest",
         feedback:
-          "Speaking directly to the person and protecting interpretation pace restores their full voice and respects both the participant and the interpreter's role.",
+          "Waiting gives the participant time to follow the full question in ASL and respond.",
         culturalLens:
-          "Practices direct dignity, ADA effective communication, and clear role boundaries.",
+          "They can decide when they’d like their family member to join in.",
       },
       {
         id: "C",
         label: "Ask the interpreter to tell the adult child to stop interrupting.",
         fit: "common-trap",
         feedback:
-          "Managing meeting dynamics is the staff member's responsibility, not the interpreter's.",
+          "An interpreter helps people understand one another. You can guide whose turn it is to speak.",
         culturalLens:
-          "Shifts facilitation responsibility onto the interpreter.",
+          "How could you thank the family member and make space for the participant?",
       },
       {
         id: "D",
         label: "Say nothing now and send a written summary later so there is no awkwardness.",
         fit: "common-trap",
         feedback:
-          "Avoiding brief discomfort in the room leaves the person excluded from their own meeting.",
+          "A summary can help later. The person still needs time to shape today’s decision.",
         culturalLens:
-          "Surface politeness ('Minnesota nice') at the expense of real inclusion.",
+          "A pause now can make a difference.",
       },
     ],
     culturalHumilityNote:
-      "Effective communication is not just having an interpreter present—it is pacing the room so the person using interpretation has equal space to think, ask questions, and decide.",
+      "For effective communication, consider how much time the person has to follow the interpretation, ask questions and decide.",
     conversationalMove:
-      "\"I want to make sure I hear directly from you first, [Name], and give the interpreter time to finish. Then we'd love to hear your perspective too, [Family member].\"",
+      "“I’d like to pause so the interpreter can finish. Would you like to change providers? Take the time you need.”",
     relatedPacketId: "meeting-access",
     relatedCourseTitle: "Language Access and the Foundations of CLAS (F15)",
     facilitationPrompts: [
       "What small habits help us remember to speak directly to the person rather than to the interpreter?",
-      "How can we set a warm, clear pacing norm at the start of every interpreted meeting?",
+      "How could you agree on a comfortable pace before the meeting starts?",
       "When have we accidentally let speed squeeze out someone's voice?",
     ],
   },
@@ -654,7 +654,7 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "language-trust",
     domainLabel: "Language Access, Plain Language & Public Trust",
     levelId: "level-3",
-    title: "A Legally Accurate Notice That Triggers Fear Instead of Action",
+    title: "Can a family find the next step in a renewal notice?",
     setting: "Drafting a renewal and verification letter going to 4,000 households.",
     situation:
       "The draft notice opens with three paragraphs of statutory citations and a bold warning that benefits 'WILL BE TERMINATED' if documentation is not returned in 10 days. The actual verification step is simple, buried on page 3. A colleague worries that simplifying the opening will 'weaken legal compliance.'",
@@ -664,48 +664,48 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Leave the notice unchanged because legal citations should always come first.",
         fit: "common-trap",
         feedback:
-          "Opening with threat language and legal jargon causes eligible families—especially multilingual and disabled readers—to panic, freeze, or miss a simple step.",
+          "The citations matter. A reader worried about losing benefits may miss the action on page three.",
         culturalLens:
-          "High uncertainty avoidance prioritizing institutional self-protection over usable public communication.",
+          "What should someone be able to find at a glance?",
       },
       {
         id: "B",
         label: "Delete all statutory citations and appeal rights to make the letter friendlier.",
         fit: "common-trap",
         feedback:
-          "Removing required rights or citations creates legal harm and strips people of information they need if they disagree.",
+          "A shorter letter can still leave a reader unsure how to challenge a decision.",
         culturalLens:
-          "Confuses plain language with oversimplification.",
+          "Keep required citations, conditions and appeal rights intact.",
       },
       {
         id: "C",
-        label: "Lead with the exact action, deadline, and free help/language-access number in plain language on page 1, and place intact statutory citations and appeal rights cleanly right below—verified with program and legal leads.",
+        label: "Lead with the action, deadline and number for free language help. Keep the citations and appeal rights together below and confirm the wording.",
         fit: "strongest",
         feedback:
-          "Plain language preserves every legal condition while putting the reader's next step first. People act faster and more accurately when they understand what is asked without feeling threatened.",
+          "Readers can see what to do, when to do it and where to get help.",
         culturalLens:
-          "Pairs institutional accuracy with human dignity and CLAS readability standards.",
+          "Ask the program and legal reviewers to check the full wording before it goes out.",
       },
       {
         id: "D",
         label: "Keep the English letter as drafted and translate it word-for-word into four languages.",
         fit: "common-trap",
         feedback:
-          "Translating confusing English word-for-word produces confusing translated letters and multiplies distrust.",
+          "Translation helps readers get information in their language. They would still have to look for the action on page three.",
         culturalLens:
-          "Treats translation as a mechanical afterthought rather than clear source design.",
+          "What could you clarify before translation and review with readers afterward?",
       },
     ],
     culturalHumilityNote:
-      "For communities with lived histories of sudden benefit loss or punitive government contact, an aggressive opening line is read as a threat, not a reminder.",
+      "A warning can feel especially urgent to someone who has lost benefits before. Can a worried reader still find the help number?",
     conversationalMove:
-      "\"Let's keep every required citation and appeal right intact, and move 'What you need to do by [Date]' and 'How to get free help in your language' to the top three lines—then confirm the wording with OGC.\"",
+      "“Could we put the action, date and free language help on the first page, keep the full citations and appeal rights, then check the wording with OGC?”",
     relatedPacketId: "plain-language-notice",
     relatedCourseTitle: "Plain Language as an Equity Practice (F16)",
     facilitationPrompts: [
-      "If a tired parent or person with a cognitive disability opened our latest notice at 9 p.m., what would they feel in the first five seconds?",
+      "What would a reader looking at this notice late in the evening need to find first?",
       "Where do we confuse 'legally required' with 'the way we have always written it'?",
-      "Which one recurring notice in our unit would benefit most from a plain-language pass?",
+      "Which of your team’s letters would you like to try revising?",
     ],
   },
 
@@ -715,7 +715,7 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "workplace-supervision",
     domainLabel: "Supervision, Feedback & Everyday Workplace Culture",
     levelId: "level-2",
-    title: "Deference to Hierarchy Misread as Lack of Initiative",
+    title: "How does an analyst show initiative?",
     setting: "Mid-year check-in between a supervisor and a newer policy analyst.",
     situation:
       "The analyst delivers thorough, accurate work on time, never interrupts in group meetings, and waits to be invited before challenging a manager's draft. The supervisor is about to write in their notes: 'Strong technical work, but lacks leadership presence and initiative.'",
@@ -725,42 +725,42 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Record 'lacks leadership presence' because speaking up unprompted is how leaders stand out here.",
         fit: "common-trap",
         feedback:
-          "Equating 'leadership presence' with one outspoken communication norm quietly penalizes staff trained in respectful deference or thoughtful listening.",
+          "A general impression gives the analyst little to act on.",
         culturalLens:
-          "Low-power-distance workplace norm mistaken for an objective measure of competence.",
+          "What work have you seen that shows how they spot risks or guide a decision?",
       },
       {
         id: "B",
         label: "Say nothing about communication norms and pass the analyst over for lead assignments.",
         fit: "common-trap",
         feedback:
-          "Leaving unwritten workplace rules unspoken guarantees that newcomers without insider coaching fall behind.",
+          "The analyst may have no way to know what you’re looking for.",
         culturalLens:
-          "Hidden curriculum perpetuating unequal advancement.",
+          "How could you explain what the next assignment involves and ask about their interest?",
       },
       {
         id: "C",
-        label: "Name the analyst's documented strengths clearly, make the unit's unwritten expectation around pushing back explicit, and invite their critique directly in both written reviews and meetings.",
+        label: "Recognize the analyst’s work. Invite early comments on your drafts in writing or during the meeting.",
         fit: "strongest",
         feedback:
-          "Making unwritten rules visible—and widening how leadership is demonstrated—lets the employee shine without forcing them to change who they are.",
+          "Specific feedback gives the analyst a choice about how to contribute.",
         culturalLens:
-          "Bridges power-distance expectations with transparent, evidence-based supervision.",
+          "A written question before the meeting might surface a concern in time to change the draft.",
       },
       {
         id: "D",
         label: "Tell the analyst they need to be more aggressive in meetings if they want to advance.",
         fit: "partial",
         feedback:
-          "Candor helps, but prescribing 'aggressiveness' centers a single style instead of examining whether the meeting itself shuts out reflective contributors.",
+          "Your colleague now knows you want to hear more. They may still wonder what a useful contribution would look like.",
         culturalLens:
-          "Places 100% of the adaptation burden on the employee.",
+          "Could you offer a concrete example?",
       },
     ],
     culturalHumilityNote:
-      "In higher-power-distance backgrounds (and in many first-generation public-service careers), waiting to be invited before contradicting a manager is a sign of professionalism and respect—not passivity.",
+      "Some people wait for an invitation out of respect. Others are thinking through the details. Ask how the analyst prefers to share a concern.",
     conversationalMove:
-      "\"Your analysis is consistently sharp. One unwritten habit on this team is that I actually rely on analysts to flag risks in my drafts early—whether in meeting comments or in writing beforehand. What works best for you?\"",
+      "“Your analysis is thorough. I’d value an early warning if I miss a risk in a draft. Would you rather write to me or talk it over in the meeting?”",
     relatedPacketId: "hard-conversation",
     relatedCourseTitle: "Fair Feedback, Retention, and Transitions (I20)",
     facilitationPrompts: [
@@ -774,8 +774,8 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "workplace-supervision",
     domainLabel: "Supervision, Feedback & Everyday Workplace Culture",
     levelId: "level-4",
-    title: "When Polite Silence Masks Real Disagreement",
-    setting: "Unit staff meeting introducing a tightened turnaround timeline for provider reviews.",
+    title: "Everyone nodded. What did you miss?",
+    setting: "Your team is considering a shorter deadline for provider reviews.",
     situation:
       "You ask, 'Does everyone feel good about this new five-day timeline?' Everyone nods politely and nobody objects. Two days later, you hear through side conversations that frontline staff think the timeline will hurt quality for small rural and culturally specific providers.",
     options: [
@@ -784,48 +784,48 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Hold everyone to the five-day timeline because they had their chance to speak up in the meeting.",
         fit: "common-trap",
         feedback:
-          "Treating silence in a hierarchical room as genuine consensus breeds cynicism and drives real operational risks underground.",
+          "A nod may mean someone heard the plan. Concerns about small providers could still go unspoken.",
         culturalLens:
-          "Ignores how consensus-minded workplace norms ('Minnesota nice') and power differences suppress public dissent.",
+          "How might your role influence what people feel comfortable saying?",
       },
       {
         id: "B",
-        label: "Reopen the question with a structured, low-risk prompt ('What is one place this timeline could break for a small provider?') and offer both live and written anonymous input before finalizing.",
+        label: "Ask where the deadline could cause trouble and offer a choice of speaking or writing privately before deciding.",
         fit: "strongest",
         feedback:
-          "Asking specifically where a plan could break makes candor feel like loyalty to the mission rather than personal criticism of the leader.",
+          "A specific question makes it easier to discuss the work without feeling that you’re criticizing the person who proposed it.",
         culturalLens:
-          "Builds psychological safety and turns polite surface agreement into honest operational problem-solving.",
+          "Tell people how you’ll use their suggestions.",
       },
       {
         id: "C",
-        label: "Scrap the timeline entirely without explaining why so nobody feels upset.",
+        label: "Set the deadline aside and move on without discussing the change.",
         fit: "common-trap",
         feedback:
-          "Dropping accountability to preserve comfort leaves the underlying workload and turnaround problem unsolved.",
+          "You’ve made time for reconsideration. Staff may still need to know what to tell providers today.",
         culturalLens:
-          "High warmth without operational candor.",
+          "What would clarify the interim plan?",
       },
       {
         id: "D",
-        label: "Call out the quietest staff members by name in the next meeting to make them speak.",
+        label: "Ask the people who haven’t spoken yet to respond in front of the team.",
         fit: "common-trap",
         feedback:
-          "Putting people on the spot increases anxiety and usually produces even safer, less honest answers.",
+          "Being called on can feel risky, especially when the person asking has authority over your work.",
         culturalLens:
-          "Confuses forced participation with psychological safety.",
+          "Would a little time to think or a private conversation help?",
       },
     ],
     culturalHumilityNote:
-      "In cooperative, harmony-oriented workplaces, open disagreement with a supervisor can feel risky or impolite. Leaders have to actively *invite* dissent in concrete, blame-free ways.",
+      "People may want to raise a concern privately. A choice about how to respond can help you hear from more of the team.",
     conversationalMove:
-      "\"I realize asking 'does everyone feel good?' makes it hard to flag real snags. Before we lock this in, I need your honest read: where would a five-day rule break down for smaller providers or families?\"",
+      "“I asked whether everyone felt good about the timeline. Let me ask that differently. Where might five days be too short for a smaller provider or family?”",
     relatedPacketId: "learning-lab-kit",
     relatedCourseTitle: "Psychological Safety, Respect, and Speaking Up (F19)",
     facilitationPrompts: [
       "How can we tell the difference between real alignment and polite silence on our team?",
-      "What structured question makes it safest for people to surface risks early?",
-      "How do we reward someone who slows a bad rollout down before launch?",
+      "What could you ask to learn about risks early?",
+      "How can you support a colleague who raises a concern before a change goes into effect?",
     ],
   },
   {
@@ -833,8 +833,8 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "workplace-supervision",
     domainLabel: "Supervision, Feedback & Everyday Workplace Culture",
     levelId: "level-2",
-    title: "Protective Assumptions Narrowing a Colleague's Growth",
-    setting: "Assigning a high-visibility interagency project lead role.",
+    title: "Who gets the chance to lead?",
+    setting: "A statewide workgroup needs a co-lead.",
     situation:
       "A high-performing team member who uses assistive technology and flexible scheduling for a disability is well qualified to co-lead a statewide workgroup. Because the project has tight legislative deadlines, a manager suggests assigning it to someone else 'so we don't overload them.'",
     options: [
@@ -843,48 +843,48 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Assign the project to someone else out of care for the employee's well-being.",
         fit: "common-trap",
         feedback:
-          "Making protective decisions *for* an employee with a disability quietly denies them the stretch experience needed for future promotions.",
+          "You may be trying to protect a colleague’s time. They also lose the chance to consider an opportunity.",
         culturalLens:
-          "Well-intentioned paternalism replacing informed choice.",
+          "What would you ask anyone interested in this assignment?",
       },
       {
         id: "B",
-        label: "Offer the opportunity transparently—explaining the real scope, deadlines, and available access support—and let the employee decide whether they want to step in.",
+        label: "Discuss the role, deadlines and available support privately. Give the colleague time to decide.",
         fit: "strongest",
         feedback:
-          "Sharing honest expectations alongside access support respects both the employee's agency and the operational requirements of the project.",
+          "Your colleague can weigh the deadlines against their own goals.",
         culturalLens:
-          "Applies person-centered informed choice across the employee life cycle.",
+          "Talking privately leaves room to ask about support without sharing personal information with the team.",
       },
       {
         id: "C",
         label: "Assign the project but require the employee to complete it without any scheduling flexibility to prove readiness.",
         fit: "common-trap",
         feedback:
-          "Treating an accommodation as a disqualifier measures conformity to one work method rather than actual capability—and risks violating ADA standards.",
+          "A fixed schedule could rule out someone who can meet the actual deadlines.",
         culturalLens:
-          "Confuses 'how work is usually done' with essential job results.",
+          "Clarify what the project requires and follow the established accommodation process.",
       },
       {
         id: "D",
         label: "Ask the employee in front of the whole team whether their disability would make the deadlines hard.",
         fit: "common-trap",
         feedback:
-          "Bringing up an employee's disability in a group setting violates privacy and undermines dignity.",
+          "A public question could reveal private information about a colleague’s disability.",
         culturalLens:
-          "Breaches workplace privacy and ADA confidentiality norms.",
+          "Keep individual access needs private and discuss the project requirements with everyone.",
       },
     ],
     culturalHumilityNote:
-      "Caring leadership never guesses what someone can handle based on a disability or identity. Share the real work requirements, keep access processes private and normal, and let the person speak for themselves.",
+      "Let the person weigh the opportunity. Your part is to explain the workload clearly and make it safe to ask about support.",
     conversationalMove:
-      "\"I'd like to offer you the co-lead role on this workgroup. Here is the real timeline and workload—take a day to look it over and tell me if it fits your goals and what support would make it sustainable.\"",
+      "“I’d like to offer you the co-lead role. Here’s the timeline. Would you like a day to think about how this fits your goals and what support would help?”",
     relatedPacketId: "hard-conversation",
     relatedCourseTitle: "Inclusive Supervision: A Supportive Starting Point (F20)",
     facilitationPrompts: [
-      "Where do well-meant 'protective' assumptions quietly limit who gets stretch assignments?",
+      "When might concern about someone’s workload keep them from hearing about an opportunity?",
       "How do we keep workload conversations honest without deciding for the employee?",
-      "Are our high-visibility opportunities posted and offered transparently across the unit?",
+      "How do people learn about opportunities to lead on your team?",
     ],
   },
 
@@ -894,57 +894,57 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "policy-subcultures",
     domainLabel: "Policy, Rules & Organizational Subculture Handoffs",
     levelId: "level-3",
-    title: "When a 'Ritual Rule' Blocks Practical Service Access",
+    title: "Does the signature have to be on paper?",
     setting: "Reviewing a local verification checklist used across county and Tribal lead agencies.",
     situation:
-      "Staff require wet-ink signatures mailed on paper for a routine service-plan adjustment, creating two-week delays for rural families and people with mobility disabilities. When asked why, everyone says 'CMS requires it.' A quick check of federal and state policy shows verbal or electronic confirmation is already allowed.",
+      "In this example, a local checklist calls for an original signature by mail. Some families wait two extra weeks for a service plan change. Staff believe CMS requires it. A first review suggests phone or electronic confirmation may also be allowed for this change.",
     options: [
       {
         id: "A",
         label: "Keep the wet-ink rule anyway because changing a familiar checklist feels risky.",
         fit: "common-trap",
         feedback:
-          "Keeping an unverified barrier strictly for internal comfort shifts real delay and hardship onto the people waiting for services.",
+          "A familiar process gives staff a common reference. Families are still waiting for the mail.",
         culturalLens:
-          "Hofstede's uncertainty avoidance (Ch. 6): 'ritual rules' kept alive to soothe institutional anxiety rather than serve the mission.",
+          "Which steps are required for this change, and which ones did the team add?",
       },
       {
         id: "B",
-        label: "Tell staff informally to ignore the checklist whenever a family complains.",
+        label: "Suggest an alternative only when a family calls to raise a concern.",
         fit: "common-trap",
         feedback:
-          "Informal workarounds ('rigid rule, soft practice') reward families who know how to push while leaving quieter families stuck with the delay.",
+          "Some families get a faster answer. Others may have no idea there’s another way.",
         culturalLens:
-          "Uneven discretion widens disparities across communities.",
+          "How could everyone learn about the same options?",
       },
       {
         id: "C",
-        label: "Separate the true federal/state floor from the added local habit, confirm the permissible electronic/phone options with policy leads, and update the written guidance for every lead agency.",
+        label: "Verify the options with policy staff and update the written instructions for every lead agency.",
         fit: "strongest",
         feedback:
-          "Distinguishing statutory requirements from inherited habits removes needless friction fairly for everyone—not just those who know how to escalate.",
+          "Clear guidance gives staff a consistent way to explain the choices.",
         culturalLens:
-          "Institutional redesign grounded in evidence and consistent access.",
+          "How could you check whether people using different methods get timely service?",
       },
       {
         id: "D",
         label: "Switch to smartphone-only digital signatures and eliminate paper altogether.",
         fit: "common-trap",
         feedback:
-          "Replacing one rigid channel with a digital-only channel creates a new barrier for older adults, rural households without broadband, and people without smartphones.",
+          "Some families could sign quickly. Anyone without a smartphone would lose a way to respond.",
         culturalLens:
-          "Trades one single-channel default for another.",
+          "Which options could stay available for people who prefer paper or phone?",
       },
     ],
     culturalHumilityNote:
-      "Always ask: 'Is this step required by federal or state law, or is it a habit we added?' Removing unnecessary local friction is one of the fastest, highest-integrity equity wins in public service.",
+      "A familiar step can feel required. Check the rules that apply to the specific service before offering an alternative.",
     conversationalMove:
-      "\"Let's verify the actual federal and state floor first. If electronic and phone confirmation are already allowed, let's update the guidance so every family—not just the ones who call twice—gets the same flexibility.\"",
+      "“Could we confirm the options with the policy team? If phone or electronic confirmation is allowed, let’s include those choices in the instructions everyone gets.”",
     relatedPacketId: "policy-walkthrough",
     relatedCourseTitle: "How Routine Rules Can Create Systemic Inequities (F22)",
     facilitationPrompts: [
-      "What is one 'we've always done it this way' step in our workflow that nobody has checked against actual statute lately?",
-      "Who carries the heaviest delay when a rigid checklist meets an informal workaround?",
+      "Which familiar step would you like to check against current guidance?",
+      "Who waits longest when the alternatives are hard to find?",
       "How do we keep non-digital options just as fast as digital ones?",
     ],
   },
@@ -953,58 +953,58 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "policy-subcultures",
     domainLabel: "Policy, Rules & Organizational Subculture Handoffs",
     levelId: "level-4",
-    title: "Bridging Administrative, Professional, and Frontline Subcultures",
-    setting: "Cross-unit planning meeting for a new HCBS remote-support or service-delivery option.",
+    title: "Can a small provider offer the proposed service?",
+    setting: "Several teams are planning a new remote support option for home and community-based services.",
     situation:
-      "The policy/clinical team (Professional subculture) is excited about person-centered innovation; the compliance/budget team (Administrative subculture) focuses on audit risk and strict documentation; and county/provider liaisons (Customer-Interface subculture) warn that small rural and culturally specific providers cannot afford the 24/7 staffing requirement. The meeting stalls in mutual frustration.",
+      "The policy and clinical teams want people to have more choice. Budget and compliance staff need reliable records for audits. County and provider contacts say some small rural and culturally specific providers can’t afford round-the-clock coverage. The conversation stalls.",
     options: [
       {
         id: "A",
         label: "Side with the compliance team because audit safety must always override provider concerns.",
         fit: "common-trap",
         feedback:
-          "Ignoring frontline capacity means small and culturally specific providers exit the network—reducing choice for the very Minnesotans the policy aimed to help.",
+          "The documentation may be clear while small providers still can’t staff the service.",
         culturalLens:
-          "Administrative subculture overriding Customer-Interface reality.",
+          "What choices would remain for someone in a rural area?",
       },
       {
         id: "B",
         label: "Bypass compliance review and rush the innovation to launch.",
         fit: "common-trap",
         feedback:
-          "Skipping real fiscal, privacy, or federal approval safeguards sets the program up for disruption and harms public trust.",
+          "A faster start may appeal to people waiting for support. Missed budget, privacy or approval checks could interrupt the service later.",
         culturalLens:
-          "Professional enthusiasm disconnected from sustainable governance.",
+          "Which decisions need review before a trial can begin?",
       },
       {
         id: "C",
-        label: "Name all three perspectives as legitimate parts of one system, map the exact handoff where small providers or families get squeezed, and co-design a bounded mitigation (such as a shared network or phased wave) with an executive sponsor.",
+        label: "Compare what each team needs. Ask a sponsor and providers to explore shared coverage or a phased start.",
         fit: "strongest",
         feedback:
-          "Treating subculture friction as useful diagnostic evidence—rather than personal stubbornness—produces policy that is both legally durable and workable on the ground.",
+          "Putting the concerns side by side gives the team a specific problem to work on.",
         culturalLens:
-          "Applies Hofstede's three organizational subcultures (Ch. 10) plus executive sponsor + practitioner stewardship.",
+          "What could you test with a small provider and the people they serve before expanding?",
       },
       {
         id: "D",
         label: "Table the equity concerns for 'Phase 2' after statewide rollout.",
         fit: "common-trap",
         feedback:
-          "Deferring known access and provider-capacity gaps until after launch almost always locks disparities into contracts and IT systems.",
+          "Waiting gives the team more experience. Once contracts and systems are in place, changing the staffing plan may be harder.",
         culturalLens:
-          "Treats equity as an optional add-on rather than core design.",
+          "What could you check now while the plan is still open?",
       },
     ],
     culturalHumilityNote:
-      "When colleagues from compliance, policy, and frontline operations clash, they are rarely fighting over values—they are protecting different parts of the public trust. Naming those subcultures lowers heat immediately.",
+      "Teams may disagree because they’re responsible for different parts of the work. What does each team know that the others need to hear?",
     conversationalMove:
-      "\"Each of us is guarding something real: audit integrity, person-centered choice, and whether a two-person rural county or small provider can actually run this. Let's put all three constraints on one page and design for the smallest real-world team.\"",
+      "“Can we put the audit requirements, the person’s goals and the staffing limits on one page? Let’s see how a small team would make this work.”",
     relatedPacketId: "policy-walkthrough",
     relatedCourseTitle: "Finding Barriers Across Service Procedures and Handoffs (I23)",
     facilitationPrompts: [
-      "Which of the three subcultures (Administrative, Professional, Customer-Interface) usually has the loudest voice in our decisions?",
-      "Which voice is usually brought in too late—after the draft is already locked?",
-      "Who is our executive sponsor and who is our day-to-day practitioner lead for the change we are working on now?",
+      "Whose concerns tend to get the most time in these meetings?",
+      "Who could help you test the draft while there’s still time to change it?",
+      "Who can authorize a change and who can check how it works day to day?",
     ],
   },
   {
@@ -1012,8 +1012,8 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
     domain: "policy-subcultures",
     domainLabel: "Policy, Rules & Organizational Subculture Handoffs",
     levelId: "level-3",
-    title: "Closing the Loop After a Community Listening Session",
-    setting: "Post-session debrief after 45 self-advocates, families, and community leaders shared candid feedback on a proposed service change.",
+    title: "What happened to the ideas people shared?",
+    setting: "Your team met with 45 self-advocates, family members and community leaders about a proposed service change.",
     situation:
       "Participants raised three major concerns. Your division can adopt two of them right away, but the third is constrained by federal Medicaid rules. Several staff want to wait six months until the final rule is published before sending any update, worried that saying 'no' on the third item will spark criticism.",
     options: [
@@ -1022,48 +1022,48 @@ export const INTERCULTURAL_SCENARIOS: InterculturalScenario[] = [
         label: "Stay silent until the final policy publishes in six months so everything is settled.",
         fit: "common-trap",
         feedback:
-          "Months of silence confirm communities' deepest fear—that listening sessions are performative and their lived expertise disappeared into a black hole.",
+          "Waiting may give you a final answer. In the meantime, participants may wonder whether anyone used their suggestions.",
         culturalLens:
-          "Institutional risk avoidance eroding long-term public trust.",
+          "What could you share now?",
       },
       {
         id: "B",
         label: "Promise to adopt all three items even though federal authority is not confirmed.",
         fit: "common-trap",
         feedback:
-          "Making promises the division cannot keep causes deeper distrust than an honest explanation of real limits.",
+          "A promise can feel reassuring until people learn one request is outside the division’s authority.",
         culturalLens:
-          "Sugarcoating reality instead of practicing honest partnership.",
+          "How could you explain the limit and what you can do?",
       },
       {
         id: "C",
-        label: "Publish a plain-language, accessible, translated 'You Said / We Did / What Could Not Change and Why' summary within 30 days, and share it directly back with every participant and partner.",
+        label: "Send participants and partners an accessible, translated summary within 30 days. Explain both changes and the limit on the third request.",
         fit: "strongest",
         feedback:
-          "Honest, timely follow-through—naming both what changed and what could not change with clear reasons—builds real credibility even when people disagree on one point.",
+          "A timely update shows which ideas changed the proposal and why one request remains out of reach.",
         culturalLens:
-          "High care plus high candor: respects community expertise as a genuine partner.",
+          "How would participants tell you if the summary missed something important?",
       },
       {
         id: "D",
         label: "Post a brief internal memo on the agency intranet noting that the listening session was completed.",
         fit: "common-trap",
         feedback:
-          "Counting attendance internally without reporting back to the people who showed up treats engagement as a compliance checkbox.",
+          "The memo tells colleagues a meeting took place. People who contributed are still waiting for news.",
         culturalLens:
-          "Measures activity instead of relationship and influence.",
+          "Who will take the update back to them?",
       },
     ],
     culturalHumilityNote:
-      "Communities do not expect state agencies to say yes to everything; they expect honesty about what is open to change, respect for their time, and a straight answer on what happened to their input.",
+      "People can disagree with the outcome and still value a clear explanation. What format and language did participants ask for?",
     conversationalMove:
-      "\"Within 30 days, we will send back a one-page plain-language summary in the languages of this room showing the two changes we made because of your input, and the exact federal constraint on the third item.\"",
+      "“Within 30 days, we’ll share a short update in the languages people requested. We’ll explain the two changes you helped make and what the federal rule limits.”",
     relatedPacketId: "community-listening",
     relatedCourseTitle: "Community Engagement With an Honest Account of Influence (I15)",
     facilitationPrompts: [
-      "When was the last time we told engagement participants clearly what changed—and what did not—because of their voice?",
+      "When did you last explain how a community suggestion changed a decision?",
       "Before we invite people to a listening session, are we honest about what is genuinely open to change?",
-      "Who owns the 30-day report-back before the invitation ever goes out?",
+      "Who could take responsibility for the 30-day update before invitations go out?",
     ],
   },
 ];
@@ -1076,34 +1076,31 @@ export function buildTeamFacilitationGuide(
   const strongest = scenario.options.find((opt) => opt.fit === "strongest");
 
   return [
-    `${node.short.toUpperCase()} — 15-MINUTE INTERCULTURAL PRACTICE FACILITATION GUIDE`,
-    `For use by ${node.equityBodiesLabel}, unit supervisors, and staff meetings`,
+    `${node.short} · A 15-minute team conversation`,
+    scenario.title,
+    scenario.setting,
     "",
-    `Scenario: ${scenario.title}`,
-    `Domain: ${scenario.domainLabel}`,
-    `Setting: ${scenario.setting}`,
+    "Getting started (2 minutes)",
+    `Invite ${node.equityBodiesLabel} or your team to work with this fictional example. Leave out names and private details. Anyone can listen or pass.`,
+    CULTURAL_HUMILITY_FLOOR,
     "",
-    "GROUNDING (2 MINUTES)",
-    "- Set the tone: fifteen minutes to learn together, using no client, case or personnel names.",
-    `- Cultural Humility Floor: ${CULTURAL_HUMILITY_FLOOR}`,
-    "",
-    "1. READ THE SCENARIO ALOUD (3 MINUTES)",
+    "Read the situation together (3 minutes)",
     scenario.situation,
     "",
-    "2. COMPARE INTERPRETATIONS WITHOUT SHAMING (6 MINUTES)",
-    ...scenario.options.map((opt) => `- Option ${opt.id}: ${opt.label}`),
+    "Compare possible responses (6 minutes)",
+    ...scenario.options.map(opt => `• ${opt.label}`),
     "",
-    "FACILITATOR DISCUSSION PROMPTS",
-    ...scenario.facilitationPrompts.map((prompt, idx) => `${idx + 1}. ${prompt}`),
+    ...scenario.facilitationPrompts.map(prompt => `• ${prompt}`),
     "",
-    "3. KEY PRACTICE TAKEAWAY & NEXT MOVE (4 MINUTES)",
-    strongest ? `- Strongest practice move (Option ${strongest.id}): ${strongest.feedback}` : "",
-    `- Cultural humility reminder: ${scenario.culturalHumilityNote}`,
-    `- Plain-language words to try: ${scenario.conversationalMove}`,
-    `- Related deeper reading: ${scenario.relatedCourseTitle}`,
-    `- One team habit to test for two weeks: Agree on one small meeting, intake, notice, or handoff adjustment and check back in 3 minutes at the next meeting.`,
+    "What could you try together? (4 minutes)",
+    strongest ? `${strongest.label} ${strongest.feedback}` : "",
+    scenario.culturalHumilityNote,
+    scenario.conversationalMove,
     "",
-    `- ${node.agencyBoundaryNote}`,
+    "Choose one change to try for two weeks. At your next meeting, set aside three minutes to hear what helped and what still needs attention.",
+    `For more practice, look for ${scenario.relatedCourseTitle}.`,
+    "",
+    node.agencyBoundaryNote,
   ]
     .filter((line) => line !== undefined)
     .join("\n")

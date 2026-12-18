@@ -69,7 +69,7 @@ export default async function CoursePage({ params }: Props) {
       </nav>
       <header className="lo-course-heading">
         <div>
-          <p className="lo-kicker">{c.theme}</p>
+
           <h1>{c.title}</h1>
           <p className="lo-intro">{c.objective.replace(/[.!?]$/, "")}.</p>
           <a href="#situation">Try the case</a>
@@ -119,8 +119,7 @@ export default async function CoursePage({ params }: Props) {
           ))}
         </section>
         <section aria-labelledby="situation" className="lo-band">
-          <h2 id="situation">A decision at work</h2>
-          <p className="lo-fine">Fictional practice scenario</p>
+          <h2 id="situation">A fictional decision at work</h2>
           <p>{c.scenario}</p>
           {canPlay(audio) && (
             <>
@@ -153,9 +152,7 @@ export default async function CoursePage({ params }: Props) {
         <details className="lo-lesson">
           <summary>Consider your role in this decision</summary>
           <p>
-            If you lead without formal authority, identify the evidence you can
-            bring and who can act on it. If you supervise others, consider who
-            relies on your decision and how they can challenge it.
+            If someone else has the final say, what could you bring to their attention? If you supervise others, how could someone on your team question your decision safely?
           </p>
           <ul className="leadership-links">
             {families

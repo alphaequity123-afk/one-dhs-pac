@@ -12,18 +12,17 @@ export default async function ExploreWorkplacePractice() {
   const {cards,unavailable}=await practiceCards(pilot.pilots, pilotSlug, pilotBody);
   return <div className="shell workplace-explore">
     <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Explore a practice</nav>
-    <p className="kicker">Books into everyday practice</p>
-    <h1>A useful pause in the work you do</h1>
+    <h1>What might you be missing?</h1>
     <p><Link href="/one-dsd/workplace/project-practice">Working through a project decision? Explore practical tools and follow-through.</Link></p>
-    <p className="lede-text">Choose a situation that feels useful to you. Each short tool stands on its own: notice an assumption, consider another perspective and try a thoughtful next step.</p>
-    <p>Participation is voluntary and individual. Use any tool, in any order, or leave it for another time. There are no completion requirements or reflection submissions on this page. You do not need to read the books first.</p>
-    {unavailable ? <p role="status">The practice resources are temporarily unavailable. Please try again later.</p> : !cards.length ? <p>No practice tools are currently published here.</p> : null}
+    <p className="lede-text">Think of a conversation you’d like to revisit. Try a situation below to consider what someone else may have noticed and how you could follow up.</p>
+    <p>Participation is voluntary and individual. You can start anywhere, even if you haven’t read the books. There are no completion requirements or reflection submissions on this page.</p>
+    {unavailable ? <p role="status">The examples didn’t load. You can try again in a moment or explore another workplace resource.</p> : !cards.length ? <p>There aren’t any examples here yet. You can still explore other workplace resources.</p> : null}
     <nav id="top-of-practices" className="explore-choices" aria-label="Choose a practice">
       {cards.map(({item:tool,resource}) => <a key={tool.id} href={`#${tool.id}`}><strong>{resource.title}</strong><span>About {tool.minutes} minutes · {tool.gap}</span></a>)}
     </nav>
     <p className="meta">These are original program practice tools informed by published perspectives. They are not book excerpts, assessments or interventions validated for this workplace.</p>
     {cards.map(({item:tool,resource,unchanged}) => !unchanged ? <CurrentPracticeReading key={tool.id} id={tool.id} resource={resource}/> : <section id={tool.id} key={tool.id} aria-labelledby={`${tool.id}-title`} className="explore-tool">
-      <p className="meta">About {tool.minutes} minutes · Use independently</p>
+      <p className="meta">About {tool.minutes} minutes</p>
       <h2 id={`${tool.id}-title`}>{tool.title}</h2>
       <p>{tool.purpose}</p>
       <div className="explore-scenario"><h3>Practice scenario</h3><p className="meta">An illustrative example created for learning.</p><p>{tool.scenario}</p></div>

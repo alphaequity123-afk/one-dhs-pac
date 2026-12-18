@@ -8,8 +8,8 @@ export default function Research() {
   return <article className="leadership-section article-layout">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link> › <Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link> › Research</nav>
     {byUnit({
-      dhs: <><h1>Research for leadership practice</h1><p className="learning-lede">These studies and guides informed the simulations, the reflection questions and the way learners test a change. Each entry explains where the evidence came from and how far it travels.</p></>,
-      dsd: <><h1>Research and guidance for leadership practice</h1><p className="learning-lede">A study can help us ask a better question without settling every decision. Practice and legal guidance help us understand responsibilities and consider the next step. These sources inform the leadership learning. As you read, consider what each source offers on participation, trust and access—and where its setting or authority differs.</p></>,
+      dhs: <><h1>Research for leadership practice</h1><p className="learning-lede">Which findings might help with a decision your team is facing? Each entry explains where the evidence came from and what it can tell you.</p></>,
+      dsd: <><h1>Research and guidance for leadership practice</h1><p className="learning-lede">As you read, think about the people and setting in each study. What seems familiar? Which responsibilities would you need to confirm in your own setting?</p></>,
     })}
     <p><Link href={pageHref("research")}>Read the ten studies and reports in the leadership program</Link> or <Link href={practiceHome}>choose a simulation</Link>.</p>
     {practiceSources.map(s => <section key={s.id} id={s.id}>

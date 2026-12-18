@@ -29,7 +29,7 @@ export function ToolkitPractice({ startGuided = false }: { startGuided?: boolean
   }} />;
 
   return <div id="toolkit-practice">
-    <p className="meta">Optional practice · Five decisions in one example. The <a href="/r/dhs-equity-analysis-toolkit">full course</a> covers the six toolkit steps.</p>
+    <p className="meta">Try five decisions about the same reminder. The <a href="/r/dhs-equity-analysis-toolkit">full course</a> covers the six toolkit steps.</p>
     <p className="toolkit-guide-entry"><button type="button" ref={guideButton} onClick={() => setGuided(true)}>Show me how</button>
       <span>Join Kelly and Gary Banks for one decision, then try the next. Audio is optional.</span></p>
     <div className="toolkit-controls">
@@ -50,7 +50,7 @@ export function ToolkitPractice({ startGuided = false }: { startGuided?: boolean
       <DecisionSurface index={stageIndex} selected={selected} heading={stageHeading}
         onChoose={choice => setChoices(previous => ({ ...previous, [stage]: choice }))} />
       {selected && <>
-        <p className="meta">Choose another response to compare outcomes.</p>
+        <p className="meta">What might change if you tried another response?</p>
         <details key={"work-"+stage} className="toolkit-fold"><summary>Apply this to my work</summary>
           <p>{text(stage+"DraftHelp")}</p>
         </details>

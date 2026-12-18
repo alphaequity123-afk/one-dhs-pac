@@ -19,7 +19,7 @@ const STATUS_TEXT: Record<Status, string> = {
   connecting: "Connecting",
   listening: "Listening",
   responding: "Responding",
-  reconnecting: "Connection paused — reconnecting",
+  reconnecting: "Trying to reconnect…",
   ended: "Conversation ended",
 };
 
@@ -117,7 +117,7 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
         await playback.resume();
       } catch {
         if (playback && playback.state !== "closed") void playback.close().catch(() => {});
-        if (ws === socket.current) setNotice("Read the replies in the transcript. Audio playback is unavailable.");
+        if (ws === socket.current) setNotice("Audio isn’t available right now. You can read the replies below.");
       }
     }
     if (ws !== socket.current || textInput) return;
@@ -136,7 +136,7 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
       setMicAvailable(true);
     } catch {
       stream?.getTracks().forEach(track => track.stop()); void context?.close().catch(() => {});
-      if (ws === socket.current) { setNotice("Microphone access is unavailable. Type in this conversation to continue."); typeBox.current?.focus(); }
+      if (ws === socket.current) { setNotice("Ask couldn’t access your microphone. You can type your question below."); typeBox.current?.focus(); }
     }
   }
 
@@ -172,14 +172,14 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
       else if (m.type === "turnComplete") lastWho.current = null;
       else if (m.type === "links" && m.items) setLinks(current => [...current, ...m.items!.filter(item => !current.some(c => c.href === item.href))].slice(-12));
       else if (m.type === "status" && m.status === "reconnecting") setStatus("reconnecting");
-      else if (m.type === "voiceUnavailable") setNotice("The voice could not finish this answer. The written answer is in the conversation below.");
-      else if (m.type === "ended") setNotice(m.reason === "limit" ? "This conversation reached its 15-minute limit. You can start a new one at any time." : "Live voice is unavailable. Choose Continue in written Ask to use the same library.");
+      else if (m.type === "voiceUnavailable") setNotice("The audio stopped early. You can read the rest of the answer below.");
+      else if (m.type === "ended") setNotice(m.reason === "limit" ? "The 15-minute conversation has ended. You can start another whenever you’re ready." : "Voice isn’t available right now. Choose “Continue in written Ask” to keep using the same library.");
     };
     ws.onclose = () => {
       teardown(); setWritten(true); setMicAvailable(false); setGuideSpeaking(false); setStatus("listening");
-      setNotice("Live voice is unavailable. You can keep typing in this conversation. Your microphone is off.");
+      setNotice("The voice connection ended and your microphone is off. You can keep typing here.");
     };
-    ws.onerror = () => setNotice("The conversation could not connect. Please try again, or type your question below.");
+    ws.onerror = () => setNotice("Ask couldn’t connect. Please try again, or type your question below.");
   }
 
   function end() { setWritten(false); setWaiting(false); holdingRef.current = false; setHolding(false); send({ type: "end" }); setStatus("ended"); teardown(); }
@@ -231,23 +231,23 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
       const sources = (reply.citations ?? []).map((item: { slug: string; title: string; sourceUrl?: string | null }) => ({ title: item.title, href: askCitationHref(item) }));
       setLinks(current => [...current, ...sources.filter((item: { href: string }) => !current.some(link => link.href === item.href))].slice(-12));
     } catch {
-      if (!controller.signal.aborted) setNotice("The written reply could not be completed. Your question is ready to retry.");
+      if (!controller.signal.aborted) setNotice("Ask couldn’t finish the reply. Your question is still here. Try sending it again.");
     } finally { if (!controller.signal.aborted) setWaiting(false); }
 
   }
   async function attach(file: File | undefined) {
     if (!file) return;
-    if (!file.size || file.size > 20 * 1024 * 1024) { setNotice("Choose a nonempty file no larger than 20 MB."); return; }
+    if (!file.size || file.size > 20 * 1024 * 1024) { setNotice("Choose a file with text, up to 20 MB."); return; }
     setAttaching(true); setNotice("");
     try {
       const body = new FormData(); body.append("file", file);
       const reply = await fetch("/api/ask-attachment?for=ask", { method: "POST", body });
       const data = await reply.json().catch(() => ({}));
-      if (!reply.ok || typeof data.source?.text !== "string" || !data.source.text.trim()) throw new Error(data.error || "That file could not be read. Try another file.");
+      if (!reply.ok || typeof data.source?.text !== "string" || !data.source.text.trim()) throw new Error(data.error || "Ask couldn’t read that file. Try a copy with selectable text.");
       lastWho.current = null; add("you", `Attached: ${data.source.title || file.name}`); lastWho.current = null;
       send({ type: "document", title: data.source.title || file.name, text: data.source.text });
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "That file could not be read. Try another file.");
+      setNotice(error instanceof Error && !(error instanceof TypeError) ? error.message : "The attachment didn’t go through. Check your connection and try again.");
     } finally { setAttaching(false); if (fileInput.current) fileInput.current.value = ""; }
   }
   function clear() { end(); setLines([]); setLinks([]); setTyped(""); setNote(null); lastWho.current = null; }
@@ -256,15 +256,15 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
 
   return <section className="ask-voice" aria-labelledby="ask-voice-title">
     <h2 id="ask-voice-title">Talk through a question</h2>
-    <p>Ask a question, correct a detail, or ask for a draft. A written transcript and source links stay on this page.</p>
-    <p className="ask-voice-privacy">No sign-in required. Please do not share client names, case numbers, or private personal information.</p>
+    <p>You can pause to clarify a detail or ask for a draft. You’ll find the transcript and source links here.</p>
+    <p className="ask-voice-privacy">You don’t need to sign in. Leave out client names, case numbers and other private information.</p>
 
     {!active ? <fieldset className="ask-voice-mode">
-      <legend>How would you like to take your turn?</legend>
-      <label><input type="radio" name="ask-voice-mode" checked={!textInput && mode === "hands-free"} onChange={() => { setTextInput(false); setManual(false); chooseMode("hands-free"); }} /> Take turns. Say everything you want to say, then pause. It answers in full, and listens again when it has finished speaking.</label>
-      <label><input type="radio" name="ask-voice-mode" checked={!textInput && mode === "hold" && !manual} onChange={() => { setTextInput(false); setManual(false); chooseMode("hold"); }} /> Hold to talk. It listens only while you hold the talk button or the space bar.</label>
-      <label><input type="radio" name="ask-voice-mode" checked={!textInput && manual} onChange={() => { setTextInput(false); setManual(true); chooseMode("hold"); }} /> Choose when to finish. Press once to speak and again to send, with time for pauses.</label>
-      <label><input type="radio" name="ask-voice-mode" checked={textInput} onChange={() => setTextInput(true)} /> Type each turn. Microphone access stays off.</label>
+      <legend>How would you like to take part?</legend>
+      <label><input type="radio" name="ask-voice-mode" checked={!textInput && mode === "hands-free"} onChange={() => { setTextInput(false); setManual(false); chooseMode("hands-free"); }} /> Speak, then pause for a reply. Ask will listen again when the reply ends.</label>
+      <label><input type="radio" name="ask-voice-mode" checked={!textInput && mode === "hold" && !manual} onChange={() => { setTextInput(false); setManual(false); chooseMode("hold"); }} /> Hold the talk button or space bar while you speak. Release it to send.</label>
+      <label><input type="radio" name="ask-voice-mode" checked={!textInput && manual} onChange={() => { setTextInput(false); setManual(true); chooseMode("hold"); }} /> Press once to start and again to send. You can pause between thoughts.</label>
+      <label><input type="radio" name="ask-voice-mode" checked={textInput} onChange={() => setTextInput(true)} /> Type your questions and keep the microphone off.</label>
       <label><input type="checkbox" checked={speakAnswers} onChange={e => setSpeakAnswers(e.target.checked)} /> Play spoken replies</label>
     </fieldset> : null}
 
@@ -283,7 +283,7 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
         <button type="button" onClick={end}>End conversation</button>
       </>}
       {lines.length ? <button type="button" onClick={clear}>Clear conversation</button> : null}
-      <span className="ask-voice-status" role="status">{waiting ? "Preparing a written reply" : written ? "Ready for typed input" : status === "listening" && textInput ? "Ready for typed input" : status === "listening" && muted ? "Muted" : status === "listening" && manual ? (holding ? "Listening until you finish" : "Ready for your turn") : status === "listening" && mode === "hold" && !holding ? "Ready — hold the button to talk" : status === "responding" && mode !== "hold" ? "Answering — your microphone is paused" : STATUS_TEXT[status]}</span>
+      <span className="ask-voice-status" role="status">{waiting ? "Preparing a written reply…" : written || (status === "listening" && textInput) ? "You can type your question now." : status === "listening" && muted ? "Muted" : status === "listening" && manual ? (holding ? "Listening until you finish" : "Ready for your turn") : status === "listening" && mode === "hold" && !holding ? "Hold the button to talk" : status === "responding" && mode !== "hold" ? "Your microphone pauses during the reply." : STATUS_TEXT[status]}</span>
     </div>
     <button type="button" onClick={continueWriting}>Continue in written Ask</button>
     {notice ? <p className="ask-voice-notice" role="alert">{notice}</p> : null}
@@ -291,11 +291,11 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
     {active || lines.length ? <div className="ask-voice-body">
       <ol className="ask-voice-transcript" role="log" aria-live="polite" aria-label="Conversation transcript">
         {lines.map(line => <li key={line.id} className={`ask-voice-line ask-voice-${line.who}`}><strong>{line.who === "you" ? "You" : speaker}</strong> <span>{line.text}</span></li>)}
-        {!lines.length ? <li className="ask-voice-empty">{status === "connecting" ? "Getting ready…" : "Say hello, or describe the situation you are working on."}</li> : null}
+        {!lines.length ? <li className="ask-voice-empty">{status === "connecting" ? "Getting ready…" : textInput || written ? "What would you like to ask?" : "What would you like to talk through?"}</li> : null}
       </ol>
       {links.length ? <div className="ask-voice-links"><h3>Pages mentioned</h3><ul>{links.map(link => <li key={link.href}>{/^https?:/.test(link.href) ? <a href={link.href}>{link.title}</a> : <Link href={link.href}>{link.title}</Link>}</li>)}</ul></div> : null}
       {active ? <form className="ask-voice-type" onSubmit={sendTyped}>
-        <label htmlFor="ask-voice-typed">Type to the conversation</label>
+        <label htmlFor="ask-voice-typed">Type your question</label>
         <div>
           <input id="ask-voice-typed" ref={typeBox} value={typed} onChange={event => setTyped(event.target.value)} maxLength={2000} autoComplete="off" />
           <button type="submit" disabled={waiting || !typed.trim() || status === "connecting" || status === "reconnecting"}>Send</button>
@@ -309,6 +309,6 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
       </form> : null}
     </div> : null}
     {lastAnswer && note === null ? <button type="button" onClick={() => setNote(lastAnswer.text)}>Edit the last answer as a note</button> : null}
-    {note !== null ? <label>Your editable note<textarea rows={5} value={note} onChange={e => setNote(e.target.value)} /></label> : null}
+    {note !== null ? <label>Your note<textarea rows={5} value={note} onChange={e => setNote(e.target.value)} /></label> : null}
   </section>;
 }

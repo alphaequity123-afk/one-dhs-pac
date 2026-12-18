@@ -14,7 +14,7 @@ export function ltssEvidence(fips: string, groupId: string, measure: Measure): E
   const pct = (v: number) => (v * 100).toFixed(1) + "%";
   const meta = data.measures[measure === "income" ? "earned-income" : measure];
   const ids = measure === "comparison" ? ["dhs-program", "dhs-population"] : [measure === "income" ? "dhs-performance" : measure === "services" ? "dhs-program" : "dhs-population"];
-  let result = "No figure reported for this selection.";
+  let result = "There’s no reported figure for this selection.";
   if (measure === "services") {
     if (fig.services.suppressed) result = "Count suppressed.";
     else if (fig.services.count != null && fig.services.countyCount != null) result = fig.services.count.toLocaleString("en-US") + " people in this group out of " + fig.services.countyCount.toLocaleString("en-US") + " people receiving home and community-based services.";
@@ -24,12 +24,12 @@ export function ltssEvidence(fips: string, groupId: string, measure: Measure): E
     if (fig.earnedIncome.suppressed) result = "Result suppressed.";
     else if (fig.earnedIncome.percent != null) result = pct(fig.earnedIncome.percent) + " of waiver participants in this group had earned income.";
   } else if (measure === "comparison") {
-    if (group.id === "all") result = "Choose a specific group to compare shares.";
-    else if (fig.comparison.groupCountSuppressed || !fig.comparison.enoughPeople) result = "Insufficient published observations for this comparison.";
-    else if (fig.comparison.ratio != null && fig.services.share != null && fig.population.share2022 != null) result = pct(fig.services.share) + " of home and community-based service recipients in January 2023; " + pct(fig.population.share2022) + " of residents in July 2022. Ratio of shares: " + fig.comparison.ratio.toFixed(2) + ".";
+    if (group.id === "all") result = "Choose a specific group to compare its share of service recipients with its share of residents.";
+    else if (fig.comparison.groupCountSuppressed || !fig.comparison.enoughPeople) result = "There isn’t enough published information to compare these shares.";
+    else if (fig.comparison.ratio != null && fig.services.share != null && fig.population.share2022 != null) result = pct(fig.services.share) + " of home and community-based service recipients in January 2023 and " + pct(fig.population.share2022) + " of residents in July 2022. The ratio of those shares is " + fig.comparison.ratio.toFixed(2) + ".";
   }
   const sources = data.sources.filter(s => ids.includes(s.id)).map(s => s.title + " — " + s.url + " (" + s.date + ")");
   return { title: "DHS public data — " + place.name + " — " + group.label + " — " + measures[measure],
-    text: [meta.label + ". Reporting period: " + meta.date + ".", "Geography: " + place.name + ". Population group: " + group.label + ".", result,
+    text: [meta.label + " (" + meta.date + ")", place.name + " · " + group.label, result,
       data.definitions.county, "Service use alone cannot establish eligibility, unmet need or the effects of a proposal.", ...sources].join("\n") };
 }

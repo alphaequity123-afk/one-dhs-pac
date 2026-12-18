@@ -8,15 +8,15 @@ export const metadata = {title:"Equity-centered practice"};
  */
 export default function EquityCenteredPractice(){return <div className="shell reading">
   <h1>Equity-centered practice in the work you do</h1>
-  <p>This framework guides both One DHS and One DSD: their resources, learning, Ask and everyday decisions. Start with the work in front of you. Staff and leaders can use it without waiting for a course or consultant.</p>
+  <p>Think of a decision you can still influence. It might be a change to a form, the timing of a meeting or a conversation about someone’s care. These questions guide the work in both One DHS and One DSD.</p>
 
-  <h2>Five steps for the work in front of you</h2>
+  <h2>Five questions to consider</h2>
   <ol>
-    <li><strong>Connect the work to people affected.</strong> Consider the experience of using a service, working in a team or navigating a policy, form, contract or handoff.</li>
-    <li><strong>Notice assumptions and barriers.</strong> Separate observation from interpretation. A shared goal does not mean everyone experiences the process in the same way.</li>
-    <li><strong>Understand different perspectives.</strong> Use available evidence, identify whose perspective is missing and ask about individual preferences without inferring them from identity.</li>
-    <li><strong>Adapt within real authority and capacity.</strong> Identify an adjustment, the responsible decision-maker and what support must be confirmed. Preserve applicable requirements and official Tribal consultation responsibilities.</li>
-    <li><strong>Review the effects.</strong> Check whether a barrier changed and whether people can use the resulting process. Explain what changed, what did not and why.</li>
+    <li><strong>Who will feel the effect?</strong> Walk through the steps a person would take to use the service, respond to the form or reach the next team.</li>
+    <li><strong>What have you noticed?</strong> Describe what happened. What are you assuming about why it happened?</li>
+    <li><strong>Whose perspective is missing?</strong> Look at what the evidence can tell you. Ask each person what they prefer, without making assumptions based on their identity.</li>
+    <li><strong>What could you change?</strong> Check who can make the decision and what support is available. Follow applicable requirements, including official Tribal consultation responsibilities.</li>
+    <li><strong>Did it help?</strong> Ask whether people can now do what they needed to do. Let them know what changed, what stayed the same and why.</li>
   </ol>
 
   <h2>Build participation honestly</h2>

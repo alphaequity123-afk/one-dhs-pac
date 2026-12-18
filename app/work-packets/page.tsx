@@ -20,7 +20,7 @@ export default function WorkPacketsPage() {
       <p className="crumbs"><Link href="/learn">Learn</Link></p>
       <header className="planner-head">
         <h1>Draft a notice, agenda or conversation plan</h1>
-        <p className="planner-lede">Choose what you need to prepare. Leave out names and personal details. You can edit your draft and take it with you.</p>
+        <p className="planner-lede">What would you like to have ready for your next conversation? Choose a draft, adapt it to your work and keep a copy if it helps. Leave out names and personal details.</p>
       </header>
       <Suspense fallback={<p>Loading the work packets…</p>}>
         <WorkPacketBuilder unitShort={unit.short} />

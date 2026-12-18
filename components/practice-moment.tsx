@@ -19,17 +19,15 @@ export function PracticeMoment({ moment, skill }: { moment: Moment; skill: Pract
   const choice = reviewed === null ? null : moment.choices[reviewed];
 
   return <section className={`${styles.practice} rise`} aria-labelledby={`${id}-title`}>
-    <h2 id={`${id}-title`}>Work it through</h2>
-    <p className={styles.step}>{skill.heading}</p>
+    <h2 id={`${id}-title`}>{skill.heading}</h2>
     <p>{skill.explanation}</p>
     <ol className="list">{skill.moves.map(move => <li key={move}>{move}</li>)}</ol>
 
-    <h3>A situation</h3>
-    <p className="meta">Drawing on this course: {moment.anchor}.</p>
+    <h3>{moment.anchor}</h3>
     <p>{moment.situation}</p>
 
     <fieldset className={styles.fieldset}>
-      <legend className={styles.legend}>Which move would you make?</legend>
+      <legend className={styles.legend}>How would you respond?</legend>
       {moment.choices.map((option, index) => <label key={option.text} className={styles.choice}>
         <input
           type="radio"
@@ -40,23 +38,22 @@ export function PracticeMoment({ moment, skill }: { moment: Moment; skill: Pract
         <span>{option.text}</span>
       </label>)}
     </fieldset>
-    <button className="button" disabled={selected === null} onClick={() => setReviewed(selected)}>Review this move</button>
+    <button className="button" disabled={selected === null} onClick={() => setReviewed(selected)}>Think it through</button>
 
     <div role="status">{choice ? <div className={styles.feedback}>
-      <p><strong>This move {choice.move}.</strong></p>
       <p>{choice.feedback}</p>
     </div> : null}</div>
 
-    {choice ? <p className="meta">Read the others too. Each one costs or buys something different, and the useful comparison is between them rather than against a right answer.</p> : null}
+    {choice ? <p className="meta">If you’d like, try another response. What might change for the person involved?</p> : null}
 
     <h3>Ask instead of assuming</h3>
     <ul className="list">{moment.questions.map(question => <li key={question}>{question}</li>)}</ul>
 
-    <h3>Take it with you</h3>
+    <h3>What could you try at work?</h3>
     <p>{moment.carry}</p>
     <label htmlFor={`${id}-notes`}>Your note or next step</label>
     <textarea id={`${id}-notes`} rows={5} maxLength={6000} value={notes} onChange={event => { setNotes(event.target.value); setStatus(""); }} />
-    <p className="meta">These optional notes are not submitted or saved. Copy them before leaving this page. Use an invented example; leave out names, case details, medical information and personnel records.</p>
+    <p className="meta">Use a fictional example and leave out names, case details, medical information and personnel records. Your notes stay on this page. Copy anything you’d like to keep before you leave.</p>
     <button
       className="button secondary"
       disabled={!notes.trim()}
@@ -65,7 +62,7 @@ export function PracticeMoment({ moment, skill }: { moment: Moment; skill: Pract
           await navigator.clipboard.writeText(`${moment.subject}: ${moment.carry}\n\n${notes}`);
           setStatus("Copied. Paste your note somewhere you choose to keep it.");
         } catch {
-          setStatus("Copy is unavailable. Your note is still here; select and copy it manually before leaving.");
+          setStatus("Your note is still here. Select the text and copy it before you leave.");
         }
       }}
     >Copy my note</button>

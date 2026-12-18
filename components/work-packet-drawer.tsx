@@ -44,7 +44,7 @@ export function WorkPacketDrawer({
       <summary>Turn this into a working draft for your team</summary>
       <div style={{ marginTop: "0.75rem" }}>
         <p style={{ marginTop: 0 }}>
-          Carry one practical piece of this into your work: a ready-to-use draft, or a conversation with Ask.
+          You can start a draft for your team or talk the decision through with Ask.
         </p>
                 <div className="pac-btn-row">
           <Link className="pac-btn-primary" href={packetHref}>

@@ -43,14 +43,14 @@ export default function OnboardingPage() {
       </PageBand>
 
       <section aria-labelledby="onboarding-handouts">
-        <h2 id="onboarding-handouts">Printable guides to use right away</h2>
+        <h2 id="onboarding-handouts">Guides for your first day</h2>
         <p>
-          Everything here is voluntary, open to all staff with no sign-in, and ready to print or download in Word and PDF—nothing is tracked or saved in your browser.
+          You can use either guide without signing in. Choose what helps, print a copy or download it in Word or PDF. There’s no required sequence or completion tracking.
         </p>
         <div className="workplace-option-cards">
           <div className="workplace-option">
             <p className="workplace-paragraph-card">
-              <Link href={handoutPath}>Day-1 orientation handout (1 page)</Link>: A clean welcome sheet with the {cfg.shortName} QR code and five practical ways to use the application during the first two weeks.
+              <Link href={handoutPath}>First-day handout</Link> with a QR code for {cfg.shortName} and places to find help during your first weeks.
               {" "}
               <a href={`/api/downloads/page?path=${encodeURIComponent(handoutPath)}&format=docx`} download>Download Word</a>
               {" · "}
@@ -59,7 +59,7 @@ export default function OnboardingPage() {
           </div>
           <div className="workplace-option">
             <p className="workplace-paragraph-card">
-              <Link href={supervisorPath}>Supervisor Day-1 to Day-90 onboarding guide</Link>: Practical steps before Day 1, a 15-minute Week 1 walkthrough script, team welcome habits, and Day 30 and Day 90 check-in prompts.
+              <Link href={supervisorPath}>Supervisor guide</Link> with a 15-minute introduction and questions to revisit after 30 and 90 days.
               {" "}
               <a href={`/api/downloads/page?path=${encodeURIComponent(supervisorPath)}&format=docx`} download>Download Word</a>
               {" · "}
@@ -70,26 +70,25 @@ export default function OnboardingPage() {
       </section>
 
       <section aria-labelledby="track-new-employee">
-        <h2 id="track-new-employee">1. For new employees: your first two weeks</h2>
+        <h2 id="track-new-employee">Getting started in your new role</h2>
         <p>
-          Move at your own pace—about 25 minutes total across your first couple of weeks. Start with why equity matters to the people we serve, then see how {cfg.shortName} supports real questions in your role.
+          What would make your first few weeks easier? You can take a few minutes now and come back when a question comes up.
         </p>
         <ul className="workplace-resources">
           {steps.map(step => (
             <li key={step.number}>
-              <p className="meta">Step {step.number} · {step.time}</p>
+              <p className="meta">{step.time}</p>
               <h3><Link href={step.actionHref}>{step.title}</Link></h3>
               <p>{step.summary}</p>
-              <p className="meta"><Link href={step.actionHref}>{step.actionLabel}</Link></p>
             </li>
           ))}
         </ul>
       </section>
 
       <section aria-labelledby="track-supervisor">
-        <h2 id="track-supervisor">2. For supervisors and hiring managers: Day 1 to Day 90</h2>
+        <h2 id="track-supervisor">Welcoming a new colleague as a supervisor</h2>
         <p>
-          New employees take their cue from how their supervisor introduces this work. Opening {cfg.shortName} together for 15 minutes in Week 1—and protecting time for team conversations—matters far more than assigning links by email.
+          As a supervisor or hiring manager, you can make time to explore {cfg.shortName} together. What’s one question you could help your new colleague answer this week?
         </p>
         <ul className="workplace-resources">
           {SUPERVISOR_PHASES.map(phase => (
@@ -101,14 +100,14 @@ export default function OnboardingPage() {
           ))}
         </ul>
         <p>
-          <Link href={supervisorPath}>Open the full printable Supervisor Day-1 to Day-90 guide</Link>
+          <Link href={supervisorPath}>Supervisor guide for the first 90 days</Link>
         </p>
       </section>
 
       <section aria-labelledby="track-team">
-        <h2 id="track-team">3. For the workgroup: welcoming someone new together</h2>
+        <h2 id="track-team">How teammates can help</h2>
         <p>
-          Research on sustainable inclusion highlights strengths-based welcoming: helping each new member share what they bring while learning how the team actually operates.
+          What did you have to figure out on your own when you joined? Offer to explain it, then invite your new colleague to share something that worked well on another team.
         </p>
         <ul className="workplace-resources">
           {cfg.teamLinks.map(item => (
@@ -143,7 +142,7 @@ export default function OnboardingPage() {
           ))}
         </ul>
         <p>
-          <Link href="/research-and-evidence/inclusive-interactions">Read the research companion: How working together builds inclusion</Link>
+          <Link href="/research-and-evidence/inclusive-interactions">How working together builds inclusion</Link>
           {" · "}
           <Link href="/work">Return to Your work</Link>
         </p>

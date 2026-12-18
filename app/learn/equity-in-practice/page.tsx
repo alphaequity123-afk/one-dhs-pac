@@ -29,38 +29,38 @@ export default async function EquityInPracticePage() {
   const library = await publishedLibraryLinks(allLinks.flatMap(link => /^\/library\/([a-z0-9-]+)$/.exec(link.href)?.[1] ?? []));
   return <div className="shell">
     <p className="crumbs"><Link href="/learn">Learn</Link> › People, Access and Culture in Practice</p>
-    <p className="eyebrow">People, Access and Culture</p>
+
     <h1>From shared purpose to everyday work</h1>
     {dsd ? <>
-      <p className="reading">Begin with the Equity Outcome Map. Then follow examples from disability services to see how people, decisions, and practical resources connect.</p>
-      <p className="reading">Use the DSD examples to connect the six Aging and Disability Services Administration goals with your responsibilities, relevant learning, and the resources already available here.</p>
+      <p className="reading">What changes for a person when a team makes a different decision? Follow a disability services example from the first question to the support someone receives.</p>
+      <p className="reading">As you read, consider which of the six Aging and Disability Services Administration goals connect with your work.</p>
     </> : <>
-      <p className="reading">Begin with the Equity Outcome Map, the shared direction for equity work across the Department of Human Services. Then follow an example from the Disability Services Division to see how people, decisions, and practical resources connect.</p>
-      <p className="reading">The examples come from one division. Adapt them to your own responsibilities and the goals that apply to your area.</p>
+      <p className="reading">The Equity Outcome Map describes what the Department of Human Services wants to change for people.</p>
+      <p className="reading">Examples from the Disability Services Division show how a team might use the map. Which decision most closely resembles one you face?</p>
     </>}
 
-    <p className="reading"><Link href="/learn/equity-in-practice/course">Take the Equity in Practice e-learning course</Link>: a foundation module on the Equity Policy and the Equity Analysis Toolkit, then one module for each of the six goals.</p>
+    <p className="reading"><Link href="/learn/equity-in-practice/course">The Equity in Practice course</Link> starts with the Equity Policy and the Equity Analysis Toolkit. You can then explore each of the six goals.</p>
 
     <section id="understand-the-map" className="media-panel" aria-labelledby="map-title">
-      <p className="eyebrow">Part one · Understand the map</p>
+
       <h2 id="map-title">Equity Outcome Map</h2>
       <p>Explore the shared direction for equity work across the Department of Human Services, the intended outcomes, and why everyday decisions matter.</p>
       <EquityVideo video={EQUITY_VIDEOS.outcomeMap} />
       <p><a href="#put-it-into-practice">Continue to the Disability Services Division example</a></p>
     </section>
     <section id="put-it-into-practice" className="media-panel" aria-labelledby="practice-title">
-      <p className="eyebrow">Part two · Put it into practice</p>
+
       <h2 id="practice-title">{EQUITY_VIDEOS.dsdExample.title}</h2>
       <p>Follow four situations in Disability Services Division work. See how the six Aging and Disability Services Administration goals, policy, learning, and practical tools can help a team examine a decision and its effects.</p>
       <EquityVideo video={EQUITY_VIDEOS.dsdExample} />
     </section>
     <ResourceDownloads slug="equity-in-practice" title="People, Access and Culture in Practice" noun="page" download="/api/downloads/page?path=%2Flearn%2Fequity-in-practice" share="/learn/equity-in-practice" />
-    <p className="notice">The Outcome Map describes intended outcomes. The six implementation goals belong to the Aging and Disability Services Administration. The Disability Services Division situations are illustrative examples that other teams can adapt to their responsibilities and applicable goals.</p>
+    <p className="notice">The map describes what DHS hopes to achieve. The six goals belong to the Aging and Disability Services Administration. If you work elsewhere, you can adapt the DSD examples to the goals in your area.</p>
 
     <section className="toolkit-section" aria-labelledby="examples-title">
-      <p className="eyebrow">{dsd ? "Bring the learning into your work" : "Examples from the Disability Services Division"}</p>
+
       <h2 id="examples-title">Choose the example that connects with your work</h2>
-      <p className="reading">The links below open existing guidance, learning, and practical tools. Begin with a real question, use the resources that fit, and involve the people whose experience can help.</p>
+      <p className="reading">What would you want to ask someone who has lived through a similar situation?</p>
       <div className="practice-examples">{EQUITY_IN_PRACTICE_EXAMPLES.map(example => <section key={example.id} id={example.id}>
         <h3>{example.title}</h3>
         <p>{example.situation}</p>

@@ -79,12 +79,12 @@ const scanStages: ToolkitStage[] = scanPrompts.map((prompt, index) => ({
 const preparationIntro = "Identify the process owner, affected people, representative team, and missing perspectives. Consider workforce and leadership, procurement, and culturally and linguistically appropriate services. Actual community engagement remains part of planning, implementation, and evaluation.";
 export const FULL_ANALYSIS: ToolkitInstrument = {
   id: "dhs-guide-full", title: "Full equity analysis", version: TOOLKIT_VERSION,
-  authorityNote: "Organized from the six-step DHS 2023 Equity Analysis Toolkit and Scan Guide supplied by the consultant. This worksheet preserves the guide questions; it does not reproduce the separate DHS blank form.",
+  authorityNote: "You’ll work through the questions in the six-step DHS 2023 Equity Analysis Toolkit and Scan Guide supplied by the consultant. The blank DHS form is a separate document.",
   preparationIntro, preparation: PREPARATION_QUESTIONS, stages: fullStages,
 };
 export const ADAPTED_SCAN: ToolkitInstrument = {
   id: "consultant-adapted-scan", title: "Equity scan — adapted consultant worksheet", version: TOOLKIT_VERSION,
-  authorityNote: "A concise consultant worksheet adapted from the supplied DHS guide and GARE six-step method. It is not a reproduction of the unavailable DHS Equity Scan form.",
+  authorityNote: "This short worksheet adapts the DHS guide and GARE’s six-step method. The official DHS Equity Scan form is separate and isn’t available here.",
   preparationIntro, preparation: PREPARATION_QUESTIONS, stages: scanStages,
 };
 export function getInstrument(track: ToolkitTrack): ToolkitInstrument { return track === "full" ? FULL_ANALYSIS : ADAPTED_SCAN; }

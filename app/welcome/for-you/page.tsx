@@ -14,12 +14,12 @@ export default function WhatIsInItForYouPage() {
       <p>{unit.name}</p>
     </header>
     <div className="pac-welcome-body">
-      <p className="pac-welcome-lead">Some days you need an answer before a meeting. Other days you want to understand something better. This is for both.</p>
+      <p className="pac-welcome-lead">You may have a few minutes before a meeting or more time to explore a topic. Start with what would help you today.</p>
       <section aria-labelledby="for-staff">
-        <h2 id="for-staff">If you’re staff</h2>
+        <h2 id="for-staff">For your own work</h2>
         <ul>
           <li>Get ready for a meeting, a decision or a hard conversation.</li>
-          <li>Take short courses in any order, as far as you find useful.</li>
+          <li>Pick a short course and return to it when you need it.</li>
           <li>Look up research, laws and community background in one place.</li>
           <li>Practice with realistic situations before you face them at work.</li>
         </ul>
@@ -28,7 +28,7 @@ export default function WhatIsInItForYouPage() {
         <h2 id="for-leaders">If you lead people</h2>
         <ul>
           <li>See how different leadership styles affect the people you lead.</li>
-          <li>Find what to try next, in short video courses on sixteen styles.</li>
+          <li>Explore sixteen styles in short videos and choose one idea to try.</li>
           <li>Use planning tools to think through a meeting or a decision.</li>
           <li>Share a course or a page with your team to talk about together.</li>
         </ul>

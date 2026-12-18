@@ -36,7 +36,7 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
   const catalog = browsing ? await learningCatalog({ q, tier, outcome: area?.id, family: family?.id, page: /^\d{1,6}$/.test(value("page")) ? Number(value("page")) : 1 }) : null;
   const steps = task ? await pathwayCourses(task.steps.map(s => s.slug)) : [];
   const heading = task?.title || (browsing ? area?.title || "Browse courses" : family?.title || "Learning that supports choice and belonging");
-  const topicChoices = <section className="learn-topics" aria-labelledby="topics-title"><h2 id="topics-title">Browse courses by topic</h2><p>Explore the full collection by subject or level. You can follow a pathway or choose an individual course that addresses your current needs.</p><ul className="study-paths">{areas.filter(a => counts.some(c => c.outcome_area_id === a.id && c.count)).map(a => <li className="study-path" key={a.id}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(a.id, a.title)} /><h3><Link href={learningHref({ outcome: a.id, family: family?.id })}>{a.title}</Link></h3><p>{a.description}</p><span className="meta">{counts.find(c => c.outcome_area_id === a.id)?.count} courses</span></li>)}</ul><p><Link href={learningHref({ family: family?.id, browse: "all" })}>Browse all courses</Link></p></section>;
+  const topicChoices = <section className="learn-topics" aria-labelledby="topics-title"><h2 id="topics-title">Browse courses by topic</h2><p>Which subject would help you with a conversation or decision coming up?</p><ul className="study-paths">{areas.filter(a => counts.some(c => c.outcome_area_id === a.id && c.count)).map(a => <li className="study-path" key={a.id}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(a.id, a.title)} /><h3><Link href={learningHref({ outcome: a.id, family: family?.id })}>{a.title}</Link></h3><p>{a.description}</p><span className="meta">{counts.find(c => c.outcome_area_id === a.id)?.count} courses</span></li>)}</ul><p><Link href={learningHref({ family: family?.id, browse: "all" })}>Browse all courses</Link></p></section>;
   const mode = value("view");
   if (!invalid && !family && !task && !browsing && !value("full") && ["task", "role", "topic"].includes(mode)) {
     const label = mode === "role" ? "By role" : mode === "task" ? "By task" : "By topic";
@@ -55,12 +55,12 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
     <p>If you’re unsure what to say next, you can try the conversation in <Link href="/culture-navigator">Culture Navigator</Link>.</p>
     <ResistanceLink />
     {!landing ? <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} /> : null}
-    {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
+    {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> for a chance to rehearse a decision you face at work.</p> : null}
     {q && !area && !tier ? <LeadershipSearchResults query={q} /> : null}
   </>;
   return <div className={`shell learning-page${browsing ? " study-browse" : ""}${landing ? " learn-landing" : ""}`}>
     <nav className="crumbs" aria-label="Breadcrumb"><a href="/learn">Learn</a>{family ? <> › <Link href={learningHref({ family: family.id })}>{family.title}</Link></> : null}{task ? ` › ${task.title}` : browsing ? " › Courses" : ""}</nav>
-    {!family && !task && !browsing ? <PageBand title={heading} lead="Start with a question that matters to you, at your own pace." image="/images/water/01.webp"><p className="reading">A conversation about employment, a service change or a colleague’s request for support can raise questions worth exploring. These pathways connect disability rights, culture and access with situations DSD staff and leaders encounter. Begin with a question that matters to you, and take the learning at your own pace.</p></PageBand> : browsing && !task ?
+    {!family && !task && !browsing ? <PageBand title={heading} lead="Start with a question that matters to you, at your own pace." image="/images/water/01.webp"><p className="reading">How do you help someone explore a job they want? What would make a change in services easier to understand? These courses bring disability rights, culture and access into conversations like these.</p></PageBand> : browsing && !task ?
       <div className="study-cover">
         <div><h1>{heading}</h1><span>What would you like to work on today?</span></div>
         <img src={family?.id === "finance-contracts" ? "/essentials/research.avif" : "/essentials/learn.avif"} width="888" height="592" alt="" />
@@ -68,14 +68,14 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
     {!family && !task && !browsing ? <p><Link href="/understanding-into-action">Understanding into Action: seven principles for everyday work</Link></p> : null}
     {!family && !task && !browsing ? <p><Link href="/one-dsd/workplace">Explore One DSD Workplace</Link> · <Link href="/learn/tools">Find tools for your work</Link> · <Link href="/learn/racism-and-antiracism">Racism and anti-racism in practice</Link></p> : null}
     {!family && !task && !browsing ? <p><Link href="/learn/leadership/development/community-connection">Community Connection</Link> · <Link href="/learn/leadership/development/communication">Explore intercultural communication and community values</Link></p> : null}
-    {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
+    {invalid ? <p role="status">That selection is no longer available. You can find a similar course by role, task or topic.</p> : null}
     {family && !task && !browsing && <p><Link className="button" href={learningHref({ family:family.id, browse:"all" })}>Browse courses for this role</Link></p>}
     {task ? <section className="learning-path" aria-label="Suggested learning sequence">
-      <p className="reading">{task.summary}</p><p className="meta">You can follow the sequence or begin where you need support. The readings offer context; the practice gives you room to consider a response before taking it into a conversation or decision.</p>
+      <p className="reading">{task.summary}</p><p className="meta">You can start with any reading or try the practice first. What would you like to feel more prepared to say or do?</p>
       <ol className="learning-steps study-steps">{task.steps.map((step, index) => {
         const course = steps.find(c => c.slug === step.slug);
-        return <li key={step.slug}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(step.slug, course?.title)} /><span className="meta">Step {index + 1}</span><h2>{course ? <Link href={`/r/${course.slug}?path=${task.id}${family ? `&family=${family.id}` : ""}`}>{course.title}</Link> : "Course currently unavailable"}</h2><p>{step.purpose}</p>{course?.tier ? <span className={`pill ${course.tier}`}>{tierLabel(course.tier)}</span> : null}</li>;
-      })}<li><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(task.id, task.practice.title)} /><span className="meta">Apply the learning</span><h2><a href={practiceHref(task, family?.id)}>{task.practice.title}</a></h2><p>{task.practice.purpose}</p></li></ol>
+        return <li key={step.slug}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(step.slug, course?.title)} /><span className="meta">{index + 1}.</span><h2>{course ? <Link href={`/r/${course.slug}?path=${task.id}${family ? `&family=${family.id}` : ""}`}>{course.title}</Link> : "This course is unavailable right now"}</h2><p>{step.purpose}</p>{course?.tier ? <p className="meta">{tierLabel(course.tier)}</p> : null}</li>;
+      })}<li><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(task.id, task.practice.title)} /><h2><a href={practiceHref(task, family?.id)}>{task.practice.title}</a></h2><p>{task.practice.purpose}</p></li></ol>
       <p><Link href={pathwayAskHref(task, family?.id)}>Ask about this pathway</Link></p>
       <p><Link href={family ? learningHref({ family: family.id }) + "#tasks" : "/learn?view=task#tasks"}>Choose another task</Link> · <Link href={learningHref({ family: family?.id, browse: "all" })}>Browse courses</Link></p>
     </section> : null}
@@ -88,8 +88,8 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
       <button className="button" type="submit">{browsing ? "Apply filters" : "Search courses"}</button>
     </form> : null}
     {landing ? <nav className="learn-explore" aria-label="Explore learning">
-      <Link href="/learn?view=task" aria-current={value("view") === "task" ? "page" : undefined}><strong>By task</strong><span>Start with a responsibility or decision.</span></Link>
-      <Link href="/learn?view=role" aria-current={value("view") === "role" ? "page" : undefined}><strong>By role</strong><span>Explore the responsibilities you hold.</span></Link>
+      <Link href="/learn?view=task" aria-current={value("view") === "task" ? "page" : undefined}><strong>By task</strong><span>Try a decision you’re facing.</span></Link>
+      <Link href="/learn?view=role" aria-current={value("view") === "role" ? "page" : undefined}><strong>By role</strong><span>Find examples from work like yours.</span></Link>
       <Link href="/learn?view=topic" aria-current={value("view") === "topic" ? "page" : undefined}><strong>By topic</strong><span>Explore a subject that interests you.</span></Link>
     </nav> : null}
     {landing && <section className="pd-feature"><h2>Equity in Practice</h2>
@@ -126,7 +126,7 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
       </section>
     </> : null}
     {family && !task && !browsing && <details className="study-tools"><summary>About this role and other options</summary>
-    {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn?view=role#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
+    {family && !task && !browsing ? <><p className="meta">{family.typical_roles}</p><p>Choose a task you’re working on. You’ll find a few courses and a chance to try the ideas in a situation you might encounter.</p><p><Link href="/learn?view=role#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
     {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
     </details>}
     {!catalog && (task || family) && <details className="study-tools"><summary>Related tools and practice guides</summary>{related}</details>}
@@ -135,7 +135,7 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
         <p><a href="/learn">Choose a role or task</a></p>
         {related}
       </details>
-      <details className="learning-levels"><summary>Choosing a level for your learning</summary><p>Foundational courses introduce key concepts and context. Intermediate courses focus on applying those ideas in practice. Advanced courses examine complex decisions and organizational responsibilities. Choose the level that fits what you want to learn; it does not depend on your job title.</p></details>
+      <details className="learning-levels"><summary>Which level would help?</summary><p>If the subject is new to you, a foundational course is a good place to begin. Intermediate courses let you try the ideas at work. Advanced courses take up decisions that affect several people or teams. Any level is open to you.</p></details>
     </div>}
   </div>;
 }

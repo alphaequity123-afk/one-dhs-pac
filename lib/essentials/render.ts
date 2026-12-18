@@ -68,14 +68,14 @@ export const portablePath = (view: View) =>
   view === "home" ? "/" : "/" + view + ".html";
 const original = "https://dsd.peopleaccessculture.com";
 const practice =
-  () => `<section id="situations" class="section"><h2>Choose a situation</h2>
+  () => `<section id="situations" class="section"><h2>What sounds familiar?</h2>
  <div class="practice-list">${WORKPLACE_PRACTICES.map(
    (p) => `<details id="${p.id}" name="practice">
  <summary>${esc(p.subject)}${icon("plus")}</summary>
  <div class="case"><p>${esc(p.situation)}</p><h3>What would you do?</h3>
  ${p.choices.map((c) => `<details class="choice" name="choice-${p.id}"><summary>${esc(c.text)}</summary><p>${esc(c.feedback)}</p></details>`).join("")}
- <h3>Questions to try</h3><ul>${p.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
- <h3>At work</h3><p>${esc(p.carry)}</p></div></details>`,
+ <h3>What would you like to ask?</h3><ul>${p.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
+ <h3>One idea to try at work</h3><p>${esc(p.carry)}</p></div></details>`,
  ).join("")}</div></section>`;
 
 export function render(view: View, options: Options = {}) {
@@ -121,10 +121,10 @@ export function render(view: View, options: Options = {}) {
           "Share an idea",
           `<form id="idea-form" autocomplete="off" data-enabled="${available}">
  <label for="inside-idea">Your idea</label>
- <p class="note" id="privacy">Sharing is optional. Leave out names, contact information and identifying, client, case, health or personnel details. The site owner reviews ideas. Network and hosting logs may exist, so anonymity cannot be guaranteed.</p>
- <textarea id="inside-idea" autofocus rows="5" minlength="10" maxlength="3000" required aria-describedby="privacy count" placeholder="What would make our work better?"></textarea>
+ <p class="note" id="privacy">If you choose to share an idea, the site owner will review it. Please leave out names, contact information and any details that could identify a person, including case, health or personnel information. Network and hosting services may keep logs, so anonymity cannot be guaranteed.</p>
+ <textarea id="inside-idea" autofocus rows="5" minlength="10" maxlength="3000" required aria-describedby="privacy count" placeholder="What would help your team?"></textarea>
  <div class="note" id="count">10 to 3,000 characters</div>
- ${available ? '<button class="primary" type="submit">Send for review</button>' : `<p class="note">You can draft here. Copy your idea, then paste and submit it on the live Inside DSD page.</p><div class="flow"><button type="button" id="copy" class="primary">Copy idea</button><a href="${original + paths.inside}#inside-idea" target="_blank" rel="noopener noreferrer">Open live form (new tab)</a></div>`}
+ ${available ? '<button class="primary" type="submit">Send for review</button>' : `<p class="note">You can write here and copy your idea. To send it, paste it into the form on Inside DSD.</p><div class="flow"><button type="button" id="copy" class="primary">Copy idea</button><a href="${original + paths.inside}#inside-idea" target="_blank" rel="noopener noreferrer">Open live form (new tab)</a></div>`}
  <p role="status"></p></form>`,
         );
   const feedback = !feedbackTarget("page", path)
@@ -142,7 +142,7 @@ export function render(view: View, options: Options = {}) {
             )
             .join(
               "",
-            )}</fieldset><p class="note">Only the category and page reference are sent.</p><button class="primary">Send feedback</button><p role="status"></p></form>`,
+            )}</fieldset><p class="note">Your feedback includes only the option you choose and the page address.</p><button class="primary">Send feedback</button><p role="status"></p></form>`,
         )
       : "";
   const directory =
@@ -154,7 +154,7 @@ export function render(view: View, options: Options = {}) {
   ]);
   const fiveValues =
     view === "start"
-      ? `<section class="section" id="values"><h2>Five values to guide the work</h2><div class="practice-list">${values.map(([value, meaning, example]) => `<details><summary>${esc(value)}${icon("plus")}</summary><div class="case"><p>${esc(meaning)}</p><p>${esc(example)}</p></div></details>`).join("")}</div></section>`
+      ? `<section class="section" id="values"><h2>Five values for everyday decisions</h2><div class="practice-list">${values.map(([value, meaning, example]) => `<details><summary>${esc(value)}${icon("plus")}</summary><div class="case"><p>${esc(meaning)}</p><p>${esc(example)}</p></div></details>`).join("")}</div></section>`
       : "";
   const entries =
     view === "areas"
@@ -171,7 +171,7 @@ export function render(view: View, options: Options = {}) {
             [...t.aliases, ...t.terms.map((e) => e.term)].join(" "),
           ]);
   const privateText =
-    "Leave out names, client, case, health and personnel details.";
+    "Please leave out names and private client, case, health or personnel details.";
   const rows = (data: readonly (readonly string[])[]) =>
     data
       .map(
@@ -181,15 +181,15 @@ export function render(view: View, options: Options = {}) {
       .join("");
   const catalog = directory
     ? `<section class="section" id="directory">
- <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
- ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
+ <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Browse by topic" : "Community briefs"}</h2>
+ ${view === "areas" ? '<p class="note">You could try housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, follow guidance from the Office of Indian Affairs and the DHS offices responsible for this work.</p>' : link("Look up a term in the glossary", "/glossary")}
  <label for="filter">${view === "areas" ? "Find an area" : view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "areas" ? "Try housing" : view === "topics" ? "Try language access" : "Try Somali"}">
  <p class="note" id="filter-note">${privateText}</p><p role="status" id="matches"></p>
  <ul class="rows" id="entries">${rows(entries.sort(([a], [b]) => a.localeCompare(b)))}</ul></section>`
     : "";
   const roles =
     view === "work"
-      ? `<section class="section" id="roles"><h2>Choose a role</h2><ul class="rows">${JOB_FAMILIES.map(f => `<li><a href="${href("/work?family=" + f.id)}"><span>${esc(f.title)}</span><img src="${thumbnail(f.id)}" alt="" width="96" height="68" loading="lazy"></a></li>`).join("")}</ul></section>`
+      ? `<section class="section" id="roles"><h2>Which role fits your work?</h2><ul class="rows">${JOB_FAMILIES.map(f => `<li><a href="${href("/work?family=" + f.id)}"><span>${esc(f.title)}</span><img src="${thumbnail(f.id)}" alt="" width="96" height="68" loading="lazy"></a></li>`).join("")}</ul></section>`
       : "";
   const tasks =
     view === "home"
@@ -209,7 +209,7 @@ export function render(view: View, options: Options = {}) {
             ["Find research and evidence", "/research-and-evidence"],
           ],
         )}</ul></section>
- <section class="section" id="decisions"><h2>Work through a task</h2><p class="note">Each one helps you build a short note you can review with your team.</p><ul class="rows">${rows([
+ <section class="section" id="decisions"><h2>Work through a task</h2><p class="note">You can draft a short note to discuss with your team.</p><ul class="rows">${rows([
    ...decisions.map((d) => [d.title, "/decisions/" + d.id]),
    ["Analyze a document", "/document-review"],
    ["Follow a practice track", "/practice-tracks"],
@@ -238,7 +238,7 @@ export function render(view: View, options: Options = {}) {
     ? `<section class="section" aria-labelledby="group">
  <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">${icon("saved")} Saved<span id="saved-count"></span></button></div>
  ${view === "learn" ? tileGroup(learningDoors, " learning-doors") +
-   `<p><strong>${link("The six ADSA equity goals in practice", "/learn/adsa-goals")}</strong> · Choose a video or go straight to the ${link("companion resources", "/learn/adsa-goals#resources")}.</p>` +
+   `<p>Explore ${link("The six ADSA equity goals in practice", "/learn/adsa-goals")} or go straight to the ${link("companion resources", "/learn/adsa-goals#resources")}.</p>` +
    `<p>In cultural and intercultural education, explore ${link("resistance to equity work", "/culture-navigator#resistance-to-equity-work")} from a staff member’s or a leader’s perspective.</p>` +
    `<details class="learning-more"><summary>More learning options</summary>${tileGroup(hub.cards.filter(([, , url]) => !learningDoors.some(([, , link]) => link === url)), " learning-more-grid")}</details>`
    : tileGroup(hub.cards)}</section>`
@@ -251,7 +251,7 @@ export function render(view: View, options: Options = {}) {
   const media = dialog(
     "recordings",
     "Watch and listen",
-    `<p class="note">Choose a recording or open a course for videos, audio and transcripts.</p><ul class="results">${rows(recordings)}</ul>`,
+    `<p class="note">You can watch a video, listen to a conversation or read the transcript.</p><ul class="results">${rows(recordings)}</ul>`,
   );
   const resources = [
     ...views.map((k) => [hubs[k].title, paths[k]]),
@@ -273,7 +273,7 @@ export function render(view: View, options: Options = {}) {
   const saved = dialog(
     "saved",
     "Saved resources",
-    '<p class="note">Your choices stay in this browser.</p><p id="saved-empty">Select the bookmark on a resource to find it here.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
+    '<p class="note">You’ll find your bookmarks in this browser.</p><p id="saved-empty">To save a resource here, select its bookmark.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
   );
   const [cta, target] = hub.action;
   const subnav =
@@ -310,18 +310,18 @@ export function render(view: View, options: Options = {}) {
  </div></div>
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, plan and act.</p>
- <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
+ <p>${esc(hub.lead)}</p>
  <a class="primary" href="${href(target)}">${cta}</a></div>
  </section>` : `<div class="banner"><div class="wrap hero">
- <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
+ <div class="intro">${view === "inside" || hub.section === "One DSD Workplace" ? `<div class="eyebrow">${subnav}</div>` : ""}<h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
  <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
- <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
- <p class="note">You can change the question before you send it.</p></div>
- <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Ask</a>
+ <div><h2 id="prompt-title">A question you could bring to Ask</h2><p>“${esc(questions[view])}”</p>
+ <p class="note">You can change the question or write your own before sending it.</p></div>
+ <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Open in Ask</a>
  </section></div>
  </main>
  <footer><div class="wrap"><div class="footer-row"><strong>One DSD <span>People, Access and Culture</span></strong>

@@ -5,5 +5,5 @@
 export function answerFailedNotice(error: unknown): string {
   const tooLong = error instanceof Error && /context|window|too long|maximum.*tokens/i.test(error.message);
   return "**Ask could not finish writing an answer this time" + (tooLong ? " because the question and its sources were too long" : "")
-    + ". Below are the most relevant library passages, quoted directly rather than summarized. Try asking again, or ask a shorter, more focused question.**\n\n";
+    + ". Below are the most relevant library passages, quoted directly. You can try again or ask about one part of your question at a time.**\n\n";
 }

@@ -51,9 +51,15 @@ async function readBody(request: Request): Promise<unknown> {
 }
 
 export async function POST(request: Request) {
-  if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
+  if (!databaseConfigured()) return NextResponse.json({ error: "Ask isn’t available right now. You can browse the Library or try again later." }, { status: 503 });
   const parsed = Body.safeParse(await readBody(request));
-  if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
+  if (!parsed.success) {
+    const field = parsed.error.issues[0]?.path[0];
+    const error = field === "question" ? "Please keep your question between 2 and 2,000 characters."
+      : field === "attachment" ? "Ask couldn’t use that attachment. Try a shorter file with readable text."
+      : "Ask couldn’t read the request. Try sending just your question.";
+    return NextResponse.json({ error }, { status: 400 });
+  }
   const navigation = policyNavigation(parsed.data.question, parsed.data.history.at(-1)?.question, currentUnit().id);
   const links = navigation.length ? { navigation } : {};
   // The selected family informs source ordering and tentative work context; it does not establish authority.
@@ -72,7 +78,7 @@ export async function POST(request: Request) {
           send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
-          send({ type: "error", error: "An answer could not be completed. Please try again." });
+          send({ type: "error", error: "Ask couldn’t finish the answer. Please try again in a moment." });
         } finally { open = false; try { controller.close(); } catch { /* already closed */ } }
       },
     });
@@ -84,6 +90,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);
-    return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });
+    return NextResponse.json({ error: "Ask couldn’t finish the answer. Please try again in a moment." }, { status: 502 });
   }
 }

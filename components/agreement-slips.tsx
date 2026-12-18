@@ -39,7 +39,6 @@ export default function AgreementSlips({unit}:{unit:UnitId}) {
     const a=document.createElement("a"); a.href=url;a.download="one-"+unit+"-team-agreement.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus("Your three-line draft is ready to download.");
   }
   return <><section id="when-an-agreement-slips" className={s.exercise} aria-labelledby="slips-title">
-    <p className={s.kicker}>{agency} · Team practice</p>
     <h2 id="slips-title">When an agreement slips</h2>
     <p>Pick one agreement your team already has. Practice what happens when someone notices a missed step while there’s still time to change the decision. You can speak, write, or pass.</p>
     <div className={s.example}><h3>Try it · {ex.title}</h3><p><strong>Our agreement.</strong> {ex.agreement}</p><p>{ex.slip}</p>

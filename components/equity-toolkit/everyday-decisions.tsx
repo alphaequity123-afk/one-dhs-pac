@@ -45,7 +45,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompleted(validCompleted(JSON.parse(localStorage.getItem(progressKey) || '[]'), curriculum.modules));
     } catch {
-      setStorageMessage('Progress cannot be remembered in this browser. You can still use every lesson.');
+      setStorageMessage('You can still use every lesson. This browser won’t keep your place when you leave.');
     }
   }, []);
 
@@ -57,7 +57,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       localStorage.setItem(progressKey, JSON.stringify(next));
       setStorageMessage('Marked complete on this browser.');
     } catch {
-      setStorageMessage('Marked complete for this visit. This browser could not remember your progress.');
+      setStorageMessage('You’ve finished this part. This browser can keep your place only for this visit.');
     }
   }
   const downloadCompanion = () => download('equity-decisions-working-notes.txt', workbookText(curriculum));
@@ -68,15 +68,14 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       {lesson && <a href={base}>Learning overview</a>}
     </nav>
     <header>
-      <p className="equity-decisions-eyebrow">SELF-DIRECTED LEARNING</p>
       <h1>{lesson ? lesson.title : curriculum.title}</h1>
       <p className="equity-decisions-lede">{lesson ? lesson.deliverable : 'Follow one decision from the first question through a practical next step and a plan to learn what happened.'}</p>
     </header>
     {!lesson ? <>
       <section aria-labelledby="start">
-        <h2 id="start">A connected path at your own pace</h2>
-        <p>Use a work example that matters to you, or follow the example in the lessons. Each part offers guidance, a visible transcript, an individual decision to practice, and a prompt for your own work.</p>
-        <p>Participation in this learning is voluntary. You do not need a group or need to share personal experiences. Leave names, case details, and other confidential information out of learning notes.</p>
+        <h2 id="start">Which decision would you like to think through?</h2>
+        <p>Bring a question from your work or try the example in the lesson. You can listen, read along and consider what you’d do next.</p>
+        <p>Taking part is voluntary. You can work privately without sharing personal experiences. Please leave names, case details and confidential information out of your notes.</p>
         <p>The learning supports your work. Follow applicable policy and review requirements, and consult the people or areas responsible when a decision needs their approval. A quick check does not replace a full analysis when one is required.</p>
         <a className="equity-decisions-primary" href={`${base}/01`}>Start the learning</a>{' '}
         <button type="button" onClick={downloadCompanion}>Download the companion working notes</button>
@@ -114,13 +113,13 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
           <input type="radio" name="decision" checked={answer === number} onChange={() => setAnswer(number)}/><span>{option.text}</span>
         </label>)}</fieldset>
         <div className="equity-decisions-feedback" aria-live="polite">{answer !== null && <>
-          <h3>Think it through</h3><p>{lesson.practice.options[answer].feedback}</p><p>You can choose another response and compare the reasoning.</p>
+          <p>{lesson.practice.options[answer].feedback}</p><p>You can try another response and see what might change.</p>
         </>}</div>
       </section>
       <section aria-labelledby="apply"><h2 id="apply">Bring it into your work</h2>
-        {lesson.practice.artifact && <p><strong>Take forward:</strong> {lesson.practice.artifact}</p>}
+        {lesson.practice.artifact && <p>{lesson.practice.artifact}</p>}
         <p>{lesson.practice.reflection}</p>
-        <label htmlFor="reflection">Optional working note</label>
+        <label htmlFor="reflection">What would you like to remember?</label>
         <textarea id="reflection" rows={6} value={notes} onChange={event => setNotes(event.target.value)} aria-describedby="note-privacy"/>
         <p id="note-privacy">This note is not sent or automatically saved. Download it if you want to keep a copy. Do not include names, case details, health or personnel information, or other confidential information.</p>
         <button type="button" onClick={() => download(`equity-decisions-part-${lesson.id}-notes.txt`, `${lesson.title}\n\n${lesson.practice.reflection}\n\n${notes}`)}>Download my note</button>{' '}

@@ -23,21 +23,21 @@ export default function PracticeTogetherPage() {
 
       <PageBand
         title="Practice together as a team"
-        lead="Inclusion grows from what a workgroup practices together, repeatedly, in ordinary work."
+        lead="What’s one small change your team could try at its next meeting?"
         image="/images/water/02.webp"
       >
         <p className="workplace-lede">
-          Short visits to this site are a doorway to repetition, not a one-time finish line. These seven printable team sheets help any workgroup try one small habit together, check how it went at a later meeting, and keep what helps.
+          You might try a different way to welcome someone, invite ideas or make a decision. Agree on a time to ask the team what helped and what needs another try.
         </p>
         <p>
-          Everything here is voluntary, open to every staff member, and works with printed or downloaded Word and PDF sheets only—nothing is tracked, scored, or saved in your browser.
+          Anyone can join in. Participation is voluntary. The sheets are for use on paper or as downloaded files. This page doesn’t track, score or save your work.
         </p>
       </PageBand>
 
       <section aria-labelledby="practice-sheets-title">
         <h2 id="practice-sheets-title">Seven printable team sheets</h2>
         <p>
-          Open any sheet to read, print, or download in Word or PDF. Start with the one that fits a real meeting, welcome, or decision your team is already facing.
+          Choose a sheet for a meeting or decision that’s coming up. You can print it or download a Word or PDF copy.
         </p>
         <ul className="workplace-resources">
           {PRACTICE_TOGETHER_SHEETS.map(sheet => (

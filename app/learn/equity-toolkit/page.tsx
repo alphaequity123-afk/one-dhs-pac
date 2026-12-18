@@ -33,7 +33,7 @@ export default function EquityToolkitHub() {
   ];
   return <div className="shell">
     <p className="crumbs"><Link href="/learn">Learn</Link> › Equity Analysis Toolkit</p>
-    <p className="eyebrow">{dsd ? "Learning and resources" : "Department of Human Services Equity Policy"}</p>
+
     <h1>Equity Analysis Toolkit</h1>
     <p className="reading">Who could benefit from a change, who could face a new barrier, and how would you know?</p>
     <nav className="toolkit-starts toolkit-doors" aria-label="Start with the toolkit">
@@ -55,18 +55,18 @@ export default function EquityToolkitHub() {
       <summary id="analysis-in-practice"><span id="analysis-in-practice-title">How can we tell if a service notice works?</span></summary>
       <p className="reading">A team revising a service notice needs to know whether people can understand it and act on it. The toolkit helps connect that question to evidence, possible barriers and a better-supported choice.</p>
       <div className="toolkit-contrast">
-        <div><h3>What the record shows</h3><p>“The notice was sent.” This records an activity. It does not establish understanding or accessibility.</p></div>
+        <div><h3>What the record shows</h3><p>“The notice was sent.” What would you need to know about whether the person could read it, understand it and respond in time?</p></div>
         <div><h3>What the analysis still needs</h3><p>Whose next step is unclear? Which language or format barriers need attention? What do the people receiving the notice say would help?</p></div>
       </div>
       <details className="toolkit-supporting"><summary>Why the choice matters</summary>
-        <p className="reading">A shorter notice can reduce reading effort, but removing an explanation may create confusion. Compare options against required content and people’s experience, state what the evidence does and does not establish, and identify what would show improvement after an authorized change.</p>
+        <p className="reading">A shorter notice may be easier to read. It could also leave out an explanation someone relies on. What needs to stay? How could you try the wording with the people who will receive it before the change goes ahead?</p>
       </details>
       <p><Link href="/learn/equity-toolkit/practice#worked-example">See the reasoning in the worked example</Link></p>
     </details>
 
     <details className="toolkit-supporting toolkit-fold">
       <summary id="supporting-tools"><span id="supporting-tools-title">Tools and examples</span></summary>
-      <p className="reading">Use these resources alongside an analysis. Begin with the question you are working on; you can return to the others as needed.</p>
+      <p className="reading">Choose the example closest to the question you’re working on.</p>
       <p>Follow one decision through eight connected lessons. <Link href="/learn/equity-toolkit/curriculum">Explore equity in everyday decisions</Link></p>
       <ul className="toolkit-resources">{resources.map(resource => <li key={resource.href}><h3><Link href={resource.href}>{resource.title}</Link></h3><p>{resource.text}</p></li>)}</ul>
     </details>
@@ -79,7 +79,7 @@ export default function EquityToolkitHub() {
 
     <details className="toolkit-supporting toolkit-fold">
       <summary id="toolkit-context"><span id="toolkit-context-title">Equity policy and ADSA goals</span></summary>
-      {!dsd && <p className="reading">The DHS Equity Policy asks every staff member to apply the Equity Analysis Toolkit to their work. Equity professionals can help you work through a real decision.</p>}
+      {!dsd && <p className="reading">The Department of Human Services Equity Policy asks every staff member to apply the Equity Analysis Toolkit to their work. Equity professionals can help you work through a real decision.</p>}
       {dsd
         ? <p className="reading">The ADSA goals and work plan provide context for applying an analysis. They are available whenever useful; you can start the example or your own work directly.</p>
         : <p className="reading">The Aging and Disability Services Administration set six equity goals for its own work. They are one administration’s goals, not department-wide DHS goals, and can be a useful example for other areas.</p>}
