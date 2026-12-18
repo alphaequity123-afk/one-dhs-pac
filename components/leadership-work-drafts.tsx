@@ -9,9 +9,9 @@ import {
   detectPersonalIdentifier,
   downloadDraftFile,
   mentionsTribalContext,
-  saveFolioEntry,
 } from "@/lib/consultative/work-packets";
 import "./consultative-styles.css";
+import { usePrivateWork, PrivateWork } from "./private-work";
 
 const LEADERSHIP_CARDS: Array<{
   id: WorkPacketId;
@@ -130,6 +130,7 @@ const STYLE_TRADEOFFS: Array<{
 ];
 
 export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
+  const work = usePrivateWork(unitShort);
   const [activeId, setActiveId] = useState<WorkPacketId>("hard-conversation");
   const [values, setValues] = useState<Record<string, string>>({});
   const [draft, setDraft] = useState<string>(() =>
@@ -166,13 +167,7 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
   }
 
   function handleSaveFolio() {
-    saveFolioEntry({
-      title: packet.title,
-      packetId: packet.id,
-      unit: unitShort,
-      draft,
-    });
-    setStatusMessage("Saved to My Work Folio.");
+    work.saveDraft({ title: packet.title, packetId: packet.id, unit: unitShort, draft });
   }
 
   return (
@@ -268,14 +263,15 @@ export function LeadershipWorkDrafts({ unitShort }: { unitShort: string }) {
           <button type="button" className="pac-btn-secondary" onClick={handleCopy}>
             Copy draft
           </button>
-          <button type="button" className="pac-btn-secondary" onClick={handleSaveFolio}>
-            Save to My Work Folio
-          </button>
+          {work.mode === "open" && <button type="button" className="pac-btn-secondary" onClick={handleSaveFolio}>
+              Save to My Work Folio
+            </button>}
           <Link className="pac-btn-secondary" href={`/work-packets?packet=${packet.id}`}>
             Open all 7 Work Packets
           </Link>
         </div>
-        {statusMessage ? <p className="pac-status-note">{statusMessage}</p> : null}
+        <PrivateWork work={work} purpose="draft" />
+            {statusMessage ? <p className="pac-status-note">{statusMessage}</p> : null}
       </div>
 
       <details className="pac-drawer">

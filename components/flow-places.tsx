@@ -7,12 +7,17 @@ import { practiceExamples, practiceInvitation } from "@/lib/flow-examples";
 import { LEARNING_PATHS } from "@/lib/learning/paths";
 import { JOB_FAMILY_IDS } from "@/lib/workforce/matrix";
 import { ActiveStep, type Activity } from "./use-flow-step";
+import { onProfileChange, profile, welcome } from "@/public/profile.js";
 import { allowedPlace, changePlace, readPlaces, showPlaces, watchPlaces, type Place } from "@/public/places";
 
 export function MyPlaces({ unit }: { unit: UnitId }) {
+  const home = usePathname() === "/";
+  const greeting = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (greeting.current) return welcome(greeting.current, unit); }, [unit, home]);
   useEffect(() => { if (box.current) return showPlaces(box.current, unit); }, [unit]);
-  return <div className="my-places" ref={box} />;
+  return <>{home && <div data-private="" className="personal-welcome" ref={greeting} />}
+    <div data-private="" className="my-places" ref={box} /></>;
 }
 
 export function StartPractice() {
@@ -87,16 +92,29 @@ function SavePlace({ href, unit, step }: { href: string; unit: UnitId; step: Act
   const initial = useRef<Activity | null>(null);
   const kind = step?.kind ?? "reading";
   const [ready, setReady] = useState(false);
+  const [preferences, setPreferences] = useState<ReturnType<typeof profile>>();
+  const dismissed = useRef(false);
   const interactive = ["/", "/work-through", "/culture-navigator", "/practice-tracks", "/work-packets"].includes(href.split("?")[0]);
   const available = step ? !!step.position : !interactive && !!reading;
 
   useEffect(() => {
     setReady(true);
+    const getPreferences = () => {
+      const next = profile(unit);
+      setPreferences(next);
+      if (!next.automatic) {
+        last.current = undefined;
+        setFollowing(false);
+      }
+    };
+    getPreferences();
+    const stopProfile = onProfileChange(getPreferences);
     const update = () => {
       const saved = readPlaces(unit).find(p => p.href === href);
       setPrevious(saved);
       // Don't bring back a place removed or moved in another tab.
       if (JSON.stringify(last.current) !== JSON.stringify(saved)) {
+        if (!saved && last.current) dismissed.current = true;
         last.current = undefined;
         setFollowing(false);
         setMessage("");
@@ -107,7 +125,7 @@ function SavePlace({ href, unit, step }: { href: string; unit: UnitId; step: Act
     requested();
     const stop = watchPlaces(unit, update);
     window.addEventListener("hashchange", requested);
-    return () => { stop(); window.removeEventListener("hashchange", requested); };
+    return () => { stop(); stopProfile(); window.removeEventListener("hashchange", requested); };
   }, [unit, href]);
 
   useEffect(() => {
@@ -134,6 +152,7 @@ function SavePlace({ href, unit, step }: { href: string; unit: UnitId; step: Act
   function store(next: Place) {
     last.current = next;
     if (!changePlace(unit, href, next)) {
+      dismissed.current = true;
       last.current = undefined;
       setFollowing(false);
       setMessage("This browser couldn’t save your place. You can keep this tab open and come back to it.");
@@ -141,6 +160,22 @@ function SavePlace({ href, unit, step }: { href: string; unit: UnitId; step: Act
     }
     setFollowing(true);
   }
+
+  // Consent is given once on Home. Keep earlier work until the person follows
+  // its return link or starts moving through the newly opened activity.
+  const entry = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!preferences?.automatic || !available || following || resume || last.current || dismissed.current) return;
+    if (window.location.hash === "#pick-up") return;
+    const signature = JSON.stringify(step?.position ?? []);
+    entry.current ??= signature;
+    if (previous && entry.current === signature) return;
+    const id = window.setTimeout(() => {
+      if (dismissed.current || last.current || !profile(unit).automatic) return;
+      store({ href, kind, position: step?.position ?? [currentChapter()], detail: (step?.detail || reading).slice(0, 150) });
+    }, step ? 0 : 400);
+    return () => window.clearTimeout(id);
+  }, [preferences, available, following, resume, previous, href, unit, step, kind, reading]);
 
   useEffect(() => {
     if (!following || !last.current) return;
@@ -168,6 +203,7 @@ function SavePlace({ href, unit, step }: { href: string; unit: UnitId; step: Act
   function save() {
     setMessage("");
     if (following) {
+      dismissed.current = true;
       if (changePlace(unit, href)) setMessage("Your place has been removed.");
       else setMessage("This browser couldn’t remove your place. Please try again.");
     } else if (available) {
@@ -176,8 +212,8 @@ function SavePlace({ href, unit, step }: { href: string; unit: UnitId; step: Act
     }
   }
 
-  if (!ready || (!available && (!previous || following || href === "/" || (!step && !reading)))) return null;
-  return <aside className="save-place" aria-label="Return to this activity" data-following={following}>
+  if (!ready || preferences?.mode === "shared" || (!available && (!previous || following || href === "/" || (!step && !reading)))) return null;
+  return <aside data-private="" className="save-place" aria-label="Return to this activity" data-following={following}>
     {!following && previous && <button type="button" onClick={() => setResume(true)}>Continue {previous.detail}</button>}
     {available && <button type="button" onClick={save}>
       {following ? "Remove saved place" : previous ? "Save this place instead" : "Save my place"}

@@ -1,4 +1,5 @@
 import { changePlace, readPlaces, watchPlaces } from "/places.js";
+import { isShared, profile } from "/profile.js";
 
 // These pages have no React bundle. Remember only the public section or practice
 // being read. The choices inside a situation are never part of the saved place.
@@ -17,6 +18,7 @@ export function offerReturn(root) {
   const saved = () => readPlaces("dhs").find(item => item.href === href && item.kind === "reading");
 
   function display() {
+    root.hidden = isShared("dhs");
     button.textContent = active ? "Remove saved place" : saved() ? "Save this place instead" : "Save my place";
     status.textContent = active ? "Your place updates as you go. Find your last three places on Home in this browser."
       : "Come back from Home in this browser. Save notes and drafts separately.";
@@ -53,6 +55,7 @@ export function offerReturn(root) {
   });
   display();
   const place = saved();
+  if (!place && profile("dhs").automatic) update(current());
   if (place && location.hash === "#pick-up") {
     const node = sections[place.position[0]];
     if (node) {

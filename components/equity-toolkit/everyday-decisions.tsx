@@ -1,4 +1,5 @@
 'use client';
+import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
 import { focusCourseItem, useCourseSection, useRecordingPosition } from "@/components/course-flow";
 import Link from "next/link";
 
@@ -31,7 +32,12 @@ function ResourceList({ resources }: { resources: Resource[] }) {
 /**
  * Moved from the original One DSD app on 2026-12-07. Lesson videos are still served by that app (/learning/...).
  * `downloads` is the page's "Download or share" panel; it follows the lesson video so the video sits right under the title. */
-export default function EquityDecisionsCurriculum({ lessonId, downloads }: { lessonId?: string; downloads?: ReactNode }) {
+export default function EquityDecisionsCurriculum(props: { lessonId?: string; downloads?: ReactNode }) {
+  const storage = useWorkspaceStorage("local");
+  return <CurriculumPage key={storage.mode} {...props} storage={storage} />;
+}
+
+function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; downloads?: ReactNode; storage: WorkspaceStorage }) {
   const [completed, setCompleted] = useState<string[]>([]);
   const [answer, setAnswer] = useState<number | null>(null);
   const [notes, setNotes] = useState('');
@@ -52,19 +58,19 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
     try {
       // Progress is browser-only and must be restored after server hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompleted(validCompleted(JSON.parse(localStorage.getItem(progressKey) || '[]'), curriculum.modules));
+      setCompleted(validCompleted(JSON.parse(storage.getItem(progressKey) || '[]'), curriculum.modules));
     } catch {
       setStorageMessage('You can still use every lesson. This browser won’t keep your place when you leave.');
     }
-  }, []);
+  }, [storage]);
 
   function complete() {
     if (!lesson) return;
     const next = [...new Set([...completed, lesson.id])];
     setCompleted(next);
     try {
-      localStorage.setItem(progressKey, JSON.stringify(next));
-      setStorageMessage('Marked complete on this browser.');
+      storage.setItem(progressKey, JSON.stringify(next));
+      setStorageMessage(storage.shared ? 'Marked complete for this visit. Your progress won’t be saved when you leave.' : 'Marked complete on this browser.');
     } catch {
       setStorageMessage('You’ve finished this part. This browser can keep your place only for this visit.');
     }
@@ -93,7 +99,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
         <a href={`${base}/${module.id}`}><span>Part {Number(module.id)}</span><h2>{module.title}</h2></a>
         <p>{module.deliverable}</p>
         {hasReadyMedia(module) && <p>Video: about {Math.ceil(module.durationSeconds! / 60)} minutes, plus time for your own practice.</p>}
-        {completed.includes(module.id) && <p>Marked complete on this browser.</p>}
+        {completed.includes(module.id) && <p>{storage.shared ? "Marked complete for this visit." : "Marked complete on this browser."}</p>}
       </li>)}</ol>
       <section><h2>Use this learning with the tools</h2>
         <p>Start with the decision and use the resources that fit your work. Check current requirements and carry open questions to the person or area responsible.</p>

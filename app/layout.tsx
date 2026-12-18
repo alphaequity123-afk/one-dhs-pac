@@ -11,6 +11,7 @@ import "../public/places.css";
 import { Suspense } from "react";
 import { FlowProvider } from "@/components/use-flow-step";
 import { PlaceBar } from "@/components/flow-places";
+import { BrowserPrivacy } from "@/components/browser-privacy";
 import { WorkLensProvider } from "@/components/work-lens";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -30,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const owner = await currentOwner().catch(() => undefined);
   const unit = currentUnit();
   return <html lang="en">
-    <body className={unit.id === "dsd" ? "dsd-program" : undefined}><WorkLensProvider unit={unit.id}>
+    <body data-program={unit.id} className={unit.id === "dsd" ? "dsd-program" : undefined}><BrowserPrivacy><WorkLensProvider unit={unit.id}>
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
       <FlowProvider>
         <Suspense fallback={null}><PlaceBar unit={unit.id} /></Suspense>
@@ -39,6 +40,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       {process.env.COMBINED_REVIEW !== "1" && <QualityFeedback />}
       <LinkHints />
       <SiteFooter unit={unit.id === "dsd" ? "dsd" : "dhs"} name={unit.name} description={unit.description} />
-    </WorkLensProvider></body>
+    </WorkLensProvider></BrowserPrivacy></body>
   </html>;
 }

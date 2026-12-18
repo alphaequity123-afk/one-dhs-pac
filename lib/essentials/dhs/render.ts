@@ -289,7 +289,7 @@ export function render(view: View, options: Options = {}) {
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${original + (view === "communities" ? "/library?collection=minnesota-communities" : path)}">
  <link rel="stylesheet" href="/essentials/dhs/style.css"><script src="/essentials/dhs/app.js" defer></script>
  ${withPlaces || withReading ? '<link rel="stylesheet" href="/places.css">' : ""}</head>
- <body data-view="${view}" data-path="${path}">
+ <body data-program="dhs" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DHS People, Access and Culture home">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
@@ -301,7 +301,7 @@ export function render(view: View, options: Options = {}) {
   <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  ${withReading ? '<aside hidden class="save-place" id="pause-here" aria-label="Return to this activity"></aside>' : ""}
- <main tabindex="-1" id="main">${withPlaces ? '<div class="my-places" id="my-places"></div>' : ""}${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
+ <main tabindex="-1" id="main">${withPlaces && view === "home" ? '<div class="personal-welcome" id="personal-welcome" data-private></div>' : ""}${withPlaces ? '<div class="my-places" id="my-places" data-private></div>' : ""}${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <img class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg" width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, plan and act.</p>

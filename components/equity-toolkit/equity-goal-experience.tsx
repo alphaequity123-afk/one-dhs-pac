@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
 import * as React from "react";
 import goalData from "@/data/equity-toolkit/equity-goals.json";
 import { ADSA_WORK_GOALS } from "@/lib/equity-toolkit/adsa-work-links";
@@ -34,7 +35,12 @@ const heading: React.CSSProperties = { fontSize: "1.45rem", lineHeight: 1.3, fon
 const paragraph: React.CSSProperties = { margin: "10px 0", maxWidth: "85ch" };
 
 /** Goal-first companion and local preparation tool, not an official assessment or submission. */
-export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: EquityGoalExperienceProps) {
+export function EquityGoalExperience(props: EquityGoalExperienceProps) {
+  const storage = useWorkspaceStorage("local");
+  return <GoalPlan key={storage.mode} {...props} storage={storage} />;
+}
+
+function GoalPlan({ resourceLinks = [], unit, siteName, storage }: EquityGoalExperienceProps & { storage: WorkspaceStorage }) {
   const [filter, setFilter] = React.useState("");
   const [selected, setSelected] = React.useState<number[]>([]);
   const [drafts, setDrafts] = React.useState<Record<number, Draft>>({});
@@ -52,7 +58,7 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
     let blocked = false;
     let problem = "";
     try {
-      const raw = window.localStorage.getItem(draftKey);
+      const raw = storage.getItem(draftKey);
       if (raw) {
         const saved = JSON.parse(raw);
         if (saved.version !== 1 || !Array.isArray(saved.selected) || saved.selected.length > 3 || new Set(saved.selected).size !== saved.selected.length || saved.selected.some((n: unknown) => !Number.isInteger(n) || Number(n) < 1 || Number(n) > 6) || !saved.drafts || typeof saved.drafts !== "object" || Array.isArray(saved.drafts)) throw new Error("Invalid saved plan");
@@ -69,18 +75,18 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
     // Restore the browser-only draft before enabling the persistence effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelected(nextSelected); setDrafts(nextDrafts); setBlockedDraft(blocked); setSaveProblem(problem); setLoadedKey(draftKey);
-  }, [draftKey]);
+  }, [draftKey, storage]);
   React.useEffect(() => {
-    if (loadedKey !== draftKey || blockedDraft) return;
+    if (storage.shared || loadedKey !== draftKey || blockedDraft) return;
     try {
-      window.localStorage.setItem(draftKey, JSON.stringify({ version: 1, selected, drafts }));
+      storage.setItem(draftKey, JSON.stringify({ version: 1, selected, drafts }));
       // Reflect the result of synchronizing the draft to browser storage.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSaveProblem("");
     } catch {
       setSaveProblem("This device could not save your latest changes. Keep this page open and download your plan before leaving.");
     }
-  }, [draftKey, loadedKey, selected, drafts, blockedDraft]);
+  }, [storage, draftKey, loadedKey, selected, drafts, blockedDraft]);
   React.useEffect(() => {
     if (!saveProblem || (!selected.length && !Object.keys(drafts).length)) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
@@ -135,7 +141,7 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
     }
   }
   function clearDraft() {
-    try { window.localStorage.removeItem(draftKey); setBlockedDraft(false); setSaveProblem(""); }
+    try { storage.removeItem(draftKey); setBlockedDraft(false); setSaveProblem(""); }
     catch { setSaveProblem("The saved copy could not be removed from this device. Your open notes have been cleared."); }
     setDrafts({}); setSelected([]); setConfirmClear(false); setCopyPlan(false);
     setMessage("All plan fields and goal selections have been cleared.");
@@ -214,8 +220,10 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
       <h2 style={heading}>Three-goal work plan</h2>
       <p style={paragraph}>Directors, managers, supervisors, and staff can use this plan together to connect priorities with practical work and the outcomes they seek.</p>
       <p style={paragraph}>Select exactly three focus goals and prepare a practical next step for each. Three priorities help organize agreed work; they do not waive responsibilities under the other goals or applicable policies. Use this working draft to prepare for review; it is not an approved agency work plan.</p>
-      <p style={{ ...paragraph, padding: 14, background: "#edf3f8", borderLeft: `4px solid ${navy}` }}>Your plan saves automatically on this device so you can return to it. It is not sent to this site or available on another device. Anyone using this browser may see it. Download a copy to keep or share, and clear the draft when using a shared device. Use role descriptions and appropriate aggregate evidence; leave out private personnel or case details.</p>
-      <p role="status">{loadedKey !== draftKey ? "Opening your plan…" : saveProblem || "Your plan is saved on this device."}</p>
+      <p style={{ ...paragraph, padding: 14, background: "#edf3f8", borderLeft: `4px solid ${navy}` }}>{storage.shared
+        ? "You can work on your plan here. If you want to keep it, download a copy before leaving this page."
+        : "Your plan saves automatically in this browser. Anyone who uses this browser profile may see it. Download a copy to keep or share, and clear your draft when you’re done."} Use role descriptions and aggregate evidence. Leave out private personnel or case details.</p>
+      <p role="status">{storage.shared ? "Your plan won’t be saved on this device." : loadedKey !== draftKey ? "Opening your plan…" : saveProblem || "Your plan is saved on this device."}</p>
       <fieldset style={{ margin: "20px 0", padding: 16, border: "1px solid #94a3b8", borderRadius: 4 }}>
         <legend style={{ fontWeight: 700, padding: "0 8px" }}>Choose three focus goals</legend>
         <p style={{ margin: "0 0 12px" }}>When three are selected, unselect one to choose a different goal. Notes for unselected goals stay in your draft; reselect a goal to continue.</p>

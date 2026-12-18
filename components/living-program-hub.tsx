@@ -9,16 +9,14 @@ import {
   DevelopmentalLevelId,
   INTERCULTURAL_SCENARIOS,
   PRACTITIONER_NODES,
-  ProgramReflection,
   SCENARIO_DOMAINS,
   ScenarioDomainId,
   buildTeamFacilitationGuide,
   getPractitionerNode,
-  readProgramReflections,
-  saveProgramReflection,
 } from "@/lib/consultative/living-program";
 import { WORK_PACKETS, downloadDraftFile } from "@/lib/consultative/work-packets";
 import "./consultative-styles.css";
+import { usePrivateWork, PrivateWork } from "./private-work";
 
 type HubTab = "tracks" | "scenarios" | "ecosystem";
 
@@ -28,8 +26,8 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
 
   const [activeTab, setActiveTab] = useState<HubTab>("tracks");
   const [selectedLevelId, setSelectedLevelId] = useState<DevelopmentalLevelId>("level-1");
-  const [reflections, setReflections] = useState<Record<string, ProgramReflection>>({});
-  const [reflectionStatus, setReflectionStatus] = useState<string>("");
+  const work = usePrivateWork(unitShort);
+  const { reflections } = work.data;
 
   const [domainFilter, setDomainFilter] = useState<ScenarioDomainId | "all">("all");
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>(
@@ -40,7 +38,6 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   const [scenarioStatus, setScenarioStatus] = useState<string>("");
 
   useEffect(() => {
-    setReflections(readProgramReflections());
     try {
       const hash = window.location.hash;
       if (hash === "#scenarios") setActiveTab("scenarios");
@@ -98,9 +95,9 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
   });
 
   function handleSaveReflection(note: string, feelingSteady: boolean) {
-    const next = saveProgramReflection(currentLevel.id, note, feelingSteady);
-    setReflections(next);
-    setReflectionStatus("Your note stays in this browser when storage is available.");
+    const levelId = currentLevel.id;
+    const value = { levelId, note, feelingSteady, updatedAt: new Date().toLocaleDateString("en-US") };
+    work.update({ ...work.data, reflections: { ...reflections, [levelId]: value } });
   }
 
   function handleSelectScenario(id: string) {
@@ -185,7 +182,7 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                       className={active ? "pac-btn-primary" : "pac-btn-secondary"}
                       onClick={() => {
                         setSelectedLevelId(level.id);
-                        setReflectionStatus("");
+                        work.setMessage("");
                       }}
                     >
                       {active ? "Viewing this skill" : "Explore this skill"}
@@ -259,7 +256,8 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
 
             <div className="pac-subcard" style={{ marginTop: "1rem" }}>
               <h4>What would you like to remember?</h4>
-              <p id="note-privacy">If you write here, this browser saves your notes when storage is available. Please leave out names and private details, especially on a shared device.</p>
+              <PrivateWork work={work} purpose="note" />
+              <p id="note-privacy">{work.mode === "open" ? "Your notes save in your protected folio as you write." : "Your notes stay on this page. Open your folio to keep them."} Leave out names and case details.</p>
               <p>{currentLevel.stepForwardPrompt}</p>
               <label htmlFor="level-reflection-note" className="pac-label">
                 A reminder for yourself
@@ -284,11 +282,6 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
                 />
                 <span>I feel ready to try another skill.</span>
               </label>
-              {reflectionStatus ? (
-                <p role="status" className="pac-status">
-                  {reflectionStatus}
-                </p>
-              ) : null}
             </div>
           </div>
         </section>

@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useFlowStep } from "./use-flow-step";
-import { useEffect, useState } from "react";
+import { DEVELOPMENTAL_LEVELS } from "@/lib/consultative/living-program";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
-  FOLIO_STORAGE_KEY,
-  FolioEntry,
   PACKET_TOOLS,
   WORK_PACKETS,
   WorkPacketId,
@@ -14,10 +13,9 @@ import {
   detectPersonalIdentifier,
   downloadDraftFile,
   mentionsTribalContext,
-  readFolioEntries,
-  saveFolioEntry,
 } from "@/lib/consultative/work-packets";
 import "./consultative-styles.css";
+import { usePrivateWork, PrivateWork } from "./private-work";
 
 function isValidPacketId(value: string | null): value is WorkPacketId {
   return WORK_PACKETS.some((p) => p.id === value);
@@ -28,7 +26,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
   const initialParam = searchParams.get("packet");
   const contextParam = searchParams.get("context") ?? "";
 
-  const [tab, setTab] = useState<"builder" | "folio">("builder");
+  const [tab, setTab] = useState<"builder" | "folio">(searchParams.get("view") === "folio" ? "folio" : "builder");
   const [selectedId, setSelectedId] = useState<WorkPacketId>(
     isValidPacketId(initialParam) ? initialParam : "meeting-access"
   );
@@ -48,12 +46,8 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
     return buildWorkPacketDraft(startId, unitShort, seed);
   });
   const [statusMessage, setStatusMessage] = useState<string>("");
-  const [folio, setFolio] = useState<FolioEntry[]>([]);
-
-  useEffect(() => {
-    setFolio(readFolioEntries());
-  }, []);
-
+  const work = usePrivateWork(unitShort);
+  const { folio } = work.data;
   const packet = WORK_PACKETS.find((p) => p.id === selectedId) ?? WORK_PACKETS[0];
   useFlowStep({
     kind: "packet",
@@ -100,34 +94,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
   }
 
   function handleSaveFolio() {
-    const next = saveFolioEntry({
-      title: packet.title,
-      packetId: packet.id,
-      unit: unitShort,
-      draft,
-    });
-    setFolio(next);
-    setStatusMessage("Saved to My Work Folio.");
-  }
-
-  function updateReflection(entryId: string, reflection: string) {
-    const next = folio.map((item) => (item.id === entryId ? { ...item, reflection } : item));
-    setFolio(next);
-    try {
-      window.localStorage.setItem(FOLIO_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Browser storage is optional
-    }
-  }
-
-  function deleteFolioEntry(entryId: string) {
-    const next = folio.filter((item) => item.id !== entryId);
-    setFolio(next);
-    try {
-      window.localStorage.setItem(FOLIO_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Browser storage is optional
-    }
+    work.saveDraft({ title: packet.title, packetId: packet.id, unit: unitShort, draft });
   }
 
   return (
@@ -147,12 +114,9 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
           role="tab"
           aria-selected={tab === "folio"}
           className={tab === "folio" ? "pac-btn-primary" : "pac-btn-secondary"}
-          onClick={() => {
-            setFolio(readFolioEntries());
-            setTab("folio");
-          }}
+          onClick={() => setTab("folio")}
         >
-          My Work Folio ({folio.length})
+          My Work Folio{work.mode === "open" ? " (" + (folio.length + Object.keys(work.data.reflections).length) + ")" : ""}
         </button>
       </div>
 
@@ -252,9 +216,9 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
               <button type="button" className="pac-btn-secondary" onClick={handleCopy}>
                 Copy draft
               </button>
-              <button type="button" className="pac-btn-secondary" onClick={handleSaveFolio}>
-                Save to My Work Folio
-              </button>
+              {work.mode === "open" && <button type="button" className="pac-btn-secondary" onClick={handleSaveFolio}>
+              Save to My Work Folio
+            </button>}
               <Link
                 className="pac-btn-secondary"
                 href={`/ask?q=${encodeURIComponent(`Help me think through a ${packet.title.toLowerCase()} for my work.`)}`}
@@ -262,11 +226,12 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
                 Continue in Ask
               </Link>
             </div>
+            <PrivateWork work={work} purpose="draft" />
             {statusMessage ? <p className="pac-status-note">{statusMessage}</p> : null}
           </section>
         </>
       ) : (
-        <section className="pac-draft-panel" aria-labelledby="folio-heading">
+        <section className="pac-draft-panel" data-private="" aria-labelledby="folio-heading">
           <h2 id="folio-heading" style={{ marginTop: 0 }}>
             My Work Folio
           </h2>
@@ -274,7 +239,23 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
             Come back after you try a draft to note what worked and what you would change next time.
           </p>
 
-          {folio.length === 0 ? (
+          <PrivateWork work={work} purpose="folio" />
+          {work.mode === "open" && Object.entries(work.data.reflections).map(([id, entry]) =>
+            <article className="pac-folio-card" key={id}>
+              <h3>{DEVELOPMENTAL_LEVELS.find(level => level.id === id)?.title ?? "Practice reflection"}</h3>
+              <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{entry.note}</p>
+              {entry.feelingSteady && <p>You felt ready to try another skill.</p>}
+              <div className="pac-btn-row">
+                <Link href="/practice-tracks">Return to Practice Tracks</Link>
+                <button className="pac-btn-secondary" type="button" onClick={() => {
+                  const reflections = { ...work.data.reflections };
+                  delete reflections[id];
+                  work.update({ ...work.data, reflections }, "Reflection removed.");
+                }}>Remove reflection</button>
+              </div>
+            </article>
+          )}
+          {work.mode !== "open" ? null : folio.length === 0 ? (
             <p>
               You can keep a draft here. When you’re ready, choose{" "}
               <strong>Save to My Work Folio</strong> to save your work.
@@ -284,7 +265,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
               <article key={entry.id} className="pac-folio-card">
                 <h3 style={{ marginTop: 0 }}>{entry.title}</h3>
                 <p>
-                  Saved {entry.savedAt} · {entry.unit} · Status: {entry.status}
+                  Saved {entry.savedAt} · {entry.unit}
                 </p>
                 <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", padding: "0.85rem", borderRadius: "4px" }}
                 >
@@ -299,7 +280,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
                     rows={2}
                     value={entry.reflection}
                     placeholder="What helped? What got in the way? What would you try next time?"
-                    onChange={(e) => updateReflection(entry.id, e.target.value)}
+                    onChange={e => work.update({ ...work.data, folio: folio.map(row => row.id === entry.id ? { ...row, reflection: e.target.value } : row) })}
                   />
                 </div>
                 <div className="pac-btn-row">
@@ -320,7 +301,7 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
                   <button
                     type="button"
                     className="pac-btn-secondary"
-                    onClick={() => deleteFolioEntry(entry.id)}
+                    onClick={() => work.update({ ...work.data, folio: folio.filter(row => row.id !== entry.id) }, "Removed from your folio.")}
                   >
                     Remove from this browser
                   </button>

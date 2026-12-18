@@ -11,7 +11,7 @@ import { AskVoice } from "./ask-voice";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
-import { captureScreen } from "@/lib/ask/screen-context";
+import { captureScreen, onAskPage, type ScreenContext } from "@/lib/ask/screen-context";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 const ANSWER_INTERRUPTED = "Ask couldn’t finish the answer. Your question is still here. Try again in a moment.";
 
@@ -21,8 +21,6 @@ type Turn = { contextKey?: string; question: string; answer: string; citations: 
 
 /** While an answer is being written, the suggested questions at its end are held back; they appear as choices when it is finished. */
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
-
-const PENDING = "ask-pending-question";
 
 type AskFormProps = {
   automaticVoice?: boolean;
@@ -131,23 +129,29 @@ export function AskForm({
   const [file, setFile] = useState<File | null>(null);
   const [attachment, setAttachment] = useState<{ title: string; text: string; note?: string } | null>(null);
   const walkthroughRequested = wantsToolkitWalkthrough(question, unit, Boolean(file || attachment));
-  // A question carried over from another page is asked once, then forgotten.
+  const previousPage = useRef<{ screen: ScreenContext; expires: number } | undefined>(undefined);
+  // Only an explicit review handoff can populate a draft. Never submit a question found in storage.
   useEffect(() => {
     if (compact) return;
-    if (reviewBeforeSend) {
-      // A deliberate new draft supersedes old carried-over questions and review drafts.
-      try { sessionStorage.removeItem(PENDING); sessionStorage.removeItem(ASK_REVIEW_DRAFT_KEY); } catch { /* storage is optional */ }
-      pendingSubmit.current = null;
-      return;
+    if (!workspace && onAskPage(window.location.pathname)) {
+      const page = captureScreen();
+      if (window.location.search || reviewBeforeSend || returnTarget) previousPage.current = undefined;
+      else if (page) previousPage.current = { screen: page, expires: Date.now() + 20 * 60_000 };
     }
-    let pending: string | null = null; let reviewDraft: string | null = null;
-    try { reviewDraft = sessionStorage.getItem(ASK_REVIEW_DRAFT_KEY); sessionStorage.removeItem(ASK_REVIEW_DRAFT_KEY); pending = sessionStorage.getItem(PENDING); sessionStorage.removeItem(PENDING); } catch { /* nothing carried over */ }
+    let reviewDraft: string | null = null;
+    try {
+      sessionStorage.removeItem("ask-pending-question");
+      if (returnTarget && !reviewBeforeSend && !new URLSearchParams(window.location.search).has("q")) {
+        reviewDraft = sessionStorage.getItem(ASK_REVIEW_DRAFT_KEY);
+      }
+      sessionStorage.removeItem(ASK_REVIEW_DRAFT_KEY);
+    } catch { /* storage is optional */ }
     if (reviewDraft) {
       const draft = readAskReviewDraft(reviewDraft);
       if (draft) { setQuestion(draft.question); if (draft.attachment) setAttachment(draft.attachment); }
       else setError("Your draft didn’t open. Go back to your work and try sending it to Ask again.");
-    } else if (pending) { pendingSubmit.current = pending; setQuestion(pending); }
-  }, [compact, reviewBeforeSend]);
+    }
+  }, [compact, workspace, reviewBeforeSend, returnTarget?.id]);
   useEffect(() => {
     if (pendingSubmit.current && question === pendingSubmit.current) {
       pendingSubmit.current = null;
@@ -198,7 +202,10 @@ export function AskForm({
         currentAttachment = material;
         setStatus("Preparing an answer using your attachment…");
       }
-      const screen = screenContext ?? (workspace ? undefined : captureScreen());
+      const prior = previousPage.current;
+      previousPage.current = undefined;
+      const previous = prior && Date.now() < prior.expires && !window.location.search ? prior.screen : undefined;
+      const screen = screenContext ?? (workspace ? undefined : onAskPage(window.location.pathname) ? previous : captureScreen());
       const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
         body: JSON.stringify({ question: q, family: lens.family, program: lens.program.trim(), decisionId, history: relevantHistory.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {

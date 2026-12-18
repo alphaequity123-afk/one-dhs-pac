@@ -1,3 +1,4 @@
+import { isShared, onProfileChange, profile } from "./profile.js";
 // Shared by the full app and the small, server-rendered One DHS pages.
 // Only a known destination and a few numbers can be used to reopen an activity.
 const key = unit => "one-" + unit + "-places-v1";
@@ -23,12 +24,14 @@ function valid(place) {
     place.position.every(n => Number.isSafeInteger(n) && n >= 0 && n <= 86400);
 }
 export function readPlaces(unit) {
+  if (isShared(unit)) return [];
   try {
     const items = JSON.parse(localStorage.getItem(key(unit)) || "[]");
     return Array.isArray(items) ? items.filter(valid).slice(0, 3) : [];
   } catch { return []; }
 }
 export function changePlace(unit, href, next) {
+  if (isShared(unit)) return false;
   if (next && (next.href !== href || !valid(next))) return false;
   const items = readPlaces(unit).filter(item => item.href !== href);
   if (next) items.unshift(next);
@@ -40,6 +43,7 @@ export function changePlace(unit, href, next) {
   return true;
 }
 export function watchPlaces(unit, update) {
+  const stop = onProfileChange(update);
   function onStorage(event) {
     if (event.key === null || event.key === key(unit)) update();
   }
@@ -47,10 +51,26 @@ export function watchPlaces(unit, update) {
   window.addEventListener("places-changed", update);
   window.addEventListener("pageshow", update);
   return () => {
+    stop();
     window.removeEventListener("storage", onStorage);
     window.removeEventListener("places-changed", update);
     window.removeEventListener("pageshow", update);
   };
+}
+
+// One editorial suggestion chosen entirely on this device. No notes or responses.
+export function nextIdea(item) {
+  if (item.href === "/work-through?example=meeting")
+    return ["Planning a meeting soon? ", "Prepare an accessible agenda", "/work-packets?packet=meeting-access"];
+  if (item.href === "/work-through?example=notice" || item.href === "/practice/plain-language")
+    return ["Have a notice to write? ", "Try a plain-language draft", "/work-packets?packet=plain-language-notice"];
+  if (item.kind === "navigator" || item.kind === "tracks" || item.href.startsWith("/learn/leadership"))
+    return ["Getting ready to talk with someone? ", "Plan your opening words", "/work-packets?packet=hard-conversation"];
+  if (item.kind === "course" || item.kind === "reading")
+    return ["Ready to put an idea to work? ", "Try a situation in Culture Navigator", "/culture-navigator"];
+  if (item.kind === "scenario" || item.kind === "workshop")
+    return ["Want another perspective? ", "Try a situation with your team", "/practice-tracks#facilitation"];
+  return null;
 }
 
 // Build the same keyboard-accessible return links on both home pages.
@@ -88,6 +108,15 @@ export function showPlaces(root, unit) {
       return line;
     }
     list.append(row(items[0]));
+    const idea = profile(unit).tips && nextIdea(items[0]);
+    if (idea) {
+      const line = element("p", idea[0]);
+      line.className = "next-idea";
+      const link = element("a", idea[1]);
+      link.href = idea[2];
+      line.append(link);
+      list.append(line);
+    }
     if (items.length > 1) {
       const more = element("details", "");
       more.append(element("summary", "Other places you saved"));

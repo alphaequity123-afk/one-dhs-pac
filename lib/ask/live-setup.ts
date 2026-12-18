@@ -6,6 +6,7 @@ import { areaTitle } from "@/lib/workforce/areas";
 import { leadershipStyles, styleHref } from "@/lib/leadership/styles";
 import { retrieve } from "@/lib/ask/retrieve";
 import { askCitationHref } from "@/lib/ask/citation-href";
+import { publicScreenPath, publicScreenText } from "./screen-policy";
 
 /**
  * Spoken Ask (owner, 2026-11-30): one live voice conversation per visit, run by Google's live voice model.
@@ -20,6 +21,7 @@ export const LIVE_VOICE = () => process.env.GEMINI_LIVE_VOICE || "Charon";
 type Screen = { path?: string; title?: string; focus?: string; text?: string } | null;
 
 function instructions(context: { family: string | null; area: string | null; program?: string }, screen: Screen): string {
+  if (!screen || !publicScreenPath(screen.path) || !publicScreenText(screen.title, screen.focus, screen.text)) screen = null;
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   const family = JOB_FAMILIES.find(item => item.id === context.family);

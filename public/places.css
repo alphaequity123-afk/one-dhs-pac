@@ -1,4 +1,48 @@
 /* Shared with the compact One DHS landing pages. */
+.personal-welcome:not(:empty), .personal-welcome form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem 1rem;
+}
+.personal-welcome:not(:empty) {
+  width: min(90%, 72rem);
+  margin: 1rem auto;
+  color: #143955;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.personal-welcome strong { font-size: 1.16rem; }
+.personal-welcome label { font: inherit; color: inherit; display: block; }
+.personal-welcome form { width: 100%; }
+.personal-welcome #preferred-name {
+  min-height: 2.65rem;
+  border: 1px solid #507389;
+  border-radius: .45rem;
+  width: min(100%, 20rem);
+  box-sizing: border-box;
+  font: inherit;
+  padding: .45rem .65rem;
+  background: white;
+  color: #142f45;
+}
+.personal-welcome button, .personal-welcome a, .personal-welcome summary {
+  color: #004f82; background: transparent; font: inherit; font-weight: 600;
+  padding: .35rem 0; border: 0; cursor: pointer; text-decoration: underline;
+  text-underline-offset: .18em; min-height: 2rem; text-align: left;
+}
+.personal-welcome button[type=submit] {
+  color: white; background: #005987; padding: .62rem 1rem; text-decoration: none; border-radius: 2rem;
+}
+.personal-welcome details, .personal-welcome p, .my-places .next-idea {
+  padding: 0; border: 0; background: transparent; color: #28465a; font-size: .98rem; margin: 0;
+}
+.personal-welcome details { flex-basis: 100%; }
+.personal-welcome details input { width: 1rem; height: 1rem; }
+.personal-welcome details label { margin-bottom: .5rem; }
+.personal-welcome :focus-visible { outline: 3px solid #003865; outline-offset: 3px; }
+.personal-welcome span:empty { display: none; }
+.my-places .next-idea { margin-top: .3rem; }
 .practice-invite, .my-places, .save-place {
   box-sizing: border-box;
   width: min(90%, 72rem);
@@ -76,5 +120,5 @@
   html:has(body > .save-place) { scroll-padding-block-start: 8rem; }
 }
 @media print {
-  .practice-invite, .my-places, .save-place { display: none !important; }
+  .practice-invite, .my-places, .save-place, [data-private] { display: none !important; }
 }

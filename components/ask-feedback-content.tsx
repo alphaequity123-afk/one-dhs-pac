@@ -9,8 +9,8 @@ function feedbackSourceHref(source: AskFeedback["sources"][number]): string {
 
 export function AskFeedbackContent({ feedback }: { feedback: AskFeedback }) {
   return <>
-    <p style={{ whiteSpace: "pre-wrap" }}>{feedback.text}</p>
-    {feedback.sources.length ? <ol aria-label="Sources for the feedback">
+    <p data-private style={{ whiteSpace: "pre-wrap" }}>{feedback.text}</p>
+    {feedback.sources.length ? <ol data-private aria-label="Sources for the feedback">
       {feedback.sources.map(source => {
         const href = feedbackSourceHref(source);
         return <li key={source.n} value={source.n}>{/^https?:/.test(href)

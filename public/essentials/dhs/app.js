@@ -4,6 +4,8 @@
   const all = (selector) => [...document.querySelectorAll(selector)];
   const byId = (id) => document.getElementById(id);
   const places = byId("my-places");
+  const greeting = byId("personal-welcome");
+  let shared = true;
   if (places) import("/places.js").then(module => module.showPlaces(places, "dhs")).catch(() => {});
   const pause = byId("pause-here");
   if (pause) import("/essentials/dhs/reading.js").then(module => module.offerReturn(pause)).catch(() => {});
@@ -93,6 +95,8 @@
   const key = "dhs-essentials-saved-v1";
   let saved = new Set();
   function restore() {
+    saved = new Set();
+    if (shared) { drawSaved(); return; }
     try {
       const ids = JSON.parse(localStorage.getItem(key) || "[]");
       if (Array.isArray(ids))
@@ -110,7 +114,8 @@
       ? "Resource saved"
       : "Removed from saved resources";
     try {
-      localStorage.setItem(key, JSON.stringify([...saved]));
+      if (shared) message = "This change lasts only while you’re on this page.";
+      else localStorage.setItem(key, JSON.stringify([...saved]));
     } catch {
       message +=
         ". Browser storage is unavailable. Changes last only on this page.";
@@ -151,12 +156,23 @@
   }
   for (const pin of all("[data-save]"))
     pin.addEventListener("click", () => toggle(pin.dataset.save));
-  restore();
+  import("/profile.js").then(module => {
+    if (greeting) module.welcome(greeting, "dhs");
+    function refresh() {
+      shared = module.isShared("dhs");
+      restore();
+      if (byId("trail")) byId("trail").hidden = true;
+      if (!shared) resumeTrail();
+    }
+    refresh();
+    module.onProfileChange(refresh);
+  }).catch(() => { drawSaved(); });
   window.addEventListener("pageshow", restore);
   window.addEventListener("storage", (event) => {
     if (event.key === key) restore();
   });
   // Read the existing validated pathway, never store a new reading history.
+  function resumeTrail() {
   const trail = byId("trail");
   if (trail) {
     try {
@@ -180,6 +196,7 @@
     } catch {
       /* A blocked or invalid session never interrupts navigation. */
     }
+  }
   }
   const idea = byId("inside-idea");
   function ideaCount() {

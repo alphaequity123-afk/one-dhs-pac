@@ -1,20 +1,35 @@
+import { publicScreenPath, publicScreenText } from "./screen-policy";
+
 /**
  * Ask Live (owner decision 2026-11-27): Ask sees the screen the person is on. Rather than capturing pixels, the page
  * tells Ask what it shows: the address, the title, the passage in the middle of the screen and the main text.
  * Only the site's own content is read; form fields, buttons, closed sections and the Ask panel are left out.
- * Nothing here is stored beyond the open page, and nothing is sent until the person asks a question.
+ * A link to Ask can carry the public view across one navigation in this tab.
  */
 export type ScreenContext = { path: string; title: string; focus?: string; text?: string };
 
 const clean = (value: string | null | undefined, max: number) => (value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
-const ASK_PANEL = "#dsd-ask-panel, [data-ask-panel], .ask-panel";
+const EXCLUDED = [
+  "[data-private]", ".pac-folio-card", ".pac-draft-panel", ".decision-note", ".work-lens",
+  ".personal-welcome", ".my-places", "#my-places", ".save-place", ".planner-plan",
+  "#dsd-ask-panel", "[data-ask-panel]", ".ask-panel",
+  "input", "textarea", "select", "button", "output", "[contenteditable]", "pre", "script", "style",
+  "noscript", "[hidden]", "[aria-hidden='true']", "nav", ".rise-side",
+].join(", ");
+
+function excluded(node: Element) {
+  if (node.closest(EXCLUDED)) return true;
+  const closed = node.closest("details:not([open])");
+  return !!closed && !closed.querySelector("summary")?.contains(node);
+}
 
 /** The page's own content, without the Ask panel, the site menus, form fields, buttons or hidden parts. */
 function readable(root: Element): string {
+  if (excluded(root)) return "";
   const copy = root.cloneNode(true) as Element;
-  copy.querySelectorAll(`input, textarea, select, button, script, style, noscript, [hidden], [aria-hidden='true'], nav, .rise-side, ${ASK_PANEL}`).forEach(node => node.remove());
+  copy.querySelectorAll(EXCLUDED).forEach(node => node.remove());
   // A closed section shows only its heading on screen, so only the heading is read.
-  copy.querySelectorAll("details:not([open]) > :not(summary)").forEach(node => node.remove());
+  copy.querySelectorAll("details:not([open])").forEach(node => node.replaceChildren(node.querySelector("summary") ?? ""));
   // A copy has no layout, so breaks between blocks are added by hand; otherwise words from separate lines run together.
   copy.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, div, section, article, figure, figcaption, summary, td, th, br, dt, dd, a").forEach(node => node.after(" "));
   return copy.textContent ?? "";
@@ -25,10 +40,10 @@ function mainArea(): Element | null {
 }
 
 /** The block nearest the middle of the screen: a course block, a section or a passage. */
-function inView(main: Element): string {
+function inView(main: Element): Element | undefined {
   const middle = window.innerHeight / 2;
   const blocks = Array.from(main.querySelectorAll(".rise-b, .rise-band, section, article, figure, p, li, h2, h3"))
-    .filter(element => !element.closest(`${ASK_PANEL}, nav, .rise-side`));
+    .filter(element => !excluded(element));
   let best: Element | undefined;
   let bestDistance = Infinity;
   let bestHeight = Infinity;
@@ -39,13 +54,20 @@ function inView(main: Element): string {
     // Among blocks at the same distance, the smallest is the passage itself rather than a container around it.
     if (distance < bestDistance || (distance === bestDistance && box.height < bestHeight)) { best = block; bestDistance = distance; bestHeight = box.height; }
   }
-  if (!best) return "";
+  return best;
+}
+
+function passage(main: Element, best: Element | undefined): string {
+  if (!best || !main.contains(best) || excluded(best)) return "";
   // A course block is the natural unit. Otherwise use the enclosing section when it is short, or the passage
   // itself with the heading above it when the section is the whole page.
   const block = best.closest(".rise-b, .rise-band");
   if (block) return clean(readable(block), 1500);
   const section = best.closest("section, article");
-  if (section && clean(readable(section), 1600).length < 1500) return clean(readable(section), 1500);
+  if (section) {
+    const text = clean(readable(section), 1600);
+    if (text.length < 1500) return text;
+  }
   const heading = headingBefore(best, main);
   return clean((heading ? heading + ": " : "") + readable(best), 1500);
 }
@@ -55,15 +77,14 @@ function headingBefore(element: Element, main: Element): string {
   const headings = Array.from(main.querySelectorAll("h1, h2, h3, h4"));
   let found = "";
   for (const heading of headings) {
-    if (heading === element || heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) found = heading.textContent ?? "";
-    else break;
+    if (heading !== element && !(heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+    found = readable(heading).trim() || found;
   }
   return clean(found, 200);
 }
 
-/* The Ask panel covers the page while it is open, so the passage the person was reading is remembered
-   as they scroll and just before they open Ask. Kept in this page only. */
-let remembered: { path: string; focus: string } | undefined;
+// Keep no passage text. Recheck the live node and its ancestors if the panel covers the page.
+let remembered: { path: string; node: Element } | undefined;
 /** Only the header's Ask panel covers the page; an Ask form built into a page leaves the page in view. */
 function askPanelOpen() {
   const panel = document.getElementById("dsd-ask-panel");
@@ -71,63 +92,80 @@ function askPanelOpen() {
 }
 function remember() {
   if (askPanelOpen()) return;
+  remembered = undefined;
+  const path = window.location.pathname;
+  if (!publicScreenPath(path)) return;
   const main = mainArea();
-  if (!main) return;
-  const focus = inView(main);
-  if (focus) remembered = { path: window.location.pathname, focus };
+  if (!main || excluded(main)) return;
+  const node = inView(main);
+  if (node) remembered = { path, node };
 }
 
-/* Where Ask is its own page, the person leaves the page they were reading to ask about it. The page they leave
-   for Ask is kept in this browser tab only (session storage, gone when the tab closes) and read on the Ask page. */
+// A direct link to Ask can carry a single public screen across the navigation in this tab.
 const LAST_SCREEN = "ask-last-screen";
-const LAST_SCREEN_MINUTES = 20;
-const onAskPage = (path: string) => /^\/(ask|embedded-tools\/ask)(\/|$)/.test(path);
+const TRANSFER_MS = 60_000;
+export const onAskPage = (path: string) => /^\/(ask|embedded-tools\/ask)(\/|$)/.test(path);
+function discardTransfer() {
+  try { window.sessionStorage.removeItem(LAST_SCREEN); } catch { /* storage is optional */ }
+}
 export function keepForAskPage() {
+  discardTransfer();
   const screen = currentScreen();
   if (!screen) return;
-  try { window.sessionStorage.setItem(LAST_SCREEN, JSON.stringify({ at: Date.now(), screen })); } catch { /* storage is optional */ }
-}
-function leadsToAsk(target: EventTarget | null) {
-  const link = target instanceof Element ? target.closest("a[href]") : null;
-  if (!link) return false;
-  try { return onAskPage(new URL(link.getAttribute("href")!, window.location.href).pathname); } catch { return false; }
+  try { window.sessionStorage.setItem(LAST_SCREEN, JSON.stringify({ version: 2, at: Date.now(), screen })); } catch { /* storage is optional */ }
 }
 
 if (typeof window !== "undefined") {
+  if (!onAskPage(window.location.pathname)) discardTransfer();
   let timer: number | undefined;
   const soon = () => { window.clearTimeout(timer); timer = window.setTimeout(remember, 250); };
   window.addEventListener("scroll", soon, { passive: true });
   window.addEventListener("resize", soon, { passive: true });
   // Pressing Ask (or anything else) records the view before the panel opens or the Ask page loads.
-  window.addEventListener("pointerdown", event => { remember(); if (leadsToAsk(event.target)) keepForAskPage(); }, { capture: true, passive: true });
-  window.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { remember(); if (leadsToAsk(event.target)) keepForAskPage(); } }, { capture: true });
+  window.addEventListener("pointerdown", remember, { capture: true, passive: true });
+  window.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") remember(); }, { capture: true });
+  window.addEventListener("click", event => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
+    if (link.origin === window.location.origin && onAskPage(link.pathname) && !link.search && !link.closest("[data-private], .pac-folio-card")) keepForAskPage();
+    else discardTransfer();
+  }, { capture: true });
+  window.addEventListener("pagehide", () => { remembered = undefined; });
   window.addEventListener("load", remember);
 }
 
 function currentScreen(): ScreenContext | undefined {
   const path = window.location.pathname;
-  if (onAskPage(path)) return undefined;
+  // Search results may repeat the person's query in a heading.
+  if (!publicScreenPath(path) || new URLSearchParams(window.location.search).has("q")) { remembered = undefined; return undefined; }
   const main = mainArea();
-  if (!main) return undefined;
-  const live = askPanelOpen() ? "" : inView(main);
-  const focus = live || (remembered?.path === path ? remembered.focus : "");
-  return {
-    path: path.slice(0, 300),
-    title: clean(document.title, 300),
-    focus: focus || undefined,
-    text: clean(readable(main), 24000) || undefined,
-  };
+  if (!main || excluded(main)) { remembered = undefined; return undefined; }
+  const node = askPanelOpen() ? (remembered?.path === path ? remembered.node : undefined) : inView(main);
+  const focus = passage(main, node) || undefined;
+  const text = clean(readable(main), 24000) || undefined;
+  const title = document.querySelector("title")?.closest("[data-private]") ? "" : clean(document.title, 300);
+  return publicScreenText(title, focus, text) ? { path, title, focus, text } : undefined;
 }
 
 export function captureScreen(): ScreenContext | undefined {
   if (typeof document === "undefined") return undefined;
-  // On the Ask page, the screen is the page the person just came from, if they came within the last few minutes.
+  // Consume the handoff once, even if invalid. Earlier versions could contain draft text.
   if (onAskPage(window.location.pathname)) {
+    remembered = undefined;
     try {
-      const kept = JSON.parse(window.sessionStorage.getItem(LAST_SCREEN) ?? "null") as { at: number; screen: ScreenContext } | null;
-      if (kept && Date.now() - kept.at < LAST_SCREEN_MINUTES * 60_000 && kept.screen?.path?.startsWith("/")) return kept.screen;
+      const raw = window.sessionStorage.getItem(LAST_SCREEN);
+      window.sessionStorage.removeItem(LAST_SCREEN);
+      const main = mainArea();
+      if (!raw || window.location.search || (main && excluded(main))) return undefined;
+      const kept = JSON.parse(raw);
+      if (kept?.version !== 2 || !Number.isFinite(kept.at) || kept.at > Date.now() || Date.now() - kept.at > TRANSFER_MS) return undefined;
+      const { path, title, focus, text } = kept.screen;
+      if (publicScreenPath(path) && typeof title === "string" && publicScreenText(title, focus, text)
+          && title.length <= 300 && (focus?.length ?? 0) <= 1500 && (text?.length ?? 0) <= 24000)
+        return { path, title, focus, text };
     } catch { /* storage is optional */ }
     return undefined;
   }
+  discardTransfer();
   return currentScreen();
 }

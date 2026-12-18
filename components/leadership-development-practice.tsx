@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
 import type { AskFeedback } from "@/lib/learning/applied-learning";
 import { AskFeedbackContent } from "./ask-feedback-content";
 import { useEffect, useId, useState } from "react";
@@ -9,7 +10,12 @@ import { ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskFeedback } from "@/lib/lea
 
 type Draft = { choice: number | null; revealed: boolean; response: string; fields: string[]; review: string; role: string };
 const emptyDraft = (m: DevelopmentModule): Draft => ({ choice: null, revealed: false, response: "", fields: m.tool.fields.map(() => ""), review: "", role: "emerging" });
-export function LeadershipDevelopmentPractice({ module: m }: { module: DevelopmentModule }) {
+export function LeadershipDevelopmentPractice({ module }: { module: DevelopmentModule }) {
+  const storage = useWorkspaceStorage("session");
+  return <Practice key={`${module.id}-${storage.mode}`} module={module} storage={storage} />;
+}
+
+function Practice({ module: m, storage }: { module: DevelopmentModule; storage: WorkspaceStorage }) {
   const router = useRouter(); const uid = useId();
   const key = `leadership-development:${m.id}:v1`;
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(m));
@@ -17,7 +23,7 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
   const [feedback, setFeedback] = useState<AskFeedback | null>(null); const [exporting, setExporting] = useState(false);
   useEffect(() => {
     try {
-      const saved = sessionStorage.getItem(key);
+      const saved = storage.getItem(key);
       if (saved) {
         const d = JSON.parse(saved) as Partial<Draft>;
         if (Array.isArray(d.fields) && d.fields.length === m.tool.fields.length && d.fields.every(f => typeof f === "string" && f.length <= 5000) && typeof d.response === "string" && d.response.length <= 5000 && typeof d.review === "string" && d.review.length <= 5000 && RESPONSIBILITIES.some(r => r.id === d.role) && (d.choice === null || (typeof d.choice === "number" && Number.isInteger(d.choice) && d.choice >= 0 && d.choice < m.choices.length)) && typeof d.revealed === "boolean") setDraft(d as Draft);
@@ -26,12 +32,12 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
       if (raw) { const f = readAskFeedback(raw); if (f) setFeedback(f); }
     } catch { setNotice("Your earlier draft could not be opened. You can continue here or download your work."); }
     setReady(true);
-  }, [key, m.id, m.tool.fields.length, m.choices.length]);
+  }, [storage, key, m.id, m.tool.fields.length, m.choices.length]);
   useEffect(() => {
-    if (!ready) return;
-    try { sessionStorage.setItem(key, JSON.stringify(draft)); }
+    if (storage.shared || !ready) return;
+    try { storage.setItem(key, JSON.stringify(draft)); }
     catch { setNotice("Your browser couldn’t keep this draft. You can download a copy before leaving."); }
-  }, [draft, key, ready]);
+  }, [storage, draft, key, ready]);
   const update = (change: Partial<Draft>) => setDraft(d => ({ ...d, ...change }));
   const role = RESPONSIBILITIES.find(r => r.id === draft.role)!;
   const workText = () => [m.title, m.objective, `Responsibility: ${role.title}`, "My revised response", draft.response, ...m.tool.fields.flatMap((f, i) => [f, draft.fields[i] || "Not yet drafted"]), "What happened when I tried it", draft.review || "Not yet reviewed", "Review question", m.review].join("\n\n");
@@ -56,7 +62,7 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
   }
   function clear() {
     setDraft(emptyDraft(m)); setFeedback(null);
-    try { sessionStorage.removeItem(key); sessionStorage.removeItem(askFeedbackKey("practice", `leadership:${m.id}`)); } catch { /* in-memory draft still cleared */ }
+    try { storage.removeItem(key); sessionStorage.removeItem(askFeedbackKey("practice", `leadership:${m.id}`)); } catch { /* in-memory draft still cleared */ }
     setNotice("This module's draft and returned feedback have been cleared from this tab.");
   }
   return <div>
@@ -67,7 +73,7 @@ export function LeadershipDevelopmentPractice({ module: m }: { module: Developme
       <div id={`${uid}-perspective`} hidden={!draft.revealed}><h3>Does this change your thinking?</h3><p>{m.reveal}</p></div>
       <label htmlFor={`${uid}-response`}>What would you say now?</label><p>{m.rehearsal}</p><textarea id={`${uid}-response`} maxLength={5000} value={draft.response} onChange={e => update({ response: e.target.value })} />
     </section>
-    <section className="development-work" id="work-tool"><h2>{m.tool.title}</h2><p>Please leave out identifying details. Your draft stays in this tab. You can download a copy or review it in Ask before sending it for feedback.</p>
+    <section className="development-work" id="work-tool"><h2>{m.tool.title}</h2><p>Please leave out identifying details. {storage.shared ? "Download a copy if you want to keep this draft when you leave." : "Your draft stays in this tab. You can download a copy to keep it."} You can review your draft in Ask before sending it for feedback.</p>
       <label htmlFor={`${uid}-role`}>Which role is closest to yours?</label><select id={`${uid}-role`} value={draft.role} onChange={e => update({ role: e.target.value })}>{RESPONSIBILITIES.map(r => <option key={r.id} value={r.id}>{r.title}</option>)}</select><p>{role.task}</p>
       {draft.role === "program" || draft.role === "executive" ? <p className="development-note">{m.advanced}</p> : null}
       <details><summary>See an example</summary><p>{m.tool.example}</p></details>

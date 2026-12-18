@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage } from "./use-workspace-storage";
 import { createContext, useContext, useEffect, useId, useState, type ReactNode } from "react";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { familyFromCookieHeader, parseFamily } from "@/lib/workforce/family";
@@ -13,10 +14,11 @@ export function WorkLensProvider({ unit, children }: { unit: UnitId; children: R
   const [lens, setLens] = useState<Lens>(empty);
   const [ready, setReady] = useState(false);
   const key = "work-lens-" + unit;
+  const storage = useWorkspaceStorage("session");
   useEffect(() => {
     const initial = { ...empty, family: familyFromCookieHeader(document.cookie) ?? "" };
     try {
-      const raw = sessionStorage.getItem(key);
+      const raw = storage.getItem(key);
       if (raw) {
         const stored = JSON.parse(raw);
         initial.family = parseFamily(stored?.family) ?? "";
@@ -24,10 +26,10 @@ export function WorkLensProvider({ unit, children }: { unit: UnitId; children: R
       }
     } catch { /* Context remains available when storage is disabled. */ }
     setLens(initial); setReady(true);
-  }, [key]);
+  }, [key, storage]);
   function change(value: Lens) {
     setLens(value);
-    try { sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* This page still uses the choice. */ }
+    try { storage.setItem(key, JSON.stringify(value)); } catch { /* This page still uses the choice. */ }
   }
   return <Context.Provider value={{ practice: false, ready, lens, unit, change }}>{children}</Context.Provider>;
 }
