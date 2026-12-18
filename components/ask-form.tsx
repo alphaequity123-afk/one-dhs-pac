@@ -50,6 +50,7 @@ export function AskForm({
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => { setReady(true); }, []);
+  const inNavigator = screenContext?.path === "/culture-navigator";
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
@@ -159,7 +160,7 @@ export function AskForm({
     nextSpeech.current = false;
     const q = question.trim();
     if (busy) return;
-    if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
+    if (!q) { setError(inNavigator ? "What would you like to ask about this situation?" : "Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     listener.current?.pause(); setDictating(false); stopReading();
     const contextKey = JSON.stringify([lens.family, lens.program.trim(), decisionId]);
     if (walkthroughRequested) {
@@ -228,7 +229,14 @@ export function AskForm({
       if (readOnCompletion && version === speechVersion.current && finalAnswer.trim()) {
         startReading(finalAnswer, earlier.length);
       }
-    } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
+    } catch (e) {
+      speaker.current?.stop();
+      setTurns(earlier);
+      setStatus("");
+      if (controller.signal.aborted) setError("The answer took too long to complete. Your question is still here so you can try again.");
+      else if (inNavigator && e instanceof TypeError) setError("Ask couldn’t connect. Your question is still here. Please try again in a moment.");
+      else setError(e instanceof Error ? e.message : "An answer could not be completed. Please try again.");
+    }
     finally {
       clearTimeout(timeout); setBusy(false);
     }
@@ -286,16 +294,20 @@ export function AskForm({
   const speakerIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>;
   const send = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
   return <div data-ask-panel className="ask-chat">
-    <WorkLens />
+    {inNavigator ? <details>
+      <summary>See what goes with your question</summary>
+      <p style={{ whiteSpace: "pre-line" }}>{screenContext.text}</p>
+      <WorkLens />
+    </details> : <WorkLens />}
     {live && <div className="ask-live-entry">
       <button type="button" aria-expanded={voiceOpen} aria-controls="ask-live-panel" onClick={() => { listener.current?.pause(); setDictating(false); stopReading(); setVoiceOpen(!voiceOpen); }}>{voiceOpen ? "Close live mode" : "Talk it through"}</button>
       <div id="ask-live-panel" hidden={!voiceOpen}>{voiceOpen && <AskVoice origin={liveOrigin} onWrite={(draft) => { if (draft.trim()) setQuestion(draft.slice(0, 2000)); requestAnimationFrame(() => form.current?.querySelector("textarea")?.focus()); }} />}</div>
     </div>}
     <form ref={form} onSubmit={submit} className="ask-composer">
-      <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
+      <label htmlFor="ask-question" className="ask-sr">{inNavigator ? "What would you like to talk through?" : "Ask anything"}</label>
       <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
         aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
-        placeholder={dictating ? "Listening…" : workspace ? "Describe a question or decision. Leave out names and case details." : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
+        placeholder={dictating ? "Listening…" : workspace ? "Describe a question or decision. Leave out names and case details." : inNavigator ? "What would you like to talk through? Leave out names and case details." : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); armSpeech(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
         {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}

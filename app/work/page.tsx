@@ -37,7 +37,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
     <PageBand title={"Your work"} lead="Find learning connected to the role you hold." image="/images/leadership-development/leadership-working-session.png"><p className="reading">{byUnit({ dhs: "Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.", dsd: "People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold." })}</p></PageBand>
     <p><Link href="/onboarding">New employee onboarding and orientation</Link> — Start with equity and orient to this application (for new staff, supervisors, and teams).</p>
     <p><Link href="/understanding-into-action">Understanding into Action</Link> — Apply cultural understanding to decisions and interactions in your work.</p>
-    <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
+    <p>If you’re unsure what to say next, you can try the conversation in <Link href="/culture-navigator">Culture Navigator</Link>.</p>
     <section className="work-selection" aria-labelledby="work-selection-title">
       <h2 id="work-selection-title">Explore from your role</h2>
       <p className="meta">Choose a role to see related learning. You can explore other responsibilities at any time.</p>

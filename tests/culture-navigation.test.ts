@@ -90,7 +90,7 @@ describe("cultural navigation", () => {
     const slugs = new Set(readFileSync(kb, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line) as { slug: string; status: string }).filter(r => r.status === "published").map(r => r.slug));
     for (const s of SITUATIONS) for (const href of [...(s.briefs ?? []), ...s.resources, ...s.moments.flatMap(m => m.options.flatMap(o => o.basis?.href ? [{ href: o.basis.href }] : []))].map(x => x.href).filter(h => h.startsWith("/r/"))) expect(slugs.has(href.slice(3)), `${s.id}: ${href}`).toBe(true);
   });
-  it("tells Ask the first reading and the reasoning labels without leaking what has not been reached", () => {
+  it("previews the conversation for Ask without editorial labels, future moments or unchosen responses", () => {
     for (const s of SITUATIONS) {
       const interpret = s.interpret!;
       const open = interpret.options.findIndex(o => o.open), guess = interpret.options.findIndex(o => !o.open);
@@ -101,32 +101,38 @@ describe("cultural navigation", () => {
       for (const o of interpret.options) expect(first).not.toContain(o.coaching);
       for (const m of s.moments) for (const o of m.options) expect(first).not.toContain(o.outcome);
       const read = reachedContext(s, "staff", s.dsd, [], -1, guess);
-      expect(read).toContain(`My first reading: ${interpret.options[guess].text}`);
-      expect(read).toContain(REASONING[interpret.options[guess].reasoning!].label.toLowerCase());
+      expect(read).toContain(interpret.options[guess].text);
+      expect(read.toLowerCase()).not.toContain(REASONING[interpret.options[guess].reasoning!].label.toLowerCase());
       for (const [i, o] of interpret.options.entries()) if (i !== guess) expect(read).not.toContain(o.text);
-      expect(reachedContext(s, "staff", s.dsd, [], -1, open)).toContain("holding the question open");
-      // After a choice in the first moment: that outcome and its label, and nothing from other options or later moments.
+      expect(reachedContext(s, "staff", s.dsd, [], -1, open)).toContain(interpret.options[open].text);
+      // After a choice in the first moment: the response and outcome, and nothing from other options or later moments.
       const after = reachedContext(s, "management", s.dhs, [0], 0, open);
       expect(after).toContain(s.moments[0].options[0].outcome);
-      expect(after).toContain(REASONING[s.moments[0].options[0].reasoning!].label.toLowerCase());
+      expect(after).toContain(s.moments[0].options[0].text);
+      expect(after.toLowerCase()).not.toContain(REASONING[s.moments[0].options[0].reasoning!].label.toLowerCase());
       expect(after).not.toContain(s.moments[0].options[1].outcome);
       expect(after).not.toContain(s.moments[0].options[0].coaching);
       expect(after).not.toContain(s.moments[1].observation);
     }
   });
-  it("writes the first reading, reasoning labels, variation and briefs into the practice plan", () => {
+  it("keeps the practice plan personal, with the selected responses, advice and sources", () => {
     const s = SITUATIONS.find(x => x.id === "the-son-looks-to-his-mother")!;
-    const plan = practicePlan({ situation: s, layer: "supervisors", workArea: "Supervisors", path: [2, 0, 0], interpret: 0, reflection: "I moved on too quickly.", nextStep: "Ask before the meeting.", origin: "https://example.test" });
-    expect(plan).toContain("Role: Supervisors and team leads"); expect(plan).toContain("Work area: Supervisors");
-    expect(plan).toContain(`My first reading: ${s.interpret!.options[0].text}`);
-    expect(plan).toContain(`Kind of reasoning: ${REASONING.abductive.label}`);
-    expect(plan).toContain(`Kind of reasoning: ${REASONING.deductive.label}`);
+    const plan = practicePlan({ situation: s, unit: "dsd", layer: "supervisors", workArea: "Supervisors", path: [2, 0, 0], interpret: 0, reflection: "I moved on too quickly.", nextStep: "Ask before the meeting.", origin: "https://example.test" });
+    expect(plan).toContain(s.dsd);
+    expect(plan).not.toContain(s.dhs);
+    expect(plan).toContain("as a supervisor or team lead");
+    expect(plan).toContain("Supervisors");
+    expect(plan).toContain(s.interpret!.options[0].text);
+    expect(plan).toContain(s.interpret!.options[0].coaching);
+    expect(plan).not.toMatch(/Kind of reasoning:|My first reading:|Role:|Work area:/);
+    for (const { label } of Object.values(REASONING)) expect(plan).not.toContain(label);
+    expect(plan).toContain(s.moments[0].options[2].coaching);
     expect(plan).toContain(s.moments[0].options[2].outcome); expect(plan).not.toContain(s.moments[0].options[0].outcome);
     expect(plan).toContain(s.variation);
-    expect(plan).toContain("It does not predict what a person believes, needs or prefers.");
+    expect(plan).toContain("Ask the person what matters to them");
     expect(plan).toContain("https://example.test/r/community-khmer--disability-and-access");
-    expect(plan).toContain("I moved on too quickly."); expect(plan).toContain("Fictional practice, not an assessment");
-    expect(practicePlan({ situation: { ...s, generated: true }, layer: "staff", path: [], reflection: "", nextStep: "", origin: "" })).toContain("Generated fictional practice, not reviewed by a person.");
+    expect(plan).toContain("I moved on too quickly."); expect(plan).toContain("Ask before the meeting.");
+    expect(practicePlan({ situation: { ...s, generated: true }, layer: "staff", path: [], reflection: "", nextStep: "", origin: "" })).toContain("no one has reviewed it yet.");
     // A situation without the new fields still produces a plan.
     const { interpret, briefs, ...plain } = s; void interpret; void briefs;
     expect(practicePlan({ situation: plain, layer: "staff", path: [0], reflection: "", nextStep: "", origin: "" })).toContain(s.moments[0].question);

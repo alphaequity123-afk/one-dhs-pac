@@ -49,6 +49,12 @@ const RULES = `You write one fictional practice situation for the Culture Naviga
 
 Purpose: help an experienced adult separate what they observed from what it might mean, ask instead of assume, and find a next step within their role. There is no scoring. Coaching is colleague to colleague and never calls a choice correct, wrong, right or best.
 
+Write as a trusted colleague talking through a decision. Be warm, direct and professional.
+- Open the summary with a question someone might bring to you at work. For example, "How would you find out whose ideas are missing before you settle on a plan?"
+- Give people words they might actually say. Show the effect of a choice through a reply or a concrete change in the scene.
+- Respect the judgment behind a choice. Name what it helps with, what it might miss and a useful next step. For example, "The caller confirmed the letter arrived. What could you ask to find out whether the instructions made sense?"
+- Let the text stand on its own. Skip labels such as "Observation:", "Your choice:" and "Coaching:", generic praise and instructions about the tool. Keep the required JSON keys and reasoning values. Use the examples for tone only.
+
 Ground rules. Each one is checked automatically and a breach discards the whole situation:
 - Fiction only. No real people, places, organizations or events. No character names: describe each person by role ("the caller", "a newer team member", "his mother", "the license holder").
 - Do not name an ethnic, national, religious or cultural community in the scene, the options, the outcomes or the coaching. A community may be named only in a brief's title or note, and a note describes what that brief says or asks, never what people are like.
@@ -57,7 +63,7 @@ Ground rules. Each one is checked automatically and a breach discards the whole 
 - Use only the numbered sources for facts. Do not state official requirements, laws, deadlines, contact details, statistics or research findings in the scene. If a requirement matters, the coaching says to confirm it with the person or area responsible.
 - Address the reader as "you". No program voice: never "we", "us" or "our" outside quoted dialogue.
 - Do not use these words: AI, tutor, DEI, DEIA, compliance, voluntary, optional, self-paced. Say "the person or area responsible", never "the appropriate office".
-- Plain, warm, direct, professional. Short sentences. No sentence over 40 words.
+- Use plain language and short sentences. No sentence over 40 words.
 
 Kinds of reasoning. Every option carries a "reasoning" label for its coaching:
 - "deductive": the coaching follows from something stated in the scene or in a numbered source (a role, a stated fact, a requirement the source describes). Every deductive coaching must contain a sentence listed in "claims" with the source number it rests on.

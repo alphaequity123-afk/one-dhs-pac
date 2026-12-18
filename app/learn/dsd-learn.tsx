@@ -52,7 +52,7 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
     </div>;
   }
   const related = <>
-    <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
+    <p>If you’re unsure what to say next, you can try the conversation in <Link href="/culture-navigator">Culture Navigator</Link>.</p>
     <ResistanceLink />
     {!landing ? <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} /> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}

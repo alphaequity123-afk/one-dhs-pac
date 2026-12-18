@@ -51,7 +51,7 @@ export async function DhsLearn({ searchParams }: { searchParams: Promise<Query> 
       <p><Link href={pathwayAskHref(task, family?.id)}>Ask about this pathway</Link></p>
       <p><Link href={learningHref({ family: family?.id }) + "#tasks"}>Choose another task</Link> · <Link href={learningHref({ family: family?.id, browse: "all" })}>Browse courses</Link></p>
     </section> : null}
-    <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
+    <p>If you’re unsure what to say next, you can try the conversation in <Link href="/culture-navigator">Culture Navigator</Link>.</p>
     <ResistanceLink />
     {!task ? <form action="/learn" method="get" className="learning-search" role="search" aria-label="Search courses">
       {family ? <input type="hidden" name="family" value={family.id} /> : null}<input type="hidden" name="browse" value="all" />
