@@ -239,6 +239,7 @@ export function render(view: View, options: Options = {}) {
  <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">${icon("saved")} Saved<span id="saved-count"></span></button></div>
  ${view === "learn" ? tileGroup(learningDoors, " learning-doors") +
    `<p><strong>${link("The six ADSA equity goals in practice", "/learn/adsa-goals")}</strong> · Choose a video or go straight to the ${link("companion resources", "/learn/adsa-goals#resources")}.</p>` +
+   `<p>In cultural and intercultural education, explore ${link("resistance to equity work", "/culture-navigator#resistance-to-equity-work")} from a staff member’s or a leader’s perspective.</p>` +
    `<details class="learning-more"><summary>More learning options</summary>${tileGroup(hub.cards.filter(([, , url]) => !learningDoors.some(([, , link]) => link === url)), " learning-more-grid")}</details>`
    : tileGroup(hub.cards)}</section>`
     : "";

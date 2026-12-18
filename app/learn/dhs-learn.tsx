@@ -1,5 +1,6 @@
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
+import { ResistanceLink } from "./resistance-link";
 import { databaseConfigured } from "@/lib/db";
 import { outcomeAreas } from "@/lib/kb/resources";
 import { TIERS, tierLabel } from "@/lib/labels";
@@ -15,7 +16,7 @@ import { currentUnit } from "@/lib/unit";
 export type Query = Record<string, string | string[] | undefined>;
 
 export async function DhsLearn({ searchParams }: { searchParams: Promise<Query> }) {
-  if (!databaseConfigured()) return <><Unavailable what="The course catalog" /><div className="shell"><Link href="/learn/leadership">Open the leadership development program</Link></div></>;
+  if (!databaseConfigured()) return <><Unavailable what="The course catalog" /><div className="shell"><Link href="/learn/leadership">Open the leadership development program</Link><ResistanceLink /></div></>;
   const params = await searchParams;
   const value = (key: string) => typeof params[key] === "string" ? params[key] as string : "";
   const family = JOB_FAMILIES.find(f => f.id === value("family"));
@@ -51,6 +52,7 @@ export async function DhsLearn({ searchParams }: { searchParams: Promise<Query> 
       <p><Link href={learningHref({ family: family?.id }) + "#tasks"}>Choose another task</Link> · <Link href={learningHref({ family: family?.id, browse: "all" })}>Browse courses</Link></p>
     </section> : null}
     <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
+    <ResistanceLink />
     {!task ? <form action="/learn" method="get" className="learning-search" role="search" aria-label="Search courses">
       {family ? <input type="hidden" name="family" value={family.id} /> : null}<input type="hidden" name="browse" value="all" />
       <div><label htmlFor="course-search">Search courses</label><input id="course-search" name="q" type="search" defaultValue={q} placeholder="Try interpreters, data or hiring" maxLength={200} /></div>

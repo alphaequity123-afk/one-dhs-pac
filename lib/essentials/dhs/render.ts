@@ -232,7 +232,8 @@ export function render(view: View, options: Options = {}) {
  <button class="pin round" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">${icon("saved")}</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
-   .join("")}</div></section>`
+   .join("")}</div>
+ ${view === "learn" ? `<p>In cultural and intercultural education, explore ${link("resistance to equity work", "/culture-navigator#resistance-to-equity-work")} from a staff member’s or a leader’s perspective.</p>` : ""}</section>`
     : "";
   const menu = dialog(
     "program-menu",

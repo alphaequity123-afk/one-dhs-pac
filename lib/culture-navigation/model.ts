@@ -54,6 +54,8 @@ export type Situation = {
   /** The same moment with a different person or condition, shown after the last moment and before reflection. */
   variation: string; resources: { title: string; href: string }[];
   theme?: Theme; setting?: string; interpret?: Interpret; briefs?: Brief[]; reflect?: string;
+  /** Paired private practice. A path is the perspective in the case, independent of the learner’s job. */
+  equityPath?: "staff" | "leadership";
   /** Limits a situation to the applications whose work it fits. Absent means both. */
   units?: ("dsd" | "dhs")[];
   /** Written on request and checked automatically; not reviewed by a person. */

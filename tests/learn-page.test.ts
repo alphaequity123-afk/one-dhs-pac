@@ -15,6 +15,7 @@ describe("Learn journeys (dhs)", () => {
   beforeEach(() => { vi.stubEnv("PAC_UNIT", "dhs"); });
   it("gives people direct starting points without the old matrix", async () => {
     const html = await render();
+    expect(html).toContain('href="/culture-navigator#resistance-to-equity-work"');
     expect(html).toContain("Learning for the work you do");
     expect(html).toContain('href="#roles"');
     expect(html).toContain('href="#tasks"');

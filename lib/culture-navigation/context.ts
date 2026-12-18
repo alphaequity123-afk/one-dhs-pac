@@ -22,6 +22,20 @@ export type PlanInput = { situation: Situation; layer: Layer; workArea?: string;
 /** The downloadable practice plan, as plain text the person keeps wherever they choose. */
 export function practicePlan({ situation: s, layer, workArea, path, interpret = null, reflection, nextStep, origin }: PlanInput): string {
   const first = s.interpret && interpret !== null ? s.interpret.options[interpret] : undefined;
+  if (s.equityPath) {
+    const responses = path.flatMap((p, i) => {
+      const m = s.moments[i], choice = m.options[p];
+      return choice ? [m.observation, m.question, choice.text, choice.outcome, choice.coaching, ""] : [];
+    });
+    return [
+      s.title, "", s[s.units?.[0] ?? "dhs"], "",
+      ...(s.interpret && first ? [s.interpret.observation, s.interpret.question, first.text, first.coaching, ""] : []),
+      ...responses, s.variation, "", s.reflect, "",
+      ...(reflection ? ["What I noticed", reflection, ""] : []),
+      ...(nextStep ? ["What I’ll try next", nextStep, ""] : []),
+      ...s.resources.map(r => r.title + " — " + origin + r.href), "",
+    ].join("\n");
+  }
   const kind = (reasoning?: keyof typeof REASONING) => reasoning ? `\nKind of reasoning: ${REASONING[reasoning].label}. ${REASONING[reasoning].explanation}` : "";
   const lines = [
     "My practice plan", s.title, `Role: ${LAYERS.find(l => l.id === layer)?.title}`, ...(workArea ? [`Work area: ${workArea}`] : []), "",

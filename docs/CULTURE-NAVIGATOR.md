@@ -3,7 +3,18 @@
 The Culture Navigator (`/culture-navigator`) is the program's one practice engine. A person picks a situation, a
 responsibility (staff, supervisors, management) and, if useful, a work area; says what they think is happening;
 moves through two or three moments; sees the same moment with a different person or condition; then reflects and
-downloads a practice plan. Ask is available at every step and receives only what the person has reached.
+downloads a practice plan. Where Ask is offered, it receives only what the person has reached.
+
+## Resistance to equity work
+
+Learn links to `/culture-navigator#resistance-to-equity-work`. The two perspectives sit together under All situations
+and Priorities and process. One DSD uses the booking example and One DHS uses the notice. Each perspective has its
+own decisions, consequences and follow-up. A person can explore either perspective regardless of their job.
+
+For situations with `equityPath`, keep choices and notes in memory. Omit Ask and generation from these exercises.
+The full text uses the same authored data and native disclosures so it works without JavaScript.
+Skipped moments occupy a place in the sequence (-1) and have no answer in the local download. Reasoning codes
+are for editorial validation. The reader sees the practical advice in the context of the conversation.
 
 The six situations first written for a separate simulator are folded in here (owner, 2026-12-04). There is no
 separate simulator route.

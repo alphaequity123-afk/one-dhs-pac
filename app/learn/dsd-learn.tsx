@@ -2,6 +2,7 @@ import { thumbnail } from "@/lib/learning/thumbnail";
 import { CourseShelf } from "./course-shelf";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
+import { ResistanceLink } from "./resistance-link";
 import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { guides } from "@/lib/dsd-practice/guides";
 import { databaseConfigured } from "@/lib/db";
@@ -18,7 +19,7 @@ import { learningCatalog, learningCounts, pathwayCourses, COURSE_PAGE_SIZE } fro
 export type Query = Record<string, string | string[] | undefined>;
 
 export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> }) {
-  if (!databaseConfigured()) return <><Unavailable what="The course catalog" /><div className="shell"><Link href="/learn/leadership">Open the leadership development program</Link></div></>;
+  if (!databaseConfigured()) return <><Unavailable what="The course catalog" /><div className="shell"><Link href="/learn/leadership">Open the leadership development program</Link><ResistanceLink /></div></>;
   const params = await searchParams;
   const value = (key: string) => typeof params[key] === "string" ? params[key] as string : "";
   const family = JOB_FAMILIES.find(f => f.id === value("family"));
@@ -43,6 +44,7 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
       <nav aria-label="Breadcrumb" className="crumbs"><a href="/learn">Learn</a> › {label}</nav>
       <h1>{label}</h1>
       {mode === "role" ? <LearningRoleFinder /> : mode === "task" ? <LearningPathways /> : topicChoices}
+      {mode === "topic" ? <ResistanceLink /> : null}
       <nav className="study-alternatives" aria-label="Other ways to learn">
         <Link href="/learn?browse=all">Browse all courses</Link>
         <a href={`/learn?view=${mode}&full=1`}>Full page</a>
@@ -51,6 +53,7 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
   }
   const related = <>
     <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
+    <ResistanceLink />
     {!landing ? <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} /> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {q && !area && !tier ? <LeadershipSearchResults query={q} /> : null}

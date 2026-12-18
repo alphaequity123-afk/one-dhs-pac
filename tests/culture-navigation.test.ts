@@ -33,13 +33,15 @@ describe("cultural navigation", () => {
       expect(shown.length).toBeGreaterThanOrEqual(8);
       for (const s of SITUATIONS) expect(shown.includes(s)).toBe(!s.units || s.units.includes(unit));
     }
-    expect(SITUATIONS.filter(s => s.units).map(s => s.id)).toEqual(["the-caller-who-said-yes"]);
+    expect(SITUATIONS.filter(s => s.units).map(s => s.id)).toEqual([
+      "the-caller-who-said-yes", "resistance-dsd-staff", "resistance-dsd-leadership", "resistance-dhs-staff", "resistance-dhs-leadership",
+    ]);
   });
   it("defaults unrecognized role input without granting authority", () => { expect(parseLayer("admin")).toBe("staff"); });
 
   it("includes the six folded-in situations", () => {
     for (const id of ["the-son-looks-to-his-mother", "quiet-in-the-meeting", "the-caller-who-said-yes", "the-quiet-listening-session", "the-blunt-email", "who-speaks-at-the-visit"]) expect(SITUATIONS.some(s => s.id === id), id).toBe(true);
-    expect(SITUATIONS).toHaveLength(9);
+    expect(SITUATIONS).toHaveLength(13);
   });
   it("gives every situation an interpret-first step with exactly one open option, a theme, a setting and a variation", () => {
     for (const s of SITUATIONS) {

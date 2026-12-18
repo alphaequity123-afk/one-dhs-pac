@@ -87,6 +87,22 @@ html body main .culture-page .culture-reasoning { border-color: var(--culture-bo
 html body main .culture-page .culture-workspace select,
 html body main .culture-page .culture-workspace textarea { background: #fff; border-color: #aebbb4; color: #18364d; }
 html body main .culture-page .culture-workspace h2:focus { outline-color: #386716; }
+
+/* Keep the two role paths together in the situation list, including in the text-only view. */
+.culture-page .culture-paths { min-width: 0; margin-top: .8rem; }
+
+.culture-page #resistance-to-equity-work { margin-top: 0; scroll-margin-top: 4rem; }
+.culture-page .culture-paths .culture-situation + .culture-situation { margin-top: .7rem; }
+.culture-page .culture-text { max-width: 76ch; margin: .5rem 0; }
+.culture-page .culture-text summary { cursor: pointer; padding-block: .7rem; color: #264f13; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.culture-page .culture-text summary:focus-visible, .culture-page #resistance-to-equity-work:focus { outline: 3px solid #005ea8; outline-offset: 3px; }
+.culture-page .culture-transcript { border-inline-start: 3px solid var(--culture-border); padding-inline-start: 1rem; }
+.culture-page .culture-transcript h4 { margin-block: 1.75rem .5rem; }
+.culture-page .culture-transcript li p { margin-block: .5rem; }
+.culture-page .culture-transcript ol li { margin-block: 1.5rem; }
+.culture-page .culture-transcript ol, .culture-page .culture-transcript ul { padding-inline-start: 1.4rem; }
+.culture-page .culture-situations { min-inline-size: 0; }
+
 html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-filter .chip-button { box-shadow: 0 1px 3px rgba(11,42,74,.08) !important; }
 html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button:not(.secondary) { background: #386716 !important; background-image: none !important; border-color: #386716 !important; color: #fff !important; }
 html body:not(#nav-a):not(#nav-b):not(#nav-c):not(#nav-d):not(#nav-e):not(#nav-f):not(#nav-g):not(#nav-h) main .culture-page .culture-workspace button.button.secondary { background: #fff !important; background-image: none !important; border: 1px solid #b5c9a6 !important; color: var(--r-navy) !important; }
