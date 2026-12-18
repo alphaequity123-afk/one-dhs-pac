@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { HARD_WORDS, type RewriteItem } from "@/lib/practice/plain-language";
+import { useFlowStep } from "./use-flow-step";
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 const longestSentence = (text: string) => Math.max(0, ...text.split(/[.!?]+/).map(words));
@@ -24,6 +25,14 @@ export function PlainLanguageRewrite({ items }: { items: RewriteItem[] }) {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [compared, setCompared] = useState<Record<string, boolean>>({});
   const item = items[index];
+  useFlowStep({
+    kind: "scenario", position: [index], detail: `Plain language · ${item.context}`,
+    restore(pos) {
+      if (pos.length !== 1 || !items[pos[0]]) return;
+      setIndex(pos[0]);
+      requestAnimationFrame(() => document.getElementById("rewrite-original")?.focus());
+    },
+  });
   const draft = drafts[item.id] ?? "";
   const originalMeasures = useMemo(() => <Measures text={item.original} label="Checks on the original" />, [item]);
 
@@ -31,7 +40,7 @@ export function PlainLanguageRewrite({ items }: { items: RewriteItem[] }) {
     <nav className="rewrite-steps" aria-label="Sentences to rewrite">{items.map((it, i) => <button key={it.id} type="button" aria-current={i === index ? "step" : undefined} className={`rewrite-step${i === index ? " is-current" : ""}${compared[it.id] ? " is-done" : ""}`} onClick={() => setIndex(i)}>{i + 1}</button>)}</nav>
 
     <section className="rewrite-card" aria-labelledby="rewrite-original">
-      <h2 id="rewrite-original">{item.context}</h2>
+      <h2 id="rewrite-original" tabIndex={-1}>{item.context}</h2>
       <blockquote>{item.original}</blockquote>
       {originalMeasures}
     </section>

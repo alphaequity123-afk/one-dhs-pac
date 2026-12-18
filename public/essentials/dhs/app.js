@@ -3,6 +3,10 @@
   const one = (selector) => document.querySelector(selector);
   const all = (selector) => [...document.querySelectorAll(selector)];
   const byId = (id) => document.getElementById(id);
+  const places = byId("my-places");
+  if (places) import("/places.js").then(module => module.showPlaces(places, "dhs")).catch(() => {});
+  const pause = byId("pause-here");
+  if (pause) import("/essentials/dhs/reading.js").then(module => module.offerReturn(pause)).catch(() => {});
   const listen = (id, type, handle) => byId(id)?.addEventListener(type, handle);
   let timer;
   function announce(message) {
@@ -256,6 +260,7 @@
   });
   function reveal() {
     const id = location.hash.slice(1);
+    if (id === "pick-up" && pause) return;
     if (
       ["inside-idea", "inside-ideas-title", "idea"].includes(id) &&
       idea &&

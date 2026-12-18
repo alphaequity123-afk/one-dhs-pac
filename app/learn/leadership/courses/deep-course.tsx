@@ -1,3 +1,4 @@
+import { CourseFlow } from "@/components/course-flow";
 import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +22,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
     .filter((p) => p.id !== c.id && p.series === c.series && p.theme === c.theme)
     .slice(0, 3);
   return (
-    <>
+    <CourseFlow key={c.id} title={c.title}>
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learn</Link> › <Link href={root}>Leadership courses</Link> ›
         Course
@@ -150,6 +151,6 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
           </p>
         </section>
       </div>
-    </>
+    </CourseFlow>
   );
 }

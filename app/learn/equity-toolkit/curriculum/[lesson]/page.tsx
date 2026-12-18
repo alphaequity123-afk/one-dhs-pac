@@ -1,3 +1,4 @@
+import { CourseFlow } from "@/components/course-flow";
 import { notFound } from "next/navigation";
 import EquityDecisionsCurriculum from "@/components/equity-toolkit/everyday-decisions";
 import { ResourceDownloads } from "@/components/resource-downloads";
@@ -20,5 +21,5 @@ export default async function LessonPage({ params }: { params: Promise<{ lesson:
   const found = curriculum.modules.find(module => module.id === lesson);
   if (!found) notFound();
   const path = `/learn/equity-toolkit/curriculum/${lesson}`;
-  return <EquityDecisionsCurriculum key={lesson} lessonId={lesson} downloads={<ResourceDownloads slug={`equity-everyday-decisions-${lesson}`} title={found.title} noun="lesson" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />} />;
+  return <CourseFlow key={lesson} title={found.title}><EquityDecisionsCurriculum lessonId={lesson} downloads={<ResourceDownloads slug={`equity-everyday-decisions-${lesson}`} title={found.title} noun="lesson" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />} /></CourseFlow>;
 }

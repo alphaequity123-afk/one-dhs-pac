@@ -30,7 +30,7 @@ export default async function EquityInPracticeLesson({ params }: { params: Promi
       <p className="pi-lede">{m.summary}</p>
       <h2>What you’ll be able to do</h2>
       <ul className="pi-objectives">{m.objectives.map(o => <li key={o}>{o}</li>)}</ul>
-      <LessonPlayer storageKey={`elearning:${course.id}:${m.id}`} topics={m.topics} note={course.note}
+      <LessonPlayer key={m.id} lesson={`${course.title} · ${m.label}`} storageKey={`elearning:${course.id}:${m.id}`} topics={m.topics} note={course.note}
         finish={{ text: next ? `You’ve finished this lesson. ${i === 0 ? "Next, take the goal modules your team chose for its Three-Goal Work Plan, or continue in order." : "Continue to the next goal, or return to the course overview to choose another."}` : "You’ve finished the last goal module. Return to the course overview to revisit any lesson.",
           next: next ? { label: `Next: ${next.label}, ${next.title}`, href: `${course.basePath}/${next.id}` } : undefined }} />
       <nav className="pi-lesson-nav" aria-label="Lesson navigation">

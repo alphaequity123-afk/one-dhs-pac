@@ -1,3 +1,4 @@
+import { CourseFlow } from "@/components/course-flow";
 import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
@@ -62,7 +63,7 @@ export default async function CoursePage({ params }: Props) {
     followup,
   } = c;
   return (
-    <>
+    <CourseFlow key={c.id} title={c.title}>
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learn</Link> ›{" "}
         <Link href={root}>Leadership courses</Link> › Course
@@ -125,6 +126,7 @@ export default async function CoursePage({ params }: Props) {
             <>
               <h3>Listen to the case</h3>
               <Listen
+                section={2}
                 title={"Listen to the case for " + c.title}
                 src={audio + "/audio.mp3"}
                 captions={audio + "/captions.vtt"}
@@ -174,6 +176,7 @@ export default async function CoursePage({ params }: Props) {
             </p>
             <Listen
               available={existsSync(join(process.cwd(), "public/learning-media/leading-others/podcasts", podcast.id + ".mp3")) && existsSync(join(process.cwd(), "public/learning-media/leading-others/podcasts", podcast.id + ".vtt"))}
+              section={3}
               title={podcast.title}
               src={
                 "/learning-media/leading-others/podcasts/" + podcast.id + ".mp3"
@@ -218,6 +221,6 @@ export default async function CoursePage({ params }: Props) {
           </ul>
         </section>
       </div>
-    </>
+    </CourseFlow>
   );
 }

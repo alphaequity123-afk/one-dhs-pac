@@ -1,5 +1,7 @@
 "use client";
 
+import { useFlowStep } from "@/components/use-flow-step";
+import { resumeRecording } from "@/components/course-flow";
 import { useEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
 import { CaptionsBelow } from "./captions-below";
 import { ADSA_WORK_GOALS } from "@/lib/equity-toolkit/adsa-work-links";
@@ -58,7 +60,9 @@ function CopyFilmLink({ film }: { film: Film }) {
   </div>;
 }
 
-export function AdsaFilm({ film, player }: { film: Film; player: RefObject<HTMLVideoElement | null> }) {
+export function AdsaFilm({ film, player, remember }: {
+  film: Film; player: RefObject<HTMLVideoElement | null>; remember?: (second: number, exact: boolean) => void;
+}) {
   const [chapter, setChapter] = useState(0);
   const [status, setStatus] = useState("");
   const [choice, setChoice] = useState<number | null>(null);
@@ -71,9 +75,11 @@ export function AdsaFilm({ film, player }: { film: Film; player: RefObject<HTMLV
     return () => { sequence.current++; video?.pause(); };
   }, [player]);
 
-  function syncChapter() {
-    if (player.current && pending.current === null)
-      setChapter(chapterAt(film.chapters, player.current.currentTime));
+  function syncChapter(event: React.SyntheticEvent<HTMLVideoElement>) {
+    const video = event.currentTarget;
+    if (video !== player.current || pending.current !== null || !video.isConnected) return;
+    setChapter(chapterAt(film.chapters, video.currentTime));
+    if (video.readyState >= 1) remember?.(Math.floor(video.currentTime), event.type !== "timeupdate");
   }
 
   function pauseForPractice() {
@@ -278,6 +284,21 @@ function CompanionResources() {
 export function AdsaSeries() {
   const [film, setFilm] = useState(films[0]);
   const player = useRef<HTMLVideoElement>(null);
+  const [second, setSecond] = useState(0);
+  useFlowStep({
+    kind: "course",
+    position: [films.indexOf(film), second],
+    detail: `${formatTime(second)} · ${film.title}`.slice(0, 114),
+    restore: pos => {
+      const [index, time] = pos;
+      const chosen = films[index];
+      if (pos.length !== 2 || !Number.isInteger(index) || !chosen ||
+          !Number.isInteger(time) || time < 0 || time > chosen.durationSeconds) return;
+      setFilm(chosen);
+      setSecond(time);
+      requestAnimationFrame(() => { if (player.current) resumeRecording(player.current, time); });
+    },
+  });
 
   useEffect(() => {
     let frame = 0;
@@ -287,6 +308,7 @@ export function AdsaSeries() {
       const selection = filmAtHash(hash);
       if (selection) {
         setFilm(selection);
+        setSecond(0);
         if (event && hash) frame = requestAnimationFrame(focusFilm);
       } else if (hash === "#resources" || hash.startsWith("#resources-")) {
         if (event) player.current?.pause();
@@ -301,7 +323,10 @@ export function AdsaSeries() {
 
   return <>
     <div className="adsa-stage">
-      <AdsaFilm key={film.slug} film={film} player={player} />
+      <AdsaFilm key={film.slug} film={film} player={player} remember={(time, exact) => {
+        if (Number.isInteger(time) && time >= 0 && time <= film.durationSeconds)
+          setSecond(old => exact || Math.abs(old - time) >= 5 ? time : old);
+      }} />
       <nav className="adsa-list" id="films" aria-labelledby="adsa-list-title" tabIndex={-1}>
         <h2 id="adsa-list-title">Choose a video</h2>
         <ol>{films.map(item => <li key={item.slug}>

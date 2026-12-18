@@ -1,4 +1,5 @@
 'use client';
+import { focusCourseItem, useCourseSection, useRecordingPosition } from "@/components/course-flow";
 import Link from "next/link";
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -38,6 +39,14 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
   const video = useRef<HTMLVideoElement>(null);
   const index = curriculum.modules.findIndex(module => module.id === lessonId);
   const lesson = curriculum.modules[index];
+  const recording = useRecordingPosition(1, video, "Lesson video");
+  const sections = ["practice", "apply", "transcript"] as const;
+  const labels = ["Try a decision", "Bring it into your work", "Read the full lesson"];
+  const save = useCourseSection(2, pos => {
+    if (!lesson || pos.length !== 1 || !Number.isInteger(pos[0]) || !sections[pos[0]]) return;
+    focusCourseItem(document.getElementById(sections[pos[0]]), "start");
+    save(pos, labels[pos[0]]);
+  });
 
   useEffect(() => {
     try {
@@ -94,12 +103,12 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       <p>Part {index + 1} of {curriculum.modules.length}{hasReadyMedia(lesson) ? ` · Video: about ${Math.ceil(lesson.durationSeconds! / 60)} minutes` : ''}</p>
       {hasReadyMedia(lesson) && <div className="media-panel"><section aria-labelledby="watch">
         <h2 id="watch">Watch and work through the lesson</h2>
-        <video ref={video} onPlay={event => document.querySelectorAll<HTMLMediaElement>('audio,video').forEach(other => { if (other !== event.currentTarget) other.pause(); })} controls preload="metadata" playsInline poster={lesson.poster} aria-label={lesson.title}>
+        <video ref={video} {...recording} onPlay={event => document.querySelectorAll<HTMLMediaElement>('audio,video').forEach(other => { if (other !== event.currentTarget) other.pause(); })} controls preload="metadata" playsInline poster={lesson.poster} aria-label={lesson.title}>
           <source src={lesson.video} type="video/mp4"/>
           <track kind="captions" src={lesson.captions} srcLang="en" label="English" default/>
           Your browser cannot play this video. The full transcript is below.
         </video>
-        <a href={lesson.video}>Open the video</a> · <a href={lesson.captions}>Download captions</a>
+        <a href="#transcript">Read the full lesson</a> · <a href={lesson.video}>Open the video</a> · <a href={lesson.captions}>Download captions</a>
         <details><summary>Go to a chapter</summary><ol>{lesson.chapters!.map(chapter => <li key={chapter.title}>
           <button type="button" onClick={() => { if (video.current) { video.current.currentTime = chapter.start; video.current.focus(); } }}>{chapter.title}</button>
         </li>)}</ol></details>
@@ -108,7 +117,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       <section><h2>{lesson.example.title}</h2><p>{lesson.example.situation}</p>
         <details><summary>Work through the example</summary><p>{lesson.example.response}</p><p>{lesson.example.reason}</p></details>
       </section>
-      <section aria-labelledby="practice"><h2 id="practice">Try a decision</h2>
+      <section aria-labelledby="practice" onFocus={() => save([0], labels[0])}><h2 id="practice" tabIndex={-1}>Try a decision</h2>
         <fieldset><legend>{lesson.practice.question}</legend>{lesson.practice.options.map((option, number) => <label key={number}>
           <input type="radio" name="decision" checked={answer === number} onChange={() => setAnswer(number)}/><span>{option.text}</span>
         </label>)}</fieldset>
@@ -116,7 +125,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
           <p>{lesson.practice.options[answer].feedback}</p><p>You can try another response and see what might change.</p>
         </>}</div>
       </section>
-      <section aria-labelledby="apply"><h2 id="apply">Bring it into your work</h2>
+      <section aria-labelledby="apply" onFocus={() => save([1], labels[1])}><h2 id="apply" tabIndex={-1}>Bring it into your work</h2>
         {lesson.practice.artifact && <p>{lesson.practice.artifact}</p>}
         <p>{lesson.practice.reflection}</p>
         <label htmlFor="reflection">What would you like to remember?</label>
@@ -126,7 +135,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
         <button type="button" onClick={downloadCompanion}>Download the full working-notes companion</button>
       </section>
       {lesson.resources && lesson.resources.length > 0 && <details className="course-more-item"><summary><h2>Resources for this part</h2></summary><ResourceList resources={lesson.resources}/></details>}
-      <section aria-labelledby="transcript"><h2 id="transcript">Read the full lesson</h2>{lesson.sections.map(section => <section key={section.title}>
+      <section aria-labelledby="transcript" onFocus={() => save([2], labels[2])}><h2 id="transcript" tabIndex={-1}>Read the full lesson</h2>{lesson.sections.map(section => <section key={section.title}>
         <h3>{section.title}</h3>{section.paragraphs.flatMap(text=>sentenceGroups(String(text))).map((paragraph,number)=><p key={number}>{paragraph}</p>)}
       </section>)}</section>
       <details className="course-more-item"><summary><h2>Your next step</h2></summary>

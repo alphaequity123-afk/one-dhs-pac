@@ -10,7 +10,7 @@ export const briefInvitation = "A community brief can help you think of question
 export const generatedNotice = "This fictional example was created for you from program materials. It passed automated checks, but no one has reviewed it yet.";
 
 /** This is also the learner's preview. Include only the scene so far and choices they actually made. */
-export function reachedContext(s: Situation, layer: Layer, background: string, path: number[], current: number, interpret: number | null = null) {
+export function reachedContext(s: Situation, layer: Layer | null, background: string, path: number[], current: number, interpret: number | null = null) {
   const first = s.interpret && interpret !== null ? s.interpret.options[interpret] : undefined;
   const quote = (value: string) => /^[“"]/.test(value) ? value : `“${value}”`;
   const reading = s.interpret && (current < 0 || first)
@@ -23,14 +23,14 @@ export function reachedContext(s: Situation, layer: Layer, background: string, p
   return [
     ...(s.generated ? [generatedNotice] : []),
     background,
-    `I’m considering this as ${perspectives[layer]}. ${s.role[layer]}`,
+    ...(layer ? [`I’m considering this as ${perspectives[layer]}. ${s.role[layer]}`] : []),
     ...reading, ...reached,
     "Please treat this as a fictional example. Help me separate what I know from what I’m assuming, without drawing conclusions about a community or DHS.",
   ].join("\n\n");
 }
 
 export type PlanInput = {
-  situation: Situation; unit?: "dsd" | "dhs"; layer: Layer; workArea?: string;
+  situation: Situation; unit?: "dsd" | "dhs"; layer: Layer | null; workArea?: string;
   path: number[]; interpret?: number | null; reflection: string; nextStep: string; origin: string;
 };
 
@@ -50,7 +50,7 @@ export function practicePlan({ situation: s, unit = s.units?.[0], layer, workAre
     ...(nextStep.trim() ? ["What I’ll try next", nextStep, ""] : []),
     ...(s.generated ? [generatedNotice, ""] : []),
     unit ? s[unit] : s.summary,
-    ...(!s.equityPath ? [`I considered this as ${perspectives[layer]}.`, ...(workArea ? [`I chose “${workArea}” as my work area.`] : [])] : []), "",
+    ...(!s.equityPath && layer ? [`I considered this as ${perspectives[layer]}.`, ...(workArea ? [`I chose “${workArea}” as my work area.`] : [])] : []), "",
     ...(s.interpret && first ? [s.interpret.observation, s.interpret.question, first.text, first.coaching, ""] : []),
     ...responses,
     s.variation, "",

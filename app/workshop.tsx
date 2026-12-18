@@ -1,5 +1,7 @@
 "use client";
-import { useState, useRef } from "react";
+import { Suspense, useState, useRef } from "react";
+import { PlaceBar } from "@/components/flow-places";
+import { useFlowStep } from "@/components/use-flow-step";
 import { situations } from "./situations";
 
 type Draft = { choice?:number; notes?:string[] };
@@ -14,6 +16,8 @@ export function Workshop(){
  const patch=(change:Draft)=>{if(s)set(prev=>({...prev,[s.id]:{...prev[s.id],...change}}));announce("")};
  const ready=lines.some(x=>x.trim());
  function open(i:number){select(i);announce("");requestAnimationFrame(()=>heading.current?.focus())}
+ useFlowStep({kind:"workshop", position:index===undefined?null:[index], detail:s?.title??"",
+   restore:pos=>{if(pos.length===1&&situations[pos[0]])open(pos[0])}});
  function exportText(){
   if(!s)return "";
   return [s.label, ...s.fields.map((field,i)=>field+"\n"+lines[i].trim()),"When we check back",s.check].join("\n\n");
@@ -22,6 +26,7 @@ export function Workshop(){
    <h2 id="work-heading">What would you like to work on?</h2>
    <p>Choose a situation that feels familiar. You can try more than one response and make a plan to share with your team.</p>
    <div className="pd-choices">{situations.map((v,i)=><button type="button" key={v.id} aria-pressed={index===i} aria-controls="situation" onClick={()=>open(i)}>{v.label}<span aria-hidden="true">→</span></button>)}</div>
+   <Suspense fallback={null}><PlaceBar unit="dsd" workshop /></Suspense>
    <div id="situation">{s&&<article className="pd-case" key={s.id}>
      <div className="pd-split"><div><h3 tabIndex={-1} ref={heading}>{s.title}</h3><p>{s.example}</p>
        <div className="pd-inline">{[s.tool,s.more].map(([label,url])=><a href={url} key={url}>{label}</a>)}</div></div>

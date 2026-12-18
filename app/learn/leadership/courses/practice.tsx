@@ -1,4 +1,5 @@
 "use client";
+import { useCourseHeading } from "@/components/course-flow";
 import { useEffect, useId, useState } from "react";
 import Image from "next/image";
 type Choice = { label: string; feedback: string };
@@ -21,13 +22,14 @@ export default function Practice({
   guideNumber: number;
 }) {
   const id = useId();
+  const remember = useCourseHeading(5, id, "Try the decision");
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const [selected, setSelected] = useState("");
   const [submitted, setSubmitted] = useState<number | null>(null);
   const [revised, setRevised] = useState(false);
   return (
-    <section className="leadership-section lo-practice" aria-labelledby={id}>
+    <section className="leadership-section lo-practice" aria-labelledby={id} onFocus={remember}>
       <h2 id={id}>Try the decision</h2>
       <form
         onSubmit={(e) => {

@@ -18,6 +18,7 @@ import { WORKPLACE_PRACTICES } from "../../workplace-practice/practices.ts";
 import { AREAS } from "../../workforce/areas.ts";
 import { values } from "../values.ts";
 import { JOB_FAMILIES } from "../../workforce/matrix.ts";
+import { practiceExamples, practiceInvitation } from "../../flow-examples.ts";
 import { feedbackTarget, FEEDBACK_CATEGORIES } from "../../quality/model.ts";
 import topics from "../../../data/discovery/topics.json" with { type: "json" };
 
@@ -274,6 +275,8 @@ export function render(view: View, options: Options = {}) {
     '<p class="note">You’ll find your bookmarks in this browser.</p><p id="saved-empty">To save a resource here, select its bookmark.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
   );
   const [cta, target] = hub.action;
+  const withPlaces = !portable && ["home", "learn", "work"].includes(view);
+  const withReading = !portable && ["start", "leadership", "workplace", "practice"].includes(view);
   const subnav =
     view === "inside"
       ? link("Amplify Equity", paths.amplify)
@@ -284,7 +287,8 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DHS People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${original + (view === "communities" ? "/library?collection=minnesota-communities" : path)}">
- <link rel="stylesheet" href="/essentials/dhs/style.css"><script src="/essentials/dhs/app.js" defer></script></head>
+ <link rel="stylesheet" href="/essentials/dhs/style.css"><script src="/essentials/dhs/app.js" defer></script>
+ ${withPlaces || withReading ? '<link rel="stylesheet" href="/places.css">' : ""}</head>
  <body data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DHS People, Access and Culture home">
@@ -296,7 +300,8 @@ export function render(view: View, options: Options = {}) {
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
   <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
- <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
+ ${withReading ? '<aside hidden class="save-place" id="pause-here" aria-label="Return to this activity"></aside>' : ""}
+ <main tabindex="-1" id="main">${withPlaces ? '<div class="my-places" id="my-places"></div>' : ""}${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <img class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg" width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, plan and act.</p>
@@ -307,6 +312,9 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
+ ${withPlaces ? `<div class="practice-invite">
+ <div>${practiceExamples.map(item => link(item.title, item.href)).join("")}<span>${esc(practiceInvitation)}</span></div>
+ </div>` : ""}
  <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">A question you could bring to Ask</h2><p>“${esc(questions[view])}”</p>

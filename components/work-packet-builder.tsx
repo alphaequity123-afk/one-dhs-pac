@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useFlowStep } from "./use-flow-step";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -54,6 +55,20 @@ export function WorkPacketBuilder({ unitShort }: { unitShort: string }) {
   }, []);
 
   const packet = WORK_PACKETS.find((p) => p.id === selectedId) ?? WORK_PACKETS[0];
+  useFlowStep({
+    kind: "packet",
+    detail: tab === "folio" ? "My Work Folio" : packet.title,
+    position: tab === "folio" ? [1] : [0, WORK_PACKETS.indexOf(packet)],
+    restore(pos) {
+      if (pos[0] === 1 && pos.length === 1) setTab("folio");
+      else if (pos[0] === 0 && pos.length === 2 && WORK_PACKETS[pos[1]]) {
+        setTab("builder");
+        const nextId = WORK_PACKETS[pos[1]].id;
+        if (selectedId !== nextId) selectPacket(nextId);
+      } else return;
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('.pac-consult-section [aria-selected="true"]')?.focus());
+    },
+  });
   const combinedInput = `${Object.values(values).join(" ")} ${draft}`;
   const piiWarning = detectPersonalIdentifier(combinedInput);
   const hasTribalContext = mentionsTribalContext(combinedInput);

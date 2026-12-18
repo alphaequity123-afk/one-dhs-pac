@@ -1,10 +1,11 @@
+import { GuidedReading } from "@/components/reading-place";
 import Image from "next/image";
 import Link from "next/link";
 import type { AddedPart } from "@/lib/kb/added-courses";
 
 /** The same chapter text feeds the lesson, transcript, and searchable knowledge base. */
 export function GuidedLesson({ part }: { part: AddedPart }) {
-  return <div className="guided-lesson">
+  return <GuidedReading title={part.title} headings={part.sections.map(s => s.heading)}>
     {part.objectives?.length ? <section className="lesson-outcomes" aria-labelledby={`outcomes-${part.slug}`}>
       <h3 id={`outcomes-${part.slug}`}>What you’ll practice</h3>
       <ul>{part.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul>
@@ -45,5 +46,5 @@ export function GuidedLesson({ part }: { part: AddedPart }) {
       <h3 id={`next-${part.slug}`}>You might also find these useful</h3>
       <ul>{part.related.map(source => <li key={source.href}><Link href={source.href}>{source.title}</Link><p>{source.note}</p></li>)}</ul>
     </section> : null}
-  </div>;
+  </GuidedReading>;
 }

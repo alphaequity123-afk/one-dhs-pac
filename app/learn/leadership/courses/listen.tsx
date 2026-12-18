@@ -1,4 +1,5 @@
 "use client";
+import { useRecordingPosition } from "@/components/course-flow";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -7,15 +8,19 @@ export default function Listen({
   captions,
   title,
   children,
+  section = 1,
   available = true,
 }: {
   src: string;
   captions: string;
   title: string;
   children: ReactNode;
+  section?: number;
   available?: boolean;
 }) {
   const ref = useRef<HTMLTrackElement>(null);
+  const media = useRef<HTMLAudioElement>(null);
+  const recording = useRecordingPosition(section, media, section === 3 ? "Conversation" : section === 2 ? "Case" : "Lesson audio");
   const region = useId();
   const [show, setShow] = useState(false);
   const [cue, setCue] = useState("");
@@ -47,6 +52,8 @@ export default function Listen({
       {!available || audioFailed ? <p role="status">Audio is unavailable. You can read the complete transcript below.</p> : null}
       {available && !audioFailed && <>
       <audio
+        ref={media}
+        {...recording}
         controls
         preload="none"
         aria-label={title}

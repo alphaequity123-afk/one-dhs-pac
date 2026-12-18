@@ -1,4 +1,6 @@
 "use client";
+import { useFlowStep } from "@/components/use-flow-step";
+import { focusCourseItem } from "@/components/course-flow";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Feedback, Topic } from "@/lib/elearning/types";
 
@@ -9,9 +11,9 @@ function FeedbackBox({ ok, fb }: { ok: boolean; fb: Feedback }) {
   return <div className={`pi-feedback ${ok ? "right" : "wrong"}`}><h3>{fb.title}</h3><p>{fb.body}</p></div>;
 }
 
-function Tabs({ topic }: { topic: Extract<Topic, { kind: "tabs" }> }) {
-  const [active, setActive] = useState(0);
-  const [seen, setSeen] = useState<number[]>([0]);
+type TabState = { active: number; setActive: (tab: number) => void };
+function Tabs({ topic, active, setActive }: { topic: Extract<Topic, { kind: "tabs" }> } & TabState) {
+  const [seen, setSeen] = useState<number[]>([active]);
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const pick = (i: number) => { setActive(i); setSeen(s => s.includes(i) ? s : [...s, i]); refs.current[i]?.focus(); };
@@ -55,7 +57,7 @@ function Check({ legend, options, correctId, right, wrong, storeKey }: { legend:
   </fieldset>;
 }
 
-function TopicBody({ topic, storeKey }: { topic: Topic; storeKey: string }) {
+function TopicBody({ topic, storeKey, active, setActive }: { topic: Topic; storeKey: string } & TabState) {
   switch (topic.kind) {
     case "text":
       return <>
@@ -70,7 +72,7 @@ function TopicBody({ topic, storeKey }: { topic: Topic; storeKey: string }) {
         {topic.after?.map(p => <p key={p}>{p}</p>)}
       </>;
     case "tabs":
-      return <Tabs topic={topic} />;
+      return <Tabs topic={topic} active={active} setActive={setActive} />;
     case "choice":
       return <>
         <div className="pi-situation">{topic.situation.map(p => <p key={p}>{p}</p>)}</div>
@@ -94,33 +96,56 @@ function TopicBody({ topic, storeKey }: { topic: Topic; storeKey: string }) {
 }
 
 /** One topic at a time, with the lesson's topic list, Previous and Next, and progress kept in this browser. */
-export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey: string; topics: Topic[]; note?: string; finish: { text: string; next?: { label: string; href: string } } }) {
+export function LessonPlayer({ storageKey, lesson, topics, note, finish }: { storageKey: string; lesson: string; topics: Topic[]; note?: string; finish: { text: string; next?: { label: string; href: string } } }) {
   const all = [...topics.map(t => t.title), "What’s next?"];
   const [at, setAt] = useState(0);
+  const [tab, setTab] = useState(0);
   const [done, setDone] = useState(false);
   const [resetCount, setResetCount] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLDetailsElement>(null);
-  const moved = useRef(false);
-  useEffect(() => { try { setDone(localStorage.getItem(storageKey + ":complete") === "1"); const s = Number(localStorage.getItem(storageKey + ":at")); if (s > 0 && s < all.length) setAt(s); } catch { /* storage unavailable */ } }, [storageKey, all.length]);
-  useEffect(() => { try { localStorage.setItem(storageKey + ":at", String(at)); } catch { /* storage unavailable */ } if (moved.current) heading.current?.focus(); moved.current = true; }, [at, storageKey]);
-  const go = (i: number) => setAt(Math.max(0, Math.min(all.length - 1, i)));
+  const topic = topics[at];
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    try {
+      setDone(localStorage.getItem(storageKey + ":complete") === "1");
+      const saved = Number(localStorage.getItem(storageKey + ":at"));
+      if (Number.isInteger(saved) && saved > 0 && saved < all.length) setAt(saved);
+    } catch { /* storage unavailable */ }
+    setReady(true);
+  }, [storageKey, all.length]);
+  function go(i: number, nextTab = 0) {
+    if (!Number.isInteger(i) || i < 0 || i >= all.length) return;
+    const target = topics[i];
+    if (!Number.isInteger(nextTab) || nextTab < 0 || (target?.kind === "tabs" ? nextTab >= target.tabs.length : nextTab !== 0)) return;
+    setAt(i);
+    setTab(nextTab);
+    if (list.current) list.current.open = false;
+    try { localStorage.setItem(storageKey + ":at", String(i)); } catch { /* storage unavailable */ }
+    requestAnimationFrame(() => focusCourseItem(heading.current));
+  }
+  const label = topic?.kind === "tabs" ? topic.tabs[tab].label : all[at];
+  useFlowStep({
+    kind: "course",
+    position: ready ? [at, tab] : null,
+    detail: `${lesson} · ${at + 1} of ${all.length} · ${label}`.slice(0, 114),
+    restore: pos => { if (pos.length === 2) go(pos[0], pos[1]); },
+  });
   const mark = (v: boolean) => { setDone(v); try { if (v) localStorage.setItem(storageKey + ":complete", "1"); else localStorage.removeItem(storageKey + ":complete"); } catch { /* storage unavailable */ } };
   const reset = () => {
-    try { Object.keys(localStorage).filter(k => k.startsWith(storageKey)).forEach(k => localStorage.removeItem(k)); } catch { /* storage unavailable */ }
-    setDone(false); setAt(0); setResetCount(c => c + 1);
+    try { Object.keys(localStorage).filter(k => k.startsWith(storageKey + ":")).forEach(k => localStorage.removeItem(k)); } catch { /* storage unavailable */ }
+    setDone(false); go(0); setResetCount(c => c + 1);
   };
-  const topic = topics[at];
   return <div key={resetCount}>
     <details className="pi-details" ref={list}>
       <summary>In this lesson</summary>
       <nav aria-label="In this lesson"><ol className="pi-topic-list">{all.map((t, i) => <li key={t}>
-        <button type="button" className="pi-pill" aria-current={i === at ? "true" : undefined} onClick={() => { if (list.current) list.current.open = false; go(i); }}>{t}</button>
+        <button type="button" className="pi-pill" aria-current={i === at ? "true" : undefined} onClick={() => go(i)}>{t}</button>
       </li>)}</ol></nav>
     </details>
     <section className="pi-topic" aria-labelledby={`${storageKey}-topic`}>
       <h2 id={`${storageKey}-topic`} ref={heading} tabIndex={-1}>{all[at]}</h2>
-      {topic ? <TopicBody topic={topic} storeKey={`${storageKey}:answer:${at}`} /> : <>
+      {topic ? <TopicBody key={at} active={tab} setActive={setTab} topic={topic} storeKey={`${storageKey}:answer:${at}`} /> : <>
         <p>{finish.text}</p>
         {finish.next ? <p><a className="pi-start" href={finish.next.href}>{finish.next.label}</a></p> : null}
       </>}

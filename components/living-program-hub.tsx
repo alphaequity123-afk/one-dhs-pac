@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useFlowStep } from "./use-flow-step";
 import { useEffect, useState } from "react";
 import {
   CULTURAL_HUMILITY_FLOOR,
@@ -75,6 +76,26 @@ export function LivingProgramHub({ unitShort }: { unitShort: string }) {
     activeScenario.options.find((opt) => opt.id === chosenOptionId) ?? null;
 
   const facilitationGuide = buildTeamFacilitationGuide(activeScenario, node.short);
+  useFlowStep({
+    kind: "tracks",
+    detail: activeTab === "tracks" ? currentLevel.title : activeTab === "scenarios" ? activeScenario.title : "One DHS and its divisions",
+    position: activeTab === "tracks" ? [0, DEVELOPMENTAL_LEVELS.indexOf(currentLevel)] :
+      activeTab === "scenarios" ? [1, INTERCULTURAL_SCENARIOS.indexOf(activeScenario), Number(showFacilitation)] : [2],
+    restore(pos) {
+      const [tab, index, guide] = pos;
+      if (tab === 0 && pos.length === 2 && DEVELOPMENTAL_LEVELS[index]) {
+        setActiveTab("tracks");
+        setSelectedLevelId(DEVELOPMENTAL_LEVELS[index].id);
+      } else if (tab === 1 && pos.length === 3 && INTERCULTURAL_SCENARIOS[index] && (guide === 0 || guide === 1)) {
+        setActiveTab("scenarios");
+        setDomainFilter("all");
+        handleSelectScenario(INTERCULTURAL_SCENARIOS[index].id);
+        setShowFacilitation(guide === 1);
+      } else if (tab === 2 && pos.length === 1) setActiveTab("ecosystem");
+      else return;
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('.pac-consult-section [aria-selected="true"]')?.focus());
+    },
+  });
 
   function handleSaveReflection(note: string, feelingSteady: boolean) {
     const next = saveProgramReflection(currentLevel.id, note, feelingSteady);

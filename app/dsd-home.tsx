@@ -2,6 +2,7 @@ import "./home.css";
 import { AskForm } from "@/components/ask-form";
 import { DsdWelcomeVideo } from "@/components/dsd-welcome-video";
 import { Workshop } from "./workshop";
+import { MyPlaces, StartPractice } from "@/components/flow-places";
 
 const stories = [
  ["learn","Equity vs. equality","A team sends everyone the same form. What happens when someone can’t use it?","/r/dc-s3-equity-vs-equality"],
@@ -11,6 +12,7 @@ const stories = [
 
 export function DsdHome(){
  return <div className="pd-home">
+   <MyPlaces unit="dsd" />
    <section className="pd-hero" aria-labelledby="home-title">
     <picture><source media="(max-width: 680px)" srcSet="/essentials/team-small.avif" />
      <img src="/essentials/team-1776.avif" alt="" fetchPriority="high" /></picture>
@@ -21,6 +23,7 @@ export function DsdHome(){
       <div className="pd-inline"><a className="pd-pill" href="#practice-at-work">Find help by task</a><a href="#welcome-film">Watch the welcome video</a></div>
     </div></div>
    </section>
+   <StartPractice />
    <Workshop />
    <section className="pd-tint"><div className="pd-wrap">
      <h2>Learn from everyday decisions</h2>

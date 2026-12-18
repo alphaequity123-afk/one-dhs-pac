@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { stableShuffle } from "@/lib/trainings/order";
+import { useCourseHeading } from "@/components/course-flow";
 
 type Feedback = { style: string; text: string };
 type Choice = { id: string; text: string; consequence: string; feedback: Feedback[]; next: string };
@@ -17,6 +18,7 @@ export function BranchingSimulation({ sim }: { sim: Sim }) {
   const [picked, setPicked] = useState<Choice | null>(null);
   const decision = sim.decisions.find(d => d.id === current);
   const titleId = useId();
+  const remember = useCourseHeading(50, titleId, "Practice the case");
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const feedbackHeading = useRef<HTMLHeadingElement>(null);
   const moveFocus = useRef(false);
@@ -36,7 +38,7 @@ export function BranchingSimulation({ sim }: { sim: Sim }) {
   };
   const restart = () => { moveFocus.current = true; setPath([]); setCurrent(sim.start); setPicked(null); };
 
-  return <section className="simulation" aria-labelledby={titleId}>
+  return <section className="simulation" aria-labelledby={titleId} onFocus={remember}>
     <h2 id={titleId}>{sim.title}</h2>
     {path.length === 0 && !picked ? <div className="reading"><p>{sim.learner_role}</p><p>{sim.background}</p></div> : null}
 

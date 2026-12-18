@@ -116,7 +116,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const shaped = (text: string) => readableBody(text, resource.title, resource.summary);
   const part = (text: string) => { const list = shaped(text).split(/\n{2,}/).filter(Boolean); if (resource.summary && list[0]?.trim() === resource.summary.trim()) list.shift(); return list; };
   const isBrief = community && hasBriefPractice(resource.slug);
-  const depthReading = versions ? <ReadingDepth initial={isBrief ? "full" : "brief"} choices={[
+  const depthReading = versions ? <ReadingDepth title={resource.title} initial={isBrief ? "full" : "brief"} choices={[
     { id: "brief", label: "Brief", words: versions.brief.words, reading: <ResourceReading paragraphs={part(versions.brief.text)} internalLinks={sourceLinks} resourceSlug={resource.slug} /> },
     ...(versions.working ? [{ id: "working" as const, label: "Working", words: versions.working.words, reading: <ResourceReading paragraphs={part(versions.working.text)} internalLinks={sourceLinks} resourceSlug={resource.slug} /> }] : []),
     { id: "full", label: "Full", words: versions.words, reading: <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /> },

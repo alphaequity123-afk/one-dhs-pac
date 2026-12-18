@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { AskForm } from "./ask-form";
+import { useFlowStep } from "./use-flow-step";
 import type { ReactNode } from "react";
 import type { GuidedTask } from "@/lib/staff-scenarios";
 export function GuidedDecision({ task, example, askQuestion, resources }: { task: GuidedTask; example: string; askQuestion?: string; resources?: ReactNode }) {
@@ -13,6 +14,15 @@ export function GuidedDecision({ task, example, askQuestion, resources }: { task
   const gap = notes.findIndex(n => !n.trim());
   const output = task.labels.map((label, i) => label + "\n" + (notes[i].trim() || "To confirm")).join("\n\n");
   function go(i: number) { setCopied(""); setStep(i); requestAnimationFrame(() => title.current?.focus()); }
+  // The completed note exists only in this visit. Return to its last prompt instead of an empty note.
+  const prompt = Math.min(step, task.steps.length - 1);
+  useFlowStep({
+    kind: "scenario", position: [prompt], detail: `${task.output} · ${task.labels[prompt]}`,
+    restore(position) {
+      const [i] = position;
+      if (position.length === 1 && Number.isInteger(i) && i >= 0 && i < task.steps.length) go(i);
+    },
+  });
   return <section className="guided-work">
     <p className="example">Imagine this situation. {example}</p>
     <p>Try the example or think of a decision from your work. Leave out names and case details. Your notes stay here unless you send them to Ask.</p>
