@@ -1,0 +1,27 @@
+name: Check PAC Equity Analysis Toolkit
+on:
+  push:
+    branches: [release/pac-toolkit-standalone-20261218, integrate/toolkit-dsd-20261218, integrate/toolkit-dhs-20261218]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            public/equity-analysis
+            scripts/toolkit
+      - name: Run browser checks with an isolated, fictional workspace
+        run: |
+          set -eu
+          mkdir -p /tmp/toolkit-tests
+          cp scripts/toolkit/check-toolkit.mjs /tmp/toolkit-tests
+          cp public/equity-analysis/index.html public/index.html
+          python3 -m http.server --directory public --bind 127.0.0.1 8090 >/tmp/http.log 2>&1 &
+          cd /tmp/toolkit-tests
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          which google-chrome
+          TOOLKIT_URL=http://127.0.0.1:8090/ node check-toolkit.mjs
