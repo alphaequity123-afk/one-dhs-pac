@@ -1,4 +1,4 @@
-import { storyImage } from "@/lib/communities/story-image";
+import { StoryPreview } from "@/components/story-preview";
 import { thumbnail } from "@/lib/learning/thumbnail";
 import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import { BlackMinnesotans } from "@/components/black-minnesotans";
@@ -138,7 +138,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <p className="crumbs"><a href={currentUnit().id === "dsd" ? "/minnesota-communities" : "/library?collection=minnesota-communities"}>Minnesota communities</a></p>
       <h1>{resource.title}</h1>
       {currentUnit().id === "dsd" && <a href={"/community-stories#brief/" + resource.slug.slice(10)}>
-        <img width="1440" height="810" style={{display:"block",width:"100%",height:"auto",maxHeight:"32rem",objectFit:"cover",objectPosition:"50% 32%",borderRadius:14}} src={storyImage(resource.slug.slice(10),"md")} alt={topicPilot?"Denise and Aunt Jo sharing a laugh on the front steps.":""}/>
+        <StoryPreview large id={resource.slug.slice(10)}/>
         Open the interactive story and conversation guide
       </a>}
       {learningContext}

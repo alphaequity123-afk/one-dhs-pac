@@ -2,3 +2,6 @@
 .pac .pac-utils {flex-wrap:wrap}
 .pac .pac-utils a[href="/minnesota-communities"]{width:auto;border-radius:0;border:0}
 @media(max-width:48rem){.pac .pac-mast{display:flex;flex-wrap:wrap}.pac .pac-utils{justify-content:center}}
+.pac .pac-utils #help-tab{color:white}
+.pac .pac-utils #help-tab:hover,.pac .pac-utils #help-tab[aria-current]{color:#003865}
+.pac .story-front{background:#f2f2f2}

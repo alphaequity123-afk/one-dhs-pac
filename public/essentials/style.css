@@ -1158,3 +1158,6 @@ main {
 @media screen{html,main,.banner,.program-hero{background:linear-gradient(120deg,#f7f7f7,#dedede)}.picture{background:#d3d3d3}}
 
 #entries a.story-row{display:flex;align-items:center;justify-content:flex-start;gap:1rem}#entries a.story-row img{flex:none;width:min(32%,9rem);height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:.6rem}
+#entries a.story-row .story-cover{position:relative;display:block;flex:none;width:min(32%,9rem);aspect-ratio:1.6;overflow:hidden;border-radius:.6rem}
+#entries a.story-row .story-cover img{display:block;width:100%;max-width:none;height:100%}
+#entries a.story-row .story-cover img[src$="denise-jo.webp"]{position:absolute;top:0;right:0;width:175%;height:auto;aspect-ratio:auto}

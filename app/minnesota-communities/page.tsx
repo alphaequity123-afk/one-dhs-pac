@@ -1,4 +1,4 @@
-import { storyImage } from "@/lib/communities/story-image";
+import { StoryPreview } from "@/components/story-preview";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUnit } from "@/lib/unit";
@@ -20,7 +20,7 @@ export default async function CommunitiesPage({ searchParams }: { searchParams: 
   const featured = FEATURED_COMMUNITY_IDS.flatMap(id => matching.filter(entry => entry.id === id));
   const more = matching.filter(entry => !FEATURED_COMMUNITY_IDS.includes(entry.id));
   const list = (items: CommunityEntry[]) => <ul className="list">{items.map(entry => <li key={entry.id}>
-    <a href={`/minnesota-communities/${entry.id}`}><img src={storyImage(entry.id)} alt="" width="144" height="90" loading="lazy" style={{objectFit:"cover",verticalAlign:"middle",marginRight:"1rem",borderRadius:8}}/>{entry.title}</a>
+    <a href={`/minnesota-communities/${entry.id}`}><StoryPreview id={entry.id}/>{entry.title}</a>
     {NATIVE_DEFERENCE_COMMUNITY_IDS.includes(entry.id) ? <span className="meta"> (we defer to the Office of Indian Affairs and the Department of Human Services offices that handle Tribal relations and consultation)</span> : null}
   </li>)}</ul>;
   return <div className="shell">

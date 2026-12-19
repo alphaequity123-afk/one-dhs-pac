@@ -31,7 +31,7 @@ function DsdUtilitiesDialog({ id, label, items }: {
       }}>
       <div className={styles.heading}>
         <h2 id={id + "-title"}>{label}</h2>
-        <button type="button" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
+        <button type="button" aria-label="Close" onClick={() => dialog.current?.close()}>Close</button>
       </div>
       <nav aria-label={media ? "Recordings" : "Program"}>
         {items.map(([title, url]) => <a key={url} href={url}>{title}</a>)}
