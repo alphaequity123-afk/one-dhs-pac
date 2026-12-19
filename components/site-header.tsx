@@ -21,7 +21,6 @@ function DsdUtilitiesDialog({ id, label, items }: {
   return <>
     <button className={media ? styles.media : styles.tool} type="button" aria-label={label}
       aria-haspopup="dialog" aria-controls={id} onClick={() => dialog.current?.showModal()}>
-      {media && <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z" /></svg>}
       <span>{label}</span>
     </button>
     <dialog ref={dialog} id={id} aria-labelledby={id + "-title"} className={styles.panel}

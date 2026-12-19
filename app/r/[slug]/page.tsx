@@ -1,3 +1,5 @@
+import { storyImage } from "@/lib/communities/story-image";
+import { thumbnail } from "@/lib/learning/thumbnail";
 import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import { BlackMinnesotans } from "@/components/black-minnesotans";
 import { InPractice } from "@/components/in-practice";
@@ -135,6 +137,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     return <div className="shell">
       <p className="crumbs"><a href={currentUnit().id === "dsd" ? "/minnesota-communities" : "/library?collection=minnesota-communities"}>Minnesota communities</a></p>
       <h1>{resource.title}</h1>
+      {currentUnit().id === "dsd" && <a href={"/community-stories#brief/" + resource.slug.slice(10)}>
+        <img width="1440" height="810" style={{display:"block",width:"100%",height:"auto",maxHeight:"32rem",objectFit:"cover",objectPosition:"50% 32%",borderRadius:14}} src={storyImage(resource.slug.slice(10),"md")} alt={topicPilot?"Denise and Aunt Jo sharing a laugh on the front steps.":""}/>
+        Open the interactive story and conversation guide
+      </a>}
       {learningContext}
       {topicPilot ? <BlackMinnesotans /> : <nav className={styles.actions} aria-label="Explore the brief">
         <a href="#brief-conversation">Try a conversation</a>
@@ -231,7 +237,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
-    <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
+    <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? (courseEntry && currentUnit().id === "dsd" ? thumbnail(resource.slug,resource.title) : null)}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
     {courseEntry && <nav className={styles.actions} aria-label="Learning options">
       {trainingLink}
       {firstLesson

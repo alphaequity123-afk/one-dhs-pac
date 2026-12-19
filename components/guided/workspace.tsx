@@ -62,7 +62,7 @@ export function Workspace({id,initialStep,initialLeader}:{id:string;initialStep:
     }catch{setMessage("Choose a One DSD work file saved from this task. Your current work is unchanged.")}
   }
   return <div className="gd gd-wrap gd-page">
-    <a className="gd-back" href={"/pathways/"+overview+(leader?"?role=leader":"")}>← {steps[overview]} · See all situations</a>
+    <a className="gd-back" href={"/pathways/"+overview+(leader?"?role=leader":"")}>{steps[overview]} · See all situations</a>
     <div className="gd-head"><h1 ref={target} tabIndex={-1}>{task.title}</h1>
       <div className="gd-roles" role="group" aria-label="Perspective">
         <button aria-pressed={!leader} onClick={()=>changeRole(false)}>Staff</button>
@@ -78,7 +78,7 @@ export function Workspace({id,initialStep,initialLeader}:{id:string;initialStep:
         {stage==="learn"&&<>
           <h2>{c.principle}</h2><p className="gd-story">{c.lesson}</p>
           <div className="gd-callout"><strong>Consider this example</strong><p>{c.story}</p><p>{c.question}</p></div>
-          <div className="gd-actions"><button className="gd-btn" onClick={()=>go("practice")}>Try a response →</button><button className="gd-txt" onClick={()=>go("plan")}>Plan my own approach</button></div>
+          <div className="gd-actions"><button className="gd-btn" onClick={()=>go("practice")}>Try a response</button><button className="gd-txt" onClick={()=>go("plan")}>Plan my own approach</button></div>
         </>}
         {stage==="practice"&&<Practice id={id} go={go}/>}
         {stage!=="learn"&&<p className="gd-note gd-privacy">Leave out names and private case, health or personnel information.</p>}

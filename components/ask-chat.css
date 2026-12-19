@@ -61,3 +61,7 @@ html body:not(#ask-x) .page-ask > h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
     min-height: 44px !important;
   }
 }
+
+html body:not(#ask-x) .ask-chat .ask-composer-row,html body:not(#ask-x) .ask-chat .ask-icons{flex-wrap:wrap}
+html body:not(#ask-x) .ask-chat button.ask-icon{width:auto!important;height:auto!important;min-height:44px!important;border-radius:8px!important;padding:.45rem .7rem!important;border:1px solid #87939a!important}
+html body:not(#ask-x) .ask-chat .ask-attached{white-space:normal;overflow-wrap:anywhere;max-width:100%;flex-wrap:wrap}

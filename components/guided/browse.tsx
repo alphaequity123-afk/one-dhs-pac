@@ -11,7 +11,7 @@ const intros:Record<string,[string,string]> = {
   goals:["Start with an ADSA goal","Choose a goal from the Aging and Disability Services Administration’s implementation plan to find work that advances it."],
   leadership:["Lead a team","Use your authority to open up choices, remove barriers and follow through on commitments."]
 };
-const learnLinks:Resource[]=[["Begin with equity","/start"],["Learn by role","/learn?view=role#roles"],["Explore courses and topics","/learn"],["Research and evidence","/research-and-evidence"]];
+const learnLinks:Resource[]=[["Begin with equity","/start"],["Learn by role","/learn?view=role#roles"],["Browse all courses","/learn?browse=all"],["Explore topics","/learn"],["Research and evidence","/research-and-evidence"]];
 const leaderLinks:Resource[]=[["Start with an ADSA goal","/pathways/goals?role=leader"],["Three-goal work plan",workPlan],["Leadership development","/learn/leadership/development"],["Styles and discussion kits","/learn/leadership"]];
 const actions:Record<string,Resource[]> = {
   learn:learnLinks, leadership:leaderLinks,
@@ -35,7 +35,7 @@ export function Browse({area,leader,initialGoal}:{area:string;leader:boolean;ini
     window.history.replaceState(null,"",url);
   };
   return <div className="gd gd-wrap gd-page">
-    <a href="/" className="gd-back">← One DSD home</a>
+    <a href="/" className="gd-back">One DSD home</a>
     <h1>{title}</h1><p className="gd-lead">{intro}</p>
     {byGoal?<><div className="gd-goals">{goalNames.map((name,i)=>
       <button type="button" key={name} aria-pressed={goal===i+1} onClick={()=>update(goal===i+1?0:i+1)}><span>{i+1}</span>{name}</button>)}</div>
@@ -49,7 +49,8 @@ export function Browse({area,leader,initialGoal}:{area:string;leader:boolean;ini
       {goal>0&&<p><a href={"/learn/adsa-goals#"+goalSections[goal-1]}>Watch this goal in practice</a></p>}
       <p className="gd-note" role="status">{show.length} {show.length===1?"situation":"situations"}{!goal&&!all?" to get started":""}</p>
       <div className="gd-grid">{show.map(id=><article className="gd-item" key={id}>
-        <h3><a href={pathFor(id,stage,leader)}>{area==="act"?tasks[id].product:tasks[id].title} <span aria-hidden="true">→</span></a></h3>
+        {area==="learn"&&<img src={"/essentials/"+({notice:"learn",meeting:"community",reminders:"listen",opportunity:"lead",resistance:"conversation",hiring:"group",disparities:"meeting",training:"team",conversation:"conversation",procurement:"research"} as Record<string,string>)[id]+"-small.avif"} alt="" loading="lazy" width="160" height="100" style={{width:"100%",height:"auto",aspectRatio:"2.4",objectFit:"cover",objectPosition:"center 32%",borderRadius:8}}/>}
+        <h3><a href={pathFor(id,stage,leader)}>{area==="act"?tasks[id].product:tasks[id].title}</a></h3>
         <p>{tasks[id].consider}</p>
         <div className="gd-links">{(byGoal||lead?["learn","practice","act","review"]:stage==="act"?["practice","plan"]:stage==="practice"?["learn","act"]:["practice","act"]).map(s=>
           <a key={s} href={pathFor(id,s as Step,leader)}>{s==="act"?"Create a draft":steps[s as Step]}</a>)}</div>

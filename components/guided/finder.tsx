@@ -35,7 +35,7 @@ export function Finder(){
     </form>
     <div role="status" aria-live="polite">
       {searched&&<div className="gd-results">
-        {match?<><a className="gd-result" href={pathFor(match.task,match.step)}>{steps[match.step]} · {tasks[match.task].title} →</a>
+        {match?<><a className="gd-result" href={pathFor(match.task,match.step)}>{steps[match.step]} · {tasks[match.task].title}</a>
         <div className="gd-links">{(["practice","plan","act","learn"] as const).filter(s=>s!==match.step).map(s=><a href={pathFor(match.task,s)} key={s}>{s==="act"?"Create a draft":s==="practice"?"Try an example":steps[s]}</a>)}</div></>:
         policy?<a href={toolkit}>Open the Equity Analysis Toolkit</a>:<>{query.trim()&&<p>Try a task below or <a href="/ask">ask in your own words</a>.</p>}<a href="/pathways/act">Browse all work tools</a> · <a href="/library">Search the Library</a></>}
       </div>}

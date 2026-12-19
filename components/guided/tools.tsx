@@ -41,7 +41,7 @@ export function Practice({id,go}:{id:string;go:Props["go"]}){
         {tips.length?<ul>{tips.map(tip=><li key={tip}>{tip}</li>)}</ul>:<p>Could a reader explain when the form has to arrive and how to get help? Try reading the notice aloud.</p>}
       </>}
       <strong>One way to respond</strong><p>{c.compare}</p><p>What did each version make easier? What would you still need to check?</p></div>}
-    <div className="gd-actions"><button type="button" className="gd-btn" onClick={()=>go("plan")}>Plan my response →</button><button type="button" className="gd-txt" onClick={()=>go("act")}>Work on my own draft</button></div>
+    <div className="gd-actions"><button type="button" className="gd-btn" onClick={()=>go("plan")}>Plan my response</button><button type="button" className="gd-txt" onClick={()=>go("act")}>Work on my own draft</button></div>
   </>
 }
 export function Plan({work,patch,go}:Props){
@@ -58,7 +58,7 @@ export function Plan({work,patch,go}:Props){
     <div className="gd-callout"><strong>Before seeking approval</strong>
       <p>For decisions with lasting effects going to leadership for approval, follow the <a href={policy}>DHS Equity Policy (PDF)</a> and the applicable <a href={toolkit}>Equity Analysis Toolkit</a> process. These notes help you prepare. They do not complete the official review.</p>
     </div>
-    <div className="gd-actions"><button className="gd-btn" onClick={()=>go("act")}>Build my draft →</button>
+    <div className="gd-actions"><button className="gd-btn" onClick={()=>go("act")}>Build my draft</button>
     <button className="gd-txt" onClick={()=>file("One-DSD-plan.txt",packet(work,templates[work.task].compose(work.fields)).split("\n\nWorking draft\n\n")[0])}>Download plan</button></div>
   </>
 }
@@ -102,7 +102,7 @@ export function Draft({work,patch,go}:Props){
     <div className="gd-actions">
       <button className="gd-btn" disabled={!hasData||!draft.trim()} onClick={()=>file("One-DSD-"+work.task+".txt",(work.example?"Fictional example · for practice only\n\n":"")+draft)}>Download draft</button>
       <button className="gd-btn outline" disabled={!hasData||!draft.trim()} onClick={copy}>Copy draft</button>
-      <button className="gd-txt" onClick={()=>go("review")}>Plan follow-up →</button>
+      <button className="gd-txt" onClick={()=>go("review")}>Plan follow-up</button>
     </div><p role="status">{copied}</p>
   </>
 }

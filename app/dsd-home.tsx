@@ -1,8 +1,7 @@
 import "./home.css";
 import "@/components/guided/guided.css";
-import { DsdWelcomeVideo } from "@/components/dsd-welcome-video";
 import { Finder, Resume } from "@/components/guided/finder";
-import { Directory, Mark } from "@/components/guided/common";
+import { Directory } from "@/components/guided/common";
 
 const doors = [
   ["Learn","Start with equity basics or explore a decision in depth."],
@@ -18,15 +17,15 @@ export function DsdHome(){
           <h1 id="home-title">People, Access<br/>and Culture</h1>
           <p className="gd-tag">A place to learn, plan and act.</p>
           <p>Practical support for equity in how we work together and serve Minnesotans.</p>
-          <a href="/start">Begin with equity <span aria-hidden="true">→</span></a>
+          <a href="/start">Begin with equity</a>
         </div>
-        <DsdWelcomeVideo/>
+        <img className="gd-team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg" alt="Nine colleagues gathered around a table." />
       </div>
     </section>
     <div className="gd-wrap">
       <nav className="gd-doors" aria-label="Ways to get started">
         {doors.map(([title,body])=><a className="gd-door" href={"/pathways/"+title.toLowerCase()} key={title}>
-          <Mark name={title}/><div><span className="gd-door-title">{title}</span><span>{body}</span></div><span aria-hidden="true">→</span>
+          <div><span className="gd-door-title">{title}</span><span>{body}</span></div>
         </a>)}
       </nav>
       <Resume/>

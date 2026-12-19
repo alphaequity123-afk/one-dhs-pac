@@ -1,3 +1,5 @@
+import { storyImage } from "@/lib/communities/story-image";
+import { thumbnail } from "@/lib/learning/thumbnail";
 import { matchWork } from "@/lib/guided/match";
 import { tasks,steps,pathFor } from "@/lib/guided/catalog";
 import { PageBand } from "@/components/page-band";
@@ -91,7 +93,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       {results.length ? <p className="meta">Showing {results.length} top {results.length === 1 ? "match" : "matches"}, up to 20 resources. This is a ranked selection; browse a collection to explore its full list.</p> : null}
       {!results.length ? <p className="reading">Try a value, a work task, or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
       <ul className="list">{results.map(hit => <li key={hit.passageId}>
-        <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
+        <Link href={`/r/${hit.slug}`}>{unitId()==="dsd" && ["course","lesson","community_brief"].includes(hit.kind) && <img alt="" width="136" height="90" loading="lazy" style={{objectFit:"cover",maxWidth:"38%",borderRadius:8,marginRight:16,verticalAlign:"middle"}} src={hit.kind==="community_brief" && hit.slug.startsWith("community-") ? storyImage(hit.slug.slice(10)) : thumbnail(hit.slug,hit.title)} />}<strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
         <div><span className="pill">{kindLabel(hit.kind)}</span>{hit.tier ? <span className={`pill ${hit.tier}`}>{tierLabel(hit.tier)}</span> : null}</div>
         <p>{hit.content.slice(0, 280)}…</p>
       </li>)}</ul>
@@ -100,7 +102,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <p className="meta">{listing.length ? `Showing ${offset + 1}–${offset + listing.length} of ${selected.count.toLocaleString("en-US")} resources` : "No resources are available on this page. Return to the collection’s first page."}</p>
       {pagination}
       <ul className="list">{listing.map(item => <li key={item.id}>
-        <Link href={`/r/${item.slug}`}><strong>{item.title}</strong></Link>
+        <Link href={`/r/${item.slug}`}>{unitId()==="dsd" && ["course","lesson","community_brief"].includes(item.kind) && <img alt="" width="136" height="90" loading="lazy" style={{objectFit:"cover",maxWidth:"38%",borderRadius:8,marginRight:16,verticalAlign:"middle"}} src={item.kind==="community_brief" && item.slug.startsWith("community-") ? storyImage(item.slug.slice(10)) : thumbnail(item.slug,item.title)} />}<strong>{item.title}</strong></Link>
         <div><span className="pill">{kindLabel(item.kind)}</span>{item.tier ? <span className={`pill ${item.tier}`}>{tierLabel(item.tier)}</span> : null}</div>
         <p>{item.summary.slice(0, 240)}</p>
       </li>)}</ul>

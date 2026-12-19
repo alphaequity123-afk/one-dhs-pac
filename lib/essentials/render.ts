@@ -1,7 +1,7 @@
+import { storyImage } from "../communities/story-image.ts";
 import { activityRows } from "../guided/catalog.ts";
 import { mainLinks, programLinks, currentSection } from "./navigation.ts";
 import { thumbnail } from "../learning/thumbnail.ts";
-import welcomeTranscript from "../../data/one-dsd-welcome-transcript.json" with { type: "json" };
 import {
   agencyDirectory,
   hubs,
@@ -26,15 +26,6 @@ import { JOB_FAMILIES } from "../workforce/matrix.ts";
 import { feedbackTarget, FEEDBACK_CATEGORIES } from "../quality/model.ts";
 import topics from "../../data/discovery/topics.json" with { type: "json" };
 
-const iconPaths = {
-  play: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z",
-  saved: "M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z",
-  close: "m6 6 12 12M6 18 18 6",
-  plus: "M12 4v16M4 12h16",
-};
-type Icon = keyof typeof iconPaths;
-const icon = (name: Icon) =>
-  `<svg aria-hidden="true" viewBox="0 0 24 24" class="icon ${name}" width="22" height="22"><path d="${iconPaths[name]}"/></svg>`;
 const esc = (value: string) =>
   value
     .replaceAll("&", "&amp;")
@@ -72,7 +63,7 @@ const practice =
   () => `<section id="situations" class="section"><h2>Choose a situation</h2>
  <div class="practice-list">${WORKPLACE_PRACTICES.map(
    (p) => `<details id="${p.id}" name="practice">
- <summary>${esc(p.subject)}${icon("plus")}</summary>
+ <summary>${esc(p.subject)}</summary>
  <div class="case"><p>${esc(p.situation)}</p><h3>What would you do?</h3>
  ${p.choices.map((c) => `<details class="choice" name="choice-${p.id}"><summary>${esc(c.text)}</summary><p>${esc(c.feedback)}</p></details>`).join("")}
  <h3>Questions to try</h3><ul>${p.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
@@ -104,7 +95,7 @@ export function render(view: View, options: Options = {}) {
   const link = (label: string, url: string) =>
     `<a href="${href(url)}">${esc(label)}</a>`;
   const dialog = (id: string, title: string, body: string) =>
-    `<dialog id="${id}" aria-labelledby="${id}-title"><div class="dialog-head"><h2 id="${id}-title">${esc(title)}</h2><form method="dialog"><button class="round" aria-label="Close">${icon("close")}</button></form></div>${body}</dialog>`;
+    `<dialog id="${id}" aria-labelledby="${id}-title"><div class="dialog-head"><h2 id="${id}-title">${esc(title)}</h2><form method="dialog"><button class="round" aria-label="Close">Close</button></form></div>${body}</dialog>`;
   const { happening, showHappening, showHeard } = insideDsdSections(
     updates,
     options.cards,
@@ -155,7 +146,7 @@ export function render(view: View, options: Options = {}) {
   ]);
   const fiveValues =
     view === "start"
-      ? `<section class="section" id="values"><h2>Five values to guide the work</h2><div class="practice-list">${values.map(([value, meaning, example]) => `<details><summary>${esc(value)}${icon("plus")}</summary><div class="case"><p>${esc(meaning)}</p><p>${esc(example)}</p></div></details>`).join("")}</div></section>`
+      ? `<section class="section" id="values"><h2>Five values to guide the work</h2><div class="practice-list">${values.map(([value, meaning, example]) => `<details><summary>${esc(value)}</summary><div class="case"><p>${esc(meaning)}</p><p>${esc(example)}</p></div></details>`).join("")}</div></section>`
       : "";
   const entries =
     view === "areas"
@@ -177,7 +168,7 @@ export function render(view: View, options: Options = {}) {
     data
       .map(
         ([title, url, extra]) =>
-          `<li data-key="${esc(extra || "")}">${link(title, url)}</li>`,
+          `<li data-key="${esc(extra || "")}">${url.startsWith("/minnesota-communities/") && extra && /^[a-z0-9-]+$/.test(extra) ? `<a class="story-row" href="${href(url)}"><img src="${storyImage(extra)}" alt="" width="144" height="90" loading="lazy"><span>${esc(title)}</span></a>` : link(title, url)}</li>`,
       )
       .join("");
   const catalog = directory
@@ -231,16 +222,16 @@ export function render(view: View, options: Options = {}) {
    .map(
      ([title, description, url, image]) => `<article class="tile">
  <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, ${extra === " learning-doors" ? "30vw" : extra === " learning-more-grid" ? "45vw" : "23vw"}" loading="lazy" decoding="async" width="400" height="216">
- <button class="pin round" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">${icon("saved")}</button>
+ <button class="pin round" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">Save</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
    .join("")}</div>`;
   const cards = hub.cards.length
     ? `<section class="section" aria-labelledby="group">
- <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">${icon("saved")} Saved<span id="saved-count"></span></button></div>
+ <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">Saved<span id="saved-count"></span></button></div>
  ${view === "learn" ? tileGroup(learningDoors, " learning-doors") +
-   `<p><strong>${link("The six ADSA equity goals in practice", "/learn/adsa-goals")}</strong> · Choose a video or go straight to the ${link("companion resources", "/learn/adsa-goals#resources")}.</p>` +
-   `<details class="learning-more"><summary>More learning options</summary><p>${link("Browse all courses", "/learn?browse=all")} · ${link("Practice a situation", "/pathways/practice")}</p>${tileGroup(hub.cards.filter(([, , url]) => !learningDoors.some(([, , link]) => link === url)), " learning-more-grid")}</details>`
+   `<p><strong>${link("Browse all courses","/learn?browse=all")}</strong></p><p><strong>${link("The six ADSA equity goals in practice", "/learn/adsa-goals")}</strong> · Choose a video or go straight to the ${link("companion resources", "/learn/adsa-goals#resources")}.</p>` +
+   `<details class="learning-more"><summary>More learning options</summary><p>${link("Practice a situation", "/pathways/practice")}</p>${tileGroup(hub.cards.filter(([, , url]) => !learningDoors.some(([, , link]) => link === url)), " learning-more-grid")}</details>`
    : tileGroup(hub.cards)}</section>`
     : "";
   const menu = dialog(
@@ -255,7 +246,7 @@ export function render(view: View, options: Options = {}) {
   );
   const handoffs: Partial<Record<View,[string,string]>> = {
     start:["Try a fictional situation with feedback","/pathways/practice"],
-    communities:["Plan how people can influence your next meeting","/pathways/meeting/plan"],
+    communities:["Explore all 42 community stories","/community-stories#briefs"],
     practice:["Take a situation into your own work","/pathways/act"],
     leadership:["Choose an ADSA goal for your team","/pathways/goals?role=leader"],
     work:["Create a draft for your work","/pathways/act"],
@@ -302,27 +293,20 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css?v=f4f82839"><script src="/essentials/app.js?v=3454397f" defer></script></head>
+ <link rel="stylesheet" href="/essentials/style.css?v=silver2"><script src="/essentials/app.js?v=3454397f" defer></script></head>
  <body${portable ? " data-preview" : ""} data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DSD People, Access and Culture home">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
  <span><b>One DSD</b>People, Access and Culture</span></a>
- <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-label="Watch and listen" aria-haspopup="dialog">${icon("play")}<span>Watch and listen</span></a>
+ <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-label="Watch and listen" aria-haspopup="dialog"><span>Watch and listen</span></a>
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
  <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
   <nav aria-label="Main navigation"><div class="wrap nav">${mainLinks.map(([label, url]) => `<a href="${href(url)}"${url === path ? ' aria-current="page"' : url === activeSection ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
- <div class="welcome-media">
- <div class="welcome-bar"><button type="button" data-open="transcript" aria-haspopup="dialog">Transcript</button><span>Welcome!</span></div>
- <div class="welcome-frame">
- <video controls playsinline preload="none" poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" src="${href("/media/one-dsd-welcome/v1/video.mp4")}">
- <track src="/captions/one-dsd-welcome.vtt" kind="captions" srclang="en" label="English" default>
- </video>
- <button type="button" hidden class="close-video">Close video ×</button>
- </div></div>
+ <img class="gd-team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg" alt="Nine colleagues gathered around a table." />
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, plan and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
@@ -343,6 +327,6 @@ export function render(view: View, options: Options = {}) {
  ${link("Support", "/support")}${link("Accessibility", "/accessibility")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div><small>Gary Banks, Equity and Inclusion Operations Consultant</small></div></footer>
- ${view === "home" ? dialog("transcript", "Welcome video transcript", `<div class="transcript-copy">${esc(welcomeTranscript)}</div>`) : ""}${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
+ ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
  </body></html>`;
 }
