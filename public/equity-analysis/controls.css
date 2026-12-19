@@ -1,0 +1,170 @@
+/* One DSD Essentials controls for the toolkit, its lessons and saved reviews.
+   Keep the original quiz, validation, completion and print semantics. */
+@media screen {
+  body.pac main, body.pac dialog {
+    --ink: #062f50;
+    --text: #324c60;
+    --navy: #003865;
+    --blue: #005ea5;
+    --line: #d6e1e9;
+    --tint: #ebf5fb;
+    accent-color: var(--blue);
+  }
+
+  /* A filled action, outlined alternatives, and quiet text links. */
+  body.pac :is(main, dialog) button:not(.purpose *, .cover *, .flat, .option, .openphoto, .flashcard, .tabs *, [data-level]) {
+    border-radius: 2rem;
+    border-color: #688196;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body.pac :is(main, dialog) .primary:not(.purpose *, .cover *),
+  body.pac #start .primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 3rem;
+    max-width: 100%;
+    padding: .83rem 1.48rem;
+    border: 1px solid transparent;
+    border-radius: 2rem;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.025rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body.pac :is(main, dialog) .primary:not(.purpose *, .cover *, :disabled):hover,
+  body.pac #start .primary:hover {
+    background: var(--navy);
+    color: white;
+  }
+  body.pac :is(main, dialog) .flat:not(.purpose *, .cover *, .danger) {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: .21em;
+    text-decoration-thickness: .08em;
+  }
+  body.pac :is(main, dialog) .flat:not(.purpose *, .cover *):hover {
+    text-decoration-thickness: .15em;
+  }
+  body.pac main .danger { color: #992922; }
+  body.pac :is(main, dialog) button:disabled { cursor: not-allowed; }
+  body.pac :is(main, dialog) :focus-visible:not(.purpose *, .cover *) {
+    outline: 3px solid #c55200;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px white;
+  }
+  body.pac :is(main, dialog) .primary:focus-visible:not(.purpose *, .cover *) {
+    outline-color: #fcbe38;
+    box-shadow: 0 0 0 4px #062f50;
+  }
+  body.pac main :is(.sidebar a, .chapters summary, button.openphoto):focus-visible { outline-offset: -4px; }
+
+  /* Review and search fields. Keep the custom select arrow clear. */
+  body.pac main :is(input, select, textarea):not([type="file"], [aria-invalid="true"], :user-invalid),
+  body.pac #start :is(input, select) {
+    border: 1px solid #688196;
+    border-radius: .55rem;
+    color: var(--ink);
+    background-color: white;
+  }
+  body.pac main :is(textarea, input)::placeholder { color: #4a6275; }
+  body.pac main :is(button, input, select, textarea) { max-width: 100%; }
+  body.pac main .libtools select { padding: .5rem 2rem .5rem .6rem; min-height: 44px; }
+  body.pac main :is(.row > *, .reviewline > .grow, .taskline > span) { min-width: 0; }
+  body.pac main .steps a[aria-current] { background: var(--navy); color: white; }
+  body.pac main .steps a:is(:hover, :focus-visible) { text-decoration: underline; }
+  body.pac main .config .row input { flex: 1 1 15rem; }
+  body.pac #modal { border-radius: 1rem; max-height: 90dvh; overscroll-behavior: contain; }
+  body.pac #modal::backdrop { background-color: #021f38a8; }
+
+  /* Work areas, review list and cultural briefs. */
+  body.pac main :is(.tile, .example, .reviewline) {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 3px 9px #0738590b;
+  }
+  body.pac main :is(.tile, .example, .reviewline):hover {
+    border-color: #91afc5;
+    box-shadow: 0 .4rem 1.15rem #09395f17;
+  }
+  body.pac main :is(.tile, .example, .reviewline, .taskline):is(:hover, :focus-visible) :is(h2, h3, strong),
+  body.pac main .lessonlink:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  body.pac main .tiletext { padding: 1.1rem 1.15rem 1.25rem; }
+  body.pac main .tiletext .muted { color: var(--text); }
+  body.pac main .study { background: #f1f7fb; border-radius: 1rem; }
+  body.pac main :is(.mini-path, .purpose-tip, .resources, .lesson-connection, .tool-banner, .invitation) {
+    background: var(--tint);
+    border-left-color: var(--blue);
+    border-radius: 0 .65rem .65rem 0;
+  }
+  body.pac main :is(.lessonlink, .itinerary a)[aria-current] {
+    background: var(--tint);
+    box-shadow: inset .25rem 0 var(--blue);
+    font-weight: 700;
+  }
+  body.pac main :is(.role-pills, .levelbar) button[aria-pressed="true"] {
+    background: var(--navy);
+    color: white;
+    box-shadow: inset 0 -4px #8dc6ea;
+  }
+  body.pac main .turn .option[aria-pressed="true"]::before { background: white; }
+  body.pac main .tabs button[aria-pressed="true"] { border-color: var(--blue); }
+  body.pac main :is(.option, .flashcard, .levelbar button) { border-radius: .55rem; }
+  body.pac main .player { border-radius: 1rem; }
+  body.pac main .playcontrols { flex-wrap: wrap; }
+  body.pac main .playcontrols #resume-audio { min-height: 44px; min-width: 5rem; padding: .55rem .7rem; }
+  body.pac main .playcontrols #speed { width: 5.5rem; min-height: 44px; }
+  body.pac main .playcontrols :is(#back15, #forward15) { min-height: 44px; }
+}
+@media screen and (max-width: 39rem) {
+  body.pac main :is(.libtools, .crumbs) { flex-wrap: wrap; gap: .75rem; }
+  body.pac main .libtools label { max-width: 100%; flex-wrap: wrap; }
+  body.pac main .libtools select { max-width: 100%; }
+  body.pac main .tiletext { padding: 1rem; }
+  body.pac main .playcontrols {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  body.pac main .playcontrols #speed { grid-column: 1 / -1; width: 100%; }
+  body.pac main .playcontrols #resume-audio { min-width: 0; }
+  body.pac main .role-pills { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+  body.pac main .tabs button { flex: 1 1 7rem; }
+  body.pac main .lessonlink { grid-template-columns: auto minmax(0, 1fr); }
+  body.pac main .lessonlink small { grid-column: 2; }
+}
+@media screen and (max-width: 24rem) {
+  body.pac main .steps { grid-template-columns: minmax(0, 1fr); }
+  body.pac #modal { padding: 1.25rem; }
+}
+@media (forced-colors: active) {
+  body.pac :is(main, dialog) :is(.primary, button, .example, .tile, .reviewline) {
+    border: 1px solid ButtonText !important;
+  }
+  body.pac main :is([aria-pressed="true"], [aria-selected="true"], [aria-current]) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  body.pac :is(main, dialog) :focus-visible { outline: 3px solid Highlight !important; outline-offset: 3px; }
+}
+@media print {
+  body.pac main :is(.tile, .example, .mini-path, .reviewline) {
+    background: white;
+    color: black;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  body.pac main :is(h2, h3, legend) { break-after: avoid; }
+  body.pac main .report p { overflow-wrap: anywhere; }
+}

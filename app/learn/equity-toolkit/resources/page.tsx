@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { byUnit, currentUnit } from "@/lib/unit";
+import { currentUnit } from "@/lib/unit";
 import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import "@/components/equity-toolkit/equity-toolkit.css";
 
-export function generateMetadata() { return { title: byUnit({ dsd: "Equity analysis for your work", dhs: "Equity Analysis Toolkit" }) }; }
+export const metadata = { title: "Equity Analysis Toolkit resources" };
 
 type Start = { href: string; title: string; text: string };
 type Resource = { href: string; title: string; text: string };
@@ -14,15 +14,15 @@ type Resource = { href: string; title: string; text: string };
  * serves both sites. One DSD keeps its links to division tools still served by the original app; One DHS links to
  * pages of this application only.
  */
-export default function EquityToolkitHub() {
+export default function EquityToolkitResources() {
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   const starts: Start[] = [
     dsd
       ? { href: "/equity-review/toolkit", title: "Analyze a decision with the toolkit", text: "Bring your own evidence or explore a service-scheduling example." }
       : { href: "/practice/analysis-toolkit", title: "Choose an analysis tool", text: "Policy, program and data analysis tools arranged by the stage of your work." },
-    { href: "/learn/equity-toolkit/practice#worked-example", title: "Watch the worked example", text: "Follow a practice CFSS notice revision, see the completed notes, and try a different decision." },
-    { href: DHS_EQUITY_TOOLKIT, title: "Take the toolkit course", text: "Follow one DHS team through preparation and all six steps of the toolkit." },
+    { href: "/learn/equity-toolkit/practice#worked-example", title: "Explore the worked example", text: "Follow a practice CFSS notice revision, see the completed notes, and try a different decision." },
+    { href: DHS_EQUITY_TOOLKIT, title: "Follow a team through six steps", text: "Follow one DHS team through preparation and all six steps of the toolkit." },
     { href: "/learn/equity-toolkit/practice#try-a-practice-decision", title: "Try a practice decision", text: "Choose an approach at each step and see what it brings into view." },
   ];
   const resources: Resource[] = [
@@ -33,10 +33,10 @@ export default function EquityToolkitHub() {
     { href: "/learn/equity-toolkit/policy-review", title: "Equity analysis for policy review", text: "Read the policy review presentation here or download a copy for a team discussion." },
   ];
   return <div className="shell">
-    <p className="crumbs"><Link href="/learn">Learn</Link> › Equity Analysis Toolkit</p>
+    <p className="crumbs"><Link href="/learn">Learn</Link> › <a href="/learn/equity-toolkit">Equity Analysis Toolkit</a> › Resources</p>
     <p className="eyebrow">{dsd ? "Learning and resources" : "Department of Human Services Equity Policy"}</p>
-    <h1>Equity Analysis Toolkit</h1>
-    <p className="reading">Examine how a decision may affect people differently, consider alternatives, and prepare for a conversation about what should happen next.</p>
+    <h1>Toolkit resources</h1>
+    <p className="reading">Use a worked example, a guide or a download alongside your review. <a href="/learn/equity-toolkit#home">Return to the interactive toolkit</a></p>
     {dsd ? null : <p className="reading">The DHS Equity Policy asks every staff member to apply the Equity Analysis Toolkit to their work. These pages help you learn and practice it; equity professionals can help you work through a real decision.</p>}
     <nav className="toolkit-starts" aria-label="Start with the toolkit">
       {starts.map(start => <div key={start.href}><Link href={start.href}>{start.title}</Link><p>{start.text}</p></div>)}
