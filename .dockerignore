@@ -1,7 +1,6 @@
-.git
-.next
-node_modules
-.env*
-data/kb/resources.jsonl
-output
-*.tsbuildinfo
+**
+!public/
+public/*
+!public/equity-analysis/
+!public/equity-analysis/**
+!toolkit-nginx.conf
