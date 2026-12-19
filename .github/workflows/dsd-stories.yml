@@ -1,0 +1,41 @@
+name: One DSD community recordings
+on:
+  push:
+    branches: [media/dsd-stories-kelly-20261219]
+    paths: ['scripts/story-voice/**', '.github/workflows/dsd-stories.yml']
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts/story-voice
+      - name: Read only the 42 fixed, fictional scripts with the existing One DSD Kelly service
+        run: |
+          set -eu
+          mkdir /tmp/voices
+          cp scripts/story-voice/* /tmp/voices/
+          cd /tmp/voices
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -qq ffmpeg)
+          node record.mjs
+      - name: Save only verified audio in the isolated media branch
+        run: |
+          set -eu
+          test "$(find /tmp/voices/kelly -name '*.mp3' | wc -l)" = 42
+          mkdir -p verified-stories
+          cp /tmp/voices/kelly/*.mp3 verified-stories/
+          git add --sparse --force verified-stories
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record the 42 One DSD community stories in Kelly’s voice'
+          git push origin HEAD:refs/heads/media/dsd-stories-kelly-20261219
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verified-kelly-stories
+          path: /tmp/voices/kelly/*.mp3
+          retention-days: 1
