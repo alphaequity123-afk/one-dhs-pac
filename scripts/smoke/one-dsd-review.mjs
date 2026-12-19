@@ -1,5 +1,5 @@
 // Read-only DSD review probes. No real user input, credentials or production writes.
-const base = 'https://one-dsd-essentials-review-production.up.railway.app/';
+const base = process.argv.includes('--local') ? 'http://127.0.0.1:'+Number(process.env.PORT || 3000)+'/' : 'https://one-dsd-essentials-review-production.up.railway.app/';
 const cases = [
   [
     "notice",
@@ -193,7 +193,7 @@ async function checkFiles(base){
     const res=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(45000)});
     const bytes=Buffer.from(await res.arrayBuffer()),mime=res.headers.get('content-type')||'', disposition=res.headers.get('content-disposition')||'';
     const valid=ext==='pdf'? (mime.includes('pdf')&&bytes.subarray(0,5).toString()==='%PDF-'&&bytes.subarray(-1024).includes('%%EOF')) : (mime.includes('wordprocessingml')&&disposition.includes('attachment')&&disposition.includes('.docx')&&bytes[0]===80&&bytes[1]===75&&bytes.includes('word/document.xml')&&bytes.includes('[Content_Types].xml')&&bytes.subarray(-2048).includes(Buffer.from([80,75,5,6])));
-    console.log(ext,res.status,bytes.length,mime);
+    console.log("DSD_CHECK",ext,res.status,bytes.length,mime);
     if(!res.ok||bytes.length<2000||res.headers.has('x-download-fallback')||!valid)throw Error('Invalid '+ext+' file: '+res.status+' '+mime+' '+bytes.length);
   }
 }
@@ -215,7 +215,7 @@ async function ask(question,screen) {
 }
 async function main() {
  let failures=0;
- async function run(id,fn){try{await fn();console.log('PASS',id)}catch(e){failures++;console.log('FAIL',id,String(e).slice(0,300))}}
+ async function run(id,fn){try{await fn();console.log('DSD_CHECK PASS',id)}catch(e){failures++;console.log('DSD_CHECK FAIL',id,String(e).slice(0,300))}}
  await run('welcome',async()=>{
    const page=await get('/');
    if(!page.includes('Meet Denise and Aunt Jo')||!page.includes('Go straight to tools'))throw Error('Wrong landing page');
@@ -251,5 +251,12 @@ async function main() {
  await Promise.all([worker(),worker()]);
  console.log('DSD_REVIEW result',failures,'failed checks');
  if(failures)process.exitCode=1;
+}
+if (process.argv.includes('--local')) {
+ let ready=false;
+ for(let attempt=0;attempt<35;attempt++) {
+   try {await get('/');ready=true;break} catch {await new Promise(r=>setTimeout(r,1500))}
+ }
+ if(!ready)throw Error('Review did not start');
 }
 await main();

@@ -286,3 +286,18 @@ http.createServer = function (...args) {
 };
 
 require(path.join(__dirname, ".next", "standalone", "server.js"));
+
+// Lightweight deployment checks for the isolated One DSD review only.
+// Never inherit app credentials or read visitor requests. A maintainer can
+// request the 20 synthetic questions explicitly in a review commit message.
+if (process.env.RAILWAY_SERVICE_NAME === "one-dsd-essentials-review" &&
+    process.env.PAC_UNIT === "dsd" && process.env.COMBINED_REVIEW === "1") {
+  const args = [path.join(__dirname, "scripts/smoke/one-dsd-review.mjs"), "--local"];
+  if (process.env.RAILWAY_GIT_COMMIT_MESSAGE?.includes("[check-ask-20]")) args.push("--ask20");
+  const smoke = require("node:child_process").spawn(process.execPath, args, {
+    env: { PORT: process.env.PORT || "3000" }, stdio: ["ignore", "inherit", "inherit"],
+    timeout: 1200000
+  });
+  smoke.on("error", () => console.error("DSD_REVIEW could not start smoke checks"));
+  smoke.on("exit", code => { if(code !== 0) console.error("DSD_REVIEW inspect smoke checks",code); });
+}
