@@ -51,16 +51,32 @@ async function check(width) {
     assert.equal(await primary.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(0, 94, 165)');
     assert.ok(await primary.evaluate(el => parseFloat(getComputedStyle(el).borderRadius) >= 20), 'Expected a rounded primary action');
 
+    if(width===1440){
+      const site=await find('body').getAttribute('data-site');
+      if(site!=='standalone') {
+        const name=site==='dsd'?'One DSD':'One DHS';
+        assert.equal(await find('.pac-brand b').innerText(),name);
+        assert.ok(await find('a[href="/learn/equity-toolkit/resources"]').count() > 0);
+        assert.match(await find('.pac-related').innerText(), new RegExp(name));
+      }
+    }
     await open('areas', '#matches');
     assert.match(await find('#matches').innerText(), /17 of 17/);
     await find('#pathlist a[href="#practice-delivery"]').click();
     await find('[data-level]').first().waitFor();
     await layout('Service delivery case');
     assert.match(await find('#listen-case').innerText(),/Kelly/);
-    const recording=page.waitForResponse(r=>r.url().includes('/equity-analysis/media/') && r.url().endsWith('.mp3'));
+    const recording=page.waitForResponse(r=>r.url().endsWith('/equity-analysis/media/cases/delivery.mp3'));
     await find('#listen-case').click();
     assert.ok((await recording).ok());
+    await page.getByRole('button',{name:'Pause narration'}).click();
+    await page.getByRole('button',{name:'Resume narration'}).click();
+    await page.getByRole('button',{name:'Pause narration'}).waitFor();
+    await open('home','#start');
+    await find('a[href="#trace"]').first().click();
     await find('#listen-case').click();
+    await page.getByRole('button',{name:'Pause narration'}).waitFor();
+    await layout('Renewal story');
 
     await open('home', '#start');
     const decision = 'Practice only: revise the fictional library meeting schedule';

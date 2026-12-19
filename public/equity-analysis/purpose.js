@@ -261,7 +261,7 @@ function impactPage(p){
  <div class="eyebrow">${String(p.num).padStart(2,'0')} / 17 · ${esc(p.name)}</div><h1>${esc(p.decision)}</h1>
  <div class="scenario"><p class="lead">${esc(p.story)}</p></div>
  <div class="row spread"><small>This story is fictional. You can read, listen or reflect without answering.</small>
- <button type="button" id="listen-case" class="flat">Listen to this part</button></div><small id="voice-state" role="status"></small>
+ <button type="button" id="listen-case" class="flat">Listen to Kelly read the introduction</button></div><small id="voice-state" role="status"></small>
  <p class="gentle-guide">Start with the first question or choose the one that speaks to your work.</p><div class="levelbar" role="group" aria-label="Practice level">${caseLevels.map(([name,h],i)=>`<button data-level="${i}" aria-pressed="${i===m.level}"><span>${i+1} · ${name}</span><strong>${h}</strong></button>`).join('')}</div>
  <div id="level-body"></div>
  <section class="case-note launch"><h2>Want to try the six steps?</h2><p>This optional worksheet uses the same case. Each step offers an example. Use fictional details. Only what you write goes into your answers.</p>
@@ -309,45 +309,52 @@ function impactPage(p){
  };
  $('#use-example').onclick=()=>add(p.decision,4,0,p.id);
  draw();
- bindKelly([10,7,11,4,12,9,3,3,7,6,7,5,6,11,9,6,13][p.num-1]);
+ bindKelly(p.id);
 }
-// Only Kelly recordings from the approved PAC course. Never let a device pick a voice.
+// One DSD Kelly recordings of the published case introductions. The browser only
+// requests fixed, reviewed audio assets. No selections or worksheet notes leave the page.
 let spoken=null;
 function stopListening(){
- if(spoken){
-  const active=spoken;
-  spoken=null;
+ const active=spoken;
+ spoken=null;
+ if(active){
   active.pause();
   active.removeAttribute('src');
   active.load();
  }
  const btn=$('#listen-case');
- if(btn){btn.textContent=btn.dataset.label;$('#voice-state').textContent=''}
+ if(btn){btn.textContent='Listen to Kelly read the introduction';$('#voice-state').textContent=''}
 }
-function bindKelly(lesson){
- const btn=$('#listen-case'), stateLabel=$('#voice-state');
- const title=L[lesson-1].title;
- const src='/equity-analysis/media/lesson-'+lesson+'-narration.mp3';
- btn.dataset.label='Listen to Kelly’s related lesson';
- btn.textContent=btn.dataset.label;
- const transcript=document.createElement('a');
- transcript.href='#lesson-'+lesson;
- transcript.textContent='Lesson '+lesson+' · '+title+' and transcript';
- btn.after(transcript);
+function bindKelly(id){
+ const btn=$('#listen-case'),status=$('#voice-state');
+ const src='/equity-analysis/media/cases/'+id+'.mp3';
+ btn.textContent='Listen to Kelly read the introduction';
  btn.onclick=()=>{
-  if(spoken){stopListening();return}
-  const recording=new Audio(src);
+  if(spoken&&!spoken.paused){spoken.pause();return}
+  const recording=spoken||new Audio(src);
   spoken=recording;
-  btn.textContent='Stop listening';
-  stateLabel.textContent='Loading Kelly’s narration…';
   const fail=()=>{
    if(spoken!==recording)return;
    stopListening();
-   stateLabel.textContent='Kelly’s narration is unavailable. You can still read the text here.';
+   status.textContent='Kelly’s narration is unavailable. You can still read the introduction here.';
   };
   recording.onerror=fail;
-  recording.onplaying=()=>{if(spoken===recording)stateLabel.textContent=title};
-  recording.onended=()=>{if(spoken===recording)stopListening()};
+  recording.onplaying=()=>{
+   if(spoken!==recording)return;
+   btn.textContent='Pause narration';
+   status.textContent='Playing the introduction';
+  };
+  recording.onpause=()=>{
+   if(spoken!==recording||recording.ended)return;
+   btn.textContent='Resume narration';
+   status.textContent='Paused';
+  };
+  recording.onended=()=>{
+   if(spoken!==recording)return;
+   stopListening();
+   status.textContent='Introduction complete';
+  };
+  status.textContent='Loading Kelly’s narration…';
   recording.play().catch(fail);
  };
 }
@@ -475,7 +482,7 @@ function exploreMore(id,title,body){
 function renewalBar(i){
  return `<div class="path-control"><details class="itinerary"><summary><span>Part ${i+1} of 3 · ${journey[i][0]}</span><span class="jump-label">See all parts</span></summary>
  <nav aria-label="Three parts of the renewal story">${journey.map(([level,q,help],j)=>`<a href="${renewalLink(j)}" ${i===j?'aria-current="step"':''}><small>${j+1} · ${level}</small><b>${q}</b><span>${help}</span></a>`).join('')}</nav></details>
- <button type="button" id="listen-case" class="flat">Listen to this part</button></div><small id="voice-state" role="status"></small>`
+ <button type="button" id="listen-case" class="flat">Listen to Kelly read the introduction</button></div><small id="voice-state" role="status"></small>`
 }
 function renewalRoleContent(i){
  const r=renewalRoles[i][renewal.role];
@@ -639,7 +646,7 @@ function tracePage(i=0){
    if(answer.getBoundingClientRect().bottom>window.innerHeight-15)answer.scrollIntoView({block:'center'})
   }
  });
- bindKelly([5,6,12][i]);
+ bindKelly('renewal-'+(i+1));
 }
 
 'use strict';
