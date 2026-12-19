@@ -1,181 +1,42 @@
-name: Import published Equity Analysis Toolkit media
+name: Preserve verified toolkit media and course source
 on:
   push:
     branches: [intake/equity-toolkit-20261218]
+    paths: [.github/workflows/toolkit-inspect.yml]
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  media:
+  import:
+    if: github.repository == 'alphaequity123-afk/one-dhs-pac'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 6
     steps:
-      - shell: bash
-        name: Verify the local media set
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50420006653
+          artifact-ids: 17280807619
+          merge-multiple: true
+          path: verified-media
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50419599684
+          artifact-ids: 17281260820
+          merge-multiple: true
+          path: verified-source
+      - name: Compare both trees with the inspected snapshot and save only those files on the intake branch
         run: |
           set -eu
-          mkdir -p source/{images,media,people}
-          cd source
-          cat > ../list <<'EOF'
-          logo-3x.webp
-          sans.woff2
-          images/l1.webp
-          media/lesson-1-narration.mp3
-          images/l2.webp
-          media/lesson-2-narration.mp3
-          images/l3.webp
-          media/lesson-3-narration.mp3
-          images/l4.webp
-          media/lesson-4-narration.mp3
-          images/l5.webp
-          media/lesson-5-narration.mp3
-          images/l6.webp
-          media/lesson-6-narration.mp3
-          images/l7.webp
-          media/lesson-7-narration.mp3
-          images/l11.webp
-          media/lesson-8-narration.mp3
-          images/l8.webp
-          media/lesson-9-narration.mp3
-          images/l12.webp
-          media/lesson-10-narration.mp3
-          images/l13.webp
-          media/lesson-11-narration.mp3
-          images/l9.webp
-          media/lesson-12-narration.mp3
-          images/l10.webp
-          media/lesson-13-narration.mp3
-          media/lesson-14-narration.mp3
-          people/african-american-sm.webp
-          people/african-american-md.webp
-          people/african-american.webp
-          people/alaska-native-sm.webp
-          people/alaska-native-md.webp
-          people/american-sm.webp
-          people/american-md.webp
-          people/american.webp
-          people/amharic-sm.webp
-          people/amharic-md.webp
-          people/amharic.webp
-          people/arabic-speaking-sm.webp
-          people/arabic-speaking-md.webp
-          people/arabic-speaking.webp
-          people/bosnian-sm.webp
-          people/bosnian-md.webp
-          people/bosnian.webp
-          people/burmese-sm.webp
-          people/burmese-md.webp
-          people/burmese.webp
-          people/khmer-sm.webp
-          people/khmer-md.webp
-          people/khmer.webp
-          people/chinese-sm.webp
-          people/chinese-md.webp
-          people/chinese.webp
-          people/colombian-sm.webp
-          people/colombian-md.webp
-          people/colombian.webp
-          people/cuban-sm.webp
-          people/cuban-md.webp
-          people/cuban.webp
-          people/deaf-deafblind-hard-of-hearing-sm.webp
-          people/deaf-deafblind-hard-of-hearing-md.webp
-          people/deaf-deafblind-hard-of-hearing.webp
-          people/ecuadorian-sm.webp
-          people/ecuadorian-md.webp
-          people/ecuadorian.webp
-          people/ethiopian-sm.webp
-          people/ethiopian-md.webp
-          people/ethiopian.webp
-          people/european-american-sm.webp
-          people/european-american-md.webp
-          people/european-american.webp
-          people/filipino-sm.webp
-          people/filipino-md.webp
-          people/filipino.webp
-          people/french-sm.webp
-          people/french-md.webp
-          people/french.webp
-          people/guatemalan-sm.webp
-          people/guatemalan-md.webp
-          people/guatemalan.webp
-          people/hmong-sm.webp
-          people/hmong-md.webp
-          people/hmong.webp
-          people/indian-sm.webp
-          people/indian-md.webp
-          people/indian.webp
-          people/japanese-sm.webp
-          people/japanese-md.webp
-          people/japanese.webp
-          people/karen-sm.webp
-          people/karen-md.webp
-          people/karen.webp
-          people/kenyan-sm.webp
-          people/kenyan-md.webp
-          people/kenyan.webp
-          people/korean-sm.webp
-          people/korean-md.webp
-          people/korean.webp
-          people/lao-sm.webp
-          people/lao-md.webp
-          people/lao.webp
-          people/latino-sm.webp
-          people/latino-md.webp
-          people/latino.webp
-          people/lebanese-sm.webp
-          people/lebanese-md.webp
-          people/lebanese.webp
-          people/liberian-sm.webp
-          people/liberian-md.webp
-          people/liberian.webp
-          people/mexican-sm.webp
-          people/mexican-md.webp
-          people/mexican.webp
-          people/minnesota-sm.webp
-          people/minnesota-md.webp
-          people/minnesota.webp
-          people/native-american-sm.webp
-          people/native-american-md.webp
-          people/nigerian-sm.webp
-          people/nigerian-md.webp
-          people/nigerian.webp
-          people/oromo-sm.webp
-          people/oromo-md.webp
-          people/oromo.webp
-          people/puerto-rican-sm.webp
-          people/puerto-rican-md.webp
-          people/puerto-rican.webp
-          people/rural-sm.webp
-          people/rural-md.webp
-          people/rural.webp
-          people/russian-speaking-sm.webp
-          people/russian-speaking-md.webp
-          people/russian-speaking.webp
-          people/salvadoran-sm.webp
-          people/salvadoran-md.webp
-          people/salvadoran.webp
-          people/somali-sm.webp
-          people/somali-md.webp
-          people/somali.webp
-          people/thai-sm.webp
-          people/thai-md.webp
-          people/thai.webp
-          people/tribal-nations-sm.webp
-          people/tribal-nations-md.webp
-          people/ukrainian-sm.webp
-          people/ukrainian-md.webp
-          people/ukrainian.webp
-          people/vietnamese-sm.webp
-          people/vietnamese-md.webp
-          people/vietnamese.webp
-          EOF
-          xargs -P 6 -I{} curl -fsS --retry 2 --max-time 60 --max-filesize 40000000 "https://dsd.peopleaccessculture.com/dhs-equity-analysis-toolkit/{}" -o "{}" < ../list || true
-          file --mime-type -f ../list | sort
-          du -sh .
-          sha256sum $(cat ../list) > ../hashes || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: equity-toolkit-media
-          path: source
-          retention-days: 1
-          compression-level: 0
+          git add --sparse --force verified-media verified-source
+          test "$(git write-tree --prefix=verified-media/)" = '9791f8b249b2b520dc8c71b5c31f0a2d60a2e7ee'
+          test "$(git write-tree --prefix=verified-source/)" = '9a293bee550835577196e3f09650ad10b1dbabdb'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Preserve validated public Equity Analysis Toolkit files for the PAC integration"
+          git push origin HEAD:refs/heads/intake/equity-toolkit-20261218
