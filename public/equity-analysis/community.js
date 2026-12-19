@@ -1,6 +1,13 @@
 'use strict';
 const storyFor = b => window.DSD_STORIES[b.slug];
 const storyAudio = b => window.DSD_RECORDINGS?.[b.slug] || '';
+// Community guides can only play a specifically released, same-origin Gary file.
+// Other toolkit pages retain their separate Read Aloud controls.
+function guideAudio(b){
+ const src=window.DSD_GARY_GUIDES?.[b.slug];
+ if (src!=='/audio/community-guides/gary/'+b.slug+'.mp3') return '';
+ return '<audio controls preload="none" aria-label="Cultural brief narrated by Gary Banks" src="'+esc(src)+'"></audio>';
+}
 const storyText = x => [x.scene,'“'+x.words+'”',x.turn].join(' ');
 const storyPhoto = b => b.slug==='african-american'?'/equity-analysis/denise-jo.webp':pic(b,'-md');
 const deniseLead='Denise wants to record her neighbors’ stories. The only ride she’s offered leaves before her neighbors can hear their recordings. What would you write in her file?';
@@ -112,7 +119,7 @@ function storyIntro(b) {
     <button type="button" class="primary" data-story-focus="story-title">Meet ${esc(x.name)}</button>
     <button type="button" data-story-focus="conversation-title">Conversation guide</button>
     <button type="button" id="read" data-story-focus="read-title">${denise?'Minnesota stories':b.gated?'Consultation guidance':'Community context'}</button>
-    ${kellyControls(storyText(x),'Listen to the story with Kelly',storyAudio(b))}</div>
+    ${dsdStoryPage?guideAudio(b):kellyControls(storyText(x),'Listen to the story with Kelly',storyAudio(b))}</div>
    </div>
    ${b.gated?'<div class="authority"><strong>Tribal relations and consultation</strong>'+para(window.READINGS[b.slug][0].body)+'<p>This practice story cannot establish consultation or authority to speak for a Nation.</p></div>':''}
    <div class="story-pair">
@@ -121,7 +128,7 @@ function storyIntro(b) {
     ${x.scene.split('\n\n').map(para).join('')}
     <blockquote>“${esc(x.words)}”<cite>${esc(x.name)}</cite></blockquote>
     ${para(x.turn)}
-    ${kellyControls(storyText(x),'Read the story with Kelly',storyAudio(b))}
+    ${dsdStoryPage?'':kellyControls(storyText(x),'Read the story with Kelly',storyAudio(b))}
     ${isDeniseGuide(b)?'<div class="row"><button type="button" class="primary" id="denise-start">Practice the three decisions</button><button type="button" id="denise-note">Write the note</button></div>':''}</article>
     <section aria-label="Three decisions" id="story-choice"></section>
    </div>

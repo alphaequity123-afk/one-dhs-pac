@@ -79,6 +79,7 @@ export async function proxy(request: NextRequest) {
   }
   // Read the division origin at runtime even if the build had no zone rewrites.
   if (request.method === "POST" && request.nextUrl.pathname === "/api/ask/read-aloud" && unitId() === "dsd") {
+    if (process.env.COMBINED_REVIEW === "1") return NextResponse.next({ request: { headers } });
     const unavailable = () => NextResponse.json(
       { error: "Audio is unavailable. Your written answer is still here." },
       { status: 503, headers: { "cache-control": "no-store" } },

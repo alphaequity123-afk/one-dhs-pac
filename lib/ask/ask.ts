@@ -94,6 +94,23 @@ export async function findProgramReading(program: string) {
   return programReading(program, found.passages);
 }
 
+/** Derive comparable rates only when both counts and their totals are explicit.
+ * Never treat a reported percentage as evidence of a cause. */
+function rateComparison(question: string) {
+  if (!/\b(?:rates?|percentages?|percentage[- ]points?)\b/i.test(question) ||
+      !/\b(?:gap|difference|compare|percentage[- ]points?)\b/i.test(question)) return "";
+  const pairs = [...question.matchAll(/(?<![\d.,/-])(\d{1,8})\s*(?:out\s+of|of|\/)\s*(\d{1,8})(?![\d.,/]\d|\d|%)/gi)];
+  if (pairs.length !== 2) return "";
+  const [a, b] = pairs.map(m => [Number(m[1]), Number(m[2])]);
+  if (!a[1] || !b[1] || a[0] > a[1] || b[0] > b[1]) return "";
+  const first = 100 * a[0] / a[1], second = 100 * b[0] / b[1];
+  const rounded = (n: number) => Number(n.toFixed(2));
+  const gap = rounded(Math.abs(first - second));
+  return "Using your counts, " + a[0] + " of " + a[1] + " is " + rounded(first) +
+    "% and " + b[0] + " of " + b[1] + " is " + rounded(second) +
+    "%. The absolute gap is " + gap + " percentage " + (gap === 1 ? "point" : "points") + ".";
+}
+
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], onProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
   const task = decisionForQuestion(question, options.decisionId);
   const program = options.program?.trim().slice(0, 100);
@@ -143,13 +160,15 @@ export async function ask(question: string, history: Array<{ question: string; a
   const timings: Record<string, number> = {};
   const started = Date.now();
   const mark = (name: string, from: number) => { timings[name] = Date.now() - from; };
-  const screen = screenContext(options.screen);
+  const calculation = currentUnit().id === "dsd" ? rateComparison(question) : "";
+  const screen = screenContext(options.screen) + (calculation ? "\nComputed from the supplied counts. Include this arithmetic and do not infer causation from the gap. " + calculation : "");
   // Nothing about a question or an answer is stored, so there is no answer cache
   // and no reuse across askings (owner, 2026-11-16; reaffirmed 2026-12-09).
   const searchQuestion = retrievalQuestion(question, history.at(-1)?.question) + (screen && options.screen && POINTS_AT_SCREEN.test(question) ? "\n" + options.screen.title : "");
   // The web is searched at the same time as the library, so it adds little waiting (owner, 2026-12-01).
   const webStarted = Date.now();
-  const wantsWeb = shouldSearchWeb(question, { attachment: Boolean(options.attachment), pagePath: options.screen?.path });
+  const internalGoal = options.screen?.path?.split("?")[0] === "/pathways/goals" && /\bADSA\b/i.test(question) && !/\b(?:external|web|latest|current|recent|updated)\b/i.test(question);
+  const wantsWeb = !internalGoal && shouldSearchWeb(question, { attachment: Boolean(options.attachment), pagePath: options.screen?.path });
   timings.web_requested = wantsWeb ? 1 : 0;
   const webPending: Promise<WebFinding[]> = aiConfigured() && wantsWeb
     ? searchWeb(webQuestion(retrievalQuestion(question, history.at(-1)?.question), screen && options.screen ? options.screen.title : undefined))
@@ -179,7 +198,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const suggestedQuestions = (questions: string[]) => outreach === "division"
     ? divisionQuestions(questions)
     : requester ? [...new Set(questions.map(q => groundOwnership(q, requester)))] : questions;
-  const verifyBeforeDisplay = updateDue || Boolean(policy);
+  const verifyBeforeDisplay = Boolean(calculation) || updateDue || Boolean(policy);
   const answerHistory = requester || policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
@@ -364,6 +383,11 @@ export async function ask(question: string, history: Array<{ question: string; a
   if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
   const checked = checkCitations(grounded.text, complete.evidence);
   observeGuard("citations", grounded.text, checked.text, timings);
+  if (calculation) {
+    const figures = calculation.match(/\d+(?:\.\d+)?(?:%| percentage points?)/g) || [];
+    const plain = checked.text.replace(/[*_]/g, "").toLowerCase();
+    if (!figures.every(value => plain.includes(value))) checked.text = calculation + "\n\n" + checked.text;
+  }
   logGuards(timings);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;

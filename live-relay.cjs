@@ -252,7 +252,7 @@ function session(client, req) {
       program = typeof m.program === "string" ? m.program.slice(0, 100) : undefined;
       mode = m.mode === "hold" ? "hold" : "hands-free";
       if (m.screen && typeof m.screen === "object") screen = { path: String(m.screen.path || "").slice(0, 300), title: String(m.screen.title || "").slice(0, 300), focus: String(m.screen.focus || "").slice(0, 1500), text: String(m.screen.text || "").slice(0, 6000) };
-      voice = m.speakAnswers === false ? null : ownVoice();
+      voice = process.env.PAC_UNIT === "dsd" || m.speakAnswers === false ? null : ownVoice();
       if (voice) voice.headers().then((headers) => fetch(voice.url.replace(/\/speech$/, "/health"), { headers, signal: AbortSignal.timeout(170_000) })).catch(() => {});
       return void connect().catch(fail);
     }
@@ -294,6 +294,7 @@ if (process.env.RAILWAY_SERVICE_NAME === "one-dsd-essentials-review" &&
     process.env.PAC_UNIT === "dsd" && process.env.COMBINED_REVIEW === "1") {
   const args = [path.join(__dirname, "scripts/smoke/one-dsd-review.mjs"), "--local"];
   if (process.env.RAILWAY_GIT_COMMIT_MESSAGE?.includes("[check-ask-20]")) args.push("--ask20");
+  if (process.env.RAILWAY_GIT_COMMIT_MESSAGE?.includes("[recheck-ask]")) args.push("--recheck");
   const smoke = require("node:child_process").spawn(process.execPath, args, {
     env: { PORT: process.env.PORT || "3000" }, stdio: ["ignore", "inherit", "inherit"],
     timeout: 1200000

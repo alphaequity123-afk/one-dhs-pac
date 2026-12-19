@@ -34,8 +34,8 @@ export class KellySpeaker {
   private abort: AbortController | null = null;
   private epoch = 0;
   private speaking = false;
-  /** `voice` names another approved voice for the reading: "john" reads the leadership teaching (owner, 2026-12-02). */
-  constructor(private onState: (speaking: boolean) => void, private onError: () => void, private voice?: "john", private onStart?: () => void) {}
+  /** Ask and teaching have distinct voices. A failed stream leaves the written text available. */
+  constructor(private onState: (speaking: boolean) => void, private onError: () => void, private voice: "john" | "kelly" = "kelly", private onStart?: () => void) {}
 
   /** Call from a click or key press so the browser allows sound. */
   unlock() { if (!this.context) this.context = new AudioContext(); void this.context.resume(); }
@@ -48,6 +48,12 @@ export class KellySpeaker {
     this.set(false);
   }
 
+  dispose() {
+    this.stop();
+    void this.context?.close().catch(() => {});
+    this.context = null;
+  }
+
   /** Holds the reading where it is; `resume` carries on from the same word. */
   pause() { void this.context?.suspend(); }
   resume() { void this.context?.resume(); }
@@ -57,7 +63,7 @@ export class KellySpeaker {
   async speak(text: string) {
     const clean = speakable(text);
     this.stop();
-    if (!clean) { if (this.voice === "john") this.onError(); return; }
+    if (!clean) { this.onError(); return; }
     const epoch = this.epoch;
     if (!this.context) this.context = new AudioContext();
     const context = this.context;
@@ -88,37 +94,57 @@ export class KellySpeaker {
       for (const audio of ready.splice(0)) schedule(audio);
     };
     try {
-      const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(this.voice ? { text: clean, voice: this.voice } : { text: clean }), signal: control.signal };
-      // A named voice is asked for only from the voice route that knows it by name, so it is never answered in another voice.
-      let reply = await fetch(this.voice ? "/api/ask/read-aloud" : "/api/ask/speak", request);
-      // Where this app has no voice key of its own (the Railway sites), the division program's voice route, reached
-      // through the same site, reads the answer in the same Kelly voice with the key it already holds.
-      if (!this.voice && !reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
-      if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
-      const reader = reply.body.getReader(), decoder = new TextDecoder();
-      let buffer = "";
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (epoch !== this.epoch) return;
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        let at: number;
-        // One packet per line: "data: {...}" from this app's voice route, plain "{...}" from the division program's.
-        while ((at = buffer.indexOf("\n")) >= 0) {
-          const line = buffer.slice(0, at).replace(/^data:\s*/, "").trim(); buffer = buffer.slice(at + 1);
-          if (!line.startsWith("{")) continue;
-          const packet = JSON.parse(line);
-          if (packet.error) throw new Error("voice could not finish");
-          if (!packet.audio) continue;
-          const bytes = Uint8Array.from(atob(packet.audio), c => c.charCodeAt(0));
-          const audio = await context.decodeAudioData(bytes.buffer);
-          if (epoch !== this.epoch) return;
-          if (!firstAt) { firstAt = performance.now(); firstLength = audio.duration; }
-          received += audio.duration;
-          if (playing) schedule(audio); else { ready.push(audio); maybeStart(); }
-        }
+      const kelly = this.voice === "kelly";
+      const chunks: string[] = [];
+      let rest = clean;
+      while (kelly && rest.length > 600) {
+        const end = Math.max(rest.lastIndexOf(". ", 560), rest.lastIndexOf("? ", 560), rest.lastIndexOf("! ", 560));
+        let cut = end > 260 ? end + 1 : rest.lastIndexOf(" ", 560);
+        if (cut < 1) cut = 560;
+        if (/[\uD800-\uDBFF]/.test(rest[cut - 1])) cut--;
+        chunks.push(rest.slice(0, cut));
+        rest = rest.slice(cut).trimStart();
       }
-      if (this.voice === "john" && (!received || context.state === "suspended")) throw new Error("No playable audio");
+      if (rest) chunks.push(rest);
+      for (const part of chunks) {
+        if (epoch !== this.epoch) return;
+        const reply = await fetch(kelly ? "/api/toolkit-voice" : "/api/ask/read-aloud", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ text: part, voice: this.voice }), signal: control.signal,
+          cache: "no-store", redirect: "error"
+        });
+        if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
+        const reader = reply.body.getReader(), decoder = new TextDecoder();
+        let buffer = "", sequence = 0, ended = false;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (epoch !== this.epoch) return;
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          let at: number;
+          // One packet per line: "data: {...}" from this app's voice route, plain "{...}" from the division program's.
+          while ((at = buffer.indexOf("\n")) >= 0) {
+            const line = buffer.slice(0, at).replace(/^data:\s*/, "").trim(); buffer = buffer.slice(at + 1);
+            if (!line.startsWith("{")) continue;
+            const packet = JSON.parse(line);
+            if (packet.error) throw new Error("voice could not finish");
+            if (packet.done) ended = true;
+            if (!packet.audio) continue;
+            if (kelly && (packet.verified !== true || packet.sequence !== sequence++ || !packet.audio.startsWith("UklG"))) {
+              throw new Error("Unverified audio");
+            }
+            const bytes = Uint8Array.from(atob(packet.audio), c => c.charCodeAt(0));
+            if (kelly && String.fromCharCode(...bytes.subarray(8, 12)) !== "WAVE") throw new Error("Missing WAV");
+            const audio = await context.decodeAudioData(bytes.buffer);
+            if (epoch !== this.epoch) return;
+            if (!firstAt) { firstAt = performance.now(); firstLength = audio.duration; }
+            received += audio.duration;
+            if (playing) schedule(audio); else { ready.push(audio); maybeStart(); }
+          }
+        }
+        if (kelly && (!sequence || !ended)) throw new Error("Incomplete audio");
+      }
+      if (!received || context.state === "suspended") throw new Error("No playable audio");
       finished = true;
       maybeStart();
       if (!this.sources.size) this.set(false);

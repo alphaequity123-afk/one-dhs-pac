@@ -6,6 +6,9 @@
   const html = s => String(s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   window.kellyControls = (text, label = 'Read aloud with Kelly', src = '') => {
+    // Gary's community guide recordings have their own release. A brief
+    // must never fall through to a synthetic reader while a file is absent.
+    if (document.body.dataset.site === 'dsd' && location.hash.startsWith('#brief/')) return '';
     if (typeof text !== 'string' || !text.trim()) return '';
     return `<span class="kelly-reader row" role="group" aria-label="${html(label)}">
       <button type="button" class="flat" data-kelly-text="${html(text)}" data-kelly-src="${html(src || '')}">${html(label)}</button>
@@ -106,7 +109,7 @@
         return;
       } catch (error) {
         if (job.controller.signal.aborted) throw error;
-        // If an approved MP3 is missing, only the same Kelly voice can replace it.
+        throw error;
       }
     }
     for (const part of parts(kellyText)) {

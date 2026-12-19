@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "./ask-voice.css";
 import { askCitationHref } from "@/lib/ask/citation-href";
 import { useWorkLens } from "./work-lens";
+import { KellySpeaker } from "./ask-speech";
 
 /**
  * Spoken Ask (owner, 2026-11-30): a live conversation with the program's guide. People can talk or type,
@@ -65,6 +66,34 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
   const socket = useRef<WebSocket | null>(null);
   const mic = useRef<{ stream: MediaStream; context: AudioContext } | null>(null);
   const player = useRef<{ context: AudioContext; node: AudioWorkletNode } | null>(null);
+  // Live One DSD requests text from the relay. Only the John reader can
+  // play the completed answer, just as it does for a typed Ask reply.
+  const john = useRef<KellySpeaker | null>(null);
+  const spokenText = useRef("");
+  const unavailable = () => setNotice("John’s voice is unavailable. The written reply is still here.");
+  function prepareJohn() {
+    if (unit !== "dsd" || !speakAnswers) return;
+    try {
+      john.current ??= new KellySpeaker(on => {
+        playingRef.current = on;
+        if (!on) reopenAt.current = Math.max(reopenAt.current, Date.now() + 700);
+        setStatus(was => was === "listening" || was === "responding"
+          ? (on || guideSpeakingRef.current ? "responding" : "listening") : was);
+      }, unavailable, "john");
+      john.current.unlock();
+    } catch { unavailable(); }
+  }
+  function speakReply(text: string) {
+    if (unit === "dsd" && speakAnswers && text.trim()) {
+      if (!john.current || text.length > 10000) { unavailable(); return; }
+      void john.current.speak(text).catch(unavailable);
+    }
+  }
+  function clearAudio() {
+    john.current?.stop();
+    spokenText.current = "";
+    player.current?.node.port.postMessage("clear");
+  }
   const mutedRef = useRef(false);
   const lastWho = useRef<"you" | "guide" | null>(null);
   const nextId = useRef(1);
@@ -92,6 +121,9 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
     mic.current?.stream.getTracks().forEach(track => track.stop());
     mic.current?.context.close().catch(() => {});
     mic.current = null;
+    john.current?.dispose();
+    john.current = null;
+    spokenText.current = "";
     player.current?.context.close().catch(() => {});
     player.current = null;
   }, []);
@@ -100,7 +132,7 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
   const send = (message: unknown) => { if (socket.current?.readyState === WebSocket.OPEN) socket.current.send(JSON.stringify(message)); };
 
   async function openDevices(ws: WebSocket) {
-    if (speakAnswers) {
+    if (speakAnswers && unit !== "dsd") {
       let playback: AudioContext | undefined;
       try {
         playback = new AudioContext({ sampleRate: 24000 });
@@ -145,12 +177,13 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
     setWritten(false); setWaiting(false); setLines([]); setLinks([]); setNotice(""); setStatus("connecting"); lastWho.current = null;
     setMicAvailable(false); setMuted(false); mutedRef.current = false;
     guideSpeakingRef.current = false; setGuideSpeaking(false); playingRef.current = false; holdingRef.current = false; setHolding(false);
+    prepareJohn();
     let initialized = false;
     const endpoint = new URL("/api/ask/live", origin || location.origin);
     endpoint.protocol = endpoint.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(endpoint);
     socket.current = ws;
-    ws.onopen = () => ws.send(JSON.stringify({ type: "start", mode: modeRef.current, family: lens.family, program: lens.program, speakAnswers }));
+    ws.onopen = () => ws.send(JSON.stringify({ type: "start", mode: modeRef.current, family: lens.family, program: lens.program, speakAnswers: unit !== "dsd" && speakAnswers }));
     ws.onmessage = event => {
       let m: { type: string; speaking?: boolean; text?: string; data?: string; speaker?: string; spoken?: boolean; items?: { title: string; href: string }[]; status?: string; reason?: string };
       try { m = JSON.parse(String(event.data)); } catch { return; }
@@ -160,16 +193,24 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
         if (!initialized) { initialized = true; void openDevices(ws); }
         if (textInput) typeBox.current?.focus();
       }
-      else if (m.type === "audio" && m.data) player.current?.node.port.postMessage(toFloat32(m.data));
+      else if (m.type === "audio" && unit !== "dsd" && m.data) player.current?.node.port.postMessage(toFloat32(m.data));
       else if (m.type === "turn") {
         guideSpeakingRef.current = Boolean(m.speaking); setGuideSpeaking(Boolean(m.speaking));
         if (m.speaking) setStatus(current => current === "listening" ? "responding" : current);
         else { reopenAt.current = Date.now() + 800; if (!playingRef.current) setStatus(current => current === "responding" ? "listening" : current); }
       }
-      else if (m.type === "interrupted") { player.current?.node.port.postMessage("clear"); lastWho.current = null; }
+      else if (m.type === "interrupted") { clearAudio(); lastWho.current = null; }
       else if (m.type === "you" && m.text) add("you", m.text);
-      else if (m.type === "guide" && m.text) add("guide", m.text);
-      else if (m.type === "turnComplete") lastWho.current = null;
+      else if (m.type === "guide" && m.text) {
+        add("guide", m.text);
+        if (unit === "dsd" && speakAnswers) spokenText.current += m.text;
+      }
+      else if (m.type === "turnComplete") {
+        const answer = spokenText.current;
+        spokenText.current = "";
+        lastWho.current = null;
+        speakReply(answer);
+      }
       else if (m.type === "links" && m.items) setLinks(current => [...current, ...m.items!.filter(item => !current.some(c => c.href === item.href))].slice(-12));
       else if (m.type === "status" && m.status === "reconnecting") setStatus("reconnecting");
       else if (m.type === "voiceUnavailable") setNotice("The voice could not finish this answer. The written answer is in the conversation below.");
@@ -187,11 +228,11 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
   function talkStart() {
     if (holdingRef.current || !active) return;
     holdingRef.current = true; setHolding(true);
-    player.current?.node.port.postMessage("clear"); lastWho.current = null;
+    clearAudio(); lastWho.current = null;
     send({ type: "talkStart" });
   }
   function stopSpeaking() {
-    player.current?.node.port.postMessage("clear"); lastWho.current = null;
+    clearAudio(); lastWho.current = null;
     guideSpeakingRef.current = false; setGuideSpeaking(false); playingRef.current = false; reopenAt.current = Date.now() + 300;
     send({ type: "stopSpeaking" }); setStatus(current => current === "responding" ? "listening" : current);
   }
@@ -209,7 +250,8 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
   async function sendTyped(event: React.FormEvent) {
     event.preventDefault();
     const text = typed.trim(); if (!text || !active || waiting || status === "connecting" || status === "reconnecting") return;
-    player.current?.node.port.postMessage("clear");
+    clearAudio();
+    prepareJohn();
     lastWho.current = null; add("you", text); lastWho.current = null;
     if (!written) { send({ type: "text", text }); setTyped(""); return; }
     const controller = new AbortController(); writtenRequest.current = controller;
@@ -228,6 +270,7 @@ export function AskVoice({ onWrite, origin }: { origin?: string; onWrite: (draft
       if (typeof reply.answer !== "string" || !reply.answer.trim()) throw new Error();
       if (controller.signal.aborted) return;
       add("guide", reply.answer); lastWho.current = null; setTyped("");
+      speakReply(reply.answer);
       const sources = (reply.citations ?? []).map((item: { slug: string; title: string; sourceUrl?: string | null }) => ({ title: item.title, href: askCitationHref(item) }));
       setLinks(current => [...current, ...sources.filter((item: { href: string }) => !current.some(link => link.href === item.href))].slice(-12));
     } catch {

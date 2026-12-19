@@ -18,7 +18,7 @@ export function DsdHome(){
   return <div className="dsd-home gd dsd-entry" data-unit="dsd">
     <DsdBanner image="denise" title="Meet Denise and Aunt Jo" home
       intro={<><strong>“I said no to six thirty. I still need a ride.”</strong> Denise’s file says “Declined transportation.” What did the note leave out?</>}>
-      <a className="dsd-primary" href={story+"/learn"}>Read or listen to their story</a>
+      <a className="dsd-primary" href={story+"/learn"}>Read their story</a>
       <a href="#tasks">Go straight to tools</a>
     </DsdBanner>
     <div className="gd-wrap">

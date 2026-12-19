@@ -228,6 +228,7 @@ async function main() {
  if(new Set(cases.map(c=>c[1])).size!==20)throw Error('Need 20 distinct areas');
  const queue=cases.slice();
  const full=process.argv.includes('--ask20');
+ const retry = process.argv.includes('--recheck');
  async function worker(){
    while(queue.length){
     const [id,path,prompt,expected]=queue.shift();
@@ -235,7 +236,7 @@ async function main() {
       const html=await get(path);
       const title=text(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'');
       const content=text(html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'');
-      if(!full)return;
+      if(!full && !(retry && ['outcomes','goals'].includes(id)))return;
       const data=await ask(prompt+' Answer in at most four sentences.',{path,title:title.slice(0,300),text:content.slice(0,4000)});
       const {answer='',citations=[],outcome,timings={}}=data;
       const plain=answer.replace(/[*_]/g,'');

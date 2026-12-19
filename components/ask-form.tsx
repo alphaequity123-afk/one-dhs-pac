@@ -53,7 +53,7 @@ export function AskForm({
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
-  // written answer can be read aloud in John's approved voice (owner, 2026-12-02; Kelly remains deployed as the fallback). The full DSD workspace also offers a separate live conversation.
+  // written answer can be read aloud in John's approved voice without substituting another speaker. The full DSD workspace also offers a separate live conversation.
   const [canDictate, setCanDictate] = useState(false);
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
@@ -76,7 +76,7 @@ export function AskForm({
     if (compact) return;
     form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true });
   }, [compact]);
-  useEffect(() => () => { speechVersion.current++; speaker.current?.stop(); listener.current?.pause(); }, []);
+  useEffect(() => () => { speechVersion.current++; speaker.current?.dispose(); listener.current?.pause(); }, []);
   /** Dictation writes the person's words into the box as they speak. It never sends them; the person does. */
   function toggleDictation() {
     if (dictating) { listener.current?.pause(); setDictating(false); return; }
