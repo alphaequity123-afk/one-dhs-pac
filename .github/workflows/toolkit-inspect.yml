@@ -1,0 +1,29 @@
+name: Inspect published Equity Analysis Toolkit
+on:
+  push:
+    branches: [intake/equity-toolkit-20261218]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Collect published toolkit for design integration
+        shell: bash
+        run: |
+          set -eu
+          origin=https://dsd.peopleaccessculture.com/dhs-equity-analysis-toolkit/
+          mkdir -p source
+          for file in index.html style.css workspace.css safety.js course-data.js briefs.js readings.js learning.js topics.js model.js paths.js purpose.js workspace.js; do
+            path=$file
+            if [ "$file" = index.html ]; then path=''; fi
+            curl --fail --silent --show-error --retry 2 --max-time 25 --max-filesize 12000000 "$origin$path" -o "source/$file"
+          done
+          wc -c source/*
+          sha256sum source/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: equity-toolkit-source
+          path: source
+          retention-days: 1
