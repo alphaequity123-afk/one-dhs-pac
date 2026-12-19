@@ -56,6 +56,11 @@ function asset(req,res,name) {
 }
 const previous = http.Server.prototype.emit;
 http.Server.prototype.emit = function(event,req,res) {
+ // On Google Cloud the trusted Kelly endpoint is part of the same One DSD service.
+ // Preserve the original origin checks, stream, rate limits and Google identity.
+ if(site==='dsd' && event==='request' && req.method==='POST' && req.url==='/api/toolkit-voice') {
+  req.url='/api/ask/speak';
+ }
  if(event==='request' && (req.method==='GET'||req.method==='HEAD')) {
   const route = req.url.split('?',1)[0];
   if(route===prefix+'/resources' || route===prefix+'/resources/'){
