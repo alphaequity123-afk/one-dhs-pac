@@ -41,14 +41,14 @@ function sameOrigin(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return new NextResponse(null, { status: 403 });
-  if (!allowed(request)) return NextResponse.json({ error: "busy" }, { status: 429 });
+  if (!allowed(request)) return NextResponse.json({ error: "Please wait a moment and try Read aloud again." }, { status: 429 });
   const body = await request.json().catch(() => null) as { text?: unknown; voice?: unknown } | null;
   // This route's voice service reads only in Kelly's voice. Any other voice is refused plainly rather than read as
   // Kelly; John and Geffen are read by /api/ask/read-aloud (owner, 2026-12-04).
   const voice = chooseVoice(body?.voice, ["kelly"]);
   if (!voice.ok) return NextResponse.json({ error: voice.error }, { status: 400 });
   const text = typeof body?.text === "string" ? body.text.replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 10_000) : "";
-  if (!text) return NextResponse.json({ error: "text required" }, { status: 400 });
+  if (!text) return NextResponse.json({ error: "Choose an answer to hear it read aloud." }, { status: 400 });
   try {
     const headers = await identityHeader();
     let reply = await fetch(VOICE_URL, { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify({ text }), redirect: "manual", signal: request.signal });
@@ -57,11 +57,11 @@ export async function POST(request: NextRequest) {
       const next = reply.headers.get("location"); if (!next) break;
       reply = await fetch(new URL(next, VOICE_URL), { headers, redirect: "manual", signal: request.signal });
     }
-    if (!reply.ok || !reply.body) { console.error("ask speak: voice service", reply.status); return NextResponse.json({ error: "voice unavailable" }, { status: 502 }); }
+    if (!reply.ok || !reply.body) { console.error("ask speak: voice service", reply.status); return NextResponse.json({ error: "Audio isn’t available right now. You can read the answer on the page." }, { status: 502 }); }
     return new Response(reply.body, { headers: { "content-type": "text/event-stream", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
   } catch (error) {
     if (request.signal.aborted) return new NextResponse(null, { status: 499 });
     console.error("ask speak failed", error instanceof Error ? error.message : error);
-    return NextResponse.json({ error: "voice unavailable" }, { status: 502 });
+    return NextResponse.json({ error: "Audio isn’t available right now. You can read the answer on the page." }, { status: 502 });
   }
 }

@@ -22,11 +22,10 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
     sql()<Array<{ status: string; count: number }>>`select status::text, count(*)::int as count from resources group by 1`,
   ]);
   return <div className="shell">
-    <p className="crumbs">Manage</p>
     <h1>Manage resources</h1>
     <p><Link href="/manage/inside-dsd">Review Inside DSD ideas and follow-up</Link></p>
     <p><Link href="/manage/quality">Quality checks, staff feedback and improvement queue</Link></p>
-    <p>Find a resource to edit its content or change its publication status. Changes to a course can also affect access to its lessons.</p>
+    <p>Choose a resource to edit its wording or decide where it should appear. Before changing a course’s publication status, check how that could affect access to its lessons.</p>
     <p>{STATUSES.map(s => <Link key={s} className="tool" style={{ marginRight: ".4rem" }} aria-current={s === status ? "page" : undefined} href={`/manage?status=${s}`}>{s[0].toUpperCase() + s.slice(1)} ({(counts.find(c => c.status === s)?.count ?? 0).toLocaleString("en-US")})</Link>)}</p>
     <form action="/manage" role="search" style={{ maxWidth: "36rem" }}>
       <input type="hidden" name="status" value={status} />
@@ -41,7 +40,7 @@ export default async function ManagePage({ searchParams }: { searchParams: Promi
         <td>{kindLabel(r.kind)}</td><td>{tierLabel(r.tier)}</td><td>{r.updated_at.toISOString().slice(0, 10)}</td>
       </tr>)}</tbody>
     </table>
-    {rows.length === 200 ? <p className="meta">Showing the first 200. Use the title search to narrow the list.</p> : null}
+    {rows.length === 200 ? <p className="meta">You’re seeing the first 200 resources. Search by title to narrow the list.</p> : null}
     <form action={signOut}><button className="button secondary" type="submit">Sign out</button></form>
   </div>;
 }

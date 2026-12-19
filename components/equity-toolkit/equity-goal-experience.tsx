@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
 import * as React from "react";
 import goalData from "@/data/equity-toolkit/equity-goals.json";
 import { ADSA_WORK_GOALS } from "@/lib/equity-toolkit/adsa-work-links";
@@ -34,7 +35,12 @@ const heading: React.CSSProperties = { fontSize: "1.45rem", lineHeight: 1.3, fon
 const paragraph: React.CSSProperties = { margin: "10px 0", maxWidth: "85ch" };
 
 /** Goal-first companion and local preparation tool, not an official assessment or submission. */
-export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: EquityGoalExperienceProps) {
+export function EquityGoalExperience(props: EquityGoalExperienceProps) {
+  const storage = useWorkspaceStorage("local");
+  return <GoalPlan key={storage.mode} {...props} storage={storage} />;
+}
+
+function GoalPlan({ resourceLinks = [], unit, siteName, storage }: EquityGoalExperienceProps & { storage: WorkspaceStorage }) {
   const [filter, setFilter] = React.useState("");
   const [selected, setSelected] = React.useState<number[]>([]);
   const [drafts, setDrafts] = React.useState<Record<number, Draft>>({});
@@ -52,7 +58,7 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
     let blocked = false;
     let problem = "";
     try {
-      const raw = window.localStorage.getItem(draftKey);
+      const raw = storage.getItem(draftKey);
       if (raw) {
         const saved = JSON.parse(raw);
         if (saved.version !== 1 || !Array.isArray(saved.selected) || saved.selected.length > 3 || new Set(saved.selected).size !== saved.selected.length || saved.selected.some((n: unknown) => !Number.isInteger(n) || Number(n) < 1 || Number(n) > 6) || !saved.drafts || typeof saved.drafts !== "object" || Array.isArray(saved.drafts)) throw new Error("Invalid saved plan");
@@ -69,18 +75,18 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
     // Restore the browser-only draft before enabling the persistence effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelected(nextSelected); setDrafts(nextDrafts); setBlockedDraft(blocked); setSaveProblem(problem); setLoadedKey(draftKey);
-  }, [draftKey]);
+  }, [draftKey, storage]);
   React.useEffect(() => {
-    if (loadedKey !== draftKey || blockedDraft) return;
+    if (storage.shared || loadedKey !== draftKey || blockedDraft) return;
     try {
-      window.localStorage.setItem(draftKey, JSON.stringify({ version: 1, selected, drafts }));
+      storage.setItem(draftKey, JSON.stringify({ version: 1, selected, drafts }));
       // Reflect the result of synchronizing the draft to browser storage.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSaveProblem("");
     } catch {
       setSaveProblem("This device could not save your latest changes. Keep this page open and download your plan before leaving.");
     }
-  }, [draftKey, loadedKey, selected, drafts, blockedDraft]);
+  }, [storage, draftKey, loadedKey, selected, drafts, blockedDraft]);
   React.useEffect(() => {
     if (!saveProblem || (!selected.length && !Object.keys(drafts).length)) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
@@ -135,7 +141,7 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
     }
   }
   function clearDraft() {
-    try { window.localStorage.removeItem(draftKey); setBlockedDraft(false); setSaveProblem(""); }
+    try { storage.removeItem(draftKey); setBlockedDraft(false); setSaveProblem(""); }
     catch { setSaveProblem("The saved copy could not be removed from this device. Your open notes have been cleared."); }
     setDrafts({}); setSelected([]); setConfirmClear(false); setCopyPlan(false);
     setMessage("All plan fields and goal selections have been cleared.");
@@ -165,10 +171,10 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
         <p style={paragraph}>{goal.summary}</p>
         <details style={{ marginTop: 14, padding: "4px 12px", borderRadius: 6, background: "#f1f5f8" }}>
           <summary style={{ cursor: "pointer", padding: "8px 0", fontWeight: 700 }}>Explore this goal</summary>
-          <p style={paragraph}><strong>In practice:</strong> {goal.example}</p>
+          <p style={paragraph}>{goal.example}</p>
           <ul style={{ paddingLeft: 24 }}>{goal.questions.map(question => <li key={question} style={{ margin: "8px 0" }}>{question}</li>)}</ul>
           <p style={paragraph}><strong>Anti-racism in practice:</strong> {goal.antiRacism}</p>
-          <p style={paragraph}><strong>A useful working output:</strong> {goal.output}</p>
+          <p style={paragraph}>{goal.output}</p>
         </details>
       </article>)}
     </section>
@@ -194,28 +200,30 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
       <details style={{ margin: "16px 0" }}><summary style={{ cursor: "pointer", fontWeight: 700, padding: "8px 0" }}>Institutional structures: look beyond an individual interaction</summary>
         <p style={paragraph}>An interaction may reveal a barrier, but the cause can also lie in a requirement, a deadline, access to information or the way decisions are authorized. A uniform rule can have different effects when people have unequal access to time, money, language support or established networks. Examine both the immediate experience and the routine that shapes it.</p>
         <p style={paragraph}>For example, training staff to explain a complex application may improve an interaction while leaving its burden intact. Reviewing which steps are necessary, who can change them and how alternatives affect people addresses the institutional process. Useful action can combine learning, an authorized change and feedback from people who use the process.</p>
-        <p style={paragraph}><strong>Try it:</strong> Choose one requirement in your selected goal. Describe its intended purpose, who carries its burden, the evidence you need and the role with authority to change it.</p>
+        <p style={paragraph}>Think of one requirement. What is it meant to accomplish? Who does the extra work, and what could you show the person who can change it?</p>
       </details>
       <details style={{ margin: "16px 0" }}><summary style={{ cursor: "pointer", fontWeight: 700, padding: "8px 0" }}>Tokenism: connect representation to influence and support</summary>
         <p style={paragraph}>Representation matters, but an invitation does not establish meaningful participation. People may be visible in a meeting, a campaign or an entry-level workforce while having little influence over priorities, resources or advancement. Tokenism can also place a disproportionate burden on someone expected to explain or represent an entire community.</p>
         <p style={paragraph}>Ask what participants can change, whether different perspectives can disagree safely, what support makes participation possible and how decisions will be reported back. In hiring and retention, consider opportunity and everyday treatment after recruitment. In communication, connect inclusive messages to usable information and responsive practice.</p>
-        <p style={paragraph}><strong>Try it:</strong> Before inviting input, state one decision that remains open and how contributors can affect it. Afterward, show what changed, what did not and why.</p>
+        <p style={paragraph}>Before you ask people to contribute, explain what they can still influence. Let them know afterward what changed, what stayed the same and why.</p>
       </details>
       <details style={{ margin: "16px 0" }}><summary style={{ cursor: "pointer", fontWeight: 700, padding: "8px 0" }}>Organizational culture: sustain change through everyday practice</summary>
         <p style={paragraph}>Stated values become credible through recurring choices: who gets time to learn, whose evidence is considered, who can pause a decision, and what happens when someone names a barrier. A training or policy statement is a starting point. Sustained change also needs resources, accountable roles, changed routines and opportunities to learn from effects.</p>
         <p style={paragraph}>The guide presents an organizational action continuum for examining patterns of exclusion, symbolic inclusion, structural change and sustained anti-racist practice. Different practices can show different patterns. Use it to ask better questions about a specific practice and its evidence; do not assign staff a label or infer their intercultural orientation.</p>
         <p style={paragraph}>The Intercultural Development Inventory (IDI) and the organizational continuum serve different purposes. This companion neither administers those instruments nor substitutes its reflection for qualified interpretation.</p>
-        <p style={paragraph}><strong>Try it:</strong> Compare a stated commitment with a recurring decision. Identify what support, authority and review would make the commitment more consistent in practice.</p>
+        <p style={paragraph}>Think of a commitment your team made. Where does it show up in everyday decisions? What support or authority would help the team follow through?</p>
       </details>
-      <p style={{ ...paragraph, fontSize: "0.9rem" }}><strong>Source attribution:</strong> Adapted for this work context from the <em>Anti-Racism Resource Guide</em>, sections on institutional and structural action, organizational culture, tokenism and the organizational action continuum. The guide cites Ed Schein (2004) on culture and attributes the continuum to Crossroads Ministry, adapted from Bailey Jackson and Rita Hardiman, developed further by Andrea Avazian and Ronice Branding, and adapted by Melia LaCour, PSESD. This is a synthesis of the source guide, not a new DHS policy or a validated organizational finding.</p>
+      <p style={{ ...paragraph, fontSize: "0.9rem" }}>Adapted for this work context from the <em>Anti-Racism Resource Guide</em>, sections on institutional and structural action, organizational culture, tokenism and the organizational action continuum. The guide cites Ed Schein (2004) on culture and attributes the continuum to Crossroads Ministry, adapted from Bailey Jackson and Rita Hardiman, developed further by Andrea Avazian and Ronice Branding, and adapted by Melia LaCour, PSESD. This is a synthesis of the source guide, not a new DHS policy or a validated organizational finding.</p>
     </section>
 
     <section ref={planner} tabIndex={-1} id="equity-work-plan" style={{ ...panel, background: "#f5f8fb", borderLeft: "5px solid #4667a5", scrollMarginTop: 24 }} aria-label="Manager and supervisor three-goal planner">
       <h2 style={heading}>Three-goal work plan</h2>
       <p style={paragraph}>Directors, managers, supervisors, and staff can use this plan together to connect priorities with practical work and the outcomes they seek.</p>
       <p style={paragraph}>Select exactly three focus goals and prepare a practical next step for each. Three priorities help organize agreed work; they do not waive responsibilities under the other goals or applicable policies. Use this working draft to prepare for review; it is not an approved agency work plan.</p>
-      <p style={{ ...paragraph, padding: 14, background: "#edf3f8", borderLeft: `4px solid ${navy}` }}>Your plan saves automatically on this device so you can return to it. It is not sent to this site or available on another device. Anyone using this browser may see it. Download a copy to keep or share, and clear the draft when using a shared device. Use role descriptions and appropriate aggregate evidence; leave out private personnel or case details.</p>
-      <p role="status">{loadedKey !== draftKey ? "Opening your plan…" : saveProblem || "Your plan is saved on this device."}</p>
+      <p style={{ ...paragraph, padding: 14, background: "#edf3f8", borderLeft: `4px solid ${navy}` }}>{storage.shared
+        ? "You can work on your plan here. If you want to keep it, download a copy before leaving this page."
+        : "Your plan saves automatically in this browser. Anyone who uses this browser profile may see it. Download a copy to keep or share, and clear your draft when you’re done."} Use role descriptions and aggregate evidence. Leave out private personnel or case details.</p>
+      <p role="status">{storage.shared ? "Your plan won’t be saved on this device." : loadedKey !== draftKey ? "Opening your plan…" : saveProblem || "Your plan is saved on this device."}</p>
       <fieldset style={{ margin: "20px 0", padding: 16, border: "1px solid #94a3b8", borderRadius: 4 }}>
         <legend style={{ fontWeight: 700, padding: "0 8px" }}>Choose three focus goals</legend>
         <p style={{ margin: "0 0 12px" }}>When three are selected, unselect one to choose a different goal. Notes for unselected goals stay in your draft; reselect a goal to continue.</p>

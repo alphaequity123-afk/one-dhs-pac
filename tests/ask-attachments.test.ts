@@ -14,6 +14,12 @@ describe("Ask attachments", () => {
  it("rejects oversized material rather than truncating it", async () => {
   const response = await POST(new Request("https://example.test/api/ask", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({question:"Review this", attachment:{title:"long.txt",text:"x".repeat(4_800_001)}}) }));
   expect(response.status).toBe(400);
+  expect((await response.json()).error).toMatch(/attachment.*shorter file/i);
+ });
+ it("explains the question limit separately from an attachment problem", async () => {
+  const response = await POST(new Request("https://example.test/api/ask", { method: "POST", body: JSON.stringify({question:"?"}) }));
+  expect(response.status).toBe(400);
+  expect((await response.json()).error).toContain("2 and 2,000 characters");
  });
  it("bounds the request even when a client does not send a content length", async () => {
   const response = await POST(new Request("https://example.test/api/ask", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({question:"Review this", attachment:{title:"long.txt",text:"x".repeat(24_000_001)}}) }));

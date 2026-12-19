@@ -62,7 +62,7 @@ export default async function StylePage({ params }: Props) {
       <p>{style.opener}</p>
       <div className="style-brief"><h2>How it affects staff</h2><p>{style.staff}</p></div>
       <nav aria-label="On this page" className="style-contents">
-        <a href="#looks">What it looks like</a><a href="#helps">Where it helps and where it costs</a><a href="#affects">How it affects staff and fair service</a>{moment ? <a href="#moment">In the moment</a> : null}<a href="#do">What to do</a><a href="#practice">Practice it</a>
+        <a href="#looks">What it looks like</a><a href="#helps">Where it helps and what to watch for</a><a href="#affects">How it affects staff and fair service</a>{moment ? <a href="#moment">In the moment</a> : null}<a href="#do">What you could try</a><a href="#practice">Practice it</a>
       </nav>
     </header>
 
@@ -73,7 +73,7 @@ export default async function StylePage({ params }: Props) {
     </section>
 
     <section id="helps" aria-labelledby="helps-title">
-      <h2 id="helps-title">Where it helps and where it costs</h2>
+      <h2 id="helps-title">Where it helps and what to watch for</h2>
       <div className="style-swot">{SWOT.map(([key, title]) => <div key={key}>
         <h3>{title}</h3>{style.swot[key].map(text => <p key={text}>{text}</p>)}
       </div>)}</div>
@@ -92,14 +92,14 @@ export default async function StylePage({ params }: Props) {
     {moment ? <InTheMoment moment={moment} kitHref={`/learn/leadership/styles/${style.slug}/team-kit`} /> : null}
 
     <section id="do" aria-labelledby="do-title">
-      <h2 id="do-title">What to do</h2>
+      <h2 id="do-title">What you could try</h2>
       {style.impact.what_to_do_intro ? <p>{style.impact.what_to_do_intro}</p> : null}
       <Labeled items={style.impact.what_to_do} />
     </section>
 
     <section id="practice" aria-labelledby="practice-title" className="style-next">
       <h2 id="practice-title">Practice it</h2>
-      <p>Try a short scenario that asks how you would use this style in a real decision, then bring a question of your own to Ask.</p>
+      <p>Would this approach help with a decision you’re facing? You can try an example or bring your own question to Ask.</p>
       <div className="leadership-actions">
         <Link className="button" href={pageHref(styleScenarioId(style.slug))}>Work through a scenario</Link>
         <Link href={`/ask?q=${encodeURIComponent(`How can I recognize ${style.name.toLowerCase()} in my own work, and what should I try instead when it is not serving my team?`)}`}>Ask about this style</Link>

@@ -57,7 +57,7 @@ export class KellySpeaker {
   async speak(text: string) {
     const clean = speakable(text);
     this.stop();
-    if (!clean) return;
+    if (!clean) { if (this.voice === "john") this.onError(); return; }
     const epoch = this.epoch;
     if (!this.context) this.context = new AudioContext();
     const context = this.context;
@@ -118,6 +118,7 @@ export class KellySpeaker {
           if (playing) schedule(audio); else { ready.push(audio); maybeStart(); }
         }
       }
+      if (this.voice === "john" && (!received || context.state === "suspended")) throw new Error("No playable audio");
       finished = true;
       maybeStart();
       if (!this.sources.size) this.set(false);
@@ -152,7 +153,7 @@ export class Listener {
   start() {
     const Impl = (window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }).SpeechRecognition
       ?? (window as unknown as { webkitSpeechRecognition?: new () => Recognition }).webkitSpeechRecognition;
-    if (!Impl) { this.onProblem("Voice input isn't available in this browser. Chrome or Edge supports it."); return; }
+    if (!Impl) { this.onProblem("Dictation isn’t available in this browser. You can type your question instead."); return; }
     this.active = true; this.finalText = "";
     const recognition = new Impl();
     recognition.continuous = true; recognition.interimResults = true; recognition.lang = navigator.language || "en-US";
@@ -166,7 +167,7 @@ export class Listener {
       if (this.timer) clearTimeout(this.timer);
       this.timer = setTimeout(() => this.finish(), this.pauseMs);
     };
-    recognition.onerror = event => { if (event.error === "not-allowed" || event.error === "service-not-allowed") { this.active = false; this.onProblem("Allow microphone access for this site to talk to Ask."); } };
+    recognition.onerror = event => { if (event.error === "not-allowed" || event.error === "service-not-allowed") { this.active = false; this.onProblem("You can type your question or allow microphone access to dictate it."); } };
     // Browsers end recognition after a while; keep listening until the person's turn is done.
     recognition.onend = () => { if (this.active && this.recognition === recognition) { try { recognition.start(); } catch { /* restarted */ } } };
     this.recognition = recognition;

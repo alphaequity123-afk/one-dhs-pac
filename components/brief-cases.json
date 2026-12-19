@@ -1,0 +1,338 @@
+{
+  "african-american": {
+    "name": "Denise",
+    "face": 36,
+    "words": "I want my aunt to introduce me to neighbors for the interviews. I’ll arrange my own ride.",
+    "action": "Ask Denise which introductions she wants and leave travel arrangements with her.",
+    "alternative": "Ask her aunt to coordinate the whole project.",
+    "reason": "An introduction and permission to arrange transportation are two different decisions."
+  },
+  "alaska-native": {
+    "name": "Morgan",
+    "face": 12,
+    "words": "Who is responsible for reviewing this request for consultation?",
+    "action": "Identify the responsible Tribal relations office and confirm the referral process.",
+    "alternative": "Treat a community listening session as consultation.",
+    "reason": "A listening session cannot establish that formal consultation took place."
+  },
+  "american": {
+    "name": "Sam",
+    "face": 1,
+    "words": "The invitation says everyone knows how the meeting works. I’ve never been.",
+    "action": "Explain the agenda and how people can contribute before the meeting.",
+    "alternative": "Send the agenda titles without explaining the process.",
+    "reason": "A familiar format for staff may be new to a participant."
+  },
+  "amharic": {
+    "name": "Marta",
+    "face": 22,
+    "words": "I can talk through the form in English. I want the decision explained in Amharic.",
+    "action": "Confirm the language and arrange appropriate language assistance for the decision.",
+    "alternative": "Use the language of the first conversation for everything.",
+    "reason": "A preference can change with the task."
+  },
+  "arabic-speaking": {
+    "name": "Rana",
+    "face": 4,
+    "words": "I want to read the notice before I decide whether to appeal.",
+    "action": "Confirm the language and format and explain the timeline while arranging access.",
+    "alternative": "Send the same notice again with the deadline highlighted.",
+    "reason": "Emphasizing the deadline alone leaves the access issue unresolved."
+  },
+  "bosnian": {
+    "name": "Amir",
+    "face": 19,
+    "words": "I want help with housing. I don’t want to discuss why we moved.",
+    "action": "Explain what housing information is needed and why.",
+    "alternative": "Begin with a detailed migration history.",
+    "reason": "The person has already told you the goal and a boundary."
+  },
+  "burmese": {
+    "name": "Lin",
+    "face": 8,
+    "words": "The interpreter and I had trouble understanding each other.",
+    "action": "Pause and ask which language and interpreter arrangement would work better.",
+    "alternative": "Repeat the same questions more slowly.",
+    "reason": "A slower conversation cannot fix a language mismatch."
+  },
+  "khmer": {
+    "name": "Dara",
+    "face": 11,
+    "words": "I’d like my daughter here when we discuss options. I’ll sign for myself.",
+    "action": "Ask how Dara wants the daughter involved and speak directly to Dara.",
+    "alternative": "Ask the daughter to select an option before the meeting.",
+    "reason": "Support in a discussion does not transfer decision-making authority."
+  },
+  "chinese": {
+    "name": "Mei",
+    "face": 18,
+    "words": "I need the written instructions in a different format from the last ones.",
+    "action": "Ask which format and written language work, then confirm with a sample.",
+    "alternative": "Print a second copy of the existing document.",
+    "reason": "More copies leave the original barrier in place."
+  },
+  "colombian": {
+    "name": "Julián",
+    "face": 27,
+    "words": "The appointment time falls in the middle of my shift.",
+    "action": "Offer available times and confirm one that fits.",
+    "alternative": "Record a missed appointment before asking about alternatives.",
+    "reason": "Scheduling can affect access even when someone wants the service."
+  },
+  "cuban": {
+    "name": "Ana",
+    "face": 0,
+    "words": "My neighbor can help with the trip. Please call me about the results.",
+    "action": "Confirm a private contact method with Ana.",
+    "alternative": "Send all updates to the person providing the ride.",
+    "reason": "Transportation help gives no permission to share results."
+  },
+  "deaf-deafblind-hard-of-hearing": {
+    "name": "Jo",
+    "face": 28,
+    "words": "The captions helped during the presentation. I missed the discussion.",
+    "action": "Ask Jo what would make the discussion accessible and test it together.",
+    "alternative": "Email the presentation slides after the meeting.",
+    "reason": "Slides leave out what people said and the chance to respond."
+  },
+  "ecuadorian": {
+    "name": "Elena",
+    "face": 10,
+    "words": "My name on the letter doesn’t match my identification.",
+    "action": "Check how Elena wants the name recorded and review the correction process.",
+    "alternative": "Shorten the name to fit the field without checking.",
+    "reason": "A convenient abbreviation can create a second mismatch."
+  },
+  "ethiopian": {
+    "name": "Solomon",
+    "face": 7,
+    "words": "I’d like to compare the two programs with my sister this weekend.",
+    "action": "Ask what comparison would help and agree on a follow-up time.",
+    "alternative": "Pick the program closest to home immediately.",
+    "reason": "Distance may matter, but the person has asked to compare first."
+  },
+  "european-american": {
+    "name": "Helen",
+    "face": 20,
+    "words": "People keep saying we all grew up with the same traditions.",
+    "action": "Invite Helen to describe what matters to her in this decision.",
+    "alternative": "Treat the most familiar practice as the shared one.",
+    "reason": "A broad category tells you little about an individual family."
+  },
+  "filipino": {
+    "name": "Brian",
+    "face": 37,
+    "words": "I want to keep my weekend commitments when support starts.",
+    "action": "Build the schedule around the times Brian identifies as important.",
+    "alternative": "Use a standard weekday schedule without asking.",
+    "reason": "A schedule works only if it fits the commitments it is meant to support."
+  },
+  "french": {
+    "name": "Camille",
+    "face": 6,
+    "words": "I can read the form in French. I’d rather discuss it in English.",
+    "action": "Confirm the two preferences separately.",
+    "alternative": "Make every communication French because the form is in French.",
+    "reason": "Reading and conversation can require different things."
+  },
+  "guatemalan": {
+    "name": "Luis",
+    "face": 21,
+    "words": "Can you tell me what will happen to the information on this form?",
+    "action": "Explain the purpose and who has access before continuing.",
+    "alternative": "Offer to fill it in faster.",
+    "reason": "Speed does not answer a question about use of information."
+  },
+  "hmong": {
+    "name": "Mai",
+    "face": 32,
+    "words": "My uncle can explain the family schedule. I want to choose the provider.",
+    "action": "Ask Mai which schedule details to discuss together and return the choice to Mai.",
+    "alternative": "Have the uncle choose while discussing the schedule.",
+    "reason": "Knowing the schedule does not decide who chooses a provider."
+  },
+  "indian": {
+    "name": "Priya",
+    "face": 14,
+    "words": "I can attend the training if I can join the discussion remotely.",
+    "action": "Check whether remote participants can hear and contribute in real time.",
+    "alternative": "Send a recording afterward as the only option.",
+    "reason": "Watching later removes the opportunity to participate."
+  },
+  "japanese": {
+    "name": "John",
+    "face": 38,
+    "words": "I need a day to think. When do you need an answer?",
+    "action": "Explain the actual deadline and agree on a time to reconnect.",
+    "alternative": "Interpret the pause as agreement.",
+    "reason": "A request for time is not a decision."
+  },
+  "karen": {
+    "name": "Kelly",
+    "face": 39,
+    "words": "The letter arrived after the date it told me to call.",
+    "action": "Record when it arrived and check the available next steps with the responsible office.",
+    "alternative": "Assume the opportunity has ended.",
+    "reason": "The dates identify a problem. The office must verify the options."
+  },
+  "kenyan": {
+    "name": "David",
+    "face": 33,
+    "words": "I need a way to reach the same team when I call back.",
+    "action": "Give a reliable contact and agree on what happens if no one answers.",
+    "alternative": "Give only the general website address.",
+    "reason": "The request concerns continuity across calls."
+  },
+  "korean": {
+    "name": "Jin",
+    "face": 5,
+    "words": "My parent wants to hear the explanation directly.",
+    "action": "Speak to the parent and confirm their preferred communication support.",
+    "alternative": "Have Jin interpret and decide what to pass on.",
+    "reason": "The person receiving the information should have access to the explanation."
+  },
+  "lao": {
+    "name": "LaToya",
+    "face": 40,
+    "words": "I want to see how the equipment works before choosing it.",
+    "action": "Arrange a demonstration tied to the activity LaToya wants to do.",
+    "alternative": "Read the list of technical features and request a decision.",
+    "reason": "A demonstration can reveal whether the equipment fits everyday use."
+  },
+  "latino": {
+    "name": "Alex",
+    "face": 31,
+    "words": "Could the invitation say what people will be deciding?",
+    "action": "Name what participants can influence and what has already been decided.",
+    "alternative": "Promise everyone an equal say in every decision.",
+    "reason": "Participation depends on accurate expectations about authority."
+  },
+  "lebanese": {
+    "name": "Nadia",
+    "face": 34,
+    "words": "I’m comfortable talking here about scheduling, but not the details.",
+    "action": "Move the private discussion to a space Nadia chooses.",
+    "alternative": "Continue quietly in the waiting area.",
+    "reason": "Lowering your voice may leave the conversation within earshot."
+  },
+  "liberian": {
+    "name": "Thomas",
+    "face": 13,
+    "words": "The last person said someone would call. I’m still waiting.",
+    "action": "Confirm who owns the call and when Thomas can expect it.",
+    "alternative": "Promise another call without naming who will make it.",
+    "reason": "A handoff needs a responsible person and a check-back time."
+  },
+  "mexican": {
+    "name": "Luz",
+    "face": 26,
+    "words": "I’d like both households to understand the pickup plan.",
+    "action": "Ask Luz what can be shared with whom and confirm the schedule.",
+    "alternative": "Send the entire file to both households.",
+    "reason": "A pickup plan rarely requires sharing an entire record."
+  },
+  "minnesota": {
+    "name": "Pat",
+    "face": 35,
+    "words": "There’s no bus to that office from where I live.",
+    "action": "Compare available locations and remote options with Pat.",
+    "alternative": "Give directions from the nearest bus stop.",
+    "reason": "Directions from an unreachable stop do not solve the trip."
+  },
+  "native-american": {
+    "name": "Jamie",
+    "face": 16,
+    "words": "A staff member asked me to speak for a whole community.",
+    "action": "Clarify the request and refer formal questions to the appropriate Tribal relations office.",
+    "alternative": "Treat Jamie’s individual perspective as an official position.",
+    "reason": "An individual’s experience does not establish a Nation’s position."
+  },
+  "nigerian": {
+    "name": "Ada",
+    "face": 2,
+    "words": "I asked for help getting the form, not for someone to answer for me.",
+    "action": "Provide an accessible copy and ask what further support Ada wants.",
+    "alternative": "Complete the answers from an older application.",
+    "reason": "Getting a form and deciding how to respond are different tasks."
+  },
+  "oromo": {
+    "name": "Noor",
+    "face": 41,
+    "words": "The appointment worked. I still need help understanding the next letter.",
+    "action": "Arrange language support for the next written step and verify understanding.",
+    "alternative": "Close the request because the appointment went well.",
+    "reason": "Success at one step does not establish access at the next."
+  },
+  "puerto-rican": {
+    "name": "Isa",
+    "face": 15,
+    "words": "I want the new team to know what already worked for me.",
+    "action": "Ask Isa what to include in a concise handoff and confirm it together.",
+    "alternative": "Start the plan over without looking at earlier successes.",
+    "reason": "Continuity starts with what the person wants carried forward."
+  },
+  "rural": {
+    "name": "Dale",
+    "face": 25,
+    "words": "Video freezes at home. Phone calls work.",
+    "action": "Confirm whether the visit can happen by phone and arrange a backup.",
+    "alternative": "Send the same video link again.",
+    "reason": "The problem is the connection, not finding the link."
+  },
+  "russian-speaking": {
+    "name": "Vera",
+    "face": 30,
+    "words": "I’d like a different interpreter for a private appointment.",
+    "action": "Ask privately what arrangement would work and check availability.",
+    "alternative": "Ask for an explanation in front of the current interpreter.",
+    "reason": "A private request deserves a private response."
+  },
+  "salvadoran": {
+    "name": "Leo",
+    "face": 9,
+    "words": "That meeting is during school pickup.",
+    "action": "Ask which times are workable and identify who can adjust the schedule.",
+    "alternative": "Treat the scheduling conflict as a decline.",
+    "reason": "An unavailable time is not a refusal."
+  },
+  "somali": {
+    "name": "Yusuf",
+    "face": 17,
+    "words": "My name appears three ways in these records.",
+    "action": "Ask Yusuf how the name should appear and follow the correction process.",
+    "alternative": "Infer the surname from its position in the record.",
+    "reason": "A naming convention cannot settle which entry is accurate for Yusuf."
+  },
+  "thai": {
+    "name": "Nok",
+    "face": 23,
+    "words": "I want a simple way to compare what each option costs.",
+    "action": "Separate one-time and recurring costs and confirm which figures are estimates.",
+    "alternative": "Recommend the lowest initial price.",
+    "reason": "The initial price may leave out the costs that affect the choice."
+  },
+  "tribal-nations": {
+    "name": "Casey",
+    "face": 3,
+    "words": "Our planning group wants to know who may speak for a Nation.",
+    "action": "Contact the responsible Tribal relations office about the proper government-to-government process.",
+    "alternative": "Ask an individual participant to approve the plan for a Nation.",
+    "reason": "A staff meeting cannot confer authority to speak for a sovereign Nation."
+  },
+  "ukrainian": {
+    "name": "Sasha",
+    "face": 29,
+    "words": "I want to know which documents are required and which are optional.",
+    "action": "Verify the current requirements and distinguish them on the list.",
+    "alternative": "Mark every document required to avoid delays.",
+    "reason": "Adding requirements can create unnecessary barriers."
+  },
+  "vietnamese": {
+    "name": "Minh",
+    "face": 24,
+    "words": "I need a reminder I can look back at after our call.",
+    "action": "Agree on a written format and confirm what the reminder will include.",
+    "alternative": "Repeat the information at the end of the call only.",
+    "reason": "Another spoken reminder cannot be reread later."
+  }
+}

@@ -8,7 +8,7 @@ vi.mock("@/lib/db", () => ({ databaseConfigured: services.database, sql: () => s
 vi.mock("@/lib/ask/openai", () => ({ MODELS: { answer: () => "answer-model", rerank: () => "rerank-model" }, aiConfigured: services.configured, respond: services.respond }));
 vi.mock("@/lib/ask/retrieve", () => ({ retrieve: services.retrieve }));
 import { POST } from "../app/api/culture-navigator/generate/route";
-import { resetAdmissions } from "../lib/culture-navigation/limit";
+import { admit, resetAdmissions } from "../lib/culture-navigation/limit";
 
 const passage = (n: number, slug: string, title: string, kind: string, content: string, parentTitle: string | null = null) => ({ passageId: n, resourceId: `id-${n}`, slug, title, kind, tier: null, collection: null, parentTitle, sourceUrl: null, heading: "", content: `${content} `.repeat(3), score: 1, keywordRank: 1, semanticRank: null });
 const passages = [
@@ -44,8 +44,12 @@ describe("POST /api/culture-navigator/generate", () => {
     expect(data.score).toBeGreaterThanOrEqual(90);
     expect(model.calls).toEqual(["generate", "verify"]);
     // The same search Ask uses, with the reader's job family; the model Ask uses, asked for JSON with a bounded reply.
-    expect(services.retrieve).toHaveBeenCalledWith(expect.stringContaining("Community engagement and honest influence"), { limit: 16, family: "supervisors" });
+    expect(services.retrieve).toHaveBeenCalledWith(expect.stringContaining("Being clear about what community input can change"), { limit: 16, family: "supervisors" });
     expect(services.respond.mock.calls[0][0]).toMatchObject({ model: "answer-model", json: true, maxOutputTokens: 6000 });
+    const instructions = services.respond.mock.calls[0][0].instructions;
+    expect(instructions).toContain("Open the summary with a question");
+    expect(instructions).toContain("Skip labels");
+    expect(instructions).toContain("Keep the required JSON keys and reasoning values");
     expect(model.inputs[0]).toContain("Written first for: Supervisors and team leads");
     expect(model.inputs[0]).toContain("Work area to set the scene in: Supervisors");
     expect(model.inputs[0]).toContain("[3] Vietnamese Minnesotans: disability and access (href: /r/community-vietnamese--disability-and-access) (community brief)");
@@ -61,6 +65,7 @@ describe("POST /api/culture-navigator/generate", () => {
       const data = await response.json();
       expect(data.available).toBe(false);
       expect(data.error).toMatch(/not available right now/);
+      expect(data.error).toContain("practice with any situation on the list");
       expect(services.respond).not.toHaveBeenCalled(); expect(services.retrieve).not.toHaveBeenCalled();
     }
   });
@@ -94,7 +99,8 @@ describe("POST /api/culture-navigator/generate", () => {
     expect(response.status).toBe(200);
     expect(data.situation).toBeUndefined();
     expect(data.fallback).toEqual({ id: "the-quiet-listening-session", title: "The quiet listening session" });
-    expect(data.message).toMatch(/could not be prepared/);
+    // The page adds the invitation and the selected title once.
+    expect(data.message).toBe("A new situation could not be prepared.");
     expect(JSON.stringify(data)).not.toContain("Somali");
     expect(model.calls).toEqual(["generate", "generate"]);
 
@@ -125,6 +131,19 @@ describe("POST /api/culture-navigator/generate", () => {
     expect(closed.status).toBe(503); expect((await closed.json()).available).toBe(false);
   });
 
+  it("offers an immediate alternative when both places are in use", async () => {
+    const slots = [admit("10.0.1.4"), admit("10.0.1.5")];
+    try {
+      const busy = await post({ layer: "staff" });
+      expect(busy.status).toBe(429);
+      expect((await busy.json()).error).toMatch(/try again in a moment.*choose a situation/i);
+      expect(services.respond).not.toHaveBeenCalled();
+      expect(services.retrieve).not.toHaveBeenCalled();
+    } finally {
+      for (const slot of slots) if (slot.ok) slot.release();
+    }
+  });
+
   it("reads a requested community brief directly and reports a failure in the application's voice", async () => {
     services.rows.mockResolvedValueOnce([{ slug: "community-karen--disability-and-access", title: "disability and access", kind: "community_section", parent_title: "Karen Minnesotans", heading: "", content: "Ask the interpreter and the person which words they use, and do not assume that a written translation will be read." }]);
     const model = useModel([goodCandidate()]);
@@ -133,7 +152,7 @@ describe("POST /api/culture-navigator/generate", () => {
     services.retrieve.mockRejectedValue(new Error("database is down"));
     const failed = await post({ layer: "staff" }, { "x-real-ip": "10.0.0.4" });
     expect(failed.status).toBe(502);
-    expect((await failed.json()).error).toMatch(/could not be created/);
+    expect((await failed.json()).error).toMatch(/could not be created.*Try again or choose a situation/);
     // The slot is released after a failure, so the next request is admitted.
     services.retrieve.mockResolvedValue({ passages, usedEmbedding: false });
     expect((await post({ layer: "staff" }, { "x-real-ip": "10.0.0.5" })).status).toBe(200);

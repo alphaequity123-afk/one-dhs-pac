@@ -34,7 +34,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Somali Minnesota",
     anchor: "Naming conventions, and interpreters",
     situation:
-      "Illustrative situation: You are preparing a benefits review appointment. The file shows three names and no family name in the field your form calls \"last name\". A colleague tells you that the second name is always the father's, so you should file it as the surname and move on. The appointment is in ten minutes.",
+      "Consider this fictional example. You are preparing a benefits review appointment. The file shows three names and no family name in the field your form calls \"last name\". A colleague tells you that the second name is always the father's, so you should file it as the surname and move on. The appointment is in ten minutes.",
     choices: [
       {
         text: "File the second name as the surname, as your colleague described.",
@@ -74,7 +74,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Hmong Minnesota",
     anchor: "Family, and who takes part in a decision",
     situation:
-      "Illustrative situation: You are arranging support planning for an older adult. Four family members arrive with the person and expect to be in the room. Your meeting template has one line for \"client\" and one for \"authorized representative\". You remember a course saying that decisions are often made with family rather than alone.",
+      "Consider this fictional example. You are arranging support planning for an older adult. Four family members arrive with the person and expect to be in the room. Your meeting template has one line for \"client\" and one for \"authorized representative\". You remember a course saying that decisions are often made with family rather than alone.",
     choices: [
       {
         text: "Explain that the meeting is for the person and their authorized representative, and ask the others to wait.",
@@ -114,7 +114,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Karen Minnesota",
     anchor: "History, displacement and trust in services",
     situation:
-      "Illustrative situation: A family you are working with has missed two appointments and has not returned calls from the office. Your colleague suggests closing the case for non-engagement. You know from the course that many Karen families came to Minnesota after long periods in camps, and that contact from officials has not always been safe.",
+      "Consider this fictional example. A family you are working with has missed two appointments and has not returned calls from the office. Your colleague suggests closing the case for non-engagement. You know from the course that many Karen families came to Minnesota after long periods in camps, and that contact from officials has not always been safe.",
     choices: [
       {
         text: "Close the case for non-engagement, as the procedure allows.",
@@ -154,7 +154,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Oromo Minnesota",
     anchor: "Language variation, and interpreters",
     situation:
-      "Illustrative situation: You book an interpreter for a home visit. The scheduling system offers \"Ethiopian\" as a language. The person's file says they speak Oromo. A colleague says to book Amharic because it is the official language and the interpreter will manage.",
+      "Consider this fictional example. You book an interpreter for a home visit. The scheduling system offers \"Ethiopian\" as a language. The person's file says they speak Oromo. A colleague says to book Amharic because it is the official language and the interpreter will manage.",
     choices: [
       {
         text: "Book Amharic, since the interpreter will manage.",
@@ -194,7 +194,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Korean Minnesota",
     anchor: "Foundational events, and assumptions about who is in a family",
     situation:
-      "Illustrative situation: You are completing a family history section with a Korean American client in her fifties. She says she was adopted and raised in a small Minnesota town, and that she does not have the medical history your form asks for. The form will not submit without it, and you have another appointment in fifteen minutes.",
+      "Consider this fictional example. You are completing a family history section with a Korean American client in her fifties. She says she was adopted and raised in a small Minnesota town, and that she does not have the medical history your form asks for. The form will not submit without it, and you have another appointment in fifteen minutes.",
     choices: [
       {
         text: "Enter \"unknown\" and move on, since the form needs something.",
@@ -234,7 +234,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Mexican Minnesota",
     anchor: "Language variation, and what a name tells you",
     situation:
-      "Illustrative situation: A new referral arrives with a Spanish surname. You book a Spanish interpreter and prepare the Spanish version of the notice. When you meet, the person speaks English with you throughout and asks why an interpreter is in the room.",
+      "Consider this fictional example. A new referral arrives with a Spanish surname. You book a Spanish interpreter and prepare the Spanish version of the notice. When you meet, the person speaks English with you throughout and asks why an interpreter is in the room.",
     choices: [
       {
         text: "Explain that it is standard for Spanish-surnamed clients, so nothing is missed.",
@@ -274,7 +274,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Rural Minnesota (place, not a race)",
     anchor: "Place as a condition of access, not a culture",
     situation:
-      "Illustrative situation: A person lives 40 miles from the nearest office. Your service requires two in-person appointments three weeks apart. He misses the second. The note on file reads \"appears unmotivated\". You know the course treats rural as a place with conditions, not a culture with traits.",
+      "Consider this fictional example. A person lives 40 miles from the nearest office. Your service requires two in-person appointments three weeks apart. He misses the second. The note on file reads \"appears unmotivated\". You know the course treats rural as a place with conditions, not a culture with traits.",
     choices: [
       {
         text: "Accept the note and offer motivational support alongside the service.",
@@ -314,7 +314,7 @@ export const COMMUNITY_PRACTICES: PracticeMoment[] = [
     subject: "Ukrainian Minnesota",
     anchor: "Dates of significance, and recent arrival",
     situation:
-      "Illustrative situation: You are planning a community information session. A colleague suggests a date and adds that it would be a good chance to acknowledge the war, and to ask attendees to share their experiences so staff understand better. Your Culture Calendar shows an observance that week.",
+      "Consider this fictional example. You are planning a community information session. A colleague suggests a date and adds that it would be a good chance to acknowledge the war, and to ask attendees to share their experiences so staff understand better. Your Culture Calendar shows an observance that week.",
     choices: [
       {
         text: "Go ahead as suggested: mark the date and invite people to share their experiences.",

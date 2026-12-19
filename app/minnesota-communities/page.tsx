@@ -23,10 +23,9 @@ export default async function CommunitiesPage({ searchParams }: { searchParams: 
     {NATIVE_DEFERENCE_COMMUNITY_IDS.includes(entry.id) ? <span className="meta"> (we defer to the Office of Indian Affairs and the Department of Human Services offices that handle Tribal relations and consultation)</span> : null}
   </li>)}</ul>;
   return <div className="shell">
-    <p className="eyebrow">People, place, and perspective</p>
     <h1>Minnesota Communities</h1>
-    <p className="reading">Minnesota’s communities carry long histories, real contributions and everyday experiences that shape how people meet public services. These briefs offer that context so you can ask better questions and plan for access, never to describe any one person.</p>
-    <p className="notice"><strong>Privacy:</strong> These briefs can help you prepare for work with Minnesota communities, but they do not describe any one person. Please leave case details and personal identifiers out of your notes.</p>
+    <p className="reading">If you’re planning a meeting or reaching out about a service, what would you like to understand first? These briefs offer history and local context to help you prepare questions. Ask each person what matters to them.</p>
+    <p className="notice">Please leave names, identifying information and case details out of your notes.</p>
     <form method="get" role="search" className="learning-search">
       <label htmlFor="community-query">Find a community</label>
       <div><input id="community-query" type="search" name="q" defaultValue={query} /> <button type="submit" className="button">Search</button> {normalized ? <Link href="/minnesota-communities">Clear search</Link> : null}</div>

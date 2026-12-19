@@ -4,12 +4,12 @@
  */
 export type Layer = "staff" | "supervisors" | "management";
 export const LAYERS: { id: Layer; title: string; scope: string }[] = [
-  { id: "staff", title: "General staff", scope: "Describe the effect on your work, ask useful questions, and identify support you need." },
-  { id: "supervisors", title: "Supervisors and team leads", scope: "Support your team, clarify competing expectations, and seek decisions beyond your authority. Team leads may not have personnel authority." },
-  { id: "management", title: "Managers and directors", scope: "Examine the conditions your decisions create, make resource tradeoffs explicit, and respond to staff and supervisory input." },
+  { id: "staff", title: "General staff", scope: "What have you noticed? Think about what you could try yourself and where a colleague’s support would help." },
+  { id: "supervisors", title: "Supervisors and team leads", scope: "What would make the work easier for your team? Consider what you can change and what needs a manager’s approval." },
+  { id: "management", title: "Managers and directors", scope: "How might your decision affect the people doing the work? Consider whose input you still need and what you could make time for." },
 ];
 
-/** The kind of reasoning a coaching step uses (owner, 2026-12-04). Shown as a plain-language label, never as a grade. */
+/** The kind of reasoning a coaching step uses (owner, 2026-12-04). Retained for editorial checks, never shown as a rating. */
 export type Reasoning = "deductive" | "inductive" | "abductive";
 export const REASONING: Record<Reasoning, { label: string; explanation: string }> = {
   deductive: { label: "Follows from something stated", explanation: "This rests on a requirement, role or source named in the scene. Check that it applies to the case in front of you." },
@@ -30,14 +30,14 @@ export const SKILLS = [
   { id: "asking", title: "Asking instead of assuming", theme: "people" },
   { id: "understanding", title: "Checking understanding", theme: "people" },
   { id: "interpreters", title: "Working with interpreters", theme: "people" },
-  { id: "person-served", title: "Hearing from the person served", theme: "people" },
+  { id: "person-served", title: "Making room for the person’s own voice", theme: "people" },
   { id: "silence", title: "Interpreting silence", theme: "team" },
-  { id: "feedback", title: "Giving and receiving feedback across styles", theme: "team" },
+  { id: "feedback", title: "Giving and receiving feedback across communication styles", theme: "team" },
   { id: "repair", title: "Repairing a working relationship", theme: "team" },
-  { id: "engagement", title: "Community engagement and honest influence", theme: "community" },
+  { id: "engagement", title: "Being clear about what community input can change", theme: "community" },
   { id: "partners", title: "Working with community partners", theme: "community" },
-  { id: "workload", title: "Workload, access and priorities", theme: "organization" },
-  { id: "evidence", title: "Evidence before conclusions", theme: "organization" },
+  { id: "workload", title: "Protecting access when priorities compete", theme: "organization" },
+  { id: "evidence", title: "Checking the facts before drawing conclusions", theme: "organization" },
 ] as const satisfies ReadonlyArray<{ id: string; title: string; theme: Theme }>;
 export type SkillId = (typeof SKILLS)[number]["id"];
 export const skillById = (id: string | undefined) => SKILLS.find(s => s.id === id);
@@ -54,6 +54,8 @@ export type Situation = {
   /** The same moment with a different person or condition, shown after the last moment and before reflection. */
   variation: string; resources: { title: string; href: string }[];
   theme?: Theme; setting?: string; interpret?: Interpret; briefs?: Brief[]; reflect?: string;
+  /** Paired private practice. A path is the perspective in the case, independent of the learner’s job. */
+  equityPath?: "staff" | "leadership";
   /** Limits a situation to the applications whose work it fits. Absent means both. */
   units?: ("dsd" | "dhs")[];
   /** Written on request and checked automatically; not reviewed by a person. */

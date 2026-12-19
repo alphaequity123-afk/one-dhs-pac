@@ -57,7 +57,7 @@ describe("every written practice", () => {
 
   it.each(ALL.map(p => [p.id, p] as const))("%s says the situation is illustrative", (_id, practice) => {
     // The program never presents an invented situation as a real person's case.
-    expect(practice.situation).toMatch(/^Illustrative situation:/);
+    expect(practice.situation).toMatch(/^Consider this fictional example\./);
   });
 
   it.each(ALL.map(p => [p.id, p] as const))("%s offers a move that asks the person", (_id, practice) => {

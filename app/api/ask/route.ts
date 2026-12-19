@@ -5,7 +5,7 @@ import { ask, type AskProgress } from "@/lib/ask/ask";
 import { currentUnit } from "@/lib/unit";
 import { policyNavigation } from "@/lib/ask/policy-navigation";
 import { databaseConfigured } from "@/lib/db";
-import { familyFromCookieHeader } from "@/lib/workforce/family";
+import { parseFamily, familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
 import { moduleById } from "@/lib/leadership/development/modules";
 
@@ -16,6 +16,9 @@ export const maxDuration = 300;
 // the program sources and the answer.
 const MAX_ATTACHMENT_CHARACTERS = 4_800_000;
 const Body = z.object({
+  family: z.string().max(70).optional(),
+  program: z.string().trim().max(100).regex(/^[^\u0000-\u001f\u007f]*$/u).optional(),
+  decisionId: z.string().max(60).optional(),
   learningTopic: z.string().max(100).refine(value => ["tone-policing", "intercultural-communication", "community-intersectionality", "organizational-culture-dsd"].includes(value) || Boolean(lessonForTopic(value)), "Unknown learning topic").optional(),
   leadershipModule: z.string().max(100).refine(id => Boolean(moduleById(id)), "Unknown leadership module").optional(),
   question: z.string().trim().min(2).max(2000),
@@ -48,13 +51,19 @@ async function readBody(request: Request): Promise<unknown> {
 }
 
 export async function POST(request: Request) {
-  if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
+  if (!databaseConfigured()) return NextResponse.json({ error: "Ask isn’t available right now. You can browse the Library or try again later." }, { status: 503 });
   const parsed = Body.safeParse(await readBody(request));
-  if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
+  if (!parsed.success) {
+    const field = parsed.error.issues[0]?.path[0];
+    const error = field === "question" ? "Please keep your question between 2 and 2,000 characters."
+      : field === "attachment" ? "Ask couldn’t use that attachment. Try a shorter file with readable text."
+      : "Ask couldn’t read the request. Try sending just your question.";
+    return NextResponse.json({ error }, { status: 400 });
+  }
   const navigation = policyNavigation(parsed.data.question, parsed.data.history.at(-1)?.question, currentUnit().id);
   const links = navigation.length ? { navigation } : {};
   // The selected family informs source ordering and tentative work context; it does not establish authority.
-  const family = familyFromCookieHeader(request.headers.get("cookie"));
+  const family = parsed.data.family === undefined ? familyFromCookieHeader(request.headers.get("cookie")) : parseFamily(parsed.data.family);
   const area = areaFromCookieHeader(request.headers.get("cookie"));
 
   // A page that asks for it gets the answer line by line as it is written; anything else gets one finished reply.
@@ -65,11 +74,11 @@ export async function POST(request: Request) {
         let open = true;
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
-          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
+          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, program: parsed.data.program, decisionId: parsed.data.decisionId, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
           send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
         } catch (error) {
           console.error("ask failed", error);
-          send({ type: "error", error: "An answer could not be completed. Please try again." });
+          send({ type: "error", error: "Ask couldn’t finish the answer. Please try again in a moment." });
         } finally { open = false; try { controller.close(); } catch { /* already closed */ } }
       },
     });
@@ -77,10 +86,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
+    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, program: parsed.data.program, decisionId: parsed.data.decisionId, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
     return NextResponse.json({ ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
   } catch (error) {
     console.error("ask failed", error);
-    return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });
+    return NextResponse.json({ error: "Ask couldn’t finish the answer. Please try again in a moment." }, { status: 502 });
   }
 }

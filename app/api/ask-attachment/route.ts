@@ -33,23 +33,23 @@ function sameOrigin(request: NextRequest): boolean {
 }
 
 export async function POST(request: NextRequest) {
-  if (!sameOrigin(request)) return json({ error: "Attach documents from the Ask page." }, 403);
-  if (!allowed(request)) return json({ error: "Several documents were attached in a short time. Please wait a few minutes and try again." }, 429);
+  if (!sameOrigin(request)) return json({ error: "Open Ask or the document review page to attach a file." }, 403);
+  if (!allowed(request)) return json({ error: "Please wait a few minutes before attaching another document." }, 429);
   const declared = Number(request.headers.get("content-length") ?? 0);
   if (declared > MAX_BYTES + 64 * 1024) return json({ error: "Choose a document no larger than 20 MB." }, 413);
-  if (active >= 4) return json({ error: "Other documents are being read right now. Please attach the file again in a moment." }, 429);
+  if (active >= 4) return json({ error: "Ask is busy reading other files. Try attaching your document again in a moment." }, 429);
   active++;
   try {
     const form = await request.formData().catch(() => null);
     const file = form?.get("file");
     if (!(file instanceof File)) return json({ error: "Choose a document to attach." }, 400);
-    if (!file.size || file.size > MAX_BYTES) return json({ error: "Choose a nonempty document no larger than 20 MB." }, 413);
+    if (!file.size || file.size > MAX_BYTES) return json({ error: "Choose a document with text, up to 20 MB." }, 413);
     const name = (file.name.split(/[\\/]/).pop() ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 200);
     const source = await readAttachment(name, new Uint8Array(await file.arrayBuffer()));
     return json({ source: { title: source.title, text: source.text }, ...(source.note ? { note: source.note } : {}) });
   } catch (error) {
     if (error instanceof AttachmentError) return json({ error: error.message }, error.status);
     console.error("ask attachment could not be read", error instanceof Error ? error.message : error);
-    return json({ error: "This file could not be read. Try saving it again, or as a PDF, and attach it once more." }, 422);
+    return json({ error: "Ask couldn’t read this file. Try attaching a fresh copy or a PDF with selectable text." }, 422);
   } finally { active--; }
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useCourseHeading } from "@/components/course-flow";
 import { useEffect, useId, useState } from "react";
 import Image from "next/image";
 type Choice = { label: string; feedback: string };
@@ -15,20 +16,20 @@ type Decision = {
 export default function Practice({
   course,
   guide,
-  guideNumber,
 }: {
   course: Decision;
   guide: { src: string; name: string };
   guideNumber: number;
 }) {
   const id = useId();
+  const remember = useCourseHeading(5, id, "Try the decision");
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const [selected, setSelected] = useState("");
   const [submitted, setSubmitted] = useState<number | null>(null);
   const [revised, setRevised] = useState(false);
   return (
-    <section className="leadership-section lo-practice" aria-labelledby={id}>
+    <section className="leadership-section lo-practice" aria-labelledby={id} onFocus={remember}>
       <h2 id={id}>Try the decision</h2>
       <form
         onSubmit={(e) => {
@@ -56,7 +57,7 @@ export default function Practice({
           ))}
         </fieldset>
         <button className="button" type="submit" disabled={!ready}>
-          See the consequence
+          See what might happen
         </button>
       </form>
       <noscript>
@@ -73,20 +74,20 @@ export default function Practice({
       <div aria-live="polite">
         {submitted !== null && (
           <div className="choice-response">
-            <h3>What follows from that choice</h3>
+
             <p>{course.choices[submitted].feedback}</p>
           </div>
         )}
       </div>
       {submitted !== null && (
         <>
-          <h3>Another perspective</h3>
+          <h3>How might someone else see it?</h3>
           <p>{course.perspective}</p>
           <aside className="lo-guide">
             <Image src={guide.src} alt="" width={145} height={180} />
             <div>
               <p className="lo-kicker">
-                Guide {guideNumber} · {guide.name}
+                {guide.name}
               </p>
               <p>{course.reconsider}</p>
             </div>
@@ -98,19 +99,19 @@ export default function Practice({
             rows={3}
           />
           <p id={id + "-privacy"} className="lo-fine">
-            Use a fictional example.
+            You can use the fictional example and leave out personal details.
           </p>
           <button
             type="button"
             className="button"
             onClick={() => setRevised(true)}
           >
-            Consider a follow-up
+            What could I check next?
           </button>
           <div aria-live="polite">
             {revised && (
               <div className="choice-response">
-                <h3>What to look for next</h3>
+
                 <p>{course.followup}</p>
               </div>
             )}
@@ -119,7 +120,7 @@ export default function Practice({
       )}
       <details className="lo-transfer">
         <summary>Apply this to your work</summary>
-        <h3>Reflect</h3>
+
         <p>{course.reflection}</p>
         <h3>Try a small change</h3>
         <p>{course.transfer}</p>
@@ -134,7 +135,7 @@ export default function Practice({
           <summary>Write a SMART goal</summary>
           <p>
             Make the next step specific, measurable, achievable, relevant, and
-            time-bound. Complete this sentence in your own words: “By ___, I
+            time-bound. You might begin with “By ___, I
             will try ___ with ___. We will check ___ together on ___.”
           </p>
         </details>

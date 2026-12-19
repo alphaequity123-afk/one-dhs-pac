@@ -11,11 +11,10 @@ export function WorkedExample({ library = [] }: { library?: LibraryLink[] }) {
   const plain = library.find(item => item.id === "ja-plain-language");
   const language = library.find(item => item.id === "ja-language-access-checklist");
   return <section id="worked-example" className={styles.section} aria-labelledby="worked-example-title">
-    <p className={styles.eyebrow}>An optional worked example</p>
-    <h2 id="worked-example-title">See how a useful analysis takes shape</h2>
-    <p className={styles.intro}>See how a team could review a Community First Services and Supports (CFSS) notice, then try the approach with a different decision. The example comes from the Disability Services Division.</p>
+    <h2 id="worked-example-title">Would someone know what to do after reading this notice?</h2>
+    <p className={styles.intro}>Follow a Disability Services Division team as they consider a Community First Services and Supports (CFSS) notice. Which questions would you ask about a notice you work with?</p>
     <div className="media-panel"><h3>{example.title}</h3><EquityVideo video={EQUITY_VIDEOS.workedExample} /></div>
-    <p className={styles.note}>Use these five questions to build confidence alongside the Equity Analysis Toolkit training. For an actual review, follow the official toolkit and the approval steps that apply to your work.</p>
+    <p className={styles.note}>Try these five questions alongside the Equity Analysis Toolkit training. For an actual review, follow the official toolkit and the approval steps that apply to your work.</p>
     <details className={styles.example}>
       <summary>Read the completed example</summary>
       <p className={styles.exampleIntro}>This example shows how a notice review could begin. The notes raise questions for the team to explore; they are not findings about CFSS participants or an approved decision.</p>
@@ -24,7 +23,7 @@ export function WorkedExample({ library = [] }: { library?: LibraryLink[] }) {
           <h3>{field.label}</h3>
           <p className={styles.startingPoint}><span>Starting point:</span> “{field.weakResponse}”</p>
           <blockquote>{field.fieldResponse}</blockquote>
-          <p className={styles.reason}><strong>Why this is more useful:</strong> {field.reasoning}</p>
+          <p className={styles.reason}>{field.reasoning}</p>
         </li>)}
       </ol>
       <p className={styles.synthesis}>Together, these notes can inform an equity impact statement. Evidence and engagement are still needed. Check alignment with current guidance, assign responsibility, and plan the resources needed to sustain the change.</p>

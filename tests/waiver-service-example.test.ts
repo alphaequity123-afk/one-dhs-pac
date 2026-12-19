@@ -25,7 +25,9 @@ describe('fictional waiver service-access walkthrough', () => {
     expect(html).toContain('____');
     expect(html).toContain('Keep the work private');
     expect(html).toContain('do not determine a person');
-    expect(html).toContain('Suggested roles to agree locally');
+    expect(html).toContain('The roles below are suggestions');
+    expect(html).toContain('Agree with your team on who can take each step');
+    expect(html).toContain('A service-process lead and data analyst');
   });
   it('opens tools in the current workspace on a normal click and preserves modified-click navigation', () => {
     const onChoose=vi.fn(); const a=links(WaiverServiceExample({onChoose}))[0];

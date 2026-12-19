@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage } from "./use-workspace-storage";
 import { useEffect, useState } from "react";
 import { JOB_FAMILY_IDS } from "../lib/workforce/matrix";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -14,6 +15,7 @@ export function validTrail(value: unknown, titles: Record<string, string>): Lear
 }
 /** Remember only the selected learning path and role within this browser tab. */
 export function useLearningTrail(titles: Record<string, string>) {
+  const storage = useWorkspaceStorage("session");
   const pathname = usePathname();
   const params = useSearchParams();
   const query = params.toString();
@@ -23,18 +25,18 @@ export function useLearningTrail(titles: Record<string, string>) {
   useEffect(() => {
     if (restart) {
       setSaved(null);
-      try { sessionStorage.removeItem(KEY); } catch { /* Navigation works when storage is unavailable. */ }
+      try { storage.removeItem(KEY); } catch { /* Navigation works when storage is unavailable. */ }
       return;
     }
     if (explicit) {
       setSaved(explicit);
-      try { sessionStorage.setItem(KEY, JSON.stringify(explicit)); } catch { /* The explicit URL still provides a return link. */ }
+      try { storage.setItem(KEY, JSON.stringify(explicit)); } catch { /* The explicit URL still provides a return link. */ }
     } else {
-      try { setSaved(validTrail(JSON.parse(sessionStorage.getItem(KEY) || "null"), titles)); } catch { setSaved(null); }
+      try { setSaved(validTrail(JSON.parse(storage.getItem(KEY) || "null"), titles)); } catch { setSaved(null); }
     }
     // The URL is the source for explicit context; titles are a static registry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, query]);
+  }, [pathname, query, storage]);
   return restart ? null : explicit || saved;
 }
 export function trailHref(trail: LearningTrail) {

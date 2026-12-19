@@ -14,9 +14,8 @@ export default function PlainLanguagePage() {
   return <div className="shell planner-page">
     <p className="crumbs">{unit.id === "dsd" ? <Link href="/practice/disability">Practice</Link> : <Link href="/learn">Learn</Link>}</p>
     <header className="planner-head">
-      <p className="eyebrow">Try it</p>
       <h1>Rewrite it in plain language</h1>
-      <p className="planner-lede">A notice only works if people can understand it and act on it. Rewrite each sentence from a fictional notice, watch the checks as you type, then compare your version with a stronger one.</p>
+      <p className="planner-lede">Imagine opening this notice and wondering what to do next. Try rewriting a sentence, then compare your wording with another way to say it.</p>
     </header>
     <PlainLanguageRewrite items={rewriteItems(unit.id)} />
   </div>;

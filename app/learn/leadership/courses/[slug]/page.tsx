@@ -1,3 +1,5 @@
+import { CourseFlow } from "@/components/course-flow";
+import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -61,14 +63,14 @@ export default async function CoursePage({ params }: Props) {
     followup,
   } = c;
   return (
-    <>
+    <CourseFlow key={c.id} title={c.title}>
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/learn">Learn</Link> ›{" "}
         <Link href={root}>Leadership courses</Link> › Course
       </nav>
       <header className="lo-course-heading">
         <div>
-          <p className="lo-kicker">{c.theme}</p>
+
           <h1>{c.title}</h1>
           <p className="lo-intro">{c.objective.replace(/[.!?]$/, "")}.</p>
           <a href="#situation">Try the case</a>
@@ -85,6 +87,7 @@ export default async function CoursePage({ params }: Props) {
           />
         )}
       </header>
+      <InPractice key={c.id} subject={c.title} context="leadership" objective={c.objective} />
       <div className="lo-reading">
         <section>
           <h2>What you’ll practice</h2>
@@ -117,13 +120,13 @@ export default async function CoursePage({ params }: Props) {
           ))}
         </section>
         <section aria-labelledby="situation" className="lo-band">
-          <h2 id="situation">A decision at work</h2>
-          <p className="lo-fine">Fictional practice scenario</p>
+          <h2 id="situation">A fictional decision at work</h2>
           <p>{c.scenario}</p>
           {canPlay(audio) && (
             <>
               <h3>Listen to the case</h3>
               <Listen
+                section={2}
                 title={"Listen to the case for " + c.title}
                 src={audio + "/audio.mp3"}
                 captions={audio + "/captions.vtt"}
@@ -151,9 +154,7 @@ export default async function CoursePage({ params }: Props) {
         <details className="lo-lesson">
           <summary>Consider your role in this decision</summary>
           <p>
-            If you lead without formal authority, identify the evidence you can
-            bring and who can act on it. If you supervise others, consider who
-            relies on your decision and how they can challenge it.
+            If someone else has the final say, what could you bring to their attention? If you supervise others, how could someone on your team question your decision safely?
           </p>
           <ul className="leadership-links">
             {families
@@ -175,6 +176,7 @@ export default async function CoursePage({ params }: Props) {
             </p>
             <Listen
               available={existsSync(join(process.cwd(), "public/learning-media/leading-others/podcasts", podcast.id + ".mp3")) && existsSync(join(process.cwd(), "public/learning-media/leading-others/podcasts", podcast.id + ".vtt"))}
+              section={3}
               title={podcast.title}
               src={
                 "/learning-media/leading-others/podcasts/" + podcast.id + ".mp3"
@@ -219,6 +221,6 @@ export default async function CoursePage({ params }: Props) {
           </ul>
         </section>
       </div>
-    </>
+    </CourseFlow>
   );
 }

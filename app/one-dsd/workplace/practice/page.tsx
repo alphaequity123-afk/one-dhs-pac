@@ -6,13 +6,13 @@ export const metadata = { title: "Equity in everyday workplace practice" };
 export default function EverydayWorkplace() {
   return <div className="shell workplace-page">
     <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Everyday practice</nav>
-    <h1>Bring an equity-centered mindset to the work in front of you</h1>
-    <p className="reading">Start with a situation you are facing. You do not need to wait for a course or a consultant to examine an assumption, ask a useful question or propose a more usable approach. Keep the responsibilities and decisions that belong to others clear.</p>
-    <p className="reading">A shared purpose does not mean everyone experiences a practice in the same way. Notice the difference, seek its meaning with the people affected, adapt where appropriate, and learn from what happens. These are work supports, not a test of a person's cultural orientation.</p>
+    <h1>Equity in everyday work</h1>
+    <p className="reading">Think of a recent meeting, hiring decision or conversation with a colleague. What seemed clear to you that someone else might have experienced differently?</p>
+    <p className="reading">Use a situation below to consider what you could ask, what you can change and where you need someone else’s help. These examples are for practice. They don’t assess anyone’s cultural orientation.</p>
     <nav aria-label="Choose a work situation"><ul>{EVERYDAY_PRACTICE.map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}{WORKPLACE_PRACTICES.filter(m => !EVERYDAY_PRACTICE.some(s => s.id === m.id)).map(m => <li key={m.id}><a href={`#${m.id}`}>{m.subject}</a></li>)}</ul></nav>
     {EVERYDAY_PRACTICE.map(s => <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} style={{ marginBlock: "2rem", maxWidth: "75ch" }}>
-      <h2 id={`${s.id}-title`}>{s.title}</h2><p>{s.moment}</p><p><strong>An assumption to examine:</strong> {s.assumption}</p>
-      <dl><dt><strong>Notice</strong></dt><dd>{s.notice}</dd><dt><strong>Ask and understand</strong></dt><dd>{s.ask}</dd><dt><strong>Adapt the practice</strong></dt><dd>{s.adapt}</dd><dt><strong>Review the effect</strong></dt><dd>{s.review}</dd></dl>
+      <h2 id={`${s.id}-title`}>{s.title}</h2><p>{s.moment}</p><p>It’s easy to think, “{s.assumption}”</p>
+      <p>{s.notice}</p><p><strong>{s.ask}</strong></p><p>{s.adapt}</p><p>{s.review}</p>
       <details><summary>When you lead or coordinate the work</summary><p>{s.leader}</p></details>
       {workplacePracticeFor(s.id) ? <PracticeMoment moment={workplacePracticeFor(s.id)!} skill={WORKPLACE_PRACTICE_SKILL} /> : null}
       <p><Link href={`/ask?q=${encodeURIComponent(`Help me ${s.title.toLowerCase()} using a fictional example. Consider different perspectives, practical adaptations and how to learn whether they help. Do not assume my authority or anyone's needs from identity.`)}`}>Work through this with Ask</Link> · <Link href={`/r/${s.resource}`}>Explore the connected resource</Link></p>

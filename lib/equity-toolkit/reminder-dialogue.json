@@ -1,0 +1,70 @@
+{
+  "intro": [
+    "A team wants to replace mailed appointment reminders with texts.",
+    "Alex works changing shifts. He shares a phone with Elena, who prefers written information in Spanish.",
+    "Gary, before we choose a response, what would you ask?"
+  ],
+  "gary": [
+    "I’d ask each of them what works.",
+    "Alex might see the text right away.",
+    "Can Elena read it in Spanish and in time to act?",
+    "Their answers should shape the decision while the options are still open."
+  ],
+  "choice": [
+    "Thanks, Gary. I’ll choose the second response.",
+    "It defines the decision, its limits, and who can approve a change.",
+    "That gives Alex and Elena a say before the team picks a method."
+  ],
+  "result": [
+    "Notice what changed. The team can now ask when Alex can check his phone privately and how Elena wants to get reminders.",
+    "Now it’s your turn. Choose “Try the next decision” when you’re ready."
+  ],
+  "evidence": [
+    "The record says the text reached Alex’s phone.",
+    "What would help you find out whether Elena could use the reminder in time?",
+    "Choose a response."
+  ],
+  "evidenceA": [
+    "We know the text reached the phone.",
+    "What could help us find out whether Elena could use it? Try another response."
+  ],
+  "evidenceB": [
+    "Staff can tell us where people often get stuck.",
+    "Which option also gives people a chance to describe their own needs?"
+  ],
+  "evidenceC": [
+    "You’ve paired delivery records with people’s experiences.",
+    "Whose voice might still be missing? When you’re ready, compare the options."
+  ],
+  "compare": [
+    "Try two ways to send a reminder. Start with any one.",
+    "Who would it help, and who might it leave out?"
+  ],
+  "optionA": [
+    "A text could reach Alex during a break.",
+    "What happens if Elena needs the reminder while Alex has the phone?"
+  ],
+  "optionB": [
+    "A letter might give someone more privacy.",
+    "What if the mail arrives after the appointment?"
+  ],
+  "optionC": [
+    "Offering a choice can help, but someone has to record and honor it.",
+    "How would staff know when a preference changes?"
+  ],
+  "apply": [
+    "Try this one on your own. The system saves one reminder preference for an entire household.",
+    "What would you change, and how would you know it worked?",
+    "Think it through before you open the example."
+  ],
+  "reflection": [
+    "I’d ask Alex and Elena separately what works for them.",
+    "Alex might choose texts. Elena might want a written reminder in Spanish.",
+    "Before the next appointment, I’d check whether each of them could act on the reminder."
+  ],
+  "finish": [
+    "In your own work, look for a step that tells you a message was sent.",
+    "What would tell you the person could use it?",
+    "Try the full practice when you’re ready."
+  ]
+}

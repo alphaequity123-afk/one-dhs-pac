@@ -1,0 +1,57 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  align-items: center;
+  margin-block: .75rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.actions a:not(:global(.button)) {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.tools {
+  max-width: 46rem;
+  margin-block: .5rem;
+}
+
+.tools summary {
+  cursor: pointer;
+  padding-block: .6rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.target {
+  scroll-margin-block-start: 5rem;
+}
+
+.conversation {
+  max-width: 48rem;
+  scroll-margin-block-start: 2rem;
+}
+.conversation > section {
+  border: 1px solid #cbd8e3;
+  border-top: 4px solid #003865;
+  background: var(--sheen-face, white);
+  border-radius: .5rem;
+  margin-block: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.actions a:focus-visible,
+.tools summary:focus-visible,
+.target:focus-visible {
+  outline: 3px solid var(--navy, #003865);
+  outline-offset: 4px;
+}

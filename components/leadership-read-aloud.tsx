@@ -41,7 +41,7 @@ export function LeadershipReadAloud({ text }: { text: string }) {
   function stop() { speaker.current?.stop(); setState("Stopped"); }
 
   return <div>
-    <p>Hear the core teaching read aloud. The text below is the same teaching.</p>
+    <p>You can listen or read along below.</p>
     <div className="development-actions development-voice">
       <button type="button" onClick={play}>Listen</button>
       <button type="button" disabled={state !== "Reading" && state !== "Paused"} onClick={pauseOrResume}>{state === "Paused" ? "Resume" : "Pause"}</button>

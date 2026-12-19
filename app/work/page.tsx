@@ -1,3 +1,4 @@
+import { thumbnail } from "@/lib/learning/thumbnail";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { byUnit, currentUnit } from "@/lib/unit";
@@ -19,7 +20,7 @@ export const dynamic = "force-dynamic";
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ family?: string | string[] }> }) {
   if (!databaseConfigured()) return <Unavailable what="Your work" />;
   const [{ family: asked }, jar] = await Promise.all([searchParams, cookies()]);
-  const family = parseFamily(typeof asked === "string" ? asked : undefined) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
+  const family = typeof asked === "string" ? parseFamily(asked) : parseFamily(jar.get(FAMILY_COOKIE)?.value);
   const info = JOB_FAMILIES.find(f => f.id === family);
   const area = parseArea(jar.get(AREA_COOKIE)?.value);
   const equityFocus = currentUnit().id === "dsd";
@@ -33,25 +34,25 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
     });
 
   return <div className="shell work-page">
-    <PageBand title={"Your work"} lead="Find learning connected to the role you hold." image="/images/leadership-development/leadership-working-session.png"><p className="reading">{byUnit({ dhs: "Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.", dsd: "People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold." })}</p></PageBand>
-    <p><Link href="/understanding-into-action">Understanding into Action</Link> — Apply cultural understanding to decisions and interactions in your work.</p>
-    <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
+    <PageBand title={"Your work"} lead="What are you working on, and whose perspective would help?" image="/images/leadership-development/leadership-working-session.png"><p className="reading">{byUnit({ dhs: "Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.", dsd: "People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold." })}</p></PageBand>
+    <p>Joining a team or welcoming a colleague? Explore <Link href="/onboarding">New employee onboarding and orientation</Link> together.</p>
+    <p><Link href="/understanding-into-action">Understanding into Action</Link> can help you think through how a decision might affect someone else.</p>
+    <p>If you’re unsure what to say next, you can try the conversation in <Link href="/culture-navigator">Culture Navigator</Link>.</p>
     <section className="work-selection" aria-labelledby="work-selection-title">
-      <h2 id="work-selection-title">Explore from your role</h2>
-      <p className="meta">These choices are remembered in this browser. They do not define your duties or authority.</p>
+      <h2 id="work-selection-title">Which responsibilities fit your work?</h2>
+      <p className="meta">Choose a role to see related resources first. You can change it at any time.</p>
       <div className="work-selection-grid">
-        <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} cookie={FAMILY_COOKIE} />
+        <FamilyPicker families={JOB_FAMILIES.map(f => ({ id: f.id, title: f.title }))} current={family} explicit={typeof asked === "string"} />
         {!equityFocus ? <AreaPicker areas={AREAS.map(a => ({ id: a.id, title: a.title }))} current={area} cookie={AREA_COOKIE} /> : null}
       </div>
       <p><Link href="/learn?view=role#roles">Find a role by job title or responsibility</Link></p>
       {areaInfo && !equityFocus ? <p>Resources for your area: <Link href={`/areas/${areaInfo.id}`}>{areaInfo.title}</Link></p> : null}
     </section>
     {!info ? <section aria-labelledby="work-start-title">
-      <h2 id="work-start-title">Starting points for all staff</h2>
-      <p>You can explore any of these without selecting a role.</p>
+      <h2 id="work-start-title">Where would you like to begin?</h2>
       <ul className="cards work-starts">
-        <li className="card"><h3><Link href="/one-dsd/workplace">One DSD Workplace</Link></h3><p>Explore workplace culture, employee voice, connection and growth.</p></li>
-        <li className="card"><h3><Link href="/learn?view=task">Explore a learning pathway</Link></h3><p>Find a learning pathway for a decision or responsibility.</p></li>
+        <li className="card"><h3><Link href="/one-dsd/workplace">One DSD Workplace</Link></h3><p>Consider how your team welcomes ideas and makes it easier to speak up.</p></li>
+        <li className="card"><h3><Link href="/learn?view=task">Explore a learning pathway</Link></h3><p>Start with a decision you need to make and follow it through an example.</p></li>
         <li className="card"><h3><Link href="/library">Find guidance and resources</Link></h3><p>Search the Library or explore its collections.</p></li>
         <li className="card"><h3><Link href="/start">Begin with equity</Link></h3><p>Consider what dignity, access and belonging look like when someone encounters a barrier.</p></li>
       </ul>
@@ -65,13 +66,12 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <LearningPathways family={family} />
       <p><Link href={`/learn?family=${family}&browse=all`}>Browse courses for this role</Link></p>
       <section className="work-competencies" aria-labelledby="work-resources-title">
-      <h2 id="work-resources-title">Guidance and resources by competency</h2>
-      <p>Open a subject to explore selected resources relevant to this role.</p>
+      <h2 id="work-resources-title">What would you like to work on?</h2>
       {byCompetency.map(c => <details className="work-competency" key={c.id} id={`c-${c.id}`}>
         <summary>{c.title}<span className="meta">{c.items.length} resources</span></summary>
         <p className="meta">{c.definition}</p>
-        <ul className="list">{c.items.map(r => <li key={r.slug}>
-          <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
+        <ul className="list study-resources">{c.items.map(r => <li key={r.slug}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(r.slug, r.title)} />
+          <Link data-hint={r.summary || undefined} href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
           {r.origin_unit === "dsd" ? <div className="meta">From the Disability Services Division</div> : null}
           {r.summary ? <p>{r.summary}</p> : null}
         </li>)}</ul>
@@ -79,7 +79,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       </section>
       {across.length ? <section className="work-across" aria-labelledby="across">
         <h2 id="across">Perspectives from other roles</h2>
-        <ul className="list">{across.map(r => <li key={`${r.family}:${r.slug}`}>
+        <ul className="list study-resources">{across.map(r => <li key={`${r.family}:${r.slug}`}><img className="study-photo" loading="lazy" decoding="async" width="160" height="110" alt="" src={thumbnail(r.slug, r.title)} />
           <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>
           <div className="meta">{[JOB_FAMILIES.find(f => f.id === r.family)?.title, r.origin_unit === "dsd" ? "From the Disability Services Division" : ""].filter(Boolean).join(" · ")}</div>
         </li>)}</ul>

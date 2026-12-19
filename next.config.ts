@@ -7,8 +7,14 @@ import image4k from "./lib/image-4k-map.json";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  ...(process.env.NODE_ENV === "development" ? { allowedDevOrigins: ["127.0.0.1"] } : {}),
   experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,
+  async headers() {
+    return process.env.COMBINED_REVIEW === "1"
+      ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+      : [];
+  },
   // One codebase, two applications: PAC_UNIT (dhs or dsd) is fixed when the application is built, and passed to the
   // browser so interactive components use the same application's wording as the server.
   env: { NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs" },
@@ -68,6 +74,9 @@ const nextConfig: NextConfig = {
         { source: "/learn/collections", destination: "/learn#find-courses", permanent: false },
         { source: "/collections", destination: "/learn#find-courses", permanent: false },
         { source: "/courses", destination: "/learn?browse=all", permanent: false },
+        ...["assertive-communication", "intercultural-communication-conflict-and-belonging"].map(slug => ({
+          source: "/courses/" + slug, destination: "/r/" + slug, permanent: false,
+        })),
       ] : []),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];

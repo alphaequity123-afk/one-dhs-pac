@@ -49,14 +49,14 @@ export function WaiverServiceExample({ onChoose }: { onChoose: (id: string) => v
   return <details className="waiver-service-example">
     <summary>Try a fictional waiver service-access example</summary>
     <p>A team hears that people exploring waiver services sometimes wait without clear next steps between requesting an assessment and learning what happens next. The team wants to understand the gap and improve the process. This is a fictional learning scenario, not a description of actual program performance.</p>
-    <p>No counts, costs, targets or outcomes are supplied. The blanks show what to establish with approved evidence; do not substitute guesses. These tools support process improvement. They do not determine a person's waiver eligibility, authorize services or replace current policy and professional responsibilities.</p>
-    <p>Start with the question that fits your work. Opening a tool here keeps your existing entries in this tab. Download your private workspace before closing or refreshing the page.</p>
+    <p>No counts, costs, targets or outcomes are supplied. Use approved evidence, and leave a space blank if you need time to check. These tools support process improvement. They do not determine a person's waiver eligibility, authorize services or replace current policy and professional responsibilities.</p>
+    <p>Start with the question closest to yours. The roles below are suggestions. Agree with your team on who can take each step. Your entries stay in this tab as you open tools. Download a copy before you close or refresh the page.</p>
     <ol>{steps.map(step => <li key={step.title}>
       <h3>{step.title}</h3><p>{step.question}</p>
-      <p><strong>Fill in with your evidence:</strong> {step.enter}</p>
-      <p><strong>Suggested roles to agree locally:</strong> {step.owner}</p>
+      <p>{step.enter}</p>
+      <p>{step.owner}</p>
       <ul>{step.links.map(([id, label]) => <li key={id}><Link href={`/practice/analysis-toolkit?tool=${id}`} onClick={event => choose(event, id)}>{label}</Link></li>)}</ul>
     </li>)}</ol>
-    <p><strong>Keep the work private:</strong> Use non-identifying process notes and approved aggregate data. Do not enter names, case records, addresses or personal histories. Small counts and group combinations can identify people even without names. Ask the data steward about release rules; a hidden result is not an approval to share. Record the action, responsible role, timing and follow-up in each tool's Your next steps section.</p>
+    <p>Keep the work private by using notes that leave out identifying details and by using only approved aggregate data. Do not enter names, case records, addresses or personal histories. Small counts and group combinations can identify people even without names. Ask the data steward about release rules; a hidden result is not an approval to share. Record the action, responsible role, timing and follow-up in each tool's Your next steps section.</p>
   </details>;
 }

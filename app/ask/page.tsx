@@ -1,4 +1,4 @@
-import { byUnit } from "@/lib/unit";
+import { byUnit, currentUnit } from "@/lib/unit";
 import { lessonForTopic, lessonHref } from "@/lib/racism/lessons";
 import { moduleById, moduleHref } from "@/lib/leadership/development/modules";
 import Link from "next/link";
@@ -33,8 +33,8 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const selectedResource = resourceSlug && databaseConfigured() ? await getPublishedResource(resourceSlug).catch(error => { console.error("ask: starting resource could not be loaded", error instanceof Error ? error.message : error); return undefined; }) : undefined;
   const resourceTitle = selectedResource?.title.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 180);
   const communityName = communitySlug?.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-  const suggested = resourceTitle ? byUnit({ dhs: `How can I apply the guidance in ${resourceTitle} to my work?`, dsd: `How can I apply the guidance in ${resourceTitle} to Disability Services Division work, with a concrete example and clear distinctions between requirements and suggestions?` })
-    : communityName ? `How can I use the ${communityName} brief to prepare for respectful engagement, ask about people's preferences, and avoid assuming that one person represents a whole community?`
+  const suggested = resourceTitle ? byUnit({ dhs: `How can I apply the guidance in ${resourceTitle} to my work?`, dsd: `How could I use ${resourceTitle} in disability services? Could you give me an example and explain what’s required and what’s suggested?` })
+    : communityName ? `What questions from the ${communityName} brief could help me ask how someone would like to take part, without expecting them to speak for others?`
     : practice ? PRACTICE_ASK_QUESTIONS[practice]
     : path ? PATHWAY_ASK_QUESTIONS[path.id] : undefined;
   const practiceReturn = practice === "equity-toolkit" ? byUnit({ dsd: "/equity-review/toolkit", dhs: DHS_EQUITY_TOOLKIT }) : `/practice/${practice}`;
@@ -44,17 +44,30 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
     : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
     : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
+  const dsd = currentUnit().id === "dsd";
   return <div className="shell ask-page">
-    <h1>Ask</h1>
+    <h1>Ask about your work</h1>
+    <p>What would help you move forward? You can ask a quick question or talk through a decision. Leave out names and case details.</p>
+    <AskForm
+      key={draft ? `draft:${draft}` : "ask"}
+      automaticVoice={dsd}
+      live={dsd}
+      liveOrigin={dsd ? process.env.COMBINED_VOICE_ORIGIN : undefined}
+      reviewBeforeSend={Boolean(draft)}
+      initialQuestion={draft || q || suggested || ""}
+      returnTarget={returnTarget}
+      leadershipModule={leadership?.id}
+      learningTopic={learningTopic}
+    />
+    {dsd && <p><Link href="/document-review">Review a document for equity, policy or program concerns</Link></p>}
     <p><Link href="/understanding-into-action">Understanding into Action</Link> offers principles for listening, adapting, and following through in everyday work.</p>
-    <AskForm key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
-    {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
+    {leadership ? <p><Link href={moduleHref(leadership.id)}>Return to {leadership.title}</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
-    {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
-    {legacyResource ? <p><Link href={legacyResource.href}>Return to resource</Link></p> : null}
-    {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
+    {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to the community brief</Link></p> : null}
+    {legacyResource ? <p><Link href={legacyResource.href}>Return to the resource</Link></p> : null}
+    {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to the resource</Link></p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
-    {learningTopic ? <p>Learning context: <Link href={racismLesson ? lessonHref(racismLesson.id) : learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {racismLesson ? racismLesson.title : learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
+    {learningTopic ? <p><Link href={racismLesson ? lessonHref(racismLesson.id) : learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {racismLesson ? racismLesson.title : learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
     {q && !draft ? <AutoAsk /> : null}
   </div>;
 }

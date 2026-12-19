@@ -45,13 +45,10 @@ export default async function ResearchAndEvidencePage({ searchParams }: { search
 
     {!browsing && !training ? <section aria-labelledby="companions-title">
       <h2 id="companions-title">Research into practice</h2>
-      <p>Start with a question you recognize. These companions connect published research with human services work, keeping the authors’ findings distinct from our examples and possible applications.</p>
-      <p>Browse by topic, then by title. You can read the source, explore a concept or try a situation; there is no required sequence.</p>
+      <p>What could this research help you understand about your work? You can read what the authors found and consider how it might apply in a separate workplace example.</p>
       <article className={styles.companion}>
-        <p>Workplace equity and opportunity</p>
         <h3><Link href="/research-and-evidence/racioethnic-equity">What opportunity looks like at work</Link></h3>
         <p>How everyday decisions can shape what people believe about fair opportunity. Based on Garcia, Hatter, Avery and McKay’s 2026 research on racioethnic equity.</p>
-        <p><Link href="/research-and-evidence/racioethnic-equity">Explore the research companion</Link></p>
       </article>
     </section> : null}
 

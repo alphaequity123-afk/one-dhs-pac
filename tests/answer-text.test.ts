@@ -4,6 +4,15 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AnswerText } from "../components/answer-text";
 const render = (text: string) => renderToStaticMarkup(createElement(AnswerText, { text, turn: 2 }));
 describe("Ask reading format", () => {
+  it("links a course request only through its verified catalog citation", () => {
+    const resources = [{ href: "/r/dhs-equity-analysis-toolkit", title: "DHS Equity Analysis Toolkit" }];
+    const answer = (text: string) => renderToStaticMarkup(createElement(AnswerText, { text, turn: 0, resources }));
+    expect(answer("[Start the course](/r/dhs-equity-analysis-toolkit)")).toContain('<a href="/r/dhs-equity-analysis-toolkit">DHS Equity Analysis Toolkit</a>');
+    const unmatched = answer("[An unrelated title](/r/unknown)");
+    expect(unmatched).toContain(">An unrelated title</p>");
+    expect(unmatched).not.toContain("<a ");
+    expect(answer("[Toolkit](https://example.org)")).not.toContain("<a ");
+  });
   it("renders short headings and actual steps without printing markup characters", () => {
     const html = render('**Try this:**\n\n1. Ask what the person wants.[1]\n2. **Check your understanding.**[2]');
     expect(html).toContain('<h3>Try this:</h3>');

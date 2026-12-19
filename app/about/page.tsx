@@ -11,15 +11,14 @@ export default function AboutPage() {
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   return <div className="shell">
-    <p className="eyebrow">Purpose, trust and limits</p>
     <h1>About {unit.name}</h1>
-    <p className="reading"><strong>A place to learn, plan and act.</strong> {dsd
-      ? "This site supports staff of the Disability Services Division at the Minnesota Department of Human Services. It brings learning, evidence, practical tools and ways to reach the right person into one place, and it is honest about what it does and does not hold."
-      : "This site supports staff across the Minnesota Department of Human Services. It brings learning, evidence, practical tools and ways to reach the right person into one place, and it is honest about what it does and does not hold."}</p>
+    <p className="reading">{dsd
+      ? "If you work in the Disability Services Division at the Minnesota Department of Human Services, you might be helping someone weigh service options or preparing to change how a service works. You can explore an example, check the guidance and decide who else to involve."
+      : "This site is for staff across the Minnesota Department of Human Services. You may be writing a notice, answering a question or deciding how a service works. You can explore an example, check the guidance and consider who else to involve."}</p>
 
-    <h2>Built for the whole person, not only the job</h2>
-    <p className="reading">The site has two purposes. It helps you examine a decision, learn a concept, prepare for a conversation or serve someone well. It also helps you grow in how you understand culture, including your own. Examining your own cultural background is real work here, whatever background you bring.</p>
-    <p className="reading">The goal is genuine growth and better service. The site does not ask anyone to perform agreement, does not rank people, teams or beliefs, and never turns anyone’s learning into a score, a record or a label.</p>
+    <h2>What shapes the way you see a decision?</h2>
+    <p className="reading">Think of a time a colleague saw a situation differently. What did each of you notice? Your experiences and cultural background can shape what feels familiar, whose advice you seek and what you might miss.</p>
+    <p className="reading">You can take time to think privately, revisit a choice or try a conversation. No one is asked to agree, and the site doesn’t rank people, teams or beliefs.</p>
 
     <h2>{dsd ? "Our connection to DHS" : "How the two sites relate"}</h2>
     {dsd
@@ -27,13 +26,13 @@ export default function AboutPage() {
       : <p className="reading">This site serves the whole department. A companion site serves the Disability Services Division. The two share their learning and tools; examples from the division are labeled as such here.</p>}
     {dsd ? <p><Link href="/program-foundation">Read the charter</Link> · <Link href="/understanding-into-action">Understanding into Action</Link></p> : <p><Link href="/start">Begin with equity</Link> · <Link href="/understanding-into-action">Understanding into Action</Link></p>}
 
-    <h2>You should know what happens before you take part</h2>
+    <h2 id="participation-title">What you can choose</h2>
     <h3>Voluntary learning and practice</h3>
     <p className="reading">Reading, learning, reflection, Ask and working notes are voluntary. Notes you choose to keep stay in this browser on this computer unless you share them. They are not turned into a staff score or a supervisor report.</p>
-    <h3>Required work stays distinct</h3>
-    <p className="reading">When something here is part of a required department process, we say so plainly and point to the official record. Voluntary learning is never quietly turned into compliance evidence.</p>
+    <h3>When a process is required</h3>
+    <p className="reading">If a department process is required, you’ll find a link to the official record. Your voluntary learning doesn’t count as evidence of compliance.</p>
 
-    <h2>Guidance shows where it came from</h2>
+    <h2>Where to check the guidance</h2>
     <p className="reading">Each item shows its source, what it covers and its limits. Official sources, guidance written for this site and outside evidence are kept visibly distinct.</p>
     <p className="reading">You can get help here to research, compare, explain, draft and critique. Nothing here speaks for a person or makes decisions reserved for supervisors, equity directors and specialists, Human Resources, legal counsel, Tribal relations, policy owners or other responsible offices.</p>
 

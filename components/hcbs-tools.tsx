@@ -67,9 +67,9 @@ export function HcbsTools({ initialTool, initialSection }: { initialTool?: strin
   const tool = HCBS_TOOLS.find(t => t.id === toolId) ?? HCBS_TOOLS[0];
 
   return <div className={styles.kit}>
-    <PageBand title="HCBS policy and program analysis tools" lead="Six tools for waiver, rate and program decisions." image="/images/home/research.jpg"><p>Six tools for the decisions HCBS colleagues carry every week, plus a workbench that turns a statute, draft or set of notes into a structured brief, a clarity check and a slide outline. They work alongside the Equity Analysis Toolkit and CLAS planning.</p></PageBand>
+    <PageBand title="HCBS policy and program analysis tools" lead="What might a change in a waiver, rate or program mean for the people who rely on it?" image="/images/home/research.jpg"><p>Choose a tool to compare options or plan how people will keep getting services. If you have a draft or notes, the workbench can help you prepare a brief, check the wording and outline a presentation. You can use these tools alongside the Equity Analysis Toolkit and CLAS planning.</p></PageBand>
     <header>
-      <p className={styles.note}>Your notes stay in this open tab until you download them. Leave out names, PMI numbers and any case, health or personnel details.</p>
+      <p className={styles.note}>Download your notes before you close this tab if you’d like to keep them. Leave out names, PMI numbers and case, health or personnel details.</p>
       <div className={styles.field}><label htmlFor="role-lens">Perspective</label>
         <select id="role-lens" value={role.id} onChange={e => set('role', e.target.value)}>{ROLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}</select></div>
       <p className={styles.callout}>{role.guidance}</p>
@@ -115,12 +115,12 @@ function StartView({ headingRef, open }: { headingRef: RefObject<HTMLHeadingElem
     <fieldset className={styles.fieldset}><legend>What are you working on?</legend>
       {FINDER.map(f => <label key={f.id} className={styles.checkrow}><input type="radio" name="finder" checked={pick === f.id} onChange={() => setPick(f.id)} /> <span><strong>{f.label}.</strong> {f.situation}</span></label>)}
     </fieldset>
-    {finder && <div className={styles.output} aria-live="polite"><h4>{finder.title.replace(/^Recommended:\s*/, '')}</h4><p>{finder.aim}</p><p>{finder.why}</p><p><strong>Pair it with:</strong> {finder.pairing}</p><button onClick={() => open(finder.toolKey)}>Open this tool</button></div>}
+    {finder && <div className={styles.output} aria-live="polite"><h4>{finder.title.replace(/^Recommended:\s*/, '')}</h4><p>{finder.aim}</p><p>{finder.why}</p><p>{finder.pairing}</p><button onClick={() => open(finder.toolKey)}>Open this tool</button></div>}
 
     <h3>Six insights from the division's documents</h3>
     <div className={styles.field}><label htmlFor="lens">Show</label><select id="lens" value={lens} onChange={e => setLens(e.target.value)}>{CONTEXT.lenses.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></div>
     {CONTEXT.insights.filter(i => lens === 'all' || i.lens === lens).map(i => <article key={i.id} className={styles.card}>
-      <p className={styles.tag}>{i.sources}</p><h4>{i.id}. {i.title}</h4><p>{i.body}</p><p><strong>What it means for the work:</strong> {i.takeaway}</p>
+      <p className={styles.tag}>{i.sources}</p><h4>{i.id}. {i.title}</h4><p>{i.body}</p><p>{i.takeaway}</p>
       <button onClick={() => open(i.tool)}>Open {SHORT[i.tool]}</button></article>)}
 
     <h3>January to September 2027 watch list</h3>
@@ -169,7 +169,7 @@ function ToolView({ tool, ws, set, setRows, say }: { tool: HcbsTool; ws: HcbsWor
     <p className={styles.callout}><strong>With the Equity Analysis Toolkit and CLAS:</strong> {tool.equityClasBridge}</p>
     <details><summary>Questions to reflect on</summary><ul>{tool.reflections.map(r => <li key={r}>{r}</li>)}</ul></details>
     <details><summary>Keep the scope clear</summary><ul>{tool.scopeClarity.map(r => <li key={r}>{r}</li>)}</ul></details>
-    <details><summary>Continue in Ask</summary><p>Each link opens an editable draft in Ask. Review it before you send it.</p><ul>{tool.askDrafts.map(a => <li key={a.label}><Link href={askHref(a.draft)}>{a.label}</Link></li>)}</ul></details>
+    <details><summary>Continue in Ask</summary><p>You can review and edit your question in Ask before sending it.</p><ul>{tool.askDrafts.map(a => <li key={a.label}><Link href={askHref(a.draft)}>{a.label}</Link></li>)}</ul></details>
     <details><summary>Sources</summary><ul>{tool.sources.map(s => <li key={s.url}><a href={s.url} rel="noreferrer">{s.title}</a>: {s.note}</li>)}</ul></details>
 
     <h4>Your note</h4>
@@ -203,7 +203,7 @@ function OptionsMatrix({ ws, set, setRows }: { ws: HcbsWorkspace; set: (k: strin
       {result.close && <p>The top two options are within 0.25 of each other. Treat this as a tie and let the open questions decide.</p>}
       {result.sensitive.length ? <ul>{result.sensitive.map(s => <li key={s}>{s}</li>)}</ul> : <p>The leading option holds when any single weight is doubled or removed.</p>}
       {result.incomplete.length > 0 && <p className={styles.note}>Not every lens is rated for: {result.incomplete.join(', ')}. Unrated lenses are left out of that option's score.</p>}
-      <p className={styles.note}>The ratings organize judgment; they do not make the decision. Record the reasons in the proposed path above.</p>
+      <p className={styles.note}>Use the ratings to talk through tradeoffs. In your proposed approach, explain what mattered most to your decision.</p>
     </div>}
   </section>;
 }
