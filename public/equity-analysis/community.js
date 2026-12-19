@@ -8,7 +8,7 @@ const storyAlt = b => b.slug==='african-american'?'Denise and her aunt Jo sharin
 const asWords = text => text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/https?:\/\/\S+/g,'').replace(/[#*_]/g,'').replace(/\s+/g,' ').trim();
 function storyRounds(b,x) {
  if(b.slug==='african-american')return [
-  ['Listen for the goal','The pickup is at 6:30 p.m. Playback ends at seven. What would you ask first?',[
+  ['Listen for the goal',isDeniseGuide(b)?'Denise’s file says “Declined transportation.” Her pickup is at 6:30 p.m. She plays recordings back for her neighbors until seven. What would you ask first?':'The pickup is at 6:30 p.m. Playback ends at seven. What would you ask first?',[
     ['“Would you like Aunt Jo to handle the ride?”','Denise asked Jo to introduce neighbors. Ask Denise what she needs from the ride before suggesting a different role for Jo.'],
     ['“What do you need to be able to finish before you leave?”','Denise wants to hear each guest approve the recording. That tells you why an earlier departure would cost her something.',true],
     ['“Should we record that you’ll arrange your own way home?”','Denise still needs a ride. She declined the time offered.']]],
@@ -35,6 +35,18 @@ function storyRounds(b,x) {
  return rounds;
 }
 
+// Only the One DSD community page connects Denise's decisions to her note.
+const dsdStoryPage = document.body.dataset.site === 'dsd' && location.pathname.replace(/\/$/,'') === '/community-stories';
+const isDeniseGuide = b => dsdStoryPage && b.slug === 'african-american';
+function openDeniseNote(){
+ stopKelly();
+ const act = $('.guide-steps [data-stage="2"]');
+ if(!act)return;
+ act.click();
+ const heading = $('#activity h3');
+ heading.focus({preventScroll:true});
+ heading.scrollIntoView({block:'start'});
+}
 function bindStory(b) {
  const x=storyFor(b), rounds=storyRounds(b,x), box=$('#story-choice');
  let currentRound=0;
@@ -42,10 +54,10 @@ function bindStory(b) {
  function show(j,focus=false){
   currentRound=j;
   const [heading,question,choices]=rounds[j];
-  box.innerHTML=`<div class="eyebrow">Decision ${j+1} of ${rounds.length}</div>
+  box.innerHTML=`<div class="eyebrow">${isDeniseGuide(b)?'Practice · ':''}Decision ${j+1} of ${rounds.length}</div>
     <h3 tabindex="-1">${esc(heading)}</h3>
     ${optionPanel(question,choices.map(([text,reason,best])=>({text,reason,best})),o=>o.reason,o=>o.best).replace('<h3>','<p class="story-question">').replace('</h3>','</p>')}
-    <div class="row decision-buttons">${j?'<button data-prev-turn type="button">Back</button>':''}<button type="button" class="primary" hidden data-next-turn>${j===2?'Open the conversation guide':'Next decision'}</button></div>
+    <div class="row decision-buttons">${j?'<button data-prev-turn type="button">Back</button>':''}<button type="button" class="primary" hidden data-next-turn>${j===2?(isDeniseGuide(b)?'Write the support plan note':'Open the conversation guide'):'Next decision'}</button></div>
     ${kellyControls([heading,question,...choices.map(c=>c[0])].join('. ').replace(/([?!.])\./g,'$1'),'Listen to the choices')}`;
   if(answers[j]!==undefined)showAnswer(answers[j]);
   if(focus)$('h3',box).focus();
@@ -67,10 +79,16 @@ function bindStory(b) {
    const i=$$('[data-feedback]',box).indexOf(btn);
    answers[currentRound]=i;showAnswer(i);
   }else if(btn.hasAttribute('data-next-turn')){
-   if(currentRound<2)show(currentRound+1,true);else go('#conversation-title');
+   if(currentRound<2)show(currentRound+1,true);
+   else if(isDeniseGuide(b))openDeniseNote();
+   else go('#conversation-title');
   }else if(btn.hasAttribute('data-prev-turn')&&currentRound)show(currentRound-1,true);
  };
  show(0);
+ if(isDeniseGuide(b)){
+  $('#denise-start').onclick=()=>{stopKelly();go('#story-choice h3')};
+  $('#denise-note').onclick=openDeniseNote;
+ }
  for(const btn of $$('[data-story-focus]'))btn.onclick=()=>{stopKelly();go('#'+btn.dataset.storyFocus)};
  const photo=$('.story-photo');
  photo.onclick=()=>{
@@ -98,12 +116,13 @@ function storyIntro(b) {
    </div>
    ${b.gated?'<div class="authority"><strong>Tribal relations and consultation</strong>'+para(window.READINGS[b.slug][0].body)+'<p>This practice story cannot establish consultation or authority to speak for a Nation.</p></div>':''}
    <div class="story-pair">
-    <article id="story-scene"><div class="eyebrow">A fictional conversation</div>
+    <article id="story-scene"><div class="eyebrow">${isDeniseGuide(b)?'Learn · Denise and Aunt Jo · Fictional story':'A fictional conversation'}</div>
     <h2 id="story-title" tabindex="-1">${esc(x.title)}</h2>
     ${x.scene.split('\n\n').map(para).join('')}
     <blockquote>“${esc(x.words)}”<cite>${esc(x.name)}</cite></blockquote>
     ${para(x.turn)}
-    ${kellyControls(storyText(x),'Read the story with Kelly',storyAudio(b))}</article>
+    ${kellyControls(storyText(x),'Read the story with Kelly',storyAudio(b))}
+    ${isDeniseGuide(b)?'<div class="row"><button type="button" class="primary" id="denise-start">Practice the three decisions</button><button type="button" id="denise-note">Write the note</button></div>':''}</article>
     <section aria-label="Three decisions" id="story-choice"></section>
    </div>
    <div class="story-apply"><h2>Take the question back to your work</h2>${para(x.lens)}

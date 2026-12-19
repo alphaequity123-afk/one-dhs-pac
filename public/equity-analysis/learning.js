@@ -185,11 +185,21 @@ function brief(b){
  const i=B.indexOf(b),x=storyFor(b),data=b.gated?{stage:0,notes:{}}:(state.brief[b.slug]??={stage:0,notes:{}}),steps=['Learn','Practice','Act','Reflect'];
  data.time=Date.now();persist();
  const sections=window.READINGS[b.slug];
+ const denise=isDeniseGuide(b);
+ const guide=denise?{
+  words:x.words,
+  action:'Ask Denise to confirm the pickup she wants. Keep her request open until someone confirms the ride.',
+  alternative:'Close the request because the file says “Declined transportation.”',
+  reason:'Denise declined the 6:30 pickup. She needs a ride after playback. Aunt Jo is helping with introductions.',
+  questions:['What does Denise need to finish before she leaves?','Where and when would she like to board?','How would she like to hear back?']
+ }:b;
+ const noteContext='The file says “Declined transportation.” Denise declined the 6:30 pickup so her neighbors could review their recordings until 7. She requested an accessible ride at 7:15 p.m. from the level side entrance. The provider hasn’t confirmed it. Contact Denise directly.';
+ const exampleNote='Denise needs a ride after playback. She declined the 6:30 pickup and requested an accessible ride at 7:15 p.m. from the level side entrance. The coordinator will request the ride today and agree with Denise on a time to call back, even if confirmation is still pending.';
  setView(b.title,storyIntro(b)+`<div class="wrap brief">
  <div class="briefcols"><div class="guide">
  <div class="eyebrow">Conversation guide · Fictional example</div><h2 id="conversation-title" tabindex="-1">What would you ask ${esc(x.name)}?</h2>
- <p class="words">“${esc(b.words)}”</p>
- ${kellyControls(b.words,'Listen to '+x.name+'’s request')}
+ <p class="words">“${esc(guide.words)}”</p>
+ ${kellyControls(guide.words,'Listen to '+x.name+'’s request')}
  <div class="tabs guide-steps" role="group" aria-label="Learning activities">${steps.map((s,j)=>`<button data-stage="${j}">${s}</button>`).join('')}</div>
  <div id="activity"></div>${briefConnection()}</div>
  <aside id="chapters"><h2 id="read-title" tabindex="-1">${i===0?'Minnesota stories':b.gated?'Tribal relations and consultation':'Community context'}</h2>
@@ -199,25 +209,45 @@ function brief(b){
  <a href="#lesson-6">Lesson 6 · Engaging communities</a></aside>
  </div><nav class="foot row" aria-label="More briefs">${i?`<a href="${briefURL(B[i-1])}">Previous brief</a>`:'<a href="#briefs">All cultural briefs</a>'}${i<B.length-1?`<a href="${briefURL(B[i+1])}">Next brief</a>`:'<a href="#briefs">All cultural briefs</a>'}</nav></div>`);
  bindStory(b);
- const plan=['What will you do?','Who will take the lead?','When will you check back, and what will tell you it helped?'];
+ const plan=denise?[
+  'How would you replace “Declined transportation” in Denise’s support plan?',
+  'Who will request the ride, and what still needs confirmation?',
+  'When will you contact Denise, and how will you check that the ride worked?'
+ ]:['What will you do?','Who will take the lead?','When will you check back, and what will tell you it helped?'];
  const field=(label,k)=>`<label class="question">${esc(label)}<textarea maxlength="5000" data-note="${k}" rows="2">${esc(data.notes[k]||'')}</textarea></label>`;
- const prompts=b.questions;
+ const prompts=guide.questions;
  function activity(j,focus){
  data.stage=j;persist();
  for(const btn of $$('[data-stage]'))btn.setAttribute('aria-pressed',+btn.dataset.stage===j);
- const choices=[b.action,b.alternative];if((i+Math.floor(i/3))%2===0)choices.reverse();
+ const choices=[guide.action,guide.alternative];if((i+Math.floor(i/3))%2===0)choices.reverse();
  const content=[
  `<h3>Explore the conversation</h3>${b.gated?para(sections[0].body)+kellyControls(sections[0].body,'Listen to consultation guidance'):`<p>Use the brief to prepare questions. Give the person room to describe their own experience.</p>`}<ul>${prompts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
- optionPanel('What would you do first?',choices.map(text=>({text})),()=>b.reason,o=>o.text===b.action),
- `<h3>Plan your next step</h3>${para(b.action)}${plan.map(field).join('')}`,
+ optionPanel('What would you do first?',choices.map(text=>({text})),()=>guide.reason,o=>o.text===guide.action),
+ denise?`<h3 id="denise-act">Write Denise’s support plan note</h3>${para(noteContext)}
+ <p class="muted">Practice with fictional details only. Anyone using this browser profile may see your saved draft.</p>
+ ${plan.map(field).join('')}
+ <details id="compare-note"><summary>Compare with an example</summary>${para(exampleNote)}
+ <p>Would another worker know which time Denise declined, what she still needs and who will call her? Revise your note above.</p></details>
+ <div class="row"><button type="button" id="save-note" disabled>Download practice note</button>
+ <a href="/#tasks">Find another tool</a></div>`:`<h3>Plan your next step</h3>${para(guide.action)}${plan.map(field).join('')}`,
  `<h3>Think it through</h3>${para(x.check)}${field(x.lens,3)}<button id="export">Save field guide</button>`
  ];
- const lines=[prompts.join(' '),['What would you do first?',...choices].join(' '),[b.action,...plan].join(' '),x.check+' '+x.lens];
- $('#activity').innerHTML=kellyControls(lines[j],'Listen to this activity')+content[j]+(j>1?'<p class="muted">Use fictional details only. '+(b.gated?'These notes clear when you leave this brief.':'Anyone using this browser profile can see saved notes.')+'</p>':'')+`<button class="primary" id="advance">${j===3?(data.done?'Return to briefs':'Finish brief'):'Continue to '+steps[j+1].toLowerCase()}</button>`;
+ const lines=[prompts.join(' '),['What would you do first?',...choices].join(' '),[denise?noteContext:guide.action,...plan].join(' '),x.check+' '+x.lens];
+ $('#activity').innerHTML=kellyControls(lines[j],'Listen to this activity')+content[j]+(j>1&&!(denise&&j===2)?'<p class="muted">Use fictional details only. '+(b.gated?'These notes clear when you leave this brief.':'Anyone using this browser profile can see saved notes.')+'</p>':'')+`<button class="primary" id="advance">${j===3?(data.done?'Return to briefs':'Finish brief'):'Continue to '+steps[j+1].toLowerCase()}</button>`;
+ if(denise&&j===2){
+  const save=$('#save-note'), fields=$$('#activity [data-note]');
+  const update=()=>{save.disabled=!fields.some(field=>field.value.trim())};
+  fields.forEach(field=>field.addEventListener('input',update));
+  update();
+  save.onclick=()=>{
+   const parts=['Fictional practice · Denise’s support plan',...fields.map((field,i)=>plan[i]+'\n'+(field.value.trim()||'[To complete]'))];
+   download(new Blob([parts.join('\n\n')],{type:'text/plain;charset=utf-8'}),'One-DSD-practice-note.txt');
+  };
+ }
  if(focus){let h=$('#activity h3');h.tabIndex=-1;h.focus({preventScroll:true});$('.guide-steps').scrollIntoView({block:'nearest'})}
  $('#advance').onclick=()=>{if(j===3){data.done=true;persist();location.hash='#briefs'}else activity(j+1,true)};
  if($('#export'))$('#export').onclick=()=>{
- const file=new Blob([[b.title,'Fictional example',storyText(x),b.words,...prompts,b.action,b.reason,x.check,x.lens,...plan.map((x,k)=>x+'\n'+(data.notes[k]||'')),'Reflection\n'+(data.notes[3]||'')].join('\n\n')],{type:'text/plain;charset=utf-8'});
+ const file=new Blob([[b.title,'Fictional example',storyText(x),guide.words,...prompts,guide.action,guide.reason,x.check,x.lens,...plan.map((x,k)=>x+'\n'+(data.notes[k]||'')),'Reflection\n'+(data.notes[3]||'')].join('\n\n')],{type:'text/plain;charset=utf-8'});
  download(file,b.slug+'-field-guide.txt')};
 
  }

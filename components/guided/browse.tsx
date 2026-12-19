@@ -19,8 +19,8 @@ const leaderLinks:Resource[]=[["Practice the assessment call",assessment+"?role=
 const actions:Record<string,Resource[]> = {
   learn:learnLinks, leadership:leaderLinks,
   plan:[["Equity Analysis Toolkit",analysis],["Find data and measures",measures],["Prepare a community conversation","/minnesota-communities/prepare"],["Review a policy","/decisions/review-change"]],
-  act:[["Use the Equity Analysis Toolkit",analysis],["Find data and measures",measures],["Work packets","/work-packets"],["Analyze a document","/document-review"],["All guided tools","/learn/tools"]],
-  practice:[["Assessment call · Staff",assessment],["Assessment call · Leadership",assessment+"?role=leader"],["Culture Navigator","/culture-navigator"],["Workplace decisions","/one-dsd/workplace/practice"],["Practice tracks","/practice-tracks"],["Practice solving a problem together","/pathways/conversation/practice"]]
+  act:[["Write Denise’s support plan note",story+"/act"],["Use the Equity Analysis Toolkit",analysis],["Find data and measures",measures],["Work packets","/work-packets"],["Analyze a document","/document-review"],["All guided tools","/learn/tools"]],
+  practice:[["Try three decisions with Denise",story+"/practice"],["Assessment call · Staff",assessment],["Assessment call · Leadership",assessment+"?role=leader"],["Culture Navigator","/culture-navigator"],["Workplace decisions","/one-dsd/workplace/practice"],["Practice tracks","/practice-tracks"],["Practice solving a problem together","/pathways/conversation/practice"]]
 };
 export function Browse({area,leader,initialGoal}:{area:string;leader:boolean;initialGoal:number}){
   const [goal,setGoal]=useState(initialGoal);

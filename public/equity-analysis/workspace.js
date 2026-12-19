@@ -207,7 +207,8 @@ function route(){
  if(pacLegacySection(location.hash))return;
  stopListening();stopAudio();activeLesson=0;
  for(const d of $$('dialog[open]'))d.close();
- const h=location.hash||'#home',m=h.match(/^#(lesson|example|analysis|guide)-(\d+)$/),r=h.match(/^#review\/([0-9a-f-]{36})\/([0-7])$/),b=B.find(x=>briefURL(x)===h);
+ const entry=dsdStoryPage && location.hash.match(/^(#brief\/african-american)\/(learn|practice|act)$/);
+ const h=(entry ? entry[1] : location.hash)||'#home',m=h.match(/^#(lesson|example|analysis|guide)-(\d+)$/),r=h.match(/^#review\/([0-9a-f-]{36})\/([0-7])$/),b=B.find(x=>briefURL(x)===h);
  let area='home';
  const rec=r&&state.reviews.find(x=>x.id===r[1]),i=Number(m?.[2]);
  if(h==='#home')home();
@@ -231,6 +232,14 @@ function route(){
  for(const t of $$('[data-note]'))t.maxLength=5000;
  if($('#privacy')&&!saveOK)$('#privacy').textContent='Use practice details only. Saving unavailable.';
  addReadAloud(h);$('#notice').hidden=true;indicator();$('#main').focus({preventScroll:true});window.scrollTo(0,h==='#briefs'?listScroll:0);
+ if(entry && b){
+  if(entry[2]==='act')openDeniseNote();
+  else {
+   const target=$(entry[2]==='practice'?'#story-choice h3':'#story-title');
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'start'});
+  }
+ }
 }
 $('#view').insertAdjacentHTML('beforebegin','<div hidden role="status" tabindex="-1" id="notice"></div>');
 document.addEventListener('click',e=>{

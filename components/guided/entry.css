@@ -111,3 +111,30 @@
  .dsd-explore-head{flex-wrap:wrap;gap:0}
 }
 @media print{.dsd-picture,.dsd-explore button{display:none}.dsd-banner-inner{display:block;min-height:0!important}}
+
+/* The first 524 rows of the original 1440 × 1693 image contain the porch
+   photograph. Keep both faces inside the curved frame at each breakpoint. */
+.dsd-entry .dsd-story-crop{display:block;position:absolute;inset:0;overflow:hidden;clip-path:ellipse(96% 155% at 100% 67%)}
+@layer dsdEntry{
+  #main .dsd-entry .dsd-story-crop img{width:100%!important;height:325%!important;max-height:none!important;clip-path:none!important;object-fit:cover!important;object-position:92% top!important}
+  #main .dsd-entry .dsd-intro p strong{display:block;color:#003865!important;margin-bottom:.45rem;line-height:1.35!important}
+  #main .dsd-entry .dsd-team img{height:100%!important;width:100%!important;object-fit:cover;object-position:55% 40%}
+  #main .dsd-entry .dsd-overline{letter-spacing:.08em!important}
+  #main .dsd-entry .dsd-paths article{display:flex;flex-direction:column;align-items:flex-start}
+  #main .dsd-entry .dsd-paths p{flex:1}
+}
+@media (min-width:48.01rem) and (max-width:67rem){
+  .dsd-entry .dsd-lead-photo .dsd-banner-inner{display:flex;flex-direction:column;min-height:0}
+  .dsd-entry .dsd-intro{width:100%;padding:1.5rem 0}
+  .dsd-entry .dsd-picture{position:relative;inset:auto;aspect-ratio:2.35;margin-inline:calc(50% - 50vw)}
+  @layer dsdEntry{#main .dsd-entry .dsd-intro p{max-width:62ch!important}}
+}
+@media (max-width:67rem){
+  .dsd-entry .dsd-picture{clip-path:ellipse(95% 100% at 50% 100%)}
+  .dsd-entry .dsd-picture::before{clip-path:ellipse(94% 98% at 50% 100%)}
+  .dsd-entry .dsd-story-crop{clip-path:ellipse(92% 96% at 50% 100%)}
+}
+@media (max-width:48rem){
+  .dsd-entry .dsd-picture{aspect-ratio:1.88}
+  .dsd-entry .dsd-overline::before{flex-shrink:0;width:1.4rem}
+}
