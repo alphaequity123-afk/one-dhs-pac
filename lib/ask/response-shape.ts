@@ -1,6 +1,6 @@
 /** Length follows the task and the person's explicit request, never their job family. */
 
-export function responseShape(question: string) {
+export function responseShape(question: string, guidedAdvice = false) {
 
   const detailed = /\b(?:detailed|in[- ]depth|comprehensive|thorough|step.by.step|full (?:plan|analysis)|more detail)\b/i.test(question);
 
@@ -18,7 +18,9 @@ export function responseShape(question: string) {
 
         ? "The person requests depth. Give an organized, substantive explanation with the requested steps, reasoning or comparison. Do not apply the usual 220-word target; avoid repetition and retain source support."
 
-        : "Match length to the task: a direct fact or resource lookup usually needs one short paragraph; practical advice usually needs 120–220 words. Expand only for necessary reasoning or qualifications. Do not pad a simple answer or force a learning exercise."
+        : guidedAdvice
+          ? "For everyday advice, aim for 60–90 words in two short paragraphs. Give the next step and the reason first. Add one usable example or question if helpful. Leave other options for the two or three clickable follow-ups. Avoid a long checklist. Keep essential qualifications and citations. If the person asks for a draft, comparison or other work product, give the complete result."
+          : "Match length to the task: a direct fact or resource lookup usually needs one short paragraph; practical advice usually needs 120–220 words. Expand only for necessary reasoning or qualifications. Do not pad a simple answer or force a learning exercise."
 
   };
 
@@ -39,3 +41,4 @@ export function retrievalQuestion(question: string, previous = "") {
   return continuation ? `${previous} ${question}` : question;
 
 }
+

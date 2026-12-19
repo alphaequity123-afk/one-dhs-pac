@@ -31,6 +31,7 @@ const nextQuestions: Record<Suggestion["task"], string[]> = {
 
 export function toolTitle(match: Suggestion) {
   const task = tasks[match.task];
+  if (task.title.startsWith(steps[match.step] + " ")) return task.title;
   return match.step === "act" ? "Draft · " + task.product : steps[match.step] + " · " + task.title;
 }
 

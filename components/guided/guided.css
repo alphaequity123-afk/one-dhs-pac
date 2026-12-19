@@ -45,7 +45,7 @@ main:has(>.gd.dsd-home){padding-bottom:0;background:#fff}
 .gd .gd-door:hover,.gd .gd-door:focus-visible{border-color:#386716;background:#f6faef}
 .gd-door svg{flex:none;color:#386716;width:2.2rem;height:2.2rem}
 .gd-door>span{margin-left:auto;font-size:1.6rem;line-height:1.2;color:var(--navy);flex:none}
-html body .gd .gd-doors .gd-door div strong{display:block;font-size:1.55rem!important;letter-spacing:-.02em;color:var(--navy);line-height:1.2;margin-bottom:.38rem}
+html body #main .gd .gd-doors .gd-door div span.gd-door-title{display:block;font-size:1.5rem!important;font-weight:675;letter-spacing:-.02em;color:var(--navy);line-height:1.2;margin-bottom:.38rem}
 .gd-door div span{font-size:1.02rem;line-height:1.5;display:block}
 .gd .gd-finder{display:grid;grid-template-columns: .95fr 1.1fr;gap:1.35rem;align-items:start;background:#f0f5f8;padding:1.45rem 1.7rem;border-radius:10px}
 .gd-finder h2{margin-bottom:.2rem}

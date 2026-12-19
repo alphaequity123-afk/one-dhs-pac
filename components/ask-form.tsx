@@ -351,7 +351,7 @@ export function AskForm({
               {turn.followUps.map((f, k) =>
                 <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>
                   <span style={{ minWidth: 0, overflowWrap: "anywhere", paddingBlock: "0.3rem" }}>
-                    {k === 0 ? <span className="ask-badge">Suggested</span> : null}{f}
+                    {k === 0 ? <><span className="ask-badge">Suggested</span>{" "}</> : null}{f}
                   </span>
                 </button>)}
             </div> : null}

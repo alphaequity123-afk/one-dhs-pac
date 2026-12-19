@@ -26,7 +26,7 @@ export function DsdHome(){
     <div className="gd-wrap">
       <nav className="gd-doors" aria-label="Ways to get started">
         {doors.map(([title,body])=><a className="gd-door" href={"/pathways/"+title.toLowerCase()} key={title}>
-          <Mark name={title}/><div><strong>{title}</strong><span>{body}</span></div><span aria-hidden="true">→</span>
+          <Mark name={title}/><div><span className="gd-door-title">{title}</span><span>{body}</span></div><span aria-hidden="true">→</span>
         </a>)}
       </nav>
       <Resume/>

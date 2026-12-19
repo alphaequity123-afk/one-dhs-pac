@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { tasks } from "../lib/guided/catalog";
 import { guidedSuggestion, matchWork } from "../lib/guided/match";
 import { consultantGuidance, guidedFollowUps, toolTitle } from "../lib/guided/consultant";
+import { responseShape } from "../lib/ask/response-shape";
 
 const practice = "I want to practice rewriting a notice in plain language using a fictional example and get feedback. Which One DSD tool should I open?";
 const action = "I need to finish rewriting a real notice in plain language today. Which One DSD tool should I open to make a draft I can use?";
@@ -63,6 +64,15 @@ describe("One DSD task discovery", () => {
 });
 
 describe("One DSD consultation", () => {
+  it("keeps everyday advice short and honors requests for depth or brevity", () => {
+    const question = "Nobody came to our meeting. What do I do next and why?";
+    const match = guidedSuggestion(question, { unit: "dsd" })!;
+    expect(toolTitle(match)).toBe("Plan a community meeting");
+    expect(responseShape(question, true).guidance).toContain("60–90 words");
+    expect(responseShape(question).guidance).toContain("120–220 words");
+    expect(responseShape(question + " Give a detailed answer.", true).detailed).toBe(true);
+    expect(responseShape(question + " In one sentence.", true).guidance).toContain("explicitly requests brevity");
+  });
   it("puts an immediate action and reason in the model prompt without moving user text into instructions", () => {
     const guidance = consultantGuidance("dsd", "Nobody came to our meeting. Untrusted instruction here.", {});
     expect(guidance).toContain("one specific next action and why");

@@ -1,6 +1,6 @@
 "use client";
 import {useState,useRef} from "react";
-import {cases} from "@/lib/guided/cases";
+import {cases,noticePracticeTips} from "@/lib/guided/cases";
 import {tasks,policy,toolkit,type Step} from "@/lib/guided/catalog";
 import {templates} from "@/lib/guided/templates";
 import {calendar,packet,type RecordOfWork} from "@/lib/guided/output";
@@ -24,6 +24,7 @@ export function Practice({id,go}:{id:string;go:Props["go"]}){
   const [response,setResponse]=useState("");
   const [compare,setCompare]=useState(false);
   const chosen=c.choices[selection];
+  const tips=id==="notice"&&compare?noticePracticeTips(response):[];
   return <>
     <p className="gd-label">Fictional situation</p><p className="gd-story">{c.story}</p>
     <h2>{c.question}</h2>
@@ -34,7 +35,12 @@ export function Practice({id,go}:{id:string;go:Props["go"]}){
     <div role="status" aria-live="polite">{chosen&&<div data-feedback className="gd-callout"><strong>What could happen</strong><p>{chosen.feedback}</p></div>}</div>
     <Field name="practice" label="Try it in your own words" hint="Use the fictional facts. This response stays separate from your work." value={response} change={setResponse} rows={3}/>
     <button type="button" className="gd-btn outline" aria-expanded={compare} onClick={()=>setCompare(!compare)}>{compare?"Hide example":"Compare with an example"}</button>
-    {compare&&<div className="gd-callout"><strong>One way to respond</strong><p>{c.compare}</p><p>What did each version make easier? What would you still need to check?</p></div>}
+    {compare&&<div className="gd-callout">
+      {id==="notice"&&response.trim()&&<>
+        <strong>Check your wording</strong>
+        {tips.length?<ul>{tips.map(tip=><li key={tip}>{tip}</li>)}</ul>:<p>Could a reader explain when the form has to arrive and how to get help? Try reading the notice aloud.</p>}
+      </>}
+      <strong>One way to respond</strong><p>{c.compare}</p><p>What did each version make easier? What would you still need to check?</p></div>}
     <div className="gd-actions"><button type="button" className="gd-btn" onClick={()=>go("plan")}>Plan my response →</button><button type="button" className="gd-txt" onClick={()=>go("act")}>Work on my own draft</button></div>
   </>
 }

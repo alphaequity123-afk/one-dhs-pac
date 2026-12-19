@@ -3,6 +3,7 @@ import { asksForProgramSource, programReading } from "./program-evidence";
 import { CONSULTANT_GUIDANCE, decisionForQuestion, practiceRecommendation } from "./decision-guidance";
 import { currentUnit } from "../unit";
 import { consultantGuidance } from "../guided/consultant";
+import { guidedSuggestion } from "../guided/match";
 import { knowledgeDestination } from "../kb/knowledge-destinations";
 import { uniqueEvidence, SOURCE_USE_GUIDANCE, requestsRequirement } from "./passage-selection";
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
@@ -159,9 +160,6 @@ export async function ask(question: string, history: Array<{ question: string; a
     ? researchQuery(question, history.at(-1)?.question) : null;
   timings.research_requested = researchTopic ? 1 : 0;
   const researchPending: Promise<ResearchWork[]> = researchTopic ? searchResearch(researchTopic, { timeoutMs: RESEARCH_WAIT_MS() }).catch(() => []) : Promise.resolve([]);
-  const baseShape = responseShape(question);
-  // A spoken question gets an answer written to be heard: conversational, complete and short enough to listen to.
-  const shape = options.spoken ? { ...baseShape, detailed: false, guidance: baseShape.guidance + "\nThe person asked by voice and will hear this answer read aloud. Answer in plain spoken sentences, about 120 to 180 words: no headings, bullet lists or tables. Still add the \"Questions to explore next:\" block at the end." } : baseShape;
   const policyContext = policyQuestion(question, history.at(-1)?.question);
   const policy = policyEvidence(policyContext);
   const topics = policyTopics(policyContext);
@@ -186,10 +184,18 @@ export async function ask(question: string, history: Array<{ question: string; a
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
+  const unit = currentUnit().id;
+  const dedicated = Boolean(policy || outreach || curriculum || updateDue);
+  const guidedAdvice = !dedicated && Boolean(guidedSuggestion(question, { ...options, unit }));
+  const baseShape = responseShape(question, guidedAdvice);
+  const spokenStyle = guidedAdvice
+    ? "\nUse plain spoken sentences without headings, bullet lists or tables. Still add the \"Questions to explore next:\" block at the end."
+    : "\nThe person asked by voice and will hear this answer read aloud. Answer in plain spoken sentences, about 120 to 180 words: no headings, bullet lists or tables. Still add the \"Questions to explore next:\" block at the end.";
+  const shape = options.spoken ? { ...baseShape, detailed: false, guidance: baseShape.guidance + spokenStyle } : baseShape;
   const leadershipGuidance = [
     SOURCE_USE_GUIDANCE,
     CONSULTANT_GUIDANCE,
-    consultantGuidance(currentUnit().id, question, options, Boolean(policy || outreach || curriculum || updateDue)),
+    consultantGuidance(unit, question, options, dedicated),
     task ? "Suggested practice for this kind of decision, only if applicable: " + task.first + " Expected work product: " + task.output : "",
     policyPracticeGuidance(policyContext),
     requester ? ownershipGuidance(requester) : "",

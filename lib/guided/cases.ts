@@ -10,6 +10,19 @@ export type CaseStudy = {
   compare: string;
 };
 
+/** Prompts for the fictional notice only. No staff score or compliance judgement. */
+export function noticePracticeTips(text: string) {
+  const tips: string[] = [];
+  if (!text.trim()) return tips;
+  if (!/\b(?:renewal|renew)\b/i.test(text) || !/\bform\b/i.test(text) || !/\bsign(?:ed|ature|ing)?\b/i.test(text))
+    tips.push("Name the renewal form and tell the reader to sign it.");
+  if (!/\b(?:may\s+10(?:th)?|10(?:th)?\s+(?:of\s+)?may|0?5[/-]10)\b/i.test(text) || !/\b(?:receiv(?:e|ed|es|ing)|reach(?:es)?|arriv(?:e|es|al)|get it|have it)\b/i.test(text))
+    tips.push("Make clear that the form needs to arrive by May 10. A mailing date could leave too little time.");
+  if (!/\benvelope\b/i.test(text)) tips.push("Tell the reader they can use the return envelope.");
+  if (!/\b(?:call|phone|number)\b/i.test(text)) tips.push("Point to the help number at the top of the letter.");
+  return tips;
+}
+
 export const cases: Record<string, CaseStudy> = {
   notice: {
     principle: "Make the next step clear",
