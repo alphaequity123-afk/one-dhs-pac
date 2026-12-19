@@ -1,0 +1,40 @@
+name: Verify One DSD stories and reader
+on:
+  push:
+    branches: [qa/dsd-stories-20261219, qa/dsd-stories-live-20261219]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            public/equity-analysis
+            scripts/toolkit
+      - name: Exercise the published toolkit with a fresh browser profile
+        run: |
+          set -eu
+          mkdir -p /tmp/story-checks /tmp/visuals
+          cp scripts/toolkit/*.mjs /tmp/story-checks/
+          cp public/equity-analysis/index.html public/index.html
+          python3 -m http.server --directory public --bind 127.0.0.1 8090 >/tmp/http.log 2>&1 &
+          cd /tmp/story-checks
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          if [[ "$GITHUB_REF_NAME" == qa/dsd-stories-live-20261219 ]]; then
+            export TOOLKIT_URL=https://dsd-web-production-3080eb48.up.railway.app/learn/equity-toolkit
+            export LIVE_KELLY=1
+          else
+            export TOOLKIT_URL=http://127.0.0.1:8090/
+          fi
+          node qa-stories.mjs
+          node check-toolkit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dsd-review
+          path: /tmp/visuals/
+          retention-days: 1

@@ -230,7 +230,7 @@ function route(){
  for(const el of $$('.top [id$="-tab"]')){if(el.id===area+'-tab')el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
  for(const t of $$('[data-note]'))t.maxLength=5000;
  if($('#privacy')&&!saveOK)$('#privacy').textContent='Use practice details only. Saving unavailable.';
- $('#notice').hidden=true;indicator();$('#main').focus({preventScroll:true});window.scrollTo(0,h==='#briefs'?listScroll:0);
+ addReadAloud(h);$('#notice').hidden=true;indicator();$('#main').focus({preventScroll:true});window.scrollTo(0,h==='#briefs'?listScroll:0);
 }
 $('#view').insertAdjacentHTML('beforebegin','<div hidden role="status" tabindex="-1" id="notice"></div>');
 document.addEventListener('click',e=>{

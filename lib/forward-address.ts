@@ -36,6 +36,7 @@ export function forwardDestination(request: ForwardRequest, origin = forwardOrig
   const path = request.pathname;
   // The interactive toolkit and its companions are delivered by this release.
   // Keep reloads and review hashes on the origin that owns their browser storage.
+  if (/^\/minnesota-communities(?:\/[a-z0-9-]+)?\/?$/.test(path) && !/\/(?:assumptions|calendar|prepare)\/?$/.test(path)) return undefined;
   if (/^\/learn\/equity-toolkit(?:\/resources)?\/?$/.test(path)) return undefined;
   if (path.startsWith("/api/") || path.startsWith("/_next/") || path.startsWith("/media/") || FILE.test(path)) return undefined;
   if (SIGNED_IN_COOKIES.some(request.hasCookie)) return undefined;

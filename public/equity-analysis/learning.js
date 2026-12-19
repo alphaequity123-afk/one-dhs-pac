@@ -151,11 +151,11 @@ const briefURL=b=>'#brief/'+b.slug;
 const pic=(b,size='')=>'/equity-analysis/people/'+b.slug+size+'.webp';
 function directory(){
  setView('Cultural briefs',pacBanner('community','Minnesota communities','Cultural briefs',
-   'Explore the history and experiences of Minnesota communities. Use what you learn to prepare questions for a conversation.',
+   'Start with one person’s story. Try three decisions, then explore community history and apply what you learned to your work.',
    '<button class="primary" data-focus="filter">Find a community</button>')+`<div class="wrap library">
  <div class="row">${backCase()}${returnLink()}</div>
  <div class="mast"><h2>Browse cultural briefs</h2>
- <label class="search"><input type="search" id="filter" placeholder="Find a community" aria-label="Find a community" value="${esc(filter)}" maxlength="90"></label></div>
+ <label class="search"><input type="search" id="filter" placeholder="Find a community or name" aria-label="Find a community or name" value="${esc(filter)}" maxlength="90"></label></div>
  <p>A brief cannot establish a person’s preferences or replace community consultation. <a href="#policy">Why this matters at DHS</a></p>
  <div class="libtools"><span aria-live="polite" id="results"></span><label>Sort by <select id="sort"><option value="az">Name (A–Z)</option><option value="za">Name (Z–A)</option><option value="recent">Recently opened</option></select></label></div>
  <section aria-label="Community briefs" id="tiles" class="tiles"></section>
@@ -165,11 +165,11 @@ function directory(){
  const norm=t=>t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  function draw(){
  filter=field.value;const query=norm(filter);
- const list=B.filter(b=>norm([b.title,b.slug].join(' ')).includes(query)||norm(b.title).replaceAll(' ','').includes(query.replaceAll(' ','')));
+ const list=B.filter(b=>norm([b.title,b.slug,storyFor(b).name,storyFor(b).title].join(' ')).includes(query)||norm(b.title).replaceAll(' ','').includes(query.replaceAll(' ','')));
  if(sort.value==='za')list.reverse();
  if(sort.value==='recent')list.sort((a,b)=>(state.brief[b.slug]?.time||0)-(state.brief[a.slug]?.time||0));
  $('#results').textContent=(query?list.length+' of ':'')+'42 entries';
- $('#tiles').innerHTML=list.length?list.map((b,i)=>`<a class="tile" href="${briefURL(b)}"><div class="thumb"><img src="${pic(b,'-sm')}" srcset="${pic(b,'-sm')} 768w, ${pic(b,'-md')} 1440w" sizes="(max-width:570px) 90vw, (max-width:960px) 44vw, (max-width:1500px) 29vw, 460px" alt="" width="768" height="432" loading="${i<6?'eager':'lazy'}"></div><div class="tiletext"><h2>${esc(b.title)}${b.gated?'<small style="display:block">Consultation guidance</small>':''}</h2>${state.brief[b.slug]?.done?`<span class="lesson-complete">Completed</span>`:''}</div></a>`).join(''):'<div class="empty"><h2>No matching briefs</h2><button id="clear">Show all briefs</button></div>';
+ $('#tiles').innerHTML=list.length?list.map((b,i)=>`<a class="tile" href="${briefURL(b)}"><div class="thumb">${b.slug==='african-american'?'<div class="jo-thumb"><img src="/equity-analysis/denise-jo.webp" alt=""></div>':`<img src="${pic(b,'-sm')}" srcset="${pic(b,'-sm')} 768w, ${pic(b,'-md')} 1440w" sizes="(max-width:570px) 90vw, (max-width:960px) 44vw, (max-width:1500px) 29vw, 460px" alt="" width="768" height="432" loading="${i<6?'eager':'lazy'}">`}</div><div class="tiletext"><p class="meet-name">Meet ${esc(storyFor(b).name)}</p><h2>${esc(b.title)}${b.gated?'<small style="display:block">Consultation guidance</small>':''}</h2>${state.brief[b.slug]?.done?`<span class="lesson-complete">Completed</span>`:''}</div></a>`).join(''):'<div class="empty"><h2>No matching briefs</h2><button id="clear">Show all briefs</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{field.value='';draw();field.focus()};
  }
  field.oninput=draw;sort.onchange=()=>{state.sort=sort.value;persist();draw()};draw();
@@ -182,27 +182,23 @@ function readingText(body){
  }).join('')
 }
 function brief(b){
- if(b.gated){setView(b.title,'<div class="wrap narrow"><a href="#briefs">All cultural briefs</a><h1>'+esc(b.title)+'</h1><h2>Tribal relations and consultation</h2>'+para(window.READINGS[b.slug][0].body)+returnLink()+'</div>');return}
- const i=B.indexOf(b),data=state.brief[b.slug]??={stage:0,notes:{}},steps=['Learn','Practice','Act','Reflect'];
+ const i=B.indexOf(b),x=storyFor(b),data=b.gated?{stage:0,notes:{}}:(state.brief[b.slug]??={stage:0,notes:{}}),steps=['Learn','Practice','Act','Reflect'];
  data.time=Date.now();persist();
  const sections=window.READINGS[b.slug];
- setView(b.title,`<div class="wrap brief">
- <nav class="crumbs" aria-label="Brief navigation"><a href="#briefs">All cultural briefs</a><span>${i+1} of 42</span>${returnLink()}</nav>
- <div class="briefhero"><div class="briefcopy"><div class="eyebrow">Minnesota communities</div>
- <h1>${esc(b.title)}</h1><button id="read" class="primary">Read the brief</button></div>
- <button class="openphoto" aria-label="View full-size image" title="View full-size image"><img src="${pic(b)}" fetchpriority="high" width="3840" height="2160" alt="${esc(b.alt)}"><span>View full image</span></button></div>
+ setView(b.title,storyIntro(b)+`<div class="wrap brief">
  <div class="briefcols"><div class="guide">
- <div class="eyebrow">Conversation guide · Fictional example</div><h2>What would you ask?</h2>
+ <div class="eyebrow">Conversation guide · Fictional example</div><h2 id="conversation-title" tabindex="-1">What would you ask ${esc(x.name)}?</h2>
  <p class="words">“${esc(b.words)}”</p>
+ ${kellyControls(b.words,'Listen to '+x.name+'’s request')}
  <div class="tabs guide-steps" role="group" aria-label="Learning activities">${steps.map((s,j)=>`<button data-stage="${j}">${s}</button>`).join('')}</div>
  <div id="activity"></div>${briefConnection()}</div>
- <aside id="chapters">${i===0?pilot():''}<h2>Community brief</h2>
- ${b.gated?para(sections[0].body):`<div class="chapters">${sections.map(s=>`<details><summary>${esc(s.heading)}</summary><div>${readingText(s.body)}</div></details>`).join('')}</div>`}
+ <aside id="chapters"><h2 id="read-title" tabindex="-1">${i===0?'Minnesota stories':b.gated?'Tribal relations and consultation':'Community context'}</h2>
+ ${i===0?pilot():''}
+ ${b.gated?para(sections[0].body)+kellyControls(sections[0].body,'Listen to consultation guidance'):`<div class="chapters">${sections.map(s=>`<details><summary>${esc(s.heading)}</summary><div>${kellyControls(asWords(s.heading+'. '+s.body),'Read this section with Kelly')}${readingText(s.body)}</div></details>`).join('')}</div>`}
  
  <a href="#lesson-6">Lesson 6 · Engaging communities</a></aside>
  </div><nav class="foot row" aria-label="More briefs">${i?`<a href="${briefURL(B[i-1])}">Previous brief</a>`:'<a href="#briefs">All cultural briefs</a>'}${i<B.length-1?`<a href="${briefURL(B[i+1])}">Next brief</a>`:'<a href="#briefs">All cultural briefs</a>'}</nav></div>`);
- $('#read').onclick=()=>{const first=$('#chapters details');if(first)first.open=true;(first||$('#chapters')).scrollIntoView();(first?.querySelector('summary')||$('#chapters a')).focus({preventScroll:true})};
- $('.openphoto').onclick=()=>{const d=$('#photo');$('img',d).src=pic(b);$('img',d).alt=b.alt;d.showModal()};
+ bindStory(b);
  const plan=['What will you do?','Who will take the lead?','When will you check back, and what will tell you it helped?'];
  const field=(label,k)=>`<label class="question">${esc(label)}<textarea maxlength="5000" data-note="${k}" rows="2">${esc(data.notes[k]||'')}</textarea></label>`;
  const prompts=b.questions;
@@ -211,16 +207,17 @@ function brief(b){
  for(const btn of $$('[data-stage]'))btn.setAttribute('aria-pressed',+btn.dataset.stage===j);
  const choices=[b.action,b.alternative];if((i+Math.floor(i/3))%2===0)choices.reverse();
  const content=[
- `<h3>Explore the conversation</h3>${b.gated?para(sections[0].body):`<p>Use the brief to prepare questions. Give the person room to describe their own experience.</p>`}<ul>${prompts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
+ `<h3>Explore the conversation</h3>${b.gated?para(sections[0].body)+kellyControls(sections[0].body,'Listen to consultation guidance'):`<p>Use the brief to prepare questions. Give the person room to describe their own experience.</p>`}<ul>${prompts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
  optionPanel('What would you do first?',choices.map(text=>({text})),()=>b.reason,o=>o.text===b.action),
  `<h3>Plan your next step</h3>${para(b.action)}${plan.map(field).join('')}`,
- `<h3>Think it through</h3>${field('What did you learn from this example? What would you check before acting?',3)}<button id="export">Save field guide</button>`
+ `<h3>Think it through</h3>${para(x.check)}${field(x.lens,3)}<button id="export">Save field guide</button>`
  ];
- $('#activity').innerHTML=content[j]+(j>1?'<p class="muted">Use practice notes only. Leave out identifying information. Notes stay in this browser.</p>':'')+`<button class="primary" id="advance">${j===3?(data.done?'Return to briefs':'Finish brief'):'Continue to '+steps[j+1].toLowerCase()}</button>`;
+ const lines=[prompts.join(' '),['What would you do first?',...choices].join(' '),[b.action,...plan].join(' '),x.check+' '+x.lens];
+ $('#activity').innerHTML=kellyControls(lines[j],'Listen to this activity')+content[j]+(j>1?'<p class="muted">Use fictional details only. '+(b.gated?'These notes clear when you leave this brief.':'Anyone using this browser profile can see saved notes.')+'</p>':'')+`<button class="primary" id="advance">${j===3?(data.done?'Return to briefs':'Finish brief'):'Continue to '+steps[j+1].toLowerCase()}</button>`;
  if(focus){let h=$('#activity h3');h.tabIndex=-1;h.focus({preventScroll:true});$('.guide-steps').scrollIntoView({block:'nearest'})}
  $('#advance').onclick=()=>{if(j===3){data.done=true;persist();location.hash='#briefs'}else activity(j+1,true)};
  if($('#export'))$('#export').onclick=()=>{
- const file=new Blob([[b.title,'Fictional example',b.words,...prompts,b.action,b.reason,...plan.map((x,k)=>x+'\n'+(data.notes[k]||'')),'Reflection\n'+(data.notes[3]||'')].join('\n\n')],{type:'text/plain;charset=utf-8'});
+ const file=new Blob([[b.title,'Fictional example',storyText(x),b.words,...prompts,b.action,b.reason,x.check,x.lens,...plan.map((x,k)=>x+'\n'+(data.notes[k]||'')),'Reflection\n'+(data.notes[3]||'')].join('\n\n')],{type:'text/plain;charset=utf-8'});
  download(file,b.slug+'-field-guide.txt')};
 
  }
@@ -231,7 +228,7 @@ function brief(b){
 
 function pilot(){
  const {topics,sources,guide}=window.PILOT;
- return `<section class="pilot"><h2>Explore the brief</h2>${topics.map(t=>`<details><summary>${esc(t.name)}</summary><h3>${esc(t.title)}</h3>${para(t.intro)}${t.reading.map(([h,p])=>`<h4>${esc(h)}</h4>${para(p)}`).join('')}<h4>${esc(t.scene)}</h4>${para(t.situation)}${optionPanel(t.question,t.answers.map(([text,feedback],i)=>({text,feedback,best:t.best===i})),o=>o.feedback,o=>o.best)}<h4>Act</h4>${para(t.team)+para(t.service)}<h4>Reflect</h4>${para(t.reflection)+para(t.followup)}<h4>Sources</h4>${t.references.map(idx=>`<p>${external(sources[idx][0],sources[idx][2])}</p>`).join('')}</details>`).join('')}<details><summary>Conversation guide</summary>${guide.map(([label,txt])=>`<h4>${esc(label)}</h4>${para(txt)}`).join('')}</details></section>`
+ return `<section class="pilot"><h2>Explore the brief</h2>${topics.map(t=>`<details><summary>${esc(t.name)}</summary><h3>${esc(t.title)}</h3>${kellyControls([t.title,t.intro,...t.reading.flat(),t.scene,t.situation,t.question,...t.answers.map(row=>row[0]),t.team,t.service,t.reflection,t.followup].join(' '),'Listen to this topic')}${para(t.intro)}${t.reading.map(([h,p])=>`<h4>${esc(h)}</h4>${para(p)}`).join('')}<h4>${esc(t.scene)}</h4>${para(t.situation)}${optionPanel(t.question,t.answers.map(([text,feedback],i)=>({text,feedback,best:t.best===i})),o=>o.feedback,o=>o.best)}<h4>Act</h4>${para(t.team)+para(t.service)}<h4>Reflect</h4>${para(t.reflection)+para(t.followup)}<h4>Sources</h4>${t.references.map(idx=>`<p>${external(sources[idx][0],sources[idx][2])}</p>`).join('')}</details>`).join('')}<details><summary>Conversation guide</summary>${kellyControls(guide.flat().join('. '),'Listen to the guide')}${guide.map(([label,txt])=>`<h4>${esc(label)}</h4>${para(txt)}`).join('')}</details></section>`
 }
 
 document.querySelector('.skip').onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
@@ -242,6 +239,7 @@ $('#view').addEventListener('click',e=>{
  for(const el of $$('.option',q))el.setAttribute('aria-pressed',el===btn);
  f.hidden=false;f.classList.toggle('good',btn.dataset.good==='1');
  f.innerHTML=`<strong>${btn.dataset.good==='1'?'Why this works':'Consider another choice'}</strong>${para(btn.dataset.feedback)}`;
+ if(btn.dataset.feedback)f.insertAdjacentHTML('beforeend',kellyControls(btn.dataset.feedback,'Listen to feedback'));
  if(activeLesson===14){state.quiz[$$('.reading .quiz').indexOf(q)]=$$('.option',q).indexOf(btn);persist();score()}
  }else if(btn.matches('[data-tab]')){
  const group=btn.closest('.switch');

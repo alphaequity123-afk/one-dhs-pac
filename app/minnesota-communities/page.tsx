@@ -19,12 +19,13 @@ export default async function CommunitiesPage({ searchParams }: { searchParams: 
   const featured = FEATURED_COMMUNITY_IDS.flatMap(id => matching.filter(entry => entry.id === id));
   const more = matching.filter(entry => !FEATURED_COMMUNITY_IDS.includes(entry.id));
   const list = (items: CommunityEntry[]) => <ul className="list">{items.map(entry => <li key={entry.id}>
-    <Link href={`/minnesota-communities/${entry.id}`}>{entry.title}</Link>
+    <a href={`/learn/equity-toolkit#brief/${entry.id}`}>{entry.title}</a>
     {NATIVE_DEFERENCE_COMMUNITY_IDS.includes(entry.id) ? <span className="meta"> (we defer to the Office of Indian Affairs and the Department of Human Services offices that handle Tribal relations and consultation)</span> : null}
   </li>)}</ul>;
   return <div className="shell">
     <p className="eyebrow">People, place, and perspective</p>
     <h1>Minnesota Communities</h1>
+    <p className="reading"><a href="/learn/equity-toolkit#brief/african-american">Meet Denise and Aunt Jo</a> or <a href="/learn/equity-toolkit#briefs">explore all 42 stories with Kelly</a>.</p>
     <p className="reading">Minnesota’s communities carry long histories, real contributions and everyday experiences that shape how people meet public services. These briefs offer that context so you can ask better questions and plan for access, never to describe any one person.</p>
     <p className="notice"><strong>Privacy:</strong> These briefs can help you prepare for work with Minnesota communities, but they do not describe any one person. Please leave case details and personal identifiers out of your notes.</p>
     <form method="get" role="search" className="learning-search">
