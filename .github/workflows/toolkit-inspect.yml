@@ -21,6 +21,7 @@ jobs:
             curl --fail --silent --show-error --retry 2 --max-time 25 --max-filesize 12000000 "$origin$path" -o "source/$file"
           done
           wc -c source/*
+          grep -q 'workspace.js' source/index.html
           sha256sum source/*
       - uses: actions/upload-artifact@v4
         with:
