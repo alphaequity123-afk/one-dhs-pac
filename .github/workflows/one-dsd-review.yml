@@ -1,0 +1,39 @@
+name: One DSD review smoke tests
+on:
+  push:
+    branches: ['review/one-dsd-essentials-integrated-20261214']
+permissions:
+  contents: read
+  statuses: read
+concurrency:
+  group: dsd-essentials-review-smoke
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/smoke
+      - name: Wait for the matching review deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..60}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" --jq '.statuses[] | select(.context=="one-dhs-pac - one-dsd-essentials-review") | .state')
+            if [ "$state" = success ]; then exit 0; fi
+            if [ "$state" = error ] || [ "$state" = failure ]; then exit 1; fi
+            sleep 12
+          done
+          exit 1
+      - name: Test the deployed review and its downloads
+        env:
+          FULL: ${{ contains(github.event.head_commit.message, '[ask-20]') }}
+        run: |
+          if [ "$FULL" = true ]; then
+            node scripts/smoke/one-dsd-review.mjs --ask20
+          else
+            node scripts/smoke/one-dsd-review.mjs
+          fi
