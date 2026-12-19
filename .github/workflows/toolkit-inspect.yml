@@ -1,31 +1,32 @@
-name: Record published case introductions with One DSD Kelly
+name: Import validated Kelly introductions
 on:
   push:
     branches: [intake/equity-toolkit-20261218]
-    paths: ['scripts/toolkit-recording/**', '.github/workflows/toolkit-inspect.yml']
+    paths: ['.github/workflows/toolkit-inspect.yml']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  record:
+  import:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
-          sparse-checkout: scripts/toolkit-recording
-      - name: Create the twenty opening narrations
-        run: |
-          set -eu
-          mkdir /tmp/voices
-          cp scripts/toolkit-recording/* /tmp/voices/
-          cd /tmp/voices
-          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -qq ffmpeg)
-          node record.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
+          sparse-checkout: .github/workflows
+      - uses: actions/download-artifact@v4
         with:
           name: verified-kelly-cases
-          path: /tmp/voices/kelly/*.mp3
-          retention-days: 1
+          github-token: ${{ github.token }}
+          run-id: 50421567435
+          path: verified-cases
+      - name: Accept only the checked case audio tree
+        run: |
+          set -eu
+          test "$(find verified-cases -type f -name '*.mp3' | wc -l)" = 20
+          git add --sparse --force verified-cases
+          test "$(git write-tree --prefix=verified-cases/)" = 'a49510e064cfb6ea893f9fc5e62d01457f26a9dd'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Stage the 20 verified One DSD Kelly introductions'
+          git push origin HEAD:refs/heads/intake/equity-toolkit-20261218
