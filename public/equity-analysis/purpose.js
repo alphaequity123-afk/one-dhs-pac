@@ -44,8 +44,8 @@ function suggest(value){
  return ranked[0][1]?ranked[0][0]:null;
 }
 const introHTML=()=>pacBanner('group','Equity in everyday decisions','Equity Analysis Toolkit',
- 'Choose a decision you influence. Explore who has a say, compare how different options affect people and plan how you’ll report back.',
- '<a class="primary" href="#areas">Explore 17 work areas</a><button class="flat" id="jump">Start a review</button>')+`
+ 'Denise said no to a pickup time. Her file says she declined transportation. Start with her story, then see how a decision in your own work could change someone’s day.',
+ '<a class="primary" href="#brief/african-american">Meet Denise and Aunt Jo</a><a href="#areas">Explore 17 work areas</a><button class="flat" id="jump">Start a review</button>')+`
  <div class="wrap landing">
  <div class="purpose-line"><span>Practice here at your own pace. For DHS work, follow the equity policy and use the official toolkit on InfoLink.</span><a href="#policy">What DHS requires</a></div>
  <section class="finder" aria-labelledby="finder-title">
@@ -296,6 +296,7 @@ function impactPage(p){
   <a href="#trace">Explore the story · Can faster service widen a gap?</a></section>`;
   levelBody.innerHTML=(i===0?branching(0)+detail:i===1?(m.answers[0]?`<p><b>Your first choice</b> · ${esc(p[m.answers[0]])}</p>`:'')+branching(1)+cues:advanced)+showRole(p,m)+
    `<div class="row level-next">${i?`<button class="flat" data-go="${i-1}">Back to ${caseLevels[i-1][0]}</button>`:''}${i<2?`<button class="primary" data-go="${i+1}">${i?'Did the change help?':'How could we respond?'}</button>`:'<button class="flat" data-retry>Try the case again</button>'}</div>`;
+  readSection(levelBody, 'Listen to this practice level');
   if(focus){const el=focus==='pick'?$('.result h3',levelBody):$('h2',levelBody);el.focus({preventScroll:true});(focus==='pick'?el:$('.levelbar')).scrollIntoView({block:'start'})}
  }
  $('.levelbar').onclick=e=>{const t=e.target.closest('[data-level]');if(t){m.level=Number(t.dataset.level);draw()}};
@@ -303,7 +304,7 @@ function impactPage(p){
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.pick){if(!m.level&&m.answers[0]!==t.dataset.pick)m.answers[1]='';m.answers[m.level]=t.dataset.pick;draw('pick')}
   if(t.dataset.go){m.level=Number(t.dataset.go);draw('go')}
-  if(t.dataset.role){stopListening();m.role=t.dataset.role;for(const el of $$('[data-role]'))el.setAttribute('aria-pressed',String(el===t));$('.role-answer').innerHTML=para(levelRole(p,m))}
+  if(t.dataset.role){stopListening();m.role=t.dataset.role;for(const el of $$('[data-role]'))el.setAttribute('aria-pressed',String(el===t));$('.role-answer').innerHTML=para(levelRole(p,m));readSection(levelBody,'Listen to this practice level')}
   if(t.dataset.claim){stopListening();m.claim=t.dataset.claim;for(const el of $$('[data-claim]'))el.setAttribute('aria-pressed',String(el===t));const box=document.createElement('div');box.innerHTML=testClaim(p,m);$('.claim .reason').innerHTML=$('.reason',box).innerHTML}
   if(t.hasAttribute('data-retry')){m.claim='';m.level=0;m.answers=['',''];draw('go')}
  };

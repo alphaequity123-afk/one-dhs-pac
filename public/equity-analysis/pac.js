@@ -11,7 +11,7 @@ function pacBanner(photo, label, heading, description, actions) {
         <div class="row">${actions}</div>
       </div>
       <div class="pac-photo">
-        <img src="/equity-analysis/${photo}-1776.avif" alt="" fetchpriority="high" width="1776" height="1184">
+        <img src="${photo==='group'&&heading==='Equity Analysis Toolkit'?'/equity-analysis/denise-jo.webp':'/equity-analysis/'+photo+'-1776.avif'}" alt="${photo==='group'&&heading==='Equity Analysis Toolkit'?'Denise and Aunt Jo laughing on the front steps.':''}" fetchpriority="high" width="1776" height="1184">
       </div>
     </div>
   </section>`;

@@ -24,6 +24,7 @@ export default async function CommunitiesPage({ searchParams }: { searchParams: 
   </li>)}</ul>;
   return <div className="shell">
     <h1>Minnesota Communities</h1>
+    <p className="reading"><a href="/learn/equity-toolkit#brief/african-american">Meet Denise and Aunt Jo</a> or <a href="/learn/equity-toolkit#briefs">explore all 42 stories with Kelly</a>.</p>
     <p className="reading">If you’re planning a meeting or reaching out about a service, what would you like to understand first? These briefs offer history and local context to help you prepare questions. Ask each person what matters to them.</p>
     <p className="notice">Please leave names, identifying information and case details out of your notes.</p>
     <form method="get" role="search" className="learning-search">
