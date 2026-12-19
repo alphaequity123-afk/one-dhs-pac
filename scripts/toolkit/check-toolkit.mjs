@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 const target = new URL(process.env.TOOLKIT_URL);
 target.hash = 'home';
-const browser = await chromium.launch();
+const browser = await chromium.launch({channel:"chrome"});
 const issues = new Set();
 
 async function check(width) {
@@ -21,6 +21,7 @@ async function check(width) {
     if (response.status() >= 400) issues.add(response.status() + ' ' + response.url());
   });
   const layout = async name => {
+    assert.equal(await find('svg, audio[controls], [class*=icon]').count(), 0, name+' contains an icon');
     const overflow = await page.evaluate(async () => {
       await document.fonts.ready;
       return document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -55,6 +56,11 @@ async function check(width) {
     await find('#pathlist a[href="#practice-delivery"]').click();
     await find('[data-level]').first().waitFor();
     await layout('Service delivery case');
+    assert.match(await find('#listen-case').innerText(),/Kelly/);
+    const recording=page.waitForResponse(r=>r.url().includes('/equity-analysis/media/') && r.url().endsWith('.mp3'));
+    await find('#listen-case').click();
+    assert.ok((await recording).ok());
+    await find('#listen-case').click();
 
     await open('home', '#start');
     const decision = 'Practice only: revise the fictional library meeting schedule';
@@ -74,13 +80,16 @@ async function check(width) {
     await open('course', '#outline');
     assert.equal(await find('#outline .lessonlink').count(), 14);
     await find('#outline a[href="#lesson-1"]').click();
-    await find('#recording').waitFor();
+    await find('#recording').waitFor({state:'attached'});
     await layout('Lesson');
     await page.waitForFunction(() => {
       const audio = document.querySelector('#recording');
       return audio && Number.isFinite(audio.duration) && audio.duration > 0;
     });
     assert.ok((await find('#transcript-text').innerText()).length > 100);
+    await find('#resume-audio').click();
+    await page.waitForFunction(()=>document.querySelector('#recording').currentTime>0);
+    await find('#resume-audio').click();
     await find('#mark-done').click();
     await open('course', '#outline');
     assert.equal(await find('#outline progress').getAttribute('value'), '1');
