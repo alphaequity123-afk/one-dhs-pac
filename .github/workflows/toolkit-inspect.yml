@@ -1,42 +1,31 @@
-name: Preserve verified toolkit media and course source
+name: Record published case introductions with One DSD Kelly
 on:
   push:
     branches: [intake/equity-toolkit-20261218]
-    paths: [.github/workflows/toolkit-inspect.yml]
+    paths: ['scripts/toolkit-recording/**', '.github/workflows/toolkit-inspect.yml']
 permissions:
-  actions: read
-  contents: write
+  contents: read
 jobs:
-  import:
-    if: github.repository == 'alphaequity123-afk/one-dhs-pac'
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          sparse-checkout: |
-            .github/workflows
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50420006653
-          artifact-ids: 17280807619
-          merge-multiple: true
-          path: verified-media
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50419599684
-          artifact-ids: 17281260820
-          merge-multiple: true
-          path: verified-source
-      - name: Compare both trees with the inspected snapshot and save only those files on the intake branch
+          persist-credentials: false
+          sparse-checkout: scripts/toolkit-recording
+      - name: Create the twenty opening narrations
         run: |
           set -eu
-          git add --sparse --force verified-media verified-source
-          test "$(git write-tree --prefix=verified-media/)" = '9791f8b249b2b520dc8c71b5c31f0a2d60a2e7ee'
-          test "$(git write-tree --prefix=verified-source/)" = '9a293bee550835577196e3f09650ad10b1dbabdb'
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Preserve validated public Equity Analysis Toolkit files for the PAC integration"
-          git push origin HEAD:refs/heads/intake/equity-toolkit-20261218
+          mkdir /tmp/voices
+          cp scripts/toolkit-recording/* /tmp/voices/
+          cd /tmp/voices
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -qq ffmpeg)
+          node record.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verified-kelly-cases
+          path: /tmp/voices/kelly/*.mp3
+          retention-days: 1
