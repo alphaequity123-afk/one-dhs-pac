@@ -45,7 +45,7 @@ function suggest(value){
 }
 const introHTML=()=>pacBanner('group','Equity in everyday decisions','Equity Analysis Toolkit',
  'Choose a decision you influence. Explore who has a say, compare how different options affect people and plan how you’ll report back.',
- '<a class="primary" href="#areas">'+pacIcons.work+'Explore 17 work areas</a><button class="flat" id="jump">Start a review</button>')+`
+ '<a class="primary" href="#areas">Explore 17 work areas</a><button class="flat" id="jump">Start a review</button>')+`
  <div class="wrap landing">
  <div class="purpose-line"><span>Practice here at your own pace. For DHS work, follow the equity policy and use the official toolkit on InfoLink.</span><a href="#policy">What DHS requires</a></div>
  <section class="finder" aria-labelledby="finder-title">
@@ -55,7 +55,7 @@ const introHTML=()=>pacBanner('group','Equity in everyday decisions','Equity Ana
  <div><label for="idea">Your practice decision</label><input maxlength="240" id="idea" placeholder="e.g. Set next year’s training budget" value="${esc(state.idea)}" aria-describedby="privacy"></div>
  <div><label for="family">Area of work</label><select id="family">${pickList('')}</select></div>
  <button class="primary">Start review</button></form>
- <small id="privacy">${shield} Use fictional details only. Anyone using this browser profile can see saved work.</small>
+ <small id="privacy">Use fictional details only. Anyone using this browser profile can see saved work.</small>
  <div id="recommend" aria-live="polite"></div></section>`;
 function startFinder(){
  const input=$('#idea'),sel=$('#family');let manual=false;
@@ -84,10 +84,10 @@ let areaSearch='',areaFilter='all';
 function areasPage(){
  setView('Work areas',pacBanner('plan','Equity Analysis Toolkit','Work areas',
  'Find a decision you might face in your role. Try a fictional case, then use the six steps to review a decision of your own.',
- '<button class="primary" data-focus="match">'+searchIcon+' Find a task</button>')+`<div class="wrap narrow wide cases work-menu">
+ '<button class="primary" data-focus="match">Find a task</button>')+`<div class="wrap narrow wide cases work-menu">
  ${returnLink()}
  <p>Explore the 17 work areas on ${pub('page 2 of the DHS Equity Policy',policyLink+'#page=2')} or choose another practice situation.</p>
- <div class="mini-path"><div><strong>Can faster service widen a gap?</strong><br>Start with one caller’s question. Follow the story as far as you like.</div><a href="#trace">Begin the story →</a></div>
+ <div class="mini-path"><div><strong>Can faster service widen a gap?</strong><br>Start with one caller’s question. Follow the story as far as you like.</div><a href="#trace">Begin the story</a></div>
  <div class="search-areas"><label>Find a task<input id="match" type="search" placeholder="Try a budget, training or recovery" value="${esc(areaSearch)}"></label>
  <label>Show<select id="group"><option value="all">All work areas</option>${groupNames.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}<option value="more">More practice situations</option></select></label></div>
  <div class="row spread"><small id="matches" role="status"></small><button class="flat" id="reset-list">Show all</button></div>
@@ -101,7 +101,7 @@ function areasPage(){
    const hay=cleaned([p.name,p.num?p.keywords.join(' '):p.terms,p.policy,p.decision].join(' '));
    return rank.includes(p)||(q.length<=2?hay.includes(' '+q+' '):q.split(' ').every(w=>hay.includes(w)));
   });
-  const rows=items=>items.map(p=>`<a class="taskline" href="${pathHref(p)}"><span class="case-number">${p.num?String(p.num).padStart(2,'0'):'+'}</span><span><strong>${esc(p.name)}</strong><span>${esc(p.decision)}</span></span><span aria-hidden="true">→</span></a>`).join('');
+  const rows=items=>items.map(p=>`<a class="taskline" href="${pathHref(p)}"><span class="case-number">${p.num?String(p.num).padStart(2,'0'):''}</span><span><strong>${esc(p.name)}</strong><span>${esc(p.decision)}</span></span></a>`).join('');
   const count=shown.filter(p=>p.num).length,more=shown.filter(p=>!p.num);
   $('#matches').textContent=count+' of 17 work areas · '+more.length+' additional cases';
   $('#pathlist').innerHTML=shown.length?groupNames.map((g,i)=>{const items=shown.filter(p=>p.group===i);return items.length?`<section class="taskgroup"><h2>${g}</h2>${rows(items)}</section>`:''}).join('')+(more.length?`<details class="additional" ${q||!count?'open':''}><summary>More practice situations (${more.length})</summary>${rows(more)}</details>`:''):'<p>No matches. Try a shorter phrase or choose Show all.</p>';
@@ -257,11 +257,11 @@ function impactPage(p){
  sessionCase=p;
  if(!caseMemory.has(p.id))caseMemory.set(p.id,{level:0,role:'staff',answers:['','']});
  const m=caseMemory.get(p.id);
- setView(p.name,`<article class="wrap narrow story impact"><div class="row spread"><a href="#areas">← Work areas</a>${returnLink()}</div>
+ setView(p.name,`<article class="wrap narrow story impact"><div class="row spread"><a href="#areas">Back to work areas</a>${returnLink()}</div>
  <div class="eyebrow">${String(p.num).padStart(2,'0')} / 17 · ${esc(p.name)}</div><h1>${esc(p.decision)}</h1>
  <div class="scenario"><p class="lead">${esc(p.story)}</p></div>
  <div class="row spread"><small>This story is fictional. You can read, listen or reflect without answering.</small>
- <button type="button" id="listen-case" class="flat">${play} Listen to this part</button></div><small id="voice-state" role="status"></small>
+ <button type="button" id="listen-case" class="flat">Listen to this part</button></div><small id="voice-state" role="status"></small>
  <p class="gentle-guide">Start with the first question or choose the one that speaks to your work.</p><div class="levelbar" role="group" aria-label="Practice level">${caseLevels.map(([name,h],i)=>`<button data-level="${i}" aria-pressed="${i===m.level}"><span>${i+1} · ${name}</span><strong>${h}</strong></button>`).join('')}</div>
  <div id="level-body"></div>
  <section class="case-note launch"><h2>Want to try the six steps?</h2><p>This optional worksheet uses the same case. Each step offers an example. Use fictional details. Only what you write goes into your answers.</p>
@@ -295,7 +295,7 @@ function impactPage(p){
   <h3>Trace a second impact</h3>${para(otherPerspective(byPath(p.also[0])))}<p>Record who will resolve that issue, how people will get the results and how they can correct your account.</p>
   <a href="#trace">Explore the story · Can faster service widen a gap?</a></section>`;
   levelBody.innerHTML=(i===0?branching(0)+detail:i===1?(m.answers[0]?`<p><b>Your first choice</b> · ${esc(p[m.answers[0]])}</p>`:'')+branching(1)+cues:advanced)+showRole(p,m)+
-   `<div class="row level-next">${i?`<button class="flat" data-go="${i-1}">← ${caseLevels[i-1][0]}</button>`:''}${i<2?`<button class="primary" data-go="${i+1}">${i?'Did the change help?':'How could we respond?'} →</button>`:'<button class="flat" data-retry>Try the case again</button>'}</div>`;
+   `<div class="row level-next">${i?`<button class="flat" data-go="${i-1}">Back to ${caseLevels[i-1][0]}</button>`:''}${i<2?`<button class="primary" data-go="${i+1}">${i?'Did the change help?':'How could we respond?'}</button>`:'<button class="flat" data-retry>Try the case again</button>'}</div>`;
   if(focus){const el=focus==='pick'?$('.result h3',levelBody):$('h2',levelBody);el.focus({preventScroll:true});(focus==='pick'?el:$('.levelbar')).scrollIntoView({block:'start'})}
  }
  $('.levelbar').onclick=e=>{const t=e.target.closest('[data-level]');if(t){m.level=Number(t.dataset.level);draw()}};
@@ -309,30 +309,49 @@ function impactPage(p){
  };
  $('#use-example').onclick=()=>add(p.decision,4,0,p.id);
  draw();
- $('#listen-case').onclick=()=>listenCase([p.name,p.decision,p.story,caseLevels[m.level][0],levelBody.innerText].join('. '));
+ bindKelly([10,7,11,4,12,9,3,3,7,6,7,5,6,11,9,6,13][p.num-1]);
 }
+// Only Kelly recordings from the approved PAC course. Never let a device pick a voice.
 let spoken=null;
 function stopListening(){
- if(spoken){spoken=null;window.speechSynthesis?.cancel()}
- const btn=$('#listen-case');if(btn){btn.innerHTML=play+' Listen to this part';$('#voice-state').textContent=''}
-}
-function listenCase(text){
- if(spoken){stopListening();return}
- const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.localService&&/^en[-_]/.test(v.lang));
- const error=()=>{stopListening();if($('#voice-state'))$('#voice-state').textContent='No local English voice is available. Read the case here or listen to a related lesson in the course.'};
- if(!voice||!window.SpeechSynthesisUtterance){error();return}
- const btn=$('#listen-case');btn.textContent='Stop listening';
- const parts=text.replace(/\s+/g,' ').match(/.{1,190}(?:\s|$)/g)||[];
- function next(){
-  if(!parts.length){stopListening();return}
-  const item=new SpeechSynthesisUtterance(parts.shift());spoken=item;item.voice=voice;item.rate=.96;
-  item.onend=()=>{if(spoken===item)next()};item.onerror=()=>{if(spoken===item)error()};synth.speak(item)
+ if(spoken){
+  const active=spoken;
+  spoken=null;
+  active.pause();
+  active.removeAttribute('src');
+  active.load();
  }
- next();
+ const btn=$('#listen-case');
+ if(btn){btn.textContent=btn.dataset.label;$('#voice-state').textContent=''}
 }
-window.speechSynthesis?.getVoices();
+function bindKelly(lesson){
+ const btn=$('#listen-case'), stateLabel=$('#voice-state');
+ const title=L[lesson-1].title;
+ const src='/equity-analysis/media/lesson-'+lesson+'-narration.mp3';
+ btn.dataset.label='Listen to Kelly’s related lesson';
+ btn.textContent=btn.dataset.label;
+ const transcript=document.createElement('a');
+ transcript.href='#lesson-'+lesson;
+ transcript.textContent='Lesson '+lesson+' · '+title+' and transcript';
+ btn.after(transcript);
+ btn.onclick=()=>{
+  if(spoken){stopListening();return}
+  const recording=new Audio(src);
+  spoken=recording;
+  btn.textContent='Stop listening';
+  stateLabel.textContent='Loading Kelly’s narration…';
+  const fail=()=>{
+   if(spoken!==recording)return;
+   stopListening();
+   stateLabel.textContent='Kelly’s narration is unavailable. You can still read the text here.';
+  };
+  recording.onerror=fail;
+  recording.onplaying=()=>{if(spoken===recording)stateLabel.textContent=title};
+  recording.onended=()=>{if(spoken===recording)stopListening()};
+  recording.play().catch(fail);
+ };
+}
 addEventListener('pagehide',stopListening);
-
 
 'use strict';
 const references=[
@@ -351,7 +370,7 @@ const references=[
  ['J-PAL · Medicaid renewal outreach in Wisconsin','https://www.povertyactionlab.org/evaluation/impact-outreach-and-assistance-navigators-medicaid-renewals-united-states','This randomized study of recorded outreach gives us another possible explanation to investigate. Our example of scheduled conversations is fictional.']
 ];
 const refLink=i=>pub(references[i][0],references[i][1]);
-const goBack=()=>`<div class="row spread"><a href="#areas">← Work areas</a>${backCase()}${returnLink()}</div>`;
+const goBack=()=>`<div class="row spread"><a href="#areas">Back to work areas</a>${backCase()}${returnLink()}</div>`;
 function researchPage(){
  setView('Research and sources',`<article class="wrap narrow story evidence">${goBack()}
  <div class="eyebrow">How to use the evidence</div><h1>Research and sources</h1>
@@ -456,7 +475,7 @@ function exploreMore(id,title,body){
 function renewalBar(i){
  return `<div class="path-control"><details class="itinerary"><summary><span>Part ${i+1} of 3 · ${journey[i][0]}</span><span class="jump-label">See all parts</span></summary>
  <nav aria-label="Three parts of the renewal story">${journey.map(([level,q,help],j)=>`<a href="${renewalLink(j)}" ${i===j?'aria-current="step"':''}><small>${j+1} · ${level}</small><b>${q}</b><span>${help}</span></a>`).join('')}</nav></details>
- <button type="button" id="listen-case" class="flat">${play} Listen to this part</button></div><small id="voice-state" role="status"></small>`
+ <button type="button" id="listen-case" class="flat">Listen to this part</button></div><small id="voice-state" role="status"></small>`
 }
 function renewalRoleContent(i){
  const r=renewalRoles[i][renewal.role];
@@ -508,7 +527,7 @@ function renewalBasics(){
  <blockquote class="invitation">“I can use the site. I needed to check what the question meant before signing.”</blockquote>
  <p class="quiet">This is a fictional story. Take it one question at a time. You can listen, choose a response or simply follow along. Nothing is scored.</p>
  ${renewalChoice('trial','What would you do next?')}
- <button class="flat" id="just-read" aria-controls="split" ${renewal.seen?'hidden':''}>Keep reading without choosing →</button>
+ <button class="flat" id="just-read" aria-controls="split" ${renewal.seen?'hidden':''}>Keep reading without choosing</button>
  <section id="split" ${renewal.seen?'':'hidden'}><h2 tabindex="-1">${journey[0][1]}</h2>
  <p>Think of the person waiting for an answer before signing. Among the 200 people who asked for help, <strong>50 fewer finished on time.</strong> That’s easy to miss because 150 more people finished through self-service.</p>
  ${renewalTable()}
@@ -517,7 +536,7 @@ function renewalBasics(){
  <p>Researchers call this <strong>administrative burden</strong>. It includes learning what to do, the work of doing it and the worry that comes with getting it wrong. Whose time, effort and peace of mind count when we describe the service as faster?</p><p>${refLink(4)}</p>`)}
  ${practiceRole(0)}
  <div class="takeaway"><strong>What we know so far</strong><p>We’ve found a gap. We can take it seriously while staying open to what people tell us about it.</p></div>
- <div class="journey-next"><a class="primary" href="#trace-2">Hear what people needed →</a></div></section>`
+ <div class="journey-next"><a class="primary" href="#trace-2">Hear what people needed</a></div></section>`
 }
 function acrossTeams(){
  return exploreMore('teams','Where does your work fit in this story?',`<p>You can help shape someone’s experience even if you never answer the phone.</p>
@@ -555,7 +574,7 @@ function renewalAdapt(){
  ${practiceRole(1)}
  ${acrossTeams()}
  <div class="takeaway"><strong>What the team tried</strong><p>The director kept online renewal and set aside paid staff time for four weeks of callbacks, including hours people requested. Each week the team checked who was still waiting as the deadline approached.</p><p>Scheduling a call is a start. Did the person get a useful answer in time?</p></div>
- <div class="journey-next"><a href="#trace">← Back to the first question</a><a class="primary" href="#trace-3">See what changed →</a></div>`
+ <div class="journey-next"><a href="#trace">Back to the first question</a><a class="primary" href="#trace-3">See what changed</a></div>`
 }
 function renewalCheck(){
  return `<h1>${journey[2][1]}</h1>
@@ -581,14 +600,14 @@ function renewalCheck(){
  <h3>What we’d share with people who took part</h3>
  <blockquote>“You asked for callbacks outside the usual hours. After the trial, 160 of 200 people who requested help finished on time, up from 100. Self-service stayed at 720 of 800. The gap is now 10 points. We still don’t know who couldn’t request help. Before expanding, we’ll review missed contacts with partners and share what we learn next month by phone and in accessible written formats.”</blockquote>
  <p>Invite corrections by phone or through a trusted partner. Explain which suggestion changed the plan and how people can reach the person responsible.</p>`)}
- <div class="journey-next"><a href="#trace-2">← Back to what people needed</a><a href="#areas">Explore another story →</a></div>
+ <div class="journey-next"><a href="#trace-2">Back to what people needed</a><a href="#areas">Explore another story</a></div>
  <section class="case-note launch"><h2>Would you like to try the six steps?</h2><p>You can stop here. If you’d like to work through the decision, the optional worksheet starts with service delivery and budgets. Use fictional details only. Your choices and the figures above stay in the story.</p>
  <div class="row">${state.reviews.filter(r=>r.trace).map((r,i)=>`<a href="${reviewURL(r)}">Resume renewal review ${i+1}</a>`).join('')}<button class="primary" id="trace-start">Start a practice review</button></div></section>`
 }
 function tracePage(i=0){
  const part=[renewalBasics,renewalAdapt,renewalCheck][i];
  setView((i?journey[i][1]:'Can faster service widen a gap?'),`<article class="wrap narrow story trace renewal">
- <div class="row spread trail"><a href="#areas">← Work areas</a>${backCase()}${returnLink()}</div>
+ <div class="row spread trail"><a href="#areas">Back to work areas</a>${backCase()}${returnLink()}</div>
  ${renewalBar(i)}
  <div id="renewal-story">${i?'<div class="case-caption">Can faster service widen a gap? · Fictional story</div>':''}${part()}</div>
  <aside class="policy-context"><strong>Practice at your own pace.</strong> This exercise is voluntary. In our daily work, DHS requires all employees to use the agency’s equity toolkit and explain how we reviewed the impact and what changed.
@@ -620,10 +639,7 @@ function tracePage(i=0){
    if(answer.getBoundingClientRect().bottom>window.innerHeight-15)answer.scrollIntoView({block:'center'})
   }
  });
- $('#listen-case').onclick=()=>{
-  const read=Array.from($$('#renewal-story h1,#renewal-story h2,#renewal-story h3,#renewal-story p,#renewal-story .result,#renewal-story blockquote,#renewal-story .option,#renewal-story dt,#renewal-story dd,#renewal-story .takeaway>strong,#renewal-story .deeper>summary,#renewal-story .role-pills [aria-pressed=true],#renewal-story tr,#just-read,.policy-context',page)).filter(el=>el.getClientRects().length&&!el.closest('details:not([open])>div')).map(el=>el.innerText).join('. ');
-  listenCase(read)
- };
+ bindKelly([5,6,12][i]);
 }
 
 'use strict';

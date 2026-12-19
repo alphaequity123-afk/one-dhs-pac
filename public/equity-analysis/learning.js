@@ -6,12 +6,7 @@ const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).pa
 const lessonURL=n=>'#lesson-'+n,analysisURL=n=>'#analysis-'+n;
 const clipKey=(l,c)=>l.id+':'+c.id;
 const checked=()=>L.filter(l=>state.completed[l.id]).length;
-const icon=(d,s=22)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`;
-const searchIcon=icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>');
-const expand=icon('<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',20);
-const tick=icon('<path d="M5 13l4.2 4L19 7"/>',17);
-const play=icon('<path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/>',18);
-const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${play}${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
+const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
 const hero=()=>'<img class="hero" src="/equity-analysis/learn-1776.avif" alt="" width="1776" height="1184">';
 const routes={'#guide-0':'#guide-0','/learn/equity-toolkit':'#overview','/equity-review/toolkit':'#analysis-1','/minnesota-communities':'#briefs','/practice/requirements':'#guide-0','/minnesota-communities/prepare':'#guide-3','/minnesota-communities/assumptions':'#guide-2','/program/implementation':'#guide-5','/program/model':'#guide-1'};
 const external=(label,href)=>routes[href]?('<a href="'+routes[href]+'">'+esc(label)+'</a>'):(/^https:\/\//.test(href)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+esc(label)+'</a>':esc(label));
@@ -21,7 +16,7 @@ function progress(){
  return `<div class="progressline"><span>${count} of ${L.length} lessons complete</span><strong>${pct}%</strong></div><progress aria-label="Course progress" value="${count}" max="${L.length}"></progress>`;
 }
 function lessonList(){
- return C.sections.map((s,j)=>`<section class="group"><h3>${esc(s)}</h3>${L.map((l,i)=>l.section!==s?'':`<a class="lessonlink ${state.completed[l.id]?'done':''}" href="#lesson-${i+1}" ${i+1===activeLesson?'aria-current="page"':''}><span class="circle" aria-label="${state.completed[l.id]?'Complete':'Lesson '+(i+1)}">${state.completed[l.id]?tick:i+1}</span><span>${esc(l.title)}</span><small>${l.minutes} min</small></a>`).join('')}</section>`).join('')
+ return C.sections.map((s,j)=>`<section class="group"><h3>${esc(s)}</h3>${L.map((l,i)=>l.section!==s?'':`<a class="lessonlink ${state.completed[l.id]?'done':''}" href="#lesson-${i+1}" ${i+1===activeLesson?'aria-current="page"':''}><span class="lesson-number" aria-label="Lesson ${i+1}">${i+1}.</span><span>${esc(l.title)}${state.completed[l.id]?'<b class="lesson-complete">Completed</b>':''}</span><small>${l.minutes} min</small></a>`).join('')}</section>`).join('')
 }
 function overview(){
  setView('Course',pacBanner('learn','Companion course','Equity Analysis Toolkit',esc(C.summary),
@@ -37,9 +32,12 @@ function overview(){
 }
 function player(l){
  return `<section class="player" aria-label="Audio and transcript"><div class="listen">
- <h2 class="eyebrow">Lesson narration</h2><audio controls preload="metadata" id="recording" aria-label="Recording"></audio>
- <div class="playcontrols"><button id="back15" aria-label="Back 15 seconds">−15s</button><button id="resume-audio" class="primary">Play</button><button id="forward15" aria-label="Forward 15 seconds">+15s</button>
- <select id="speed" aria-label="Playback speed">${[.75,1,1.25,1.5,2].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></div><small id="saved-position" role="status"></small><button hidden id="retry-audio">Retry recording</button></div>
+ <h2 class="eyebrow">Lesson narration</h2><audio hidden preload="metadata" id="recording" aria-label="Recording"></audio>
+ <label class="sound-line">Position<input id="position" type="range" min="0" step="1" value="0" max="0" disabled></label>
+ <div class="playcontrols"><button id="back15" aria-label="Back 15 seconds">Back 15s</button><button id="resume-audio" class="primary">Play</button><button id="forward15" aria-label="Forward 15 seconds">Ahead 15s</button>
+ </div>
+ <div class="sound-options"><label class="sound-line">Volume<input id="volume" type="range" min="0" max="1" step="0.05" value="1"></label>
+ <label class="sound-line">Speed<select id="speed" aria-label="Playback speed">${[.75,1,1.25,1.5,2].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></label></div><small id="saved-position"></small><button hidden id="retry-audio">Retry recording</button></div>
  <div class="transcript"><h2>Transcript</h2><div id="transcript-text" tabindex="0" role="region" aria-label="Recording transcript"></div></div></section>`
 }
 function storeAudio(){if(audio&&activeLesson&&!audio.error&&audio.readyState&&Number.isFinite(audio.currentTime)){const l=L[activeLesson-1];const k=clipKey(l,l.clips[activeClip]);const pos=audio.ended?0:audio.currentTime;if(Math.abs((state.positions[k]||0)-pos)>.95||audio.paused||audio.ended){state.positions[k]=pos;persist()}}}
@@ -51,7 +49,22 @@ function clip(index,autoplay=false){
  $('#transcript-text').textContent=c.transcript;$('#transcript-text').scrollTop=0;
  $('#speed').value=state.speed;
  const btn=$('#resume-audio'),status=$('#saved-position');
- function update(){if(a!==audio||a.error)return;btn.textContent=a.ended?'Replay':!a.paused?'Pause':a.currentTime>0?'Resume '+fmt(a.currentTime):'Play';status.textContent=a.ended?'Recording finished':(a.currentTime>0&&saveOK?'Position '+fmt(a.currentTime):'Duration '+fmt(a.duration))}
+ const seek=$('#position'),volume=$('#volume');
+ seek.oninput=()=>{if(Number.isFinite(a.duration))a.currentTime=Math.min(a.duration,Number(seek.value))};
+ volume.oninput=()=>{a.volume=Number(volume.value)};
+ a.volume=Number(volume.value);
+ function update(){
+  if(a!==audio||a.error)return;
+  btn.textContent=a.ended?'Replay':a.paused?'Play':'Pause';
+  if(Number.isFinite(a.duration)){
+   seek.disabled=false;
+   seek.max=String(Math.ceil(a.duration));
+   seek.value=String(Math.round(a.currentTime));
+   const time=fmt(a.currentTime)+' of '+fmt(a.duration);
+   seek.setAttribute('aria-valuetext',time);
+   status.textContent=a.ended?'Recording finished':time;
+  }
+ }
  a.onloadedmetadata=()=>{if(a!==audio)return;if(saved>0&&saved<a.duration-.2)a.currentTime=saved;a.playbackRate=state.speed;update()};
  a.onplay=update;a.onpause=a.ontimeupdate=a.onended=()=>{if(a===audio){storeAudio();update()}};
  const failAudio=()=>{if(a===audio){status.textContent='Audio unavailable. The transcript is still available.';$('#retry-audio').hidden=false;btn.disabled=true}};
@@ -62,7 +75,7 @@ function clip(index,autoplay=false){
  a.onplaying=()=>{if(a===audio){$('#retry-audio').hidden=true;update()}};
  a.src='/equity-analysis/'+c.src;a.playbackRate=state.speed;a.setAttribute('aria-label',c.title);
  const start=()=>{if(a.ended)a.currentTime=0;a.play().catch(()=>{if(a===audio){if(a.error)failAudio();else status.textContent='Playback did not start. Try the audio controls.'}})};
- btn.textContent=saved?'Resume '+fmt(saved):'Play';status.textContent=saved?'Saved at '+fmt(saved):'';
+ btn.textContent=saved?'Resume':'Play';status.textContent=saved?'Saved at '+fmt(saved):'';
  btn.onclick=()=>a.paused?start():a.pause();
  $('#back15').onclick=()=>a.currentTime=Math.max(0,a.currentTime-15);
  $('#forward15').onclick=()=>{if(Number.isFinite(a.duration))a.currentTime=Math.min(a.duration,a.currentTime+15)};
@@ -115,13 +128,13 @@ function lesson(n){
  const blocks=l.blocks.map((b,i)=>`<section class="learning-block ${b.kind}" tabindex="-1">${renderBlock(b,i,n)}</section>`).join('');
  setView(l.title,`<div class="shell">
  <aside class="sidebar" id="sidebar"><a class="sidehead" href="#overview">${hero()}<div class="sidelabel">Equity Analysis Toolkit<div id="prog">${progress()}</div></div></a><nav id="lesson-nav" aria-label="Lesson navigator">${lessonList()}</nav></aside>
- <div class="lesson-main"><div class="toolbar row"><button id="menu" aria-controls="sidebar" aria-expanded="true">${icon('<path d="M3 5h18M3 12h18M3 19h18"/>',18)} Lessons</button><a href="#overview">Course overview</a>${returnLink()}</div>
+ <div class="lesson-main"><div class="toolbar row"><button id="menu" aria-controls="sidebar" aria-expanded="true">Lessons</button><a href="#overview">Course overview</a>${returnLink()}</div>
  <div class="lesson-head"><span class="eyebrow">Lesson ${n} of 14 &nbsp; · &nbsp; ${l.minutes} min</span><h1>${esc(l.title)}</h1><button id="mark-done" class="flat"></button></div>
  ${n===1?'<p>DHS expects every employee to use the agency toolkit. A decision in any role can affect racial equity and access to services across Minnesota. <a href="#policy">Learn why</a> or <a href="#areas">choose a practice decision</a>.</p>':''}
  ${player(l)}
  <div class="reading">${n===14?'<div id="score" class="hint" role="status"></div>':''}${blocks}${lessonConnection(n)}<div class="row foot"><a href="${n>1?lessonURL(n-1):'#overview'}">${n>1?'Previous lesson':'Course overview'}</a><button class="primary" id="complete-next"></button></div></div></div></div>`);
  function labels(){
- $('#mark-done').innerHTML=isDone()?tick+' Completed · Undo':'Mark lesson complete';
+ $('#mark-done').textContent=isDone()?'Completed · Undo':'Mark lesson complete';
  $('#complete-next').textContent=(isDone()?'':'Complete and ')+(n===L.length?(isDone()?'Course overview':'return to outline'):(isDone()?'Next lesson':'continue'));
  }
  labels();clip(index);
@@ -139,10 +152,10 @@ const pic=(b,size='')=>'/equity-analysis/people/'+b.slug+size+'.webp';
 function directory(){
  setView('Cultural briefs',pacBanner('community','Minnesota communities','Cultural briefs',
    'Explore the history and experiences of Minnesota communities. Use what you learn to prepare questions for a conversation.',
-   '<button class="primary" data-focus="filter">'+searchIcon+' Find a community</button>')+`<div class="wrap library">
+   '<button class="primary" data-focus="filter">Find a community</button>')+`<div class="wrap library">
  <div class="row">${backCase()}${returnLink()}</div>
  <div class="mast"><h2>Browse cultural briefs</h2>
- <label class="search">${searchIcon}<input type="search" id="filter" placeholder="Find a community" aria-label="Find a community" value="${esc(filter)}" maxlength="90"></label></div>
+ <label class="search"><input type="search" id="filter" placeholder="Find a community" aria-label="Find a community" value="${esc(filter)}" maxlength="90"></label></div>
  <p>A brief cannot establish a person’s preferences or replace community consultation. <a href="#policy">Why this matters at DHS</a></p>
  <div class="libtools"><span aria-live="polite" id="results"></span><label>Sort by <select id="sort"><option value="az">Name (A–Z)</option><option value="za">Name (Z–A)</option><option value="recent">Recently opened</option></select></label></div>
  <section aria-label="Community briefs" id="tiles" class="tiles"></section>
@@ -156,7 +169,7 @@ function directory(){
  if(sort.value==='za')list.reverse();
  if(sort.value==='recent')list.sort((a,b)=>(state.brief[b.slug]?.time||0)-(state.brief[a.slug]?.time||0));
  $('#results').textContent=(query?list.length+' of ':'')+'42 entries';
- $('#tiles').innerHTML=list.length?list.map((b,i)=>`<a class="tile" href="${briefURL(b)}"><div class="thumb"><img src="${pic(b,'-sm')}" srcset="${pic(b,'-sm')} 768w, ${pic(b,'-md')} 1440w" sizes="(max-width:570px) 90vw, (max-width:960px) 44vw, (max-width:1500px) 29vw, 460px" alt="" width="768" height="432" loading="${i<6?'eager':'lazy'}"></div><div class="tiletext"><h2>${esc(b.title)}${b.gated?'<small style="display:block">Consultation guidance</small>':''}</h2>${state.brief[b.slug]?.done?`<span class="finished" aria-label="Completed">${tick}</span>`:''}</div></a>`).join(''):'<div class="empty"><h2>No matching briefs</h2><button id="clear">Show all briefs</button></div>';
+ $('#tiles').innerHTML=list.length?list.map((b,i)=>`<a class="tile" href="${briefURL(b)}"><div class="thumb"><img src="${pic(b,'-sm')}" srcset="${pic(b,'-sm')} 768w, ${pic(b,'-md')} 1440w" sizes="(max-width:570px) 90vw, (max-width:960px) 44vw, (max-width:1500px) 29vw, 460px" alt="" width="768" height="432" loading="${i<6?'eager':'lazy'}"></div><div class="tiletext"><h2>${esc(b.title)}${b.gated?'<small style="display:block">Consultation guidance</small>':''}</h2>${state.brief[b.slug]?.done?`<span class="lesson-complete">Completed</span>`:''}</div></a>`).join(''):'<div class="empty"><h2>No matching briefs</h2><button id="clear">Show all briefs</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{field.value='';draw();field.focus()};
  }
  field.oninput=draw;sort.onchange=()=>{state.sort=sort.value;persist();draw()};draw();
@@ -177,7 +190,7 @@ function brief(b){
  <nav class="crumbs" aria-label="Brief navigation"><a href="#briefs">All cultural briefs</a><span>${i+1} of 42</span>${returnLink()}</nav>
  <div class="briefhero"><div class="briefcopy"><div class="eyebrow">Minnesota communities</div>
  <h1>${esc(b.title)}</h1><button id="read" class="primary">Read the brief</button></div>
- <button class="openphoto" aria-label="View full-size image" title="View full-size image"><img src="${pic(b)}" fetchpriority="high" width="3840" height="2160" alt="${esc(b.alt)}"><span>${expand}</span></button></div>
+ <button class="openphoto" aria-label="View full-size image" title="View full-size image"><img src="${pic(b)}" fetchpriority="high" width="3840" height="2160" alt="${esc(b.alt)}"><span>View full image</span></button></div>
  <div class="briefcols"><div class="guide">
  <div class="eyebrow">Conversation guide · Fictional example</div><h2>What would you ask?</h2>
  <p class="words">“${esc(b.words)}”</p>
