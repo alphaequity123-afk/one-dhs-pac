@@ -1161,3 +1161,31 @@ main {
 #entries a.story-row .story-cover{position:relative;display:block;flex:none;width:min(32%,9rem);aspect-ratio:1.6;overflow:hidden;border-radius:.6rem}
 #entries a.story-row .story-cover img{display:block;width:100%;max-width:none;height:100%}
 #entries a.story-row .story-cover img[src$="denise-jo.webp"]{position:absolute;top:0;right:0;width:175%;height:auto;aspect-ratio:auto}
+
+/* Keep the full app and HTML directories on the same One DSD masthead and photographic banner. */
+.mast{border-bottom:3px solid #b88a35}
+.mast .top{padding-block:.7rem}
+.mast .nav{gap:0 .65rem}
+.mast .nav [aria-current]{border-color:#a2dc51}
+.mast .tools .media-link{width:auto}
+@media screen{
+ html,main{background:white}
+ .banner{background:#ebf5fb;border:0;box-shadow:none}
+ .picture{background:#d2eaf7}
+ .tile,.section>.rows,.section>.practice-list,.section>article,.ask-panel{border-radius:10px;box-shadow:none}
+ .section>.rows,.section>.practice-list,.section>article,.ask-panel{border-top:1px solid #c8d9e2}
+ .ask-panel{background:#f5f9fc}
+}
+@media(max-width:68rem){
+ .mast .nav{width:92%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 .5rem}
+ .mast .nav a:nth-child(n){display:flex;justify-content:center;text-align:center;min-height:2.75rem;padding:.4rem 0;grid-row:auto;grid-column:auto}
+}
+@media(max-width:60rem){.mast .top{flex-direction:column;align-items:center}}
+@media(max-width:45rem){
+ .mast .nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mast .nav a:nth-child(n+6):not([href="/minnesota-communities"]){display:none}
+ .mast .tools .tool{width:3.85rem;height:3.85rem;min-height:3.85rem}
+ .mast .top{gap:.4rem}
+ .mast .tools .media-link{min-height:2.25rem}
+}
+@media(max-width:24rem){.mast .nav a{font-size:.875rem}.mast .nav{column-gap:.15rem}}

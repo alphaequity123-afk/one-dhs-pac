@@ -14,11 +14,11 @@ export async function GET() {
     .replace('data-site="standalone"', `data-site="${unit.id}"`)
     .replace('class="pac-brand" href="#home"', `class="pac-brand" href="/" aria-label="${unit.name} home"`)
     .replace("<b>Equity Analysis Toolkit</b>", `<b>${unit.short}</b>`)
-    .replace("<!-- app-links -->", '<a class="pac-work" href="/work" aria-label="Your work">Work</a><a class="pac-learn" href="/learn">Learn</a>')
-    .replace("<!-- app-resources -->", '<a href="/learn/equity-toolkit">Equity Analysis Toolkit</a>')
+    .replace("<!-- app-links -->", '<a class="pac-work" href="/pathways/learn">Learn</a><a class="pac-work" href="/pathways/practice">Practice</a><a class="pac-work" href="/pathways/plan">Plan</a><a class="pac-learn" href="/pathways/act">Act</a>')
+    .replace("<!-- app-resources -->", '<a href="/minnesota-communities">Minnesota Communities</a>')
     .replace("Public practice toolkit", `${unit.short} · Equity Analysis Toolkit`)
-    .replace('<a href="#evidence">Sources</a>', '<a href="#evidence">Sources</a><a href="/work">Your work</a><a href="/learn">Learn</a>');
-  return new Response(html.replace("</head>", '<link rel="stylesheet" href="/story-review.css"></head>'), {
+    .replace('<a href="#evidence">Sources</a>', '<a href="#evidence">Sources</a><a href="/work">Your work</a><a href="/learn/equity-toolkit">Equity analysis resources</a>');
+  return new Response(html.replace("</head>", '<link rel="stylesheet" href="/story-review.css?v=integrated"></head>'), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-cache",

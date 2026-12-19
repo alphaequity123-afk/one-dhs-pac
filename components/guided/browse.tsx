@@ -2,7 +2,10 @@
 import {useState} from "react";
 import {Directory,Resources} from "./common";
 import {Resume} from "./finder";
-import {goalNames,goalSections,steps,tasks,pathFor,workPlan,toolkit,employeeCulture,type Step,type Resource} from "@/lib/guided/catalog";
+import { DsdBanner } from "./dsd-banner";
+import { assessment, story, briefs, lessons, course, analysis, measures } from "@/lib/guided/entry";
+const images:Record<string,string> = {learn:"learn",practice:"conversation",plan:"plan",act:"meeting",leadership:"lead",goals:"group"};
+import {goalNames,goalSections,steps,tasks,pathFor,workPlan,employeeCulture,type Step,type Resource} from "@/lib/guided/catalog";
 const intros:Record<string,[string,string]> = {
   learn:["Learn","Start with an everyday question. Explore the idea behind it, try a choice and see what might change."],
   practice:["Practice a situation","Choose a fictional situation. Try different responses, compare the consequences and practice in your own words."],
@@ -11,13 +14,13 @@ const intros:Record<string,[string,string]> = {
   goals:["Start with an ADSA goal","Choose a goal from the Aging and Disability Services Administration’s implementation plan to find work that advances it."],
   leadership:["Lead a team","Use your authority to open up choices, remove barriers and follow through on commitments."]
 };
-const learnLinks:Resource[]=[["Begin with equity","/start"],["Learn by role","/learn?view=role#roles"],["Browse all courses","/learn?browse=all"],["Explore topics","/learn"],["Research and evidence","/research-and-evidence"]];
-const leaderLinks:Resource[]=[["Start with an ADSA goal","/pathways/goals?role=leader"],["Three-goal work plan",workPlan],["Leadership development","/learn/leadership/development"],["Styles and discussion kits","/learn/leadership"]];
+const learnLinks:Resource[]=[["Meet Denise and Aunt Jo",story],["Community stories",briefs],["17 guided lessons",lessons],["14 narrated lessons",course],["Begin with equity","/start"],["Learn by role","/learn?view=role#roles"],["Browse all courses","/learn?browse=all"],["Explore topics","/learn"],["Research and evidence","/research-and-evidence"]];
+const leaderLinks:Resource[]=[["Practice the assessment call",assessment+"?role=leader"],["Start with an ADSA goal","/pathways/goals?role=leader"],["Three-goal work plan",workPlan],["Leadership development","/learn/leadership/development"],["Styles and discussion kits","/learn/leadership"]];
 const actions:Record<string,Resource[]> = {
   learn:learnLinks, leadership:leaderLinks,
-  plan:[["Equity Analysis Toolkit",toolkit],["Prepare a community conversation","/minnesota-communities/prepare"],["Review a policy","/decisions/review-change"]],
-  act:[["Work packets","/work-packets"],["Analyze a document","/document-review"],["All guided tools","/learn/tools"]],
-  practice:[["Culture Navigator","/culture-navigator"],["Workplace decisions","/one-dsd/workplace/practice"],["Practice tracks","/practice-tracks"]]
+  plan:[["Equity Analysis Toolkit",analysis],["Find data and measures",measures],["Prepare a community conversation","/minnesota-communities/prepare"],["Review a policy","/decisions/review-change"]],
+  act:[["Use the Equity Analysis Toolkit",analysis],["Find data and measures",measures],["Work packets","/work-packets"],["Analyze a document","/document-review"],["All guided tools","/learn/tools"]],
+  practice:[["Assessment call · Staff",assessment],["Assessment call · Leadership",assessment+"?role=leader"],["Culture Navigator","/culture-navigator"],["Workplace decisions","/one-dsd/workplace/practice"],["Practice tracks","/practice-tracks"],["Practice solving a problem together","/pathways/conversation/practice"]]
 };
 export function Browse({area,leader,initialGoal}:{area:string;leader:boolean;initialGoal:number}){
   const [goal,setGoal]=useState(initialGoal);
@@ -34,9 +37,9 @@ export function Browse({area,leader,initialGoal}:{area:string;leader:boolean;ini
     if(g) url.searchParams.set("goal",String(g)); else url.searchParams.delete("goal");
     window.history.replaceState(null,"",url);
   };
-  return <div className="gd gd-wrap gd-page">
-    <a href="/" className="gd-back">One DSD home</a>
-    <h1>{title}</h1><p className="gd-lead">{intro}</p>
+  return <div className="gd dsd-browse">
+    <DsdBanner title={title} intro={intro} image={images[area]} />
+    <div className="gd-wrap gd-page">
     {byGoal?<><div className="gd-goals">{goalNames.map((name,i)=>
       <button type="button" key={name} aria-pressed={goal===i+1} onClick={()=>update(goal===i+1?0:i+1)}><span>{i+1}</span>{name}</button>)}</div>
       <Resources items={[["Watch the six goals in practice","/learn/adsa-goals"],["Open the three-goal work plan",workPlan]]}/>
@@ -63,5 +66,6 @@ export function Browse({area,leader,initialGoal}:{area:string;leader:boolean;ini
       <p>Find <a href={employeeCulture}>Employee Culture resources</a> for workforce development or <a href="/across-dhs">locate another DHS office</a>. For work involving Tribal Nations, follow the <a href="https://dhs.peopleaccessculture.com/areas/indian-policy">Office of Indian Policy</a> guidance on government-to-government relationships.</p>
     </details>
     <Directory/>
+    </div>
   </div>
 }

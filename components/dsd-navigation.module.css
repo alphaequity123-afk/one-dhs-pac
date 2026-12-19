@@ -56,3 +56,30 @@
 @media print { .mast { display:none; } }
 .mast .tools .tool {box-sizing:border-box;flex:none;width:4.25rem;height:4.25rem;min-height:4.25rem;padding:0;border-radius:50%;font-size:.94rem;line-height:1.15}
 @media(max-width:32rem){.mast .tools .media{flex-basis:100%;min-height:2rem}}
+
+@font-face{font-family:DSD;src:url(/essentials/sans.woff2) format("woff2");font-weight:400 750;font-display:swap}
+@layer dsdMast {
+  .mast,.mast *{font-family:DSD,Arial,sans-serif!important}
+  .mast .brand span{font-size:.96rem!important;line-height:1.3!important}
+  .mast .brand b{font-size:1.35rem!important;letter-spacing:-.02em!important;line-height:1.3!important}
+  .mast .tools .tool{font-size:.94rem!important}
+}
+.mast{border-bottom:3px solid #b88a35}
+.mast .top{padding-block:.7rem}
+.mast .navigation a[aria-current]{border-color:#a2dc51}
+.mast .navigation>div{gap:0 .65rem}
+@media(max-width:68rem){
+ .mast .navigation>div{width:92%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 .5rem}
+ .mast .navigation a{display:flex;justify-content:center;text-align:center;min-height:2.75rem;padding:.4rem 0;grid-row:auto;grid-column:auto}
+}
+@media(max-width:45rem){
+ .mast .navigation>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mast .navigation a:nth-child(n+6):not([href="/minnesota-communities"]){display:none}
+ .mast .tools .tool{width:3.85rem;height:3.85rem;min-height:3.85rem}
+ .mast .top{gap:.4rem}
+ .mast .tools .media{min-height:2.25rem}
+}
+@media(max-width:24rem){
+ @layer dsdMast{.mast .brand span,.mast .navigation a{font-size:.875rem!important}.mast .brand b{font-size:1.1rem!important}}
+ .mast .navigation>div{column-gap:.15rem}
+}

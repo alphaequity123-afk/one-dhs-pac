@@ -1,3 +1,4 @@
+@import "./entry.css";
 /* Shared One DSD pathways. Retain DHS typography, spacing, focus and accessible colors. */
 .gd {--navy:#003865;--pine:#003865;--edge:#beced9;--sky:#e6e6e6;--ink:#183247;color:var(--ink);font-size:1.06rem;line-height:1.55;overflow-wrap:anywhere}
 .gd *, .gd *:before, .gd *:after{box-sizing:border-box;min-width:0}

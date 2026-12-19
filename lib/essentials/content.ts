@@ -30,7 +30,10 @@ export const navigation: [View, string][] = [
   ["topics", "Topics A–Z"],
 ];
 export const recordings = [
-  ["One DSD welcome video and transcript", "/?full=1"],
+  ["Meet Denise and Aunt Jo", "/community-stories#brief/african-american"],
+  ["Minnesota community stories", "/community-stories#briefs"],
+  ["14 narrated course lessons", "/community-stories#overview"],
+  ["An introduction to the program", "/program-introduction"],
   ["Take the One DSD video tour", "/walkthrough"],
   ["Audio library and podcasts", "/audio-library"],
   ["Assertive communication", "/trainings/assertive-communication"],

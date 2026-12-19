@@ -263,6 +263,9 @@ export function render(view: View, options: Options = {}) {
     ...views.flatMap((k) => hubs[k].cards.map(([title, , u]) => [title, u])),
     ...reference,
     ...activityRows,
+    ...programLinks,
+    ["17 guided lessons", "/community-stories#areas"],
+    ["Find data and measures", "/topics/equity-data-disparities-and-measurement"],
     ...recordings,
     ...officeLinks,
     ...topics.map((t) => [t.label, "/topics/" + t.id]),
@@ -279,7 +282,7 @@ export function render(view: View, options: Options = {}) {
   const saved = dialog(
     "saved",
     "Saved resources",
-    '<p class="note">Your choices stay in this browser.</p><p id="saved-empty">Select the bookmark on a resource to find it here.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
+    '<p class="note">Your choices stay in this browser.</p><p id="saved-empty">Select Save on a resource to find it here.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
   );
   const [cta, target] = hub.action;
   const subnav =
@@ -293,7 +296,7 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css?v=silver3"><script src="/essentials/app.js?v=3454397f" defer></script></head>
+ <link rel="stylesheet" href="/essentials/style.css?v=dsd-arch2"><script src="/essentials/app.js?v=3454397f" defer></script></head>
  <body${portable ? " data-preview" : ""} data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DSD People, Access and Culture home">

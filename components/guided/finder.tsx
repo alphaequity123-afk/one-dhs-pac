@@ -1,5 +1,6 @@
 "use client";
 import {useState,useEffect} from "react";
+import { assessment, story, briefs, measures } from "@/lib/guided/entry";
 import {matchWork} from "@/lib/guided/match";
 import {tasks, steps, pathFor, toolkit, type Step} from "@/lib/guided/catalog";
 
@@ -24,6 +25,10 @@ export function Finder(){
   const [query,setQuery]=useState("");
   const [searched,setSearched]=useState(false);
   const match=matchWork(query);
+  const resource = /\b(denise|aunt jo)\b/i.test(query)?["Meet Denise and Aunt Jo",story]
+    : /\b(community stor(y|ies)|cultur(al|e) briefs?|minnesota communities)\b/i.test(query)?["Explore community stories",briefs]
+    : /\b(confirm|book(ing)?|appointment|assessment|keyboard)\b/i.test(query) && !match?["Help confirm an assessment",assessment]
+    : /\b(metrics?|measures?|measurement)\b/i.test(query) && !match?["Find data and measures",measures]:null;
   const policy=/\b(equity (policy|scan|analysis)|tool ?kit)\b/i.test(query);
   return <section className="gd-finder" id="tasks" aria-labelledby="gd-find">
     <div><h2 id="gd-find">What are you working on?</h2>
@@ -35,7 +40,7 @@ export function Finder(){
     </form>
     <div role="status" aria-live="polite">
       {searched&&<div className="gd-results">
-        {match?<><a className="gd-result" href={pathFor(match.task,match.step)}>{steps[match.step]} · {tasks[match.task].title}</a>
+        {resource?<a className="gd-result" href={resource[1]}>{resource[0]}</a>:match?<><a className="gd-result" href={pathFor(match.task,match.step)}>{steps[match.step]} · {tasks[match.task].title}</a>
         <div className="gd-links">{(["practice","plan","act","learn"] as const).filter(s=>s!==match.step).map(s=><a href={pathFor(match.task,s)} key={s}>{s==="act"?"Create a draft":s==="practice"?"Try an example":steps[s]}</a>)}</div></>:
         policy?<a href={toolkit}>Open the Equity Analysis Toolkit</a>:<>{query.trim()&&<p>Try a task below or <a href="/ask">ask in your own words</a>.</p>}<a href="/pathways/act">Browse all work tools</a> · <a href="/library">Search the Library</a></>}
       </div>}

@@ -4,4 +4,10 @@
 @media(max-width:48rem){.pac .pac-mast{display:flex;flex-wrap:wrap}.pac .pac-utils{justify-content:center}}
 .pac .pac-utils #help-tab{color:white}
 .pac .pac-utils #help-tab:hover,.pac .pac-utils #help-tab[aria-current]{color:#003865}
-.pac .story-front{background:#f2f2f2}
+.pac .story-front{background:#ebf5fb}
+.pac .pac-mast{flex-wrap:wrap}
+.pac .pac-mast .pac-utils{display:flex;gap:.5rem;flex-wrap:wrap}
+.pac .pac-utils a:not(#help-tab){border:0;width:auto;min-width:0;height:auto;border-radius:0;min-height:2.75rem;padding:.25rem;color:#fff;text-decoration:none}
+.pac .pac-utils a:not(#help-tab):hover{background:none;color:white;text-decoration:underline}
+@media(max-width:55rem){.pac .pac-mast{justify-content:center}.pac .pac-tabs{flex-wrap:wrap}.pac .pac-utils #help-tab{height:3.5rem;width:3.5rem;min-width:3.5rem}}
+.pac .pac-utils a:not(#help-tab){display:inline-flex}
