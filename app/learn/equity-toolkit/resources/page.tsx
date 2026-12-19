@@ -33,7 +33,7 @@ export default function EquityToolkitResources() {
     { href: "/learn/equity-toolkit/policy-review", title: "Equity analysis for policy review", text: "Read the policy review presentation here or download a copy for a team discussion." },
   ];
   return <div className="shell">
-    <p className="crumbs"><Link href="/learn">Learn</Link> › <a href="/learn/equity-toolkit">Equity Analysis Toolkit</a> › Resources</p>
+    <p className="crumbs"><Link href="/learn">Learn</Link> / <a href="/learn/equity-toolkit">Equity Analysis Toolkit</a> / Resources</p>
     <p className="eyebrow">{dsd ? "Learning and resources" : "Department of Human Services Equity Policy"}</p>
     <h1>Toolkit resources</h1>
     <p className="reading">Use a worked example, a guide or a download alongside your review. <a href="/learn/equity-toolkit#home">Return to the interactive toolkit</a></p>

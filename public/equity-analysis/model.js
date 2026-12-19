@@ -59,7 +59,7 @@ function parse(s){
 }
 function indicator(){
  $('#storage').textContent=saveOK?'Saved in this browser · Backups':'Unsaved changes · Recovery';
- if($('#privacy')&&$('#privacy').dataset.saved!==String(saveOK)){$('#privacy').dataset.saved=String(saveOK);$('#privacy').innerHTML=shield+(saveOK?'Use fictional details only. Anyone using this browser profile can see saved work.':'Use practice details only. Changes are unsaved.')}for(let el of $$('[data-save]'))el.textContent=saveOK?'Saved in this browser':'Session only · Download a backup';
+ if($('#privacy')&&$('#privacy').dataset.saved!==String(saveOK)){$('#privacy').dataset.saved=String(saveOK);$('#privacy').textContent=(saveOK?'Use fictional details only. Anyone using this browser profile can see saved work.':'Use practice details only. Changes are unsaved.')}for(let el of $$('[data-save]'))el.textContent=saveOK?'Saved in this browser':'Session only · Download a backup';
 }
 function blocked(msg){saveOK=false;conflict=true;warn(msg);indicator()}
 function checkLatest(){

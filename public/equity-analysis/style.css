@@ -24,7 +24,7 @@ li{padding-left:5px;margin:10px 0}ol,ul{padding-left:22px}
 li::marker{color:var(--green);font-weight:750}
 small,.muted{font-size:15px;color:var(--muted);line-height:1.5}
 img{display:block;max-width:100%;height:auto}
-svg{flex:none}section,aside,nav,div,label{min-width:0}
+section,aside,nav,div,label{min-width:0}
 label{color:var(--ink);font-weight:600}
 textarea{display:block;width:100%;margin-top:10px;color:var(--text);resize:vertical;font-weight:400;line-height:1.55;padding:14px}
 :where(input,textarea)::placeholder{color:#566c7d;opacity:1}
@@ -58,8 +58,8 @@ textarea{display:block;width:100%;margin-top:10px;color:var(--text);resize:verti
 .mast{align-items:end}
 .library .mast,.analysis .mast{border-bottom:1px solid var(--line);padding-bottom:31px}
 .search{position:relative;display:block;width:min(355px,40%);color:var(--navy)}
-.search svg{position:absolute;left:17px;top:calc(50% - 11px)}
-.search input{padding:14px 18px 14px 50px;width:100%;font-weight:430;color:var(--ink);background:#fff;min-height:52px;border-color:#90aabe}
+
+.search input{padding:14px 18px;width:100%;font-weight:430;color:var(--ink);background:#fff;min-height:52px;border-color:#90aabe}
 .libtools{padding:18px 0 20px;font-size:16px;font-weight:600;color:var(--muted)}
 .libtools label{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:450}
 .libtools select{font-weight:620;border:0;padding:4px 0 4px 4px;min-height:36px;max-width:185px;color:var(--navy)}
@@ -100,8 +100,8 @@ details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;line-height:1.35;color:var(--navy);font-weight:650;padding:18px 4px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:25px;font-weight:430;line-height:1;color:var(--blue)}
-details[open]>summary:after{content:"−"}
+summary:after{content:"Show";font-size:.95rem;font-weight:620;line-height:1;color:var(--blue)}
+details[open]>summary:after{content:"Hide"}
 summary:hover,details[open]>summary{background:var(--pale)}
 details[open]{padding-bottom:18px}
 summary:focus-visible{outline-offset:-3px}

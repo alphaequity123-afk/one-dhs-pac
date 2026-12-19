@@ -7,10 +7,6 @@ const join=xs=>xs.join('');
 const link=(href,text)=>`<a class="primary" href="${esc(href)}">${esc(text)}</a>`;
 const format=d=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(d);
 const fmtDay=d=>format(new Date(d+'T12:00:00'));
-const docs=icon('<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/>');
-const calendar=icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m3 0h3M7 17h3"/>');
-const people=icon('<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/>');
-const shield=icon('<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',16);
 function feedback(s,bad=false){
  const box=$('#notice');box.textContent=s;box.classList.toggle('error',bad);box.hidden=false;box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});
 }
@@ -32,7 +28,7 @@ function add(title,sample=0,step=0,path,second="",trace=false){
  state.reviews.unshift(r);state.current=r.id;persist();location.hash=reviewURL(r)
 }
 function reviewRows(rs){
- return join(rs.map(r=>`<a class="reviewline" href="${reviewURL(r)}"><span class="symbol">${docs}</span><span class="grow"><strong>${esc(r.title)}</strong><small>${r.sample?'Practice · ':''}${r.mode==='full'?'Full analysis':'Adapted scan'} · ${titles[r.step]} · ${format(r.updated)}</small></span><span class="badge ${due(r)?'late':''}">${status(r)}</span></a>`))
+ return join(rs.map(r=>`<a class="reviewline" href="${reviewURL(r)}"><span class="grow"><strong>${esc(r.title)}</strong><small>${r.sample?'Practice · ':''}${r.mode==='full'?'Full analysis':'Adapted scan'} · ${titles[r.step]} · ${format(r.updated)}</small></span><span class="badge ${due(r)?'late':''}">${status(r)}</span></a>`))
 }
 const ordered=()=>[...state.reviews].sort((a,b)=>Number(!!due(b))-Number(!!due(a))||b.updated-a.updated);
 function home(){
@@ -40,7 +36,7 @@ function home(){
  setView('Home',`${introHTML()}
  ${recent.length?`<div class="sectionhead"><h2>Continue your work</h2><a href="#reviews">All reviews (${recent.length})</a></div>${reviewRows(recent.slice(0,2))}`:''}
  <div class="sectionhead"><h2>Short practice scans</h2><a href="#guide-0">How the six steps work</a></div>
- <div class="examples">${join(examples.map(([category,name,i],j)=>`<a class="example" href="#example-${j+1}"><img src="/equity-analysis/images/l${i}.webp" alt=""><div><small>${[calendar,docs,people][j]}${category}</small><h3>${name}</h3></div></a>`))}</div>
+ <div class="examples">${join(examples.map(([category,name,i],j)=>`<a class="example" href="#example-${j+1}"><img src="/equity-analysis/images/l${i}.webp" alt=""><div><small>${category}</small><h3>${name}</h3></div></a>`))}</div>
  <div class="learn-context"><h2>Who gets a say?</h2><p>A team saves money by moving a service online. Families spend more time getting help. Whose time counts when we decide whether the change worked?</p><div class="row"><a href="#equity">Culture, bias and power</a><a href="#policy">DHS policy</a><a href="#evidence">Research and sources</a></div></div><div class="study"><div><div class="eyebrow">Companion course</div><h2>Learn as you go</h2><p>Listen to a proposal change as new evidence comes in. Each step in your review links to the lesson that explains it.</p>${progress()}<div class="row">${resume()}<a href="#overview">All 14 lessons</a></div></div>
  <div><div class="eyebrow">Minnesota communities</div><h2>Prepare for a conversation</h2><p>Use a cultural brief to shape questions. Let each person tell you what matters to them.</p><a href="#briefs">Browse cultural briefs</a></div></div>
  ${pacRelated()}</div>`);
@@ -77,7 +73,7 @@ function choose(n){
 }
 const field=(r,[id,label,type,help])=>`<label class="question">${esc(label)}${help?`<small>${esc(help)}</small>`:''}${type==='date'?`<input type="date" data-field="${id}" min="0001-01-01" max="9999-12-31" value="${esc(r.answers[id])}">`:`<textarea rows="${id==='owner'?1:3}" data-field="${id}" maxlength="5000">${esc(r.answers[id])}</textarea>`}</label>`;
 function nav(r,n){
- return join(titles.map((s,i)=>`<a ${i===n?'aria-current="step"':''} href="${reviewURL(r,i)}"><span>${i===0?people:i===7?docs:i}</span>${s}${gaps(r,i).length?'':`<span aria-label="Answered">${tick}</span>`}</a>`))
+ return join(titles.map((s,i)=>`<a ${i===n?'aria-current="step"':''} href="${reviewURL(r,i)}">${i>0&&i<7?i+'. ':''}${s}${gaps(r,i).length?'':'<small>Answered</small>'}</a>`))
 }
 function summary(r){
  const a=r.answers;
@@ -119,7 +115,7 @@ function review(r,n){
  <div class="workgrid"><aside><div class="progressline"><strong>Review progress</strong><span id="count"></span></div><progress id="meter" aria-label="Prompts answered"></progress>
  <nav class="steps" aria-label="Review steps">${nav(r,n)}</nav>
  <button class="flat" data-backup>Download backup</button></aside>
- <section class="sheet"><div class="row spread"><div class="eyebrow">${n===0?'Before you start':n===7?'Review and follow up':'Step '+n+' of 6'}</div><a href="#lesson-${lesson}">${play} Lesson ${lesson}</a></div>
+ <section class="sheet"><div class="row spread"><div class="eyebrow">${n===0?'Before you start':n===7?'Review and follow up':'Step '+n+' of 6'}</div><a href="#lesson-${lesson}">Lesson ${lesson}</a></div>
  <h2>${n&&n<7?esc(inst.stages[n-1].title):titles[n]}</h2>${para(desc)}${frame(byPath(r.path),n,r)}
  ${!n?`<div class="config"><form id="rename"><label for="edit">Decision</label><div class="row"><input id="edit" value="${esc(r.title)}" maxlength="240" required><button>Rename</button></div></form>
  <label>Primary work area<select id="path">${pickList(r.path)}</select></label>

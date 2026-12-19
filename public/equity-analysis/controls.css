@@ -66,7 +66,7 @@
   }
   body.pac main :is(.sidebar a, .chapters summary, button.openphoto):focus-visible { outline-offset: -4px; }
 
-  /* Review and search fields. Keep the custom select arrow clear. */
+  /* Review and search fields. Use the existing field labels. */
   body.pac main :is(input, select, textarea):not([type="file"], [aria-invalid="true"], :user-invalid),
   body.pac #start :is(input, select) {
     border: 1px solid #688196;
@@ -167,4 +167,32 @@
   }
   body.pac main :is(h2, h3, legend) { break-after: avoid; }
   body.pac main .report p { overflow-wrap: anywhere; }
+}
+
+/* Text labels for controls and completion states across all three editions. */
+body.pac .steps a { display:block; }
+body.pac .steps a small { display:block; color:inherit; font-size:.82em; font-weight:650; }
+body.pac .lesson-number { font-weight:650; font-variant-numeric:tabular-nums; }
+body.pac .lesson-complete { display:block; font-size:.9rem; color:#225238; margin-top:.15rem; }
+body.pac .tiletext:has(.lesson-complete) { flex-wrap:wrap; }
+body.pac .openphoto span {
+  width:auto; height:auto; border-radius:2rem; padding:.55rem 1rem;
+  font-size:.95rem; background:#003865; color:white;
+}
+body.pac main button.option::before { display:none !important; content:none !important; }
+body.pac main button.option[aria-pressed=true] { outline:2px solid currentColor; outline-offset:-5px; font-weight:680; }
+body.pac input[type=search]::-webkit-search-cancel-button { appearance:none; }
+body.pac input[type=date]::-webkit-calendar-picker-indicator { opacity:0; width:1px; padding:0; margin:0; }
+body.pac main .playcontrols { display:flex; flex-wrap:wrap; gap:.4rem; }
+body.pac main .playcontrols :is(#back15,#forward15) { font-size:.9rem; padding-inline:.65rem; }
+body.pac main .playcontrols #resume-audio { flex:1; min-width:4rem; }
+body.pac main .sound-options, body.pac main .sound-line { display:flex; gap:.65rem; align-items:center; }
+body.pac main .sound-options { margin:.7rem 0; flex-wrap:wrap; justify-content:space-between; }
+body.pac main .sound-line { font-size:.92rem; min-height:44px; min-width:0; }
+body.pac main .sound-line:first-child { flex:1; }
+body.pac main .sound-line input[type=range] { flex:1; min-width:4rem; min-height:44px; margin:0; padding:0; border:0; background:transparent; }
+body.pac main .sound-options select { min-width:4.6rem; padding:.4rem; text-align:center; }
+@media(max-width:26rem){
+  body.pac main .playcontrols :is(#back15,#forward15) { padding-inline:.45rem; font-size:.84rem; }
+  body.pac main .sound-options .sound-line { width:100%; flex:auto; justify-content:space-between; }
 }
