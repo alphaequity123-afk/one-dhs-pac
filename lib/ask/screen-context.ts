@@ -70,7 +70,7 @@ function askPanelOpen() {
   return !!panel && !panel.hidden && panel.offsetHeight > 0;
 }
 function remember() {
-  if (askPanelOpen()) return;
+  if (askPanelOpen() || window.location.pathname.startsWith("/pathways/")) return;
   const main = mainArea();
   if (!main) return;
   const focus = inView(main);
@@ -107,6 +107,8 @@ if (typeof window !== "undefined") {
 function currentScreen(): ScreenContext | undefined {
   const path = window.location.pathname;
   if (onAskPage(path)) return undefined;
+  // Planning notes, private work and fictional examples never become model evidence.
+  if (path.startsWith("/pathways/")) return { path: path.slice(0,300), title: clean(document.title,300) };
   const main = mainArea();
   if (!main) return undefined;
   const live = askPanelOpen() ? "" : inView(main);

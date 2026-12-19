@@ -48,7 +48,8 @@ export async function proxy(request: NextRequest) {
   }
   // Compact visitor pages have no hydration bundle. Leave query-based workflows,
   // owner tools, and the agency app untouched. ?full=1 always opens the long page.
-  const compact = process.env.PAC_ESSENTIALS !== "off" && unitId() === "dsd" && (request.method === "GET" || request.method === "HEAD")
+  // Home and its full-page link share one interactive entry point.
+  const compact = request.nextUrl.pathname !== "/" && process.env.PAC_ESSENTIALS !== "off" && unitId() === "dsd" && (request.method === "GET" || request.method === "HEAD")
     && !request.nextUrl.search && !request.headers.has("rsc")
     ? viewOf(request.nextUrl.pathname) : undefined;
   if (compact) {
@@ -67,7 +68,7 @@ export async function proxy(request: NextRequest) {
       response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
-    if (!welcomed && !(unitId() === "dsd" && request.nextUrl.searchParams.has("full")) && request.headers.get("accept")?.includes("text/html")) {
+    if (!welcomed && unitId() !== "dsd" && request.headers.get("accept")?.includes("text/html")) {
       return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
   }

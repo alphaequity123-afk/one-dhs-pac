@@ -1,3 +1,5 @@
+import { matchWork } from "@/lib/guided/match";
+import { tasks,steps,pathFor } from "@/lib/guided/catalog";
 import { PageBand } from "@/components/page-band";
 import { byUnit, unitId } from "@/lib/unit";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
@@ -47,6 +49,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const q = single(params.q);
   const collection = single(params.collection);
   const query = q?.trim().slice(0, 300);
+  const tool = query && !collection && unitId()==="dsd" ? matchWork(query) : null;
   const collections = await sql()<Array<{ id: string; title: string; count: number }>>`
     select c.id, c.title, count(r.id)::int as count from collections c join resources r on r.collection_id = c.id and r.status = 'published' and r.parent_id is null
     where ${staffVisible(sql(), "r", includeReferences)}
@@ -80,6 +83,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <label htmlFor="library-q">Search {selected ? selected.title : "all resources"}</label>
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? byUnit<string | undefined>({ dhs: undefined, dsd: "Try Connect 700, employment, access or person-centered practice" }) : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
     </form>
+    {tool&&<p className="learning-context"><a href={pathFor(tool.task,tool.step)}>{steps[tool.step]} · {tasks[tool.task].title}</a> · <a href={pathFor(tool.task,tool.step==="practice"?"act":"practice")}>{tool.step==="practice"?"Create my own draft":"Try a fictional example"}</a></p>}
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>

@@ -47,7 +47,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const dsd = currentUnit().id === "dsd";
   return <div className="shell ask-page">
     <h1>Ask about your work</h1>
-    <p>Describe the work, the decision you face and where you feel stuck. Leave out names and case details.</p>
+    {dsd?<p>What decision are you facing? Ask can suggest a next step, explain why it matters and connect you to a tool. Leave out names and case details.</p>:<p>Describe the work, the decision you face and where you feel stuck. Leave out names and case details.</p>}
     <AskForm
       key={draft ? `draft:${draft}` : "ask"}
       automaticVoice={dsd}

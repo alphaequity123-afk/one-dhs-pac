@@ -1,26 +1,28 @@
-import { navigation, paths } from "./content.ts";
+import { paths } from "./content.ts";
 
-// Render these links as document navigations. A Next RSC request bypasses
-// the compact hubs and opens their long-form equivalents.
-export const mainLinks = navigation.map(([key, label]) => [label, paths[key]] as const);
+export const mainLinks:readonly (readonly [string,string])[] = [
+  ["Home","/"], ["Learn","/pathways/learn"], ["Plan","/pathways/plan"], ["Act","/pathways/act"],
+  ["Leadership","/pathways/leadership"], ["Communities",paths.communities]
+];
 export const programLinks = [
   ...mainLinks,
-  ["Begin with equity", paths.start],
-  ["Equity Analysis Toolkit", "/learn/equity-toolkit"],
-  ["Program integrity", "/program-integrity"],
-  ["Navigator", "/culture-navigator"],
-  ["Library", paths.library],
-  ["Audio library", "/audio-library"],
-  ["Support", "/support"],
+  ["Your work",paths.work],["Workplace",paths.workplace],["Across DHS",paths.areas],["Topics A–Z",paths.topics],
+  ["Practice a situation","/pathways/practice"],["Start with an ADSA goal","/pathways/goals"],
+  ["Begin with equity", paths.start],["Courses and learning pathways",paths.learn],["Leadership development",paths.leadership],
+  ["Equity Analysis Toolkit", "/learn/equity-toolkit"],["Program integrity", "/program-integrity"],
+  ["Culture Navigator", "/culture-navigator"],["Library", paths.library],["Audio library", "/audio-library"],["Support", "/support"]
 ] as const;
-
-export function currentSection(pathname: string) {
+export function currentSection(pathname: string):string|undefined {
   const path = pathname.replace(/\/$/, "") || "/";
   const under = (prefix: string) => path === prefix || path.startsWith(prefix + "/");
-  if (under(paths.leadership) || under("/leadership")) return paths.leadership;
-  if (under(paths.amplify) || under("/practice")) return paths.workplace;
-  if (under("/courses") || under("/trainings") || under("/program-integrity") || under("/r/dhs-equity-analysis-toolkit")) return paths.learn;
-  if (under("/decisions") || under("/work-packets") || under("/practice-tracks") || under("/document-review")) return paths.work;
-  if (path.startsWith("/r/community-")) return paths.communities;
+  if (under(paths.leadership) || under("/leadership") || under("/pathways/leadership")) return "/pathways/leadership";
+  if (path.startsWith("/r/community-")||under(paths.communities)) return paths.communities;
+  if (under("/pathways")) {
+    const phase=path.split("/").at(-1);
+    return phase==="plan"||phase==="goals"?"/pathways/plan":phase==="act"||phase==="review"?"/pathways/act":"/pathways/learn";
+  }
+  if (under("/decisions")||under("/equity-review")||under("/learn/equity-toolkit"))return "/pathways/plan";
+  if (under("/work-packets")||under("/document-review"))return "/pathways/act";
+  if ([paths.start,paths.learn,"/courses","/trainings","/practice","/r","/practice-tracks"].some(under))return "/pathways/learn";
   return mainLinks.find(([, url]) => under(url))?.[1];
 }

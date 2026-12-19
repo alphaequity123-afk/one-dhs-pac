@@ -243,8 +243,8 @@ export const hubs: Record<View, Hub> = {
       toolkit,
       [
         "Plain language",
-        "Practice writing a notice people can use.",
-        "/practice/plain-language",
+        "Write a notice or try an example with feedback.",
+        "/pathways/notice/act",
         "conversation",
       ],
       tools,
@@ -255,7 +255,7 @@ export const hubs: Record<View, Hub> = {
     section: "Learning pathways",
     image: "learn",
     lead: "Learning for the work you do. Choose a task, a role or a course to practice a decision you face at work.",
-    action: ["Browse all courses", "/learn?browse=all"],
+    action: ["Begin with equity", paths.start],
     group: "Find your next course",
     cards: [
       role,
@@ -284,10 +284,7 @@ export const hubs: Record<View, Hub> = {
     section: "One DSD",
     image: "lead",
     lead: "See how different ways of leading affect your team. Choose a situation to practice or a discussion to lead.",
-    action: [
-      "Explore leadership styles",
-      "/learn/leadership?full=1#find-a-style",
-    ],
+    action: ["Work through a leadership decision", "/pathways/leadership"],
     group: "Support your team",
     cards: [
       discussion,
@@ -311,7 +308,7 @@ export const hubs: Record<View, Hub> = {
     section: "One DSD",
     image: "group",
     lead: "Make it easier to speak up, take part and work together. Start with a situation you recognize.",
-    action: ["Practice a decision", paths.practice],
+    action: ["Practice responding to resistance", "/pathways/resistance/practice"],
     group: "Work together",
     cards: [
       amplify,

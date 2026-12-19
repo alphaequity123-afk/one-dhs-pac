@@ -239,8 +239,10 @@ export function AskForm({
   function answerAsText(turn: Turn) {
     const answer = withoutInlineCitations(turn.answer);
     if (turn.outcome === "walkthrough") return [turn.question, "", answer, new URL(toolkitWalkthrough.href, window.location.origin).href].join("\n");
+    const tools = (turn.navigation ?? []).filter(link => link.href.startsWith("/pathways/"))
+      .map(link => `${link.title} — ${new URL(link.href, window.location.origin).href}`);
     const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${new URL(askCitationHref(c), window.location.origin).href}`);
-    return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
+    return [turn.question, "", answer, ...tools, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {
     try { await navigator.clipboard.writeText(answerAsText(turn)); setActionNote({ turn: i, text: "Copied" }); }
@@ -260,6 +262,8 @@ export function AskForm({
   function askNext(next: string) {
     if (busy) return;
     armSpeech();
+    // Follow-up controls disappear while Ask responds. Keep keyboard focus in the conversation.
+    form.current?.querySelector("textarea")?.focus();
     pendingSubmit.current = next;
     setQuestion(next);
   }
@@ -326,12 +330,14 @@ export function AskForm({
       {turns.map((_, n) => {
         const i = turns.length - 1 - n, turn = turns[i];
         const writing = busy && i === last;
+        const guided = turn.navigation?.some(link => link.href.startsWith("/pathways/"));
         return <article className="ask-turn" key={i} aria-labelledby={`answer-${i}`}>
           <p className="ask-you" id={`answer-${i}`} tabIndex={-1}>{turn.question}{turn.attachmentTitle ? <span className="ask-attached">{clip} {turn.attachmentTitle}</span> : null}</p>
           <div className="ask-reply">
             {turn.answer ? <AnswerText text={turn.answer} turn={i}
               resources={turn.citations.map(c => ({ href: askCitationHref(c), title: c.title }))} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
             {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
+            {turn.navigation?.length ? <ul className="ask-links" aria-label="Guides">{turn.navigation.map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}
             {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
               <button type="button" className="ask-icon ask-read" aria-pressed={reading === i} aria-label={reading === i ? "Stop reading aloud" : "Read aloud"} title={reading === i ? "Stop" : "Read aloud"} onClick={() => readAloud(turn, i)}>{reading === i ? stopIcon : speakerIcon}</button>
               <button type="button" onClick={() => void copyAnswer(turn, i)}>Copy</button>
@@ -339,10 +345,16 @@ export function AskForm({
               {returnTarget && i === last ? <button type="button" onClick={() => bringFeedback(turn)}>Use in my work</button> : null}
               <span role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</span>
             </div> : null}
-            {!writing && decisionForQuestion(turn.question, decisionId) && <p><Link href={"/decisions/" + decisionForQuestion(turn.question, decisionId)!.id}>Walk me through this decision</Link></p>}
-            {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
-              <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>{k === 0 ? <span className="ask-badge">Recommend</span> : null}{f}</button>)}</div> : null}
-            {turn.navigation?.length ? <ul className="ask-links" aria-label="Guides">{turn.navigation.map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul> : null}
+            {!writing && !guided && decisionForQuestion(turn.question, decisionId) && <p><Link href={"/decisions/" + decisionForQuestion(turn.question, decisionId)!.id}>Walk me through this decision</Link></p>}
+            {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">
+              {unit === "dsd" && <strong>What would you like to ask next?</strong>}
+              {turn.followUps.map((f, k) =>
+                <button type="button" key={f} className={k === 0 ? "ask-recommended" : undefined} onClick={() => askNext(f)}>
+                  <span style={{ minWidth: 0, overflowWrap: "anywhere", paddingBlock: "0.3rem" }}>
+                    {k === 0 ? <span className="ask-badge">Suggested</span> : null}{f}
+                  </span>
+                </button>)}
+            </div> : null}
             {turn.citations.length ? <section className="ask-sources" aria-label="Sources"><h3>Sources</h3><ul>{turn.citations.map(c => <li key={c.n} id={`source-${i}-${c.n}`} tabIndex={-1}>
               {isResearchCitation(c)
                 ? <><a href={c.sourceUrl!} target="_blank" rel="noopener noreferrer">{c.title.replace(/^Research:\s*/, "")}</a> (research){c.parentTitle ? <> · {c.parentTitle}</> : null}{/^https:\/\//.test(c.openAccessUrl ?? "") ? <> · <a href={c.openAccessUrl!} target="_blank" rel="noopener noreferrer" aria-label={`Open access full text: ${c.title.replace(/^Research:\s*/, "")}`}>Open access</a></> : null}</>
@@ -357,3 +369,4 @@ export function AskForm({
     </div> : null}
   </div>;
 }
+

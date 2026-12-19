@@ -22,6 +22,7 @@ export default function AdsaGoalsPage() {
     <nav aria-label="Use the series" className="adsa-shortcuts">
       <a className="adsa-primary" href="#resources">Companion resources <span aria-hidden="true">↓</span></a>
       <a href="#films">Choose a video</a>
+      <a href="/pathways/goals">Work through a decision by goal</a>
       <a href="/walkthrough">Take the One DSD tour</a>
     </nav>
     <AdsaSeries />

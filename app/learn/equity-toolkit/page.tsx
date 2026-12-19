@@ -47,6 +47,7 @@ export default function EquityToolkitHub() {
       <span id="reminders-guide-description">Join Kelly and Gary Banks to compare mailed reminders and texts. Listen or read at your own pace.</span>
     </p>
     <div className="toolkit-shortcuts">
+      {dsd&&<p>Ready to compare reminder options? <a href="/pathways/reminders/plan">Make a decision plan</a> or <a href="/pathways/reminders/act">draft an options brief</a>.</p>}
       <p><Link href="/learn/equity-toolkit/practice#worked-example">Watch the worked example</Link> to see how a team revised a CFSS notice.</p>
       {dsd && <p>Working with a policy, notice or plan? <Link href="/equity-review/analyze">Analyze a document</Link> or <Link href="/document-review">draft an equity analysis</Link> for review.</p>}
     </div>

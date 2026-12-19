@@ -1,3 +1,4 @@
+import { activityRows } from "../guided/catalog.ts";
 import { mainLinks, programLinks, currentSection } from "./navigation.ts";
 import { thumbnail } from "../learning/thumbnail.ts";
 import welcomeTranscript from "../../data/one-dsd-welcome-transcript.json" with { type: "json" };
@@ -196,7 +197,7 @@ export function render(view: View, options: Options = {}) {
       ? `<section class="section" id="tasks"><h2>What are you working on?</h2><ul class="rows">${rows(
           [
             ["Plan a community meeting", "/minnesota-communities/prepare"],
-            ["Write a notice", "/practice/plain-language"],
+            ["Write a notice", "/pathways/notice/act"],
             ["Support my team", paths.leadership],
             ["Review a decision for equity", "/learn/equity-toolkit"],
             ["Find learning for my role", paths.work],
@@ -222,7 +223,7 @@ export function render(view: View, options: Options = {}) {
  <label for="query">Search the full Library</label><div class="flow"><input id="query" name="q" type="search" required maxlength="180" aria-describedby="query-note"><button class="primary">Search</button></div><p class="note" id="query-note">${privateText}</p></form></section>`
       : "";
   const learningDoors: [string,string,string,string][] = [
-    ["By task", "Practice a decision or conversation.", "/learn?view=task", "plan"],
+    ["By task", "Practice a decision or conversation.", "/pathways/learn", "plan"],
     ["By role", "Find learning for the work you do.", "/learn?view=role#roles", "group"],
     ["By topic", "Explore a subject at your own pace.", "/learn?view=topic", "research"],
   ];
@@ -239,7 +240,7 @@ export function render(view: View, options: Options = {}) {
  <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">${icon("saved")} Saved<span id="saved-count"></span></button></div>
  ${view === "learn" ? tileGroup(learningDoors, " learning-doors") +
    `<p><strong>${link("The six ADSA equity goals in practice", "/learn/adsa-goals")}</strong> · Choose a video or go straight to the ${link("companion resources", "/learn/adsa-goals#resources")}.</p>` +
-   `<details class="learning-more"><summary>More learning options</summary>${tileGroup(hub.cards.filter(([, , url]) => !learningDoors.some(([, , link]) => link === url)), " learning-more-grid")}</details>`
+   `<details class="learning-more"><summary>More learning options</summary><p>${link("Browse all courses", "/learn?browse=all")} · ${link("Practice a situation", "/pathways/practice")}</p>${tileGroup(hub.cards.filter(([, , url]) => !learningDoors.some(([, , link]) => link === url)), " learning-more-grid")}</details>`
    : tileGroup(hub.cards)}</section>`
     : "";
   const menu = dialog(
@@ -252,10 +253,25 @@ export function render(view: View, options: Options = {}) {
     "Watch and listen",
     `<p class="note">Choose a recording or open a course for videos, audio and transcripts.</p><ul class="results">${rows(recordings)}</ul>`,
   );
+  const handoffs: Partial<Record<View,[string,string]>> = {
+    start:["Try a fictional situation with feedback","/pathways/practice"],
+    communities:["Plan how people can influence your next meeting","/pathways/meeting/plan"],
+    practice:["Take a situation into your own work","/pathways/act"],
+    leadership:["Choose an ADSA goal for your team","/pathways/goals?role=leader"],
+    work:["Create a draft for your work","/pathways/act"],
+    areas:["Find tools by ADSA goal","/pathways/goals"],
+    workplace:["Explore everyday workplace decisions",paths.practice],
+    topics:["Find a guided exercise","/pathways/practice"],
+    library:["Explore ready-to-use work tools","/pathways/act"],
+    amplify:["Prepare for a conversation","/pathways/conversation/plan"],
+    inside:["Practice responding to a concern","/pathways/resistance/practice"],
+  };
+  const handoff = handoffs[view];
   const resources = [
     ...views.map((k) => [hubs[k].title, paths[k]]),
     ...views.flatMap((k) => hubs[k].cards.map(([title, , u]) => [title, u])),
     ...reference,
+    ...activityRows,
     ...recordings,
     ...officeLinks,
     ...topics.map((t) => [t.label, "/topics/" + t.id]),
@@ -316,7 +332,7 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
+ <div class="wrap content">${handoff ? `<p><strong>${link(...handoff)}</strong></p>` : ""}${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">You can change the question before you send it.</p></div>

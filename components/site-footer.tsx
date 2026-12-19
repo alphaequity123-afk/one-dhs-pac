@@ -30,6 +30,11 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
   },
   dsd: {
     explore: [
+      { href: "/pathways/learn", label: "Learn through a situation" },
+      { href: "/pathways/practice", label: "Practice with feedback" },
+      { href: "/pathways/plan", label: "Plan a decision" },
+      { href: "/pathways/act", label: "Build a draft" },
+      { href: "/pathways/goals", label: "Six ADSA goals" },
       { href: "/understanding-into-action", label: "Understanding into Action" },
       { href: "/learn", label: "Learn" },
       { href: "/one-dsd/workplace", label: "One DSD Workplace" },

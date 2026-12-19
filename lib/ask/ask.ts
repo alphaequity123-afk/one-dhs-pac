@@ -1,6 +1,8 @@
 import { namedResource, requestedResourceTitle } from "../kb/named-resource";
 import { asksForProgramSource, programReading } from "./program-evidence";
 import { CONSULTANT_GUIDANCE, decisionForQuestion, practiceRecommendation } from "./decision-guidance";
+import { currentUnit } from "../unit";
+import { consultantGuidance } from "../guided/consultant";
 import { knowledgeDestination } from "../kb/knowledge-destinations";
 import { uniqueEvidence, SOURCE_USE_GUIDANCE, requestsRequirement } from "./passage-selection";
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
@@ -187,6 +189,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const leadershipGuidance = [
     SOURCE_USE_GUIDANCE,
     CONSULTANT_GUIDANCE,
+    consultantGuidance(currentUnit().id, question, options, Boolean(policy || outreach || curriculum || updateDue)),
     task ? "Suggested practice for this kind of decision, only if applicable: " + task.first + " Expected work product: " + task.output : "",
     policyPracticeGuidance(policyContext),
     requester ? ownershipGuidance(requester) : "",
