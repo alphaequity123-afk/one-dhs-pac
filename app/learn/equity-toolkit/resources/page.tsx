@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { byUnit, currentUnit } from "@/lib/unit";
+import { currentUnit } from "@/lib/unit";
 import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import "@/components/equity-toolkit/equity-toolkit.css";
 
-export function generateMetadata() { return { title: byUnit({ dsd: "Equity analysis for your work", dhs: "Equity Analysis Toolkit" }) }; }
+export const metadata = { title: "Equity Analysis Toolkit resources" };
 
 type Start = { href: string; title: string; text: string };
 type Resource = { href: string; title: string; text: string };
@@ -14,7 +14,7 @@ type Resource = { href: string; title: string; text: string };
  * serves both sites. One DSD keeps its links to division tools still served by the original app; One DHS links to
  * pages of this application only.
  */
-export default function EquityToolkitHub() {
+export default function EquityToolkitResources() {
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   const starts: Start[] = [
@@ -32,10 +32,10 @@ export default function EquityToolkitHub() {
     { href: "/learn/equity-toolkit/policy-review", title: "Equity analysis for policy review", text: "Read the policy review presentation here or download a copy for a team discussion." },
   ];
   return <div className="shell">
-    <p className="crumbs"><Link href="/learn">Learn</Link> › Equity Analysis Toolkit</p>
+    <p className="crumbs"><Link href="/learn">Learn</Link> / <a href="/learn/equity-toolkit">Equity Analysis Toolkit</a> / Resources</p>
 
-    <h1>Equity Analysis Toolkit</h1>
-    <p className="reading">Who could benefit from a change, who could face a new barrier, and how would you know?</p>
+    <h1>Toolkit resources</h1>
+    <p className="reading">Use a worked example, a guide or a download alongside your review. <a href="/learn/equity-toolkit#home">Return to the interactive toolkit</a></p>
     <nav className="toolkit-starts toolkit-doors" aria-label="Start with the toolkit">
       {starts.map(start => <a href={start.href} key={start.href}>
         <strong>{start.title} <span aria-hidden="true">→</span></strong>

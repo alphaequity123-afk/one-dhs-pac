@@ -1,0 +1,119 @@
+/* Shared with One DSD and One DHS Essentials. The local variable font is the same file. */
+:root {
+  --pac-width: min(74rem, 89%);
+  --ink: #062f50;
+  --navy: #003865;
+  --text: #324c60;
+  --blue: #005ea5;
+  --line: #d6e1e9;
+  --sky: #ebf5fb;
+}
+.pac { font-family: ToolkitSans, Arial, sans-serif; line-height: 1.5; }
+.pac-width, .pac .wrap, .pac .bottom .row { width: var(--pac-width); margin-inline: auto; }
+.pac .top, .pac .bottom { color: white; background: var(--navy); border: 0; }
+.pac .top { border-bottom: 3px solid #b88a35; }
+.pac .top a, .pac .bottom a { color: white; }
+.pac .top :focus-visible, .pac .bottom :focus-visible { outline: 3px solid #fcbe38; outline-offset: 2px; }
+.pac-mast, .pac-brand, .pac-utils, .pac-tabs, .pac-utils a { display: flex; align-items: center; }
+.pac-mast { padding-block: 1.05rem; justify-content: space-between; gap: 1rem; }
+.pac-brand { gap: 1.3rem; text-decoration: none; }
+.pac-brand img { background: white; padding: .46rem .8rem; width: 10.6rem; height: auto; border-radius: .48rem; }
+.pac-brand span { border-left: 1px solid #6791ad; padding-left: 1.3rem; font-size: .96rem; font-weight: 400; line-height: 1.3; }
+.pac-brand b { display: block; font-size: 1.35rem; letter-spacing: -.02em; }
+.pac-utils { gap: .65rem; }
+.pac .pac-utils a, .pac #help-tab {
+  flex: none; width: 4.25rem; height: 4.25rem; padding: 0; border-radius: 50%;
+  border: 1px solid #ffffff70; justify-content: center; text-decoration: none; font-size: 1rem;
+}
+.pac .pac-utils a:first-child, .pac .pac-utils a:hover, .pac #help-tab[aria-current] { color: var(--navy); background: white; }
+.pac .top nav { display: block; width: 100%; margin: 0; border-top: 1px solid #ffffff2e; }
+.pac-tabs { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.pac .top nav a {
+  min-height: 3.2rem; padding: .6rem .15rem .45rem; border-bottom: 4px solid transparent;
+  font-size: 1rem; font-weight: 550; line-height: 1.3; justify-content: center; white-space: normal;
+}
+.pac .top nav a::after { content: none; }
+.pac .top nav a:hover { border-color: #8dc6ea; }
+.pac .top nav [aria-current] { border-color: #a2dc51; font-weight: 700; }
+.pac h2 { font-size: clamp(1.65rem, 2.4vw, 2.05rem); letter-spacing: -.032em; font-weight: 680; }
+.pac h3 { font-weight: 660; }
+.pac .eyebrow { color: #296342; font-size: .875rem; font-weight: 700; letter-spacing: .115em; }
+.pac .landing { padding-top: .5rem; }
+.pac-related { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.pac-related h2 { margin: 0 0 1rem; }
+.pac .bottom .row { font-size: .95rem; }
+/* Use the interior Learn layout. The surface spans the viewport and the copy lines up with navigation. */
+.pac-hero { background: var(--sky); overflow: hidden; }
+.pac-columns { display: grid; position: relative; grid-template-columns: 46% 54%; min-height: clamp(21rem, 27vw, 25rem); }
+.pac-intro { align-self: center; position: relative; z-index: 1; padding: 2.35rem 1.5rem 2.35rem 0; }
+.pac-intro .eyebrow { display: flex; gap: .75rem; align-items: center; margin: 0; }
+.pac-intro .eyebrow::before { content: ""; flex: none; width: 2.1rem; height: .24rem; border-radius: 1rem; background: #72b320; }
+.pac-hero h1 {
+  font-size: clamp(2.6rem,4.7vw,4rem); font-weight: 720; line-height: 1.12;
+  color: var(--ink); letter-spacing: -.044em; margin: .65rem 0 .95rem; text-wrap: balance;
+}
+.pac-intro p { font-size: clamp(1.1rem,1.45vw,1.3rem); line-height: 1.46; max-width: 39ch; color: #25465e; text-wrap: pretty; margin: 0; }
+.pac-intro .row { margin-top: 1.5rem; gap: .6rem 1.15rem; }
+.pac-intro button.flat { background: transparent; }
+.pac-photo {
+  position: absolute; inset: 0 min(0px, calc(50% - 50vw)) 0 45%; overflow: hidden; background: #d2eaf7;
+  clip-path: ellipse(100% 133% at 100% 47%);
+}
+.pac-photo::before, .pac-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pac-photo::before { content: ""; background: #84c83d; clip-path: ellipse(97.3% 148% at 100% 68%); }
+.pac-photo img { z-index: 1; display: block; object-fit: cover; object-position: 50% 39%; clip-path: ellipse(96% 155% at 100% 67%); }
+.pac .library .mast { align-items: center; }
+.pac .library .mast h2 { margin: 0; }
+@media (min-width:100rem) {
+  .pac-columns { min-height: 27rem; }
+  .pac-photo { left: 47%; }
+}
+@media (max-width:66rem) {
+  :root { --pac-width: 92%; }
+  .pac-columns { grid-template-columns: 48% 52%; }
+  .pac-photo { left: 46%; }
+  .pac-intro { padding-block: 2rem; }
+  .pac .top nav a { font-size: .96rem; }
+}
+@media (max-width:52rem) {
+  .pac-columns { display: flex; flex-direction: column; min-height: auto; }
+  .pac-intro { width: 100%; padding: 1.65rem 0 1.2rem; }
+  .pac-intro p { max-width: 52ch; }
+  .pac-photo { position: relative; inset: auto; aspect-ratio: 1.8; clip-path: none; }
+  .pac-photo img { clip-path: none; object-position: center 33%; }
+  .pac-hero .pac-photo { margin-inline: calc(50% - 50vw); }
+  .pac-brand { gap: .8rem; }
+  .pac-brand span { padding-left: .8rem; font-size: .9rem; }
+  .pac-brand img { width: 8.8rem; }
+  .pac-brand b { font-size: 1.1rem; }
+  .pac .pac-utils a, .pac #help-tab { width: 3.5rem; height: 3.5rem; font-size: .9rem; }
+  .pac-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 .35rem; }
+  .pac .top nav a { min-height: 2.85rem; padding-block: .4rem; font-size: .935rem; }
+  .pac .library .mast { align-items: stretch; }
+}
+@media (max-width:39rem) {
+  .pac-mast { gap: .6rem; padding-block: .85rem; }
+  .pac-brand { gap: .65rem; }
+  .pac-brand span { font-size: .78rem; padding-left: .65rem; }
+  .pac-brand b { font-size: 1rem; }
+  .pac-brand img { width: clamp(6rem,29vw,8rem); padding: .4rem; }
+  .pac-utils { gap: .4rem; }
+  .pac .pac-utils a, .pac #help-tab { width: 2.85rem; height: 2.85rem; font-size: .84rem; }
+  .pac .pac-utils .pac-work { display: none; }
+  .pac-hero h1 { font-size: clamp(2.05rem,8.8vw,2.6rem); }
+  .pac-intro p { font-size: 1.05rem; }
+  .pac-intro .row { margin-top: 1rem; }
+  .pac-intro .eyebrow { font-size: .785rem; }
+  .pac .top nav a { font-size: .86rem; }
+  .pac .pac-hero .primary { padding-inline: 1rem; font-size: .98rem; }
+}
+@media (max-width:28rem) {
+  .pac .pac-utils .pac-learn { display: none; }
+  .pac-brand span { max-width: 10rem; }
+}
+@media (forced-colors:active) {
+  .pac .top nav [aria-current] { border-color: Highlight; }
+}
+@media print {
+  .pac-hero, .pac .bottom, .pac .top { display: none; }
+}
