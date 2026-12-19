@@ -44,7 +44,7 @@ function bindStory(b) {
   const [heading,question,choices]=rounds[j];
   box.innerHTML=`<div class="eyebrow">Decision ${j+1} of ${rounds.length}</div>
     <h3 tabindex="-1">${esc(heading)}</h3>
-    ${optionPanel(question,choices,o=>o[1],o=>o[2]).replace('<h3>','<p class="story-question">').replace('</h3>','</p>')}
+    ${optionPanel(question,choices.map(([text,reason,best])=>({text,reason,best})),o=>o.reason,o=>o.best).replace('<h3>','<p class="story-question">').replace('</h3>','</p>')}
     <div class="row decision-buttons">${j?'<button data-prev-turn type="button">Back</button>':''}<button type="button" class="primary" hidden data-next-turn>${j===2?'Open the conversation guide':'Next decision'}</button></div>
     ${kellyControls([heading,question,...choices.map(c=>c[0])].join('. ').replace(/([?!.])\./g,'$1'),'Listen to the choices')}`;
   if(answers[j]!==undefined)showAnswer(answers[j]);
