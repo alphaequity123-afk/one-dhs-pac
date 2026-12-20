@@ -42,7 +42,6 @@ export function DsdWelcomeVideo() {
     else window.requestAnimationFrame(reveal);
   };
   return <div className="dsd-welcome-media pac-fullhero-image">
-    <div className="dsd-welcome-bar"><details><summary>Transcript</summary><div className="dsd-welcome-transcript">{transcript}</div></details><span>Welcome!</span></div>
     <div className="dsd-welcome-frame">
       <video ref={video} controls={started} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={() => { activateCaptions(); setStarted(true); }} onPlaying={revealVideoFrame} onEnded={reset}>
         <source src="/media/one-dsd-welcome/v1/video.mp4" type="video/mp4" />
@@ -50,8 +49,9 @@ export function DsdWelcomeVideo() {
       </video>
       {started ? <span className="dsd-avatar-label">This is an avatar</span> : null}
       {intro ? <div className={`dsd-welcome-intro${fading ? " is-fading" : ""}`} role="img" aria-label="One DSD People, Access and Culture program walkthrough, presented by the digital twin of Gary Banks"><img src="/images/home/one-dsd-walkthrough-title.png" alt="" /></div> : null}
-      {!started && !intro ? <button className="dsd-welcome-play" type="button" aria-label="Play One DSD welcome video" onClick={begin}>Play</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video</button>}
+      {!started && !intro ? <button className="dsd-welcome-play" type="button" aria-label="Watch the One DSD welcome video" onClick={begin}>Watch</button> : <button className="dsd-welcome-close" type="button" onClick={reset}>Close video</button>}
     </div>
-    <div className="dsd-welcome-captions" aria-label="Video captions">{caption}</div>
+    {started ? <div className="dsd-welcome-captions" aria-label="Video captions">{caption}</div> : null}
+    <details className="dsd-welcome-more"><summary>Transcript</summary><div className="dsd-welcome-transcript">{transcript}</div></details>
   </div>;
 }

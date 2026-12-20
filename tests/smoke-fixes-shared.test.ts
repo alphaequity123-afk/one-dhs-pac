@@ -45,7 +45,12 @@ describe("Feedback form when the reply is not readable", () => {
 describe("No icons outside the Ask box (owner, 2026-12-20)", () => {
   it("labels the welcome video controls in words alone", () => {
     const video = read("components/dsd-welcome-video.tsx");
-    expect(video).toContain("onClick={begin}>Play</button>");
+    expect(video).toContain("onClick={begin}>Watch</button>");
+    expect(video).toContain('aria-label="Watch the One DSD welcome video"');
+    expect(video).not.toMatch(/[▶►⏵]/);
+    // The transcript opens under the video, not in a bar above it.
+    expect(video.indexOf("dsd-welcome-more")).toBeGreaterThan(video.indexOf("dsd-welcome-frame"));
+    expect(video).not.toContain("dsd-welcome-bar");
     expect(video).toContain("onClick={reset}>Close video</button>");
   });
   it("uses the browser's own disclosure marker on Approaches and Impact", () => {

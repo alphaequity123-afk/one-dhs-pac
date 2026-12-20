@@ -1,0 +1,13 @@
+/*
+ * Finishing pass, December 20, 2026. Small corrections to spacing, alignment and contrast found in the visual
+ * audit of both sites. Nothing here changes the approved look: navy and green, the header, the photographs.
+ * This file loads last. The long selector prefix outweighs the older rules it corrects, which use the same device.
+ */
+
+/* Home: the task strip sits on the same centred column as the cards below it (it was pinned to the left edge). */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .od .landing-actions {
+  width: auto !important; max-width: 1000px !important; margin-inline: auto !important; padding-inline: 0 !important;
+}
+@media (max-width: 1040px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .od .landing-actions { margin-inline: 20px !important; }
+}
