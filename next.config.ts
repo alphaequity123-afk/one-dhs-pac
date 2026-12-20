@@ -4,6 +4,13 @@ import { retiredAreaSlugs } from "./lib/leadership/areas";
 import { unitRedirects } from "./lib/unit-redirects";
 import { unitId } from "./lib/unit";
 import image4k from "./lib/image-4k-map.json";
+import { staticCacheHeaders } from "./lib/static-cache";
+import { execSync } from "node:child_process";
+
+/** The commit this build was made from, when the build has a git checkout. Cloud Run and Railway name the build themselves (lib/build-id.ts). */
+function buildCommit(): string {
+  try { return execSync("git rev-parse --short=12 HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return ""; }
+}
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -11,7 +18,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // One codebase, two applications: PAC_UNIT (dhs or dsd) is fixed when the application is built, and passed to the
   // browser so interactive components use the same application's wording as the server.
-  env: { NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs" },
+  env: { NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs", PAC_BUILD_SHA: process.env.PAC_BUILD_SHA || buildCommit() },
   images: { qualities: [75, 90] },
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
   serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
@@ -26,6 +33,10 @@ const nextConfig: NextConfig = {
       .filter(([source]) => !source.startsWith("/images/learning-guides/"))
       .map(([source, destination]) => ({ source, destination }));
     return { ...zone, beforeFiles: [...images, ...zone.beforeFiles] };
+  },
+  // Files in public/ may be kept by the browser for a while instead of being re-checked on every page (lib/static-cache.ts).
+  async headers() {
+    return staticCacheHeaders();
   },
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
