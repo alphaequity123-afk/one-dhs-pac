@@ -28,3 +28,16 @@ describe("Site menu and the keyboard", () => {
     expect(header).toMatch(/<button ref=\{menuButton\}[^>]*aria-expanded=\{open\} aria-controls="site-nav"/);
   });
 });
+
+describe("Feedback form when the reply is not readable", () => {
+  const feedback = read("components/quality-feedback.tsx");
+  it("shows the ordinary failure message instead of a parser or network error", () => {
+    expect(feedback).toContain("const FAILED='Feedback could not be sent. Please try again.';");
+    expect(feedback).toContain("await response.json().catch(()=>null)");
+    expect(feedback).toContain("}catch{setStatus(FAILED);}");
+    expect(feedback).not.toContain("error.message");
+  });
+  it("still shows the application's own explanation when it sends one", () => {
+    expect(feedback).toContain("setStatus(typeof data?.error==='string'&&data.error.trim()?data.error:FAILED);return;");
+  });
+});
