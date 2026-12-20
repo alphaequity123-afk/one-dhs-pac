@@ -16,3 +16,21 @@ describe("Ask question box: keyboard focus", () => {
     expect(rest).not.toMatch(/outline/);
   });
 });
+
+const form = readFileSync(new URL("../components/ask-form.tsx", import.meta.url), "utf8");
+const body = (name: string) => { const at = form.indexOf(`function ${name}(`); expect(at).toBeGreaterThan(-1); return form.slice(at, form.indexOf("\n  }\n", at)); };
+
+describe("Ask: focus after sending", () => {
+  it("returns focus to the question box when a question is sent or a suggested question is chosen", () => {
+    expect(body("submit")).toMatch(/keepFocusInAsk\(\);\s*setBusy\(true\)/);
+    expect(body("askNext")).toContain("keepFocusInAsk();");
+    expect(body("keepFocusInAsk")).toContain('querySelector<HTMLTextAreaElement>("textarea")?.focus()');
+  });
+  it("does not take focus from another part of the page", () => {
+    expect(body("keepFocusInAsk")).toMatch(/closest\("\[data-ask-panel\]"\)\?\.contains\(active\)\) return;/);
+  });
+  it("still announces the finished answer in a status region", () => {
+    expect(form).toContain('setStatus("Answer ready.")');
+    expect(form).toMatch(/role="status" aria-live="polite" aria-atomic="true">\{status\}/);
+  });
+});

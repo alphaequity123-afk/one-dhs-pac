@@ -89,11 +89,25 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     }
   }, [question]);
 
+  /**
+   * Sending disables the Send button and removes the suggested questions, so the control the person just used
+   * goes away. Focus returns to the question box, as it does when they press Enter there, instead of dropping
+   * to the top of the page. It moves only when focus was in Ask or nowhere, never away from something else the
+   * person is using, and not on touch-first devices, where it would only reopen the on-screen keyboard.
+   */
+  function keepFocusInAsk() {
+    const active = document.activeElement;
+    if (active && active !== document.body && !form.current?.closest("[data-ask-panel]")?.contains(active)) return;
+    if (window.matchMedia?.("(hover: none) and (pointer: coarse)").matches) return;
+    form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus();
+  }
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const q = question.trim();
     if (busy) return;
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
+    keepFocusInAsk();
     setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
     listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
     const earlier = turns;
@@ -174,6 +188,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   /** Choosing a suggested question asks it straight away, keeping the conversation. */
   function askNext(next: string) {
     if (busy) return;
+    keepFocusInAsk();
     pendingSubmit.current = next;
     setQuestion(next);
   }
