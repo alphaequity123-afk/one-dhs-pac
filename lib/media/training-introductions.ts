@@ -18,10 +18,10 @@ export type IntroductionRelease = z.infer<typeof IntroductionReleaseSchema>;
 export const INTRODUCTION_RELEASES = IntroductionReleaseSchema.array().parse(introductions.entries);
 
 /**
- * A release whose part is not ready is unpublished on purpose: its version shows no role introduction at all, neither
- * the recording nor the still-portrait card that stands in for a missing one. Owner decision, 2026-12-20: Kelly's
- * three still-image role introductions (cultural-humility/policy-program, psychological-safety/finance-contracts and
- * psychological-safety/managers) repeated the program's introduction, so they are unpublished; the training is unchanged.
+ * A release whose part is not ready is unpublished on purpose: its version shows no role introduction at all.
+ * Owner decision, 2026-12-20: every role introduction (a figure's still portrait speaking over the version's
+ * introduction) is unpublished until a later pass reworks them; the data and media stay in place and the
+ * trainings are unchanged. Training pages no longer show a portrait card in place of a missing recording.
  */
 export function introductionUnpublished(course: string, version: string, releases = INTRODUCTION_RELEASES) {
   const release = releases.find(row => row.course === course && row.version === version);
