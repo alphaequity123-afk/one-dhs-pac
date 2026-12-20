@@ -13,3 +13,12 @@ it('fails closed for database absence, failure, and unpublished guide',async()=>
 it('returns source-owned content for unchanged records',async()=>{const r=await run();expect(r.status).toBe(200);expect(await r.text()).toContain(page.plain);expect(r.headers.get('cache-control')).toBe('private, no-store');});
 it('exports owner-edited body instead of obsolete seeded text',async()=>{state.row={...state.row,title:'Owner changed this guide',body:'Current owner body for the guide.',summary:'Current owner summary.'};const r=await run();const t=await r.text();expect(t).toContain('Current owner body');expect(t).not.toContain(page.plain);expect(r.headers.get('content-disposition')).toContain('owner-changed-this-guide.txt');});
 it('honestly marks an HTML fallback and changes its file extension',async()=>{state.renderFail=true;const r=await run('docx');expect(r.headers.get('x-download-fallback')).toBe('html');expect(r.headers.get('content-disposition')).toContain('.html');expect(r.headers.get('content-type')).toContain('text/html');});
+it('prints the public site address, never the internal one, and a complete Practice Companion link',async()=>{
+ state.row={...state.row,body:manualBody(page).replace('## Sources','Owner note.\n\n## Sources')};
+ const request=new NextRequest('http://0.0.0.0:8080/api/downloads/manual-companion/cm?format=txt',{headers:{host:'0.0.0.0:8080','x-forwarded-host':'dsd.example.org','x-forwarded-proto':'https'}});
+ const text=await(await GET(request,{params:Promise.resolve({id:'cm'})})).text();
+ expect(text).not.toContain('0.0.0.0');
+ expect(text).toContain(`https://dsd.example.org/r/${manualSlug(page)}`);
+ expect(text).toContain('Open the Practice Companion: https://dsd.example.org/practice/manual-companion?section=manual&page=cm');
+ expect(text).not.toMatch(/Open the Practice Companion: \//);
+});
