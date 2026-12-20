@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { guides } from "@/lib/dsd-practice/guides";
 import { sources } from "@/lib/dsd-practice/sources";
 import { DsdScenario } from "@/components/dsd-scenario";
+import { currentUnit } from "@/lib/unit";
 import "../practice.css";
 export async function generateMetadata({ params }: { params: Promise<{id: string}> }) { const {id}=await params; return { title: guides.find(g => g.id === id)?.title || "Disability practice guide" }; }
 export default async function GuidePage({ params }: { params: Promise<{id: string}> }) {
@@ -31,7 +32,7 @@ export default async function GuidePage({ params }: { params: Promise<{id: strin
     <section className="guide-act reading" aria-labelledby="act-take">
       <p className="act-step">Step 3 — Take it with you</p>
       <h2 id="act-take">Sources and further support</h2>
-      <p>These sources support the guidance. The situation and suggested next steps were written for learning in One DSD.</p>
+      <p>These sources support the guidance. The situation and suggested next steps were written for learning in {currentUnit().short}.</p>
       <ul className="list">{guide.sources.map(id => <li key={id}><a href={sources[id].url}>{sources[id].title}</a><p>{sources[id].use}</p></li>)}</ul>
       <ResourceDownloads slug={`dsd-practice-${guide.id}`} title={guide.title} noun="practice guide" share={`/practice/disability/${guide.id}`} />
     </section>
