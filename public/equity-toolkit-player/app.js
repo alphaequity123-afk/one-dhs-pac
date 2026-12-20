@@ -10,12 +10,7 @@ const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).pa
 const lessonURL=n=>'#lesson-'+n,analysisURL=n=>'#analysis-'+n;
 const clipKey=(l,c)=>l.id+':'+c.id;
 const checked=()=>L.filter(l=>state.completed[l.id]).length;
-const icon=(d,s=22)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`;
-const searchIcon=icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>');
-const expand=icon('<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',20);
-const tick=icon('<path d="M5 13l4.2 4L19 7"/>',17);
-const play=icon('<path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/>',18);
-const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${play}${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
+const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
 const heroAlt='A woman leads a meeting at the head of a conference table. The whiteboard reads “Nothing about us without us.”';
 const hero=()=>`<img class="hero" src="/equity-toolkit-player/images/cover.webp" alt="${heroAlt}" width="3840" height="1748" fetchpriority="high">`;
 const routes={'/learn/equity-toolkit':'#overview','/equity-review/toolkit':'#analysis-1','/minnesota-communities':'#briefs'};
@@ -26,7 +21,7 @@ function progress(){
  return `<div class="progressline"><span>${count} of ${L.length} lessons complete</span><strong>${pct}%</strong></div><progress aria-label="Course progress" value="${count}" max="${L.length}"></progress>`;
 }
 function lessonList(){
- return C.sections.map((s,j)=>`<section class="group"><h3>${esc(s)}</h3>${L.map((l,i)=>l.section!==s?'':`<a class="lessonlink ${state.completed[l.id]?'done':''}" href="#lesson-${i+1}" ${i+1===activeLesson?'aria-current="page"':''}><span class="circle" aria-label="${state.completed[l.id]?'Complete':'Lesson '+(i+1)}">${state.completed[l.id]?tick:i+1}</span><span>${esc(l.title)}</span><small>${l.minutes} min</small></a>`).join('')}</section>`).join('')
+ return C.sections.map((s,j)=>`<section class="group"><h3>${esc(s)}</h3>${L.map((l,i)=>l.section!==s?'':`<a class="lessonlink ${state.completed[l.id]?'done':''}" href="#lesson-${i+1}" ${i+1===activeLesson?'aria-current="page"':''}><span class="circle" aria-label="${state.completed[l.id]?'Done':'Lesson '+(i+1)}">${state.completed[l.id]?'Done':i+1}</span><span>${esc(l.title)}</span><small>${l.minutes} min</small></a>`).join('')}</section>`).join('')
 }
 function overview(){
  setView('Equity Analysis Toolkit',`<div class="wrap coursehome">
@@ -88,7 +83,7 @@ function renderBlock(b,i,n){
  case 'tabs':case 'process':{const list=b.items||b.steps;return title+intro+`<div class="switch"><div class="tabs">${list.map((x,j)=>`<button data-tab="${j}" aria-pressed="${!j}">${esc(x.label||'Step '+(j+1))}</button>`).join('')}</div>${list.map((x,j)=>`<section data-panel="${j}" ${j?'hidden':''}>${x.title?'<h3>'+esc(x.title)+'</h3>':''}${para(x.body)}</section>`).join('')}</div>`}
  case 'flashcards':return title+intro+`<div class="flash">${b.cards.map(x=>`<button aria-pressed="false" class="flashcard"><span>${esc(x.front)}</span><span hidden>${esc(x.back)}</span><small>Turn card</small></button>`).join('')}</div>`;
  case 'twoColumn':return `<div class="duo">${b.columns.map(x=>`<div><h3>${esc(x.heading)}</h3>${para(x.text)}</div>`).join('')}</div>`;
- case 'scenario':return `<div class="eyebrow">Team scenario</div>${title}${para(b.setup)}${(b.lines||[]).map((x,j)=>{const idx=l.clips.findIndex(y=>y.id==='line-'+i+'-'+j);return `<div class="dialogue"><img src="/equity-toolkit-player/images/C${x.cast}.webp" alt="" loading="lazy"><div><strong>${esc(x.role)}</strong>${para(x.text)}${idx>=0?`<button class="flat listen-line" data-clip="${idx}">${play}Listen to ${esc(x.role.toLowerCase())}</button>`:''}</div></div>`}).join('')}${optionPanel(b.question,b.options,o=>o.feedback,o=>o.best)}`;
+ case 'scenario':return `<div class="eyebrow">Team scenario</div>${title}${para(b.setup)}${(b.lines||[]).map((x,j)=>{const idx=l.clips.findIndex(y=>y.id==='line-'+i+'-'+j);return `<div class="dialogue"><img src="/equity-toolkit-player/images/C${x.cast}.webp" alt="" loading="lazy"><div><strong>${esc(x.role)}</strong>${para(x.text)}${idx>=0?`<button class="flat listen-line" data-clip="${idx}">Listen to ${esc(x.role.toLowerCase())}</button>`:''}</div></div>`}).join('')}${optionPanel(b.question,b.options,o=>o.feedback,o=>o.best)}`;
  case 'check':return `<div class="eyebrow">Check your understanding</div>`+optionPanel(b.question,b.options,o=>o.correct?b.right:b.wrong,o=>o.correct);
  case 'sorting':return title+intro+b.items.map(x=>`<label class="sort-row"><span>${esc(x.text)}</span><select class="sort" data-answer="${x.category}"><option value="">Choose a category</option>${b.categories.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('')}</select><small aria-live="polite"></small></label>`).join('')+`<div class="sort-done" role="status" hidden>${esc(b.done)}</div>`;
  case 'quote':return `<blockquote>${esc(b.text)}<footer>${esc(b.who)}</footer></blockquote>`;
@@ -105,12 +100,12 @@ function lesson(n){
  const blocks=l.blocks.map((b,i)=>`<section class="learning-block ${b.kind}" tabindex="-1">${renderBlock(b,i,n)}</section>`).join('');
  setView(l.title,`<div class="shell">
  <aside class="sidebar" id="sidebar"><a class="sidehead" href="#overview">${hero()}<div class="sidelabel">Equity Analysis Toolkit<div id="prog">${progress()}</div></div></a><nav id="lesson-nav" aria-label="Lesson navigator">${lessonList()}</nav></aside>
- <div class="lesson-main"><div class="toolbar"><button id="menu" aria-controls="sidebar" aria-expanded="true">${icon('<path d="M3 5h18M3 12h18M3 19h18"/>',18)} Lessons</button><a href="#overview">Course overview</a></div>
+ <div class="lesson-main"><div class="toolbar"><button id="menu" aria-controls="sidebar" aria-expanded="true">Lessons</button><a href="#overview">Course overview</a></div>
  <div class="lesson-head"><span class="eyebrow">Lesson ${n} of 14 &nbsp; · &nbsp; ${l.minutes} min</span><h1>${esc(l.title)}</h1><button id="mark-done" class="flat"></button></div>
  ${player(l)}
  <div class="reading">${blocks}<div class="row foot"><a href="${n>1?lessonURL(n-1):'#overview'}">${n>1?'Previous lesson':'Course overview'}</a><button class="primary" id="complete-next"></button></div></div></div></div>`);
  function labels(){
- $('#mark-done').innerHTML=isDone()?tick+' Completed · Undo':'Mark lesson complete';
+ $('#mark-done').innerHTML=isDone()?'Completed · Undo':'Mark lesson complete';
  $('#complete-next').textContent=(isDone()?'':'Complete and ')+(n===L.length?(isDone()?'Course overview':'finish course'):(isDone()?'Next lesson':'continue'));
  }
  labels();clip(index);
@@ -145,7 +140,7 @@ const pic=(b,size='')=>'/equity-toolkit-player/people/'+b.slug+size+'.webp';
 function directory(){
  setView('Cultural briefs',`<div class="wrap library">
  <div class="mast"><div><div class="eyebrow">Minnesota communities</div><h1>Cultural briefs</h1></div>
- <label class="search">${searchIcon}<input type="search" id="filter" placeholder="Find a community" aria-label="Find a community" value="${esc(filter)}" maxlength="90"></label></div>
+ <label class="search"><span>Find a community</span><input type="search" id="filter" aria-label="Find a community" value="${esc(filter)}" maxlength="90"></label></div>
  <div class="libtools"><span aria-live="polite" id="results"></span><label>Sort by <select id="sort"><option value="az">Name (A–Z)</option><option value="za">Name (Z–A)</option><option value="recent">Recently opened</option></select></label></div>
  <section aria-label="Community briefs" id="tiles" class="tiles"></section>
  <p class="muted">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>
@@ -158,7 +153,7 @@ function directory(){
  if(sort.value==='za')list.reverse();
  if(sort.value==='recent')list.sort((a,b)=>(state.brief[b.slug]?.time||0)-(state.brief[a.slug]?.time||0));
  $('#results').textContent=(query?list.length+' of ':'')+'42 briefs';
- $('#tiles').innerHTML=list.length?list.map((b,i)=>`<a class="tile" href="${briefURL(b)}"><div class="thumb"><img src="${pic(b,'-sm')}" srcset="${pic(b,'-sm')} 768w, ${pic(b,'-md')} 1440w" sizes="(max-width:570px) 90vw, (max-width:960px) 44vw, (max-width:1500px) 29vw, 460px" alt="" width="768" height="432" loading="${i<6?'eager':'lazy'}"></div><div class="tiletext"><h2>${esc(b.title)}</h2>${state.brief[b.slug]?.done?`<span class="finished" aria-label="Completed">${tick}</span>`:''}</div></a>`).join(''):'<div class="empty"><h2>No matching briefs</h2><button id="clear">Show all briefs</button></div>';
+ $('#tiles').innerHTML=list.length?list.map((b,i)=>`<a class="tile" href="${briefURL(b)}"><div class="thumb"><img src="${pic(b,'-sm')}" srcset="${pic(b,'-sm')} 768w, ${pic(b,'-md')} 1440w" sizes="(max-width:570px) 90vw, (max-width:960px) 44vw, (max-width:1500px) 29vw, 460px" alt="" width="768" height="432" loading="${i<6?'eager':'lazy'}"></div><div class="tiletext"><h2>${esc(b.title)}</h2>${state.brief[b.slug]?.done?`<span class="finished">Completed</span>`:''}</div></a>`).join(''):'<div class="empty"><h2>No matching briefs</h2><button id="clear">Show all briefs</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{field.value='';draw();field.focus()};
  }
  field.oninput=draw;sort.onchange=()=>{state.sort=sort.value;persist();draw()};draw();
@@ -178,7 +173,7 @@ function brief(b){
  <nav class="crumbs" aria-label="Brief navigation"><a href="#briefs">All cultural briefs</a><span>${i+1} of 42</span></nav>
  <div class="briefhero"><div class="briefcopy"><div class="eyebrow">Minnesota communities</div>
  <h1>${esc(b.title)}</h1><button id="read" class="primary">Read the brief</button></div>
- <button class="openphoto" aria-label="View full-size image" title="View full-size image"><img src="${pic(b)}" fetchpriority="high" width="3840" height="2160" alt="${esc(b.alt)}"><span>${expand}</span></button></div>
+ <button class="openphoto" aria-label="View full-size image" title="View full-size image"><img src="${pic(b)}" fetchpriority="high" width="3840" height="2160" alt="${esc(b.alt)}"><span>View full-size image</span></button></div>
  ${introduction(b)}<div class="briefcols"><div class="guide">
  <div class="eyebrow">Conversation guide · Fictional example</div><h2>Meet ${esc(b.name)}</h2>${story(b)}
  <p class="words">“${esc(b.words)}”</p>
